@@ -1,0 +1,512 @@
+// TODO 
+// 1) сделать запись в лог
+// 2) пригодится ли ExportPageDescriptor.HeaderRows ?
+// 3) разбить метод ExportToExcel на два (для видимого и невидимого режима), с меньшим числом параметров
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.IO;
+using System.Windows.Forms;
+using System.Threading;
+
+using DevExpress.XtraExport;
+using DevExpress.XtraGrid.Export;
+using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.Utils;
+
+using Resto.Framework.Common;
+
+namespace Resto.Framework.UI.Common.ExcelExport
+{
+    #region Прототипы делегатов
+    public delegate void VoidDelegate();
+    public delegate void LongOperationCompleteDelegate(string message, object parameter);
+    internal delegate void DoExportDelegate(ExportParams exportParams);
+    internal delegate void OnProgressDelegate(object sender, int position);
+    #endregion
+
+    #region Вспомогательная форма
+    internal partial class excelExportHelperDummyForm : Form
+    {
+        public excelExportHelperDummyForm(ExportParams exportParams)
+        {
+            if (exportParams == null)
+                throw new RestoException("Export params must be defined");
+            this.exportParams = exportParams;
+            InitializeComponent();
+        }
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                if (components != null)
+                    components.Dispose();
+                if (exportParams != null)
+                    exportParams.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void excelExportHelperDummyForm_Load(object sender, EventArgs e)
+        {
+            Width = Screen.PrimaryScreen.Bounds.Width;
+            Height = Screen.PrimaryScreen.Bounds.Height;
+
+        }
+
+        private readonly ExportParams exportParams;
+        internal ExportParams ExportParams
+        {
+            get { return exportParams; }
+        }
+
+        /// <summary>
+        /// Перекрытый метод предка, просигнализируем вызывающей нити о готовности к экспорту
+        /// </summary>
+        protected override void CreateHandle()
+        {
+            base.CreateHandle();
+            if (exportParams != null)
+            {
+                // форма создана, параметры установлены - взводим событие готовности к экспорту
+                exportParams.ReadyForExportEvent.Set();
+            }
+        }
+
+        //private static readonly ILog LOG = LogFactory.GetLogger(typeof(ExportHelper));
+               
+        /// <summary>
+        /// Сгенерировать имя файла для экспорта (в случае необходимости генерации 
+        /// нескольких файлов, к первоначальному названию приписывается индекс)
+        /// </summary>
+        /// <param name="baseFileName">Исходное название</param>
+        /// <param name="page">Номер текущего фрагмента</param>
+        /// <param name="generatedFilesNames">Список сгенерированных имен файлов</param>
+        /// <returns>Название сгенерированного файла</returns>
+        private static string GenerateNextFileName(string baseFileName, int page, ICollection<string> generatedFilesNames)
+        {
+            string generatedFileName;
+            if (page != -1)
+            {
+                string filePath = Path.GetDirectoryName(baseFileName);
+                string fileName = Path.GetFileNameWithoutExtension(baseFileName);
+                string fileExt = Path.GetExtension(baseFileName);
+                generatedFileName = String.Concat(filePath, "\\", fileName, "_", page, fileExt);
+            }
+            else
+            {
+                generatedFileName = baseFileName;
+            }
+            generatedFilesNames.Add(generatedFileName);
+            return generatedFileName;
+        }
+
+        #region Обработка прогресса
+
+        #region Поля класса для обеспечения правильного расчета прогресса. Используются несколькими методами
+        private int curProgressPosition = -1;
+        private int descrInd;
+        private int descrCount;
+        private int positionsForDescriptor;
+        #endregion
+
+        private void ExportProgressHandler(object sender, ProgressEventArgs e)
+        {
+            // если не задан обработчик прогресса - ничего считать не будем
+            if (ExportParams.OnProgress == null)
+                return;
+
+            // линк вызывает собтие OnProgress несколько раз на одну позицию
+            // будем обрабатывать только отличающиеся
+            if (curProgressPosition != e.Position)
+            {
+                curProgressPosition = e.Position;
+                // Экспорт идет в две фазы - фаза линка и фаза провайдера,
+                // отведем на фазу линка 75%, на фазу провайдера 25%
+                int normalizedPosition;
+
+                if (e.Phase == ExportPhase.Provider)
+                {
+                    normalizedPosition = curProgressPosition / 4 * 1 + 75;
+                }
+                else
+                {
+                    normalizedPosition = curProgressPosition / 4 * 3;
+                }
+                // скорректируем позицию в соответсвии с текущим дескриптором
+                normalizedPosition = descrInd * positionsForDescriptor + normalizedPosition / descrCount;
+                // оповестим вызывающую сторону об изменении позиции прогресса
+                ExportParams.OnProgress(this, normalizedPosition);
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// Внутренний метод экспорта
+        /// </summary>
+        /// <param name="generatedFilesNames">Список имен сгенерированных файлов</param>
+        private void InnerExportToExcel(ICollection<string> generatedFilesNames)
+        {
+            // строим список описателей правил экспорта
+            ExportMode mode;
+            List<ExportPageDescriptor> descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(gridExportDummyView, ExportParams, out mode);
+            //List<ExportPageDescriptor> descriptors = BuildDescriptors(gridExportDummyView, out mode);
+            descrCount = descriptors.Count == 0 ? 1 : descriptors.Count;
+            positionsForDescriptor = 100 / descrCount;
+
+            // для каждого дескриптора
+            descrInd = 0;
+            foreach (ExportPageDescriptor descriptor in descriptors)
+            {
+                // 1) формируем имя файла
+                string fileName = GenerateNextFileName(
+                    ExportParams.ExportFileName,
+                    descriptors.Count == 1 ? -1 : descrInd, 
+                    generatedFilesNames);
+                // 2) сбрасываем предыдущее выделение 
+                gridExportDummyView.ClearSelection();
+                // 3) выделяем нужный диапазон
+                descriptor.SelectRows(gridExportDummyView);
+                // 4) создаем кастомизированный линк                    
+                GridViewExportLink link = new OverrideGridViewExportLink(
+                        gridExportDummyView,
+                        new ExportXlsProvider(fileName),
+                        descriptor);                       
+
+                link.Progress += ExportProgressHandler;
+                try
+                {
+                    // 5) устанавливаем общие параметры экспорта
+                    link.ExpandAll = true;
+                    link.ExportAll = (mode == ExportMode.Simple);
+                    //link.ExportCellsAsDisplayText = true;
+                    link.ExportCellsAsDisplayText = false;
+                    // 6) экспортируем
+                    link.ExportTo(true);
+                }
+                finally
+                {
+                    link.Progress -= ExportProgressHandler;
+                }
+                descrInd++;
+            }
+        }
+
+        /// <summary>
+        /// Метод начала экспорта для вызывающей нити
+        /// </summary>
+        internal void DoExport()
+        {
+            if (ExportParams == null)
+                throw new RestoException("Internal error: not defined ExportParams");
+
+            try
+            {
+                // Настраиваем вспомогательный грид так же как исходный
+                gridExportDummy.DataSource = ExportParams.GridData;
+                if (ExportParams.LayoutSettings != null)
+                    gridExportDummy.MainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutGrid.FullLayout);
+                gridExportDummyView.ExpandAllGroups();
+                gridExportDummyView.OptionsSelection.MultiSelect = true;
+
+                // производим экспорт
+                List<string> generatedFilesNames = new List<string>();
+                InnerExportToExcel(generatedFilesNames);
+                
+                // формируем список масок форматирования которые необходимо применить к столбцам в Excel
+                Dictionary<int, string> masks = XtraMasksHelper.BuildExcelMasksForGridView(gridExportDummyView);
+
+                gridExportDummy.DataSource = null;
+
+                // показываем результаты
+                ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, masks, 
+                    gridExportDummyView.GroupedColumns.Count > 0,
+                    gridExportDummyView.VisibleColumns.Count, ExportParams.ShowExcel, 
+                    ExportParams.OnProgress);
+
+                if (ExportParams.OnProgress != null)
+                {
+                    ExportParams.OnProgress(this, 100);
+                }
+
+                // объемы большие, сборка мусора не помешает
+                GC.GetTotalMemory(true);
+
+                // нотифицируем вызывающую сторону о завершении процесса
+                if (ExportParams.CompleteDelegate != null)
+                {
+                    ExportParams.CompleteDelegate(
+                        String.Format("Завершен экспорт в файл '{0}'", ExportParams.ExportFileName),
+                        generatedFilesNames
+                    );
+                }
+            }
+            catch (ThreadAbortException)
+            {
+                gridExportDummy.DataSource = null;
+            }
+            finally
+            {
+                Close();
+            }
+        }
+
+    }
+    #endregion
+
+    #region ExcelExportHelper
+    /// <summary>
+    /// Класс для экспорта данных из xtraGrid в Excel
+    /// </summary>
+    [Serializable]
+    public class ExcelExportHelper
+    {
+        #region Статические свойства и методы
+        // список запущенных опреаций экспорта
+        private static readonly List<ExcelExportHelper> runningInstances = new List<ExcelExportHelper>();
+
+        /// <summary>
+        /// Зарегистрировать процесс экспорта в списке выполняющихся 
+        /// </summary>
+        /// <param name="instance"></param>
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private static void RegisterRunningInstance(ExcelExportHelper instance)
+        {
+            if (instance == null)
+                return;
+            runningInstances.Add(instance);
+        }
+
+        /// <summary>
+        /// Удалить процесс экспорта из списка выполняющихся
+        /// </summary>
+        /// <param name="instance"></param>
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private static void UnregisterRunningInstance(ExcelExportHelper instance)
+        {
+            if (instance == null)
+                return;
+            if (runningInstances.Contains(instance))
+                runningInstances.Remove(instance);
+        }
+
+        /// <summary>
+        /// Экстренное завершение всех выполняющихся процессов экспорта
+        /// </summary>
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static void TerminateAll()
+        {
+            foreach (ExcelExportHelper hlp in runningInstances)
+            {
+                hlp.InternalTerminateThread(false);
+            }
+            runningInstances.Clear();
+        }
+
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static void ExportToExcel(
+            GridView view,
+            IList viewData,
+            String filename,
+            bool showProgressForm,
+            bool selectedOnly,
+            bool showExcel,
+            LongOperationCompleteDelegate onComplete,
+            IWin32Window parentWnd
+            )
+        {
+            // копируем настроки исходного грида 
+            MemoryStream ms = null;
+            if (view != null)
+            {
+                ms = new MemoryStream(1024);
+                view.SaveLayoutToStream(ms, OptionsLayoutGrid.FullLayout);
+                ms.Position = 0;
+            }
+
+            int selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
+            // настройка "экспортировать только выделенные" работает только для сгруппированных гридов
+            selectedOnly = (selectedOnly) && (view != null) && (view.GroupedColumns.Count > 0);
+            if (selectedOnly)
+            {
+                int[] selectedRows = view.GetSelectedRows();
+                selectedOnly = (selectedRows != null);
+                if (selectedOnly)
+                {
+                    selectedRowInd = selectedRows[0];
+                }
+            }            
+
+            ExportToExcel(ms, viewData, filename, showProgressForm, selectedOnly, selectedRowInd, showExcel, onComplete, parentWnd);
+        }
+
+
+        /// <summary>
+        /// Экспортировать содержимое xtraGrid в Excel в фоновом режиме
+        /// </summary>
+        /// <param name="viewSettings">Настройки исходного грида исходного грида</param>
+        /// <param name="viewData">Данные исходного грида</param>
+        /// <param name="filename">Имя файла для экспорта (будет преобразовано с учетом даты/времени и текущего фрагмента)</param>
+        /// <param name="showProgressForm">Показывать ли форму прогресса</param>
+        /// <param name="selectedOnly">Экспортировать только выделенные строки</param>
+        /// <param name="selectedRowInd">Индекс выделенной строки</param>
+        /// <param name="showExcel">Показывать ли Excel после импорта</param>
+        /// <param name="onComplete">Делегат завершения операции</param>
+        /// <param name="parentWnd">Родительское окно</param>
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private static void ExportToExcel(
+            Stream viewSettings,
+            IList viewData,
+            String filename,
+            bool showProgressForm,
+            bool selectedOnly,
+            int selectedRowInd, 
+            bool showExcel,
+            LongOperationCompleteDelegate onComplete,
+            IWin32Window parentWnd
+            )
+        {
+            // создаем новый инстанс объекта-экспортера
+            ExcelExportHelper instance = new ExcelExportHelper(onComplete);
+            // регистрируем его в списке выполняющихся
+            RegisterRunningInstance(instance);
+            
+            OnProgressDelegate onProgress = null;
+            if (showProgressForm)
+            {
+                instance.formProgress = new ProgressBarForm();
+                onProgress = instance.formProgress.SetProgress;
+                // progressForm.OnCancel = new OnCancelDelegate(instance.TerminateThread);
+            }
+
+            if (viewSettings != null)
+            {
+                viewSettings.Position = 0;
+            }
+
+            // создаем объект для хранения параметров экспорта
+            ExportParams prms = new ExportParams(
+                viewSettings,
+                viewData,
+                instance.InnerExportComplete,
+                onProgress,
+                filename,
+                selectedOnly,
+                selectedRowInd,
+                showExcel
+            );
+            // запускаем нить экспорта с низким приоритетом
+            instance.exportThread = new Thread(instance.ExportThreadEntry);
+            instance.exportThread.Priority = ThreadPriority.BelowNormal;
+            instance.exportThread.Start(prms);
+
+            //ждем пока загрузится нить и создастся вспомогательная форма экспорта
+            prms.ReadyForExportEvent.WaitOne();
+
+            // Отдельный GUI поток создан, форма загружена, параметры установлены.
+            // Запускаем процесс импорта
+            instance.DummyForm.BeginInvoke(new VoidDelegate(instance.DummyForm.DoExport));
+
+            // Заглушка - до тех пор пока не будет полноценного мэнэджера фоновых процессов,
+            // форма прогресса будет блокировать главную форму приложения
+            if ((showProgressForm) &&
+                (instance.formProgress.ShowDialog(parentWnd) == DialogResult.Cancel))
+            {
+                instance.TerminateThread();
+            }
+        }
+        #endregion
+
+        #region Экземплярные свойства и методы
+        // рабочая нить
+        private Thread exportThread;
+        private ProgressBarForm formProgress;
+
+        private readonly LongOperationCompleteDelegate onExportComplete;
+        // внутренний делегат завершения операции экспорта
+        internal ExcelExportHelper(LongOperationCompleteDelegate onExportComplete)
+        {
+            this.onExportComplete = onExportComplete;
+        }
+
+
+        public void Cancel()
+        {
+            TerminateThread();
+            // уведомляем вызывающий объект
+            if (onExportComplete != null)
+                onExportComplete("Действие отменено пользователем", new List<string>());
+        }
+
+        public void TerminateThread()
+        {
+            InternalTerminateThread(true);
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private void InternalTerminateThread(bool unregister)
+        {
+            if ((exportThread != null) && (exportThread.ThreadState == ThreadState.Running))
+            {
+                exportThread.Abort();
+                if (unregister)
+                    UnregisterRunningInstance(this);
+            }
+        }
+
+        private delegate void VoidDelegate();
+
+        /// <summary>
+        /// Внутренний метод обработки завершения операции экспорта. Удаляет операцию из списка выполняющихся,
+        /// нотифицирует вызывающую сторону и освобобждает ресурсы Instance
+        /// </summary>
+        /// <param name="msg">Текстовое сообщени о результатах операции</param>
+        /// <param name="generatedFiles">Имена сгенерированных файлов</param>
+        private void InnerExportComplete(string msg, object generatedFiles)
+        {
+            // закрываем форму прогресса
+            if (formProgress != null)
+            {
+                formProgress.Invoke(new VoidDelegate(formProgress.CloseNormal));
+            }
+            // удаляем себя из списка выполняющихся процессов
+            UnregisterRunningInstance(this);
+            // уведомляем вызывающий объект
+            if (onExportComplete != null)
+                onExportComplete(msg, generatedFiles);
+        }
+
+
+        private excelExportHelperDummyForm dummyForm;
+        private excelExportHelperDummyForm DummyForm
+        {
+            get { return dummyForm; }
+        }
+
+        /// <summary>
+        /// Точка входа в поток экспорта
+        /// </summary>
+        /// <param name="param">Параметры экспорта</param>
+        private void ExportThreadEntry(object param)
+        {
+            // создаем вспомогательную форму
+            dummyForm = new excelExportHelperDummyForm((ExportParams)param);
+            // запускаем цикл обработки сообщений
+            Application.Run(dummyForm);
+            // когда форма будет закрыта - корректно выходим из потока
+            Application.ExitThread();
+        }
+
+        #endregion
+
+    }
+    #endregion
+}

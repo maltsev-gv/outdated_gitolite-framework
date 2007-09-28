@@ -1,0 +1,100 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Resto.Framework</RootNamespace>
+    <AssemblyName>Resto.Framework</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v6.3, Version=6.3.3.0, Culture=neutral, PublicKeyToken=79868b8147b5eae4, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v6.3, Version=6.3.3.0, Culture=neutral, PublicKeyToken=79868b8147b5eae4, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v6.3, Version=6.3.3.0, Culture=neutral, PublicKeyToken=79868b8147b5eae4, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v6.3, Version=6.3.3.0, Culture=neutral, PublicKeyToken=79868b8147b5eae4, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Src\Common\DisposableObject.cs" />
+    <Compile Include="Src\Common\RestoException.cs" />
+    <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.designer.cs">
+      <DependentUpon>ProgressBarForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.designer.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExcelFilesPostprocessor.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptor.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptorsBuilder.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExportParams.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ReflectionHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\RegistryHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.resx">
+      <DependentUpon>ProgressBarForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
