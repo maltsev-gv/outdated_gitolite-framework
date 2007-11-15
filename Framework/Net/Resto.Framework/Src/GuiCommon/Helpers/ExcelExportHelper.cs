@@ -13,6 +13,7 @@ using System.Threading;
 
 using DevExpress.XtraExport;
 using DevExpress.XtraGrid.Export;
+using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Utils;
 
@@ -20,6 +21,52 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
+    #region Режимы экспорта
+    /// <summary>
+    /// Возможные режимы экспорта (флаги)
+    /// </summary>
+    [Flags]
+    public enum ExportModes
+    {
+        /// <summary>
+        /// Значение не определено 
+        /// </summary>
+        Undefined = 0,
+        /// <summary>
+        /// Показывать ли Excel после завершения экспорта
+        /// </summary>
+        ShowExcel = 1,
+        /// <summary>
+        /// Экспортировать только выделенные строки
+        /// </summary>
+        SelectedOnly = 2,
+        /// <summary>
+        /// Экспортировать данные грида как текст (не рекомендуется)
+        /// </summary>
+        ExportAsText = 4,
+        /// <summary>
+        /// Применить маски GridView к полученному документу Excel
+        /// </summary>
+        RestoreMasks = 8,
+        /// <summary>
+        /// Выполнить автовыравнивание для столбцов
+        /// </summary>
+        HorzAutoFit = 16,
+        /// <summary>
+        /// Выполнить автовыравнивание для строк
+        /// </summary>
+        VertAutoFit = 32,
+        /// <summary>
+        /// Выполнить автоматический подбор размеров для печати
+        /// </summary>
+        AutoScale = 64,
+        /// <summary>
+        /// Значение по умолчанию
+        /// </summary>
+        Default = ShowExcel | RestoreMasks | HorzAutoFit | VertAutoFit | AutoScale
+    }
+    #endregion
+
     #region Прототипы делегатов
     public delegate void VoidDelegate();
     public delegate void LongOperationCompleteDelegate(string message, object parameter);
@@ -38,10 +85,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             InitializeComponent();
         }
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -58,7 +101,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             Width = Screen.PrimaryScreen.Bounds.Width;
             Height = Screen.PrimaryScreen.Bounds.Height;
-
         }
 
         private readonly ExportParams exportParams;
@@ -80,8 +122,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
-        //private static readonly ILog LOG = LogFactory.GetLogger(typeof(ExportHelper));
-               
         /// <summary>
         /// Сгенерировать имя файла для экспорта (в случае необходимости генерации 
         /// нескольких файлов, к первоначальному названию приписывается индекс)
@@ -186,8 +226,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     // 5) устанавливаем общие параметры экспорта
                     link.ExpandAll = true;
                     link.ExportAll = (mode == ExportMode.Simple);
-                    //link.ExportCellsAsDisplayText = true;
-                    link.ExportCellsAsDisplayText = false;
+                    link.ExportCellsAsDisplayText = (exportParams.Modes | ExportModes.ExportAsText) == ExportModes.ExportAsText;
                     // 6) экспортируем
                     link.ExportTo(true);
                 }
@@ -220,16 +259,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 List<string> generatedFilesNames = new List<string>();
                 InnerExportToExcel(generatedFilesNames);
                 
-                // формируем список масок форматирования которые необходимо применить к столбцам в Excel
-                Dictionary<int, string> masks = XtraMasksHelper.BuildExcelMasksForGridView(gridExportDummyView);
+                // показываем результаты
+                ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, gridExportDummyView, ExportParams);
 
                 gridExportDummy.DataSource = null;
-
-                // показываем результаты
-                ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, masks, 
-                    gridExportDummyView.GroupedColumns.Count > 0,
-                    gridExportDummyView.VisibleColumns.Count, ExportParams.ShowExcel, 
-                    ExportParams.OnProgress);
 
                 if (ExportParams.OnProgress != null)
                 {
@@ -310,14 +343,57 @@ namespace Resto.Framework.UI.Common.ExcelExport
             runningInstances.Clear();
         }
 
-
+        /// <summary>
+        /// Выполнить экспорт в Excel данных GridView в синхронном режиме
+        /// </summary>
+        /// <param name="view">GridView</param>
+        /// <param name="viewData">Данные GridView</param>
+        /// <param name="filename">Имя файла экспорта</param>
+        /// <param name="modes">Режимы экспорта</param>
+        /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
+        /// <param name="parentWnd">Родительское окно</param>
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static void ExportToExcel(
             GridView view,
             IList viewData,
             String filename,
+            ExportModes modes,
+            bool showExcel,
+            IWin32Window parentWnd
+            )
+        {
+            InternalExportToExcel(view, viewData, filename, true, modes, showExcel, null, parentWnd);
+        }
+
+        /// <summary>
+        /// Выполнить экспорт в Excel данных GridView в асинхронном режиме
+        /// </summary>
+        /// <param name="view">GridView</param>
+        /// <param name="viewData">Данные GridView</param>
+        /// <param name="filename">Имя файла экспорта</param>
+        /// <param name="modes">Режимы экспорта</param>
+        /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
+        /// <param name="onComplete">Делегат завершения операции эскпорта</param>
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static void ExportToExcelAsync(
+            GridView view,
+            IList viewData,
+            String filename,
+            ExportModes modes,
+            bool showExcel,
+            LongOperationCompleteDelegate onComplete
+            )
+        {
+            InternalExportToExcel(view, viewData, filename, false, modes, showExcel, onComplete, null);
+        }
+        
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private static void InternalExportToExcel(
+            ColumnView view,
+            IList viewData,
+            String filename,
             bool showProgressForm,
-            bool selectedOnly,
+            ExportModes modes,
             bool showExcel,
             LongOperationCompleteDelegate onComplete,
             IWin32Window parentWnd
@@ -334,6 +410,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             int selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
             // настройка "экспортировать только выделенные" работает только для сгруппированных гридов
+            bool selectedOnly = (modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly;
             selectedOnly = (selectedOnly) && (view != null) && (view.GroupedColumns.Count > 0);
             if (selectedOnly)
             {
@@ -345,29 +422,19 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
             }            
 
-            ExportToExcel(ms, viewData, filename, showProgressForm, selectedOnly, selectedRowInd, showExcel, onComplete, parentWnd);
+            InternalExportToExcel(
+                ms, viewData, filename, showProgressForm, 
+                selectedOnly ? modes : modes & ~ExportModes.SelectedOnly, 
+                selectedRowInd, showExcel, onComplete, parentWnd);
         }
 
-
-        /// <summary>
-        /// Экспортировать содержимое xtraGrid в Excel в фоновом режиме
-        /// </summary>
-        /// <param name="viewSettings">Настройки исходного грида исходного грида</param>
-        /// <param name="viewData">Данные исходного грида</param>
-        /// <param name="filename">Имя файла для экспорта (будет преобразовано с учетом даты/времени и текущего фрагмента)</param>
-        /// <param name="showProgressForm">Показывать ли форму прогресса</param>
-        /// <param name="selectedOnly">Экспортировать только выделенные строки</param>
-        /// <param name="selectedRowInd">Индекс выделенной строки</param>
-        /// <param name="showExcel">Показывать ли Excel после импорта</param>
-        /// <param name="onComplete">Делегат завершения операции</param>
-        /// <param name="parentWnd">Родительское окно</param>
         [MethodImpl(MethodImplOptions.Synchronized)]
-        private static void ExportToExcel(
+        private static void InternalExportToExcel(
             Stream viewSettings,
             IList viewData,
             String filename,
             bool showProgressForm,
-            bool selectedOnly,
+            ExportModes modes,
             int selectedRowInd, 
             bool showExcel,
             LongOperationCompleteDelegate onComplete,
@@ -399,7 +466,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 instance.InnerExportComplete,
                 onProgress,
                 filename,
-                selectedOnly,
+                modes,
                 selectedRowInd,
                 showExcel
             );

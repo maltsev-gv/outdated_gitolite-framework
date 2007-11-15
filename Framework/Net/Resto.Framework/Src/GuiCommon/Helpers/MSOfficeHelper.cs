@@ -213,18 +213,15 @@ namespace Resto.Framework.UI.Common
         /// <param name="obj">объект MS Ofiice</param>
         public static void ReleaseComReference(ref object obj)
         {
-            lock (staticSyncObj)
+            try
             {
-                try
-                {
-                    // пытаемся уничтожить COM-объект
-                    if ((obj != null) && (Marshal.IsComObject(obj)))
-                        Marshal.ReleaseComObject(obj);
-                }
-                finally
-                {
-                    obj = null;
-                }
+                // пытаемся уничтожить COM-объект
+                if ((obj != null) && (Marshal.IsComObject(obj)))
+                    Marshal.ReleaseComObject(obj);
+            }
+            finally
+            {
+                obj = null;
             }
         }
 
@@ -267,10 +264,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="visible">признак видимости</param>
         public static void SetObjectVisible(object obj, bool visible)
         {
-            lock (staticSyncObj)
-            {
-                ReflectionHelper.SetProperty(obj, "Visible", visible);
-            }
+            ReflectionHelper.SetProperty(obj, "Visible", visible);
         }
 
         public abstract void SetDisplayAlert(object obj, bool displayAlert);
@@ -282,10 +276,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="updating">значение</param>
         public static void SetScreenUpdating(object obj, bool updating)
         {
-            lock (staticSyncObj)
-            {
-                ReflectionHelper.SetProperty(obj, "ScreenUpdating", updating);
-            }
+            ReflectionHelper.SetProperty(obj, "ScreenUpdating", updating);
         }
 
         /// <summary>
@@ -427,10 +418,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="userControl">включить/отключить</param>
         public static void SetUserControl(object appObj, bool userControl)
         {
-            lock (staticSyncObj)
-            {
-                ReflectionHelper.SetProperty(appObj, "UserControl", userControl);
-            }
+            ReflectionHelper.SetProperty(appObj, "UserControl", userControl);
         }
 
         /// <summary>
@@ -449,10 +437,7 @@ namespace Resto.Framework.UI.Common
         /// <returns>коллекция Workbooks</returns>
         public static object GetWorkbooks(object applicationObject)
         {
-            lock (staticSyncObj)
-            {
-                return ReflectionHelper.GetProperty(applicationObject, "Workbooks");
-            }
+            return ReflectionHelper.GetProperty(applicationObject, "Workbooks");
         }
    
         /// <summary>
@@ -486,29 +471,26 @@ namespace Resto.Framework.UI.Common
         /// <param name="fileName">Имя файла</param>
         private static void InternalSaveChanges(object workbook, string fileName)
         {
-            lock (staticSyncObj)
+            // сохраняем в файл
+            try
             {
-                // сохраняем в файл
-                try
-                {
-                    ReflectionHelper.CallMethod(workbook, "_SaveAs",
-                                                fileName, // Filename: OleVariant; 
-                                                xlWorkbookNormal, // FileFormat: OleVariant; 
-                                                Missing.Value, // Password: OleVariant; 
-                                                Missing.Value, // WriteResPassword: OleVariant; 
-                                                Missing.Value, // ReadOnlyRecommended: OleVariant; 
-                                                Missing.Value, // CreateBackup: OleVariant; 
-                                                Missing.Value, // AccessMode: XlSaveAsAccessMode; 
-                                                Missing.Value, // ConflictResolution: OleVariant; 
-                                                Missing.Value, // AddToMru: OleVariant; 
-                                                Missing.Value, // TextCodepage: OleVariant; 
-                                                Missing.Value // TextVisualLayout: OleVariant; 
-                        );
-                }
-                catch (Exception e)
-                {
-                    throw new Exception(String.Format("Can not save changes in file {0}", fileName), e);
-                }
+                ReflectionHelper.CallMethod(workbook, "_SaveAs",
+                                            fileName, // Filename: OleVariant; 
+                                            xlWorkbookNormal, // FileFormat: OleVariant; 
+                                            Missing.Value, // Password: OleVariant; 
+                                            Missing.Value, // WriteResPassword: OleVariant; 
+                                            Missing.Value, // ReadOnlyRecommended: OleVariant; 
+                                            Missing.Value, // CreateBackup: OleVariant; 
+                                            Missing.Value, // AccessMode: XlSaveAsAccessMode; 
+                                            Missing.Value, // ConflictResolution: OleVariant; 
+                                            Missing.Value, // AddToMru: OleVariant; 
+                                            Missing.Value, // TextCodepage: OleVariant; 
+                                            Missing.Value // TextVisualLayout: OleVariant; 
+                    );
+            }
+            catch (Exception e)
+            {
+                throw new Exception(String.Format("Can not save changes in file {0}", fileName), e);
             }
         }
 
@@ -519,18 +501,15 @@ namespace Resto.Framework.UI.Common
         /// <returns>первая книга</returns>
         private static object GetFirstWorkbook(object excelObj)
         {
-            lock (staticSyncObj)
+            object workbooks = null;
+            try
             {
-                object workbooks = null;
-                try
-                {
-                    workbooks = GetWorkbooks(excelObj);
-                    return ReflectionHelper.GetProperty(workbooks, "Item", 1);
-                }
-                finally
-                {
-                    ReleaseComReference(ref workbooks);
-                }
+                workbooks = GetWorkbooks(excelObj);
+                return ReflectionHelper.GetProperty(workbooks, "Item", 1);
+            }
+            finally
+            {
+                ReleaseComReference(ref workbooks);
             }
         }
 
@@ -558,18 +537,15 @@ namespace Resto.Framework.UI.Common
         /// <param name="excelObj">объект Excel</param>
         public static void CloseWorkBooks(object excelObj)
         {
-            lock (staticSyncObj)
+            object workbooks = null;
+            try
             {
-                object workbooks = null;
-                try
-                {
-                    workbooks = GetWorkbooks(excelObj);
-                    ReflectionHelper.CallMethod(workbooks, "Close");
-                }
-                finally
-                {
-                    ReleaseComReference(ref workbooks);
-                }
+                workbooks = GetWorkbooks(excelObj);
+                ReflectionHelper.CallMethod(workbooks, "Close");
+            }
+            finally
+            {
+                ReleaseComReference(ref workbooks);
             }
         }
 
@@ -581,59 +557,60 @@ namespace Resto.Framework.UI.Common
         /// <returns>новый документ (workbook)</returns>
         public override object CreateEmptyDocument(object excelObject, string fileName)
         {
-            lock (staticSyncObj)
+            object workbooks = null;
+            try
             {
-                object workbooks = null;
-                try
-                {
-                    // добавляем пустую книгу
-                    workbooks = GetWorkbooks(excelObject);
-                    object workbook = ReflectionHelper.CallMethod(workbooks, "Add");
-                    InternalSaveChanges(workbook, fileName);
-                    return workbook;
-                }
-                finally
-                {
-                    ReleaseComReference(ref workbooks);
-                }
+                // добавляем пустую книгу
+                workbooks = GetWorkbooks(excelObject);
+                object workbook = ReflectionHelper.CallMethod(workbooks, "Add");
+                InternalSaveChanges(workbook, fileName);
+                return workbook;
+            }
+            finally
+            {
+                ReleaseComReference(ref workbooks);
             }
         }
 
-        /// <summary>
-        /// Применить к столбцам листа автоматическое выравнивание
-        /// </summary>
-        /// <param name="appObj">объект Application</param>
-        /// <param name="sheet">лист</param>
-        /// <param name="firstColumn">первая колонка</param>
-        /// <param name="columnsCount">соличество колонок</param>
-        public static void AutofitColumns(object appObj, object sheet, int firstColumn, int columnsCount)
+        private static object SelectAll(object appObj, object sheet)
         {
-            lock (staticSyncObj)
+            object cells = null;
+            try
             {
-                object range = null;
-                object column1 = null;
-                object column2 = null;
-                object selection = null;
-                object columns = null;
-                try
-                {
-                    column1 = ReflectionHelper.GetProperty(sheet, "Columns", firstColumn);
-                    column2 = ReflectionHelper.GetProperty(sheet, "Columns", firstColumn + columnsCount - 1);
-                    range = ReflectionHelper.GetProperty(sheet, "Range", column1, column2);
-                    ReflectionHelper.CallMethod(range, "Select");
-                    selection = ReflectionHelper.GetProperty(appObj, "Selection");
-                    columns = ReflectionHelper.GetProperty(selection, "Columns");
-                    ReflectionHelper.CallMethod(columns, "AutoFit");
-                }
-                finally
-                {
-                    ReleaseComReference(ref column1);
-                    ReleaseComReference(ref column2);
-                    ReleaseComReference(ref columns);
-                    ReleaseComReference(ref selection);
-                    ReleaseComReference(ref range);
-                }
+                cells = ReflectionHelper.GetProperty(sheet, "Cells");
+                ReflectionHelper.CallMethod(cells, "Select");
+                return ReflectionHelper.GetProperty(appObj, "Selection");
             }
+            finally
+            {
+                ReleaseComReference(ref cells);
+            }
+        }
+
+        private static void AutofitRangeProp(object appObj, object sheet, string propName)
+        {
+            object selection = SelectAll(appObj, sheet);
+            object prop = null;
+            try
+            {
+                prop = ReflectionHelper.GetProperty(selection, propName);
+                ReflectionHelper.CallMethod(prop, "AutoFit");
+            }
+            finally
+            {
+                ReleaseComReference(ref prop);
+                ReleaseComReference(ref selection);
+            }
+        }
+
+        public static void AutofitColumns(object appObj, object sheet)
+        {
+            AutofitRangeProp(appObj, sheet, "Columns");
+        }
+
+        public static void AutofitRows(object appObj, object sheet)
+        {
+            AutofitRangeProp(appObj, sheet, "Rows");
         }
 
         /// <summary>
@@ -644,18 +621,15 @@ namespace Resto.Framework.UI.Common
         /// <param name="mask">маска</param>
         public static void SetColumnMask(object sheet, int columnIndex, string mask)
         {
-            lock (staticSyncObj)
+            object range = null;
+            try
             {
-                object range = null;
-                try
-                {
-                    range = ReflectionHelper.GetProperty(sheet, "Columns", columnIndex);
-                    ReflectionHelper.SetProperty(range, "NumberFormat", mask);
-                }
-                finally
-                {
-                    ReleaseComReference(ref range);
-                }
+                range = ReflectionHelper.GetProperty(sheet, "Columns", columnIndex);
+                ReflectionHelper.SetProperty(range, "NumberFormat", mask);
+            }
+            finally
+            {
+                ReleaseComReference(ref range);
             }
         }
 
@@ -666,22 +640,19 @@ namespace Resto.Framework.UI.Common
         /// <returns>количество строк</returns>
         public static int GetSheetRowsCount(object sheet)
         {
-            lock (staticSyncObj)
+            object range = null;
+            object rows = null;
+            try
             {
-                object range = null;
-                object rows = null;
-                try
-                {
-                    range = ReflectionHelper.GetProperty(sheet, "UsedRange");
-                    rows = ReflectionHelper.GetProperty(range, "Rows");
-                    int rowsCount = (int) ReflectionHelper.GetProperty(rows, "Count");
-                    return rowsCount;
-                }
-                finally
-                {
-                    ReleaseComReference(ref rows);
-                    ReleaseComReference(ref range);
-                }
+                range = ReflectionHelper.GetProperty(sheet, "UsedRange");
+                rows = ReflectionHelper.GetProperty(range, "Rows");
+                int rowsCount = (int) ReflectionHelper.GetProperty(rows, "Count");
+                return rowsCount;
+            }
+            finally
+            {
+                ReleaseComReference(ref rows);
+                ReleaseComReference(ref range);
             }
         }
 
@@ -691,18 +662,15 @@ namespace Resto.Framework.UI.Common
         /// <param name="sheet">лист</param>
         public static void ActivateFirstCell(object sheet)
         {
-            lock (staticSyncObj)
+            object range = null;
+            try
             {
-                object range = null;
-                try
-                {
-                    range = ReflectionHelper.GetProperty(sheet, "Range", "A1");
-                    ReflectionHelper.CallMethod(range, "Select");
-                }
-                finally
-                {
-                    ReleaseComReference(ref range);
-                }
+                range = ReflectionHelper.GetProperty(sheet, "Range", "A1");
+                ReflectionHelper.CallMethod(range, "Select");
+            }
+            finally
+            {
+                ReleaseComReference(ref range);
             }
         }
     }

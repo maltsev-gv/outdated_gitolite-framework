@@ -1,152 +1,264 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
-using System.Runtime.InteropServices;
 using System.Threading;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
+    /// <summary>
+    /// Вспомогательный класс для дополнительной обработки файлов эскпорта
+    /// </summary>
     internal  static class ExcelFilesPostprocessor
     {
-        private static readonly object syncObj = new object();
-
+        /// <summary>
+        /// Установить маску для колонки, не содержащей объединенных ячеек
+        /// </summary>
+        /// <param name="sheet">Лист</param>
+        /// <param name="maskDescriptor">Описатель маски [индекс колонки, маска]</param>
         private static void ApplayColumnMaskForFlatColumn(object sheet, 
             KeyValuePair<int, string> maskDescriptor)
         {
-            lock (syncObj)
-            {
-                ExcelHelper.SetColumnMask(sheet, maskDescriptor.Key, maskDescriptor.Value);
-            }
+            ExcelHelper.SetColumnMask(sheet, maskDescriptor.Key, maskDescriptor.Value);
         }
 
-        private static void ApplayColumnMaskForMergedColumn(object sheet, 
-            KeyValuePair<int, string> maskDescriptor, int rowsInSheet,
-            int filtersCount, int curFilterIndex, OnProgressDelegate onProgress)
+        /// <summary>
+        /// Установить статус прогресса
+        /// </summary>
+        /// <param name="onProgress">Делегат обработки прогресса</param>
+        /// <param name="rowsInSheet">Количество строк на листе</param>
+        /// <param name="masksCount">Количество масок</param>
+        /// <param name="curMaskIndex">Индекс текущей маски</param>
+        /// <param name="rowNum">Индекс текущей строки</param>
+        private static void SetProgress(OnProgressDelegate onProgress, int rowsInSheet, int masksCount, 
+            int curMaskIndex, int rowNum)
         {
-            lock (syncObj)
+            if (onProgress == null)
+                return;
+
+            if (rowNum%1000 == 0)
             {
-                for (int rowNum = 1; rowNum <= rowsInSheet; rowNum++)
-                {
-                    object cell = null;
-                    try
-                    {
-                        cell = ReflectionHelper.GetProperty(sheet, "Cells", rowNum, maskDescriptor.Key);
-                        bool mergeCells = (bool) ReflectionHelper.GetProperty(cell, "MergeCells");
-                        if (!mergeCells)
-                            ReflectionHelper.SetProperty(cell, "NumberFormat", maskDescriptor.Value);
+                int percentForColumn = 100 / masksCount;
+                double percentForRow = (double)100 / rowsInSheet / masksCount;
 
-                        if (onProgress != null)
-                        {
-                            if (rowNum % 1000 == 0)
-                            {
-                                int percentForColumn = 100 / filtersCount;
-                                double percentForRow = (double)100 / rowsInSheet / filtersCount;
-
-                                onProgress(null, percentForColumn * curFilterIndex
-                                                 + (int)Math.Round(rowNum * percentForRow));
-                            }
-                        }
-                    }
-                    finally
-                    {
-                        ExcelHelper.ReleaseComReference(ref cell);
-                    }
-                }
-            }
-        }
-
-        private static void ApplayColumnsMasks(object appObj, object workbook, 
-            ICollection<KeyValuePair<int, string>> masks,
-            bool mergedCellsPresent, int columnsCount, OnProgressDelegate onProgress)
-        {
-            lock (syncObj)
-            {
-                if ((masks == null) || (masks.Count == 0))
-                    return;
-
-                object sheets = ReflectionHelper.GetProperty(workbook, "Sheets");
-                object sheet = ReflectionHelper.GetProperty(sheets, "Item", 1);
-                int rowsInSheet = ExcelHelper.GetSheetRowsCount(sheet);
-
-                if ((mergedCellsPresent) && (onProgress != null))
-                    onProgress(null, 0);
-
-                int curMaskIndex = 0;
-                foreach (KeyValuePair<int, string> maskDescr in masks)
-                {
-                    if (mergedCellsPresent)
-                        ApplayColumnMaskForMergedColumn(sheet, maskDescr, rowsInSheet, 
-                            masks.Count, curMaskIndex, onProgress);
-                    else
-                        ApplayColumnMaskForFlatColumn(sheet, maskDescr);
-
-                    curMaskIndex++;
-                }
-
-                // выравниваем колонки
-                ExcelHelper.AutofitColumns(appObj, sheet, 1, columnsCount);
-                ExcelHelper.ActivateFirstCell(sheet);
-
-                if ((mergedCellsPresent) && (onProgress != null))
-                    onProgress(null, 100);
-
-                Marshal.ReleaseComObject(sheet);
-                Marshal.ReleaseComObject(sheets);
-            }
+                onProgress(null, percentForColumn * curMaskIndex
+                    + (int) Math.Round(rowNum * percentForRow));
+            }                                
         }
         
-
-        internal static void ProcessFiles(IEnumerable<string> files, 
-            ICollection<KeyValuePair<int, string>> masks, 
-            bool mergedCellsPresent, int columnsCount, bool showExcel, 
-            OnProgressDelegate onProgress)
+        /// <summary>
+        /// Установить маску для колонки, содержащей объединенные ячейки
+        /// </summary>
+        /// <param name="sheet">Лист</param>
+        /// <param name="maskDescriptor">Описатель маски [индекс колонки, маска]</param>
+        /// <param name="rowsInSheet">Количество строк на листе</param>
+        /// <param name="masksCount">Количество масок</param>
+        /// <param name="curMaskIndex">Индекс текущей маски</param>
+        /// <param name="onProgress">Делегат обработки прогресса</param>
+        private static void ApplayColumnMaskForMergedColumn(object sheet,
+            KeyValuePair<int, string> maskDescriptor, int rowsInSheet,
+            int masksCount, int curMaskIndex, OnProgressDelegate onProgress)
         {
-            lock (syncObj)
+            for (int rowNum = 1; rowNum <= rowsInSheet; rowNum++)
             {
-                CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
-                Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
+                object cell = null;
                 try
                 {
-                    // открываем сгенерированные файлы
-                    using (ExcelHelper hlp = new ExcelHelper())
-                    {
-                        object appObj = hlp.GetOfficeObject();
-                        foreach (string fileName in files)
-                        {
-                            // загружаем результат экспорта
-                            object workbook = hlp.LoadFile(appObj, fileName, false);
+                    cell = ReflectionHelper.GetProperty(sheet, "Cells", rowNum, maskDescriptor.Key);
+                    bool mergeCells = (bool) ReflectionHelper.GetProperty(cell, "MergeCells");
+                    if (!mergeCells)
+                        ReflectionHelper.SetProperty(cell, "NumberFormat", maskDescriptor.Value);
 
-                            // применяем маски
-                            try
-                            {
-                                OfficeHelper.SetScreenUpdating(appObj, false);
-                                ExcelHelper.SetUserControl(appObj, false);
-                                ApplayColumnsMasks(appObj, workbook, masks, mergedCellsPresent, columnsCount, onProgress);
-                                // сохраняем изменения
-                                hlp.SaveChanges(appObj, workbook, fileName);
-                            }
-                            finally
-                            {
-                                ExcelHelper.SetUserControl(appObj, true);
-                                ExcelHelper.SetScreenUpdating(appObj, true);
-                            }
+                    SetProgress(onProgress, rowsInSheet, masksCount, curMaskIndex, rowNum);
 
-                            Marshal.ReleaseComObject(workbook);
-                            // показываем Excel
-                            if (showExcel)
-                                ExcelHelper.SetObjectVisible(appObj, true);
-                        }
-                        // Освобождаем COM-ссылку
-                        OfficeHelper.ReleaseComReference(ref appObj);
-                    }
                 }
                 finally
                 {
-                    Thread.CurrentThread.CurrentCulture = oldCulture;
+                    ExcelHelper.ReleaseComReference(ref cell);
                 }
             }
         }
-        
-  
+
+        /// <summary>
+        /// Применить для листа маски исходного GridView
+        /// </summary>
+        /// <param name="sheet">Лист</param>
+        /// <param name="masks">Список масок</param>
+        /// <param name="mergedCellsPresent">Присутствуют ли на листе объединенные ячейки</param>
+        /// <param name="onProgress">Делегат обработки прогресса</param>
+        private static void ApplayColumnsMasks(object sheet, ICollection<KeyValuePair<int, string>> masks,
+            bool mergedCellsPresent, OnProgressDelegate onProgress)
+        {
+            if ((masks == null) || (masks.Count == 0))
+                return;
+
+            int rowsInSheet = ExcelHelper.GetSheetRowsCount(sheet);
+
+            if ((mergedCellsPresent) && (onProgress != null))
+                onProgress(null, 0);
+
+            int curMaskIndex = 0;
+            foreach (KeyValuePair<int, string> maskDescr in masks)
+            {
+                if (mergedCellsPresent)
+                    ApplayColumnMaskForMergedColumn(sheet, maskDescr, rowsInSheet,
+                                                    masks.Count, curMaskIndex, onProgress);
+                else
+                    ApplayColumnMaskForFlatColumn(sheet, maskDescr);
+
+                curMaskIndex++;
+            }
+
+            if ((mergedCellsPresent) && (onProgress != null))
+                onProgress(null, 100);
+        }
+
+        #region Открытие XLS-файлов без Excel
+        /// <summary>
+        /// Открыть файл Excel с помощью ассоциированной программу
+        /// </summary>
+        /// <param name="fileName">Имя файла</param>
+        internal static void OpenXlsFileWithoutExcel(string fileName)
+        {
+            Process process = new Process();
+            process.StartInfo.FileName = fileName;
+            try
+            {
+                process.Start();
+            }
+            catch
+            {
+            }
+        }
+
+        /// <summary>
+        /// Открыть файлы Excel с помощью ассоциированной программы
+        /// </summary>
+        /// <param name="files">Список имен файлов</param>
+        internal static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
+        {
+            foreach (string fileName in files)
+            {
+                OpenXlsFileWithoutExcel(fileName);
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Обработать лист экспортированной книги в соответствии с параметрами экспорта
+        /// </summary>
+        /// <param name="appObj">Объект приложения Excel</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="masks">Список масок</param>
+        /// <param name="mergedCellsPresent">Есть ли на листе объединенные ячейки</param>
+        /// <param name="columnsCount">Количество колонок грида</param>
+        /// <param name="exportParams">Параметры экспорта</param>
+        internal static void ProcessSheet(object appObj, object sheet, Dictionary<int, string> masks,
+            bool mergedCellsPresent, int columnsCount, ExportParams exportParams)
+        {
+            #region Маски
+            if ((exportParams.Modes & ExportModes.RestoreMasks) == ExportModes.RestoreMasks)
+            {
+                ApplayColumnsMasks(sheet, masks, mergedCellsPresent, exportParams.OnProgress);
+            }
+            #endregion
+
+            #region Автовыравнивание по горизонтали
+            if ((exportParams.Modes & ExportModes.HorzAutoFit) == ExportModes.HorzAutoFit)
+            {
+                ExcelHelper.AutofitColumns(appObj, sheet);
+            }
+            #endregion
+
+            #region Автовыравнивание по высоте
+            if ((exportParams.Modes & ExportModes.VertAutoFit) == ExportModes.VertAutoFit)
+            {
+                ExcelHelper.AutofitRows(appObj, sheet);
+            }
+            #endregion
+
+            #region Подбор размера
+            if ((exportParams.Modes & ExportModes.AutoScale) == ExportModes.AutoScale)
+            {
+                //TODO дописать автовыбор ориентации страницы 
+            }
+            #endregion
+        }
+
+        /// <summary>
+        /// Произвести дополнительную обработку экспортированных файлов в соответствии с параметрами
+        /// </summary>
+        /// <param name="files">Список файлов</param>
+        /// <param name="view">GridView с исходными данными</param>
+        /// <param name="exportParams">Параметры экспорта</param>
+        internal static void ProcessFiles(IEnumerable<string> files, GridView view,
+            ExportParams exportParams)
+        {
+            if (((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel) &&
+                (!ExcelHelper.ExcelInstalled()))
+            {
+                OpenXlsFilesWithoutExcel(files);
+                return;
+            }
+
+            Dictionary<int, string> masks = XtraMasksHelper.BuildExcelMasksForGridView(view);
+            bool mergedCellsPresent = view.GroupedColumns.Count > 0;
+            int columnsCount = view.VisibleColumns.Count;
+
+            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
+            try
+            {
+                // открываем сгенерированные файлы
+                using (ExcelHelper hlp = new ExcelHelper())
+                {
+                    object appObj = hlp.GetOfficeObject();
+                    foreach (string fileName in files)
+                    {
+                        // загружаем результат экспорта
+                        object workbook = hlp.LoadFile(appObj, fileName, false);
+                        object sheets = ReflectionHelper.GetProperty(workbook, "Sheets");
+                        object sheet = ReflectionHelper.GetProperty(sheets, "Item", 1);
+
+                        // применяем дополнительное форматирование
+                        try
+                        {
+                            //ExcelHelper.SetObjectVisible(appObj, true);
+
+                            OfficeHelper.SetScreenUpdating(appObj, false);
+                            ExcelHelper.SetUserControl(appObj, false);
+
+                            // обрабатываем файл
+                            ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams);
+                            // выравниваем колонки
+                            ExcelHelper.ActivateFirstCell(sheet);
+                            // сохраняем изменения
+                            hlp.SaveChanges(appObj, workbook, fileName);
+                        }
+                        finally
+                        {
+                            ExcelHelper.SetUserControl(appObj, true);
+                            ExcelHelper.SetScreenUpdating(appObj, true);
+                        }
+
+                        OfficeHelper.ReleaseComReference(ref sheet);
+                        OfficeHelper.ReleaseComReference(ref sheets);
+                        OfficeHelper.ReleaseComReference(ref workbook);
+
+                        // показываем Excel
+                        if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
+                            ExcelHelper.SetObjectVisible(appObj, true);
+                    }
+                    // Освобождаем COM-ссылку
+                    OfficeHelper.ReleaseComReference(ref appObj);
+                }
+            }
+            finally
+            {
+                Thread.CurrentThread.CurrentCulture = oldCulture;
+            }
+        }
     }
 }

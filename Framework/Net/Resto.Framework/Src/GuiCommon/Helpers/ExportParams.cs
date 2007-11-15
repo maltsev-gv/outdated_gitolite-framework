@@ -48,15 +48,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             get { return gridData; }
         }
 
-        private readonly bool selectedOnly;
-        /// <summary>
-        /// Экспортировать ли только выделенные
-        /// </summary>
-        public bool SelectedOnly
-        {
-            get { return selectedOnly; }
-        }
-
         private readonly int selectedRowInd;
         /// <summary>
         /// Индекс выделенной строки в исходном гриде
@@ -111,26 +102,53 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         private readonly OnProgressDelegate onProgress;
+        /// <summary>
+        /// Делегат для обработки прогресса
+        /// </summary>
         public OnProgressDelegate OnProgress
         {
             get { return onProgress; }
         }
 
         private readonly bool showExcel;
+        /// <summary>
+        /// Показывать ли Excel после экспорта
+        /// </summary>
         public bool ShowExcel
         {
             get { return showExcel; }
         }
 
+        private ExportModes modes = ExportModes.Default;
+        /// <summary>
+        /// Режим экспорта (набор флагов из ExportModes)
+        /// </summary>
+        public ExportModes Modes
+        {
+            get { return modes; }
+            set { modes = value; }
+        }
+
+        /// <summary>
+        /// Конструктор класса
+        /// </summary>
+        /// <param name="layoutSettings">Поток с настройками исходного GridView</param>
+        /// <param name="gridData">Данные исходного GridView</param>
+        /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
+        /// <param name="onProgress">Делегат обрботки прогресса</param>
+        /// <param name="exportFileName">Имя файла экспорта</param>
+        /// <param name="modes">Режимы экспорта (набор флагов из ExportModes)</param>
+        /// <param name="selectedRowInd">Индекс выделенной строки</param>
+        /// <param name="showExcel">Показывать ли Excel после окончания экспорта</param>
         public ExportParams(Stream layoutSettings, object gridData,
             LongOperationCompleteDelegate completeDelegate, OnProgressDelegate onProgress,
-            string exportFileName, bool selectedOnly, int selectedRowInd, bool showExcel)
+            string exportFileName, ExportModes modes, int selectedRowInd, bool showExcel)
         {
             this.layoutSettings = layoutSettings;
             this.gridData = gridData;
             this.completeDelegate = completeDelegate;
             ExportFileName = exportFileName;
-            this.selectedOnly = selectedOnly;
+            this.modes = modes;
             this.onProgress = onProgress;
             this.selectedRowInd = selectedRowInd;
             this.showExcel = showExcel;
