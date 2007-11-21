@@ -185,6 +185,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 //TODO дописать автовыбор ориентации страницы 
             }
             #endregion
+
+            #region Заголовок
+            if (!String.IsNullOrEmpty(exportParams.ReportCaption))
+            {
+                ExcelHelper.InsertCaption(appObj, sheet, exportParams.ReportCaption);
+            }
+            #endregion
         }
 
         /// <summary>

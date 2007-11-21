@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.IO;
-
+using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.ExcelExport
@@ -129,22 +131,69 @@ namespace Resto.Framework.UI.Common.ExcelExport
             set { modes = value; }
         }
 
+        private readonly CustomColumnSortEventHandler customSortDelegate;
+        public CustomColumnSortEventHandler CustomSortDelegate
+        {
+            get { return customSortDelegate; }
+        }
+
+        private readonly CustomColumnDataEventHandler unboundDataDelegate;
+        public CustomColumnDataEventHandler UnboundDataDelegate
+        {
+            get { return unboundDataDelegate; }
+        }
+
+        private readonly RowCellStyleEventHandler cellStyleDelegate;
+        public RowCellStyleEventHandler CellStyleDelegate
+        {
+            get { return cellStyleDelegate; }
+        }
+
+        private readonly Dictionary<string, object> columnsTags;
+        public Dictionary<string, object> ColumnsTags
+        {
+            get { return columnsTags; }
+        }
+
+        private readonly string reportCaption;
+        public string ReportCaption
+        {
+            get { return reportCaption; }
+        }
+
         /// <summary>
         /// Конструктор класса
         /// </summary>
         /// <param name="layoutSettings">Поток с настройками исходного GridView</param>
         /// <param name="gridData">Данные исходного GridView</param>
+        /// <param name="reportCaption">Заголовок отчета</param>
         /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
         /// <param name="onProgress">Делегат обрботки прогресса</param>
         /// <param name="exportFileName">Имя файла экспорта</param>
         /// <param name="modes">Режимы экспорта (набор флагов из ExportModes)</param>
         /// <param name="selectedRowInd">Индекс выделенной строки</param>
         /// <param name="showExcel">Показывать ли Excel после окончания экспорта</param>
-        public ExportParams(Stream layoutSettings, object gridData,
-            LongOperationCompleteDelegate completeDelegate, OnProgressDelegate onProgress,
-            string exportFileName, ExportModes modes, int selectedRowInd, bool showExcel)
+        /// <param name="customSortDelegate">Обработчик пользовательской соратировки гриде (для сложных случаев)</param>
+        /// <param name="unboundDataDelegate">Обработчик пользовательского получения данных грида (для сложных случаев)</param>
+        /// <param name="cellStyleDelegate">Обработчик пользовательского определения стиля ячейки (для сложных случаев)</param>
+        /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
+        public ExportParams(
+            Stream layoutSettings, 
+            object gridData,
+            string reportCaption,
+            LongOperationCompleteDelegate completeDelegate, 
+            OnProgressDelegate onProgress,
+            string exportFileName, 
+            ExportModes modes, 
+            int selectedRowInd, 
+            bool showExcel,
+            CustomColumnSortEventHandler customSortDelegate, 
+            CustomColumnDataEventHandler unboundDataDelegate,
+            RowCellStyleEventHandler cellStyleDelegate,
+            Dictionary<string, object> columnsTags)
         {
             this.layoutSettings = layoutSettings;
+            this.reportCaption = reportCaption;
             this.gridData = gridData;
             this.completeDelegate = completeDelegate;
             ExportFileName = exportFileName;
@@ -152,6 +201,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
             this.onProgress = onProgress;
             this.selectedRowInd = selectedRowInd;
             this.showExcel = showExcel;
+            this.customSortDelegate = customSortDelegate;
+            this.unboundDataDelegate = unboundDataDelegate;
+            this.columnsTags = columnsTags;
+            this.cellStyleDelegate = cellStyleDelegate;
         }
     }
 }

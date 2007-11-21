@@ -572,6 +572,11 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        private static object GetSelection(object appObj)
+        {
+            return ReflectionHelper.GetProperty(appObj, "Selection");
+        }
+
         private static object SelectAll(object appObj, object sheet)
         {
             object cells = null;
@@ -579,7 +584,7 @@ namespace Resto.Framework.UI.Common
             {
                 cells = ReflectionHelper.GetProperty(sheet, "Cells");
                 ReflectionHelper.CallMethod(cells, "Select");
-                return ReflectionHelper.GetProperty(appObj, "Selection");
+                return GetSelection(appObj);
             }
             finally
             {
@@ -611,6 +616,34 @@ namespace Resto.Framework.UI.Common
         public static void AutofitRows(object appObj, object sheet)
         {
             AutofitRangeProp(appObj, sheet, "Rows");
+        }
+
+        public static void InsertCaption(object appObj, object sheet, string caption)
+        {
+            ActivateFirstCell(sheet);
+            object firstCell = null;
+            object entireRow = null;
+            object font = null;
+            try
+            {
+                firstCell = GetSelection(appObj);
+                entireRow = ReflectionHelper.GetProperty(firstCell, "EntireRow");
+                ReleaseComReference(ref firstCell);
+                ReflectionHelper.CallMethod(entireRow, "Insert");
+                ActivateFirstCell(sheet);
+                firstCell = GetSelection(appObj);
+                font = ReflectionHelper.GetProperty(firstCell, "Font");
+                ReflectionHelper.SetProperty(font, "Name", "Tahoma");
+                ReflectionHelper.SetProperty(font, "Size", 14);
+                ReflectionHelper.SetProperty(font, "Bold", true);
+                ReflectionHelper.SetProperty(firstCell, "FormulaR1C1", caption);
+            }
+            finally
+            {
+                ReleaseComReference(ref entireRow);
+                ReleaseComReference(ref font);
+                ReleaseComReference(ref firstCell);
+            }
         }
 
         /// <summary>
