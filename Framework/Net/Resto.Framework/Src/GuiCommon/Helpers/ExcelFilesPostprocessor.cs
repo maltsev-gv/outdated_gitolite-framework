@@ -254,12 +254,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
                         OfficeHelper.ReleaseComReference(ref sheets);
                         OfficeHelper.ReleaseComReference(ref workbook);
 
-                        // показываем Excel
-                        if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
-                            ExcelHelper.SetObjectVisible(appObj, true);
                     }
-                    // Освобождаем COM-ссылку
-                    OfficeHelper.ReleaseComReference(ref appObj);
+                    // показываем Excel
+                    if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
+                    {
+                        ExcelHelper.SetObjectVisible(appObj, true);
+                        // Освобождаем COM-ссылку
+                        OfficeHelper.ReleaseComReference(ref appObj);
+                    }
+                    else
+                    {
+                        hlp.CloseOfficeObj(ref appObj);
+                    }
                 }
             }
             finally

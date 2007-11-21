@@ -448,10 +448,11 @@ namespace Resto.Framework.UI.Common
         /// <param name="openReadOnly">открыть только для чтения</param>
         public override object LoadFile(object appObj, string fileName, bool openReadOnly)
         {
+            object workbooksObj = null;
             try
             {
                 // получаем коллекцию Workbooks
-                object workbooksObj = GetWorkbooks(appObj);
+                workbooksObj = GetWorkbooks(appObj);
                 // Пробуем открыть книгу
                 return ReflectionHelper.CallMethod(workbooksObj, "Open",
                   fileName, Type.Missing, openReadOnly, Type.Missing, Type.Missing, Type.Missing,
@@ -461,6 +462,10 @@ namespace Resto.Framework.UI.Common
             catch (Exception e)
             {
                 throw new RestoException(String.Format("Can not open file '{0}'", fileName), e);
+            }
+            finally
+            {
+                ReleaseComReference(ref workbooksObj);
             }
         }
 
@@ -522,13 +527,18 @@ namespace Resto.Framework.UI.Common
         public override void SaveChanges(object appObj, object docObj, string fileName)
         {
             object document = docObj;
-            if (document == null)
-                document = GetFirstWorkbook(appObj);
-            SetDisplayAlert(appObj, false);
-            InternalSaveChanges(document, fileName);
-            SetDisplayAlert(appObj, true);
-            if (document != null)
-                Marshal.ReleaseComObject(document);
+            try
+            {
+                if (document == null)
+                    document = GetFirstWorkbook(appObj);
+                SetDisplayAlert(appObj, false);
+                InternalSaveChanges(document, fileName);
+                SetDisplayAlert(appObj, true);
+            }
+            finally
+            {
+                ReleaseComReference(ref document);
+            }
         }
 
         /// <summary>
