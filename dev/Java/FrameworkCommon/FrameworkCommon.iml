@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module relativePaths="true" type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="false">
+    <output url="file://$MODULE_DIR$/../Common/build/classes" />
+    <exclude-output />
+    <output-test url="file://$MODULE_DIR$/../Common/build/test.classes" />
+    <content url="file://$MODULE_DIR$/../Common">
+      <sourceFolder url="file://$MODULE_DIR$/../Common/src/main/java" isTestSource="false" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="Others" level="project" />
+    <orderEntryProperties />
+  </component>
+</module>
+
