@@ -9,7 +9,21 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
-    <orderEntry type="library" name="Others" level="project" />
+    <orderEntry type="module-library">
+      <library>
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/../../../ThirdParty/Java/bin/log4j-1.2.14.jar!/" />
+          <root url="jar://$MODULE_DIR$/../../../ThirdParty/Java/bin/junit-3.8.1.jar!/" />
+          <root url="jar://$MODULE_DIR$/../../../ThirdParty/Java/bin/commons-collections-3.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES>
+          <root url="jar://$MODULE_DIR$/../../../ThirdParty/Java/src/log4j-1.2.14.zip!/" />
+          <root url="jar://$MODULE_DIR$/../../../ThirdParty/Java/src/junit-src.jar!/" />
+          <root url="jar://$MODULE_DIR$/../../../ThirdParty/Java/src/commons-collections-3.2-src.zip!/" />
+        </SOURCES>
+      </library>
+    </orderEntry>
     <orderEntryProperties />
   </component>
 </module>
