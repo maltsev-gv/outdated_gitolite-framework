@@ -54,6 +54,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Src\Common\DisposableObject.cs" />
+    <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />
     <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
