@@ -9,10 +9,6 @@ import java.net.InetAddress;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-import resto.framework.core.RestoException;
 
 /**
  * Конфигурация системы.
@@ -44,7 +40,7 @@ public final class RestoConfig
         Properties substitutions = new Properties();
         substitutions.put("localhost", localAddr);
         for (Object key : p.keySet()) {
-            p.put(key, substituteProperties(p.getProperty((String) key), substitutions));
+            p.put(key, PropertiesUtils.substituteProperties(p.getProperty((String) key), substitutions));
         }
         p.putAll(System.getProperties());
         return p;
@@ -132,31 +128,6 @@ public final class RestoConfig
     public static String getExchangeDir()
     {
         return getProperty("resto.exchange", getRestoHome());
-    }
-
-    /**
-     * Заменяет вхождения вида "${prop}" на значения свойств с именем "prop".
-     */
-    public static String substituteProperties(String text, Properties properties)
-    {
-        StringBuffer result = new StringBuffer(text.length());
-        Matcher matcher = Pattern.compile("\\$\\{((\\w|\\.|\\-)+)\\}").matcher(text);
-
-        while (matcher.find()) {
-            String propName = matcher.group(1);
-            String value = properties.getProperty(propName);
-            if (value != null) {
-                matcher.appendReplacement(result, value);
-            } else {
-                throw new RestoException("Undefined property: " + propName + " in " + properties + "\ntext:\n" + text);
-            }
-        }
-
-        //Если не было вхождений - возвращаем исходный текст
-        if (result.length() == 0) return text;
-
-        matcher.appendTail(result);
-        return result.toString();
     }
 
 }
