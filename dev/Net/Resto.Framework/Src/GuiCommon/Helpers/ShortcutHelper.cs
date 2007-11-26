@@ -1,0 +1,174 @@
+using System.Collections.Generic;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+
+namespace Resto.Framework.UI.Common
+{
+    /*public delegate void ShortcutActionDelegate();
+
+    public static class ShortcutHelper
+    {
+        private static readonly Dictionary<UserControl, Dictionary<SimpleButton, List<Keys>>> controlButtonKeysAssoc = new Dictionary<UserControl, Dictionary<SimpleButton, List<Keys>>>();
+        private static readonly Dictionary<UserControl, Dictionary<Keys, ShortcutActionDelegate>> delegateAssocList = new Dictionary<UserControl, Dictionary<Keys, ShortcutActionDelegate>>();
+        private static readonly Dictionary<Keys, string> altKeys = new Dictionary<Keys, string>();
+
+        private static readonly string keysSeparator = "+";
+
+        static ShortcutHelper()
+        {
+            Form mainForm = MainFormInstance.MainForm;
+
+            if(mainForm != null)
+            {
+                mainForm.KeyPreview = true;
+                mainForm.KeyDown += MainForm_KeyDown;
+            }
+            
+            altKeys[Keys.Control] = "Ctrl";
+            altKeys[Keys.Alt] = "Alt";
+            altKeys[Keys.Shift] = "Shift";
+        }
+
+        private static void MainForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            UserControl curControl = TabManager.INSTANCE.GetCurrentControl();
+            if (curControl == null)
+            {
+                return;
+            }
+
+            if (controlButtonKeysAssoc.ContainsKey(curControl))
+            {
+                Dictionary<SimpleButton, List<Keys>> buttonKeysAssoc = controlButtonKeysAssoc[curControl];
+
+                foreach(SimpleButton button in buttonKeysAssoc.Keys)
+                {
+                    List<Keys> keysList = buttonKeysAssoc[button];
+                    if(keysList != null && keysList.Contains(e.KeyData))
+                    {
+                        button.PerformClick();
+                    }
+                }
+            }
+            else if (delegateAssocList.ContainsKey(curControl) &&
+                     delegateAssocList[curControl].ContainsKey(e.KeyData))
+            {
+                delegateAssocList[curControl][e.KeyData].Invoke();
+            }
+
+        }
+
+        public static void SubscribeToShortcut(UserControl ctrl, SimpleButton button, Keys keys)
+        {
+            if(ctrl == null || button == null || keys == Keys.None)
+            {
+                return;
+            }
+
+            if (!controlButtonKeysAssoc.ContainsKey(ctrl))
+            {
+                controlButtonKeysAssoc[ctrl] = new Dictionary<SimpleButton, List<Keys>>();
+            }
+
+            if (!controlButtonKeysAssoc[ctrl].ContainsKey(button) ||
+                controlButtonKeysAssoc[ctrl][button] == null)
+            {
+                controlButtonKeysAssoc[ctrl][button] = new List<Keys>();
+            }
+
+            controlButtonKeysAssoc[ctrl][button].Add(keys);
+
+            button.ToolTip = GetToolTip(ctrl, button);
+        }
+
+        public static void UnSubscribeToShortcut(UserControl ctrl, SimpleButton button)
+        {
+            if (ctrl == null || button == null)
+            {
+                return;
+            }
+
+            if (controlButtonKeysAssoc.ContainsKey(ctrl) && controlButtonKeysAssoc[ctrl].ContainsKey(button))
+            {
+                controlButtonKeysAssoc[ctrl].Remove(button);
+                button.ToolTip = string.Empty;
+            }
+        }
+
+        public static void SubscribeToShortcut(UserControl ctrl, Keys keys, ShortcutActionDelegate dlg)
+        {
+            if (!delegateAssocList.ContainsKey(ctrl))
+            {
+                delegateAssocList[ctrl] = new Dictionary<Keys, ShortcutActionDelegate>();
+            }
+            delegateAssocList[ctrl][keys] = dlg;
+        }
+
+        public static void UnSubscribeToShortcut(UserControl ctrl, Keys keys, ShortcutActionDelegate dlg)
+        {
+            if (delegateAssocList.ContainsKey(ctrl) && delegateAssocList[ctrl].ContainsKey(keys))
+            {
+                delegateAssocList[ctrl].Remove(keys);
+            }
+        }
+
+        private static string KeysToString(Keys keys)
+        {
+            string str = string.Empty;
+
+            foreach (Keys altKey in altKeys.Keys)
+            {
+                if ((keys & altKey) != altKey)
+                {
+                    continue;
+                }
+
+                keys = altKey ^ keys;
+
+                if (str != string.Empty)
+                {
+                    str += keysSeparator;
+                }
+                str += altKeys[altKey];
+            }
+
+            if (str != string.Empty)
+            {
+                str += keysSeparator;
+            }
+            str += keys.ToString();
+
+            return str;
+        }
+
+        private static string GetToolTip(UserControl control, SimpleButton button)
+        {
+            if (!controlButtonKeysAssoc.ContainsKey(control) ||
+                !controlButtonKeysAssoc[control].ContainsKey(button))
+            {
+                return string.Empty;
+            }
+
+            List<Keys> keysList = controlButtonKeysAssoc[control][button];
+
+            if (keysList == null)
+            {
+                return string.Empty;
+            }
+
+            string str = string.Empty;
+
+            foreach (Keys keys in keysList)
+            {
+                if (str != string.Empty)
+                {
+                    str += ", ";
+                }
+                str += KeysToString(keys);
+            }
+
+            return str;
+        }
+
+    }*/
+}
