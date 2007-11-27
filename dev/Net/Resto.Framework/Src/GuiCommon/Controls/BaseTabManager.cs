@@ -224,6 +224,25 @@ namespace Resto.Framework.UI.Common
             DeleteTabWithNoCheck(id);
         }
 
+        public string GetTabIdByControl(UserControl control)
+        {
+            foreach (string id in tabMap.Keys)
+            {
+                if (tabMap[id].UserControl == control)
+                {
+                    return id;
+                }
+            }
+            return null;
+        }
+
+        public void DeleteTab(UserControl control)
+        {
+            string id = GetTabIdByControl(control);
+            if (id != null)
+                DeleteTab(id);
+        }
+
         /// <summary>
         /// Удаляет таб по идентификатору
         /// </summary>
