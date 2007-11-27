@@ -27,6 +27,20 @@ namespace Resto.Framework.Common
             return focusedControl;
         }
 
+        public static Form GetParentForm(Control childControl)
+        {
+            Form form = MainFormInstance.MainForm;
+            for (Control control = childControl; control != null; control = control.Parent)
+            {
+                if (control is Form)
+                {
+                    form = (Form)control;
+                    break;
+                }
+            }
+            return form;
+        }
+
         public delegate void Runnable();
 
         public delegate void ShowErrorFormDelegate(string text, IWin32Window parent);
@@ -181,6 +195,18 @@ namespace Resto.Framework.Common
                     new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.Cancel }, SystemIcons.Question, 1));
         }
 
+        public static void ShowErrorMessage(IWin32Window owner, string text, string caption)
+        {
+            ShowMessageBox(owner, text, caption, new DialogResult[] { DialogResult.OK },
+                SystemIcons.Error, 0, MessageBoxIcon.Error);
+        }
+
+        public static DialogResult ShowWarningMessage(IWin32Window owner, string text)
+        {
+            return ShowMessageBox(owner, text, "Предупреждение", new DialogResult[] { DialogResult.Yes, DialogResult.Cancel },
+                SystemIcons.Warning, 0, MessageBoxIcon.Warning);        
+        }
+
         public static DialogResult IfCloseWithUnsavedData(IWin32Window owner)
         {
             return ShowConfirmationDialog(owner, "Несохраненные изменения будут утеряны. Продолжить?",
@@ -188,10 +214,32 @@ namespace Resto.Framework.Common
         }
         #endregion
 
+        #region Работа с Color
         public static Color ErrorBackColor
         {
             get { return Color.Pink; }
         }
+
+        public static Color MakeDarker(Color color)
+        {
+            double factor = 0.7;
+            int a = Math.Max(0, (int)(color.A * factor));
+            int r = Math.Max(0, (int)(color.R * factor));
+            int g = Math.Max(0, (int)(color.G * factor));
+            int b = Math.Max(0, (int)(color.B * factor));
+            return Color.FromArgb(a, r, g, b);
+        }
+
+        public static Color MakeBrighter(Color color)
+        {
+            double factor = 0.7;
+            int a = Math.Min(255, (int)(color.A / factor));
+            int r = Math.Min(255, (int)(color.R / factor));
+            int g = Math.Min(255, (int)(color.G / factor));
+            int b = Math.Min(255, (int)(color.B / factor));
+            return Color.FromArgb(a, r, g, b);
+        }
+        #endregion
 
         public static bool CheckForClose(UserControl control)
         {
