@@ -1,0 +1,54 @@
+using System.Windows.Forms;
+
+namespace Resto.Framework.UI.Common
+{
+    public abstract class BaseTabPage
+    {
+        protected string tabBaseName = string.Empty;
+
+        public BaseTabPage(string baseTabName)
+        {
+            tabBaseName = baseTabName;
+        }
+
+        /// <summary>
+        /// Контрол для помешения на отдельный tab
+        /// </summary>
+        public abstract UserControl CreateControl();
+
+        /// <summary>
+        /// Имя таба отображаемое на закладке
+        /// </summary>
+        public abstract string GetTabPageName();
+
+        /// <summary>
+        /// Уникальный Id данного контрола, чтобы нельзя было открыть второй раз.
+        /// Если это необходимо то можно, для того чтобы открыть несколько окон одного контрола назначайте им разный Id
+        /// Вызываеться два раза, до вызова GetControl() и после.
+        /// </summary>
+        public abstract string GetTabPageId();
+
+
+        /// <summary>
+        /// Метод используется для пост-загрузки данных, после того как контрол уже был создан и отбразился.
+        /// </summary>
+        public abstract bool LoadData(UserControl control);
+
+        /// <summary>
+        /// Вызывается при выборе таба
+        /// </summary>
+        public virtual void Focused(UserControl control) { }
+
+
+        /// <summary>
+        /// Вызываеться при закрытии таба
+        /// если возврашает true то таб закрываеться если false то не закрываеться
+        /// </summary>
+        public abstract bool Closed(UserControl control);
+
+        public string TabBaseName
+        {
+            get { return tabBaseName; }
+        }
+    }
+}

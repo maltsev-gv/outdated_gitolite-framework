@@ -1,0 +1,563 @@
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
+
+using DevExpress.XtraEditors;
+using DevExpress.XtraTab;
+using DevExpress.XtraTab.ViewInfo;
+
+using Resto.Framework.Common;
+
+namespace Resto.Framework.UI.Common
+{
+    public abstract class BaseTabManager
+    {
+        public event VisibilityUpdated VisibilityUpdatedEvent;
+
+        #region Fields
+        private readonly XtraTabControl tabControl;
+        private readonly ContextMenuStrip contextMenu;
+        private readonly SimpleButton button;
+        private bool updatetingVisibility;
+        private readonly Dictionary<string, RestoTabPage> tabMap = new Dictionary<string, RestoTabPage>();
+        private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
+        private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
+        private readonly Dictionary<string, FocusTabHandler> focusHandlersMap = new Dictionary<string, FocusTabHandler>();
+
+        #endregion
+
+        #region Constructors
+
+        protected BaseTabManager(XtraTabControl tabControl, SimpleButton button)
+        {
+            this.tabControl = tabControl;
+            this.tabControl.CloseButtonClick += tabControl_CloseButtonClick;
+            this.tabControl.MouseMove += tabControl_MouseMove;
+            this.tabControl.MouseLeave += tabControl_MouseLeave;
+            this.tabControl.SelectedPageChanged += tabControl_SelectedPageChanged;
+            this.tabControl.MouseDown += tabControl_MouseDown;
+
+            contextMenu = new ContextMenuStrip();
+            contextMenu.ShowCheckMargin = false;
+            contextMenu.ShowImageMargin = false;
+            this.button = button;
+            this.button.Click += button_Click;
+
+            AfterInit();
+
+            UpdateVisibility();
+        }
+
+        protected virtual void AfterInit()
+        {
+            
+        }
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        /// Список id всех табов
+        /// </summary>
+        public List<string> AllTabIds
+        {
+            get { return new List<string>(tabMap.Keys); }
+        }
+
+        public List<string> AllTabIdsReverse
+        {
+            get
+            {
+                List<string> list = new List<string>(tabMap.Keys);
+                list.Reverse();
+                return list;
+            }
+        }
+
+        #endregion
+
+        #region Methods
+
+        void button_Click(object sender, EventArgs e)
+        {
+            contextMenu.Items.Clear();
+            foreach (KeyValuePair<string, RestoTabPage> pair in tabMap)
+            {
+                ToolStripMenuItem item = new ToolStripMenuItem(pair.Value.Text);
+                item.Tag = pair.Value;
+                item.Click += item_Click;
+                contextMenu.Items.Add(item);
+            }
+            Control btn = sender as Control;
+            if (btn == null)
+                return;
+            contextMenu.Show(button, btn.Left, button.Top + button.Height);
+        }
+
+        void item_Click(object sender, EventArgs e)
+        {
+            if (!(sender is ToolStripMenuItem))
+                return;
+            tabControl.SelectedTabPage = ((ToolStripMenuItem)sender).Tag as XtraTabPage;
+        }
+
+        /// <summary>
+        /// Изменят id таба на новый
+        /// </summary>
+        /// <param name="lastId">Id таба для у которого меняют</param>
+        /// <param name="newId">новый id</param>
+        public void ChangeId(string lastId, string newId)
+        {
+            if (tabMap.ContainsKey(lastId))
+            {
+                tabMap[lastId].Tag = newId;
+                RestoTabPage page = tabMap[lastId];
+                tabMap.Remove(lastId);
+                tabMap.Add(newId, page);
+                UserControl control = controlMap[lastId];
+                controlMap.Remove(lastId);
+                controlMap.Add(newId, control);
+                CloseTabHandler handler = handlersMap[lastId];
+                handlersMap.Remove(lastId);
+                handlersMap.Add(newId, handler);
+                FocusTabHandler focusHandler = focusHandlersMap[lastId];
+                focusHandlersMap.Remove(lastId);
+                focusHandlersMap.Add(newId, focusHandler);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void SelectNexTabPage()
+        {
+            int index = tabControl.SelectedTabPageIndex;
+            tabControl.SelectedTabPageIndex = (index == tabControl.TabPages.Count - 1) ? 0 : index + 1;
+        }
+
+        /// <summary>
+        /// Определяет существует ли таб с таким id
+        /// </summary>
+        public bool ContainsTab(string id)
+        {
+            return tabMap.ContainsKey(id);
+        }
+
+        /// <summary>
+        /// Переходит на таб с заданным id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public bool SelectTabById(string id)
+        {
+            if (tabMap.ContainsKey(id))
+            {
+                tabControl.SelectedTabPage = tabMap[id];
+                return true;
+            }
+            else
+                return false;
+        }
+
+        /// <summary>
+        /// Возвращает экземпляр таба по его идентификатору
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public RestoTabPage GetTabById(string id)
+        {
+            if (tabMap.ContainsKey(id))
+            {
+                return tabMap[id];
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает  контрол текущего таб
+        /// </summary>
+        public UserControl GetCurrentControl()
+        {
+            return tabControl.SelectedTabPage != null ? GetControlById(tabControl.SelectedTabPage.Tag.ToString()) : null;
+        }
+
+        /// <summary>
+        /// Возвращает идентификатор текущего таба
+        /// </summary>
+        /// <returns></returns>
+        public string GetCurrentTabId()
+        {
+            return tabControl.SelectedTabPage != null ? tabControl.SelectedTabPage.Tag.ToString() : null;
+        }
+
+        /// <summary>
+        /// Возвращает контрол по id таба
+        /// </summary>
+        public UserControl GetControlById(string id)
+        {
+            if (controlMap.ContainsKey(id))
+            {
+                return controlMap[id];
+            }
+            else return null;
+        }
+
+        /// <summary>
+        /// Удаляет текущий таб
+        /// </summary>
+        public void DeleteCurrentTab()
+        {
+            string id = tabControl.SelectedTabPage.Tag.ToString();
+            DeleteTab(id);
+        }
+
+        /// <summary>
+        /// Удаляет текущий таб
+        /// </summary>
+        public void DeleteCurrentTabWithNoCheck()
+        {
+            string id = tabControl.SelectedTabPage.Tag.ToString();
+            DeleteTabWithNoCheck(id);
+        }
+
+        /// <summary>
+        /// Удаляет таб по идентификатору
+        /// </summary>
+        /// <param name="id"></param>
+        public bool DeleteTab(string id)
+        {
+            CloseTabHandler handler = handlersMap[id];
+            tabControl.SelectedTabPage = tabMap[id];
+            if (handler == null || handler(controlMap[id]))
+            {
+                DeleteTabWithNoCheck(id);
+                UpdateVisibility();
+                return true;
+            }
+            return false;
+        }
+
+        private void DeleteTabWithNoCheck(string id)
+        {
+            RestoTabPage tabPage = tabMap[id];
+            if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex > 0)
+                tabControl.SelectedTabPageIndex -= 1;
+            tabControl.TabPages.Remove(tabPage);
+            #warning Выяснить какой обработчик нужен для номенклатуры и переделать
+            if (id == "nomenclatureManager")
+            {
+                tabPage.Visible = false;
+                return;
+            }
+            tabMap.Remove(id);
+            controlMap.Remove(id);
+            handlersMap.Remove(id);
+            focusHandlersMap.Remove(id);
+            tabPage.Dispose();
+        }
+
+        public bool DeleteAllTabs()
+        {
+            List<string> tabsReadyToDelete = new List<string>();
+            foreach (string id in AllTabIds)
+            {
+                CloseTabHandler handler = handlersMap[id];
+                if (handler == null || handler(GetControlById(id)))
+                {
+                    tabsReadyToDelete.Add(id);
+                }
+            }
+            if (tabsReadyToDelete.Count != AllTabIds.Count)
+            {
+                return false;
+            }
+
+            foreach (string id in tabsReadyToDelete)
+            {
+                DeleteTabWithNoCheck(id);
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Устанавливает загаловок таба с данным id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="caption"></param>
+        public void SetTabCaption(string id, string caption)
+        {
+            if (tabMap.ContainsKey(id))
+            {
+                tabMap[id].Text = caption;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает загаловок таба с данным id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public string GetTabCaption(string id)
+        {
+            return tabMap.ContainsKey(id) ? tabMap[id].Text : "";
+        }
+
+        /// <summary>
+        /// Устанавливает загаловок текущего таба
+        /// </summary>
+        /// <param name="caption"></param>
+        public void SetCurrentTabCaption(string caption)
+        {
+            if (tabControl.SelectedTabPage == null) return;
+            SetTabCaption(tabControl.SelectedTabPage.Tag.ToString(), caption);
+        }
+
+        protected virtual bool CheckPermissionForPage(string pageId)
+        {
+            return true;
+        }
+
+        private const string NOT_ENONUGTH_PERMISSIONS_CAPTION = "У вас нет прав для просмотра данной информации";
+
+        /// <summary>
+        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// </summary>
+        /// <param name="page"></param>
+        public void AddOrSelectPage(BaseTabPage page)
+        {
+            string id = page.GetTabPageId();
+
+            if (id != null && tabMap.ContainsKey(id))
+            {
+                if (!tabMap[id].Visible)
+                {
+                    tabControl.TabPages.Add(tabMap[id]);
+                    controlMap[id].Focus();
+                }
+                tabControl.SelectedTabPage = tabMap[id];
+                tabControl.SelectedTabPage.Visible = true;
+                return;
+            }
+            if (id != null)
+            {
+                if (!CheckPermissionForPage(id))
+                {
+                    GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, NOT_ENONUGTH_PERMISSIONS_CAPTION, "Ошибка");
+                    return;
+                }
+            }
+            UserControl control = page.CreateControl();
+            if (control == null) return;
+
+            string name = page.GetTabPageName();
+            id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
+
+
+            if (CheckPermissionForPage(id))
+            {
+                AddOrSelectPage(control, name, id, page.Closed, page.Focused);
+            }
+            else
+            {
+                GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, NOT_ENONUGTH_PERMISSIONS_CAPTION, "Ошибка");
+            }
+
+            if (!page.LoadData(control))
+            {
+                DeleteTab(id);
+            }
+            else
+            {
+                GuiUtil.InvokeLater(delegate { UpdateVisibility(); });
+            }
+        }
+
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler)
+        {
+            AddOrSelectPage(userControl, name, id, closeTabHandler, null);
+        }
+
+        /// <summary>
+        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// </summary>
+        /// <param name="userControl"></param>
+        /// <param name="name"></param>
+        /// <param name="id"></param>
+        /// <param name="closeTabHandler"></param>
+        /// <param name="focusTabHandler"></param>
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler)
+        {
+            if (id == null) return;
+            if (tabMap.ContainsKey(id))
+            {
+                tabControl.SelectedTabPage = tabMap[id];
+                tabControl.SelectedTabPage.Visible = true;
+                return;
+            }
+            if (userControl == null) return;
+
+            tabControl.BeginUpdate();
+            RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);
+
+            tabMap.Add(id, tabPage);
+            controlMap.Add(id, userControl);
+            handlersMap.Add(id, closeTabHandler);
+            focusHandlersMap.Add(id, focusTabHandler);
+
+            tabControl.SelectedTabPage = tabPage;
+
+            AfterAddOrSelectPage(userControl);
+
+            tabControl.EndUpdate();
+            tabPage.Focus();
+            userControl.Focus();
+            tabControl.FirstVisiblePageIndex = tabControl.SelectedTabPageIndex;
+
+
+            //TODO : изучить некорректный переход по TAB в CashBook
+            //AddPanelToControl(userControl);
+        }
+
+        protected virtual void AfterAddOrSelectPage(UserControl control)
+        {
+            
+        }
+
+        private void UpdateVisibility()
+        {
+            bool state = tabControl.Visible;
+            updatetingVisibility = true;
+            if (tabControl.TabPages.Count > 0)
+            {
+                tabControl.Visible = true;
+                button.Visible = true;
+                button.BringToFront();
+            }
+            else
+            {
+                if (MainFormInstance.MainForm != null)
+                {
+                    MainFormInstance.MainForm.Focus();
+                }
+                tabControl.Visible = false;
+                button.Visible = false;
+            }
+            updatetingVisibility = false;
+            if (state != tabControl.Visible && VisibilityUpdatedEvent != null)
+                VisibilityUpdatedEvent();
+        }
+        
+        public bool UpdatetingVisibility
+        {
+            get { return updatetingVisibility; }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <returns></returns>
+        public XtraTabPage GetCurrentTabPage()
+        {
+            return tabControl.SelectedTabPage;
+        }
+
+        /// <summary>
+        /// Переходит на таб с указанным Id.
+        /// </summary>
+        /// <param name="id"></param>
+        public void SelectPageById(String id)
+        {
+            if (id == null || id == "") return;
+            if (tabMap.ContainsKey(id))
+            {
+                tabControl.SelectedTabPage = tabMap[id];
+                return;
+            }
+        }
+
+        #endregion
+
+        #region Event Handlers
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void tabControl_SelectedPageChanged(object sender, TabPageChangedEventArgs e)
+        {
+            if (e.Page == null || e.Page == e.PrevPage) return;
+            UserControl control = GetControlById(e.Page.Tag as string);
+            if (control == null) return;
+            SelectedPageChanged(control);
+            if (focusHandlersMap.ContainsKey(e.Page.Tag as string) && focusHandlersMap[e.Page.Tag as string] != null)
+                focusHandlersMap[e.Page.Tag as string](control);
+            control.Focus();
+        }
+
+        protected virtual void SelectedPageChanged(UserControl control)
+        {
+            
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void tabControl_MouseLeave(object sender, EventArgs e)
+        {
+            tabControl.Cursor = Cursors.Default;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void tabControl_MouseMove(object sender, MouseEventArgs e)
+        {
+            XtraTabHitInfo hi = tabControl.CalcHitInfo(e.Location);
+            if (hi.HitTest != XtraTabHitTest.PageHeader || hi.Page == tabControl.SelectedTabPage)
+            {
+                tabControl.Cursor = Cursors.Default;
+            }
+            else
+            {
+                tabControl.Cursor = Cursors.Hand;
+            }
+        }
+
+        /// <summary>
+        /// Используется для закрытия таба по нажатию средней клавиши мыши в заголовке
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void tabControl_MouseDown(object sender, MouseEventArgs e)
+        {
+            XtraTabHitInfo hi = tabControl.CalcHitInfo(e.Location);
+            if (hi.HitTest == XtraTabHitTest.PageHeader && e.Button == MouseButtons.Middle)
+            {
+                DeleteTab((string)hi.Page.Tag);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void tabControl_CloseButtonClick(object sender, EventArgs e)
+        {
+            DeleteCurrentTab();
+        }
+
+        #endregion
+
+    }
+
+}
