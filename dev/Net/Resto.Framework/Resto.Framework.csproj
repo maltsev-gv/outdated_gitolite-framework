@@ -60,6 +60,7 @@
     <Compile Include="Src\Common\CommonReferences.cs" />
     <Compile Include="Src\Common\DisposableObject.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
+    <Compile Include="Src\Common\GuiUtil.cs" />
     <Compile Include="Src\Common\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />

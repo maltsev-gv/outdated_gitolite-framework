@@ -1,0 +1,205 @@
+using System;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using log4net;
+
+namespace Resto.Framework.Common
+{
+    public class GuiUtil
+    {
+        private static readonly ILog LOG = LogFactory.GetLogger(typeof(GuiUtil));
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto, CallingConvention = CallingConvention.Winapi)]
+        internal static extern IntPtr GetFocus();
+
+        public static Control GetFocusedControl()
+        {
+            Control focusedControl = null;
+            // To get hold of the focused control:
+            IntPtr focusedHandle = GetFocus();
+            if (focusedHandle != IntPtr.Zero)
+                // Note that if the focused Control is not a .Net control, then this will return null.
+                focusedControl = Control.FromHandle(focusedHandle);
+            return focusedControl;
+        }
+
+        public delegate void Runnable();
+
+        public delegate void ShowErrorFormDelegate(string text, IWin32Window parent);
+
+        public static ShowErrorFormDelegate ShowErrorForm;
+
+        /// <summary>
+        /// Выполняет runnable в GUI-потоке после всех событий в очереди.
+        /// </summary>
+        /// <param name="runnable"></param>
+        public static void InvokeLater(Runnable runnable)
+        {
+            Form form = MainFormInstance.MainForm;
+            if (form == null || form.Disposing)
+            {
+                runnable();
+            }
+            else
+            {
+                //TODO: придумать способ получше
+                ThreadPool.QueueUserWorkItem(
+                    delegate
+                    {
+                        try
+                        {
+                            form.Invoke(runnable);
+                        }
+                        catch (Exception e)
+                        {
+                            LOG.Error("GuiUtil.ExecLater failed for " + runnable.Target + ":" + runnable.Method, e);
+                        }
+                    });
+            }
+        }
+
+        #region Confirmation dialogs
+        /// <summary>
+        /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
+        /// клавиша Escape работает как нажатие кнопки "Нет"
+        /// </summary>
+        /// <param name="owner"></param>
+        /// <param name="message"></param>
+        /// <param name="caption"></param>
+        /// <returns></returns>
+        public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message, string caption)
+        {
+            return
+                ShowMessageBox(owner, message, caption,
+                               new DialogResult[] { DialogResult.Yes, DialogResult.No }, SystemIcons.Question, 0,
+                               MessageBoxIcon.Question);
+        }
+
+        public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
+                                                  DialogResult[] buttons, Icon icon, int defaultButton,
+                                                  MessageBoxIcon messageBeepSound)
+        {
+            XtraMessageBoxForm form = new XtraMessageBoxForm();
+            form.KeyDown +=
+                delegate(object sender, KeyEventArgs e)
+                {
+                    if (e.KeyCode == Keys.Escape)
+                    {
+                        form.DialogResult = DialogResult.No;
+                        form.Close();
+                    }
+                };
+            return
+                form.ShowMessageBoxDialog(
+                    new XtraMessageBoxArgs(null, owner, text, caption, buttons, icon, defaultButton));
+        }
+
+        public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
+                                                  MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defButton)
+        {
+            DialogResult[] resultButtons = null;
+            switch (buttons)
+            {
+                case MessageBoxButtons.OK:
+                    resultButtons = new DialogResult[] { DialogResult.OK };
+                    break;
+                case MessageBoxButtons.OKCancel:
+                    resultButtons = new DialogResult[] { DialogResult.OK, DialogResult.Cancel };
+                    break;
+                case MessageBoxButtons.YesNo:
+                    resultButtons = new DialogResult[] { DialogResult.Yes, DialogResult.No };
+                    break;
+                case MessageBoxButtons.RetryCancel:
+                    resultButtons = new DialogResult[] { DialogResult.Retry, DialogResult.Cancel };
+                    break;
+                case MessageBoxButtons.YesNoCancel:
+                    resultButtons = new DialogResult[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel };
+                    break;
+                case MessageBoxButtons.AbortRetryIgnore:
+                    resultButtons = new DialogResult[] { DialogResult.Abort, DialogResult.Retry, DialogResult.Ignore };
+                    break;
+            }
+            Icon drawIcon = null;
+            switch (icon)
+            {
+                case MessageBoxIcon.Question: drawIcon = SystemIcons.Question; break;
+                //case MessageBoxIcon.Stop: drawIcon = SystemIcons.Stop; break;
+                case MessageBoxIcon.Warning: drawIcon = SystemIcons.Warning; break;
+                //case MessageBoxIcon.Exclamation: drawIcon = SystemIcons.Exclamation; break;
+                case MessageBoxIcon.Error: drawIcon = SystemIcons.Error; break;
+            }
+            int defButtonIndex;
+            switch (defButton)
+            {
+                case MessageBoxDefaultButton.Button2: defButtonIndex = 1; break;
+                case MessageBoxDefaultButton.Button3: defButtonIndex = 2; break;
+                default: defButtonIndex = 0; break;
+            }
+            return ShowMessageBox(owner, text, caption, resultButtons, drawIcon, defButtonIndex, MessageBoxIcon.None);
+        }
+
+        public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon)
+        {
+            return ShowMessageBox(owner, text, caption, buttons, icon, MessageBoxDefaultButton.Button1);
+        }
+
+        /// <summary>
+        /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения можно менять.
+        /// </summary>
+        /// <param name="owner"></param>
+        /// <param name="message"></param>
+        /// <param name="caption"></param>
+        /// <param name="confirmButtonCaption"></param>
+        /// <returns></returns>
+        public static DialogResult ShowConfirmationDialog(IWin32Window owner, string message, string caption, string confirmButtonCaption)
+        {
+            XtraMessageBoxForm form = new XtraMessageBoxForm();
+            form.KeyDown +=
+                delegate(object sender, KeyEventArgs e)
+                {
+                    if (e.KeyCode == Keys.Escape)
+                    {
+                        form.DialogResult = DialogResult.Cancel;
+                        form.Close();
+                    }
+                };
+            form.ControlAdded += delegate(object sender, ControlEventArgs e)
+            {
+                if (e.Control.Text == Localizer.Active.GetLocalizedString(StringId.XtraMessageBoxYesButtonText))
+                {
+                    e.Control.Text = confirmButtonCaption;
+                }
+                if (e.Control is SimpleButton)
+                    e.Control.Width += 20;
+            };
+            return
+                form.ShowMessageBoxDialog(
+                    new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.Cancel }, SystemIcons.Question, 1));
+        }
+
+        public static DialogResult IfCloseWithUnsavedData(IWin32Window owner)
+        {
+            return ShowConfirmationDialog(owner, "Несохраненные изменения будут утеряны. Продолжить?",
+                                                      "Предупреждение", "Да");
+        }
+        #endregion
+
+        public static Color ErrorBackColor
+        {
+            get { return Color.Pink; }
+        }
+
+        public static bool CheckForClose(UserControl control)
+        {
+            ICheckForClose checkControl = control as ICheckForClose;
+            if (checkControl == null)
+                return true;
+            return checkControl.CheckForClose();
+        }
+
+    }
+}
