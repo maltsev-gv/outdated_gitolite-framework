@@ -10,7 +10,7 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
-    public abstract class BaseTabManager
+    public class BaseTabManager
     {
         public event VisibilityUpdated VisibilityUpdatedEvent;
 
@@ -28,7 +28,7 @@ namespace Resto.Framework.UI.Common
 
         #region Constructors
 
-        protected BaseTabManager(XtraTabControl tabControl, SimpleButton button)
+        public BaseTabManager(XtraTabControl tabControl, SimpleButton button)
         {
             this.tabControl = tabControl;
             this.tabControl.CloseButtonClick += tabControl_CloseButtonClick;
@@ -56,6 +56,11 @@ namespace Resto.Framework.UI.Common
         #endregion
 
         #region Properties
+
+        public Control TabControl
+        {
+            get { return tabControl; }
+        }
 
         /// <summary>
         /// Список id всех табов
