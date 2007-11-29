@@ -433,6 +433,7 @@ namespace Resto.Framework.UI.Common
             focusHandlersMap.Add(id, focusTabHandler);
 
             tabControl.SelectedTabPage = tabPage;
+            ShortcutHelper.SubscribeToShortcut(userControl, Keys.Control | Keys.F4, delegate { DeleteCurrentTab(); });
 
             AfterAddOrSelectPage(userControl);
 
