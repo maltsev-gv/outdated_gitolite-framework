@@ -297,12 +297,12 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
-        private void InitializeComponent()
+        /*private void InitializeComponent()
         {
             this.SuspendLayout();
             this.ResumeLayout(false);
 
-        }
+        }*/
 
     }
 }
