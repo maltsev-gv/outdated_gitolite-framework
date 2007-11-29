@@ -51,6 +51,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
@@ -65,15 +66,18 @@
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\TabManager.cs" />
     <Compile Include="Src\GuiCommon\Controls\TabManagerAbstractFactory.cs">
-          <DependentUpon>TabManager.cs</DependentUpon>
+      <DependentUpon>TabManager.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\BaseTabManager.cs">
-          <DependentUpon>TabManager.cs</DependentUpon>
-    </Compile>   
+      <DependentUpon>TabManager.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\BaseTabPage.cs">
-          <DependentUpon>TabManager.cs</DependentUpon>
+      <DependentUpon>TabManager.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
       <SubType>Form</SubType>
