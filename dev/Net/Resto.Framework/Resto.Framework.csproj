@@ -66,6 +66,9 @@
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />
+    <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -122,6 +125,10 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
+      <DependentUpon>ActiveButton.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.resx">
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
       <SubType>Designer</SubType>

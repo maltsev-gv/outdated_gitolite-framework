@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using Resto.Framework.Common;
+using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
-    /*public delegate void ShortcutActionDelegate();
+    public delegate void ShortcutActionDelegate();
 
     public static class ShortcutHelper
     {
@@ -170,5 +172,5 @@ namespace Resto.Framework.UI.Common
             return str;
         }
 
-    }*/
+    }
 }
