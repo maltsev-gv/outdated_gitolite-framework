@@ -49,6 +49,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.dll</HintPath>
     </Reference>
+    <Reference Include="DevExpress.XtraPrinting.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
+    </Reference>   
     <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
@@ -84,6 +88,12 @@
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.designer.cs">
       <DependentUpon>DropDownListSelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.designer.cs">
+      <DependentUpon>ExcelExportControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\FieldChooser.cs">
       <SubType>UserControl</SubType>
@@ -195,6 +205,10 @@
       <DependentUpon>DropDownListSelector.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.resx">
+      <DependentUpon>ExcelExportControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\FieldChooser.resx">
       <DependentUpon>FieldChooser.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -219,6 +233,9 @@
   <ItemGroup>
     <None Include="Resources\Down.bmp" />
     <None Include="Resources\Up.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\excelIconSmall.bmp" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

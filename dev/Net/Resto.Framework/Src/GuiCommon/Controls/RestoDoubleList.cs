@@ -55,6 +55,7 @@ namespace Resto.Framework.UI.Common
 
         #region Properties
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ICompletionDataModel DataModel
         {
             set
@@ -86,6 +87,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList SelectedItems
         {
             set

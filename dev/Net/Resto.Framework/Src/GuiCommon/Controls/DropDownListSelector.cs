@@ -171,6 +171,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [DefaultValue(null)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList SelectedData
         {
             get
@@ -209,6 +210,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [DefaultValue(null)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList Data
         {
             get
@@ -232,6 +234,7 @@ namespace Resto.Framework.UI.Common
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ToStringHandler ButtonCaptionHandler
         {
             get
@@ -248,6 +251,7 @@ namespace Resto.Framework.UI.Common
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ToStringHandler ListCaptionHandler
         {
             get

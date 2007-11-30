@@ -1,0 +1,210 @@
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
+using DevExpress.XtraPrinting;
+using DevExpress.XtraTreeList;
+using Resto.Framework.Common;
+
+namespace Resto.Framework.UI.Common
+{
+    public delegate void ExcelExportCallback(string filename);
+
+    public delegate void BeforeExport();
+    public delegate void AfterExport();
+
+    public partial class ExcelExportControl : XtraUserControl
+    {
+        private GridControl _grid;
+        private TreeList _list;
+        private readonly PrintingSystem ps = new PrintingSystem();
+        private PrintableComponentLink link;
+        private string _header = "";
+        public event CreateAreaEventHandler Link_CreateDetailArea;
+        public event CreateAreaEventHandler Link_CreateDetailFooterArea;
+        public event CreateAreaEventHandler Link_CreateDetailHeaderArea;
+        public event CreateAreaEventHandler Link_CreateInnerPageFooterArea;
+        public event CreateAreaEventHandler Link_CreateInnerPageHeaderArea;
+        public event CreateAreaEventHandler Link_CreateReportFooterArea;
+        public event CreateAreaEventHandler Link_CreateReportHeaderArea;
+        public event BeforeExport BeforeExport;
+        public event AfterExport AfterExport;
+
+        public ExcelExportControl()
+        {
+            InitializeComponent();
+            Load += ExcelExportControl_Load;
+        }
+
+        void ExcelExportControl_Load(object sender, EventArgs e)
+        {
+            Button.Enabled = true;
+        }
+
+        public string Caption
+        {
+            get { return Button.Text; }
+            set { Button.Text = value; }
+        }
+
+
+        public ExcelExportControl(GridControl grid, string header)
+            : this()
+        {
+            Grid = grid;
+            Header = header;
+        }
+
+        public ExcelExportControl(TreeList list, string header)
+            : this()
+        {
+            List = list;
+            Header = header;
+        }
+
+        #region events
+
+        private void link_CreateReportFooterArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Link_CreateReportFooterArea != null)
+                Link_CreateReportFooterArea(sender, e);
+        }
+
+        private void link_CreateInnerPageHeaderArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Link_CreateInnerPageHeaderArea != null)
+                Link_CreateInnerPageHeaderArea(sender, e);
+        }
+
+        private void link_CreateInnerPageFooterArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Link_CreateInnerPageFooterArea != null)
+                Link_CreateInnerPageFooterArea(sender, e);
+        }
+
+        private void link_CreateDetailHeaderArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Link_CreateDetailHeaderArea != null)
+                Link_CreateDetailHeaderArea(sender, e);
+        }
+
+        private void link_CreateDetailFooterArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Link_CreateDetailFooterArea != null)
+                Link_CreateDetailFooterArea(sender, e);
+        }
+
+        private void link_CreateDetailArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Link_CreateDetailArea != null)
+                Link_CreateDetailArea(sender, e);
+        }
+
+        #endregion
+
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public TreeList List
+        {
+            get { return _list; }
+            set
+            {
+                _list = value;
+                link = new PrintableComponentLink(ps);
+                link.Component = _list;
+                link.CreateReportHeaderArea += link_CreateReportHeaderArea;
+                link.CreateDetailArea += link_CreateDetailArea;
+                link.CreateDetailFooterArea += link_CreateDetailFooterArea;
+                link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
+                link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
+                link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
+                link.CreateReportFooterArea += link_CreateReportFooterArea;
+                link.Margins = new Margins(10, 10, 10, 10);
+                link.Landscape = true;
+            }
+        }
+
+        public GridControl Grid
+        {
+            get { return _grid; }
+            set
+            {
+                _grid = value;
+                link = new PrintableComponentLink(ps);
+                link.Component = Grid;
+                link.CreateReportHeaderArea += link_CreateReportHeaderArea;
+                link.CreateDetailArea += link_CreateDetailArea;
+                link.CreateDetailFooterArea += link_CreateDetailFooterArea;
+                link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
+                link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
+                link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
+                link.CreateReportFooterArea += link_CreateReportFooterArea;
+                link.Margins = new Margins(10, 10, 10, 10);
+                link.Landscape = true;
+            }
+        }
+
+        public string Header
+        {
+            get { return _header; }
+            set { _header = value; }
+        }
+
+        private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
+        {
+            if (Header != "")
+            {
+                e.Graph.StringFormat = new BrickStringFormat(StringAlignment.Near);
+                e.Graph.Font = new Font("Tahoma", 14, FontStyle.Bold);
+                RectangleF rec = new RectangleF(0, 0, e.Graph.ClientPageSize.Width, 30);
+                e.Graph.DrawString(Header, Color.Black, rec, BorderSide.None);
+            }
+            else if (Link_CreateReportHeaderArea != null)
+                Link_CreateReportHeaderArea(sender, e);
+        }
+
+        private void Button_Click(object sender, EventArgs e)
+        {
+            Export();
+        }
+
+        public void Export()
+        {
+            if (BeforeExport != null)
+                BeforeExport();
+
+            link.CreateDocument();
+            string path = Environment.GetEnvironmentVariable("TEMP");
+            path = path != null && path != ""
+                       ? path + GuidGenerator.Next() + ".xls"
+                       : "c:\\" + GuidGenerator.Next() + ".xls";
+            XlsExportOptions options = new XlsExportOptions();
+            options.UseNativeFormat = true;
+            link.PrintingSystem.ExportToXls(@path, options);
+            Process process = new Process();
+            process.StartInfo.FileName = path;
+            try
+            {
+                process.Start();
+            }
+            catch
+            {
+                GuiUtil.ShowMessageBox(this, "Произошла ошибка при попытке открыть файл \"" + path + "\" в Excel.",
+                                       "Ошибка", new DialogResult[] { DialogResult.OK }, null, 0, MessageBoxIcon.None);
+            }
+            if (AfterExport != null)
+                AfterExport();
+        }
+
+        public SimpleButton ExportButton
+        {
+            get { return Button; }
+        }
+    }
+}

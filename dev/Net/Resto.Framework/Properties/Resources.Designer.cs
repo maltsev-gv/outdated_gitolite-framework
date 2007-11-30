@@ -59,15 +59,24 @@ namespace Resto.Framework.Properties {
                 resourceCulture = value;
             }
         }
-        
-        public static System.Drawing.Bitmap Down {
+
+        public static System.Drawing.Bitmap Down
+        {
             get {
                 object obj = ResourceManager.GetObject("Down", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
         
-        public static System.Drawing.Bitmap Up {
+        public static System.Drawing.Bitmap Excel {
+            get {
+                object obj = ResourceManager.GetObject("Excel", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        public static System.Drawing.Bitmap Up
+        {
             get {
                 object obj = ResourceManager.GetObject("Up", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
