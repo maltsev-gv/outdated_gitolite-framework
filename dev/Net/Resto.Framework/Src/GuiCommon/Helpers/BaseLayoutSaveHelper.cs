@@ -131,11 +131,11 @@ namespace Resto.Framework.UI.Common
 
     public class ColumnInfo
     {
-        private int width = 0;
+        private int width;
         private ColumnSortMode sortMode = ColumnSortMode.Default;
         private bool visible = true;
         private string name = "";
-        private int visibleIndex = 0;
+        private int visibleIndex;
         private ColumnSortOrder sortingOrder = ColumnSortOrder.None;
         private int sortingIndex = -1;
         private int groupingIndex = -1;

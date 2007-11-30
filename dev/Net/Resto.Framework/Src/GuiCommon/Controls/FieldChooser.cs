@@ -75,8 +75,9 @@ namespace Resto.Framework.UI.Common
                 {
                     foreach (object column in (o as GridView).Columns)
                     {
-                        savedData[column as GridColumn] =
-                            new SaveColumnData(((GridColumn) column).VisibleIndex, ((GridColumn) column).Visible);
+                        GridColumn clmn = (GridColumn) column;
+                        savedData[clmn] =
+                            new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
                     }
                 }
             }

@@ -11,14 +11,9 @@ namespace Resto.Framework.UI.Common
     public class KeysFilterHelper
     {
         private readonly KeysFilter filter = new KeysFilter();
-        public static KeysFilterHelper INSTANCE;
+        public static KeysFilterHelper INSTANCE = new KeysFilterHelper();
 
         private static readonly ILog LOG = LogFactory.GetLogger(typeof(KeysFilter));
-
-        static KeysFilterHelper()
-        {
-            INSTANCE = new KeysFilterHelper();
-        }
 
         private KeysFilterHelper()
         {

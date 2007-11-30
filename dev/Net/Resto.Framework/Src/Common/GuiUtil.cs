@@ -9,7 +9,7 @@ using log4net;
 
 namespace Resto.Framework.Common
 {
-    public class GuiUtil
+    public static class GuiUtil
     {
         private static readonly ILog LOG = LogFactory.GetLogger(typeof(GuiUtil));
 

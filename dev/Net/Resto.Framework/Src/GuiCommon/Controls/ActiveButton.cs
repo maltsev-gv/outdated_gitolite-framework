@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using System.Drawing;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraTab;
+using Resto.Framework.Common;
 using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
@@ -23,8 +24,8 @@ namespace Resto.Framework.UI.Common
     public class ActiveButton : SimpleButton
     {
         private ActiveButtonType type = ActiveButtonType.RefreshButton;
-        private SubscribedControlWrap[] subscribedControls = null;
-        private UserControl mainControl = null;
+        private SubscribedControlWrap[] subscribedControls;
+        private UserControl mainControl;
 
         private static readonly Dictionary<ActiveButtonType, string> buttonTextByType = new Dictionary<ActiveButtonType, string>();
 
@@ -69,7 +70,7 @@ namespace Resto.Framework.UI.Common
 
         public class SubscribedControlWrap
         {
-            private Control subscribedControl = null;
+            private Control subscribedControl;
 
             public SubscribedControlWrap()
             {
@@ -90,9 +91,9 @@ namespace Resto.Framework.UI.Common
                 {
                     if (!(value is BaseEdit || value is IChangeable))
                     {
-                        throw new Exception(
+                        throw new RestoException(
                             "Добавляемый контрол должен быть унаследован от BaseEdit из DevExpress.XtraEditors, " +
-                            "либо реализовывать интерфейс IChangeable из Resto.UI.Common."
+                            "либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common."
                             );
                     }
                     subscribedControl = value;
@@ -192,7 +193,7 @@ namespace Resto.Framework.UI.Common
 
         private bool UseCustomeText()
         {
-            if(Text == null || Text == string.Empty)
+            if(String.IsNullOrEmpty(Text))
             {
                 return false;
             }

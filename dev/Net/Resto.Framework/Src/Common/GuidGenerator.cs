@@ -2,7 +2,7 @@ using System;
 
 namespace Resto.Framework.Common
 {
-    public class GuidGenerator
+    public static class GuidGenerator
     {
         public static Guid Next()
         {

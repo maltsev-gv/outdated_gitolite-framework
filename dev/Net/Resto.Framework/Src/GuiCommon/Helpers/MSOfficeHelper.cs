@@ -14,7 +14,7 @@ using Resto.Framework.Common;
 /// </summary>
 namespace Resto.Framework.UI.Common
 {
-    public struct OfficeFileExt
+    public static class OfficeFileExt
     {
         public const string ofExcelDocument = ".xls";
     }
@@ -140,7 +140,7 @@ namespace Resto.Framework.UI.Common
 
         public abstract object LoadFile(object appObj, string fileName, bool openReadOnly);
 
-        protected bool isConnected = false;
+        protected bool isConnected;
 
         /// <summary>
         /// Создать объект MS Office по заданному ProgID
@@ -495,7 +495,7 @@ namespace Resto.Framework.UI.Common
             }
             catch (Exception e)
             {
-                throw new Exception(String.Format("Can not save changes in file {0}", fileName), e);
+                throw new RestoException(String.Format("Can not save changes in file {0}", fileName), e);
             }
         }
 

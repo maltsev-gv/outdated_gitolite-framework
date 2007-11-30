@@ -10,7 +10,7 @@ namespace Resto.Framework.Common
     public abstract class DisposableObject : MarshalByRefObject, IDisposable
     {
 
-        private bool disposed = false;
+        private bool disposed;
 
         /// <summary>
         /// Вызывается для детерминированного уничтожения объекта

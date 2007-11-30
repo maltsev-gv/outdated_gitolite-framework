@@ -158,7 +158,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        bool cancelMouseUp = false;
+        bool cancelMouseUp;
 
         void gridView_ColumnWidthChanged(object sender, ColumnEventArgs e)
         {
@@ -205,7 +205,7 @@ namespace Resto.Framework.UI.Common
                 gridView.OptionsCustomization.AllowSort = true;
         }
 
-        bool loadingLayout = false;
+        bool loadingLayout;
 
         void gridView_BeforeLoadLayout(object sender, LayoutAllowEventArgs e)
         {

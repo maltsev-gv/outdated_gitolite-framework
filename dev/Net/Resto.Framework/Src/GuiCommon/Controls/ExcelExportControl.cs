@@ -158,7 +158,7 @@ namespace Resto.Framework.UI.Common
 
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
         {
-            if (Header != "")
+            if (!String.IsNullOrEmpty(Header))
             {
                 e.Graph.StringFormat = new BrickStringFormat(StringAlignment.Near);
                 e.Graph.Font = new Font("Tahoma", 14, FontStyle.Bold);
@@ -181,7 +181,7 @@ namespace Resto.Framework.UI.Common
 
             link.CreateDocument();
             string path = Environment.GetEnvironmentVariable("TEMP");
-            path = path != null && path != ""
+            path = !String.IsNullOrEmpty(path)
                        ? path + GuidGenerator.Next() + ".xls"
                        : "c:\\" + GuidGenerator.Next() + ".xls";
             XlsExportOptions options = new XlsExportOptions();

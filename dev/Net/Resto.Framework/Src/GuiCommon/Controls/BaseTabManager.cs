@@ -501,7 +501,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="id"></param>
         public void SelectPageById(String id)
         {
-            if (id == null || id == "") return;
+            if (String.IsNullOrEmpty(id)) return;
             if (tabMap.ContainsKey(id))
             {
                 tabControl.SelectedTabPage = tabMap[id];

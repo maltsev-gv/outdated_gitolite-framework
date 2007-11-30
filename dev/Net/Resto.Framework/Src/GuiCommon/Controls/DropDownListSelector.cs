@@ -24,8 +24,8 @@ namespace Resto.Framework.UI.Common
     {
         private readonly List<object> _data = new List<object>();
         private readonly List<object> _selectedData = new List<object>();
-        private ToStringHandler _buttonCaptionHandler = null;
-        private ToStringHandler _listCaptionHandler = null;
+        private ToStringHandler _buttonCaptionHandler;
+        private ToStringHandler _listCaptionHandler;
         private readonly ToolStripItem closeMenuItem;
         private readonly ToolStripItem chooseAllMenuItem;
         private readonly ToolStripItem chooseNoneMenuItem;

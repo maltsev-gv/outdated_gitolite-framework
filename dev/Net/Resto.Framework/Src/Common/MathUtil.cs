@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Resto.Framework.Common
 {
-    public class MathUtil
+    public static class MathUtil
     {
         private static readonly char[] hexDigits = "0123456789abcdef".ToCharArray();
 
