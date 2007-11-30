@@ -426,7 +426,7 @@ namespace Resto.Framework.UI.Common
             {
                 //chooser = new FieldChooser(this, changableColumns, visibleOnly, layoutHelper);
                 chooser = new FieldChooser(this, null, true, delegate { });
-                chooser.DefaultLayoutClicked += new EventHandler(chooser_DefaultLayoutClicked);
+                chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
 

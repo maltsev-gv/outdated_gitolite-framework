@@ -16,14 +16,14 @@
 namespace System.Collections.Generic
 {
     [Serializable]
-    public class Set<T> : ICollection<T>, IEnumerable<T>, ICollection, IEnumerable
+    public class Set<T> : ICollection<T>, ICollection
     {
         private struct Dummy
         {
         }
 
-        private static Dummy dummy = new Dummy();
-        private Dictionary<T, Dummy> data;
+        private static readonly Dummy dummy = new Dummy();
+        private readonly Dictionary<T, Dummy> data;
 
         public Set()
         {
@@ -260,7 +260,7 @@ namespace System.Collections.Generic
     {
         private static readonly IList EMPTY_LIST = new List<object>();
 
-        private IList list;
+        private readonly IList list;
 
         public FixedList(IList list)
         {
@@ -284,7 +284,7 @@ namespace System.Collections.Generic
 
         private class Enumerator : IEnumerator<T>
         {
-            private IEnumerator enumerator;
+            private readonly IEnumerator enumerator;
 
             public Enumerator(IEnumerator enumerator)
             {
@@ -293,7 +293,7 @@ namespace System.Collections.Generic
 
             object IEnumerator.Current
             {
-                get { return (T)enumerator.Current; }
+                get { return enumerator.Current; }
             }
 
             public T Current

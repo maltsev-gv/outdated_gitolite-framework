@@ -62,6 +62,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\CommonReferences.cs" />
     <Compile Include="Src\Common\DisposableObject.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
@@ -72,6 +77,13 @@
     <Compile Include="Src\Common\Set.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\Completion\SmartCompletion.cs" />
+    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.designer.cs">
+      <DependentUpon>DropDownListSelector.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\FieldChooser.cs">
       <SubType>UserControl</SubType>
@@ -86,12 +98,25 @@
     <Compile Include="Src\GuiCommon\Controls\GridStateSaver.cs">
       <DependentUpon>RestoGrid.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Controls\IEntityEditForm.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoCompletion.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.designer.cs">
+      <DependentUpon>RestoDoubleList.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit.cs">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.designer.cs">
+      <DependentUpon>SearchTextEdit.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\TabManager.cs" />
     <Compile Include="Src\GuiCommon\Controls\TabManagerAbstractFactory.cs">
@@ -113,6 +138,7 @@
       <SubType>Component</SubType>
       <DependentUpon>TabManager.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
       <SubType>Form</SubType>
@@ -132,6 +158,7 @@
     <Compile Include="Src\GuiCommon\Helpers\ExportParams.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
     </Compile>
@@ -149,13 +176,23 @@
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\ReflectionHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\RegistryHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ScreenshotMaker.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
       <DependentUpon>ActiveButton.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
+      <DependentUpon>DropDownListSelector.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\FieldChooser.resx">
@@ -166,6 +203,10 @@
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.resx">
+      <DependentUpon>RestoDoubleList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid.resx">
       <DependentUpon>RestoGrid.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -174,6 +215,10 @@
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Down.bmp" />
+    <None Include="Resources\Up.bmp" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -1,0 +1,200 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Resto.Framework.Common;
+
+namespace Resto.Framework.UI.Common
+{
+    public delegate void ModelDataChanged();
+
+    public class CompletionDataFilter
+    {
+        public delegate bool FilterFunction(object data);
+
+        private readonly ToStringHandler filterText;
+        private readonly FilterFunction filterFunction;
+        private readonly bool strict;
+
+        public CompletionDataFilter(bool strict, ToStringHandler filterText, FilterFunction filterFunction)
+        {
+            if (filterFunction == null) throw new NullReferenceException("filterFunction == null");
+
+            this.strict = strict;
+            this.filterText = filterText;
+            this.filterFunction = filterFunction;
+        }
+
+        public bool IsIncluded(object obj)
+        {
+            return filterFunction(obj);
+        }
+
+        public string GetFilterText(object data)
+        {
+            return filterText(data);
+        }
+
+        public bool Strict
+        {
+            get { return strict; }
+        }
+    }
+
+    public enum CompletionSortOrder
+    {
+        NONE,
+        ASC,
+        DESC
+    }
+
+    public enum CompletionValueType
+    {
+        NONE,
+        DECIMAL,
+        STRING,
+        INT,
+        DATE,
+        DATETIME
+    }
+
+    public class CompletionColumn
+    {
+        #region Data Members
+
+        private readonly string name;
+        private readonly ToStringHandler handler;
+        private CompletionSortOrder sortOrder = CompletionSortOrder.NONE;
+        private CompletionValueType valueType = CompletionValueType.NONE;
+
+        #endregion
+
+        #region Constructors
+
+        public CompletionColumn(string name, ToStringHandler handler)
+        {
+            if (handler == null)
+                throw new NullReferenceException("handler == null");
+
+            this.name = name;
+            this.handler = handler;
+        }
+
+        public CompletionColumn(
+            string name,
+            ToStringHandler handler,
+            CompletionSortOrder _sortOrder,
+            CompletionValueType _valueType) : this(name, handler)
+        {
+            sortOrder = _sortOrder;
+            valueType = _valueType;
+        }
+
+        #endregion
+
+        #region Methods
+
+        public string GetText(object data)
+        {
+            return handler(data);
+        }
+
+        #endregion
+
+        #region Properties
+
+        public string Name
+        {
+            get { return name; }
+        }
+
+        public CompletionSortOrder SortOrder
+        {
+            get { return sortOrder; }
+            set { sortOrder = value; }
+        }
+
+        public CompletionValueType ValueType
+        {
+            get { return valueType; }
+            set { valueType = value; }
+        }
+
+        #endregion
+    }
+
+    public class CompletionDataSorting
+    {
+        private ToStringHandler column;
+        private CompletionSortOrder sortOrder;
+
+        public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder)
+        {
+            this.column = column;
+            this.sortOrder = sortOrder;
+        }
+
+        public ToStringHandler CompletionColumn
+        {
+            get { return column; }
+            set { column = value; }
+        }
+
+        public CompletionSortOrder SortOrder
+        {
+            get { return sortOrder; }
+            set { sortOrder = value; }
+        }
+    }
+
+    public interface ICompletionDataModel : IDisposable
+    {
+        IList Data { get; }
+
+        ToStringHandler StringHandler { get; set; }
+
+        List<CompletionDataFilter> Filters { get; }
+
+        List<CompletionColumn> Columns { get; }
+
+        IEntityEditFactoryNoGen EditorFactory { get; set; }
+
+        event ModelDataChanged OnDataChanged;
+    }
+
+    public delegate void ValueChanged(object oldValue, object newValue);
+
+    public class RestoCompletionSortingComparer : IComparer
+    {
+        private readonly List<CompletionDataSorting> handlers;
+        private readonly CaseInsensitiveComparer Comparer = new CaseInsensitiveComparer();
+
+        public RestoCompletionSortingComparer(List<CompletionDataSorting> handlers)
+        {
+            this.handlers = handlers;
+        }
+
+        int IComparer.Compare(Object x, Object y)
+        {
+            foreach (CompletionDataSorting handler in handlers)
+            {
+                int result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
+                if (result != 0)
+                {
+                    if (handler.SortOrder == CompletionSortOrder.ASC)
+                    {
+                        return result;
+                    }
+                    else if (handler.SortOrder == CompletionSortOrder.DESC)
+                    {
+                        return -result;
+                    }
+                    else
+                    {
+                        return 0;
+                    }
+                }
+            }
+            return 0;
+        }
+    }
+}

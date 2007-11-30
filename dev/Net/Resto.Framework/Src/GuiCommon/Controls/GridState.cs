@@ -83,7 +83,7 @@ namespace Resto.Framework.UI.Common
             get { return groupedColumns; }
         }*/
 
-        private List<int> expandedGroupedRowsHandles = new List<int>();
+        private readonly List<int> expandedGroupedRowsHandles = new List<int>();
         /// <summary>
         /// ’эндлы раскрытых строк-группировок
         /// </summary>

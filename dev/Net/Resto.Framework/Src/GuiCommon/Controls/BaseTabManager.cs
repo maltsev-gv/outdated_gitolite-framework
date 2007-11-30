@@ -43,9 +43,14 @@ namespace Resto.Framework.UI.Common
             this.button = button;
             this.button.Click += button_Click;
 
-            AfterInit();
+            AfterInitInternal();
 
             UpdateVisibility();
+        }
+
+        private void AfterInitInternal()
+        {
+            AfterInit();
         }
 
         protected virtual void AfterInit()
