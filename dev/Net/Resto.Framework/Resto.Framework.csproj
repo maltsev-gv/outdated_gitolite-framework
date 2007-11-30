@@ -45,6 +45,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.dll</HintPath>
     </Reference>
+    <Reference Include="DevExpress.XtraTreeList.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
@@ -67,6 +71,23 @@
     <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\FieldChooser.cs">
+      <SubType>UserControl</SubType>
+      <DependentUpon>RestoGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\FieldChooser.designer.cs">
+      <DependentUpon>FieldChooser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\GridState.cs">
+      <DependentUpon>RestoGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\GridStateSaver.cs">
+      <DependentUpon>RestoGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoCompletion.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit.cs">
@@ -114,7 +135,15 @@
     <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
+      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
+      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
     </Compile>
@@ -129,8 +158,16 @@
       <DependentUpon>ActiveButton.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\FieldChooser.resx">
+      <DependentUpon>FieldChooser.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.resx">
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid.resx">
+      <DependentUpon>RestoGrid.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
