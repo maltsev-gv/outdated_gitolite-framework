@@ -11,7 +11,7 @@ using System.Runtime.CompilerServices;
 using System.IO;
 using System.Windows.Forms;
 using System.Threading;
-
+using DevExpress.Data;
 using DevExpress.XtraExport;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Export;
@@ -258,6 +258,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     gridExportDummyView.CustomUnboundColumnData += ExportParams.UnboundDataDelegate;
                 if (ExportParams.CellStyleDelegate != null)
                     gridExportDummyView.RowCellStyle += ExportParams.CellStyleDelegate;
+                if (ExportParams.CustomSummaryDelegate != null)
+                    gridExportDummyView.CustomSummaryCalculate += ExportParams.CustomSummaryDelegate;
 
                 if (ExportParams.LayoutSettings != null)
                     gridExportDummy.MainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutGrid.FullLayout);
@@ -294,6 +296,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     gridExportDummyView.CustomUnboundColumnData -= ExportParams.UnboundDataDelegate;
                 if (ExportParams.CellStyleDelegate != null)
                     gridExportDummyView.RowCellStyle -= ExportParams.CellStyleDelegate;
+                if (ExportParams.CustomSummaryDelegate != null)
+                    gridExportDummyView.CustomSummaryCalculate -= ExportParams.CustomSummaryDelegate;
 
                 if (ExportParams.OnProgress != null)
                 {
@@ -506,6 +510,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 GetEventDelegate(view, "customColumnSort") as CustomColumnSortEventHandler,
                 GetEventDelegate(view, "customUnboundColumnData") as CustomColumnDataEventHandler,
                 GetEventDelegate(view, "rowCellStyle") as RowCellStyleEventHandler,
+                GetEventDelegate(view, "customSummaryCalculate") as CustomSummaryEventHandler,
                 columnsTags,
                 parentWnd);
         }
@@ -524,6 +529,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CustomColumnSortEventHandler customSortDelegate,
             CustomColumnDataEventHandler unboundDataDelegate,
             RowCellStyleEventHandler cellStyleDelegate, 
+            CustomSummaryEventHandler customSummaryDelegate,
             Dictionary<string, object> columnsTags,
             IWin32Window parentWnd
             )
@@ -560,6 +566,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 customSortDelegate,
                 unboundDataDelegate,
                 cellStyleDelegate,
+                customSummaryDelegate,
                 columnsTags
             );
             // запускаем нить экспорта с низким приоритетом

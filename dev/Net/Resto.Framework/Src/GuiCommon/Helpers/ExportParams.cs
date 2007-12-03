@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.IO;
+using DevExpress.Data;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using Resto.Framework.Common;
@@ -149,6 +150,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             get { return cellStyleDelegate; }
         }
 
+        private readonly CustomSummaryEventHandler customSummaryDelegate;
+        public CustomSummaryEventHandler CustomSummaryDelegate
+        {
+            get { return customSummaryDelegate; }
+        }
+
         private readonly Dictionary<string, object> columnsTags;
         public Dictionary<string, object> ColumnsTags
         {
@@ -176,6 +183,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="customSortDelegate">Обработчик пользовательской соратировки гриде (для сложных случаев)</param>
         /// <param name="unboundDataDelegate">Обработчик пользовательского получения данных грида (для сложных случаев)</param>
         /// <param name="cellStyleDelegate">Обработчик пользовательского определения стиля ячейки (для сложных случаев)</param>
+        /// <param name="customSummaryDelegate">Обработчик пользовательского вычисления строк-сумм</param>
         /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
         public ExportParams(
             Stream layoutSettings, 
@@ -190,6 +198,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CustomColumnSortEventHandler customSortDelegate, 
             CustomColumnDataEventHandler unboundDataDelegate,
             RowCellStyleEventHandler cellStyleDelegate,
+            CustomSummaryEventHandler customSummaryDelegate,
             Dictionary<string, object> columnsTags)
         {
             this.layoutSettings = layoutSettings;
@@ -205,6 +214,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             this.unboundDataDelegate = unboundDataDelegate;
             this.columnsTags = columnsTags;
             this.cellStyleDelegate = cellStyleDelegate;
+            this.customSummaryDelegate = customSummaryDelegate;
         }
     }
 }

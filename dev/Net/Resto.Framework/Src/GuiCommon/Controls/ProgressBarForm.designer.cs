@@ -64,9 +64,9 @@ namespace Resto.Framework.UI.Common
             this.progress.Location = new System.Drawing.Point(12, 68);
             this.progress.Name = "progress";
             this.progress.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            this.progress.Properties.EndColor = System.Drawing.Color.LawnGreen;
-            this.progress.Properties.ShowTitle = true;
-            this.progress.Properties.StartColor = System.Drawing.Color.LawnGreen;
+            //this.progress.Properties.EndColor = System.Drawing.Color.LawnGreen;
+            this.progress.Properties.ShowTitle = false;
+            //this.progress.Properties.StartColor = System.Drawing.Color.LawnGreen;
             this.progress.Size = new System.Drawing.Size(374, 23);
             this.progress.TabIndex = 3;
             // 

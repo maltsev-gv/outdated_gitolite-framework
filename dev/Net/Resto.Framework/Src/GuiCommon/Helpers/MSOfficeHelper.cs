@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Collections;
@@ -628,6 +630,50 @@ namespace Resto.Framework.UI.Common
             AutofitRangeProp(appObj, sheet, "Rows");
         }
 
+        public static void PerformAutoScale(object appObj, object sheet)
+        {
+            object usedRange = null;
+            object pageSetup = null;
+            try
+            {
+                pageSetup = ReflectionHelper.GetProperty(sheet, "PageSetup");
+                XlPaperSize paperSize = (XlPaperSize)Convert.ToInt32(ReflectionHelper.GetProperty(pageSetup, "PaperSize"));
+                SizeF? inchSize;
+                if ((PageSizeHelper.TryParsePaperSize(paperSize, out inchSize)) && (inchSize != null))
+                {
+                    usedRange = ReflectionHelper.GetProperty(sheet, "UsedRange");
+                    double tableWidth = (double)ReflectionHelper.GetProperty(usedRange, "Width");
+
+                    double fullWidth = (double)ReflectionHelper.CallMethod(appObj, "InchesToPoints", inchSize.Value.Width);
+                    double leftMargin = (double)ReflectionHelper.GetProperty(pageSetup, "LeftMargin");
+                    double rightMargin = (double)ReflectionHelper.GetProperty(pageSetup, "RightMargin");
+                    double printAreaWidth = fullWidth - leftMargin - rightMargin;
+
+                    XlPageOrientation orientation = (tableWidth > printAreaWidth)
+                                                        ? XlPageOrientation.xlLandscape
+                                                        : XlPageOrientation.xlPortrait;
+                    ReflectionHelper.SetProperty(pageSetup, "Orientation", orientation);
+                }
+                object pageShift = ReflectionHelper.CallMethod(appObj, "InchesToPoints", 0.5);
+                ReflectionHelper.SetProperty(pageSetup, "HeaderMargin", 0);
+                ReflectionHelper.SetProperty(pageSetup, "FooterMargin", 0);
+                ReflectionHelper.SetProperty(pageSetup, "TopMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "BottomMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "RightMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "LeftMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "PrintHeadings", false);
+
+                ReflectionHelper.SetProperty(pageSetup, "Zoom", false);
+                ReflectionHelper.SetProperty(pageSetup, "FitToPagesWide", 1);
+                ReflectionHelper.SetProperty(pageSetup, "FitToPagesTall", false);
+            }
+            finally
+            {
+                ReleaseComReference(ref usedRange);
+                ReleaseComReference(ref pageSetup);
+            }
+        }
+
         public static void InsertCaption(object appObj, object sheet, string caption)
         {
             ActivateFirstCell(sheet);
@@ -715,6 +761,159 @@ namespace Resto.Framework.UI.Common
             {
                 ReleaseComReference(ref range);
             }
+        }
+
+        public enum XlPageOrientation
+        {
+            xlLandscape = 2,
+            xlPortrait = 1
+        }
+
+        public enum XlPaperSize
+        {
+            xlPaper10x14 = 0x10,
+            xlPaper11x17 = 0x11,
+            xlPaperA3 = 8,
+            xlPaperA4 = 9,
+            xlPaperA4Small = 10,
+            xlPaperA5 = 11,
+            xlPaperB4 = 12,
+            xlPaperB5 = 13,
+            xlPaperCsheet = 0x18,
+            xlPaperDsheet = 0x19,
+            xlPaperEnvelope10 = 20,
+            xlPaperEnvelope11 = 0x15,
+            xlPaperEnvelope12 = 0x16,
+            xlPaperEnvelope14 = 0x17,
+            xlPaperEnvelope9 = 0x13,
+            xlPaperEnvelopeB4 = 0x21,
+            xlPaperEnvelopeB5 = 0x22,
+            xlPaperEnvelopeB6 = 0x23,
+            xlPaperEnvelopeC3 = 0x1d,
+            xlPaperEnvelopeC4 = 30,
+            xlPaperEnvelopeC5 = 0x1c,
+            xlPaperEnvelopeC6 = 0x1f,
+            xlPaperEnvelopeC65 = 0x20,
+            xlPaperEnvelopeDL = 0x1b,
+            xlPaperEnvelopeItaly = 0x24,
+            xlPaperEnvelopeMonarch = 0x25,
+            xlPaperEnvelopePersonal = 0x26,
+            xlPaperEsheet = 0x1a,
+            xlPaperExecutive = 7,
+            xlPaperFanfoldLegalGerman = 0x29,
+            xlPaperFanfoldStdGerman = 40,
+            xlPaperFanfoldUS = 0x27,
+            xlPaperFolio = 14,
+            xlPaperLedger = 4,
+            xlPaperLegal = 5,
+            xlPaperLetter = 1,
+            xlPaperLetterSmall = 2,
+            xlPaperNote = 0x12,
+            xlPaperQuarto = 15,
+            xlPaperStatement = 6,
+            xlPaperTabloid = 3,
+            xlPaperUser = 0x100
+        }
+
+        internal static class PageSizeHelper
+        {
+            private const double MILLIMETER_TO_INCH_KOEFF = 0.0393700787;
+
+            private static readonly Dictionary<XlPaperSize, SizeF> papperSizeMapping = 
+                new Dictionary<XlPaperSize, SizeF>();
+
+            static PageSizeHelper()
+            {
+                // xlPaper10x14                10 in. x 14 in.
+                // xlPaper11x17                11 in. x 17 in.
+                // xlPaperA3                   A3 (297 mm x 420 mm)
+                // xlPaperA4                   A4 (210 mm x 297 mm)
+                // xlPaperA4Small              A4 Small (210 mm x 297 mm)
+                // xlPaperA5                   A5 (148 mm x 210 mm)
+                // xlPaperB4                   B4 (250 mm x 354 mm)
+                // xlPaperB5                   A5 (148 mm x 210 mm)
+                // xlPaperCsheet               C size sheet
+                // xlPaperDsheet               D size sheet
+                // xlPaperEnvelope10           Envelope #10 (4-1/8 in. x 9-1/2 in.)
+                // xlPaperEnvelope11           Envelope #11 (4-1/2 in. x 10-3/8 in.)
+                // xlPaperEnvelope12           Envelope #12 (4-1/2 in. x 11 in.)
+                // xlPaperEnvelope14           Envelope #14 (5 in. x 11-1/2 in.)
+                // xlPaperEnvelope9            Envelope #9 (3-7/8 in. x 8-7/8 in.)
+                // xlPaperEnvelopeB4           Envelope B4 (250 mm x 353 mm)
+                // xlPaperEnvelopeB5           Envelope B5 (176 mm x 250 mm)
+                // xlPaperEnvelopeB6           Envelope B6 (176 mm x 125 mm)
+                // xlPaperEnvelopeC3           Envelope C3 (324 mm x 458 mm)
+                // xlPaperEnvelopeC4           Envelope C4 (229 mm x 324 mm)
+                // xlPaperEnvelopeC5           Envelope C5 (162 mm x 229 mm)
+                // xlPaperEnvelopeC6           Envelope C6 (114 mm x 162 mm)
+                // xlPaperEnvelopeC65          Envelope C65 (114 mm x 229 mm)
+                // xlPaperEnvelopeDL           Envelope DL (110 mm x 220 mm)
+                // xlPaperEnvelopeItaly        Envelope (110 mm x 230 mm)
+                // xlPaperEnvelopeMonarch      Envelope Monarch (3-7/8 in. x 7-1/2 in.)
+                // xlPaperEnvelopePersonal     Envelope (3-5/8 in. x 6-1/2 in.)
+                // xlPaperEsheet               E size sheet
+                // xlPaperExecutive            Executive (7-1/2 in. x 10-1/2 in.)
+                // xlPaperFanfoldLegalGerman   German Legal Fanfold (8-1/2 in. x 13 in.)
+                // xlPaperFanfoldStdGerman     German Legal Fanfold (8-1/2 in. x 13 in.)
+                // xlPaperFanfoldUS            U.S. Standard Fanfold (14-7/8 in. x 11 in.)
+                // xlPaperFolio                Folio (8-1/2 in. x 13 in.)
+                // xlPaperLedger               Ledger (17 in. x 11 in.)
+                // xlPaperLegal                Legal (8-1/2 in. x 14 in.)
+                // xlPaperLetter               Letter (8-1/2 in. x 11 in.)
+                // xlPaperLetterSmall          Letter Small (8-1/2 in. x 11 in.)
+                // xlPaperNote                 _Note (8-1/2 in. x 11 in.)
+                // xlPaperQuarto               Quarto (215 mm x 275 mm)
+                // xlPaperStatement            Statement (5-1/2 in. x 8-1/2 in.)
+                // xlPaperTabloid              Tabloid (11 in. x 17 in.)
+                // xlPaperUser                 User-defined           
+                papperSizeMapping.Add(XlPaperSize.xlPaper10x14, new SizeF(10, 14));
+                papperSizeMapping.Add(XlPaperSize.xlPaper11x17, new SizeF(11, 17));
+                papperSizeMapping.Add(XlPaperSize.xlPaperA3, new SizeF((float)(297 * MILLIMETER_TO_INCH_KOEFF), (float)(420 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperA4, new SizeF((float)(210 * MILLIMETER_TO_INCH_KOEFF), (float)(297 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperA4Small, new SizeF((float)(210 * MILLIMETER_TO_INCH_KOEFF), (float)(297 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperA5, new SizeF((float)(148 * MILLIMETER_TO_INCH_KOEFF), (float)(210 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperB4, new SizeF((float)(250 * MILLIMETER_TO_INCH_KOEFF), (float)(354 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperB5, new SizeF((float)(148 * MILLIMETER_TO_INCH_KOEFF), (float)(210 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelope10, new SizeF((float)(4 - 1.0/8), (float)(9 - 1.0/2)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelope11, new SizeF((float)(4 - 1.0/2), (float)(10 - 3.0/8)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelope12, new SizeF((float)(4 - 1.0/2), 11));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelope14, new SizeF(5, (float)(11 - 1.0/2)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelope9, new SizeF((float)(3 - 7.0/8), (float)(8 - 7.0/8)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeB4, new SizeF((float)(250 * MILLIMETER_TO_INCH_KOEFF), (float)(353 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeB5, new SizeF((float)(176 * MILLIMETER_TO_INCH_KOEFF), (float)(250 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeB6, new SizeF((float)(176 * MILLIMETER_TO_INCH_KOEFF), (float)(125 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeC3, new SizeF((float)(324 * MILLIMETER_TO_INCH_KOEFF), (float)(458 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeC4, new SizeF((float)(229 * MILLIMETER_TO_INCH_KOEFF), (float)(324 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeC5, new SizeF((float)(162 * MILLIMETER_TO_INCH_KOEFF), (float)(229 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeC6, new SizeF((float)(114 * MILLIMETER_TO_INCH_KOEFF), (float)(162 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeC65, new SizeF((float)(114 * MILLIMETER_TO_INCH_KOEFF), (float)(229 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeDL, new SizeF((float)(110 * MILLIMETER_TO_INCH_KOEFF), (float)(220 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeItaly, new SizeF((float)(110 * MILLIMETER_TO_INCH_KOEFF), (float)(230 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopeMonarch, new SizeF((float)(3 - 7.0/8), (float)(7 - 1.0/2)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperEnvelopePersonal, new SizeF((float)(3 - 5.0/8), (float)(6 - 1.0/2)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperExecutive, new SizeF((float)(7 - 1.0/2), (float)(10 - 1.0/2)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperFanfoldLegalGerman, new SizeF((float)(8 - 1.0/2), 13));
+                papperSizeMapping.Add(XlPaperSize.xlPaperFanfoldStdGerman, new SizeF((float)(8 - 1.0/2), 13));
+                papperSizeMapping.Add(XlPaperSize.xlPaperFanfoldUS, new SizeF((float)(14 - 7.0/8), 11));
+                papperSizeMapping.Add(XlPaperSize.xlPaperFolio, new SizeF((float)(8 - 1.0/2), 13));
+                papperSizeMapping.Add(XlPaperSize.xlPaperLedger, new SizeF(17, 11));
+                papperSizeMapping.Add(XlPaperSize.xlPaperLegal, new SizeF((float)(8 - 1.0/2), 14));
+                papperSizeMapping.Add(XlPaperSize.xlPaperLetter, new SizeF((float)(8 - 1.0/2), 11));
+                papperSizeMapping.Add(XlPaperSize.xlPaperLetterSmall, new SizeF((float)(8 - 1.0/2), 11));
+                papperSizeMapping.Add(XlPaperSize.xlPaperNote, new SizeF((float)(8 - 1.0/2), 11));
+                papperSizeMapping.Add(XlPaperSize.xlPaperQuarto, new SizeF((float)(215 * MILLIMETER_TO_INCH_KOEFF), (float)(275 * MILLIMETER_TO_INCH_KOEFF)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperStatement, new SizeF((float)(5 - 1.0/2), (float)(8 - 1.0/2)));
+                papperSizeMapping.Add(XlPaperSize.xlPaperTabloid, new SizeF(11, 17));
+            }
+           
+            internal static bool TryParsePaperSize(XlPaperSize val, out SizeF? size)
+            {
+                size = null;
+                if (!papperSizeMapping.ContainsKey(val)) return false;
+                size = papperSizeMapping[val];
+                return true;
+            }
+
         }
     }
 

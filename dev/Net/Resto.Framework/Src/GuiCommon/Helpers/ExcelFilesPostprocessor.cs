@@ -182,7 +182,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             #region Подбор размера
             if ((exportParams.Modes & ExportModes.AutoScale) == ExportModes.AutoScale)
             {
-                //TODO дописать автовыбор ориентации страницы 
+                ExcelHelper.PerformAutoScale(appObj, sheet);
             }
             #endregion
 
