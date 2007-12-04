@@ -97,8 +97,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     exportFileName = String.Concat(
                         dirName,
                         fileName,
-                        "_",
-                        DateTime.Now.ToString("dd.MM.yy_HH.mm.ss"),
+                        " ",
+                        DateTime.Now.ToString("dd.MM.yyyy HH.mm.ss"),
                         extension);
                 }
             }

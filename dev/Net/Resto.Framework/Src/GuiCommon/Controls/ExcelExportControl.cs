@@ -186,12 +186,32 @@ namespace Resto.Framework.UI.Common
                 ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
+        private static string NormalizeFileName(string fileName)
+        {
+            foreach (char badChar in Path.GetInvalidFileNameChars())
+            {
+                int ind = fileName.IndexOf(badChar);
+                if (ind >= 0)
+                    fileName = fileName.Replace(badChar, ' ');
+            }
+            return fileName;
+        }
+
         public void Export()
         {
             if (BeforeExport != null)
                 BeforeExport();
 
-            string path = Path.GetTempPath() + GuidGenerator.Next() + ".xls";
+            string fileName;
+            try
+            {
+                fileName = TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()) + ".xls";
+            }
+            catch
+            {
+                fileName = GuidGenerator.Next() + ".xls";
+            }
+            string path = Path.GetTempPath() + NormalizeFileName(fileName);
 
             GridView view;
             if (link.Component is RestoGrid)
