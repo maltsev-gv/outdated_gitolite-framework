@@ -86,11 +86,6 @@ namespace Resto.Framework.UI.Common
                 if (baseView is GridView) gridView = baseView as GridView;
                 else continue;
 
-                gridView.ColumnWidthChanged += ChangeStateHandler;
-                gridView.ColumnChanged += ChangeStateHandler;
-                gridView.DragObjectDrop += gridView_DragObjectDrop;
-                gridView.EndGrouping += ChangeStateHandler;
-                gridView.EndSorting += ChangeStateHandler;
                 if (restore)
                 {
                     try
@@ -103,6 +98,12 @@ namespace Resto.Framework.UI.Common
                             layoutCallback();
                     }
                 }
+                gridView.ColumnWidthChanged += ChangeStateHandler;
+                gridView.ColumnChanged += ChangeStateHandler;
+                gridView.DragObjectDrop += gridView_DragObjectDrop;
+                gridView.EndGrouping += ChangeStateHandler;
+                gridView.EndSorting += ChangeStateHandler;
+                gridView.Layout += ChangeStateHandler;
             }
 
         }

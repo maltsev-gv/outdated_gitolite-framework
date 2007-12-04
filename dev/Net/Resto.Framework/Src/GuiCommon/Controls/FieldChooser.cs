@@ -23,7 +23,7 @@ namespace Resto.Framework.UI.Common
         private readonly ToolStripItem closeMenuItem;
         private readonly ToolStripItem defaultsMenuItem;
         private readonly ToolStripItem bestFitMenuItem;
-        private readonly BaseLayoutSaveHelper lsh;
+        private BaseLayoutSaveHelper lsh;
 
 
         #endregion
@@ -128,6 +128,11 @@ namespace Resto.Framework.UI.Common
         {
             get { return lsh.IgnoreEvent; }
             set { lsh.IgnoreEvent = value; }
+        }
+
+        public void SetLayoutSaveHelper(BaseLayoutSaveHelper helper)
+        {
+            lsh = helper;
         }
 
         #endregion

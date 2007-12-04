@@ -432,28 +432,6 @@ namespace Resto.Framework.UI.Common
 
         public void UpdateSettings()
         {
-            if (useMultyColumnSortHelper)
-            {
-                sortHelper = new MultiColumnSortHelper(this);
-                sortHelper.LayoutRestored();
-            }
-            if (saveLayout)
-            {
-                foreach (object o in ViewCollection)
-                {
-                    GridView view = o as GridView;
-                    if (view == null) continue;
-                    oldLayouts[view] = SaveLayoutToString(view);
-                }
-                //layoutHelper = new LayoutSaveHelper(this, layoutCallBack, restoreLayout);
-                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, layoutCallBack, restoreLayout);
-                if (useFieldChooser)
-                {
-                    chooser = new FieldChooser(this, changableColumns, visibleOnly, layoutHelper);
-                    chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
-                }
-            }
-
             foreach (object o in ViewCollection)
             {
                 GridView view = o as GridView;
@@ -500,7 +478,7 @@ namespace Resto.Framework.UI.Common
                         }
                     }
                 }
-
+                
                 foreach (object column in view.Columns)
                 {
                     if (column is GridColumn)
@@ -519,6 +497,35 @@ namespace Resto.Framework.UI.Common
                                 break;
                         }
                     }
+                }
+            }
+
+            if (useMultyColumnSortHelper)
+            {
+                sortHelper = new MultiColumnSortHelper(this);
+                sortHelper.LayoutRestored();
+            }
+            if (saveLayout)
+            {
+                foreach (object o in ViewCollection)
+                {
+                    GridView view = o as GridView;
+
+                    if (view == null) continue;
+
+                    oldLayouts[view] = SaveLayoutToString(view);
+                }
+
+                if (useFieldChooser)
+                {
+                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
+                    chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
+                }
+
+                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, layoutCallBack, restoreLayout);
+                if (useFieldChooser)
+                {
+                    chooser.SetLayoutSaveHelper(layoutHelper);
                 }
             }
         }
