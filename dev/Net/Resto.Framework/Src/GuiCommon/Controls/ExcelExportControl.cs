@@ -1,14 +1,18 @@
 using System;
+using System.Collections;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
+using System.IO;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraTreeList;
 using Resto.Framework.Common;
+using Resto.Framework.UI.Common.ExcelExport;
 
 namespace Resto.Framework.UI.Common
 {
@@ -172,6 +176,14 @@ namespace Resto.Framework.UI.Common
         private void Button_Click(object sender, EventArgs e)
         {
             Export();
+            //            EForm.Close();
+        }
+
+        private static bool CtrlShiftPressed()
+        {
+            return
+                ((ModifierKeys & Keys.Shift) == Keys.Shift) &&
+                ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
         public void Export()
@@ -179,25 +191,44 @@ namespace Resto.Framework.UI.Common
             if (BeforeExport != null)
                 BeforeExport();
 
-            link.CreateDocument();
-            string path = Environment.GetEnvironmentVariable("TEMP");
-            path = !String.IsNullOrEmpty(path)
-                       ? path + GuidGenerator.Next() + ".xls"
-                       : "c:\\" + GuidGenerator.Next() + ".xls";
-            XlsExportOptions options = new XlsExportOptions();
-            options.UseNativeFormat = true;
-            link.PrintingSystem.ExportToXls(@path, options);
-            Process process = new Process();
-            process.StartInfo.FileName = path;
-            try
+            string path = Path.GetTempPath() + GuidGenerator.Next() + ".xls";
+
+            GridView view;
+            if (link.Component is RestoGrid)
+                view = ((RestoGrid)link.Component).DefaultView as GridView;
+            else
+                view = link.Component as GridView;
+
+            if ((view != null) && (!CtrlShiftPressed()))
             {
-                process.Start();
+                ExcelExportHelper.ExportToExcel(
+                    view,
+                    view.GridControl.DataSource as IList,
+                    path,
+                    Header,
+                    ExportModes.Default,
+                    true,
+                    MainFormInstance.MainForm);
             }
-            catch
+            else
             {
-                GuiUtil.ShowMessageBox(this, "Произошла ошибка при попытке открыть файл \"" + path + "\" в Excel.",
-                                       "Ошибка", new DialogResult[] { DialogResult.OK }, null, 0, MessageBoxIcon.None);
+                link.CreateDocument();
+                XlsExportOptions options = new XlsExportOptions();
+                options.UseNativeFormat = true;
+                link.PrintingSystem.ExportToXls(@path, options);
+                Process process = new Process();
+                process.StartInfo.FileName = path;
+                try
+                {
+                    process.Start();
+                }
+                catch
+                {
+                    GuiUtil.ShowMessageBox(this, "Произошла ошибка при попытке открыть файл \"" + path + "\" в Excel.",
+                                           "Ошибка", new DialogResult[] {DialogResult.OK}, null, 0, MessageBoxIcon.None);
+                }
             }
+
             if (AfterExport != null)
                 AfterExport();
         }

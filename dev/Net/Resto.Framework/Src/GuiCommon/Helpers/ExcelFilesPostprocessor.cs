@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 using System.Threading;
 using DevExpress.XtraGrid.Views.Grid;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
@@ -119,16 +121,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// Открыть файл Excel с помощью ассоциированной программу
         /// </summary>
         /// <param name="fileName">Имя файла</param>
-        internal static void OpenXlsFileWithoutExcel(string fileName)
+        internal static bool OpenXlsFileWithoutExcel(string fileName)
         {
             Process process = new Process();
             process.StartInfo.FileName = fileName;
             try
             {
                 process.Start();
+                return true;
             }
             catch
             {
+                return false;
             }
         }
 
@@ -138,10 +142,23 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="files">Список имен файлов</param>
         internal static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
         {
+            StringBuilder sb = new StringBuilder();
             foreach (string fileName in files)
             {
-                OpenXlsFileWithoutExcel(fileName);
+                 if (!OpenXlsFileWithoutExcel(fileName))
+                 {
+                     if (sb.Length == 0)
+                         sb.AppendLine("Не удалось открыть файл:");
+                     sb.AppendLine("  " + fileName);
+                 }
             }
+            if (sb.Length != 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine("Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов");
+                GuiUtil.ShowErrorMessage(null, sb.ToString(), "Ошибка");
+            }
+                
         }
 
         #endregion

@@ -85,7 +85,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
                 else
                 {
-                    string dirName = Path.GetDirectoryName(value);
+                    string dirName = Path.GetDirectoryName(value) + "\\";
                     if (String.IsNullOrEmpty(dirName))
                         dirName = Path.GetTempPath();
                     string fileName = Path.GetFileNameWithoutExtension(value);
