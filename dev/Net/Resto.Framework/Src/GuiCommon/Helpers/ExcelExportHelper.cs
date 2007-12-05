@@ -290,9 +290,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     catch { }
 
                     if ((curWidth != 0) &&
-                        (bestFitWidth > curWidth) &&
-                        (bestFitWidth < MAX_BESTFIT_WIDTH))
-                        clmn.Width = bestFitWidth;
+                        (bestFitWidth > curWidth))
+                        clmn.Width = Math.Min(bestFitWidth, MAX_BESTFIT_WIDTH);
                 }
                 #endregion
 

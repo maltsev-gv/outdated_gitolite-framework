@@ -211,6 +211,37 @@ namespace Resto.Framework.UI.Common.ExcelExport
             #endregion
         }
 
+        private static void ProcessFile(string fileName, ExcelHelper hlp, object appObj,
+            Dictionary<int, string> masks, bool mergedCellsPresent, int columnsCount,
+            ExportParams exportParams)
+        {
+            // загружаем результат экспорта
+            object workbook = hlp.LoadFile(appObj, fileName, false);
+            object sheets = ReflectionHelper.GetProperty(workbook, "Sheets");
+            object sheet = ReflectionHelper.GetProperty(sheets, "Item", 1);
+
+            // применяем дополнительное форматирование
+            try
+            {
+                OfficeHelper.SetScreenUpdating(appObj, false);
+                ExcelHelper.SetUserControl(appObj, false);
+                // обрабатываем файл
+                ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams);
+                // выравниваем колонки
+                ExcelHelper.ActivateFirstCell(sheet);
+                // сохраняем изменения
+                hlp.SaveChanges(appObj, workbook, fileName);
+                ExcelHelper.SetUserControl(appObj, true);
+                ExcelHelper.SetScreenUpdating(appObj, true);
+            }
+            finally
+            {
+                OfficeHelper.ReleaseComReference(ref sheet);
+                OfficeHelper.ReleaseComReference(ref sheets);
+                OfficeHelper.ReleaseComReference(ref workbook);
+            }
+        }
+
         /// <summary>
         /// Произвести дополнительную обработку экспортированных файлов в соответствии с параметрами
         /// </summary>
@@ -233,60 +264,35 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
+            ExcelHelper hlp = new ExcelHelper(false);
+            object appObj = null;
             try
             {
                 // открываем сгенерированные файлы
-                using (ExcelHelper hlp = new ExcelHelper())
+                appObj = hlp.GetOfficeObject();
+                foreach (string fileName in files)
                 {
-                    object appObj = hlp.GetOfficeObject();
-                    foreach (string fileName in files)
-                    {
-                        // загружаем результат экспорта
-                        object workbook = hlp.LoadFile(appObj, fileName, false);
-                        object sheets = ReflectionHelper.GetProperty(workbook, "Sheets");
-                        object sheet = ReflectionHelper.GetProperty(sheets, "Item", 1);
-
-                        // применяем дополнительное форматирование
-                        try
-                        {
-                            //ExcelHelper.SetObjectVisible(appObj, true);
-
-                            OfficeHelper.SetScreenUpdating(appObj, false);
-                            ExcelHelper.SetUserControl(appObj, false);
-
-                            // обрабатываем файл
-                            ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams);
-                            // выравниваем колонки
-                            ExcelHelper.ActivateFirstCell(sheet);
-                            // сохраняем изменения
-                            hlp.SaveChanges(appObj, workbook, fileName);
-                        }
-                        finally
-                        {
-                            ExcelHelper.SetUserControl(appObj, true);
-                            ExcelHelper.SetScreenUpdating(appObj, true);
-                        }
-
-                        OfficeHelper.ReleaseComReference(ref sheet);
-                        OfficeHelper.ReleaseComReference(ref sheets);
-                        OfficeHelper.ReleaseComReference(ref workbook);
-
-                    }
-                    // показываем Excel
-                    if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
-                    {
-                        ExcelHelper.SetObjectVisible(appObj, true);
-                        // Освобождаем COM-ссылку
-                        OfficeHelper.ReleaseComReference(ref appObj);
-                    }
-                    else
-                    {
-                        hlp.CloseOfficeObj(ref appObj);
-                    }
+                    ProcessFile(fileName, hlp, appObj, masks, mergedCellsPresent, columnsCount, exportParams);
                 }
+                // показываем Excel
+                if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
+                {
+                    ExcelHelper.SetObjectVisible(appObj, true);
+                    // Освобождаем COM-ссылку
+                    OfficeHelper.ReleaseComReference(ref appObj);
+                }
+                else
+                {
+                    hlp.CloseOfficeObj(ref appObj);
+                }
+            }
+            catch (ThreadAbortException)
+            {
+                hlp.CloseOfficeObj(ref appObj);
             }
             finally
             {
+                hlp.Dispose();
                 Thread.CurrentThread.CurrentCulture = oldCulture;
             }
         }
