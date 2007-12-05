@@ -637,6 +637,14 @@ namespace Resto.Framework.UI.Common
             try
             {
                 pageSetup = ReflectionHelper.GetProperty(sheet, "PageSetup");
+                object pageShift = ReflectionHelper.CallMethod(appObj, "InchesToPoints", 0.5);
+                ReflectionHelper.SetProperty(pageSetup, "HeaderMargin", 0);
+                ReflectionHelper.SetProperty(pageSetup, "FooterMargin", 0);
+                ReflectionHelper.SetProperty(pageSetup, "TopMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "BottomMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "RightMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "LeftMargin", pageShift);
+                ReflectionHelper.SetProperty(pageSetup, "PrintHeadings", false);
                 XlPaperSize paperSize = (XlPaperSize)Convert.ToInt32(ReflectionHelper.GetProperty(pageSetup, "PaperSize"));
                 SizeF? inchSize;
                 if ((PageSizeHelper.TryParsePaperSize(paperSize, out inchSize)) && (inchSize != null))
@@ -654,14 +662,6 @@ namespace Resto.Framework.UI.Common
                                                         : XlPageOrientation.xlPortrait;
                     ReflectionHelper.SetProperty(pageSetup, "Orientation", orientation);
                 }
-                object pageShift = ReflectionHelper.CallMethod(appObj, "InchesToPoints", 0.5);
-                ReflectionHelper.SetProperty(pageSetup, "HeaderMargin", 0);
-                ReflectionHelper.SetProperty(pageSetup, "FooterMargin", 0);
-                ReflectionHelper.SetProperty(pageSetup, "TopMargin", pageShift);
-                ReflectionHelper.SetProperty(pageSetup, "BottomMargin", pageShift);
-                ReflectionHelper.SetProperty(pageSetup, "RightMargin", pageShift);
-                ReflectionHelper.SetProperty(pageSetup, "LeftMargin", pageShift);
-                ReflectionHelper.SetProperty(pageSetup, "PrintHeadings", false);
 
                 ReflectionHelper.SetProperty(pageSetup, "Zoom", false);
                 ReflectionHelper.SetProperty(pageSetup, "FitToPagesWide", 1);

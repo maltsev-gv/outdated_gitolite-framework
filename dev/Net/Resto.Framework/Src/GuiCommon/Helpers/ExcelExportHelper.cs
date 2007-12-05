@@ -240,6 +240,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
+        private const int MAX_BESTFIT_WIDTH = 500;
+        private const int EXCEL_FONT_SHIFT_DELTA = 50;
+
         /// <summary>
         /// Метод начала экспорта для вызывающей нити
         /// </summary>
@@ -271,6 +274,27 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
                 
                 gridExportDummy.DataSource = ExportParams.GridData;
+
+
+                #region Отключение авторавнивания колонок грида. Нужно ли это?
+                gridExportDummyView.OptionsView.ColumnAutoWidth = false;
+                foreach (GridColumn clmn in gridExportDummyView.Columns)
+                {
+                    if (!clmn.Visible) continue;
+                    int curWidth = clmn.Width;
+                    int bestFitWidth = curWidth;
+                    try
+                    {
+                        bestFitWidth = clmn.GetBestWidth() + EXCEL_FONT_SHIFT_DELTA;
+                    }
+                    catch { }
+
+                    if ((curWidth != 0) &&
+                        (bestFitWidth > curWidth) &&
+                        (bestFitWidth < MAX_BESTFIT_WIDTH))
+                        clmn.Width = bestFitWidth;
+                }
+                #endregion
 
                 gridExportDummyView.ExpandAllGroups();
                 gridExportDummyView.OptionsSelection.MultiSelect = true;
