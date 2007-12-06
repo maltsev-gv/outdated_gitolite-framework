@@ -252,6 +252,18 @@ namespace Resto.Framework.Xml
             ITypeConverter converter = GetConverter(value.GetType());
             return converter.ObjectToString(value, depth);
         }
+
+        public static bool ContentEquals(object o1, object o2)
+        {
+            if (o1 == o2) return true;
+            if (o1 == null || o2 == null) return false;
+
+            string xml1 = GetXmlText(o1);
+            string xml2 = GetXmlText(o2);
+
+            return xml1 == xml2;
+        }
+
     }
 
 }
