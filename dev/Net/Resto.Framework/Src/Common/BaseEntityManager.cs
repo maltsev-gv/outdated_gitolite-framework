@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using log4net;
+using Resto.Framework.Common;
+using Resto.Framework.Xml;
+
+namespace Resto.Framework.Data
+{
+    public abstract class BaseEntityManager
+    {
+        protected static readonly ILog LOG = LogFactory.GetLogger(typeof(BaseEntityManager));
+        protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
+        protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
+        protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
+
+        protected readonly object updatingLock = new object();
+        protected int entitiesUpdateRevision = -1;
+        protected Guid? serverInstanceId;
+
+
+        #region Common
+        protected virtual void ResetInternal()
+        {
+            entitiesUpdateRevision = -1;
+            serverInstanceId = null;
+        }
+
+        public void Reset()
+        {
+            lock (updatingLock)
+            {
+                entities.Clear();
+                entitiesByType.Clear();
+                ResetInternal();
+            }
+        }
+
+        public int EntitiesUpdateRevision
+        {
+            get { return entitiesUpdateRevision; }
+        }
+
+        public virtual void SaveEntities()
+        {
+            
+        }
+
+        public virtual ParsedEntitiesUpdate LoadEntites()
+        {
+            return null;
+        }
+
+        public virtual ParsedEntitiesUpdate ParseUpdate(EntitiesUpdate update)
+        {
+            return null;
+        }
+        public abstract bool OnDataUpdate(ParsedEntitiesUpdate update);
+        #endregion
+
+        #region Entities
+        public bool Contains(Guid id)
+        {
+            lock (updatingLock)
+            {
+                return entities.ContainsKey(id);
+            }
+        }
+
+        public bool Contains<T>(Guid id) where T : PersistedEntity
+        {
+            lock (updatingLock)
+            {
+                return entities.ContainsKey(id) && entities[id] is T;
+            }
+        }
+
+        public bool Contains(PersistedEntity entity)
+        {
+            lock (updatingLock)
+            {
+                return entities.ContainsKey(entity.Id) && entities[entity.Id] == entity;
+            }
+        }
+
+        public PersistedEntity Get(Guid id)
+        {
+            lock (updatingLock)
+            {
+                if (!entities.ContainsKey(id))
+                {
+                    throw new RestoException("Entity with given id was not found: " + id);
+                }
+                return entities[id];
+            }
+        }
+
+        public T Get<T>(Guid id) where T : PersistedEntity
+        {
+            lock (updatingLock)
+            {
+                return (T)entities[id];
+            }
+        }
+
+        private static Type GetRootType(Type entityType)
+        {
+            Type rootType = entityType;
+            while (rootType != null)
+            {
+                if (rootType.GetCustomAttributes(typeof(RootEntity), false).Length > 0) return rootType;
+                rootType = rootType.BaseType;
+            }
+            throw new RestoException("Class and its superclasses are not annotated with [RootEntity]: " + entityType);
+        }
+
+        protected void Add(PersistedEntity entity)
+        {
+            lock (updatingLock)
+            {
+                if (entities.ContainsKey(entity.Id))
+                {
+                    throw new RestoException("Entity with same id already exists: " + entity.Id);
+                }
+
+                Type type = GetRootType(entity.GetType());
+
+                EntityList<PersistedEntity> list;
+                if (entitiesByType.ContainsKey(type))
+                {
+                    list = entitiesByType[type];
+                }
+                else
+                {
+                    list = new EntityList<PersistedEntity>();
+                    entitiesByType[type] = list;
+                }
+
+                list.Add(entity);
+
+                entities[entity.Id] = entity;
+            }
+        }
+
+        public FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
+        {
+            return GetAll<TEntity>(false);
+        }
+
+        public FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity
+        {
+            return GetAll<TEntity>(true);
+        }
+
+        private FixedList<TEntity> GetAll<TEntity>(bool notDeleted) where TEntity : PersistedEntity
+        {
+            Type entityType = typeof(TEntity);
+            Type type = GetRootType(entityType);
+            if (!entitiesByType.ContainsKey(type)) return FixedList<TEntity>.Empty();
+            EntityList<PersistedEntity> list = entitiesByType[type];
+            List<TEntity> result = new List<TEntity>();
+
+            if (entityType == type)
+            {
+                foreach (PersistedEntity e in list)
+                {
+                    if (!notDeleted || !e.Deleted)
+                    {
+                        result.Add((TEntity)e);
+                    }
+                }
+                return new FixedList<TEntity>(result);
+            }
+
+            foreach (PersistedEntity e in list)
+            {
+                if (e is TEntity)
+                {
+                    if (!notDeleted || !e.Deleted)
+                    {
+                        result.Add((TEntity)e);
+                    }
+                }
+            }
+            return new FixedList<TEntity>(result);
+        }
+
+        public TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity
+        {
+            Type type = typeof(TEntity);
+            if (!entitiesByType.ContainsKey(type)) return null;
+            EntityList<PersistedEntity> list = entitiesByType[type];
+            if (list.Count == 0) return null;
+            IEnumerator<PersistedEntity> enumerator = list.GetEnumerator();
+            enumerator.MoveNext();
+            return (TEntity)enumerator.Current;
+        }
+
+        protected virtual void RemoveInternal(PersistedEntity entity)
+        {
+            
+        }
+        
+        protected void Remove(PersistedEntity entity)
+        {
+            lock (updatingLock)
+            {
+                if (!entities.ContainsKey(entity.Id))
+                {
+                    throw new RestoException("Entity with give id does not exists: " + entity.Id);
+                }
+
+                EntityList<PersistedEntity> list = entitiesByType[GetRootType(entity.GetType())];
+                list.Remove(entity);
+                entities.Remove(entity.Id);
+                RemoveInternal(entity);
+            }
+        }
+
+        public TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity
+        {
+            return XMLConverter.DeepClone(mainEntity);
+        }
+
+        public TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity
+        {
+            if (Contains(entity.Id))
+            {
+                TEntity mainEntity = (TEntity)Get(entity.Id);
+                if (mainEntity == entity)
+                {
+                    throw new RestoException("Merge can be called on copied entities only");
+                }
+                XMLConverter.ShallowCopy(entity, mainEntity);
+                return mainEntity;
+            }
+            else
+            {
+                TEntity mainEntity = XMLConverter.DeepClone(entity);
+                return mainEntity;
+            }
+        }
+        #endregion
+
+        #region Listeners
+        public void AddListener<T>(EntityEventListener<T> listener) where T : PersistedEntity
+        {
+            lock (updatingLock)
+            {
+                Type type = typeof(T);
+                if (!listenersByType.ContainsKey(type))
+                {
+                    listenersByType[type] = new Set<IEntityEventListenersNoGen>();
+                }
+                listenersByType[type].Add(new EntityEventListenersNoGenImpl<T>(listener));
+            }
+        }
+
+        public void RemoveListener<T>(EntityEventListener<T> listener) where T : PersistedEntity
+        {
+            lock (updatingLock)
+            {
+                Type type = typeof(T);
+                if (!listenersByType.ContainsKey(type))
+                {
+                    return;
+                }
+                listenersByType[type].Remove(new EntityEventListenersNoGenImpl<T>(listener));
+            }
+        }
+
+        protected static void CallEntityListeners(Set<IEntityEventListenersNoGen> listeners, PersistedEntity entity, EntityEventType eventType)
+        {
+            foreach (IEntityEventListenersNoGen listener in listeners)
+            {
+                try
+                {
+                    listener.Invoke(entity, eventType);
+                }
+                catch (Exception e)
+                {
+                    LOG.Warn("Exception in listener", e);
+                }
+            }
+        }
+        #endregion
+
+
+    }
+}

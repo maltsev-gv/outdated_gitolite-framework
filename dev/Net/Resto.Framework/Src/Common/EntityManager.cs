@@ -1,0 +1,44 @@
+using Resto.Framework.Common;
+
+namespace Resto.Framework.Data
+{
+    public static class EntityManager
+    {
+        private static BaseEntityManager instance;
+
+        private static EntityManagerAbstractFactory entityManagerFactory;
+        public static EntityManagerAbstractFactory EntityManagerFactory
+        {
+            get
+            {
+                if (entityManagerFactory == null)
+                    throw new RestoException("TabManagerFactory is null");
+                return entityManagerFactory;
+            }
+            set
+            {
+                entityManagerFactory = value;
+            }
+        }
+
+
+        public static void ResetInstance()
+        {
+            instance = EntityManagerFactory.CreateInstance();
+        }
+
+        public static BaseEntityManager INSTANCE
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    ResetInstance();
+                }
+                return instance;
+            }
+        }
+
+    }
+
+}

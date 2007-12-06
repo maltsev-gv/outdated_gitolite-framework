@@ -1,0 +1,257 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Xml;
+using Resto.Framework.Common;
+using Resto.Framework.Data;
+
+namespace Resto.Framework.Xml
+{
+    public class XMLConverter
+    {
+        private static Dictionary<Type, ITypeConverter> converters = new Dictionary<Type, ITypeConverter>();
+        private const string ATTR_TYPE = "cls";
+
+        static XMLConverter()
+        {
+            converters[typeof(int)] = new IntConverter();
+            converters[typeof(bool)] = new BooleanConverter();
+            converters[typeof(bool?)] = new BooleanConverter();
+            converters[typeof(Boolean)] = new BooleanConverter();
+            converters[typeof(Int32)] = new IntConverter();
+            converters[typeof(long)] = new LongConverter();
+            converters[typeof(Int64)] = new LongConverter();
+            converters[typeof(decimal)] = new DecimalConverter();
+            converters[typeof(double)] = new DoubleConverter();
+            converters[typeof(string)] = new StringConverter();
+
+            converters[typeof(DateTime)] = new DateConverter();
+            converters[typeof(Guid)] = new GuidConverter();
+        }
+
+        public static ITypeConverter GetConverter(Type type)
+        {
+            //Разворачиваем Nullable<T> в T, конвертер для них один и тот же
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+            {
+                type = type.GetGenericArguments()[0];
+            }
+
+            if (!converters.ContainsKey(type))
+            {
+                ITypeConverter converter = CreateConverter(type);
+                converters[type] = converter;
+                return converter;
+            }
+            else
+            {
+                return converters[type];
+            }
+        }
+
+        public static string GetXmlText(object value)
+        {
+            StringWriter w = new StringWriter();
+            XmlTextWriter writer = new XmlTextWriter(w);
+            writer.WriteStartDocument();
+            WriteObjectElement("r", value.GetType(), value, writer, true, new WriteContext());
+            writer.WriteEndDocument();
+            return w.ToString();
+        }
+
+        public static void WriteXml<T>(Stream stream, T data, string tagName)
+        {
+            using (XmlTextWriter writer = new XmlTextWriter(stream, Encoding.UTF8))
+            {
+                WriteObjectXml<T>(data, writer, tagName);
+            }
+        }
+
+        public static void WriteObjectElement(string name, Type type, object value, XmlTextWriter writer, bool byValue, WriteContext context)
+        {
+            writer.WriteStartElement(name);
+            WriteObjectElementContent(type, value, writer, byValue, context);
+            writer.WriteEndElement();
+        }
+
+        internal static void WriteObjectElementContent(Type type, object value, XmlTextWriter writer, bool byValue, WriteContext context)
+        {
+            if (value == null)
+            {
+                writer.WriteAttributeString("null", "1");
+                writer.WriteString("");
+            }
+            else
+            {
+                if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+                {
+                    type = type.GetGenericArguments()[0];
+                }
+                Type actualType = value.GetType();
+                if (actualType != type)
+                {
+                    writer.WriteAttributeString(ATTR_TYPE, EntitiesRegistryBase.GetClassName(actualType));
+                }
+                GetConverter(actualType).WriteElementContent(writer, value, byValue, context);
+            }
+        }
+
+        public static void WriteObjectXml<T>(T value, XmlTextWriter writer, string name)
+        {
+            writer.WriteStartDocument();
+            WriteObjectElement(name, typeof(T), value, writer, true, new WriteContext());
+            writer.WriteEndDocument();
+        }
+
+        public static T ParseXml<T>(string text, bool byValue)
+        {
+            return ParseXml<T>(new StringReader(text), byValue);
+        }
+
+        public static T ParseXml<T>(TextReader textReader, bool byValue)
+        {
+            return ParseXml<T>(new XmlTextReader(textReader), byValue);
+        }
+
+        public static T ParseXml<T>(Stream stream, bool byValue)
+        {
+            return ParseXml<T>(new XmlTextReader(stream), byValue);
+        }
+
+        public static T ParseXml<T>(XmlTextReader reader, bool byValue)
+        {
+            return ParseXml<T>(reader, new SimpleEntitiesCache(EntityManager.INSTANCE), byValue);
+        }
+
+        public static T ParseXml<T>(XmlTextReader reader, EntitiesCache context, bool byValue)
+        {
+            return (T)ParseXml(typeof(T), reader, context, byValue);
+        }
+
+        public static object ParseXml(Type type, XmlTextReader reader, EntitiesCache context, bool byValue)
+        {
+            while (reader.Read())
+            {
+                if (reader.NodeType == XmlNodeType.Element)
+                {
+                    return ParseElement(type, reader, context, byValue);
+                }
+            }
+            throw new ConverterException("Root element not found");
+        }
+
+        public static object ParseElement(Type type, XmlTextReader reader, EntitiesCache context, bool byValue)
+        {
+            if ("1".Equals(reader.GetAttribute("null")))
+            {
+                if (!reader.IsEmptyElement)
+                    while (reader.Read())
+                    {
+                        if (reader.NodeType == XmlNodeType.EndElement)
+                        {
+                            break;
+                        }
+                        if (reader.NodeType == XmlNodeType.Element)
+                        {
+                            throw new ConverterException("Null values cannot have child elements");
+                        }
+                    }
+                return null;
+            }
+
+            Type actualType;
+            string typeName = reader.GetAttribute(ATTR_TYPE);
+            if (typeName != null)
+            {
+                actualType = EntitiesRegistryBase.GetType(typeName);
+                if (!type.IsAssignableFrom(actualType))
+                {
+                    throw new ConverterException("Type " + actualType + " is not a subtype of " + type);
+                }
+            }
+            else
+            {
+                actualType = type;
+            }
+            ITypeConverter converter = GetConverter(actualType);
+            return converter.ReadElementContent(reader, byValue, context);
+        }
+
+        public static T DeepClone<T>(T obj)
+        {
+            string xml = GetXmlText(obj);
+            return (T)ParseXml(obj.GetType(), new XmlTextReader(new StringReader(xml)), new UpdateEntitiesCache(EntityManager.INSTANCE), true);
+        }
+
+        public static void ShallowCopy<T>(T from, T to)
+        {
+            if (from.GetType() != to.GetType()) throw new ConverterException("Cannot copy objects of different types: " + from.GetType() + " and " + to.GetType());
+            CompoundConverter converter = (CompoundConverter)GetConverter(from.GetType());
+            converter.ShallowCopy(from, to);
+        }
+
+        private static ITypeConverter CreateConverter(Type type)
+        {
+            if (type.Namespace == null)
+            {
+                throw new RestoException("Please, don't use classes without namespace" + type);
+            }
+
+            if (type.IsPrimitive)
+            {
+                throw new ArgumentException("Converters for primitive classes should be created manually");
+            }
+            else
+                if (type.IsEnum)
+                {
+                    return new EnumConverter(type);
+                }
+                else if (IsEnumClass(type))
+                {
+                    return new EnumClassConverter(type);
+                }
+                else if (CollectionConverter.IsEntityContainer(type))
+                {
+                    return new CollectionConverter(type, true, true);
+                }
+                else if (CollectionConverter.IsCollection(type))
+                {
+                    return new CollectionConverter(type, false, CollectionConverter.IsNullsAllowed(type));
+                }
+                else if (DictionaryConverter.IsDictionary(type))
+                {
+                    return new DictionaryConverter(type);
+                }
+                else if (ByValueConverter.IsEntityContainer(type))
+                {
+                    return new ByValueConverter(type);
+                }
+                else if (!type.Namespace.StartsWith("System"))
+                {
+                    return new CompoundConverter(type);
+                }
+
+            throw new ArgumentException("Cannot create converter for " + type);
+        }
+
+        private static Boolean IsEnumClass(Type type)
+        {
+            return type.GetCustomAttributes(typeof(EnumClass), false).Length > 0;
+        }
+
+        public static string ObjectToString(object value)
+        {
+            return ObjectToString(value, 5);
+        }
+
+        public static string ObjectToString(object value, int depth)
+        {
+            if (value == null) return "null";
+
+            ITypeConverter converter = GetConverter(value.GetType());
+            return converter.ObjectToString(value, depth);
+        }
+    }
+
+}

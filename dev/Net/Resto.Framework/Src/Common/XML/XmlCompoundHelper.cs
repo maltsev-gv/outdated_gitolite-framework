@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+using System.Xml;
+using log4net;
+using Resto.Framework.Common;
+
+namespace Resto.Framework.Xml
+{
+    public class XmlCompoundHelper
+    {
+        private static readonly ILog LOG = LogFactory.GetLogger(typeof(XmlCompoundHelper));
+
+        private readonly string description;
+        private readonly List<string> names = new List<string>();
+        private readonly List<Type> types = new List<Type>();
+        private readonly Dictionary<string, int> nameToIndex = new Dictionary<string, int>();
+        private readonly Set<string> optionalElements = new Set<string>();
+        private readonly Set<string> notNullElements = new Set<string>();
+
+
+        public XmlCompoundHelper(string description)
+        {
+            this.description = description;
+        }
+
+        public void AddElement(string name, Type type)
+        {
+            nameToIndex[name] = names.Count;
+            names.Add(name);
+            types.Add(type);
+        }
+
+        public void AddOptionalElement(string name)
+        {
+            optionalElements.Add(name);
+        }
+
+        public void AddNotNullElement(string name)
+        {
+            notNullElements.Add(name);
+        }
+
+        public int Count
+        {
+            get { return names.Count; }
+        }
+
+        public void Write(XmlTextWriter writer, object[] values, bool byValue, WriteContext context)
+        {
+            if (Count != values.Length)
+            {
+                throw new ConverterException("Illegal count of values: " + Count + " != " + values.Length + ". " + description);
+            }
+
+            for (int i = 0; i < Count; i++)
+            {
+                object value = values[i];
+                Type type = types[i];
+                string name = names[i];
+                if (value != null)
+                {
+                    XMLConverter.WriteObjectElement(name, type, value, writer, false, context);
+                }
+            }
+        }
+
+        public void Read(XmlTextReader reader, EntitiesCache context, object[] values)
+        {
+            bool[] valuesRead = new bool[Count];
+
+            if (reader.IsEmptyElement)
+            {
+                return;
+            }
+
+            while (reader.Read())
+            {
+                switch (reader.NodeType)
+                {
+                    case XmlNodeType.Element:
+                        //parsing field value
+                        string elementName = reader.Name;
+                        if (!nameToIndex.ContainsKey(elementName))
+                        {
+                            throw new ConverterException("Unknown field " + elementName + ". " + description);
+                        }
+                        int index = nameToIndex[reader.Name];
+                        Type type = types[index];
+
+                        object value = XMLConverter.ParseElement(type, reader, context, false);
+                        if (value != null || !notNullElements.Contains(reader.Name))
+                        {
+                            values[index] = value;
+                        }
+                        else if (!optionalElements.Contains(reader.Name))
+                        {
+                            //Should be exception here, but current DB has some incorrect data
+                            LOG.Warn("Null value in not-null field: " + reader.Name + ". " + description);
+                        }
+                        valuesRead[index] = true;
+                        break;
+
+                    case XmlNodeType.EndElement:
+                        return;
+                }
+            }
+            throw new ConverterException("Unexpected end of data. " + description);
+        }
+    }
+
+}

@@ -52,7 +52,7 @@
     <Reference Include="DevExpress.XtraPrinting.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
-    </Reference>   
+    </Reference>
     <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
@@ -71,14 +71,55 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\BaseEntityManager.cs" />
     <Compile Include="Src\Common\CommonReferences.cs" />
+    <Compile Include="Src\Common\DataClasses\Attributes.cs" />
+    <Compile Include="Src\Common\DataClasses\ByValue.cs" />
+    <Compile Include="Src\Common\DataClasses\ByValueList.cs" />
+    <Compile Include="Src\Common\DataClasses\CachedEntity.cs" />
+    <Compile Include="Src\Common\DataClasses\DataUpdate.cs" />
+    <Compile Include="Src\Common\DataClasses\EntitesRegistry.cs" />
+    <Compile Include="Src\Common\DataClasses\EntitiesUpdate.cs" />
+    <Compile Include="Src\Common\DataClasses\EntitiesUpdateItem.cs" />
+    <Compile Include="Src\Common\DataClasses\Entity.cs" />
+    <Compile Include="Src\Common\DataClasses\EntityList.cs" />
+    <Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdate.cs" />
+    <Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdateItem.cs" />
+    <Compile Include="Src\Common\DataClasses\PersistedEntity.cs" />
     <Compile Include="Src\Common\DisposableObject.cs" />
+    <Compile Include="Src\Common\EntityEventListeners.cs" />
+    <Compile Include="Src\Common\EntityManager.cs" />
+    <Compile Include="Src\Common\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\GuiUtil.cs" />
     <Compile Include="Src\Common\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />
+    <Compile Include="Src\Common\XML\AggregateEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\AtomConverter.cs" />
+    <Compile Include="Src\Common\XML\BooleanConverter.cs" />
+    <Compile Include="Src\Common\XML\ByValueConverter.cs" />
+    <Compile Include="Src\Common\XML\CollectionConverter.cs" />
+    <Compile Include="Src\Common\XML\CompoundConverter.cs" />
+    <Compile Include="Src\Common\XML\ConverterException.cs" />
+    <Compile Include="Src\Common\XML\DateConverter.cs" />
+    <Compile Include="Src\Common\XML\DecimalConverter.cs" />
+    <Compile Include="Src\Common\XML\DictionaryConverter.cs" />
+    <Compile Include="Src\Common\XML\DoubleConverter.cs" />
+    <Compile Include="Src\Common\XML\EntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\EnumClassConverter.cs" />
+    <Compile Include="Src\Common\XML\EnumConverter.cs" />
+    <Compile Include="Src\Common\XML\GuidConverter.cs" />
+    <Compile Include="Src\Common\XML\IntConverter.cs" />
+    <Compile Include="Src\Common\XML\ITypeConverter.cs" />
+    <Compile Include="Src\Common\XML\LongConverter.cs" />
+    <Compile Include="Src\Common\XML\SimpleEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\StringConverter.cs" />
+    <Compile Include="Src\Common\XML\UpdateEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\WriteContext.cs" />
+    <Compile Include="Src\Common\XML\XmlCompoundHelper.cs" />
+    <Compile Include="Src\Common\XML\XMLConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>
     </Compile>

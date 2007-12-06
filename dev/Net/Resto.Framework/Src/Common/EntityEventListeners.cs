@@ -1,0 +1,71 @@
+using System;
+
+namespace Resto.Framework.Data
+{
+    public enum EntityEventType
+    {
+        /// <summary>
+        /// Тип события "объект создан".
+        /// </summary>
+        CREATED,
+        /// <summary>
+        /// Тип события "объект изменен".
+        /// </summary>
+        UPDATED,
+        /// <summary>
+        /// Тип события "объект удален".
+        /// </summary>
+        REMOVED
+    }
+
+    /// <summary>
+    /// Вызывается после обновления объектов с сервера
+    /// </summary>
+    public delegate void EntitiesUpdateFinished();
+
+    /// <summary>
+    /// Вызывается при создании, обновлении или удалении объекта.
+    /// </summary>
+    /// <typeparam name="T">Тип объекта</typeparam>
+    /// <param name="entity">Созданный, обновленный, или измененный объект</param>
+    /// <param name="eventType">Тип события</param>
+    public delegate void EntityEventListener<T>(T entity, EntityEventType eventType) where T : PersistedEntity;
+
+    /// <summary>
+    /// Нетипизированная завертка над EntityEventListener (для хранения в Dictionary)
+    /// </summary>
+    public interface IEntityEventListenersNoGen
+    {
+        void Invoke(PersistedEntity entity, EntityEventType eventType);
+    }
+
+    /// <summary>
+    /// Реализация нетипизированной завертки над EntityEventListener
+    /// </summary>
+    public class EntityEventListenersNoGenImpl<T> : IEntityEventListenersNoGen where T : PersistedEntity
+    {
+        private EntityEventListener<T> listener;
+
+        public EntityEventListenersNoGenImpl(EntityEventListener<T> listener)
+        {
+            if (listener == null) throw new NullReferenceException("listener == null");
+            this.listener = listener;
+        }
+
+        public void Invoke(PersistedEntity entity, EntityEventType eventType)
+        {
+            listener((T)entity, eventType);
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is EntityEventListenersNoGenImpl<T> && listener.Equals(((EntityEventListenersNoGenImpl<T>)obj).listener);
+        }
+
+        public override int GetHashCode()
+        {
+            return listener.GetHashCode();
+        }
+    }
+
+}
