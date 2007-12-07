@@ -12,7 +12,7 @@ namespace Resto.Framework.Data
             get
             {
                 if (entityManagerFactory == null)
-                    throw new RestoException("TabManagerFactory is null");
+                    throw new RestoException("EntityManagerFactory is null");
                 return entityManagerFactory;
             }
             set

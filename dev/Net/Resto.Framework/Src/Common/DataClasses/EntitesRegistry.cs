@@ -63,6 +63,17 @@ namespace Resto.Framework.Data
             }
             throw new ArgumentException("Attribute [DataClass] must be defined for " + type);
         }
+
+        public static Type[] Types
+        {
+            get
+            {
+                Type[] types = new Type[classNames.Count];
+                classNames.Keys.CopyTo(types, 0);
+                return types;
+            }
+        }
+
     }
 
 }
