@@ -688,6 +688,7 @@ namespace Resto.Framework.UI.Common
                 ReflectionHelper.CallMethod(entireRow, "Insert");
                 ActivateFirstCell(sheet);
                 firstCell = GetSelection(appObj);
+                ReflectionHelper.SetProperty(firstCell, "NumberFormat", "@");
                 font = ReflectionHelper.GetProperty(firstCell, "Font");
                 ReflectionHelper.SetProperty(font, "Name", "Tahoma");
                 ReflectionHelper.SetProperty(font, "Size", 14);

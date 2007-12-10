@@ -214,8 +214,8 @@ namespace Resto.Framework.UI.Common
             string path = Path.GetTempPath() + NormalizeFileName(fileName);
 
             GridView view;
-            if (link.Component is RestoGrid)
-                view = ((RestoGrid)link.Component).DefaultView as GridView;
+            if ((link.Component is GridControl)||(link.Component.GetType().IsSubclassOf(typeof(GridControl))))
+                view = ((GridControl)link.Component).DefaultView as GridView;
             else
                 view = link.Component as GridView;
 
