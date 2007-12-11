@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 using System.Reflection;
 using System.Windows.Forms;
 using DevExpress.XtraGrid;
@@ -58,6 +59,7 @@ namespace Resto.Framework.UI.Common
             }
 
             grid.FocusedViewChanged += grid_FocusedViewChanged;
+            grid.DataSourceChanged += grid_DataSourceChanged;
             grid.KeyPress += grid_KeyPress;
 
             foreach (BaseView v in grid.Views)
@@ -119,6 +121,10 @@ namespace Resto.Framework.UI.Common
                 {
                     BackColor = GuiUtil.ErrorBackColor;
                 }
+                else
+                {
+                    BackColor = SystemColors.Window;
+                }
             }
             finally
             {
@@ -165,6 +171,11 @@ namespace Resto.Framework.UI.Common
         #region Event Handlers
 
         void grid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
+        {
+            SetFilter();
+        }
+
+        void grid_DataSourceChanged(object sender, EventArgs e)
         {
             SetFilter();
         }
