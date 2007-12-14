@@ -71,6 +71,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\AssemblyHelper.cs" />
     <Compile Include="Src\Common\BaseEntityManager.cs" />
     <Compile Include="Src\Common\CommonReferences.cs" />
     <Compile Include="Src\Common\DataClasses\Attributes.cs" />
@@ -120,6 +121,8 @@
     <Compile Include="Src\Common\XML\WriteContext.cs" />
     <Compile Include="Src\Common\XML\XmlCompoundHelper.cs" />
     <Compile Include="Src\Common\XML\XMLConverter.cs" />
+    <Compile Include="Src\Common\XML\XmlHelper.cs" />
+    <Compile Include="Src\Common\XML\XmlValidator.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>
     </Compile>
