@@ -102,7 +102,7 @@ namespace Resto.Framework.UI.Common
             Control btn = sender as Control;
             if (btn == null)
                 return;
-            contextMenu.Show(button, btn.Left, button.Top + button.Height);
+            contextMenu.Show(button, 0, button.Top + button.Height);
         }
 
         void item_Click(object sender, EventArgs e)
