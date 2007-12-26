@@ -28,7 +28,7 @@ namespace Resto.Framework.Xml
                 throw new ArgumentException("Type is not collection: " + collectionType);
             }
 
-            this.elementType = GetElementType(collectionType);
+            elementType = GetElementType(collectionType);
             this.isByValueList = isByValueList;
             this.allowNulls = allowNulls;
 

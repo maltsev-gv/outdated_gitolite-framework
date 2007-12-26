@@ -2,6 +2,7 @@ using System;
 using log4net;
 using log4net.Appender;
 using log4net.Config;
+using log4net.Core;
 using log4net.Layout;
 
 namespace Resto.Framework.Common
@@ -13,6 +14,8 @@ namespace Resto.Framework.Common
 
         public const string DEFAULT_LOG_PATTERN = @"[%d] %5p [%t] (%M@%F:%L) - %m%n";
         public const string SHORT_LOG_PATTERN = @"[%date{HH:mm:ss,fff}] %5p [%t] [%type{1}:%M] - %m%n";
+
+        public const string DEFAULT_LOG_THRESHOLD = "DEBUG";
 
         public static void Close()
         {
@@ -48,6 +51,39 @@ namespace Resto.Framework.Common
             BasicConfigurator.Configure(fileAppender);
             fileAppender.ActivateOptions();
             consoleAppender.ActivateOptions();          
+        }
+
+        /// <summary>
+        /// Учтановить уровень логгирования для текущего AppDomain
+        /// </summary>
+        /// <param name="logThreshold">Уровень логгирования (регистронечувствительно). Возможные значения  - 
+        /// 'ALL', 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'FATAL', 'OFF'</param>
+        public static void SetLogThreshold(string logThreshold)
+        {
+            switch (logThreshold.Trim().ToUpper())
+            {
+                case "ALL":
+                    LogManager.GetRepository().Threshold = Level.All;
+                    break;
+                case "INFO":
+                    LogManager.GetRepository().Threshold = Level.Info;
+                    break;
+                case "ERROR":
+                    LogManager.GetRepository().Threshold = Level.Error;
+                    break;
+                case "FATAL":
+                    LogManager.GetRepository().Threshold = Level.Fatal;
+                    break;
+                case "DEBUG":
+                    LogManager.GetRepository().Threshold = Level.Debug;
+                    break;
+                case "WARNING":
+                    LogManager.GetRepository().Threshold = Level.Warn;
+                    break;
+                case "OFF":
+                    LogManager.GetRepository().Threshold = Level.Off;
+                    break;
+            }
         }
 
         static LogFactory()

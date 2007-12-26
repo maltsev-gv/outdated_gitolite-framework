@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using System.Xml;
 using Resto.Framework.Common;
@@ -10,7 +11,15 @@ namespace Resto.Framework.Xml
 {
     public class XMLConverter
     {
-        private static Dictionary<Type, ITypeConverter> converters = new Dictionary<Type, ITypeConverter>();
+        private static readonly Dictionary<Type, ITypeConverter> converters = new Dictionary<Type, ITypeConverter>();
+        public static Dictionary<Type, ITypeConverter> Converters
+        {
+            get
+            {
+                return converters;
+            }
+        }
+
         private const string ATTR_TYPE = "cls";
 
         static XMLConverter()
@@ -64,7 +73,7 @@ namespace Resto.Framework.Xml
         {
             using (XmlTextWriter writer = new XmlTextWriter(stream, Encoding.UTF8))
             {
-                WriteObjectXml<T>(data, writer, tagName);
+                WriteObjectXml(data, writer, tagName);
             }
         }
 
@@ -235,7 +244,7 @@ namespace Resto.Framework.Xml
             throw new ArgumentException("Cannot create converter for " + type);
         }
 
-        private static Boolean IsEnumClass(Type type)
+        private static Boolean IsEnumClass(ICustomAttributeProvider type)
         {
             return type.GetCustomAttributes(typeof(EnumClass), false).Length > 0;
         }

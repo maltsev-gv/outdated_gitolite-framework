@@ -5,7 +5,7 @@ namespace Resto.Framework.Xml
 {
     public class SimpleEntitiesCache : EntitiesCache
     {
-        private BaseEntityManager em;
+        private readonly BaseEntityManager em;
 
         public SimpleEntitiesCache(BaseEntityManager em)
         {
