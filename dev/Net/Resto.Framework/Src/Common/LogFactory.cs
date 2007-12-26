@@ -9,6 +9,8 @@ namespace Resto.Framework.Common
 {
     public class LogFactory
     {
+        private static bool configured;
+
         private static ConsoleAppender consoleAppender;
         private static FileAppender fileAppender;
 
@@ -24,33 +26,35 @@ namespace Resto.Framework.Common
             if (fileAppender != null)
                 fileAppender.Close();
             LogManager.ShutdownRepository();
+            configured = false;
         }
 
-        public static void Reconfigure(string logFileName)
+        public static void Configure(string logFileName)
         {
-            Reconfigure(logFileName, DEFAULT_LOG_PATTERN);
+            Configure(logFileName, DEFAULT_LOG_PATTERN);
         }
 
-        public static void Reconfigure(string logFileName, string logPattern)
+        public static void Configure(string logFileName, string logPattern)
         {
-            Reconfigure(logFileName, logPattern, new FileAppender.ExclusiveLock());
+            Configure(logFileName, logPattern, new FileAppender.ExclusiveLock());
         }
 
-        public static void Reconfigure(string logFileName, string logPattern, FileAppender.LockingModelBase lockingModel)
+        public static void Configure(string logFileName, string logPattern, FileAppender.LockingModelBase lockingModel)
         {
             Close();
             PatternLayout layout = new PatternLayout(logPattern);
             consoleAppender = new ConsoleAppender();
             consoleAppender.Layout = layout;
             fileAppender = new FileAppender();
-            fileAppender.File = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + @"\Resto\" + logFileName;
+            fileAppender.File = logFileName;
             fileAppender.Layout = layout;
             if (lockingModel != null)
                 fileAppender.LockingModel = lockingModel;
             BasicConfigurator.Configure(consoleAppender);
             BasicConfigurator.Configure(fileAppender);
             fileAppender.ActivateOptions();
-            consoleAppender.ActivateOptions();          
+            consoleAppender.ActivateOptions();
+            configured = true;
         }
 
         /// <summary>
@@ -85,14 +89,17 @@ namespace Resto.Framework.Common
                     break;
             }
         }
-
-        static LogFactory()
+        
+        public static void InitForBack()
         {
-            Reconfigure("back-log.log");
+            Configure(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + @"\Resto\" +
+                        "back-log.log");
         }
 
         public static ILog GetLogger(Type type)
         {
+            if (!configured)
+                throw new RestoException("Log factory not configured. Use LogFactory.Configure() method first");
             return LogManager.GetLogger(type);
         }
     }
