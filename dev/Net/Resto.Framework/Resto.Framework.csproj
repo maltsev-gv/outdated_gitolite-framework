@@ -92,7 +92,7 @@
     <Compile Include="Src\Common\EntityManager.cs" />
     <Compile Include="Src\Common\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
-    <Compile Include="Src\Common\GuiUtil.cs" />
+    <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />

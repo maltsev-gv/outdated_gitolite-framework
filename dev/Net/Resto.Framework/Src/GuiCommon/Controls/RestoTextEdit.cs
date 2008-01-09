@@ -70,6 +70,7 @@ namespace Resto.Framework.UI.Common
 
         public RestoTextEdit()
         {
+            Properties.Appearance.BackColor = SystemColors.Window;
             Properties.MaxLength = 100;
             TextChanged += RestoTextEdit_TextChanged;
             KeyDown += RestoTextEdit_KeyDown;
@@ -95,12 +96,12 @@ namespace Resto.Framework.UI.Common
                 if (dataType == DataType.Text)
                 {
                     editValue = Text;
-                    BackColor = Color.White;
+                    BackColor = SystemColors.Window;
                 }
                 else
                 {
                     editValue = TextToValue(Text);
-                    BackColor = ValueIsValid ? Color.White : GuiUtil.ErrorBackColor;
+                    BackColor = ValueIsValid ? SystemColors.Window : GuiUtil.ErrorBackColor;
                     if (ValueIsValid)
                     {
                         ShowValue();

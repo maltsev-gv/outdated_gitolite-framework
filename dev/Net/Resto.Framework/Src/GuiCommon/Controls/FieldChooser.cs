@@ -10,7 +10,7 @@ using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
-    public partial class FieldChooser : XtraUserControl
+    public partial class RestoGrid : XtraUserControl
     {
         #region Variables
 
@@ -30,41 +30,41 @@ namespace Resto.Framework.UI.Common
 
         #region Constructors
 
-        public FieldChooser()
+        public RestoGrid()
         {
             InitializeComponent();
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, DefaultLayoutCallback callback)
+        public RestoGrid(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, DefaultLayoutCallback callback)
             : this(grid, changableColumns, visibleOnly, callback, true)
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, DefaultLayoutCallback callback)
+        public RestoGrid(GridControl grid, List<GridColumn> changableColumns, DefaultLayoutCallback callback)
             : this(grid, changableColumns, true, callback, true)
         {
         }
 
-        public FieldChooser(GridControl grid, bool restore)
+        public RestoGrid(GridControl grid, bool restore)
             : this(grid, null, false, null, restore)
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore)
+        public RestoGrid(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore)
             : this(grid, changableColumns, visibleOnly)
         {
             //lsh = new LayoutSaveHelper(grid, layoutcallback, restore);
             lsh = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(grid, layoutcallback, restore);
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, BaseLayoutSaveHelper saveHelper)
+        public RestoGrid(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, BaseLayoutSaveHelper saveHelper)
             : this(grid, changableColumns, visibleOnly)
         {
             lsh = saveHelper;
         }
 
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly)
+        public RestoGrid(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly)
             : this()
         {
             savedGrid = grid;
