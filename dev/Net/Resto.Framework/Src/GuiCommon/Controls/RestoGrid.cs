@@ -19,10 +19,6 @@ namespace Resto.Framework.UI.Common
 
     public partial class RestoGrid : GridControl
     {
-        #region Nested type: POSITION
-
-        #endregion
-
         private static readonly Font EMPTY_GRID_FONT = new Font("Verdana", 30);
         private List<GridColumn> changableColumns = null;
 
@@ -144,6 +140,12 @@ namespace Resto.Framework.UI.Common
         public FieldChooser Chooser
         {
             get { return chooser; }
+        }
+
+        public GetActualObjectDelegate OnGetActualObject
+        {
+            get { return stateSaver.OnGetActualObject; }
+            set { stateSaver.OnGetActualObject = value; }
         }
 
         public event GoToNextCell OnGoToNextCell;
@@ -478,7 +480,7 @@ namespace Resto.Framework.UI.Common
                         }
                     }
                 }
-                
+
                 foreach (object column in view.Columns)
                 {
                     if (column is GridColumn)
@@ -530,7 +532,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        void chooser_DefaultLayoutClicked(object sender, EventArgs e)
+        private void chooser_DefaultLayoutClicked(object sender, EventArgs e)
         {
             GridView view = MainView as GridView;
             if (view == null || !oldLayouts.ContainsKey(view))
@@ -592,10 +594,13 @@ namespace Resto.Framework.UI.Common
             ((IRestoCompletion) sender).QueryCloseUp -= CompletionCloseCancel;
         }
 
+        /// <summary>
+        /// ƒобавл€ет сортировку по идентификацонным колонкам
+        /// </summary>
         private void AdditionalSort()
         {
             CheckInitilization();
-            
+
             if (idColumns == null)
                 return;
 
@@ -617,13 +622,52 @@ namespace Resto.Framework.UI.Common
             AdditionalSort();
         }
 
-        public GetActualObjectDelegate OnGetActualObject
+        /// <summary>
+        /// ћетод, провер€ющий, что все значени€ в колонке == 0
+        /// Ќечисловые данные игнорируютс€
+        /// </summary>
+        /// <param name="column">колонка дл€ проверки</param>
+        /// <returns></returns>
+        public bool IsAllCellsEqZero(GridColumn column)
         {
-            get { return stateSaver.OnGetActualObject; }
-            set { stateSaver.OnGetActualObject = value; }
+            GridView view = MainView as GridView;
+            if (view != null)
+            {
+                for (int i = 0; i < view.DataRowCount; i++)
+                {
+                    double val;
+                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                    {
+                        if (val != 0)
+                            return false;
+                    }
+                }
+            }
+            return true;
         }
-           
 
+        /// <summary>
+        /// ћетод наход€щий первую строку в гриде, содержащую 0
+        /// </summary>
+        /// <param name="column">колонка дл€ проверки</param>
+        /// <returns></returns>
+        public int GetFirstZeroRow(GridColumn column)
+        {
+            GridView view = MainView as GridView;
+            if (view != null)
+            {
+                for (int i = 0; i < view.DataRowCount; i++)
+                {
+                    double val;
+                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                    {
+                        if (val == 0)
+                            return view.GetRowHandle(i);
+                    }
+                }
+            }
+            return -1;
+        }
     }
 
     public class GoToNextCellArgs : EventArgs
