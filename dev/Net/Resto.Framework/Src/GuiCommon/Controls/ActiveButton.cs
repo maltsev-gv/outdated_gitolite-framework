@@ -20,7 +20,10 @@ namespace Resto.Framework.UI.Common
     {
         event EventHandler Changed;
     }
-
+    
+    /// <summary>
+    ///  нопка подписывающа€с€ на изменени€ значений контролов и измен€юща€ свой вид.
+    /// </summary>
     public class ActiveButton : SimpleButton
     {
         private ActiveButtonType type = ActiveButtonType.RefreshButton;

@@ -276,12 +276,6 @@ namespace Resto.Framework.UI.Common
             if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex > 0)
                 tabControl.SelectedTabPageIndex -= 1;
             tabControl.TabPages.Remove(tabPage);
-            #warning Выяснить какой обработчик нужен для номенклатуры и переделать
-            if (id == "nomenclatureManager")
-            {
-                tabPage.Visible = false;
-                return;
-            }
             tabMap.Remove(id);
             controlMap.Remove(id);
             handlersMap.Remove(id);
