@@ -24,18 +24,13 @@ namespace Resto.Framework.UI.Common
     {
         private readonly List<object> _data = new List<object>();
         private readonly List<object> _selectedData = new List<object>();
-        private ToStringHandler _buttonCaptionHandler;
-        private ToStringHandler _listCaptionHandler;
-        private readonly ToolStripItem closeMenuItem;
         private readonly ToolStripItem chooseAllMenuItem;
         private readonly ToolStripItem chooseNoneMenuItem;
-        private string visibleCaption = "";
+        private readonly ToolStripItem closeMenuItem;
+        private ToStringHandler _buttonCaptionHandler;
+        private ToStringHandler _listCaptionHandler;
         private string caption = "";
-
-        public event SelectionChanged OnSelectionChanged;
-        public event Closed OnClosed;
-        public event Closing OnClosing;
-        public event EventHandler Changed;
+        private string visibleCaption = "";
 
         /// <summary> 
         /// Required designer variable.
@@ -48,7 +43,9 @@ namespace Resto.Framework.UI.Common
             _buttonCaptionHandler = delegate(object o) { return o.ToString(); };
             _listCaptionHandler = delegate(object o) { return o.ToString(); };
 
-            closeMenuItem = new ToolStripMenuItem("Закрыть", null, delegate { Menu.Close(ToolStripDropDownCloseReason.CloseCalled); });
+            closeMenuItem =
+                new ToolStripMenuItem("Закрыть", null,
+                                      delegate { Menu.Close(ToolStripDropDownCloseReason.CloseCalled); });
             chooseAllMenuItem = new ToolStripMenuItem("Выбрать все", null);
             chooseNoneMenuItem = new ToolStripMenuItem("Очистить все", null);
 
@@ -61,6 +58,104 @@ namespace Resto.Framework.UI.Common
             Menu.Opened += Menu_Opened;
             Menu.Closing += Menu_Closing;
         }
+
+        public DropDownListSelector(IList data)
+            : this()
+        {
+            // TODO: Add any initialization after the InitForm call
+            Data.Add(data);
+            FillList();
+        }
+
+        public string Caption
+        {
+            get { return caption; }
+            set
+            {
+                Button.Text = value;
+                caption = value;
+            }
+        }
+
+        [DefaultValue(null)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public IList SelectedData
+        {
+            get { return _selectedData; }
+            set
+            {
+                _selectedData.Clear();
+                if (value != null)
+                {
+                    foreach (object o in value)
+                    {
+                        _selectedData.Add(o);
+                    }
+                    FillList();
+                    if (OnSelectionChanged != null)
+                    {
+                        OnSelectionChanged();
+                    }
+                }
+            }
+        }
+
+        [DefaultValue(null)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public IList Data
+        {
+            get { return _data; }
+            set
+            {
+                _data.Clear();
+                if (value != null)
+                {
+                    foreach (object o in value)
+                    {
+                        _data.Add(o);
+                    }
+                    FillList();
+                }
+            }
+        }
+
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public ToStringHandler ButtonCaptionHandler
+        {
+            get { return _buttonCaptionHandler; }
+            set
+            {
+                _buttonCaptionHandler = value;
+                FillList();
+            }
+        }
+
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public ToStringHandler ListCaptionHandler
+        {
+            get { return _listCaptionHandler; }
+            set
+            {
+                _listCaptionHandler = value;
+                FillList();
+            }
+        }
+
+        #region IChangeable Members
+
+        public event EventHandler Changed;
+
+        #endregion
+
+        public event SelectionChanged OnSelectionChanged;
+        public event Closed OnClosed;
+        public event Closing OnClosing;
 
         private void Menu_Opened(object sender, EventArgs e)
         {
@@ -140,60 +235,13 @@ namespace Resto.Framework.UI.Common
             {
                 visibleCaption = Caption;
             }
-            
+
             if (IsAllItemsSelected())
             {
                 visibleCaption = "Все";
             }
 
             Button.Text = (Menu.Visible) ? "Закрыть" : visibleCaption;
-        }
-
-        public DropDownListSelector(IList data)
-            : this()
-        {
-            // TODO: Add any initialization after the InitForm call
-            Data.Add(data);
-            FillList();
-        }
-
-        public string Caption
-        {
-            get
-            {
-                return caption;
-            }
-            set
-            {
-                Button.Text = value;
-                caption = value;
-            }
-        }
-
-        [DefaultValue(null)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public IList SelectedData
-        {
-            get
-            {
-                return _selectedData;
-            }
-            set
-            {
-                _selectedData.Clear();
-                if (value != null)
-                {
-                    foreach (object o in value)
-                    {
-                        _selectedData.Add(o);
-                    }
-                    FillList();
-                    if (OnSelectionChanged != null)
-                    {
-                        OnSelectionChanged();
-                    }
-                }
-            }
         }
 
         public List<T> GetSelectedData<T>()
@@ -207,62 +255,6 @@ namespace Resto.Framework.UI.Common
                 }
             }
             return list;
-        }
-
-        [DefaultValue(null)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public IList Data
-        {
-            get
-            {
-                return _data;
-            }
-            set
-            {
-                _data.Clear();
-                if (value != null)
-                {
-                    foreach (object o in value)
-                    {
-                        _data.Add(o);
-                    }
-                    FillList();
-                }
-            }
-        }
-
-        [DefaultValue(null)]
-        [Browsable(false)]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ToStringHandler ButtonCaptionHandler
-        {
-            get
-            {
-                return _buttonCaptionHandler;
-            }
-            set
-            {
-                _buttonCaptionHandler = value;
-                FillList();
-            }
-        }
-
-        [DefaultValue(null)]
-        [Browsable(false)]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ToStringHandler ListCaptionHandler
-        {
-            get
-            {
-                return _listCaptionHandler;
-            }
-            set
-            {
-                _listCaptionHandler = value;
-                FillList();
-            }
         }
 
         private void FillList()
@@ -291,7 +283,7 @@ namespace Resto.Framework.UI.Common
         private void item_Click(object sender, EventArgs e)
         {
             ToolStripMenuItem item = sender as ToolStripMenuItem;
-            if(item == null)
+            if (item == null)
             {
                 return;
             }
@@ -362,6 +354,10 @@ namespace Resto.Framework.UI.Common
 
             if (!e.Cancel)
             {
+                if (_selectedData.Count == 0)
+                {
+                    defaultsMenuItem_Click(this, EventArgs.Empty);
+                }
                 if (OnClosing != null)
                 {
                     ClosingDropDownListSelectorArgs arg = new ClosingDropDownListSelectorArgs();
