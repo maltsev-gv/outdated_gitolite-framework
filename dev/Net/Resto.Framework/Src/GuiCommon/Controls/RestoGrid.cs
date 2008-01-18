@@ -142,6 +142,7 @@ namespace Resto.Framework.UI.Common
             get { return chooser; }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GetActualObjectDelegate OnGetActualObject
         {
             get { return stateSaver.OnGetActualObject; }
