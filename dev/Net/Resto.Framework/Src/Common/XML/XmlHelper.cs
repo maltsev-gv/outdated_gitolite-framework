@@ -1,6 +1,7 @@
 using System;
 using System.Text;
 using System.Xml;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Xml
 {
@@ -104,7 +105,13 @@ namespace Resto.Framework.Xml
             doc = null;
         }
 
-        private static bool CheckAttr(XmlNode xn, string attrName)
+        /// <summary>
+        /// Проверить наличие атрибута
+        /// </summary>
+        /// <param name="xn">Родительский узел</param>
+        /// <param name="attrName">Имя атрибута</param>
+        /// <returns>true - атрибут присутствует / false - атрибута нет</returns>
+        public static bool CheckAttr(XmlNode xn, string attrName)
         {
             if (xn == null)
             {
@@ -193,6 +200,26 @@ namespace Resto.Framework.Xml
             {
                 xn.Attributes.Remove(xn.Attributes[attrName]);
             }
+        }
+
+        /// <summary>
+        /// Установить значение дочернего узла. Если его нет - добавить
+        /// </summary>
+        /// <param name="parentNode">Родительский узел</param>
+        /// <param name="nodeName">Название узла</param>
+        /// <param name="nodeValue">Значение узла</param>
+        /// <returns>Найденный/добавленный узел</returns>
+        public static XmlNode SetNode(XmlNode parentNode, string nodeName, string nodeValue)
+        {
+            XmlNode result = parentNode.SelectSingleNode(nodeName);
+            if (result == null)
+            {
+                result = parentNode.OwnerDocument.CreateNode(XmlNodeType.Element, nodeName, String.Empty);
+                parentNode.AppendChild(result);
+            }
+            if (!String.IsNullOrEmpty(nodeValue))
+                result.Value = nodeValue;
+            return result;
         }
     }
  
