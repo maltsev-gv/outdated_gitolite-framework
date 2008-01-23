@@ -186,7 +186,7 @@ namespace Resto.Framework.UI.Common
                 ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
-        private static string NormalizeFileName(string fileName)
+        public static string NormalizeFileName(string fileName)
         {
             foreach (char badChar in Path.GetInvalidFileNameChars())
             {
