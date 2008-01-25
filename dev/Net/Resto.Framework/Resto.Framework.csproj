@@ -19,6 +19,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <UseVSHostingProcess>false</UseVSHostingProcess>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -78,6 +79,17 @@
     <Compile Include="Src\Common\AssemblyHelper.cs" />
     <Compile Include="Src\Common\BaseEntityManager.cs" />
     <Compile Include="Src\Common\CommonReferences.cs" />
+    <Compile Include="Src\Common\Crc32Helper.cs" />
+    <Compile Include="Src\Common\Crypto\CryproContainerInfo.cs" />
+    <Compile Include="Src\Common\Crypto\CrypterBase.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoAlgorithmType.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoContainerHelper.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoContainerXmlConsts.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoSettings.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoXmlConsts.cs" />
+    <Compile Include="Src\Common\Crypto\DESCrypter.cs" />
+    <Compile Include="Src\Common\Crypto\DesSettings.cs" />
+    <Compile Include="Src\Common\Crypto\NoneCrypter.cs" />
     <Compile Include="Src\Common\DataClasses\Attributes.cs" />
     <Compile Include="Src\Common\DataClasses\ByValue.cs" />
     <Compile Include="Src\Common\DataClasses\ByValueList.cs" />
@@ -96,6 +108,7 @@
     <Compile Include="Src\Common\EntityManager.cs" />
     <Compile Include="Src\Common\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
+    <Compile Include="Src\Common\IXmlStored.cs" />
     <Compile Include="Src\Common\ZipHelper.cs" />
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\LogFactory.cs" />
