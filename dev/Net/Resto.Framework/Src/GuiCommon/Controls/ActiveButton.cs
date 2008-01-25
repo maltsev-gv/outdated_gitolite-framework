@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
-using DevExpress.XtraEditors;
-using System.Windows.Forms;
 using System.Drawing;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using DevExpress.XtraTab;
 using Resto.Framework.Common;
-using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -20,17 +18,18 @@ namespace Resto.Framework.UI.Common
     {
         event EventHandler Changed;
     }
-    
+
     /// <summary>
     /// Кнопка подписывающаяся на изменения значений контролов и изменяющая свой вид.
     /// </summary>
     public class ActiveButton : SimpleButton
     {
-        private ActiveButtonType type = ActiveButtonType.RefreshButton;
-        private SubscribedControlWrap[] subscribedControls;
-        private UserControl mainControl;
+        private static readonly Dictionary<ActiveButtonType, string> buttonTextByType =
+            new Dictionary<ActiveButtonType, string>();
 
-        private static readonly Dictionary<ActiveButtonType, string> buttonTextByType = new Dictionary<ActiveButtonType, string>();
+        private UserControl mainControl;
+        private SubscribedControlWrap[] subscribedControls;
+        private ActiveButtonType type = ActiveButtonType.RefreshButton;
 
         static ActiveButton()
         {
@@ -45,79 +44,24 @@ namespace Resto.Framework.UI.Common
             ParentChanged += ActiveButton_ParentChanged;
         }
 
-        void ActiveButton_ParentChanged(object sender, EventArgs e)
+        private void ActiveButton_ParentChanged(object sender, EventArgs e)
         {
-            if ((mainControl != null) || !(sender is Control))
-            {
-                return;
-            }
-
-            Control parent = ((Control) sender).Parent;
-
-            if (parent == null)
-            {
-                return;
-            }
-
-            if (parent is XtraTabPage)
-            {
-                mainControl = TabManager.INSTANCE.GetControlById(parent.Tag.ToString());
-                Type = type;
-                return;
-            }
-
-            parent.ParentChanged += ActiveButton_ParentChanged;
+            SubscribeToShortcuts();
         }
 
-        #region Classes
-
-        public class SubscribedControlWrap
+        private void SubscribeToShortcuts()
         {
-            private Control subscribedControl;
-
-            public SubscribedControlWrap()
+            switch (type)
             {
+                case ActiveButtonType.RefreshButton:
+                    ShortcutHelper.SubscribeControl(this, this, ActiveButton_ParentChanged, (Keys.Control | Keys.R));
+                    ShortcutHelper.SubscribeControl(this, this, ActiveButton_ParentChanged, Keys.F5);
+                    break;
+                case ActiveButtonType.ApplyButton:
+                    ShortcutHelper.SubscribeControl(this, this, ActiveButton_ParentChanged, (Keys.Control | Keys.S));
+                    break;
             }
-
-            public SubscribedControlWrap(Control control)
-            {
-                SubscribedControl = control;
-            }
-
-            public Control SubscribedControl
-            {
-                get
-                {
-                    return subscribedControl;
-                }
-                set
-                {
-                    if (!(value is BaseEdit || value is IChangeable))
-                    {
-                        throw new RestoException(
-                            "Добавляемый контрол должен быть унаследован от BaseEdit из DevExpress.XtraEditors, " +
-                            "либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common."
-                            );
-                    }
-                    subscribedControl = value;
-                }
-            }
-
-            public override string ToString()
-            {
-                if (subscribedControl != null)
-                {
-                    return subscribedControl.Name;
-                }
-                else
-                {
-                    return string.Empty;
-                }
-            }
-
         }
-
-        #endregion
 
         private void SubscribeControls(IEnumerable<SubscribedControlWrap> subscribedControlWraps)
         {
@@ -144,22 +88,22 @@ namespace Resto.Framework.UI.Common
                 {
                     if (unSubscribe)
                     {
-                        ((BaseEdit)control).EditValueChanging -= BaseEdit_EditValueChanging;
+                        ((BaseEdit) control).EditValueChanging -= BaseEdit_EditValueChanging;
                     }
                     else
                     {
-                        ((BaseEdit)control).EditValueChanging += BaseEdit_EditValueChanging;
+                        ((BaseEdit) control).EditValueChanging += BaseEdit_EditValueChanging;
                     }
                 }
                 else if (control is IChangeable)
                 {
                     if (unSubscribe)
                     {
-                        ((IChangeable)control).Changed -= IChangeable_Changed;
+                        ((IChangeable) control).Changed -= IChangeable_Changed;
                     }
                     else
                     {
-                        ((IChangeable)control).Changed += IChangeable_Changed;
+                        ((IChangeable) control).Changed += IChangeable_Changed;
                     }
                 }
             }
@@ -196,12 +140,12 @@ namespace Resto.Framework.UI.Common
 
         private bool UseCustomeText()
         {
-            if(String.IsNullOrEmpty(Text))
+            if (String.IsNullOrEmpty(Text))
             {
                 return false;
             }
 
-            foreach(ActiveButtonType buttonType in buttonTextByType.Keys)
+            foreach (ActiveButtonType buttonType in buttonTextByType.Keys)
             {
                 if (Text == buttonTextByType[buttonType])
                 {
@@ -230,31 +174,17 @@ namespace Resto.Framework.UI.Common
 
         public ActiveButtonType Type
         {
-            get
-            {
-                return type;
-            }
+            get { return type; }
             set
             {
                 type = value;
-
-                ShortcutHelper.UnSubscribeToShortcut(mainControl, this);
 
                 if (!UseCustomeText())
                 {
                     base.Text = buttonTextByType[type];
                 }
 
-                switch (type)
-                {
-                    case ActiveButtonType.RefreshButton:
-                        ShortcutHelper.SubscribeToShortcut(mainControl, this, (Keys.Control | Keys.R));
-                        ShortcutHelper.SubscribeToShortcut(mainControl, this, Keys.F5);
-                        break;
-                    case ActiveButtonType.ApplyButton:
-                        ShortcutHelper.SubscribeToShortcut(mainControl, this, (Keys.Control | Keys.S));
-                        break;
-                }
+                SubscribeToShortcuts();
 
                 Enabled = (type != ActiveButtonType.ApplyButton);
             }
@@ -262,10 +192,7 @@ namespace Resto.Framework.UI.Common
 
         public SubscribedControlWrap[] SubscribedControls
         {
-            get
-            {
-                return subscribedControls;
-            }
+            get { return subscribedControls; }
             set
             {
                 UnSubscribeControls(subscribedControls);
@@ -301,12 +228,57 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
+        #region Classes
+
+        public class SubscribedControlWrap
+        {
+            private Control subscribedControl;
+
+            public SubscribedControlWrap()
+            {
+            }
+
+            public SubscribedControlWrap(Control control)
+            {
+                SubscribedControl = control;
+            }
+
+            public Control SubscribedControl
+            {
+                get { return subscribedControl; }
+                set
+                {
+                    if (!(value is BaseEdit || value is IChangeable))
+                    {
+                        throw new RestoException(
+                            "Добавляемый контрол должен быть унаследован от BaseEdit из DevExpress.XtraEditors, " +
+                            "либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common."
+                            );
+                    }
+                    subscribedControl = value;
+                }
+            }
+
+            public override string ToString()
+            {
+                if (subscribedControl != null)
+                {
+                    return subscribedControl.Name;
+                }
+                else
+                {
+                    return string.Empty;
+                }
+            }
+        }
+
+        #endregion
+
         /*private void InitializeComponent()
         {
             this.SuspendLayout();
             this.ResumeLayout(false);
 
         }*/
-
     }
 }

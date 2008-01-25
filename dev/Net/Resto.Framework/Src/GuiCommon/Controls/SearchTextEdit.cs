@@ -8,28 +8,25 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraTab;
 using Resto.Framework.Common;
-using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
     public partial class SearchTextEdit : RestoTextEdit
     {
-        #region Data Members
-
-        private GridControl grid = null;
-        private readonly List<string> searchFieldNames = new List<string>();
-
+        private readonly EventHandler ActiveFilter_ChangedEventHandler = null;
         private readonly GridColumn gridColumn = new GridColumn();
 
-        private readonly List<Keys> redirectToGridKeyCodes = new List<Keys>(new Keys[] { Keys.Enter, Keys.Up, Keys.Down, Keys.PageUp, Keys.PageDown });
-        private readonly List<char> redirectToGridKeyChars = new List<char>(new char[] { (char)13 });
+        private readonly List<char> redirectToGridKeyChars = new List<char>(new char[] {(char) 13});
 
-        private readonly EventHandler ActiveFilter_ChangedEventHandler = null;
+        private readonly List<Keys> redirectToGridKeyCodes =
+            new List<Keys>(new Keys[] {Keys.Enter, Keys.Up, Keys.Down, Keys.PageUp, Keys.PageDown});
+
+        private readonly List<string> searchFieldNames = new List<string>();
 
         private readonly EventHandler textChangedEventHandler = null;
-
-        #endregion
+        private GridControl grid = null;
 
         #region Constructors
 
@@ -45,6 +42,13 @@ namespace Resto.Framework.UI.Common
             KeyDown += SearchTextEdit_KeyDown;
             KeyUp += SearchTextEdit_KeyUp;
             KeyPress += SearchTextEdit_KeyPress;
+
+            ParentChanged += new EventHandler(SearchTextEdit_ParentChanged);
+        }
+
+        private void SearchTextEdit_ParentChanged(object sender, EventArgs e)
+        {
+            ShortcutHelper.SubscribeControl(this, delegate { Focus(); }, SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
         }
 
         #endregion
@@ -66,9 +70,8 @@ namespace Resto.Framework.UI.Common
             {
                 if (v is GridView)
                 {
-                    ((GridView)v).ActiveFilter.Changed += ActiveFilter_ChangedEventHandler;
+                    ((GridView) v).ActiveFilter.Changed += ActiveFilter_ChangedEventHandler;
                 }
-                
             }
         }
 
@@ -162,7 +165,7 @@ namespace Resto.Framework.UI.Common
                 BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.InvokeMethod,
                 null,
                 grid,
-                new Object[] { e }
+                new Object[] {e}
                 );
         }
 
@@ -170,12 +173,12 @@ namespace Resto.Framework.UI.Common
 
         #region Event Handlers
 
-        void grid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
+        private void grid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
             SetFilter();
         }
 
-        void grid_DataSourceChanged(object sender, EventArgs e)
+        private void grid_DataSourceChanged(object sender, EventArgs e)
         {
             SetFilter();
         }
@@ -271,10 +274,7 @@ namespace Resto.Framework.UI.Common
         [DefaultValue(null)]
         public GridControl Grid
         {
-            get
-            {
-                return grid;
-            }
+            get { return grid; }
             set
             {
                 grid = value;
@@ -291,7 +291,7 @@ namespace Resto.Framework.UI.Common
         #endregion
 
         #region Public Methods
-         
+
         public void Init()
         {
             InitGrid();

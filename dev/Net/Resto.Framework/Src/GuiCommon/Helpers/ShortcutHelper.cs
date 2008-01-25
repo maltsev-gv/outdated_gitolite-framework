@@ -1,8 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using DevExpress.XtraTab;
 using Resto.Framework.Common;
-using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -10,9 +11,13 @@ namespace Resto.Framework.UI.Common
 
     public static class ShortcutHelper
     {
-        private static readonly Dictionary<UserControl, Dictionary<SimpleButton, List<Keys>>> controlButtonKeysAssoc = new Dictionary<UserControl, Dictionary<SimpleButton, List<Keys>>>();
-        private static readonly Dictionary<UserControl, Dictionary<Keys, ShortcutActionDelegate>> delegateAssocList = new Dictionary<UserControl, Dictionary<Keys, ShortcutActionDelegate>>();
         private static readonly Dictionary<Keys, string> altKeys = new Dictionary<Keys, string>();
+
+        private static readonly Dictionary<UserControl, Dictionary<SimpleButton, List<Keys>>> controlButtonKeysAssoc =
+            new Dictionary<UserControl, Dictionary<SimpleButton, List<Keys>>>();
+
+        private static readonly Dictionary<UserControl, Dictionary<Keys, ShortcutActionDelegate>> delegateAssocList =
+            new Dictionary<UserControl, Dictionary<Keys, ShortcutActionDelegate>>();
 
         private static readonly string keysSeparator = "+";
 
@@ -20,12 +25,12 @@ namespace Resto.Framework.UI.Common
         {
             Form mainForm = MainFormInstance.MainForm;
 
-            if(mainForm != null)
+            if (mainForm != null)
             {
                 mainForm.KeyPreview = true;
                 mainForm.KeyDown += MainForm_KeyDown;
             }
-            
+
             altKeys[Keys.Control] = "Ctrl";
             altKeys[Keys.Alt] = "Alt";
             altKeys[Keys.Shift] = "Shift";
@@ -43,10 +48,10 @@ namespace Resto.Framework.UI.Common
             {
                 Dictionary<SimpleButton, List<Keys>> buttonKeysAssoc = controlButtonKeysAssoc[curControl];
 
-                foreach(SimpleButton button in buttonKeysAssoc.Keys)
+                foreach (SimpleButton button in buttonKeysAssoc.Keys)
                 {
                     List<Keys> keysList = buttonKeysAssoc[button];
-                    if(keysList != null && keysList.Contains(e.KeyData))
+                    if (keysList != null && keysList.Contains(e.KeyData))
                     {
                         button.PerformClick();
                     }
@@ -57,12 +62,55 @@ namespace Resto.Framework.UI.Common
             {
                 delegateAssocList[curControl][e.KeyData].Invoke();
             }
+        }
 
+        public static void SubscribeControl(Control parent, ShortcutActionDelegate dlg, EventHandler ParentChanged,
+                                            Keys keys)
+        {
+            while (parent != null)
+            {
+                XtraTabPage page = parent.Parent as XtraTabPage;
+                UserControl ctrl = parent as UserControl;
+                if (ctrl != null)
+                {
+                    if (page != null)
+                    {
+                        page.ParentChanged += ParentChanged;
+                    }
+                    UnSubscribeToShortcut(ctrl, keys, dlg);
+                    SubscribeToShortcut(ctrl, keys, dlg);
+
+                    return;
+                }
+                parent.ParentChanged += ParentChanged;
+                parent = parent.Parent;
+            }
+        }
+
+        public static void SubscribeControl(Control parent, SimpleButton button, EventHandler ParentChanged, Keys keys)
+        {
+            while (parent != null)
+            {
+                XtraTabPage page = parent.Parent as XtraTabPage;
+                UserControl ctrl = parent as UserControl;
+                if (ctrl != null)
+                {
+                    if (page != null)
+                    {
+                        page.ParentChanged += ParentChanged;
+                    }
+                    SubscribeToShortcut(ctrl, button, keys);
+
+                    return;
+                }
+                parent.ParentChanged += ParentChanged;
+                parent = parent.Parent;
+            }
         }
 
         public static void SubscribeToShortcut(UserControl ctrl, SimpleButton button, Keys keys)
         {
-            if(ctrl == null || button == null || keys == Keys.None)
+            if (ctrl == null || button == null || keys == Keys.None)
             {
                 return;
             }
@@ -171,6 +219,5 @@ namespace Resto.Framework.UI.Common
 
             return str;
         }
-
     }
 }
