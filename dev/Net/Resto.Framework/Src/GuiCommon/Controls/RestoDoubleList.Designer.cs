@@ -30,16 +30,16 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void InitializeComponent()
         {
-            this.gridFrom = new RestoGrid();
+            this.gridFrom = new Resto.Framework.UI.Common.RestoGrid();
             this.gvFirst = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.sbRemove = new DevExpress.XtraEditors.SimpleButton();
             this.sbAdd = new DevExpress.XtraEditors.SimpleButton();
-            this.gridTo = new RestoGrid();
+            this.gridTo = new Resto.Framework.UI.Common.RestoGrid();
             this.gvSecond = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.teFilterFrom = new RestoTextEdit();
+            this.teFilterFrom = new Resto.Framework.UI.Common.RestoTextEdit();
             this.sbFilterFromClear = new DevExpress.XtraEditors.SimpleButton();
             this.sbFilterToClear = new DevExpress.XtraEditors.SimpleButton();
-            this.teFilterTo = new RestoTextEdit();
+            this.teFilterTo = new Resto.Framework.UI.Common.RestoTextEdit();
             this.sbAddAll = new DevExpress.XtraEditors.SimpleButton();
             this.sbRemoveAll = new DevExpress.XtraEditors.SimpleButton();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
@@ -62,19 +62,21 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.SetColumnSpan(this.gridFrom, 3);
             this.gridFrom.ColumnsRemovingAvaible = true;
             this.gridFrom.EmbeddedNavigator.Name = "";
+            this.gridFrom.EmptyGridLabel = "Список пуст";
             this.gridFrom.IdColumns = null;
             this.gridFrom.Location = new System.Drawing.Point(3, 3);
             this.gridFrom.MainView = this.gvFirst;
             this.gridFrom.Name = "gridFrom";
             this.gridFrom.RestoreLayout = true;
             this.tableLayoutPanel1.SetRowSpan(this.gridFrom, 6);
+            this.gridFrom.SaveLayout = false;
             this.gridFrom.Size = new System.Drawing.Size(252, 488);
             this.gridFrom.TabIndex = 0;
             this.gridFrom.UseMultyColumnSortHelper = false;
             this.gridFrom.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvFirst});
             this.gridFrom.VisibleOnly = true;
-            this.gridFrom.DoubleClick += new System.EventHandler(this.sbAdd_Click);
+            this.gridFrom.DoubleClick += new System.EventHandler(this.gridFrom_DoubleClick);
             // 
             // gvFirst
             // 
@@ -142,19 +144,21 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.SetColumnSpan(this.gridTo, 3);
             this.gridTo.ColumnsRemovingAvaible = true;
             this.gridTo.EmbeddedNavigator.Name = "";
+            this.gridTo.EmptyGridLabel = "Список пуст";
             this.gridTo.IdColumns = null;
             this.gridTo.Location = new System.Drawing.Point(296, 3);
             this.gridTo.MainView = this.gvSecond;
             this.gridTo.Name = "gridTo";
             this.gridTo.RestoreLayout = true;
             this.tableLayoutPanel1.SetRowSpan(this.gridTo, 6);
+            this.gridTo.SaveLayout = false;
             this.gridTo.Size = new System.Drawing.Size(253, 488);
             this.gridTo.TabIndex = 4;
             this.gridTo.UseMultyColumnSortHelper = false;
             this.gridTo.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvSecond});
             this.gridTo.VisibleOnly = true;
-            this.gridTo.DoubleClick += new System.EventHandler(this.sbRemove_Click);
+            this.gridTo.DoubleClick += new System.EventHandler(this.gridTo_DoubleClick);
             // 
             // gvSecond
             // 
@@ -194,11 +198,26 @@ namespace Resto.Framework.UI.Common
             // 
             this.teFilterFrom.AllowNegativNumber = true;
             this.teFilterFrom.AllowNullForNumber = true;
-            this.teFilterFrom.DataType = DataType.Text;
+            this.teFilterFrom.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.teFilterFrom.DataType = Resto.Framework.UI.Common.DataType.Text;
             this.teFilterFrom.ErrorCaption = "Ошибка ввода";
             this.teFilterFrom.ErrorMessage = "Введены неверные данные";
-            this.teFilterFrom.Location = new System.Drawing.Point(43, 497);
+            this.teFilterFrom.Location = new System.Drawing.Point(43, 499);
+            this.teFilterFrom.MaxDecimalValue = new decimal(new int[] {
+            100000000,
+            0,
+            0,
+            0});
+            this.teFilterFrom.MinDecimalValue = new decimal(new int[] {
+            100000000,
+            0,
+            0,
+            -2147483648});
+            this.teFilterFrom.MyEditValue = "";
             this.teFilterFrom.Name = "teFilterFrom";
+            this.teFilterFrom.Properties.Appearance.BackColor = System.Drawing.SystemColors.Window;
+            this.teFilterFrom.Properties.Appearance.Options.UseBackColor = true;
+            this.teFilterFrom.Properties.MaxLength = 100;
             this.teFilterFrom.SelectAllOnEnter = true;
             this.teFilterFrom.Size = new System.Drawing.Size(94, 20);
             this.teFilterFrom.TabIndex = 5;
@@ -206,7 +225,8 @@ namespace Resto.Framework.UI.Common
             // 
             // sbFilterFromClear
             // 
-            this.sbFilterFromClear.Location = new System.Drawing.Point(143, 497);
+            this.sbFilterFromClear.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.sbFilterFromClear.Location = new System.Drawing.Point(143, 499);
             this.sbFilterFromClear.Name = "sbFilterFromClear";
             this.sbFilterFromClear.Size = new System.Drawing.Size(75, 20);
             this.sbFilterFromClear.TabIndex = 6;
@@ -215,7 +235,8 @@ namespace Resto.Framework.UI.Common
             // 
             // sbFilterToClear
             // 
-            this.sbFilterToClear.Location = new System.Drawing.Point(436, 497);
+            this.sbFilterToClear.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.sbFilterToClear.Location = new System.Drawing.Point(436, 499);
             this.sbFilterToClear.Name = "sbFilterToClear";
             this.sbFilterToClear.Padding = new System.Windows.Forms.Padding(5);
             this.sbFilterToClear.Size = new System.Drawing.Size(75, 20);
@@ -227,11 +248,26 @@ namespace Resto.Framework.UI.Common
             // 
             this.teFilterTo.AllowNegativNumber = true;
             this.teFilterTo.AllowNullForNumber = true;
-            this.teFilterTo.DataType = DataType.Text;
+            this.teFilterTo.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.teFilterTo.DataType = Resto.Framework.UI.Common.DataType.Text;
             this.teFilterTo.ErrorCaption = "Ошибка ввода";
             this.teFilterTo.ErrorMessage = "Введены неверные данные";
-            this.teFilterTo.Location = new System.Drawing.Point(336, 497);
+            this.teFilterTo.Location = new System.Drawing.Point(336, 499);
+            this.teFilterTo.MaxDecimalValue = new decimal(new int[] {
+            100000000,
+            0,
+            0,
+            0});
+            this.teFilterTo.MinDecimalValue = new decimal(new int[] {
+            100000000,
+            0,
+            0,
+            -2147483648});
+            this.teFilterTo.MyEditValue = "";
             this.teFilterTo.Name = "teFilterTo";
+            this.teFilterTo.Properties.Appearance.BackColor = System.Drawing.SystemColors.Window;
+            this.teFilterTo.Properties.Appearance.Options.UseBackColor = true;
+            this.teFilterTo.Properties.MaxLength = 100;
             this.teFilterTo.SelectAllOnEnter = true;
             this.teFilterTo.Size = new System.Drawing.Size(94, 20);
             this.teFilterTo.TabIndex = 7;
@@ -299,7 +335,8 @@ namespace Resto.Framework.UI.Common
             // 
             // labelControl1
             // 
-            this.labelControl1.Location = new System.Drawing.Point(3, 497);
+            this.labelControl1.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelControl1.Location = new System.Drawing.Point(3, 502);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(34, 13);
             this.labelControl1.TabIndex = 11;
@@ -307,7 +344,8 @@ namespace Resto.Framework.UI.Common
             // 
             // labelControl2
             // 
-            this.labelControl2.Location = new System.Drawing.Point(296, 497);
+            this.labelControl2.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelControl2.Location = new System.Drawing.Point(296, 502);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(34, 13);
             this.labelControl2.TabIndex = 12;

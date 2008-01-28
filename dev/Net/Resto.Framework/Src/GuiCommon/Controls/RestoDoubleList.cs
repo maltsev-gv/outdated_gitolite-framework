@@ -1,6 +1,8 @@
 using System;
+using System.Drawing;
 using System.Collections;
 using System.Collections.Generic;
+using System.Windows.Forms;
 using System.ComponentModel;
 using DevExpress.Data;
 using DevExpress.Utils;
@@ -8,6 +10,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
 using Resto.Framework.UI.Common;
 
@@ -19,14 +22,16 @@ namespace Resto.Framework.UI.Common
     {
         #region Data Members
 
-        private ICompletionDataModel _dataModel = null;
-        private readonly List<Record> _listFrom = new List<Record>();
-        private readonly List<Record> _listTo = new List<Record>();
-        private bool _showFromFilter = true;
-        private bool _showToFilter = true;
-        private string firstFieldName = "Èìÿ";
-        private CompletionSortOrder _firstColumnSortOrder = CompletionSortOrder.NONE;
-        private CompletionValueType _firstColumnValueType = CompletionValueType.NONE;
+        private ICompletionDataModel m_dataModel = null;
+        private readonly List<Record> m_listFrom = new List<Record>();
+        private readonly List<Record> m_listTo = new List<Record>();
+        private bool m_showFromFilter = true;
+        private bool m_showToFilter = true;
+        private string m_firstFieldName = "Èìÿ";
+        private readonly EventHandler textFromChangedEventHandler = null;
+        private readonly EventHandler textToChangedEventHandler = null;
+        private CompletionSortOrder m_firstColumnSortOrder = CompletionSortOrder.NONE;
+        private CompletionValueType m_firstColumnValueType = CompletionValueType.NONE;
 
         #endregion
 
@@ -41,6 +46,12 @@ namespace Resto.Framework.UI.Common
         public RestoDoubleList()
         {
             InitializeComponent();
+
+            textFromChangedEventHandler = teFilterFrom_EditValueChanged;
+            teFilterFrom.TextChanged += textFromChangedEventHandler;
+
+            textToChangedEventHandler = teFilterTo_EditValueChanged;
+            teFilterTo.TextChanged += textToChangedEventHandler;
 
             gvFirst.CustomUnboundColumnData += gvFirst_CustomUnboundColumnData;
             gvSecond.CustomUnboundColumnData += gvSecond_CustomUnboundColumnData;
@@ -60,8 +71,8 @@ namespace Resto.Framework.UI.Common
         {
             set
             {
-                _dataModel = value;
-                _dataModel.OnDataChanged += _dataModel_OnDataChanged;
+                m_dataModel = value;
+                m_dataModel.OnDataChanged += _dataModel_OnDataChanged;
 
                 FillData();
             }
@@ -69,20 +80,20 @@ namespace Resto.Framework.UI.Common
 
         public bool ShowFromFilter
         {
-            get { return _showFromFilter; }
+            get { return m_showFromFilter; }
             set
             {
-                _showFromFilter = value;
+                m_showFromFilter = value;
                 HideShowFilters();
             }
         }
 
         public bool ShowToFilter
         {
-            get { return _showToFilter; }
+            get { return m_showToFilter; }
             set
             {
-                _showToFilter = value;
+                m_showToFilter = value;
                 HideShowFilters();
             }
         }
@@ -92,13 +103,13 @@ namespace Resto.Framework.UI.Common
         {
             set
             {
-                _listTo.Clear();
+                m_listTo.Clear();
 
                 if (value != null)
                 {
                     foreach (object o in value)
                     {
-                        _listTo.Add(new Record(o, _dataModel.StringHandler));
+                        m_listTo.Add(new Record(o, m_dataModel.StringHandler));
                     }
                 }
 
@@ -107,7 +118,7 @@ namespace Resto.Framework.UI.Common
             get
             {
                 IList list = new ArrayList();
-                foreach (Record record in _listTo)
+                foreach (Record record in m_listTo)
                 {
                     list.Add(record.Data);
                 }
@@ -117,20 +128,20 @@ namespace Resto.Framework.UI.Common
 
         public string FirstFieldName
         {
-            get { return firstFieldName; }
-            set { firstFieldName = value; }
+            get { return m_firstFieldName; }
+            set { m_firstFieldName = value; }
         }
 
         public CompletionSortOrder FirstColumnSortOrder
         {
-            get { return _firstColumnSortOrder; }
-            set { _firstColumnSortOrder = value; }
+            get { return m_firstColumnSortOrder; }
+            set { m_firstColumnSortOrder = value; }
         }
 
         public CompletionValueType FirstColumnValueType
         {
-            get { return _firstColumnValueType; }
-            set { _firstColumnValueType = value; }
+            get { return m_firstColumnValueType; }
+            set { m_firstColumnValueType = value; }
         }
 
         #endregion
@@ -150,13 +161,17 @@ namespace Resto.Framework.UI.Common
         private void gvSecond_CustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
         {
             if (e.IsGetData)
-                GetUnboundData(ref e, _listTo);
+            {
+                GetUnboundData(ref e, m_listTo);
+            }
         }
 
         private void gvFirst_CustomUnboundColumnData(object sender, CustomColumnDataEventArgs e)
         {
             if (e.IsGetData)
-                GetUnboundData(ref e, _listFrom);
+            {
+                GetUnboundData(ref e, m_listFrom);
+            }
         }
 
         private void _dataModel_OnDataChanged()
@@ -166,64 +181,21 @@ namespace Resto.Framework.UI.Common
 
         private void sbAdd_Click(object sender, EventArgs e)
         {
-            if (gvFirst.FocusedRowHandle >= 0)
-            {
-                int focusedRow = gvFirst.FocusedRowHandle;
-
-                Record o = _listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
-
-                _listTo.Add(o);
-                _listFrom.Remove(o);
-
-                gvFirst.RefreshData();
-
-                if (_listFrom.Count > 0)
-                {
-                    gvFirst.FocusedRowHandle = focusedRow;
-                }
-
-                gvSecond.RefreshData();
-
-                if (OnListChanged != null)
-                {
-                    OnListChanged();
-                }
-            }
+            AddSelectedRecord();
         }
 
         private void sbRemove_Click(object sender, EventArgs e)
         {
-            if (gvSecond.FocusedRowHandle >= 0)
-            {
-                int focusedRow = gvSecond.FocusedRowHandle;
-
-                Record o = _listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
-
-                _listFrom.Add(o);
-                _listTo.Remove(o);
-
-                gvFirst.RefreshData();
-                gvSecond.RefreshData();
-
-                if (_listTo.Count > 0)
-                {
-                    gvSecond.FocusedRowHandle = focusedRow;
-                }
-
-                if (OnListChanged != null)
-                {
-                    OnListChanged();
-                }
-            }
+            RemoveSelectedRecord();
         }
 
         private void sbAddAll_Click(object sender, EventArgs e)
         {
             List<Record> ItemsToMove = new List<Record>();
 
-            for (int i = 0; i < _listFrom.Count; i++)
+            for (int i = 0; i < m_listFrom.Count; i++)
             {
-                Record record = _listFrom[i];
+                Record record = m_listFrom[i];
 
                 int rowHandle = gvFirst.GetRowHandle(i);
                 if (rowHandle >= 0)
@@ -232,11 +204,11 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            _listTo.AddRange(ItemsToMove);
+            m_listTo.AddRange(ItemsToMove);
 
             foreach (Record record in ItemsToMove)
             {
-                _listFrom.Remove(record);
+                m_listFrom.Remove(record);
             }
 
             gvFirst.RefreshData();
@@ -252,9 +224,9 @@ namespace Resto.Framework.UI.Common
         {
             List<Record> ItemsToMove = new List<Record>();
 
-            for (int i = 0; i < _listTo.Count; i++)
+            for (int i = 0; i < m_listTo.Count; i++)
             {
-                Record record = _listTo[i];
+                Record record = m_listTo[i];
 
                 int rowHandle = gvSecond.GetRowHandle(i);
                 if (rowHandle >= 0)
@@ -263,11 +235,11 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            _listFrom.AddRange(ItemsToMove);
+            m_listFrom.AddRange(ItemsToMove);
 
             foreach (Record record in ItemsToMove)
             {
-                _listTo.Remove(record);
+                m_listTo.Remove(record);
             
             }
             gvFirst.RefreshData();
@@ -281,25 +253,43 @@ namespace Resto.Framework.UI.Common
 
         private void teFilterFrom_EditValueChanged(object sender, EventArgs e)
         {
-            gvFirst.ActiveFilter.BeginUpdate();
+            teFilterFrom.TextChanged -= textFromChangedEventHandler;
 
-            gvFirst.ActiveFilter.Clear();
-
-            if (teFilterFrom.Text != "")
+            try
             {
-                string filter = "[name] LIKE '%" + teFilterFrom.Text + "%'";
+                gvFirst.ActiveFilter.BeginUpdate();
 
-                for (int i = 0; i < Record.Columns.Count; i++)
+                gvFirst.ActiveFilter.Clear();
+
+                if (teFilterFrom.Text != "")
                 {
-                    filter += "OR [Field" + i + "] LIKE '%" + teFilterFrom.Text + "%'";
+                    string filter = "[name] LIKE '%" + teFilterFrom.Text + "%'";
+
+                    for (int i = 0; i < Record.Columns.Count; i++)
+                    {
+                        filter += "OR [Field" + i + "] LIKE '%" + teFilterFrom.Text + "%'";
+                    }
+
+                    gvFirst.ActiveFilter.Add(
+                        gvFirst.Columns[0],
+                        new ColumnFilterInfo(filter));
                 }
 
-                gvFirst.ActiveFilter.Add(
-                    gvFirst.Columns[0],
-                    new ColumnFilterInfo(filter));
-            }
+                gvFirst.ActiveFilter.EndUpdate();
 
-            gvFirst.ActiveFilter.EndUpdate();
+                if ((teFilterFrom.Text != String.Empty) && (0 == gvFirst.DataRowCount))
+                {
+                    teFilterFrom.BackColor = GuiUtil.ErrorBackColor;
+                }
+                else
+                {
+                    teFilterFrom.BackColor = SystemColors.Window;
+                }
+            }
+            finally
+            {
+                teFilterFrom.TextChanged += textFromChangedEventHandler;
+            }
         }
 
         private void sbFilterFromClear_Click(object sender, EventArgs e)
@@ -309,24 +299,42 @@ namespace Resto.Framework.UI.Common
 
         private void teFilterTo_EditValueChanged(object sender, EventArgs e)
         {
-            gvSecond.ActiveFilter.BeginUpdate();
+            teFilterTo.TextChanged -= textToChangedEventHandler;
 
-            gvSecond.ActiveFilter.Clear();
-
-            if (teFilterTo.Text != "")
+            try
             {
-                string filter = "[name] LIKE '%" + teFilterTo.Text + "%'";
-                for (int i = 0; i < Record.Columns.Count; i++)
+                gvSecond.ActiveFilter.BeginUpdate();
+
+                gvSecond.ActiveFilter.Clear();
+
+                if (teFilterTo.Text != "")
                 {
-                    filter += "OR [Field" + i + "] LIKE '%" + teFilterTo.Text + "%'";
+                    string filter = "[name] LIKE '%" + teFilterTo.Text + "%'";
+                    for (int i = 0; i < Record.Columns.Count; i++)
+                    {
+                        filter += "OR [Field" + i + "] LIKE '%" + teFilterTo.Text + "%'";
+                    }
+
+                    gvSecond.ActiveFilter.Add(
+                        gvSecond.Columns[0],
+                        new ColumnFilterInfo(filter));
                 }
 
-                gvSecond.ActiveFilter.Add(
-                    gvSecond.Columns[0],
-                    new ColumnFilterInfo(filter));
-            }
+                gvSecond.ActiveFilter.EndUpdate();
 
-            gvSecond.ActiveFilter.EndUpdate();
+                if ((teFilterTo.Text != String.Empty) && (0 == gvSecond.DataRowCount))
+                {
+                    teFilterTo.BackColor = GuiUtil.ErrorBackColor;
+                }
+                else
+                {
+                    teFilterTo.BackColor = SystemColors.Window;
+                }
+            }
+            finally
+            {
+                teFilterTo.TextChanged += textToChangedEventHandler;
+            }
         }
 
         private void sbFilterToClear_Click(object sender, EventArgs e)
@@ -334,14 +342,32 @@ namespace Resto.Framework.UI.Common
             teFilterTo.Text = "";
         }
 
-        #endregion
+        private void gridFrom_DoubleClick(object sender, EventArgs e)
+        {
+            GridHitInfo hit = gvFirst.CalcHitInfo(((Control)sender).PointToClient(MousePosition));
+            if (hit.InRowCell && hit.Column.AbsoluteIndex >= 0)
+            {
+                AddSelectedRecord();
+            }
+        }
+
+        private void gridTo_DoubleClick(object sender, EventArgs e)
+        {
+            GridHitInfo hit = gvSecond.CalcHitInfo(((Control)sender).PointToClient(MousePosition));
+            if (hit.InRowCell && hit.Column.AbsoluteIndex >= 0)
+            {
+                RemoveSelectedRecord();
+            }
+        }
+
+        #endregion Event Handlers
 
         #region Implementation
 
         private void SortRows(ref CustomColumnSortEventArgs e)
         {
             CompletionValueType valueType = e.Column.VisibleIndex == 0
-                                                ? _firstColumnValueType
+                                                ? m_firstColumnValueType
                                                 : Record.Columns[e.Column.VisibleIndex - 1].ValueType;
             switch (valueType)
             {
@@ -351,21 +377,29 @@ namespace Resto.Framework.UI.Common
                     e.Result = dvalue1 == dvalue2 ? 0 : (dvalue1 < dvalue2 ? -1 : 1);
                     e.Handled = true;
                     break;
+
                 case CompletionValueType.INT:
                     int ivalue1 = e.Value1 is int ? (int) e.Value1 : int.Parse((string) e.Value1);
                     int ivalue2 = e.Value2 is int ? (int) e.Value2 : int.Parse((string) e.Value2);
                     e.Result = ivalue1 == ivalue2 ? 0 : (ivalue1 < ivalue2 ? -1 : 1);
                     e.Handled = true;
                     break;
+
                 case CompletionValueType.DATE:
-                    e.Handled = false;
+                    DateTime value1 = e.Value1 is DateTime ? (DateTime)e.Value1 : DateTime.Parse((string)e.Value1);
+                    DateTime value2 = e.Value2 is DateTime ? (DateTime)e.Value2 : DateTime.Parse((string)e.Value2);
+                    e.Result = value1 == value2 ? 0 : (value1 < value2 ? -1 : 1);
+                    e.Handled = true;
                     break;
+
                 case CompletionValueType.DATETIME:
                     e.Handled = false;
                     break;
+
                 case CompletionValueType.STRING:
                     e.Handled = false;
                     break;
+
                 case CompletionValueType.NONE:
                     e.Handled = false;
                     break;
@@ -378,7 +412,7 @@ namespace Resto.Framework.UI.Common
             if (e.Column.VisibleIndex == 0)
             {
                 e.Value = list[e.ListSourceRowIndex].name;
-                valueType = _firstColumnValueType;
+                valueType = m_firstColumnValueType;
             }
             else
             {
@@ -414,7 +448,7 @@ namespace Resto.Framework.UI.Common
 
         private void HideShowFilters()
         {
-            if (_showFromFilter)
+            if (m_showFromFilter)
             {
                 labelControl1.Visible = true;
                 teFilterFrom.Visible = true;
@@ -427,7 +461,7 @@ namespace Resto.Framework.UI.Common
                 sbFilterFromClear.Visible = false;
             }
 
-            if (_showToFilter)
+            if (m_showToFilter)
             {
                 labelControl2.Visible = true;
                 teFilterTo.Visible = true;
@@ -440,7 +474,7 @@ namespace Resto.Framework.UI.Common
                 sbFilterToClear.Visible = false;
             }
 
-            if (_showFromFilter || _showToFilter)
+            if (m_showFromFilter || m_showToFilter)
             {
                 tableLayoutPanel1.SetRowSpan(gridFrom, 6);
                 tableLayoutPanel1.SetRowSpan(gridTo, 6);
@@ -457,33 +491,33 @@ namespace Resto.Framework.UI.Common
             gridFrom.DataSource = null;
             gridTo.DataSource = null;
 
-            _listFrom.Clear();
+            m_listFrom.Clear();
 
-            if (_dataModel == null) return;
+            if (m_dataModel == null) return;
 
-            Record.Columns = _dataModel.Columns;
-            foreach (object o in _dataModel.Data)
+            Record.Columns = m_dataModel.Columns;
+            foreach (object o in m_dataModel.Data)
             {
                 bool add = true;
 
-                foreach (CompletionDataFilter filter in _dataModel.Filters)
+                foreach (CompletionDataFilter filter in m_dataModel.Filters)
                 {
                     if (!filter.IsIncluded(o)) add = false;
                 }
 
                 if (add)
                 {
-                    _listFrom.Add(new Record(o, _dataModel.StringHandler));
+                    m_listFrom.Add(new Record(o, m_dataModel.StringHandler));
                 }
             }
 
-            if (_listTo != null)
+            if (m_listTo != null)
             {
-                foreach (Record record in _listTo)
+                foreach (Record record in m_listTo)
                 {
-                    if (_listFrom.Contains(record))
+                    if (m_listFrom.Contains(record))
                     {
-                        _listFrom.Remove(record);
+                        m_listFrom.Remove(record);
                     }
                 }
             }
@@ -497,27 +531,27 @@ namespace Resto.Framework.UI.Common
             gvSecond.Columns.Clear();
 
             gvFirst.Columns.Add(CreateColumn(
-                firstFieldName,
+                m_firstFieldName,
                 0,
                 "name",
-                _firstColumnSortOrder,
-                _firstColumnValueType));
+                m_firstColumnSortOrder,
+                m_firstColumnValueType));
 
             gvSecond.Columns.Add(CreateColumn(
-                firstFieldName,
+                m_firstFieldName,
                 0,
                 "name",
-                _firstColumnSortOrder,
-                _firstColumnValueType));
+                m_firstColumnSortOrder,
+                m_firstColumnValueType));
 
-            for (int i = 0; i < _dataModel.Columns.Count; i++)
+            for (int i = 0; i < m_dataModel.Columns.Count; i++)
             {
-                gvFirst.Columns.Add(CreateColumn(_dataModel.Columns[i], i + 1));
+                gvFirst.Columns.Add(CreateColumn(m_dataModel.Columns[i], i + 1));
             }
 
-            for (int i = 0; i < _dataModel.Columns.Count; i++)
+            for (int i = 0; i < m_dataModel.Columns.Count; i++)
             {
-                gvSecond.Columns.Add(CreateColumn(_dataModel.Columns[i], i + 1));
+                gvSecond.Columns.Add(CreateColumn(m_dataModel.Columns[i], i + 1));
             }
 
             //gvFirst.SortInfo.ClearAndAddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[]{
@@ -538,8 +572,8 @@ namespace Resto.Framework.UI.Common
             ((ISupportInitialize) (gvSecond)).EndInit();
 
 
-            gridFrom.DataSource = _listFrom;
-            gridTo.DataSource = _listTo;
+            gridFrom.DataSource = m_listFrom;
+            gridTo.DataSource = m_listTo;
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();
@@ -559,7 +593,6 @@ namespace Resto.Framework.UI.Common
 
             return column;
         }
-
 
         private static GridColumn CreateColumn(
             string name,
@@ -628,6 +661,72 @@ namespace Resto.Framework.UI.Common
             column.VisibleIndex = id;
 
             return column;
+        }
+
+        private void AddSelectedRecord()
+        {
+            if (gvFirst.FocusedRowHandle >= 0)
+            {
+                int focusedRow = gvFirst.FocusedRowHandle;
+
+                Record o = m_listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
+
+                AddRecord(o);
+
+                if (m_listFrom.Count > 0)
+                {
+                    gvFirst.FocusedRowHandle = focusedRow;
+                }
+            }
+        }
+
+        private void AddRecord(Record o)
+        {
+            m_listTo.Add(o);
+            m_listFrom.Remove(o);
+
+            gvFirst.RefreshData();
+            gvSecond.RefreshData();
+
+            gvFirst.LayoutChanged();
+
+            if (OnListChanged != null)
+            {
+                OnListChanged();
+            }
+        }
+
+        private void RemoveSelectedRecord()
+        {
+            if (gvSecond.FocusedRowHandle >= 0)
+            {
+                int focusedRow = gvSecond.FocusedRowHandle;
+
+                Record o = m_listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
+
+                RemoveRecord(o);
+
+                if (m_listTo.Count > 0)
+                {
+                    gvSecond.FocusedRowHandle = focusedRow;
+                }
+            }
+        }
+
+        private void RemoveRecord(Record o)
+        {
+            m_listFrom.Add(o);
+            m_listTo.Remove(o);
+
+            gvFirst.RefreshData();
+            gvSecond.RefreshData();
+
+            gvSecond.LayoutChanged();
+
+            if (OnListChanged != null)
+            {
+                OnListChanged();
+            }
         }
 
         #endregion
