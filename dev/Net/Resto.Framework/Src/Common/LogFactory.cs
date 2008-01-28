@@ -156,7 +156,7 @@ namespace Resto.Framework.Common
         {
             Configure(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) 
-                    + @"\Resto\" + "back-log.log");
+                    + @"\iiko\" + "back-log.log");
         }
 
         /// <summary>
