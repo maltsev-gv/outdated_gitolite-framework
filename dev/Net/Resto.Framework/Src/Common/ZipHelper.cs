@@ -39,7 +39,7 @@ namespace Resto.Framework.Common
                 if (File.Exists(tempFileName))
                     File.Delete(tempFileName);
             }
-            catch (Exception e)
+            catch //(Exception e)
             {
                 //LOG.ErrorFormat("Error on temporary file '{0}' deleting: {1}", tempFileName, e.Message);
             }
