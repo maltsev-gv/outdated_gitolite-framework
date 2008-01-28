@@ -118,6 +118,7 @@
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
     <Compile Include="Src\Common\ZipHelper.cs" />
+    <Compile Include="Src\Common\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />

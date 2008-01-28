@@ -7,18 +7,38 @@ using log4net.Layout;
 
 namespace Resto.Framework.Common
 {
-    public class LogFactory
+    /// <summary>
+    /// Класс-фабрика для получения экзмепляров логгера
+    /// </summary>
+    public static class LogFactory
     {
+        // признак инициализированности класса
         private static bool configured;
-
+        // аppender для консоли
         private static ConsoleAppender consoleAppender;
+        // appender для файла
         private static FileAppender fileAppender;
-
+        
+        /// <summary>
+        /// Полная маска форматирования лога
+        /// [Дата/время] уровень лога [ID нити] (Метод@Модуль:Строка)
+        /// </summary>
         public const string DEFAULT_LOG_PATTERN = @"[%d] %5p [%t] (%M@%F:%L) - %m%n";
+        
+        /// <summary>
+        /// Короткая маска форматирования лога
+        /// [HH.mm.ss] уровень лога [ID нити] [название типа:название метода]
+        /// </summary>
         public const string SHORT_LOG_PATTERN = @"[%date{HH:mm:ss,fff}] %5p [%t] [%type{1}:%M] - %m%n";
 
+        /// <summary>
+        /// Уровень лога по умолчанию (DEBUG)
+        /// </summary>
         public const string DEFAULT_LOG_THRESHOLD = "DEBUG";
 
+        /// <summary>
+        /// Зыкрыть все используемые логгеры, освободить рессурсы
+        /// </summary>
         public static void Close()
         {
             if (consoleAppender != null)
@@ -29,32 +49,71 @@ namespace Resto.Framework.Common
             configured = false;
         }
 
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
         public static void Configure(string logFileName)
         {
             Configure(logFileName, DEFAULT_LOG_PATTERN);
         }
 
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
         public static void Configure(string logFileName, string logPattern)
         {
             Configure(logFileName, logPattern, new FileAppender.ExclusiveLock());
         }
 
-        public static void Configure(string logFileName, string logPattern, FileAppender.LockingModelBase lockingModel)
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
+        /// <param name="lockingModel">Модель блокировки лог-файла</param>
+        public static void Configure(string logFileName, string logPattern, 
+            FileAppender.LockingModelBase lockingModel)
+        {
+            Configure(logFileName, logPattern, lockingModel, false, false);
+        }
+
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
+        /// <param name="lockingModel">Модель блокировки лог-файла</param>
+        /// <param name="useAutoSplit">Использовать ли авторазбиение лога</param>
+        /// <param name="useAutoCompress">Использовать ли автосжатие лога</param>
+        public static void Configure(string logFileName, string logPattern, 
+            FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress)
         {
             Close();
             PatternLayout layout = new PatternLayout(logPattern);
             consoleAppender = new ConsoleAppender();
             consoleAppender.Layout = layout;
-            fileAppender = new FileAppender();
+
+            if (!useAutoSplit)
+            {
+                fileAppender = new FileAppender();
+            }
+            else
+            {
+                fileAppender = new ZippedRollingFileAppender(useAutoCompress);
+            }
             fileAppender.File = logFileName;
             fileAppender.Layout = layout;
             if (lockingModel != null)
                 fileAppender.LockingModel = lockingModel;
+
             BasicConfigurator.Configure(consoleAppender);
             BasicConfigurator.Configure(fileAppender);
             fileAppender.ActivateOptions();
             consoleAppender.ActivateOptions();
-            configured = true;
+            configured = true;           
         }
 
         /// <summary>
@@ -90,12 +149,21 @@ namespace Resto.Framework.Common
             }
         }
         
+        /// <summary>
+        /// Инициализировать фабрику "по старой схеме" для BackOffice
+        /// </summary>
         public static void InitForBack()
         {
-            Configure(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + @"\Resto\" +
-                        "back-log.log");
+            Configure(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) 
+                    + @"\Resto\" + "back-log.log");
         }
 
+        /// <summary>
+        /// Получить экземпляр логгера
+        /// </summary>
+        /// <param name="type">Тип, который будет ассоциирован с логгером</param>
+        /// <returns>интерфейс ILog для использования</returns>
         public static ILog GetLogger(Type type)
         {
             if (!configured)

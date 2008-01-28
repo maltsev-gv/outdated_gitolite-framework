@@ -3,7 +3,7 @@ using System.Collections;
 using System.IO;
 using java.util;
 using java.util.zip;
-using log4net;
+//using log4net;
 
 namespace Resto.Framework.Common
 {
@@ -14,7 +14,7 @@ namespace Resto.Framework.Common
     {
         #region ќбщие свойста и методы
         // внутренний экземпл€р логгера
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(ZipHelper));
+        //private static readonly ILog LOG = LogFactory.GetLogger(typeof(ZipHelper));
 
         // размера буфера дл€ чтени€/записи данных. ћеньше 10 б чтобы не загружать Large Object Heap
         private const int BUFF_SIZE = 1024 * 8;
@@ -41,7 +41,7 @@ namespace Resto.Framework.Common
             }
             catch (Exception e)
             {
-                LOG.ErrorFormat("Error on temporary file '{0}' deleting: {1}", tempFileName, e.Message);
+                //LOG.ErrorFormat("Error on temporary file '{0}' deleting: {1}", tempFileName, e.Message);
             }
         }
         #endregion
@@ -119,7 +119,7 @@ namespace Resto.Framework.Common
             string comment = String.Format("Zipped '{0}' by {1} at {2}",
                 packedObjectName, typeof(ZipHelper), DateTime.Now);
             outStream.setComment(comment);
-            LOG.Debug("Creating : " + zipFileName);
+            //LOG.Debug("Creating : " + zipFileName);
             return outStream;
         }
 
@@ -271,7 +271,7 @@ namespace Resto.Framework.Common
             java.io.FileInputStream inStream = new java.io.FileInputStream(fileName);
             try
             {
-                LOG.Debug(" Adding: " + fileName);
+                //LOG.Debug(" Adding: " + fileName);
                 // получаем им€ файла без корн€
                 fileName = fileName.Substring(rootDirLength + 1);
                 // создаем ZipEntry дл€ файла
