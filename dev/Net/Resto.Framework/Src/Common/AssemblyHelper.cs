@@ -27,6 +27,20 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Создать в текущем AppDomain экземпляр типа из заданой сборки 
+        /// (должна раполагаться в одном каталоге с приложением)
+        /// </summary>
+        /// <typeparam name="T">Тип объекта</typeparam>
+        /// <param name="assemblyName">Имя сборки</param>
+        /// <param name="typeName">Имя типа</param>
+        /// <returns>Типизированный экземпляр объекта</returns>
+        public static T GetInstanceFrom<T>(string assemblyName, string typeName)
+        {
+            AppDomain domain;
+            return GetInstanceFrom<T>(assemblyName, typeName, false, out domain);   
+        }
+
+        /// <summary>
         /// Создать экземпляр типа из заданой сборки (должна раполагаться в одном каталоге с приложением)
         /// </summary>
         /// <typeparam name="T">Тип объекта</typeparam>
