@@ -92,6 +92,12 @@
     <Compile Include="Src\Common\Crypto\DESCrypter.cs" />
     <Compile Include="Src\Common\Crypto\DesSettings.cs" />
     <Compile Include="Src\Common\Crypto\NoneCrypter.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\Dbi.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiCursor.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiDatabase.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiEnvironment.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiException.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiRecord.cs" />
     <Compile Include="Src\Common\DataClasses\Attributes.cs" />
     <Compile Include="Src\Common\DataClasses\ByValue.cs" />
     <Compile Include="Src\Common\DataClasses\ByValueList.cs" />
