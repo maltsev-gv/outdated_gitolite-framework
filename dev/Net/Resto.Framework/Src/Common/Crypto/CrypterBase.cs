@@ -12,7 +12,7 @@ namespace Resto.Framework.Common.Crypto
 
         public abstract void WriteContainerInfo(XmlWriter writer);
 
-        public abstract IXmlStored Settings{ get; }
+        public abstract IXmlStored Settings { get; set; }
 
     }
 }

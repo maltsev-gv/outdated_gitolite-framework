@@ -26,6 +26,7 @@ namespace Resto.Framework.Common.Crypto
         public override IXmlStored Settings
         {
             get { return null; }
+            set { return; }
         }
     }
 }

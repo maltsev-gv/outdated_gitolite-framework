@@ -24,10 +24,11 @@ namespace Resto.Framework.Common.Crypto
             get { return CryptoAlgorithmType.DES; }
         }
 
-        private readonly DesSettings settings = new DesSettings();
+        private DesSettings settings = new DesSettings();
         public override IXmlStored Settings
         {
             get { return settings; }
+            set { settings = (DesSettings)value; }
         }
     }
 }
