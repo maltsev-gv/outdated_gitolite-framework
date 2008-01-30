@@ -14,7 +14,7 @@ namespace Resto.Framework.Common.Crypto
         #region Общие методы и свойства
         public const string DEFAULT_CONTAINER_NAME = "iikoData.xml";
         private const int CONTAINER_VERSION = 1;
-        public const string DATE_TIME_FORMAT = "dd.MM.yyyy hh:mm:ss";
+        public const string DATE_TIME_FORMAT = "dd.MM.yyyy HH:mm:ss";
 
         private static void WriteXMLAttribute(XmlWriter writer, string attributeName, string attributeValue)
         {
