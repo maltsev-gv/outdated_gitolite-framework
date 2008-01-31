@@ -37,6 +37,11 @@ namespace Resto.Framework.Common
         public const string DEFAULT_LOG_THRESHOLD = "DEBUG";
 
         /// <summary>
+        /// Маска форматирования дат для вывода в лог
+        /// </summary>
+        public const string DEFAULT_DATE_TIME_FORMAT = "dd:MM:yyyy HH:mm:ss";
+
+        /// <summary>
         /// Зыкрыть все используемые логгеры, освободить рессурсы
         /// </summary>
         public static void Close()
