@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using System.Diagnostics;
 
 namespace Resto.Framework.Common.DataAccess.BDE
@@ -21,23 +22,38 @@ namespace Resto.Framework.Common.DataAccess.BDE
     /// </exception>
     public class DbiRecord
     {
+        #region Constants
+
         private const int NO_FIELD = -1;
 
-        private readonly DbiCursor cursor;
+        #endregion Constants
+
+        #region Data Members
+
+        private readonly DbiCursor m_cursor;
         private readonly byte[] record;
-        private int blobField = NO_FIELD;
+        private int m_blobField = NO_FIELD;
+
+        #endregion
+
+        #region Constructors
 
         /// <summary>
         /// Внутренний конструктор, вызывается из <see cref="DbiCursor"/>.
         /// </summary>
-        /// <param name="cursor">Курсор</param>
-        /// <param name="iRecBufSize">Размер памяти для записи</param>
+        /// <param name="cursor">Курсор.</param>
+        /// <param name="iRecBufSize">Размер памяти для записи.</param>
         internal DbiRecord(DbiCursor cursor, int iRecBufSize)
         {
-            this.cursor = cursor;
+            this.m_cursor = cursor;
             record = new byte[iRecBufSize];
+
             Initialize();
         }
+
+        #endregion
+
+        #region Properties
 
         /// <summary>
         /// Получить курсор, который соответствует этой записи.
@@ -45,7 +61,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <value>Курсор</value>
         public DbiCursor Cursor
         {
-            get { return cursor; }
+            get { return m_cursor; }
         }
 
         /// <summary>
@@ -56,6 +72,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         {
             get { return record; }
         }
+
+        #endregion Properties
+
+        #region Methods
 
         /// <summary>
         /// Инициализация записи.
@@ -74,99 +94,153 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </remarks>
         public void Initialize()
         {
-            Dbi.CheckError(Dbi.InitRecord(cursor.RawCursor, record));
+            UInt16 uiRet = Dbi.InitRecord(m_cursor.RawCursor, record);
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле <c>NULL</c> или очистить его (зависит от типа поля).
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],IntPtr)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
         public void PutNull(int fieldIndex)
         {
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, IntPtr.Zero));
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                IntPtr.Zero);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле массив байтов.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],byte[])"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Массив байтов</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Массив байтов.</param>
         public void PutBytes(int fieldIndex, byte[] value)
         {
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, value));
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                value);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле значение строкового типа.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],string)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Значение</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
         public void PutString(int fieldIndex, string value)
         {
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, value));
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                value);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле значение типа <c>short</c> или <c>Int16</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref short)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Значение</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
         public void PutInt16(int fieldIndex, short value)
         {
             short val = value;
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, ref val));
+
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                ref val);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле значение типа <c>int</c> или <c>Int32</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref int)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Значение</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
         public void PutInt32(int fieldIndex, int value)
         {
             int val = value;
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, ref val));
+
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                ref val);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле значение типа <c>ushort</c> или <c>UInt16</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref ushort)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Значение</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
         public void PutUInt16(int fieldIndex, ushort value)
         {
             ushort val = value;
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, ref val));
+
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                ref val);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле значение типа <c>uint</c> или <c>UInt32</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref uint)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Значение</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
         public void PutUInt32(int fieldIndex, uint value)
         {
             uint val = value;
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, ref val));
+
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                ref val);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
         /// Записать в поле значение типа <c>double</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref double)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Значение</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
         public void PutDouble(int fieldIndex, double value)
         {
             double val = value;
-            Dbi.CheckError(Dbi.PutField(cursor.RawCursor, (ushort)fieldIndex, record, ref val));
+
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                ref val);
+
+            Dbi.CheckError(uiRet);
         }
 
         /// <summary>
@@ -180,34 +254,55 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// BLOB. Выполнение данного соглашения возлагается на вызывающую сторону,
         /// в случае нарушения, в режиме отладки сработает <c>assert</c>.
         /// </remarks>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <param name="value">Массив байтов</param>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Массив байтов.</param>
         public void PutBlob(int fieldIndex, byte[] value)
         {
             try
             {
-                Debug.Assert(blobField == NO_FIELD);
+                Debug.Assert(m_blobField == NO_FIELD);
 
+                //
                 // Открываем поле
                 //
-                Dbi.CheckError(Dbi.OpenBlob(cursor.RawCursor, record, (ushort)fieldIndex, Dbi.OpenMode.dbiREADWRITE));
+                UInt16 uiRet = Dbi.OpenBlob(
+                    m_cursor.RawCursor,
+                    record,
+                    (ushort)fieldIndex,
+                    Dbi.OpenMode.dbiREADWRITE);
 
+                Dbi.CheckError(uiRet);
+
+                //
                 // Запоминаем открытое поле
                 //
-                blobField = fieldIndex;
+                m_blobField = fieldIndex;
 
+                //
                 // Устанавливаем значение
                 //
-                Dbi.CheckError(Dbi.PutBlob(cursor.RawCursor, record, (ushort)fieldIndex, 0, (uint)value.Length, value));
+                uiRet = Dbi.PutBlob(
+                    m_cursor.RawCursor,
+                    record,
+                    (ushort)fieldIndex,
+                    0,
+                    (uint)value.Length,
+                    value);
+
+                Dbi.CheckError(uiRet);
             }
             catch (DbiException)
             {
                 // Если ошибка и поле уже открыто, то закрываем его
                 //
-                if (blobField != NO_FIELD)
+                if (m_blobField != NO_FIELD)
                 {
-                    Dbi.FreeBlob(cursor.RawCursor, record, (ushort) blobField);
-                    blobField = NO_FIELD;
+                    Dbi.FreeBlob(
+                        m_cursor.RawCursor,
+                        record,
+                        (ushort) m_blobField);
+
+                    m_blobField = NO_FIELD;
                 }
 
                 throw;
@@ -223,112 +318,286 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         public void FlushBlob()
         {
-            if (blobField != NO_FIELD)
+            if (m_blobField != NO_FIELD)
             {
-                ushort field = (ushort)blobField;
-                blobField = NO_FIELD;
-                Dbi.CheckError(Dbi.FreeBlob(cursor.RawCursor, record, field));
+                ushort field = (ushort)m_blobField;
+                m_blobField = NO_FIELD;
+
+                UInt16 uiRet = Dbi.FreeBlob(
+                    m_cursor.RawCursor,
+                    record,
+                    field);
+
+                Dbi.CheckError(uiRet);
             }
         }
-
-        // TODO: Для получения строки нужно несколько больше манипуляций
-        //       Необходимо выделить буфер нужного размера, получить туда
-        //       значение поля и преобразовать в строку.
-        //
-        //public string GetString(int fieldIndex)
-        //{
-        //    byte[] buffer; <---
-        //    bool blank;
-        //    Dbi.GetField(cursor.Cursor, (ushort)fieldIndex, record, out buffer, out blank);
-        //    if (blank)
-        //        return null;
-        //    else
-        //        return buffer.ToString(); <---
-        //}
 
         /// <summary>
         /// Получить значение поля типа <c>short</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out short,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <returns><c>Nullable</c> значение поля</returns>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
         public short? GetInt16(int fieldIndex)
         {
             short val;
             bool blank;
-            Dbi.GetField(cursor.RawCursor, (ushort)fieldIndex, record, out val, out blank);
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out val,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
             if (blank)
+            {
                 return null;
+            }
             else
+            {
                 return val;
+            }
         }
 
         /// <summary>
         /// Получить значение поля типа <c>int</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out int,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <returns><c>Nullable</c> значение поля</returns>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
         public int? GetInt32(int fieldIndex)
         {
             int val;
             bool blank;
-            Dbi.GetField(cursor.RawCursor, (ushort)fieldIndex, record, out val, out blank);
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out val,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
             if (blank)
+            {
                 return null;
+            }
             else
+            {
                 return val;
+            }
         }
 
         /// <summary>
         /// Получить значение поля типа <c>ushort</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out ushort,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <returns><c>Nullable</c> значение поля</returns>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
         public ushort? GetUInt16(int fieldIndex)
         {
             ushort val;
             bool blank;
-            Dbi.GetField(cursor.RawCursor, (ushort)fieldIndex, record, out val, out blank);
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out val,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
             if (blank)
+            {
                 return null;
+            }
             else
+            {
                 return val;
+            }
         }
 
         /// <summary>
         /// Получить значение поля типа <c>uint</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out uint,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <returns><c>Nullable</c> значение поля</returns>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
         public uint? GetUInt32(int fieldIndex)
         {
             uint val;
             bool blank;
-            Dbi.GetField(cursor.RawCursor, (ushort)fieldIndex, record, out val, out blank);
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out val,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
             if (blank)
+            {
                 return null;
+            }
             else
+            {
                 return val;
+            }
         }
 
         /// <summary>
         /// Получить значение поля типа <c>double</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out double,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля</param>
-        /// <returns><c>Nullable</c> значение поля</returns>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
         public double? GetDouble(int fieldIndex)
         {
             double val;
             bool blank;
-            Dbi.GetField(cursor.RawCursor, (ushort)fieldIndex, record, out val, out blank);
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out val,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
             if (blank)
+            {
                 return null;
+            }
             else
+            {
                 return val;
+            }
         }
+
+        /// <summary>
+        /// Получить значение поля типа <c>Date</c>.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
+        public DateTime? GetDate(int fieldIndex)
+        {
+            int value;
+            bool blank;
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out value,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
+            if (blank)
+            {
+                return null;
+            }
+            else
+            {
+                ushort month;
+                ushort day;
+                short year;
+
+                uiRet = Dbi.DateDecode(
+                    value,
+                    out month,
+                    out day,
+                    out year);
+
+                Dbi.CheckError(uiRet);
+
+                return new DateTime(year, month, day);
+            }
+        }
+
+        /// <summary>
+        /// Получить значение поля типа <c>Time</c>.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns><c>Nullable</c> значение поля.</returns>
+        public DateTime? GetTime(int fieldIndex)
+        {
+            int value;
+            bool blank;
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                out value,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
+            if (blank)
+            {
+                return null;
+            }
+            else
+            {
+                ushort hour;
+                ushort minutes;
+                ushort mseconds;
+
+                uiRet = Dbi.TimeDecode(
+                    value,
+                    out hour,
+                    out minutes,
+                    out mseconds);
+
+                Dbi.CheckError(uiRet);
+
+                DateTime dateTime = new DateTime();
+                dateTime.AddHours(hour);
+                dateTime.AddMinutes(minutes);
+                dateTime.AddMilliseconds(mseconds);
+
+                return dateTime;
+            }
+        }
+
+        /// <summary>
+        /// Получить значение поля типа <c>String</c>.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns>Значение поля.</returns>
+        public string GetString(int fieldIndex)
+        {
+            byte[] pSrc = new byte[m_cursor[fieldIndex - 1].iLen];
+            bool blank;
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                pSrc,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
+            if (blank)
+            {
+                return null;
+            }
+            else
+            {
+                return ASCIIEncoding.ASCII.GetString(pSrc);
+            }
+        }
+
+        #endregion
     }
 }

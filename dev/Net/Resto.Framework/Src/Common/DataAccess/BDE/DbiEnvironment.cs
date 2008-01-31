@@ -17,7 +17,13 @@ namespace Resto.Framework.Common.DataAccess.BDE
     /// </exception>
     public class DbiEnvironment : IDisposable
     {
+        #region Data Members
+
         private bool disposed = false;
+
+        #endregion
+
+        #region Constructors
 
         /// <summary>
         /// Конструктор среды выполнения с настройками по умолчанию.
@@ -32,26 +38,38 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// Конструктор среды выполнения.
         /// <seealso cref="Dbi.Init"/>
         /// </summary>
-        /// <param name="pEnv">Настройки среды выполнения</param>
+        /// <param name="pEnv">Настройки среды выполнения.</param>
         public DbiEnvironment(Dbi.Env pEnv)
         {
             Dbi.CheckError(Dbi.Init(pEnv));
         }
+
+        #endregion
+
+        #region Destructor
 
         ~DbiEnvironment()
         {
             Dispose();
         }
 
+        #endregion
+
+        #region Methods
+
         /// <summary>
         /// Добавить пароль в текущую сессию.
         /// <seealso cref="Dbi.AddPassword"/>
         /// </summary>
-        /// <param name="pszPassword">Пароль</param>
+        /// <param name="pszPassword">Пароль.</param>
         public void AddPassword(string pszPassword)
         {
             Dbi.CheckError(Dbi.AddPassword(pszPassword));
         }
+
+        #endregion
+
+        #region IDisposable Members
 
         /// <summary>
         /// Очистка unmanaged ресурсов.
@@ -68,5 +86,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 }
             }
         }
+
+        #endregion
     }
 }

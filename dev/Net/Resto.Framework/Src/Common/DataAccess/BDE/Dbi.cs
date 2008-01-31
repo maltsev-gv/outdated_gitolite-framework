@@ -19,10 +19,14 @@ namespace Resto.Framework.Common.DataAccess.BDE
     /// </remarks>
     /// <exception cref="DllNotFoundException">
     /// Если библиотека BDE не установлена или в систме не указан
-    /// путь до <c>isapi32.dll</c>.
+    /// путь до <c>idapi32.dll</c>.
     /// </exception>
     public class Dbi
     {
+        #region Constants
+
+        public const string DEFAULT_PASSWORD = "jIGGAe";
+
         public const string IDAPI32 = "idapi32.dll";
 
         public const UInt16 DBIINTFVER = 300;   // Version of the interface
@@ -59,6 +63,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public const UInt16 fldFLOATIEEE    = 14; // 80-bit IEEE float
         public const UInt16 fldVARBYTES     = 15; // Length prefixed var bytes
         public const UInt16 fldLOCKINFO     = 16; // Look for LOCKINFO typedef
+
+        #endregion
 
         // Database/Table Share type
         public enum ShareMode
@@ -126,6 +132,22 @@ namespace Resto.Framework.Common.DataAccess.BDE
             dbiDelayedUpdCancel          = 1,  // Rollback the updates
             dbiDelayedUpdCancelCurrent   = 2,  // Cancel the Current Rec Change.
             dbiDelayedUpdPrepare         = 3   // Phase1 of two Phase commit.
+        }
+
+        /// <summary>
+        /// Enumerates query languages supported by BDE.
+        /// </summary>
+        public enum QueryLanguage
+        {
+            QRYLANG_UNKNOWN = 0,
+            /// <summary>
+            /// QBE query language
+            /// </summary>
+            QRYLANG_QBE = 1,
+            /// <summary>
+            /// SQL query language
+            /// </summary>
+            QRYLANG_SQL = 2
         }
 
         // Database handle
@@ -210,13 +232,13 @@ namespace Resto.Framework.Common.DataAccess.BDE
             public PRVType eprvRights;          // Table  rights
             public UInt16 iFmlRights;           // Family rights
             public UInt16 iPasswords;           // Number of Aux passwords
-            public UInt16 iCodePage;            // Codepage (0 if unknown)
+            public UInt16 iCodePage;            // Code page (0 if unknown)
             public UInt16 bProtected;           // Table is protected by password
             public UInt16 iTblLevel;            // Driver dependent table level
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = DBIMAXNAMELEN + 1)]
             public string szLangDriver;         // Language driver name
             public UInt16 bFieldMap;            // Field map active
-            public UInt16 iBlockSize;           // Physical file blocksize in K
+            public UInt16 iBlockSize;           // Physical file block size in K
             public UInt16 bStrictRefInt;        // Strict referential integrity
             public UInt16 iFilters;             // Number of filters
             public UInt16 bTempTable;           // Table is a temporary table
@@ -286,7 +308,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         // Initializes the engine environment. Default settings can be overwritten
         // by supplying the appropriate settings. Defaults are read from the system
-        // configuration file. pEnv can be NULLP to get the system defautls.
+        // configuration file. pEnv can be NULLP to get the system defaults.
         public static UInt16 Init(Env pEnv)
         {
             return InitFn(DBIINTFVER, pEnv);
@@ -298,17 +320,17 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         [DllImport(IDAPI32, EntryPoint = "DbiOpenDatabase")]
         public static extern UInt16 OpenDatabase(
-            string pszDbName,           // Database name
-            string pszDbType,           // Database type (NULL: Universal)
-            OpenMode eOpenMode,         // Open type
-            ShareMode eShareMode,       // Share type
-            string pszPassword,         // Password
-            UInt16 iOptFlds,            // Number of optional Params
+            string pszDbName,                   // Database name
+            string pszDbType,                   // Database type (NULL: Universal)
+            OpenMode eOpenMode,                 // Open type
+            ShareMode eShareMode,               // Share type
+            string pszPassword,                 // Password
+            UInt16 iOptFlds,                    // Number of optional Params
             [MarshalAs(UnmanagedType.LPArray)]
-                FLDDesc[] pOptFldDesc,      // Optional Field Descriptors
+            FLDDesc[] pOptFldDesc,              // Optional Field Descriptors
             [MarshalAs(UnmanagedType.LPArray)]
-                byte[] pOptParams,          // Optional Params
-            out Db phDb);               // Returnd database handle
+            byte[] pOptParams,                  // Optional Params
+            out Db phDb);                       // Returned database handle
 
         // Close a database
         [DllImport(IDAPI32, EntryPoint = "DbiCloseDatabase")]
@@ -778,5 +800,23 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public static extern UInt16 ApplyDelayedUpdates(
             Cursor hCursor,             // Delayed update cursor handle
             DelayedUpdCmd eUpdCmd);     // Op Type: Commit or Rollback.
+
+        /// <summary>
+        /// This function is used to immediately prepare and execute a query.
+        /// If the query returns a result set, the cursor handle to the result set is returned into the address given by phCur.
+        /// If the query does not generate a result set, the returned cursor handle is zero.
+        /// If no cursor handle address is given and a result set would be returned, the result set is discarded.
+        /// </summary>
+        /// <param name="hDb">The database handle.</param>
+        /// <param name="queryLanguage">The <see cref="Resto.Framework.Common.DataAccess.BDE.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
+        /// <param name="query">The query string, formulated in the appropriate language.</param>
+        /// <param name="phCursor">The returned cursor handle.</param>
+        /// <returns></returns>
+        [DllImport(IDAPI32, EntryPoint = "DbiQExecDirect")]
+        public static extern UInt16 QExecDirect(
+            Db hDb,
+            QueryLanguage queryLanguage,
+            string query,
+            out Cursor phCursor);
     }
 }

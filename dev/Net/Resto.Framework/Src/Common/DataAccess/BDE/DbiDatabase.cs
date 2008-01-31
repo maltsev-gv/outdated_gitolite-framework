@@ -14,8 +14,14 @@ namespace Resto.Framework.Common.DataAccess.BDE
     /// </exception>
     public class DbiDatabase : IDisposable
     {
-        private bool disposed = false;
+        #region Data Members
+
+        private bool m_disposed = false;
         private Dbi.Db db;
+
+        #endregion
+
+        #region Constructors
 
         /// <summary>
         /// Конструктор базы данных.
@@ -25,28 +31,35 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="eShareMode">Режим совместного использования</param>
         public DbiDatabase(Dbi.OpenMode eOpenMode, Dbi.ShareMode eShareMode)
         {
-            Dbi.CheckError(
-                Dbi.OpenDatabase(
-                    null,
-                    null,
-                    eOpenMode,
-                    eShareMode,
-                    null,
-                    0,
-                    null,
-                    null,
-                    out db));
+            Dbi.CheckError(Dbi.OpenDatabase(
+                null,
+                null,
+                eOpenMode,
+                eShareMode,
+                null,
+                0,
+                null,
+                null,
+                out db));
         }
+
+        #endregion
+
+        #region Destructor
 
         ~DbiDatabase()
         {
-            Dispose();
+            ((IDisposable)this).Dispose();
         }
+
+        #endregion
+
+        #region Properties
 
         /// <summary>
         /// Низкоуровневый доступ к идентификатору базы данных.
         /// </summary>
-        /// <value>Идентификатор базы данных</value>
+        /// <value>Идентификатор базы данных.</value>
         public Dbi.Db RawDb
         {
             get { return db; }
@@ -56,20 +69,24 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// Установить текущую директорию для базы данных.
         /// <seealso cref="Dbi.SetDirectory"/>
         /// </summary>
-        /// <value>Директория базы данных</value>
+        /// <value>Директория базы данных.</value>
         public string Directory
         {
             set { Dbi.CheckError(Dbi.SetDirectory(db, value)); }
         }
 
+        #endregion
+
+        #region Methods
+
         /// <summary>
         /// Открыть курсор для доступа к таблице.
         /// <seealso cref="Dbi.OpenTable"/>
         /// </summary>
-        /// <param name="pszTableName">Имя таблицы</param>
-        /// <param name="eOpenMode">Режим открытия</param>
-        /// <param name="eShareMode">Режим совместного использования</param>
-        /// <param name="exltMode">Режим импользования полей</param>
+        /// <param name="pszTableName">Имя таблицы.</param>
+        /// <param name="eOpenMode">Режим открытия.</param>
+        /// <param name="eShareMode">Режим совместного использования.</param>
+        /// <param name="exltMode">Режим импользования полей.</param>
         /// <returns>Курсор</returns>
         public DbiCursor OpenTable(
             string pszTableName,        // Table name or file name
@@ -77,7 +94,12 @@ namespace Resto.Framework.Common.DataAccess.BDE
             Dbi.ShareMode eShareMode,   // Excl or Share
             Dbi.XLTMode exltMode)       // Xlate mode
         {
-            return new DbiCursor(this, pszTableName, eOpenMode, eShareMode, exltMode);
+            return new DbiCursor(
+                this,
+                pszTableName,
+                eOpenMode,
+                eShareMode,
+                exltMode);
         }
 
         /// <summary>
@@ -88,59 +110,91 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// Если значение <c>true</c>, то перезаписывать таблицу,
         /// если <c>false</c> - не переписывать
         /// </param>
-        /// <param name="pszSrcTableName">Имя исходной таблицы</param>
-        /// <param name="pszSrcDriverType">Тип драйвера исходной таблицы</param>
-        /// <param name="pszDestTableName">Имя таблицы результата</param>
+        /// <param name="pszSrcTableName">Имя исходной таблицы.</param>
+        /// <param name="pszSrcDriverType">Тип драйвера исходной таблицы.</param>
+        /// <param name="pszDestTableName">Имя таблицы результата.</param>
         public void CopyTable(
             bool bOverWrite,            // True, to overwrite existing file
             string pszSrcTableName,     // Source table name
             string pszSrcDriverType,    // Source driver type
             string pszDestTableName)    // Destination table name
         {
-            Dbi.CheckError(Dbi.CopyTable(db, bOverWrite, pszSrcTableName, pszSrcDriverType, pszDestTableName));
+            Dbi.CheckError(Dbi.CopyTable(
+                db,
+                bOverWrite,
+                pszSrcTableName,
+                pszSrcDriverType,
+                pszDestTableName));
         }
 
         /// <summary>
         /// Очистить таблицу, определенную курсором.
         /// <seealso cref="Dbi.EmptyTable(Dbi.Db,Dbi.Cursor,string,string)"/>
         /// </summary>
-        /// <param name="hCursor">Курсор</param>
-        /// <param name="pszDriverType">Тип драйвера</param>
-        public void EmptyTable(
-            DbiCursor hCursor,          // Cursor (OR)
-            string pszDriverType)       // Driver type /NULL
+        /// <param name="hCursor">Курсор.</param>
+        /// <param name="pszDriverType">Тип драйвера.</param>
+        public void EmptyTable(DbiCursor hCursor, string pszDriverType)
         {
-            Dbi.CheckError(Dbi.EmptyTable(db, hCursor.RawCursor, null, pszDriverType));
+            Dbi.CheckError(Dbi.EmptyTable(
+                db,
+                hCursor.RawCursor,
+                null,
+                pszDriverType));
         }
 
         /// <summary>
         /// Очистить таблицу, определенную именем.
         /// <seealso cref="Dbi.EmptyTable(Dbi.Db,IntPtr,string,string)"/>
         /// </summary>
-        /// <param name="pszTableName">Имя таблицы</param>
-        /// <param name="pszDriverType">Тип драйвера</param>
-        public void EmptyTable(
-            string pszTableName,        // Table name
-            string pszDriverType)       // Driver type /NULL
+        /// <param name="pszTableName">Имя таблицы.</param>
+        /// <param name="pszDriverType">Тип драйвера.</param>
+        public void EmptyTable(string pszTableName, string pszDriverType)
         {
-            Dbi.CheckError(Dbi.EmptyTable(db, IntPtr.Zero, pszTableName, pszDriverType));
+            Dbi.CheckError(Dbi.EmptyTable(
+                db,
+                IntPtr.Zero,
+                pszTableName,
+                pszDriverType));
         }
+
+        /// <summary>
+        /// Executes the specified query.
+        /// </summary>
+        /// <param name="queryLanguage">The <see cref="Resto.Framework.Common.DataAccess.BDE.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
+        /// <param name="query">The query string, formulated in the appropriate language.</param>
+        /// <returns>The <see cref="Resto.Framework.Common.DataAccess.BDE.DbiCursor"/> class instance.</returns>
+        public DbiCursor QExecDirect(Dbi.QueryLanguage queryLanguage, string query)
+        {
+            return new DbiCursor(
+                this,
+                queryLanguage,
+                query);
+        }
+
+        #endregion Methods
+
+        #region IDisposable Members
 
         /// <summary>
         /// Очистка unmanaged ресурсов.
         /// <seealso cref="Dbi.CloseDatabase"/>
         /// </summary>
-        public void Dispose()
+        void IDisposable.Dispose()
         {
             lock (this)
             {
-                if (!disposed)
+                if (!m_disposed)
                 {
                     if (db.Handle != IntPtr.Zero)
+                    {
                         Dbi.CloseDatabase(ref db);
-                    disposed = true;
+                    }
+
+                    m_disposed = true;
                 }
             }
         }
+
+        #endregion
     }
 }
