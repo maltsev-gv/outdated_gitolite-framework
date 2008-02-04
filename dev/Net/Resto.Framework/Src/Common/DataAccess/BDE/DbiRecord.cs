@@ -333,6 +333,29 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
+        /// Получить массив байтов.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="buffer">Массив байтов.</param>
+        /// <returns><c>true</c> - если поле успешно считано,
+        /// <c>false</c> - если поле пустое.</returns>
+        public bool GetBytes(int fieldIndex, byte[] buffer)
+        {
+            bool blank;
+
+            UInt16 uiRet = Dbi.GetField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                buffer,
+                out blank);
+
+            Dbi.CheckError(uiRet);
+
+            return !blank;
+        }
+
+        /// <summary>
         /// Получить значение поля типа <c>short</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out short,out bool)"/>
         /// </summary>
