@@ -79,6 +79,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Src\Common\AssemblyHelper.cs" />
+    <Compile Include="Src\Common\BackgroundWorkerWrapper.cs" />
     <Compile Include="Src\Common\BaseEntityManager.cs" />
     <Compile Include="Src\Common\CommonReferences.cs" />
     <Compile Include="Src\Common\Crc32Helper.cs" />
@@ -116,6 +117,7 @@
     <Compile Include="Src\Common\EntityManager.cs" />
     <Compile Include="Src\Common\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
+    <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
     <Compile Include="Src\Common\ZipHelper.cs" />
     <Compile Include="Src\Common\ZippedRollingFileAppender.cs" />
