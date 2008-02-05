@@ -1,3 +1,4 @@
+using System;
 using System.Xml;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
@@ -6,12 +7,21 @@ namespace Resto.Framework.Common.Crypto
 {
     public sealed class DesSettings : IXmlStored
     {
+        private const int KEY_LENGTH = 8;
+
         #region Field / Properties
         private byte[] key;
         public byte[] Key
         {
             get { return key; }
-            set { key = value; }
+            set
+            {
+                if ((value == null) || value.Length != KEY_LENGTH)
+                {
+                    throw new RestoException("Invalid key length for DES algorithm. Must be: " + KEY_LENGTH);
+                }
+                key = value;
+            }
         }
         #endregion
 
@@ -25,6 +35,12 @@ namespace Resto.Framework.Common.Crypto
         {
             XmlNode node = settingsNode.SelectSingleNode(CryptoXmlConsts.desSettingsKey);
             // TODO : чтение ключа
+            if ((node.ChildNodes.Count == 0) || 
+                (node.ChildNodes[0].NodeType != XmlNodeType.CDATA))
+            {
+                throw new RestoException("Can not find KEY section");
+            }
+            Key = Convert.FromBase64String(node.ChildNodes[0].Value);
         }
 
         /// <summary>
@@ -35,6 +51,7 @@ namespace Resto.Framework.Common.Crypto
         {
             XmlNode node = XmlHelper.SetNode(settingsNode, CryptoXmlConsts.desSettingsKey, null);
             // TODO : запись ключа
+            XmlHelper.AppendCDataSection(node, Convert.ToBase64String(key));
         }
 
         #endregion

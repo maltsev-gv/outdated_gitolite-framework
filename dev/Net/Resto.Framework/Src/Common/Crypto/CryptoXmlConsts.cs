@@ -11,6 +11,7 @@ namespace Resto.Framework.Common.Crypto
         #region DESSettings
         public const string desSettingsRootNode = "desSettings";
         public const string desSettingsKey = "key";
+        public const string desSettingsKeyHash = "keyHash";
         #endregion
 
     }
