@@ -157,7 +157,7 @@ namespace Resto.Framework.Common
             // проверяем корректность задания результирующего zip-файла
             CheckDestinationZip(zipFileName);
 
-            if (sourceDir.EndsWith("\\"))
+            if (!sourceDir.EndsWith("\\"))
                 sourceDir += "\\";
 
             // рекурсивно архивируем папку
@@ -273,7 +273,7 @@ namespace Resto.Framework.Common
             {
                 //LOG.Debug(" Adding: " + fileName);
                 // получаем имя файла без корня
-                fileName = fileName.Substring(rootDirLength + 1);
+                fileName = fileName.Substring(rootDirLength);
                 // создаем ZipEntry для файла
                 ZipEntry entry = new ZipEntry(fileName);
                 outStream.putNextEntry(entry);

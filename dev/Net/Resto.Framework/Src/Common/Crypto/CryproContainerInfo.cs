@@ -46,8 +46,8 @@ namespace Resto.Framework.Common.Crypto
             internal set { length = value; }
         }
 
-        private int crc32;
-        public int Crc32
+        private uint crc32;
+        public uint Crc32
         {
             get { return crc32; }
             internal set { crc32 = value; }

@@ -226,14 +226,16 @@ namespace Resto.Framework.Common.Crypto
                     return false;
             }
 
-            info.CryptoSettingsStr = reader.ReadInnerXml();
+            reader.Read();
+            info.CryptoSettingsStr = reader.ReadOuterXml();
             return true;
         }
 
         private static bool ReadMetadataSection(XmlReader reader, CryptoContainerInfo info, out string error)
         {
             error = null;
-            info.MetadataStr = reader.Value;
+            reader.Read();
+            info.MetadataStr = reader.ReadOuterXml();
             return true;
         }
 
@@ -246,26 +248,27 @@ namespace Resto.Framework.Common.Crypto
                 return false;                
             }
             
-            int temp;
-            if (!int.TryParse(reader.Value, out temp))
+            int tempInt;
+            if (!int.TryParse(reader.Value, out tempInt))
             {
                 error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
                 return false;
             }
-            info.Length = temp;
+            info.Length = tempInt;
 
             if (!reader.MoveToAttribute(CryptoContainerXmlConsts.DataCrc32))
             {
                 error = String.Format(ATTRIBUTE_NOT_FOUND_TEMPATE, CryptoContainerXmlConsts.DataCrc32);
                 return false;
             }
-           
-            if (!int.TryParse(reader.Value, out temp))
+
+            uint tempUint;
+            if (!uint.TryParse(reader.Value, out tempUint))
             {
                 error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
                 return false;
             }
-            info.Crc32 = temp;
+            info.Crc32 = tempUint;
 
             reader.MoveToElement();
             reader.Read();
@@ -283,6 +286,12 @@ namespace Resto.Framework.Common.Crypto
 
         public static bool ReadContainer(string containerFileName, out CryptoContainerInfo info, 
             out string error)
+        {
+            return ReadContainer(containerFileName, true, out info, out error);
+        }
+
+        public static bool ReadContainer(string containerFileName, bool readDataSection,
+            out CryptoContainerInfo info, out string error)
         {
             info = new CryptoContainerInfo();
             try
@@ -316,7 +325,7 @@ namespace Resto.Framework.Common.Crypto
                                             return false;
                                         break;
                                     case CryptoContainerXmlConsts.DataNode:
-                                        if (!ReadDataSection(reader, info, out error))
+                                        if ((readDataSection) && (!ReadDataSection(reader, info, out error)))
                                             return false;
                                         break;
                                 }
@@ -326,7 +335,7 @@ namespace Resto.Framework.Common.Crypto
                     }
                 }
 
-                if (!info.ValidateData(out error))
+                if ((readDataSection) && (!info.ValidateData(out error)))
                     return false;
 
                 return true;

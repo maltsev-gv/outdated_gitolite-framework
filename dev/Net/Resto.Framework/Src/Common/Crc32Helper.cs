@@ -5,8 +5,9 @@ namespace Resto.Framework.Common
     /// <summary>
     /// Вспомогательный класс для вычисления контрольных сумм (CRC32)
     /// </summary>
-    public class Crc32Helper
+    public static class Crc32Helper
     {
+        #region CRC_TABLE
         internal static readonly uint[] CRC_Table = new uint[]
 		{
 			0x00000000u,0x77073096u,0xee0e612cu,0x990951bau,0x076dc419u,0x706af48fu,0xe963a535u,0x9e6495a3u,
@@ -42,6 +43,7 @@ namespace Resto.Framework.Common
 			0xbdbdf21cu,0xcabac28au,0x53b39330u,0x24b4a3a6u,0xbad03605u,0xcdd70693u,0x54de5729u,0x23d967bfu,
 			0xb3667a2eu,0xc4614ab8u,0x5d681b02u,0x2a6f2b94u,0xb40bbe37u,0xc30c8ea1u,0x5a05df1bu,0x2d02ef8du
 		};
+        #endregion
 
         /// <summary>
         /// Вычисление CRC32 для файла
