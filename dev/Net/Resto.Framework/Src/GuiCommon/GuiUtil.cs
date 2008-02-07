@@ -5,13 +5,12 @@ using System.Threading;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using log4net;
 
 namespace Resto.Framework.Common
 {
     public static class GuiUtil
     {
-        private static readonly ILog LOG = new LogWrapper(typeof(GuiUtil));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(GuiUtil));
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, CallingConvention = CallingConvention.Winapi)]
         internal static extern IntPtr GetFocus();
@@ -70,7 +69,7 @@ namespace Resto.Framework.Common
                         }
                         catch (Exception e)
                         {
-                            LOG.Error("GuiUtil.ExecLater failed for " + runnable.Target + ":" + runnable.Method, e);
+                            logWrapper.Log.Error("GuiUtil.ExecLater failed for " + runnable.Target + ":" + runnable.Method, e);
                         }
                     });
             }

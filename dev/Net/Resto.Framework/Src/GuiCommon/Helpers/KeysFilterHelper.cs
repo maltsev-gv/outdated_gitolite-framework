@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using log4net;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
@@ -13,7 +12,7 @@ namespace Resto.Framework.UI.Common
         private readonly KeysFilter filter = new KeysFilter();
         public static KeysFilterHelper INSTANCE = new KeysFilterHelper();
 
-        private static readonly ILog LOG = new LogWrapper(typeof(KeysFilter));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(KeysFilter));
 
         private KeysFilterHelper()
         {
@@ -47,7 +46,7 @@ namespace Resto.Framework.UI.Common
                             }
                             catch (Exception e)
                             {
-                                LOG.Warn(e);
+                                logWrapper.Log.Warn(e);
                             }
                             return true;
                         }

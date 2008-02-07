@@ -5,6 +5,7 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Common.Crypto
 {
+    [Serializable]
     public sealed class DesSettings : IXmlStored
     {
         private const int KEY_LENGTH = 8;

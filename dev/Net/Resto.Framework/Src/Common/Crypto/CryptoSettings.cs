@@ -6,6 +6,7 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Common.Crypto
 {
+    [Serializable]
     public sealed class CryptoSettings : IXmlStored
     {
         #region Fields / Properties

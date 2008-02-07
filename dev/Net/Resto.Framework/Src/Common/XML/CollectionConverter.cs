@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using System.Xml;
-using log4net;
 using Resto.Framework.Common;
 using Resto.Framework.Data;
 
@@ -12,7 +11,7 @@ namespace Resto.Framework.Xml
 {
     public class CollectionConverter : ITypeConverter
     {
-        private static readonly ILog LOG = new LogWrapper(typeof(CollectionConverter));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(CollectionConverter));
 
         private const string itemTag = "i";
 
@@ -93,7 +92,7 @@ namespace Resto.Framework.Xml
                         object item = XMLConverter.ParseElement(elementType, reader, context, isByValueList);
                         if (!allowNulls && item == null)
                         {
-                            LOG.Warn("Null element in collection which does not supports nulls: " + elementType);
+                            logWrapper.Log.Warn("Null element in collection which does not supports nulls: " + elementType);
                         }
                         else
                         {

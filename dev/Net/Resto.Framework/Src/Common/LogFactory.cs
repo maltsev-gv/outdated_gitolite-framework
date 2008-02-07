@@ -30,6 +30,8 @@ namespace Resto.Framework.Common
         /// [HH.mm.ss] уровень лога [ID нити] [название типа:название метода]
         /// </summary>
         public const string SHORT_LOG_PATTERN = @"[%date{HH:mm:ss,fff}] %5p [%t] [%type{1}:%M] - %m%n";
+        //public const string SHORT_LOG_PATTERN = @"[%date{HH:mm:ss,fff}] %5p [%t] - %m%n";
+
 
         /// <summary>
         /// Уровень лога по умолчанию (DEBUG)

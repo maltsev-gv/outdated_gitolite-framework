@@ -8,7 +8,12 @@ namespace Resto.Framework.Data
 {
     public abstract class BaseEntityManager
     {
-        protected static readonly ILog LOG = new LogWrapper(typeof(BaseEntityManager));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseEntityManager));
+        protected static ILog LOG
+        {
+            get { return logWrapper.Log; }
+        }
+
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
         protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
@@ -278,7 +283,7 @@ namespace Resto.Framework.Data
                 }
                 catch (Exception e)
                 {
-                    LOG.Warn("Exception in listener", e);
+                    logWrapper.Log.Warn("Exception in listener", e);
                 }
             }
         }

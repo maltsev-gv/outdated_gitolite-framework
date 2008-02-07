@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Xml;
-using log4net;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Xml
 {
     public class XmlCompoundHelper
     {
-        private static readonly ILog LOG = new LogWrapper(typeof(XmlCompoundHelper));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(XmlCompoundHelper));
 
         private readonly string description;
         private readonly List<string> names = new List<string>();
@@ -95,7 +94,7 @@ namespace Resto.Framework.Xml
                         else if (!optionalElements.Contains(reader.Name))
                         {
                             //Should be exception here, but current DB has some incorrect data
-                            LOG.Warn("Null value in not-null field: " + reader.Name + ". " + description);
+                            logWrapper.Log.Warn("Null value in not-null field: " + reader.Name + ". " + description);
                         }
                         valuesRead[index] = true;
                         break;

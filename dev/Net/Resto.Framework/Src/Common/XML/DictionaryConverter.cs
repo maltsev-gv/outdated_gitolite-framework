@@ -3,14 +3,13 @@ using System.Collections;
 using System.Reflection;
 using System.Text;
 using System.Xml;
-using log4net;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Xml
 {
     public class DictionaryConverter : ITypeConverter
     {
-        private static readonly ILog LOG = new LogWrapper(typeof(DictionaryConverter));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(DictionaryConverter));
 
         private const string KEY_TAG = "k";
         private const string VAL_TAG = "v";
@@ -82,7 +81,7 @@ namespace Resto.Framework.Xml
                                 dict.Add(keyItem, valueItem);
                         }
                         else
-                            LOG.Warn("Null key in dictionary: " + keysType);
+                            logWrapper.Log.Warn("Null key in dictionary: " + keysType);
                         break;
                     case XmlNodeType.EndElement:
                         return dict;

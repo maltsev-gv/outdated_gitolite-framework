@@ -1,13 +1,12 @@
 using System;
 using System.IO;
 using System.Reflection;
-using log4net;
 
 namespace Resto.Framework.Common
 {
     public static class AssemblyHelper
     {
-        private static readonly ILog LOG = new LogWrapper(typeof(AssemblyHelper));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(AssemblyHelper));
 
         /// <summary>
         /// Получить версию сборки
@@ -60,7 +59,7 @@ namespace Resto.Framework.Common
                     assemblyName));
             }
 
-            LOG.DebugFormat("Try to load assembly {0} and create instance of {1}",
+            logWrapper.Log.DebugFormat("Try to load assembly {0} and create instance of {1}",
                 assemblyName, typeName);
 
             if (separateDomain)

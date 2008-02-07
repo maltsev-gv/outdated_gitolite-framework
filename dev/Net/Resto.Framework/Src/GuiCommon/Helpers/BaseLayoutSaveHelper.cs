@@ -5,7 +5,6 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraTreeList;
-using log4net;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
@@ -14,7 +13,6 @@ namespace Resto.Framework.UI.Common
 
     public abstract class BaseLayoutSaveHelper
     {
-        protected static readonly ILog LOG = new LogWrapper(typeof(BaseLayoutSaveHelper));
         protected TreeList treeList;
         protected GridControl gridControl;
         protected abstract string SaveDir { get; }
