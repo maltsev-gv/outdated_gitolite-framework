@@ -5,6 +5,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraTreeList;
+using log4net;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
@@ -19,6 +20,11 @@ namespace Resto.Framework.UI.Common
         protected string savePath;
         protected bool ignoreEvent = false;
 
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
+        protected static ILog LOG
+        {
+            get { return logWrapper.Log; }
+        }
         #region Constructors
         public BaseLayoutSaveHelper(Control control)
             : this(control, null)
