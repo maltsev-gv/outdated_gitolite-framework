@@ -12,7 +12,8 @@ namespace Resto.Framework.Xml
 {
     public class CollectionConverter : ITypeConverter
     {
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(CollectionConverter));
+        private static readonly ILog LOG = new LogWrapper(typeof(CollectionConverter));
+
         private const string itemTag = "i";
 
         private readonly ConstructorInfo cons;

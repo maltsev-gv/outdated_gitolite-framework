@@ -119,6 +119,7 @@
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
+    <Compile Include="Src\Common\LogWrapper.cs" />
     <Compile Include="Src\Common\ZipHelper.cs" />
     <Compile Include="Src\Common\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
@@ -309,6 +310,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\excelIconSmall.bmp" />
+    <None Include="Resources\xmlContainer.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -8,7 +8,7 @@ namespace Resto.Framework.Data
 {
     public abstract class BaseEntityManager
     {
-        protected static readonly ILog LOG = LogFactory.GetLogger(typeof(BaseEntityManager));
+        protected static readonly ILog LOG = new LogWrapper(typeof(BaseEntityManager));
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
         protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();

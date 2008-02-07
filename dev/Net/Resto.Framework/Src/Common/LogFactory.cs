@@ -8,7 +8,7 @@ using log4net.Layout;
 namespace Resto.Framework.Common
 {
     /// <summary>
-    /// Класс-фабрика для получения экзмепляров логгера
+    /// Класс-фабрика для получения экземпляров логгера
     /// </summary>
     public static class LogFactory
     {

@@ -13,7 +13,7 @@ namespace Resto.Framework.UI.Common
         private readonly KeysFilter filter = new KeysFilter();
         public static KeysFilterHelper INSTANCE = new KeysFilterHelper();
 
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(KeysFilter));
+        private static readonly ILog LOG = new LogWrapper(typeof(KeysFilter));
 
         private KeysFilterHelper()
         {

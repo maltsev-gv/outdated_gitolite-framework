@@ -7,7 +7,7 @@ namespace Resto.Framework.Common
 {
     public static class AssemblyHelper
     {
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(AssemblyHelper));
+        private static readonly ILog LOG = new LogWrapper(typeof(AssemblyHelper));
 
         /// <summary>
         /// Получить версию сборки

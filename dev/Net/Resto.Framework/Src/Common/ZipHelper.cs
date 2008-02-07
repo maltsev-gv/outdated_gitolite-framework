@@ -194,7 +194,7 @@ namespace Resto.Framework.Common
             {
                 sbyte[] tmpBuff = new sbyte[BUFF_SIZE];
                 string fileDir = Path.GetDirectoryName(sourceFile);
-                // если файл находится в корне диска - от его нахвания нужно отрезать один слэш
+                // если файл находится в корне диска - от его названия нужно отрезать один слэш
                 int rootDirLength = fileDir.EndsWith("\\") ? fileDir.Length - 1 : fileDir.Length;
                 AddFile(rootDirLength, sourceFile, outStream, tmpBuff);
             }

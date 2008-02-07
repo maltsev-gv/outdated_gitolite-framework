@@ -11,7 +11,7 @@ namespace Resto.Framework.Common
 {
     public static class GuiUtil
     {
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(GuiUtil));
+        private static readonly ILog LOG = new LogWrapper(typeof(GuiUtil));
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, CallingConvention = CallingConvention.Winapi)]
         internal static extern IntPtr GetFocus();

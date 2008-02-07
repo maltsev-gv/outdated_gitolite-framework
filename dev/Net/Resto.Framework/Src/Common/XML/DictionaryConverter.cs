@@ -10,7 +10,7 @@ namespace Resto.Framework.Xml
 {
     public class DictionaryConverter : ITypeConverter
     {
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(DictionaryConverter));
+        private static readonly ILog LOG = new LogWrapper(typeof(DictionaryConverter));
 
         private const string KEY_TAG = "k";
         private const string VAL_TAG = "v";

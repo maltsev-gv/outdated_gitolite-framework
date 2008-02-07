@@ -14,7 +14,7 @@ namespace Resto.Framework.UI.Common
 
     public abstract class BaseLayoutSaveHelper
     {
-        protected static readonly ILog LOG = LogFactory.GetLogger(typeof(BaseLayoutSaveHelper));
+        protected static readonly ILog LOG = new LogWrapper(typeof(BaseLayoutSaveHelper));
         protected TreeList treeList;
         protected GridControl gridControl;
         protected abstract string SaveDir { get; }

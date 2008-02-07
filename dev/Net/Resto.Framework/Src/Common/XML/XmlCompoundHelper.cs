@@ -8,7 +8,7 @@ namespace Resto.Framework.Xml
 {
     public class XmlCompoundHelper
     {
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(XmlCompoundHelper));
+        private static readonly ILog LOG = new LogWrapper(typeof(XmlCompoundHelper));
 
         private readonly string description;
         private readonly List<string> names = new List<string>();
