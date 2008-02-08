@@ -143,7 +143,8 @@ namespace Resto.Framework.UI.Common
 
             // read to end
             byte[] bmpBytes = ms.GetBuffer();
-            bmp.Dispose();
+#warning Если будут глюки - убрать
+            //bmp.Dispose();
             ms.Close();
 
             return bmpBytes;
