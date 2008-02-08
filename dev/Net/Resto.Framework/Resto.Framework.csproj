@@ -93,6 +93,25 @@
     <Compile Include="Src\Common\Crypto\DESCrypter.cs" />
     <Compile Include="Src\Common\Crypto\DesSettings.cs" />
     <Compile Include="Src\Common\Crypto\NoneCrypter.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.CsvBindingList.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.CsvPropertyDescriptor.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.CsvRecordComparer.cs" />
+    <Compile Include="Src\Common\CSV\CsvReader.cs" />
+    <Compile Include="Src\Common\CSV\CsvReader.DataReaderValidations.cs" />
+    <Compile Include="Src\Common\CSV\CsvReader.RecordEnumerator.cs" />
+    <Compile Include="Src\Common\CSV\Exceptions\MalformedCsvException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\Common\CSV\Exceptions\MissingFieldCsvException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\Common\CSV\Exceptions\ParseErrorEventArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\Common\CSV\MissingFieldAction.cs" />
+    <Compile Include="Src\Common\CSV\ParseErrorAction.cs" />
+    <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs" />
     <Compile Include="Src\Common\DataAccess\BDE\Dbi.cs" />
     <Compile Include="Src\Common\DataAccess\BDE\DbiCursor.cs" />
     <Compile Include="Src\Common\DataAccess\BDE\DbiDatabase.cs" />
@@ -273,6 +292,9 @@
       <SubType>Designer</SubType>
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.resx">
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
       <DependentUpon>ActiveButton.cs</DependentUpon>
