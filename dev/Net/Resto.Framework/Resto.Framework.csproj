@@ -78,11 +78,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Src\Common\AssemblyHelper.cs" />
+    <Compile Include="Src\Common\Helpers\AssemblyHelper.cs" />
     <Compile Include="Src\Common\BackgroundWorkerWrapper.cs" />
-    <Compile Include="Src\Common\BaseEntityManager.cs" />
+    <Compile Include="Src\Common\EntityManager\BaseEntityManager.cs" />
     <Compile Include="Src\Common\CommonReferences.cs" />
-    <Compile Include="Src\Common\Crc32Helper.cs" />
+    <Compile Include="Src\Common\Helpers\Crc32Helper.cs" />
     <Compile Include="Src\Common\Crypto\CryproContainerInfo.cs" />
     <Compile Include="Src\Common\Crypto\CrypterBase.cs" />
     <Compile Include="Src\Common\Crypto\CryptoAlgorithmType.cs" />
@@ -113,17 +113,20 @@
     <Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdateItem.cs" />
     <Compile Include="Src\Common\DataClasses\PersistedEntity.cs" />
     <Compile Include="Src\Common\DisposableObject.cs" />
-    <Compile Include="Src\Common\EntityEventListeners.cs" />
-    <Compile Include="Src\Common\EntityManager.cs" />
-    <Compile Include="Src\Common\EntityManagerAbstractFactory.cs" />
+    <Compile Include="Src\Common\EntityManager\EntityEventListeners.cs" />
+    <Compile Include="Src\Common\EntityManager\EntityManager.cs" />
+    <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
+    <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
+    <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
+    <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
-    <Compile Include="Src\Common\LogWrapper.cs" />
-    <Compile Include="Src\Common\ZipHelper.cs" />
-    <Compile Include="Src\Common\ZippedRollingFileAppender.cs" />
+    <Compile Include="Src\Common\Log\LogWrapper.cs" />
+    <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
+    <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
-    <Compile Include="Src\Common\LogFactory.cs" />
+    <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />

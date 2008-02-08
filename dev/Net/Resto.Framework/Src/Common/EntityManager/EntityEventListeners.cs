@@ -44,7 +44,7 @@ namespace Resto.Framework.Data
     /// </summary>
     public class EntityEventListenersNoGenImpl<T> : IEntityEventListenersNoGen where T : PersistedEntity
     {
-        private EntityEventListener<T> listener;
+        private readonly EntityEventListener<T> listener;
 
         public EntityEventListenersNoGenImpl(EntityEventListener<T> listener)
         {
