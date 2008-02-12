@@ -219,7 +219,7 @@ namespace Resto.Framework.Common.Crypto
                     break;
                 case CryptoXmlConsts.cryptoAlgorithmNone:
                     info.Algorithm = CryptoAlgorithmType.None;
-                    break;
+                    return true;
                 default:
                     error = String.Format("Unsupported attribute '{0}' value: {1}", 
                         CryptoContainerXmlConsts.Algorithm, algStr);
@@ -234,8 +234,11 @@ namespace Resto.Framework.Common.Crypto
         private static bool ReadMetadataSection(XmlReader reader, CryptoContainerInfo info, out string error)
         {
             error = null;
-            reader.Read();
-            info.MetadataStr = reader.ReadOuterXml();
+            using (XmlReader rdr = reader.ReadSubtree())
+            {
+                if (rdr.Read())
+                    info.MetadataStr = rdr.ReadOuterXml();
+            }
             return true;
         }
 

@@ -1,3 +1,4 @@
+using System.IO;
 using System.Xml;
 
 namespace Resto.Framework.Common.Crypto
@@ -31,6 +32,13 @@ namespace Resto.Framework.Common.Crypto
         /// </summary>
         /// <param name="writer">XmlWriter в позиции с которой начинается секция данных криптоалгоритма</param>
         public abstract void WriteContainerInfo(XmlWriter writer);
+
+        /// <summary>
+        /// Может ли контейнер быть прочитан расшифрован данным объектом
+        /// </summary>
+        /// <param name="info">Информация о контейнере</param>
+        /// <returns>true - контейнер может быть расшифрован / false - нет</returns>
+        public abstract bool ContainerCanBeProcessed(CryptoContainerInfo info);
 
         /// <summary>
         /// Специфические настройки криптоалгоритма

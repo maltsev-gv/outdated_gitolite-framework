@@ -108,5 +108,55 @@ namespace Resto.Framework.Common.Crypto
             get { return settings; }
             set { settings = (DesSettings)value; }
         }
+
+        /// <summary>
+        /// Может ли контейнер быть прочитан расшифрован данным объектом
+        /// </summary>
+        /// <param name="info">Информация о контейнере</param>
+        /// <returns>true - контейнер может быть расшифрован / false - нет</returns>       
+        public override bool ContainerCanBeProcessed(CryptoContainerInfo info)
+        {
+            // проверяем тип алгоритма (должен быть DES)
+            if (info.Algorithm != CryptoAlgorithmType.DES)
+                return false;
+
+            try
+            {
+                // проверяем содержимое секции описания алгоритма
+                using (StringReader stringReader = new StringReader(info.CryptoSettingsStr))
+                {
+                    using (XmlReader xmlReader = new XmlTextReader(stringReader))
+                    {
+                        if (!xmlReader.Read())
+                            return false;
+                        // проверяем корректность корневого узла
+                        if (xmlReader.Name != CryptoXmlConsts.desSettingsRootNode)
+                            return false;
+                        // читаем хэш ключа, которым были зашифрованы данные
+                        if (!xmlReader.MoveToAttribute(CryptoXmlConsts.desSettingsKeyHash))
+                            return false;
+                        // сравниваем его с хэшем нашего ключа (должны быть равны)
+                        return xmlReader.Value == GetKeyHashString();
+                    }
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Сгенерировать случайный ключ для алгоритма
+        /// </summary>
+        /// <returns>Ключ в виде byte[]</returns>
+        public static byte[] GenerateKey()
+        {
+            using (DESCryptoServiceProvider crypto = new DESCryptoServiceProvider())
+            {
+                crypto.GenerateKey();
+                return crypto.Key;
+            }
+        }
     }
 }

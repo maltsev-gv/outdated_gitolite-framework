@@ -47,9 +47,8 @@ namespace Resto.Framework.Common.Crypto
                     algorithmSettings = null;
                     break;
                 default:
-                    throw new RestoException(String.Format("Invalid attribute value: '{0}'", algorithmStr));
-                        //SettingsXmlConsts.GetInvalidArgumentText(
-                        //    CryptoXmlConsts.cryptoAlgorithm, algorithmStr));
+                    throw new RestoException(
+                        String.Format("Invalid attribute value: '{0}'", algorithmStr));
             }
         }
 

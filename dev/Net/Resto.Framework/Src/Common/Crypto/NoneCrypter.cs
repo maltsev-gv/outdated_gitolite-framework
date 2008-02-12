@@ -1,3 +1,4 @@
+using System;
 using System.Xml;
 
 namespace Resto.Framework.Common.Crypto
@@ -52,5 +53,18 @@ namespace Resto.Framework.Common.Crypto
             get { return null; }
             set { }
         }
+
+        /// <summary>
+        /// Может ли контейнер быть прочитан расшифрован данным объектом
+        /// </summary>
+        /// <param name="info">Информация о контейнере</param>
+        /// <returns>true - контейнер может быть расшифрован / false - нет</returns>        
+        public override bool ContainerCanBeProcessed(CryptoContainerInfo info)
+        {
+            // тип алгоритма должен быть "без кодирования", дополнительных настроек быть не должно
+            return (info.Algorithm == CryptoAlgorithmType.None) && 
+                (String.IsNullOrEmpty(info.CryptoSettingsStr));
+        }
+
     }
 }

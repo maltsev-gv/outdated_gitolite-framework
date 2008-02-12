@@ -2,6 +2,7 @@ using System;
 
 namespace Resto.Framework.Common.Crypto
 {
+    [Serializable]
     public sealed class CryptoContainerInfo
     {
         private int version;
@@ -84,7 +85,7 @@ namespace Resto.Framework.Common.Crypto
 
             if (Crc32 != Crc32Helper.CalcCrc32(data, 0, data.Length))
             {
-                error = "Data section corrupted.";
+                error = "Data section corrupted (crc checking failed).";
                 return false;
             }
 
