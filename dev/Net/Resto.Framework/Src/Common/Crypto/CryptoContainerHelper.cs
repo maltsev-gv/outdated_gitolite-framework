@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Xml;
@@ -110,7 +111,7 @@ namespace Resto.Framework.Common.Crypto
                     {
                         WriteXMLAttribute(writer, CryptoContainerXmlConsts.OwnerType, ownerType.Name);
                     }
-                    WriteXMLAttribute(writer, CryptoContainerXmlConsts.Created, DateTime.Now.ToString(DATE_TIME_FORMAT));
+                    WriteXMLAttribute(writer, CryptoContainerXmlConsts.Created, DateTime.Now.ToString(DATE_TIME_FORMAT, null));
 
                     WriteCryptoSection(writer, crypter);
 
@@ -141,17 +142,17 @@ namespace Resto.Framework.Common.Crypto
         #region Чтение
 
         private const string 
-            ATTRIBUTE_NOT_FOUND_TEMPATE = "Invalid file format: аttribute '{0}' not found.";
+            ATTRIBUTE_NOT_FOUND_TEMPATE = "Неверный формат файла: атрибут '{0}' не найден.";
 
         private const string
-            CAN_NOT_PARSE_TEMPLATE = "Invalid file format: can not parse value '{0}'.";
+            CAN_NOT_PARSE_TEMPLATE = "Неверный формат файла: невозможно интерпретировать значение '{0}'.";
 
         private static bool ReadHeader(XmlReader reader, CryptoContainerInfo info, out string error)
         {
             error = null;
             if (reader.Name != CryptoContainerXmlConsts.RootNode)
             {
-                error = "Unsupported file format";
+                error = "Неверный формат файла.";
                 return false;
             }
 
@@ -171,7 +172,7 @@ namespace Resto.Framework.Common.Crypto
 
             if (ver != CONTAINER_VERSION)
             {
-                error = String.Format("Unsupported container version '{0}'", reader.Value);
+                error = String.Format("Неизвестная версия контейнера '{0}'", reader.Value);
                 return false;
             }
             #endregion
@@ -191,7 +192,7 @@ namespace Resto.Framework.Common.Crypto
             }
 
             DateTime created;
-            if (!DateTime.TryParse(reader.Value, out created))
+            if (!DateTime.TryParseExact(reader.Value, DATE_TIME_FORMAT, null,  DateTimeStyles.None, out created))
             {
                 error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
                 return false;
@@ -221,8 +222,8 @@ namespace Resto.Framework.Common.Crypto
                     info.Algorithm = CryptoAlgorithmType.None;
                     return true;
                 default:
-                    error = String.Format("Unsupported attribute '{0}' value: {1}", 
-                        CryptoContainerXmlConsts.Algorithm, algStr);
+                    error = String.Format("Неподдерживаемое значение '{0}' для атрибута '{1}'", 
+                        algStr, CryptoContainerXmlConsts.Algorithm);
                     return false;
             }
 
@@ -277,7 +278,7 @@ namespace Resto.Framework.Common.Crypto
             reader.Read();
             if (reader.NodeType != XmlNodeType.CDATA)
             {
-                error = "Can not find data section";
+                error = "Не найдена секция данных";
                 return false;
             }
             string dataStr = reader.ReadContentAsString();
@@ -343,9 +344,14 @@ namespace Resto.Framework.Common.Crypto
 
                 return true;
             }
+            catch (XmlException xmlException)
+            {
+                error = "Неверный формат XML:" + xmlException.Message;
+                return false;
+            }
             catch (Exception e)
             {
-                error = "Unexpected error has been occured: " + e.Message;
+                error = "Ошибка при обработке файла: " + e.Message;
                 return false;
             }
         }

@@ -1,7 +1,9 @@
 using System;
+using System.ComponentModel;
 using System.Xml;
 using Resto.Framework.Common;
 using Resto.Framework.Common.Crypto;
+using Resto.Framework.UI.Common;
 using Resto.Framework.Xml;
 
 namespace Resto.Framework.Common.Crypto
@@ -11,6 +13,8 @@ namespace Resto.Framework.Common.Crypto
     {
         #region Fields / Properties
         private CryptoAlgorithmType algorithm;
+        [DisplayName("Алгоритм")]
+        [Description("Тип алгоритма шифрования")]
         public CryptoAlgorithmType Algorithm
         {
             get { return algorithm; }
@@ -18,6 +22,9 @@ namespace Resto.Framework.Common.Crypto
         }
 
         private IXmlStored algorithmSettings;
+        [DisplayName("Параметры шифрования")]
+        [Description("Специфические параметры выбранного алгоритма шифрования")]
+        [TypeConverter(typeof(ChildObjectConverter))]
         public IXmlStored AlgorithmSettings
         {
             get { return algorithmSettings; }

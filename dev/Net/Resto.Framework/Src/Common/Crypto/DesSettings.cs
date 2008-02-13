@@ -1,6 +1,8 @@
 using System;
+using System.ComponentModel;
 using System.Xml;
 using Resto.Framework.Common;
+using Resto.Framework.UI.Common;
 using Resto.Framework.Xml;
 
 namespace Resto.Framework.Common.Crypto
@@ -12,6 +14,9 @@ namespace Resto.Framework.Common.Crypto
 
         #region Field / Properties
         private byte[] key;
+        [DisplayName("Ключ")]
+        [Description("Ключ")]
+        [TypeConverter(typeof(ByteArrayToBase64Converter))]
         public byte[] Key
         {
             get { return key; }
