@@ -6,8 +6,12 @@ using System.Xml;
 
 namespace Resto.Framework.Common.Crypto
 {
+    /// <summary>
+    /// Модуль сжатия по методу DES
+    /// </summary>
     public class DESCrypter : CrypterBase
     {
+        // вектор инициализации
         private static readonly byte[] rgbIV = ASCIIEncoding.ASCII.GetBytes("iiko2008");
 
         /// <summary>

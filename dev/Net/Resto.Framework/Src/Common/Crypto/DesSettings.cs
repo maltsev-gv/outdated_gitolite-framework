@@ -7,6 +7,9 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Common.Crypto
 {
+    /// <summary>
+    /// Специфические настройки для алгоритма сжатия DES
+    /// </summary>
     [Serializable]
     public sealed class DesSettings : IXmlStored
     {

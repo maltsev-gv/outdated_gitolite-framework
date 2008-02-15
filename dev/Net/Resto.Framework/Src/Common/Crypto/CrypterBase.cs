@@ -1,4 +1,3 @@
-using System.IO;
 using System.Xml;
 
 namespace Resto.Framework.Common.Crypto
@@ -34,7 +33,7 @@ namespace Resto.Framework.Common.Crypto
         public abstract void WriteContainerInfo(XmlWriter writer);
 
         /// <summary>
-        /// Может ли контейнер быть прочитан расшифрован данным объектом
+        /// Может ли контейнер быть расшифрован данным объектом
         /// </summary>
         /// <param name="info">Информация о контейнере</param>
         /// <returns>true - контейнер может быть расшифрован / false - нет</returns>
@@ -44,6 +43,33 @@ namespace Resto.Framework.Common.Crypto
         /// Специфические настройки криптоалгоритма
         /// </summary>
         public abstract IXmlStored Settings { get; set; }
+
+        #region Static
+        public static CrypterBase InitFromSettings(XmlNode cryptoSettingsNode)
+        {
+            CryptoSettings settings = new CryptoSettings();
+            settings.Load(cryptoSettingsNode);
+            return InitFromSettings(settings);
+        }
+
+        public static CrypterBase InitFromSettings(CryptoSettings settings)
+        {
+            CrypterBase result;
+            switch (settings.Algorithm)
+            {
+                case CryptoAlgorithmType.None:
+                    result = new NoneCrypter();
+                    break;
+                case CryptoAlgorithmType.DES:
+                    result = new DESCrypter();
+                    break;
+                default:
+                    throw new RestoException("Unknown algorithm type: " + settings.Algorithm);
+            }
+            result.Settings = settings.AlgorithmSettings;
+            return result;
+        }
+        #endregion
 
     }
 }

@@ -8,6 +8,9 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Common.Crypto
 {
+    /// <summary>
+    /// Объектное представление настроек модуля шифрования
+    /// </summary>
     [Serializable]
     public sealed class CryptoSettings : IXmlStored
     {
