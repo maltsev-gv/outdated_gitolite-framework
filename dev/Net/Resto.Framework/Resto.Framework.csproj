@@ -266,6 +266,7 @@
     <Compile Include="Src\GuiCommon\Helpers\ExportParams.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\HelpHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>

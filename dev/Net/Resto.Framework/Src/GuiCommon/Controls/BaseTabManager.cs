@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-
 using DevExpress.XtraEditors;
 using DevExpress.XtraTab;
 using DevExpress.XtraTab.ViewInfo;
@@ -55,7 +54,7 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void AfterInit()
         {
-            
+
         }
 
         #endregion
@@ -396,7 +395,13 @@ namespace Resto.Framework.UI.Common
             else
             {
                 GuiUtil.InvokeLater(delegate { UpdateVisibility(); });
+
+                AfterTabLoadDate(control);
             }
+        }
+
+        public virtual void AfterTabLoadDate(UserControl control)
+        {
         }
 
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler)
@@ -448,7 +453,7 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void AfterAddOrSelectPage(UserControl control)
         {
-            
+
         }
 
         private void UpdateVisibility()
@@ -474,7 +479,7 @@ namespace Resto.Framework.UI.Common
             if (state != tabControl.Visible && VisibilityUpdatedEvent != null)
                 VisibilityUpdatedEvent();
         }
-        
+
         public bool UpdatetingVisibility
         {
             get { return updatetingVisibility; }
@@ -525,7 +530,7 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void SelectedPageChanged(UserControl control)
         {
-            
+
         }
 
         /// <summary>

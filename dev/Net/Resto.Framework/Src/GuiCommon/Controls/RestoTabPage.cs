@@ -1,6 +1,5 @@
 using System.Windows.Forms;
 using System.Drawing;
-
 using DevExpress.XtraTab;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;

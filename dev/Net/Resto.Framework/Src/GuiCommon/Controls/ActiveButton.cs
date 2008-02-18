@@ -27,7 +27,6 @@ namespace Resto.Framework.UI.Common
         private static readonly Dictionary<ActiveButtonType, string> buttonTextByType =
             new Dictionary<ActiveButtonType, string>();
 
-        private UserControl mainControl;
         private SubscribedControlWrap[] subscribedControls;
         private ActiveButtonType type = ActiveButtonType.RefreshButton;
 

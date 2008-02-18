@@ -28,6 +28,14 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public abstract string GetTabPageId();
 
+        /// <summary>
+        /// Возвращает идентификатор топика из хэлпа.
+        /// </summary>
+        /// <returns>id</returns>
+        public virtual string GetTabPageHelpId()
+        {
+            return "";
+        }
 
         /// <summary>
         /// Метод используется для пост-загрузки данных, после того как контрол уже был создан и отбразился.
