@@ -25,6 +25,9 @@ namespace Resto.Framework.UI.Common
     {
         private GridControl _grid;
         private TreeList _list;
+
+        private IPrintable dataSource;
+
         private readonly PrintingSystem ps = new PrintingSystem();
         private PrintableComponentLink link;
         private string _header = "";
@@ -56,6 +59,7 @@ namespace Resto.Framework.UI.Common
         }
 
 
+        [Obsolete("Use ExcelExportControl(IPrintable dataSource, string header) constructor")]
         public ExcelExportControl(GridControl grid, string header)
             : this()
         {
@@ -63,10 +67,17 @@ namespace Resto.Framework.UI.Common
             Header = header;
         }
 
+        [Obsolete("Use ExcelExportControl(IPrintable dataSource, string header) constructor")]
         public ExcelExportControl(TreeList list, string header)
             : this()
         {
             List = list;
+            Header = header;
+        }
+
+        public ExcelExportControl(IPrintable dataSource, string header)
+        {
+            DataSource = dataSource;
             Header = header;
         }
 
@@ -110,47 +121,55 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
+        private void InitPrintableLink(IPrintable printable)
+        {
+            link = new PrintableComponentLink(ps);
+            link.Component = printable;
+            link.CreateReportHeaderArea += link_CreateReportHeaderArea;
+            link.CreateDetailArea += link_CreateDetailArea;
+            link.CreateDetailFooterArea += link_CreateDetailFooterArea;
+            link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
+            link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
+            link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
+            link.CreateReportFooterArea += link_CreateReportFooterArea;
+            link.Margins = new Margins(10, 10, 10, 10);
+            link.Landscape = true;            
+        }
+
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Obsolete("Use ExcelExportControl.DataSource property")]
         public TreeList List
         {
             get { return _list; }
             set
             {
                 _list = value;
-                link = new PrintableComponentLink(ps);
-                link.Component = _list;
-                link.CreateReportHeaderArea += link_CreateReportHeaderArea;
-                link.CreateDetailArea += link_CreateDetailArea;
-                link.CreateDetailFooterArea += link_CreateDetailFooterArea;
-                link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
-                link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
-                link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
-                link.CreateReportFooterArea += link_CreateReportFooterArea;
-                link.Margins = new Margins(10, 10, 10, 10);
-                link.Landscape = true;
+                //InitPrintableLink(_list);
             }
         }
 
+        [Obsolete("Use ExcelExportControl.DataSource property")]
         public GridControl Grid
         {
             get { return _grid; }
             set
             {
                 _grid = value;
-                link = new PrintableComponentLink(ps);
-                link.Component = Grid;
-                link.CreateReportHeaderArea += link_CreateReportHeaderArea;
-                link.CreateDetailArea += link_CreateDetailArea;
-                link.CreateDetailFooterArea += link_CreateDetailFooterArea;
-                link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
-                link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
-                link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
-                link.CreateReportFooterArea += link_CreateReportFooterArea;
-                link.Margins = new Margins(10, 10, 10, 10);
-                link.Landscape = true;
+                //InitPrintableLink(Grid);
+            }
+        }
+
+        [DefaultValue(null)]
+        public IPrintable DataSource
+        {
+            get { return dataSource; }
+            set
+            {
+                dataSource = value;
+                InitPrintableLink(dataSource);
             }
         }
 
@@ -212,6 +231,22 @@ namespace Resto.Framework.UI.Common
                 fileName = GuidGenerator.Next() + ".xls";
             }
             string path = Path.GetTempPath() + NormalizeFileName(fileName);
+
+            // *** пока старые свойства присутсвуют - их нужно учитывать
+            #warning Убрать после удаления obsolete свойств
+            if (DataSource == null)
+            {
+                DataSource = _list;
+            }
+            if (dataSource == null)
+            {
+                DataSource = _grid;
+            }
+            if (dataSource == null)
+            {
+                throw new RestoException("ExcelExportControl.DataSource property must be defined.");
+            }
+            // ***
 
             GridView view;
             if ((link.Component is GridControl)||(link.Component.GetType().IsSubclassOf(typeof(GridControl))))
