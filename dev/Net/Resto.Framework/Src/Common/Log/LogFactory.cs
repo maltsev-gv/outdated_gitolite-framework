@@ -14,6 +14,10 @@ namespace Resto.Framework.Common
     {
         // признак инициализированности класса
         private static bool configured;
+        public static bool Configured
+        {
+            get { return configured; }
+        }
         // аppender для консоли
         private static ConsoleAppender consoleAppender;
         // appender для файла
