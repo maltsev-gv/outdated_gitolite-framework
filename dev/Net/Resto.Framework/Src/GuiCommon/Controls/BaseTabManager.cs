@@ -37,6 +37,7 @@ namespace Resto.Framework.UI.Common
             this.tabControl.MouseDown += tabControl_MouseDown;
 
             contextMenu = new ContextMenuStrip();
+            MainFormInstance.MainForm.Deactivate += MainForm_Deactivate;
             contextMenu.ShowCheckMargin = false;
             contextMenu.ShowImageMargin = false;
             this.button = button;
@@ -45,6 +46,11 @@ namespace Resto.Framework.UI.Common
             AfterInitInternal();
 
             UpdateVisibility();
+        }
+
+        void MainForm_Deactivate(object sender, EventArgs e)
+        {
+            contextMenu.Close();
         }
 
         private void AfterInitInternal()
