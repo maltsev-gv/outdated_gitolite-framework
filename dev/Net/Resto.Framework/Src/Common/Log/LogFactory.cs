@@ -52,6 +52,8 @@ namespace Resto.Framework.Common
         /// </summary>
         public static void Close()
         {
+            if (!configured)
+                return;
             if (consoleAppender != null)
                 consoleAppender.Close();
             if (fileAppender != null)
