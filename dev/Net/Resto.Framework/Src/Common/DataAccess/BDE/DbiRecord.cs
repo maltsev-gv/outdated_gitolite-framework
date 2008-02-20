@@ -341,6 +341,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <c>false</c> - если поле пустое.</returns>
         public bool GetBytes(int fieldIndex, byte[] buffer)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             bool blank;
 
             UInt16 uiRet = Dbi.GetField(
@@ -363,6 +368,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public short? GetInt16(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             short val;
             bool blank;
 
@@ -393,6 +403,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public int? GetInt32(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             int val;
             bool blank;
 
@@ -423,6 +438,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public ushort? GetUInt16(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             ushort val;
             bool blank;
 
@@ -453,6 +473,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public uint? GetUInt32(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             uint val;
             bool blank;
 
@@ -483,6 +508,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public double? GetDouble(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             double val;
             bool blank;
 
@@ -512,6 +542,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public DateTime? GetDate(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             int value;
             bool blank;
 
@@ -553,6 +588,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns><c>Nullable</c> значение поля.</returns>
         public DateTime? GetTime(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             int value;
             bool blank;
 
@@ -597,8 +637,13 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         /// <param name="fieldIndex">Индекс поля.</param>
         /// <returns>Значение поля.</returns>
-        public string GetString(int fieldIndex)
+        public string GetString(int fieldIndex, Encoding encoding)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             byte[] pSrc = new byte[m_cursor[fieldIndex - 1].iLen];
             bool blank;
 
@@ -617,8 +662,25 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
             else
             {
-                return ASCIIEncoding.ASCII.GetString(pSrc);
+                char[] chars = new char[encoding.GetCharCount(pSrc, 0, pSrc.Length)];
+
+                encoding.GetChars(
+                    pSrc,
+                    0,
+                    pSrc.Length, chars, 0);
+
+                return new String(chars).TrimEnd('\0');
             }
+        }
+
+        /// <summary>
+        /// Получить значение поля типа <c>String</c>.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns>Значение поля.</returns>
+        public string GetString(int fieldIndex)
+        {
+            return GetString(fieldIndex, ASCIIEncoding.ASCII);
         }
 
         #endregion

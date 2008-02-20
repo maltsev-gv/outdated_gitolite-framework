@@ -19,7 +19,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         private DbiDatabase m_db;
         private Dbi.Cursor m_cursor;
         private bool m_disposed = false;
-        private readonly Dbi.CURProps m_props;
+        internal readonly Dbi.CURProps m_props;
         private readonly Dbi.FLDDesc[] m_fields;
 
         #endregion
