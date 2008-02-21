@@ -151,6 +151,10 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Obsolete("Use ExcelExportControl.DataSource property")]
         public GridControl Grid
         {
