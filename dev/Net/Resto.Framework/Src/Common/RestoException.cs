@@ -1,7 +1,9 @@
 using System;
+using System.Runtime.Serialization;
 
 namespace Resto.Framework.Common
 {
+    [Serializable]
     public class RestoException : Exception
     {
         public RestoException()
@@ -16,8 +18,15 @@ namespace Resto.Framework.Common
         public RestoException(string message, Exception innerException) : base(message, innerException)
         {
         }
+
+        protected RestoException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
+
     }
 
+    [Serializable]
     public class RestoRemoteCallException : Exception
     {
         #region Constructors
@@ -36,6 +45,11 @@ namespace Resto.Framework.Common
             : base(message, innerException)
         {
             m_originalMessage = originalMessage;
+        }
+
+        protected RestoRemoteCallException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
         }
 
         #endregion
