@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
@@ -17,6 +18,12 @@ namespace Resto.Framework.Common.DataAccess.BDE
     /// </exception>
     public class DbiEnvironment : IDisposable
     {
+        private static class NativeMethods
+        {
+            [DllImport("kernel32.dll", EntryPoint = "SetDllDirectory", CharSet = CharSet.Auto)]
+            public static extern bool SetDllDirectory(string path);
+        }
+
         #region Data Members
 
         private bool disposed = false;
@@ -24,6 +31,24 @@ namespace Resto.Framework.Common.DataAccess.BDE
         #endregion
 
         #region Constructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Resto.Framework.Common.DataAccess.BDE.DbiEnvironment"/> with the directory where BDE dlls are located.
+        /// <seealso cref="Dbi.Init"/>
+        /// </summary>
+        public DbiEnvironment(string filePath)
+        {
+            string path = Environment.GetEnvironmentVariable("PATH");
+
+            path += ";" + filePath;
+
+            Environment.SetEnvironmentVariable(
+                "PATH",
+                path,
+                EnvironmentVariableTarget.Process);
+
+            Dbi.CheckError(Dbi.Init(null));
+        }
 
         /// <summary>
         /// Конструктор среды выполнения с настройками по умолчанию.
