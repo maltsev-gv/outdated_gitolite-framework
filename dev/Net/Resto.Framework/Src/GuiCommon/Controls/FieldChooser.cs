@@ -75,7 +75,7 @@ namespace Resto.Framework.UI.Common
                 {
                     foreach (object column in (o as GridView).Columns)
                     {
-                        GridColumn clmn = (GridColumn) column;
+                        GridColumn clmn = (GridColumn)column;
                         savedData[clmn] =
                             new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
                     }
@@ -211,7 +211,8 @@ namespace Resto.Framework.UI.Common
         {
             foreach (object o in savedGrid.ViewCollection)
             {
-                ((GridView) o).BestFitColumns();
+                if (o is GridView)
+                    ((GridView)o).BestFitColumns();
             }
             cMenu.Close(ToolStripDropDownCloseReason.CloseCalled);
             if (lsh != null)
@@ -222,11 +223,11 @@ namespace Resto.Framework.UI.Common
         {
             if (DefaultLayoutClicked != null)
                 DefaultLayoutClicked(sender, e);
-//            foreach (KeyValuePair<GridColumn, SaveColumnData> pair in savedData)
-//            {
-//                pair.Key.Visible = pair.Value.Visible;
-//                pair.Key.VisibleIndex = pair.Value.VisibleIndex;
-//            }
+            //            foreach (KeyValuePair<GridColumn, SaveColumnData> pair in savedData)
+            //            {
+            //                pair.Key.Visible = pair.Value.Visible;
+            //                pair.Key.VisibleIndex = pair.Value.VisibleIndex;
+            //            }
             cMenu.Close(ToolStripDropDownCloseReason.CloseCalled);
             if (lsh != null)
                 lsh.SaveLayout();
