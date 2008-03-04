@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Text;
+using System.IO;
 using System.Windows.Forms;
 using DevExpress.Data;
 using DevExpress.Utils;
@@ -10,8 +12,6 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
-using System.IO;
-using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -20,15 +20,17 @@ namespace Resto.Framework.UI.Common
     public partial class RestoGrid : GridControl
     {
         private static readonly Font EMPTY_GRID_FONT = new Font("Verdana", 30);
+
+        private readonly MouseEventHandler CompletionClicked;
+        private readonly CancelEventHandler CompletionCloseCancel;
+        private readonly CustomDrawEventHandler drawEmptyGrid;
+        private readonly Dictionary<GridView, string> oldLayouts = new Dictionary<GridView, string>();
+        private readonly GridStateSaver stateSaver = new GridStateSaver();
         private List<GridColumn> changableColumns = null;
 
         private FieldChooser chooser = null;
 
         private bool columnsRemovingAvaible = true;
-
-        private readonly MouseEventHandler CompletionClicked;
-        private readonly CancelEventHandler CompletionCloseCancel;
-        private readonly CustomDrawEventHandler drawEmptyGrid;
         private string emptyGridLabel = "Список пуст";
 
         private GridColumn[] idColumns;
@@ -45,9 +47,6 @@ namespace Resto.Framework.UI.Common
         private bool useFieldChooser = false;
         private bool useMultyColumnSortHelper = false;
         private bool visibleOnly = true;
-
-        private readonly GridStateSaver stateSaver = new GridStateSaver();
-        private readonly Dictionary<GridView, string> oldLayouts = new Dictionary<GridView, string>();
 
 
         /// <summary>
@@ -149,6 +148,7 @@ namespace Resto.Framework.UI.Common
             set { stateSaver.OnGetActualObject = value; }
         }
 
+
         public event GoToNextCell OnGoToNextCell;
 
         public override void RefreshDataSource()
@@ -248,6 +248,20 @@ namespace Resto.Framework.UI.Common
                     if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
                         e.Handled = true;
                 }
+            }
+        }
+
+        protected override bool IsInputKey(Keys keyData)
+        {
+            try
+            {
+                return base.IsInputKey(keyData);
+            }
+            catch(NullReferenceException ex)
+            {
+                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
+                Debug.Write(ex);
+                return false;
             }
         }
 
@@ -521,7 +535,7 @@ namespace Resto.Framework.UI.Common
 
                 if (useFieldChooser)
                 {
-                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
+                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper) null);
                     chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
                 }
 
