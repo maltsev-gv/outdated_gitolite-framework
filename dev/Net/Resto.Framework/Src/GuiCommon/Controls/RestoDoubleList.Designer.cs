@@ -120,7 +120,7 @@ namespace Resto.Framework.UI.Common
             this.sbRemove.Location = new System.Drawing.Point(261, 63);
             this.sbRemove.Name = "sbRemove";
             this.sbRemove.Size = new System.Drawing.Size(29, 24);
-            this.sbRemove.TabIndex = 1;
+            this.sbRemove.TabIndex = 5;
             this.sbRemove.Text = "<";
             this.sbRemove.Click += new System.EventHandler(this.sbRemove_Click);
             // 
@@ -132,7 +132,7 @@ namespace Resto.Framework.UI.Common
             this.sbAdd.Location = new System.Drawing.Point(261, 33);
             this.sbAdd.Name = "sbAdd";
             this.sbAdd.Size = new System.Drawing.Size(29, 24);
-            this.sbAdd.TabIndex = 0;
+            this.sbAdd.TabIndex = 4;
             this.sbAdd.Text = ">";
             this.sbAdd.Click += new System.EventHandler(this.sbAdd_Click);
             // 
@@ -153,7 +153,7 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.SetRowSpan(this.gridTo, 6);
             this.gridTo.SaveLayout = false;
             this.gridTo.Size = new System.Drawing.Size(253, 488);
-            this.gridTo.TabIndex = 4;
+            this.gridTo.TabIndex = 8;
             this.gridTo.UseMultyColumnSortHelper = false;
             this.gridTo.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvSecond});
@@ -220,7 +220,7 @@ namespace Resto.Framework.UI.Common
             this.teFilterFrom.Properties.MaxLength = 100;
             this.teFilterFrom.SelectAllOnEnter = true;
             this.teFilterFrom.Size = new System.Drawing.Size(94, 20);
-            this.teFilterFrom.TabIndex = 5;
+            this.teFilterFrom.TabIndex = 2;
             this.teFilterFrom.EditValueChanged += new System.EventHandler(this.teFilterFrom_EditValueChanged);
             // 
             // sbFilterFromClear
@@ -229,7 +229,7 @@ namespace Resto.Framework.UI.Common
             this.sbFilterFromClear.Location = new System.Drawing.Point(143, 499);
             this.sbFilterFromClear.Name = "sbFilterFromClear";
             this.sbFilterFromClear.Size = new System.Drawing.Size(75, 20);
-            this.sbFilterFromClear.TabIndex = 6;
+            this.sbFilterFromClear.TabIndex = 3;
             this.sbFilterFromClear.Text = "Очистить";
             this.sbFilterFromClear.Click += new System.EventHandler(this.sbFilterFromClear_Click);
             // 
@@ -240,7 +240,7 @@ namespace Resto.Framework.UI.Common
             this.sbFilterToClear.Name = "sbFilterToClear";
             this.sbFilterToClear.Padding = new System.Windows.Forms.Padding(5);
             this.sbFilterToClear.Size = new System.Drawing.Size(75, 20);
-            this.sbFilterToClear.TabIndex = 8;
+            this.sbFilterToClear.TabIndex = 11;
             this.sbFilterToClear.Text = "Очистить";
             this.sbFilterToClear.Click += new System.EventHandler(this.sbFilterToClear_Click);
             // 
@@ -270,7 +270,7 @@ namespace Resto.Framework.UI.Common
             this.teFilterTo.Properties.MaxLength = 100;
             this.teFilterTo.SelectAllOnEnter = true;
             this.teFilterTo.Size = new System.Drawing.Size(94, 20);
-            this.teFilterTo.TabIndex = 7;
+            this.teFilterTo.TabIndex = 10;
             this.teFilterTo.EditValueChanged += new System.EventHandler(this.teFilterTo_EditValueChanged);
             // 
             // sbAddAll
@@ -281,7 +281,7 @@ namespace Resto.Framework.UI.Common
             this.sbAddAll.Location = new System.Drawing.Point(261, 93);
             this.sbAddAll.Name = "sbAddAll";
             this.sbAddAll.Size = new System.Drawing.Size(29, 24);
-            this.sbAddAll.TabIndex = 9;
+            this.sbAddAll.TabIndex = 6;
             this.sbAddAll.Text = ">>";
             this.sbAddAll.Click += new System.EventHandler(this.sbAddAll_Click);
             // 
@@ -293,7 +293,7 @@ namespace Resto.Framework.UI.Common
             this.sbRemoveAll.Location = new System.Drawing.Point(261, 123);
             this.sbRemoveAll.Name = "sbRemoveAll";
             this.sbRemoveAll.Size = new System.Drawing.Size(29, 24);
-            this.sbRemoveAll.TabIndex = 10;
+            this.sbRemoveAll.TabIndex = 7;
             this.sbRemoveAll.Text = "<<";
             this.sbRemoveAll.Click += new System.EventHandler(this.sbRemoveAll_Click);
             // 
@@ -331,7 +331,7 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(552, 524);
-            this.tableLayoutPanel1.TabIndex = 11;
+            this.tableLayoutPanel1.TabIndex = 0;
             // 
             // labelControl1
             // 
@@ -339,7 +339,7 @@ namespace Resto.Framework.UI.Common
             this.labelControl1.Location = new System.Drawing.Point(3, 502);
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(34, 13);
-            this.labelControl1.TabIndex = 11;
+            this.labelControl1.TabIndex = 1;
             this.labelControl1.Text = "Поиск:";
             // 
             // labelControl2
@@ -348,7 +348,7 @@ namespace Resto.Framework.UI.Common
             this.labelControl2.Location = new System.Drawing.Point(296, 502);
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(34, 13);
-            this.labelControl2.TabIndex = 12;
+            this.labelControl2.TabIndex = 9;
             this.labelControl2.Text = "Поиск:";
             // 
             // RestoDoubleList

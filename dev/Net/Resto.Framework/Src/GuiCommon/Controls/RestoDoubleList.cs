@@ -10,6 +10,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
 using Resto.Framework.UI.Common;
@@ -22,16 +23,16 @@ namespace Resto.Framework.UI.Common
     {
         #region Data Members
 
-        private ICompletionDataModel m_dataModel = null;
-        private readonly List<Record> m_listFrom = new List<Record>();
-        private readonly List<Record> m_listTo = new List<Record>();
-        private bool m_showFromFilter = true;
-        private bool m_showToFilter = true;
-        private string m_firstFieldName = "Èìÿ";
+        private ICompletionDataModel dataModel = null;
+        private readonly List<Record> listFrom = new List<Record>();
+        private readonly List<Record> listTo = new List<Record>();
+        private bool showFromFilter = true;
+        private bool showToFilter = true;
+        private string firstFieldName = "Èìÿ";
         private readonly EventHandler textFromChangedEventHandler = null;
         private readonly EventHandler textToChangedEventHandler = null;
-        private CompletionSortOrder m_firstColumnSortOrder = CompletionSortOrder.NONE;
-        private CompletionValueType m_firstColumnValueType = CompletionValueType.NONE;
+        private CompletionSortOrder firstColumnSortOrder = CompletionSortOrder.NONE;
+        private CompletionValueType firstColumnValueType = CompletionValueType.NONE;
 
         #endregion
 
@@ -71,8 +72,8 @@ namespace Resto.Framework.UI.Common
         {
             set
             {
-                m_dataModel = value;
-                m_dataModel.OnDataChanged += _dataModel_OnDataChanged;
+                this.dataModel = value;
+                this.dataModel.OnDataChanged += _dataModel_OnDataChanged;
 
                 FillData();
             }
@@ -80,20 +81,20 @@ namespace Resto.Framework.UI.Common
 
         public bool ShowFromFilter
         {
-            get { return m_showFromFilter; }
+            get { return this.showFromFilter; }
             set
             {
-                m_showFromFilter = value;
+                this.showFromFilter = value;
                 HideShowFilters();
             }
         }
 
         public bool ShowToFilter
         {
-            get { return m_showToFilter; }
+            get { return this.showToFilter; }
             set
             {
-                m_showToFilter = value;
+                this.showToFilter = value;
                 HideShowFilters();
             }
         }
@@ -103,13 +104,13 @@ namespace Resto.Framework.UI.Common
         {
             set
             {
-                m_listTo.Clear();
+                this.listTo.Clear();
 
                 if (value != null)
                 {
                     foreach (object o in value)
                     {
-                        m_listTo.Add(new Record(o, m_dataModel.StringHandler));
+                        this.listTo.Add(new Record(o, this.dataModel.StringHandler));
                     }
                 }
 
@@ -118,7 +119,7 @@ namespace Resto.Framework.UI.Common
             get
             {
                 IList list = new ArrayList();
-                foreach (Record record in m_listTo)
+                foreach (Record record in this.listTo)
                 {
                     list.Add(record.Data);
                 }
@@ -128,20 +129,20 @@ namespace Resto.Framework.UI.Common
 
         public string FirstFieldName
         {
-            get { return m_firstFieldName; }
-            set { m_firstFieldName = value; }
+            get { return this.firstFieldName; }
+            set { this.firstFieldName = value; }
         }
 
         public CompletionSortOrder FirstColumnSortOrder
         {
-            get { return m_firstColumnSortOrder; }
-            set { m_firstColumnSortOrder = value; }
+            get { return this.firstColumnSortOrder; }
+            set { this.firstColumnSortOrder = value; }
         }
 
         public CompletionValueType FirstColumnValueType
         {
-            get { return m_firstColumnValueType; }
-            set { m_firstColumnValueType = value; }
+            get { return this.firstColumnValueType; }
+            set { this.firstColumnValueType = value; }
         }
 
         #endregion
@@ -162,7 +163,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e.IsGetData)
             {
-                GetUnboundData(ref e, m_listTo);
+                GetUnboundData(ref e, this.listTo);
             }
         }
 
@@ -170,7 +171,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e.IsGetData)
             {
-                GetUnboundData(ref e, m_listFrom);
+                GetUnboundData(ref e, this.listFrom);
             }
         }
 
@@ -193,9 +194,9 @@ namespace Resto.Framework.UI.Common
         {
             List<Record> ItemsToMove = new List<Record>();
 
-            for (int i = 0; i < m_listFrom.Count; i++)
+            for (int i = 0; i < this.listFrom.Count; i++)
             {
-                Record record = m_listFrom[i];
+                Record record = this.listFrom[i];
 
                 int rowHandle = gvFirst.GetRowHandle(i);
                 if (rowHandle >= 0)
@@ -204,11 +205,11 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            m_listTo.AddRange(ItemsToMove);
+            this.listTo.AddRange(ItemsToMove);
 
             foreach (Record record in ItemsToMove)
             {
-                m_listFrom.Remove(record);
+                this.listFrom.Remove(record);
             }
 
             gvFirst.RefreshData();
@@ -224,9 +225,9 @@ namespace Resto.Framework.UI.Common
         {
             List<Record> ItemsToMove = new List<Record>();
 
-            for (int i = 0; i < m_listTo.Count; i++)
+            for (int i = 0; i < this.listTo.Count; i++)
             {
-                Record record = m_listTo[i];
+                Record record = this.listTo[i];
 
                 int rowHandle = gvSecond.GetRowHandle(i);
                 if (rowHandle >= 0)
@@ -235,11 +236,11 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            m_listFrom.AddRange(ItemsToMove);
+            this.listFrom.AddRange(ItemsToMove);
 
             foreach (Record record in ItemsToMove)
             {
-                m_listTo.Remove(record);
+                this.listTo.Remove(record);
             
             }
             gvFirst.RefreshData();
@@ -367,7 +368,7 @@ namespace Resto.Framework.UI.Common
         private void SortRows(ref CustomColumnSortEventArgs e)
         {
             CompletionValueType valueType = e.Column.VisibleIndex == 0
-                                                ? m_firstColumnValueType
+                                                ? this.firstColumnValueType
                                                 : Record.Columns[e.Column.VisibleIndex - 1].ValueType;
             switch (valueType)
             {
@@ -412,7 +413,7 @@ namespace Resto.Framework.UI.Common
             if (e.Column.VisibleIndex == 0)
             {
                 e.Value = list[e.ListSourceRowIndex].name;
-                valueType = m_firstColumnValueType;
+                valueType = this.firstColumnValueType;
             }
             else
             {
@@ -448,7 +449,7 @@ namespace Resto.Framework.UI.Common
 
         private void HideShowFilters()
         {
-            if (m_showFromFilter)
+            if (this.showFromFilter)
             {
                 labelControl1.Visible = true;
                 teFilterFrom.Visible = true;
@@ -461,7 +462,7 @@ namespace Resto.Framework.UI.Common
                 sbFilterFromClear.Visible = false;
             }
 
-            if (m_showToFilter)
+            if (this.showToFilter)
             {
                 labelControl2.Visible = true;
                 teFilterTo.Visible = true;
@@ -474,7 +475,7 @@ namespace Resto.Framework.UI.Common
                 sbFilterToClear.Visible = false;
             }
 
-            if (m_showFromFilter || m_showToFilter)
+            if (this.showFromFilter || this.showToFilter)
             {
                 tableLayoutPanel1.SetRowSpan(gridFrom, 6);
                 tableLayoutPanel1.SetRowSpan(gridTo, 6);
@@ -491,33 +492,33 @@ namespace Resto.Framework.UI.Common
             gridFrom.DataSource = null;
             gridTo.DataSource = null;
 
-            m_listFrom.Clear();
+            this.listFrom.Clear();
 
-            if (m_dataModel == null) return;
+            if (this.dataModel == null) return;
 
-            Record.Columns = m_dataModel.Columns;
-            foreach (object o in m_dataModel.Data)
+            Record.Columns = this.dataModel.Columns;
+            foreach (object o in this.dataModel.Data)
             {
                 bool add = true;
 
-                foreach (CompletionDataFilter filter in m_dataModel.Filters)
+                foreach (CompletionDataFilter filter in this.dataModel.Filters)
                 {
                     if (!filter.IsIncluded(o)) add = false;
                 }
 
                 if (add)
                 {
-                    m_listFrom.Add(new Record(o, m_dataModel.StringHandler));
+                    this.listFrom.Add(new Record(o, this.dataModel.StringHandler));
                 }
             }
 
-            if (m_listTo != null)
+            if (this.listTo != null)
             {
-                foreach (Record record in m_listTo)
+                foreach (Record record in this.listTo)
                 {
-                    if (m_listFrom.Contains(record))
+                    if (this.listFrom.Contains(record))
                     {
-                        m_listFrom.Remove(record);
+                        this.listFrom.Remove(record);
                     }
                 }
             }
@@ -531,27 +532,27 @@ namespace Resto.Framework.UI.Common
             gvSecond.Columns.Clear();
 
             gvFirst.Columns.Add(CreateColumn(
-                m_firstFieldName,
+                this.firstFieldName,
                 0,
                 "name",
-                m_firstColumnSortOrder,
-                m_firstColumnValueType));
+                this.firstColumnSortOrder,
+                this.firstColumnValueType));
 
             gvSecond.Columns.Add(CreateColumn(
-                m_firstFieldName,
+                this.firstFieldName,
                 0,
                 "name",
-                m_firstColumnSortOrder,
-                m_firstColumnValueType));
+                this.firstColumnSortOrder,
+                this.firstColumnValueType));
 
-            for (int i = 0; i < m_dataModel.Columns.Count; i++)
+            for (int i = 0; i < this.dataModel.Columns.Count; i++)
             {
-                gvFirst.Columns.Add(CreateColumn(m_dataModel.Columns[i], i + 1));
+                gvFirst.Columns.Add(CreateColumn(this.dataModel.Columns[i], i + 1));
             }
 
-            for (int i = 0; i < m_dataModel.Columns.Count; i++)
+            for (int i = 0; i < this.dataModel.Columns.Count; i++)
             {
-                gvSecond.Columns.Add(CreateColumn(m_dataModel.Columns[i], i + 1));
+                gvSecond.Columns.Add(CreateColumn(this.dataModel.Columns[i], i + 1));
             }
 
             //gvFirst.SortInfo.ClearAndAddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[]{
@@ -572,8 +573,8 @@ namespace Resto.Framework.UI.Common
             ((ISupportInitialize) (gvSecond)).EndInit();
 
 
-            gridFrom.DataSource = m_listFrom;
-            gridTo.DataSource = m_listTo;
+            gridFrom.DataSource = this.listFrom;
+            gridTo.DataSource = this.listTo;
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();
@@ -667,23 +668,34 @@ namespace Resto.Framework.UI.Common
         {
             if (gvFirst.FocusedRowHandle >= 0)
             {
-                int focusedRow = gvFirst.FocusedRowHandle;
+                gvFirst.BeginUpdate();
 
-                Record o = m_listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
+                int focusedRow = gvFirst.FocusedRowHandle;
+                int d = focusedRow - gvFirst.TopRowIndex;
+
+                Record o = this.listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
 
                 AddRecord(o);
 
-                if (m_listFrom.Count > 0)
+                if (this.listFrom.Count > 0)
                 {
                     gvFirst.FocusedRowHandle = focusedRow;
                 }
+
+                bool focusedRowVisible = !(gvFirst.IsRowVisible(gvFirst.FocusedRowHandle) == RowVisibleState.Hidden);
+                if (focusedRowVisible)
+                {
+                    gvFirst.TopRowIndex = gvFirst.FocusedRowHandle - d;
+                }
+
+                gvFirst.EndUpdate();
             }
         }
 
         private void AddRecord(Record o)
         {
-            m_listTo.Add(o);
-            m_listFrom.Remove(o);
+            this.listTo.Add(o);
+            this.listFrom.Remove(o);
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();
@@ -700,23 +712,34 @@ namespace Resto.Framework.UI.Common
         {
             if (gvSecond.FocusedRowHandle >= 0)
             {
-                int focusedRow = gvSecond.FocusedRowHandle;
+                gvSecond.BeginUpdate();
 
-                Record o = m_listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
+                int focusedRow = gvSecond.FocusedRowHandle;
+                int d = focusedRow - gvSecond.TopRowIndex;
+
+                Record o = this.listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
 
                 RemoveRecord(o);
 
-                if (m_listTo.Count > 0)
+                if (this.listTo.Count > 0)
                 {
                     gvSecond.FocusedRowHandle = focusedRow;
                 }
+
+                bool focusedRowVisible = !(gvSecond.IsRowVisible(gvSecond.FocusedRowHandle) == RowVisibleState.Hidden);
+                if (focusedRowVisible)
+                {
+                    gvSecond.TopRowIndex = gvSecond.FocusedRowHandle - d;
+                }
+
+                gvSecond.EndUpdate();
             }
         }
 
         private void RemoveRecord(Record o)
         {
-            m_listFrom.Add(o);
-            m_listTo.Remove(o);
+            this.listFrom.Add(o);
+            this.listTo.Remove(o);
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();

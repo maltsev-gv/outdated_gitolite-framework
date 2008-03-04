@@ -24,11 +24,20 @@ namespace Resto.Framework.Xml
         public CompoundConverter(Type type)
         {
             this.type = type;
-            cons = type.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+
+            cons = type.GetConstructor(
+                BindingFlags.Public |
+                BindingFlags.NonPublic |
+                BindingFlags.Instance,
+                null,
+                Type.EmptyTypes,
+                null);
+
             if (cons == null)
             {
                 cons = type.GetConstructor(Type.EmptyTypes);
             }
+
             if (cons == null) throw new ConverterException("Unable to find default constructor for " + type);
             fields = new List<FieldInfo>();
 
