@@ -183,7 +183,7 @@ namespace Resto.Framework.UI.Common
         {
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             SizeF size = e.Graphics.MeasureString(emptyGridLabel, EMPTY_GRID_FONT);
-            int x = (int) (((GridView) sender).GridControl.Bounds.Width - size.Width)/2;
+            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
             e.Graphics.DrawString(emptyGridLabel, EMPTY_GRID_FONT, Brushes.Gray, x, 50);
         }
 
@@ -257,7 +257,7 @@ namespace Resto.Framework.UI.Common
             {
                 return base.IsInputKey(keyData);
             }
-            catch(NullReferenceException ex)
+            catch (NullReferenceException ex)
             {
                 //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
                 Debug.Write(ex);
@@ -535,7 +535,7 @@ namespace Resto.Framework.UI.Common
 
                 if (useFieldChooser)
                 {
-                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper) null);
+                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
                     chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
                 }
 
@@ -606,7 +606,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
             e.Cancel = isCompletionClicked;
             isCompletionClicked = false;
-            ((IRestoCompletion) sender).QueryCloseUp -= CompletionCloseCancel;
+            ((IRestoCompletion)sender).QueryCloseUp -= CompletionCloseCancel;
         }
 
         /// <summary>
@@ -623,9 +623,9 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (GridColumn idColumn in idColumns)
                 {
-                    if (!((GridView) MainView).SortedColumns.Contains(idColumn))
+                    if (!((GridView)MainView).SortedColumns.Contains(idColumn))
                     {
-                        ((GridView) MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
+                        ((GridView)MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
                     }
                 }
             }
@@ -666,18 +666,21 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="column">колонка для проверки</param>
         /// <returns></returns>
-        public int GetFirstZeroRow(GridColumn column)
+        public int GetFirstZeroRow(GridColumn column, GridColumn notNullColumn)
         {
             GridView view = MainView as GridView;
             if (view != null)
             {
                 for (int i = 0; i < view.DataRowCount; i++)
                 {
-                    double val;
-                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                    if (notNullColumn == null || view.GetRowCellValue(view.GetRowHandle(i), notNullColumn) != null)
                     {
-                        if (val == 0)
-                            return view.GetRowHandle(i);
+                        double val;
+                        if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                        {
+                            if (val == 0)
+                                return view.GetRowHandle(i);
+                        }
                     }
                 }
             }
