@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding='ISO-8859-1' standalone='yes' ?>
+<TestRun>
+  <FailedTests>
+    <FailedTest id="1">
+      <Name>ExampleTestCase::example</Name>
+      <FailureType>Assertion</FailureType>
+      <Location>
+        <File>d:\skyline\cppunitlib\examples\simple\exampletestcase.cpp</File>
+        <Line>7</Line>
+      </Location>
+      <Message>equality assertion failed
+- Expected: 1
+- Actual  : 1.1
+</Message>
+    </FailedTest>
+    <FailedTest id="2">
+      <Name>ExampleTestCase::anotherExample</Name>
+      <FailureType>Assertion</FailureType>
+      <Location>
+        <File>d:\skyline\cppunitlib\examples\simple\exampletestcase.cpp</File>
+        <Line>15</Line>
+      </Location>
+      <Message>assertion failed
+- Expression: 1 == 2
+</Message>
+    </FailedTest>
+    <FailedTest id="3">
+      <Name>ExampleTestCase::testAdd</Name>
+      <FailureType>Assertion</FailureType>
+      <Location>
+        <File>d:\skyline\cppunitlib\examples\simple\exampletestcase.cpp</File>
+        <Line>27</Line>
+      </Location>
+      <Message>assertion failed
+- Expression: result == 6.0
+</Message>
+    </FailedTest>
+    <FailedTest id="4">
+      <Name>ExampleTestCase::testDivideByZero</Name>
+      <FailureType>Error</FailureType>
+      <Message>uncaught exception of unknown type
+</Message>
+    </FailedTest>
+    <FailedTest id="5">
+      <Name>ExampleTestCase::testEquals</Name>
+      <FailureType>Assertion</FailureType>
+      <Location>
+        <File>d:\skyline\cppunitlib\examples\simple\exampletestcase.cpp</File>
+        <Line>51</Line>
+      </Location>
+      <Message>equality assertion failed
+- Expected: 12
+- Actual  : 13
+</Message>
+    </FailedTest>
+  </FailedTests>
+  <SuccessfulTests></SuccessfulTests>
+  <Statistics>
+    <Tests>5</Tests>
+    <FailuresTotal>5</FailuresTotal>
+    <Errors>1</Errors>
+    <Failures>4</Failures>
+  </Statistics>
+</TestRun>

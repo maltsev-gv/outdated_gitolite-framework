@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="Build the project" basedir="." default="about">
+    <!-- Update resource label -->
+    <target name="create_version_file" description="Create version file" depends="init">
+        <property file="version.properties"/>
+
+        <delete file="${version_file}" />
+        <echo file="${version_file}">
+            #define FILE_MAJOR_VER ${file_major_version}
+            #define FILE_MINOR_VER ${file_minor_version}
+            #define FILE_BUILD_VER ${file_build_number}
+
+            #define PRODUCT_MAJOR_VER ${product_major_version}
+            #define PRODUCT_MINOR_VER ${product_minor_version}
+            #define PRODUCT_BUILD_VER ${product_build_number}
+        </echo>
+    </target>
+
+    <!-- Build all project configurations -->
+    <target name="build" description="Build the project release and debug versions" depends="init">
+        <delete dir="${build_source}"/>
+        <delete dir="${pdb_source}"/>
+        <delete dir="${map_source}"/>
+
+        <antcall target="create_version_file"/>
+
+        <exec executable="msdev" failonerror="true">
+            <arg line="${project_dsp} /MAKE ALL /REBUILD /NORECURSE"/>
+        </exec>
+    </target>
+
+    <!-- Copy all files -->
+    <target name="copy" description="Copy all resulting files" depends="init">
+		<copy todir="${current_release}/${pdb_dest}">
+			<fileset dir="${pdb_source}" />
+		</copy>
+
+		<copy todir="${current_release}/${map_dest}">
+			<fileset dir="${map_source}" />
+		</copy>
+
+		<copy todir="${current_release}/${build_dest}">
+			<fileset dir="${build_source}" />
+		</copy>
+    </target>
+    <!-- init actions -->
+    <target name="init" description="init properties">
+        <property file="build.properties"/>
+    </target>
+
+    <!-- Test the units -->
+    <target name="test" description="test the units" depends="init">
+
+        <!-- Add here the tests for units -->
+
+    </target>
+
+    <!-- Help -->
+    <target name="about" description="Displays information about this build.xml file">
+        <echo message="For a brief description of the targets in this file, type: ant -projecthelp." />
+    </target>
+</project>

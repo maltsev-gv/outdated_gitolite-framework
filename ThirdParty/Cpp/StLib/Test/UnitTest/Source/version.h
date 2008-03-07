@@ -1,0 +1,8 @@
+
+#define FILE_MAJOR_VER 0
+#define FILE_MINOR_VER 0
+#define FILE_BUILD_VER 0
+
+#define PRODUCT_MAJOR_VER  0
+#define PRODUCT_MINOR_VER  0
+#define PRODUCT_BUILD_VER  0

@@ -1,0 +1,167 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: CppUnitTestMain - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP89.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GR /GX /ZI /Od /I "../../include" /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /FR"Debug/" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\ExceptionTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\MessageTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestAssertTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestCallerTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestCaseTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestFailureTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestPathTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestResultTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestSuiteTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\XmlUniformiser.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\XmlUniformiserTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\HelperMacrosTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\ExceptionTestCaseDecoratorTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\OrthodoxTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\RepeatedTestTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestDecoratorTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestSetUpTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TestResultCollectorTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\XmlOutputterTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\StringToolsTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\XmlElementTest.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\BaseTestCase.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\MockTestCase.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\MockTestListener.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\SubclassedTestCase.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\TrackedTestCase.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\CppUnitTestSuite.cpp"
+"C:\Temp\CppUnit\cppunit-1.10.2\examples\cppunittest\CppUnitTestMain.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP89.tmp" 
+<h3>Output Window</h3>
+Compiling...
+ExceptionTest.cpp
+MessageTest.cpp
+TestAssertTest.cpp
+TestCallerTest.cpp
+TestCaseTest.cpp
+TestFailureTest.cpp
+TestPathTest.cpp
+TestResultTest.cpp
+TestSuiteTest.cpp
+TestTest.cpp
+XmlUniformiser.cpp
+XmlUniformiserTest.cpp
+HelperMacrosTest.cpp
+ExceptionTestCaseDecoratorTest.cpp
+OrthodoxTest.cpp
+RepeatedTestTest.cpp
+TestDecoratorTest.cpp
+TestSetUpTest.cpp
+TestResultCollectorTest.cpp
+XmlOutputterTest.cpp
+Generating Code...
+Compiling...
+StringToolsTest.cpp
+XmlElementTest.cpp
+BaseTestCase.cpp
+MockTestCase.cpp
+MockTestListener.cpp
+SubclassedTestCase.cpp
+TrackedTestCase.cpp
+CppUnitTestSuite.cpp
+CppUnitTestMain.cpp
+Generating Code...
+Creating temporary file "C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP8B.tmp" with contents
+[
+kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib cppunitd.lib /nologo /subsystem:console /incremental:yes /pdb:"Debug/CppUnitTestMain.pdb" /debug /machine:I386 /out:"Debug/CppUnitTestMain.exe" /pdbtype:sept /libpath:"../../lib/" 
+".\Debug\ExceptionTest.obj"
+".\Debug\MessageTest.obj"
+".\Debug\TestAssertTest.obj"
+".\Debug\TestCallerTest.obj"
+".\Debug\TestCaseTest.obj"
+".\Debug\TestFailureTest.obj"
+".\Debug\TestPathTest.obj"
+".\Debug\TestResultTest.obj"
+".\Debug\TestSuiteTest.obj"
+".\Debug\TestTest.obj"
+".\Debug\XmlUniformiser.obj"
+".\Debug\XmlUniformiserTest.obj"
+".\Debug\HelperMacrosTest.obj"
+".\Debug\ExceptionTestCaseDecoratorTest.obj"
+".\Debug\OrthodoxTest.obj"
+".\Debug\RepeatedTestTest.obj"
+".\Debug\TestDecoratorTest.obj"
+".\Debug\TestSetUpTest.obj"
+".\Debug\TestResultCollectorTest.obj"
+".\Debug\XmlOutputterTest.obj"
+".\Debug\StringToolsTest.obj"
+".\Debug\XmlElementTest.obj"
+".\Debug\BaseTestCase.obj"
+".\Debug\MockTestCase.obj"
+".\Debug\MockTestListener.obj"
+".\Debug\SubclassedTestCase.obj"
+".\Debug\TrackedTestCase.obj"
+".\Debug\CppUnitTestSuite.obj"
+".\Debug\CppUnitTestMain.obj"
+"\Temp\CppUnit\cppunit-1.10.2\src\cppunit\Debug\cppunitd.lib"
+"\Temp\CppUnit\cppunit-1.10.2\src\cppunit\DebugDll\cppunitd_dll.lib"
+]
+Creating command line "link.exe @C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP8B.tmp"
+<h3>Output Window</h3>
+Linking...
+Creating temporary file "C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP8C.tmp" with contents
+[
+/nologo /o"Debug/CppUnitTestMain.bsc" 
+".\Debug\ExceptionTest.sbr"
+".\Debug\MessageTest.sbr"
+".\Debug\TestAssertTest.sbr"
+".\Debug\TestCallerTest.sbr"
+".\Debug\TestCaseTest.sbr"
+".\Debug\TestFailureTest.sbr"
+".\Debug\TestPathTest.sbr"
+".\Debug\TestResultTest.sbr"
+".\Debug\TestSuiteTest.sbr"
+".\Debug\TestTest.sbr"
+".\Debug\XmlUniformiser.sbr"
+".\Debug\XmlUniformiserTest.sbr"
+".\Debug\HelperMacrosTest.sbr"
+".\Debug\ExceptionTestCaseDecoratorTest.sbr"
+".\Debug\OrthodoxTest.sbr"
+".\Debug\RepeatedTestTest.sbr"
+".\Debug\TestDecoratorTest.sbr"
+".\Debug\TestSetUpTest.sbr"
+".\Debug\TestResultCollectorTest.sbr"
+".\Debug\XmlOutputterTest.sbr"
+".\Debug\StringToolsTest.sbr"
+".\Debug\XmlElementTest.sbr"
+".\Debug\BaseTestCase.sbr"
+".\Debug\MockTestCase.sbr"
+".\Debug\MockTestListener.sbr"
+".\Debug\SubclassedTestCase.sbr"
+".\Debug\TrackedTestCase.sbr"
+".\Debug\CppUnitTestSuite.sbr"
+".\Debug\CppUnitTestMain.sbr"]
+Creating command line "bscmake.exe @C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP8C.tmp"
+Creating browse info file...
+<h3>Output Window</h3>
+Creating temporary file "C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP8D.bat" with contents
+[
+@echo off
+".\Debug\CppUnitTestMain.exe"
+]
+Creating command line "C:\DOCUME~1\8hur\LOCALS~1\Temp\RSP8D.bat"
+Self test
+Running ...........................................................................................................................................................................................................................
+
+OK (219)
+
+
+
+<h3>Results</h3>
+CppUnitTestMain.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

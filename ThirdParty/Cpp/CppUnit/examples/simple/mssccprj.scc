@@ -1,0 +1,9 @@
+SCC = This is a Source Code Control file
+
+[simple.dsp]
+SCC_Aux_Path = "\\Srv\vss\"
+SCC_Project_Name = "$/xUnit/CppUnit/EXAMPLES/SIMPLE", JIUAAAAA
+
+[simple_plugin.dsp]
+SCC_Aux_Path = "\\Srv\vss\"
+SCC_Project_Name = "$/xUnit/CppUnit/EXAMPLES/SIMPLE", JIUAAAAA

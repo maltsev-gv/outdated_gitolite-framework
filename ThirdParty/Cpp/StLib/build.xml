@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Build projects" basedir="." default="about">
+    <!-- execute some root sub(xml) for all subprojects -->
+    <target name="_exec"  description="execute some action for all subprojects">
+
+        <ant antfile="${build_file}" dir=".." target="${do_action}">
+            <property name="project" value="${stlib}"/>
+        </ant>
+
+        <ant antfile="${build_file}" dir=".." target="${do_action}">
+            <property name="project" value="${UnitTest}"/>
+        </ant>
+
+    </target>
+
+    <target name="init" description="initialization">
+        <property file="build.properties" />
+    </target>
+
+    <!-- Build and copy the projects to the server -->
+    <target name="build" depends="init" description="compile and copy the library">
+        <!-- Create build of all projects -->
+        <antcall target="_exec">
+            <param name="build_file" value="build_project.xml"/>
+            <param name="do_action" value="build_project"/>
+        </antcall>
+
+        <!-- Copy compiled files to current release -->
+        <antcall target="_exec">
+            <param name="build_file" value="copy_project.xml"/>
+            <param name="do_action" value="copy_project"/>
+        </antcall>
+
+        <!-- Copy current root product release to server -->
+        <ant antfile="common.xml" dir=".." target="copy_releases_to_srv">
+            <property name="packs" value="${product_root}"/>
+        </ant>
+    </target>
+
+    <!-- Label all projects -->
+    <target name="label" depends="init" description="change the label of the library">
+        <antcall target="_exec">
+            <param name="build_file" value="label_project.xml"/>
+            <param name="do_action" value="label_project"/>
+        </antcall>
+    </target>
+
+    <!-- Test the units -->
+    <target name="test" description="test the units">
+        <ant antfile="test_project.xml" dir=".." target="test">
+            <property name="project" value="stlib"/>
+        </ant>
+  </target>
+
+    <!-- Help -->
+    <target name="about" description="displays information about this build.xml file">
+        <echo message="for a brief description of the targets in this file, type: ant -projecthelp." />
+    </target>
+</project>
