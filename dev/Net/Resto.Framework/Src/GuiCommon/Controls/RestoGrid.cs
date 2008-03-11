@@ -31,7 +31,6 @@ namespace Resto.Framework.UI.Common
 
         private readonly MouseEventHandler CompletionClicked;
         private readonly CancelEventHandler CompletionCloseCancel;
-        private ToolStripItemCollection contextMenuItems;
         private readonly CustomDrawEventHandler drawEmptyGrid;
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
@@ -41,6 +40,7 @@ namespace Resto.Framework.UI.Common
         private FieldChooser chooser = null;
 
         private bool columnsRemovingAvaible = true;
+        private ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "Список пуст";
 
         private GridColumn[] idColumns;
@@ -67,7 +67,7 @@ namespace Resto.Framework.UI.Common
         public RestoGrid()
         {
             InitializeComponent();
-            
+
             if (DesignMode) return;
             ViewRegistered += RestoGrid_ViewRegistered;
             base.ViewRepository.Changed += ViewRepository_Changed;
@@ -75,11 +75,6 @@ namespace Resto.Framework.UI.Common
             CompletionClicked = ActiveEditor_MouseDown;
             CompletionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
-        }
-
-        private void InitializeComponent()
-        {
-            contextMenuItems = new ToolStripItemCollection(menu, new ToolStripItem[0]);
         }
 
         [DefaultValue(true)]
@@ -190,7 +185,8 @@ namespace Resto.Framework.UI.Common
             set { showContextMenu = value; }
         }
 
-        [Category("Resto properties"),MergableProperty(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Category("Resto properties"), MergableProperty(false),
+         DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ToolStripItemCollection ContextMenuItems
         {
             get { return contextMenuItems; }
@@ -201,6 +197,11 @@ namespace Resto.Framework.UI.Common
         {
             get { return stateSaver.OnGetActualObject; }
             set { stateSaver.OnGetActualObject = value; }
+        }
+
+        private void InitializeComponent()
+        {
+            contextMenuItems = new ToolStripItemCollection(menu, new ToolStripItem[0]);
         }
 
         public event RowDoubleClicked RowDoubleClicked;
@@ -300,7 +301,8 @@ namespace Resto.Framework.UI.Common
                     int lastFocusableColumn = 0;
                     for (int i = 0; i < view.Columns.Count; i++)
                     {
-                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible && view.Columns[i].VisibleIndex > lastFocusableColumn)
+                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible &&
+                            view.Columns[i].VisibleIndex > lastFocusableColumn)
                             lastFocusableColumn = view.Columns[i].VisibleIndex;
                     }
                     if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
@@ -490,13 +492,10 @@ namespace Resto.Framework.UI.Common
                 view.OptionsMenu.EnableFooterMenu = false;
                 view.OptionsMenu.EnableGroupPanelMenu = false;
 
-                UpdateColumnsBackground(view);
-
                 view.DoubleClick += view_DoubleClick;
                 view.MouseDown += view_MouseDown;
-                view.ColumnChanged += view_ColumnChanged;
+                view.RowCellStyle += view_RowCellStyle;
             }
-
 
             if (useMultyColumnSortHelper)
             {
@@ -532,17 +531,13 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        void view_ColumnChanged(object sender, EventArgs e)
+        private void view_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
             GridView view = MainView as GridView;
             if (view == null) return;
-            view.ColumnChanged -= view_ColumnChanged;
-            UpdateColumnsBackground(view);
-            view.ColumnChanged += view_ColumnChanged;
-        }
+            if (view.IsRowSelected(e.RowHandle))
+                return;
 
-        private static void UpdateColumnsBackground(ColumnView view)
-        {
             bool editable = false;
 
             foreach (object column in view.Columns)
@@ -557,28 +552,17 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            foreach (object column in view.Columns)
+            if (!e.Column.OptionsColumn.AllowEdit && editable)
             {
-                if (column is GridColumn)
+                e.Appearance.BackColor = Color.WhiteSmoke;
+                switch (e.Column.DisplayFormat.FormatType)
                 {
-                    GridColumn gColumn = column as GridColumn;
-                    if (!gColumn.OptionsColumn.AllowEdit && editable)
-                    {
-                        gColumn.AppearanceCell.BackColor = Color.WhiteSmoke;
-                        gColumn.AppearanceCell.Options.HighPriority = false;
-                    }
-                    else
-                        gColumn.AppearanceCell.Reset();
-
-                    switch (gColumn.DisplayFormat.FormatType)
-                    {
-                        case FormatType.Numeric:
-                            gColumn.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Far;
-                            break;
-                        case FormatType.DateTime:
-                            gColumn.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
-                            break;
-                    }
+                    case FormatType.Numeric:
+                        e.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+                        break;
+                    case FormatType.DateTime:
+                        e.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+                        break;
                 }
             }
         }
