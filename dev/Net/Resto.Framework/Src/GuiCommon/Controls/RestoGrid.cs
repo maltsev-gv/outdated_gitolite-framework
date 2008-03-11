@@ -490,41 +490,11 @@ namespace Resto.Framework.UI.Common
                 view.OptionsMenu.EnableFooterMenu = false;
                 view.OptionsMenu.EnableGroupPanelMenu = false;
 
-                bool editable = false;
+                UpdateColumnsBackground(view);
 
-                foreach (object column in view.Columns)
-                {
-                    if (column is GridColumn)
-                    {
-                        GridColumn gColumn = column as GridColumn;
-                        if (gColumn.Visible && gColumn.OptionsColumn.AllowEdit)
-                        {
-                            editable = true;
-                        }
-                    }
-                }
-
-                foreach (object column in view.Columns)
-                {
-                    if (column is GridColumn)
-                    {
-                        GridColumn gColumn = column as GridColumn;
-                        if (!gColumn.OptionsColumn.AllowEdit && editable)
-                            gColumn.AppearanceCell.BackColor = Color.WhiteSmoke;
-
-                        switch (gColumn.DisplayFormat.FormatType)
-                        {
-                            case FormatType.Numeric:
-                                gColumn.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Far;
-                                break;
-                            case FormatType.DateTime:
-                                gColumn.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
-                                break;
-                        }
-                    }
-                }
                 view.DoubleClick += view_DoubleClick;
                 view.MouseDown += view_MouseDown;
+                view.ColumnChanged += new EventHandler(view_ColumnChanged);
             }
 
 
@@ -554,6 +524,55 @@ namespace Resto.Framework.UI.Common
                 if (useFieldChooser)
                 {
                     chooser.SetLayoutSaveHelper(layoutHelper);
+                }
+            }
+        }
+
+        void view_ColumnChanged(object sender, EventArgs e)
+        {
+            GridView view = MainView as GridView;
+            if (view == null) return;
+            UpdateColumnsBackground(view);
+        }
+
+        private void UpdateColumnsBackground(GridView view)
+        {
+            bool editable = false;
+
+            foreach (object column in view.Columns)
+            {
+                if (column is GridColumn)
+                {
+                    GridColumn gColumn = column as GridColumn;
+                    if (gColumn.Visible && gColumn.OptionsColumn.AllowEdit)
+                    {
+                        editable = true;
+                    }
+                }
+            }
+
+            foreach (object column in view.Columns)
+            {
+                if (column is GridColumn)
+                {
+                    GridColumn gColumn = column as GridColumn;
+                    if (!gColumn.OptionsColumn.AllowEdit && editable)
+                    {
+                        gColumn.AppearanceCell.BackColor = Color.WhiteSmoke;
+                        gColumn.AppearanceCell.Options.HighPriority = false;
+                    }
+                    else
+                        gColumn.AppearanceCell.Reset();
+
+                    switch (gColumn.DisplayFormat.FormatType)
+                    {
+                        case FormatType.Numeric:
+                            gColumn.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Far;
+                            break;
+                        case FormatType.DateTime:
+                            gColumn.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
+                            break;
+                    }
                 }
             }
         }
