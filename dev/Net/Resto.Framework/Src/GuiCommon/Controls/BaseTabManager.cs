@@ -287,9 +287,9 @@ namespace Resto.Framework.UI.Common
             focusHandlersMap.Remove(id);
             tabPage.Dispose();
             //а соберем ка мы мусор
-            GC.Collect(3, GCCollectionMode.Forced);
+            GC.Collect();
             GC.WaitForPendingFinalizers();
-            GC.Collect(3, GCCollectionMode.Forced);
+            GC.Collect();
         }
 
         public bool DeleteAllTabs()
