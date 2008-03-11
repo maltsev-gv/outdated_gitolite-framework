@@ -24,7 +24,7 @@ namespace Resto.Framework.UI.Common
         private readonly MouseEventHandler CompletionClicked;
         private readonly CancelEventHandler CompletionCloseCancel;
         private readonly CustomDrawEventHandler drawEmptyGrid;
-        private readonly Dictionary<GridView, string> oldLayouts = new Dictionary<GridView, string>();
+        private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
         private readonly GridStateSaver stateSaver = new GridStateSaver();
         private List<GridColumn> changableColumns = null;
 
@@ -549,7 +549,7 @@ namespace Resto.Framework.UI.Common
 
         private void chooser_DefaultLayoutClicked(object sender, EventArgs e)
         {
-            GridView view = MainView as GridView;
+            BaseView view = MainView;
             if (view == null || !oldLayouts.ContainsKey(view))
                 return;
             LoadLayout(oldLayouts[view], view);
