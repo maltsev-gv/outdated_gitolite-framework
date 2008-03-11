@@ -520,10 +520,14 @@ namespace Resto.Framework.UI.Common
                     chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
                 }
 
-                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, layoutCallBack, restoreLayout);
-                if (useFieldChooser)
+                if (LayoutSaveHelperBuilder.Factory != null)
                 {
-                    chooser.SetLayoutSaveHelper(layoutHelper);
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                        this, layoutCallBack, restoreLayout);
+                    if (useFieldChooser)
+                    {
+                        chooser.SetLayoutSaveHelper(layoutHelper);
+                    }
                 }
             }
         }

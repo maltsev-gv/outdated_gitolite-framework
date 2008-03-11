@@ -5,34 +5,29 @@ namespace Resto.Framework.UI.Common
 {
     public static class LayoutSaveHelperBuilder
     {
-        private static LayoutSaveHelperFactory factory;
+        public static LayoutSaveHelperFactory Factory { get; set; }
 
-        public static LayoutSaveHelperFactory Factory
+        private static void CheckFactory()
         {
-            get
-            {
-                if (factory == null)
-                    throw new RestoException("LayoutSaveHelperFactory is null");
-                return factory;
-            }
-            set
-            {
-                factory = value;
-            }
+            if (Factory == null)
+                throw new RestoException("LayoutSaveHelperFactory is null");        
         }
 
         public static BaseLayoutSaveHelper  CreateLayoutSaveHelper(Control control)
         {
+            CheckFactory();
             return Factory.CreateInstance(control);
         }
 
         public static BaseLayoutSaveHelper  CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback)
         {
+            CheckFactory();
             return Factory.CreateInstance(control, layoutCallback);
         }
 
         public static BaseLayoutSaveHelper  CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore)
         {
+            CheckFactory();
             return Factory.CreateInstance(control, layoutCallback, restore);
         }
 
