@@ -46,7 +46,7 @@ namespace Resto.Framework.UI.Common
             if (view == null)
                 throw new RestoException("GridView must be defined");
         }
-        
+
         /// <summary>
         /// Проверка View на пустоту
         /// </summary>
@@ -94,7 +94,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="state">состояние</param>
         private static void SaveExpanded(ColumnView view, GridState state)
         {
-            if (view.GroupedColumns.Count == 0) 
+            if (view.GroupedColumns.Count == 0)
                 return;
             // для всех строк-группировок..
             foreach (GroupRowInfo groupInfo in view.DataController.GroupInfo)
@@ -113,7 +113,7 @@ namespace Resto.Framework.UI.Common
         private static void RestoreExpanded(GridView view, GridState state)
         {
             // если грид не находится в режиме группировки или в нем нет данных - ничего не делаем
-            if ((ViewIsEmpty(view)) || 
+            if ((ViewIsEmpty(view)) ||
                 (view.GroupedColumns.Count == 0))
                 return;
 
@@ -130,9 +130,9 @@ namespace Resto.Framework.UI.Common
         #endregion
 
         #region Сохранение\восстановление позиции (границы видимой области, текущая строка и ячейка)
-        
+
         // Позиция объекта (для внутренних целей)
-        private enum ObjectPosition  
+        private enum ObjectPosition
         {
             Current = 0,
             Next = 1,
@@ -198,7 +198,7 @@ namespace Resto.Framework.UI.Common
         private static void SavePosition(GridView view, GridState state)
         {
             // сохраняем индекс первой видимой на экране строки
-            state.TopRowVisibleIndex = view.TopRowIndex;            
+            state.TopRowVisibleIndex = view.TopRowIndex;
             // сохраняем хэндл активной строки
             state.SelectedRowHandle = view.FocusedRowHandle;
             // сохраняем текущий, предыдущий и следующий объект источника данных 
@@ -226,10 +226,10 @@ namespace Resto.Framework.UI.Common
         /// <param name="datasource">Источник данных</param>
         /// <param name="dataSourceObject">сохраненный объект источника данных</param>
         /// <returns>true - успешно установлена / false - не установлена</returns>
-        private bool ActivateDataSourceObjectRow(GridView view, IList datasource, 
+        private bool ActivateDataSourceObjectRow(GridView view, IList datasource,
             object dataSourceObject)
         {
-            if (dataSourceObject == null) 
+            if (dataSourceObject == null)
                 return false;
             // если клиент определил обработчик коррекции объекта..
             if (OnGetActualObject != null)
@@ -238,11 +238,11 @@ namespace Resto.Framework.UI.Common
 
             // получаем индекс объекта в источнике данных
             int dsIndex = datasource.IndexOf(dataSourceObject);
-            if (dsIndex < 0) 
+            if (dsIndex < 0)
                 return false;
             // получаем строку, соответствующую объекту
             int rowHandle = view.GetRowHandle(dsIndex);
-            if (rowHandle == DataController.InvalidRow) 
+            if (rowHandle == DataController.InvalidRow)
                 return false;
             // делаем полученную строку активной
             view.FocusedRowHandle = rowHandle;
@@ -295,7 +295,7 @@ namespace Resto.Framework.UI.Common
 
             // для первоначальной инициализации устанавливаем верхнюю видимую строку
             view.TopRowIndex = state.TopRowVisibleIndex;
-            
+
             // была выделена строка-группировка
             if (state.SelectedRowHandle < 0)
             {
@@ -350,9 +350,9 @@ namespace Resto.Framework.UI.Common
                 SaveExpanded(view, savedState);
             // сохраняем позицию
             if ((mode & SaveModes.Position) == SaveModes.Position)
-                SavePosition(view, savedState);            
+                SavePosition(view, savedState);
         }
-        
+
         /// <summary>
         /// Восстановить состояние GridView
         /// </summary>

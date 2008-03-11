@@ -12,18 +12,28 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 
 namespace Resto.Framework.UI.Common
 {
-    public delegate void GoToNextCell(GoToNextCellArgs arg);
+    public delegate void GoToNextCell(object sender, GoToNextCellArgs arg);
+
+    public delegate void RowDoubleClicked(object sender, int rowIndex);
+
+    public delegate void ContextActionDelegate(object sender, ContextMenuActionArgs arg);
 
     public class RestoGrid : GridControl
     {
+        private const string CONTEXT_MENU_ADD_LABEL = "Добавить...";
+        private const string CONTEXT_MENU_DELETE_LABEL = "Удалить...";
+        private const string CONTEXT_MENU_EDIT_LABEL = "Редактировать...";
         private static readonly Font EMPTY_GRID_FONT = new Font("Verdana", 30);
 
         private readonly MouseEventHandler CompletionClicked;
         private readonly CancelEventHandler CompletionCloseCancel;
+        private ToolStripItemCollection contextMenuItems;
         private readonly CustomDrawEventHandler drawEmptyGrid;
+        private readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
         private readonly GridStateSaver stateSaver = new GridStateSaver();
         private List<GridColumn> changableColumns = null;
@@ -35,14 +45,16 @@ namespace Resto.Framework.UI.Common
 
         private GridColumn[] idColumns;
 
-        //private Dictionary<POSITION, Dictionary<GridColumn, object>> idData =
-        //    new Dictionary<POSITION, Dictionary<GridColumn, object>>();
 
         private bool isCompletionClicked = false;
         private DefaultLayoutCallback layoutCallBack = null;
         private BaseLayoutSaveHelper layoutHelper = null;
         private bool restoreLayout = true;
         private bool saveLayout = true;
+        private bool showAddMenuItem = false;
+        private bool showContextMenu = false;
+        private bool showDeleteMenuItem = false;
+        private bool showEditMenuItem = false;
         private MultiColumnSortHelper sortHelper = null;
         private bool useFieldChooser = false;
         private bool useMultyColumnSortHelper = false;
@@ -54,6 +66,8 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public RestoGrid()
         {
+            InitializeComponent();
+            
             if (DesignMode) return;
             ViewRegistered += RestoGrid_ViewRegistered;
             base.ViewRepository.Changed += ViewRepository_Changed;
@@ -61,6 +75,11 @@ namespace Resto.Framework.UI.Common
             CompletionClicked = ActiveEditor_MouseDown;
             CompletionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
+        }
+
+        private void InitializeComponent()
+        {
+            contextMenuItems = new ToolStripItemCollection(menu, new ToolStripItem[0]);
         }
 
         [DefaultValue(true)]
@@ -143,12 +162,49 @@ namespace Resto.Framework.UI.Common
             get { return chooser; }
         }
 
+        [Category("Resto properties")]
+        public bool ShowEditMenuItem
+        {
+            get { return showEditMenuItem; }
+            set { showEditMenuItem = value; }
+        }
+
+        [Category("Resto properties")]
+        public bool ShowAddMenuItem
+        {
+            get { return showAddMenuItem; }
+            set { showAddMenuItem = value; }
+        }
+
+        [Category("Resto properties")]
+        public bool ShowDeleteMenuItem
+        {
+            get { return showDeleteMenuItem; }
+            set { showDeleteMenuItem = value; }
+        }
+
+        [Category("Resto properties")]
+        public bool ShowContextMenu
+        {
+            get { return showContextMenu; }
+            set { showContextMenu = value; }
+        }
+
+        [Category("Resto properties")]
+        public ToolStripItemCollection ContextMenuItems
+        {
+            get { return contextMenuItems; }
+        }
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GetActualObjectDelegate OnGetActualObject
         {
             get { return stateSaver.OnGetActualObject; }
             set { stateSaver.OnGetActualObject = value; }
         }
+
+        public event RowDoubleClicked RowDoubleClicked;
+        public event ContextActionDelegate ContextAction;
 
 
         public event GoToNextCell OnGoToNextCell;
@@ -185,7 +241,7 @@ namespace Resto.Framework.UI.Common
         {
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             SizeF size = e.Graphics.MeasureString(emptyGridLabel, EMPTY_GRID_FONT);
-            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+            int x = (int) (((GridView) sender).GridControl.Bounds.Width - size.Width)/2;
             e.Graphics.DrawString(emptyGridLabel, EMPTY_GRID_FONT, Brushes.Gray, x, 80);
         }
 
@@ -216,7 +272,7 @@ namespace Resto.Framework.UI.Common
                 if (OnGoToNextCell != null)
                 {
                     GoToNextCellArgs arg = new GoToNextCellArgs(view.FocusedRowHandle, view.FocusedColumn, false, false);
-                    OnGoToNextCell(arg);
+                    OnGoToNextCell(this, arg);
                     if (!arg.Stop)
                     {
                         view.ClearSelection();
@@ -467,7 +523,10 @@ namespace Resto.Framework.UI.Common
                         }
                     }
                 }
+                view.DoubleClick += view_DoubleClick;
+                view.MouseDown += view_MouseDown;
             }
+
 
             if (useMultyColumnSortHelper)
             {
@@ -487,7 +546,7 @@ namespace Resto.Framework.UI.Common
 
                 if (useFieldChooser)
                 {
-                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
+                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper) null);
                     chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
                 }
 
@@ -497,6 +556,78 @@ namespace Resto.Framework.UI.Common
                     chooser.SetLayoutSaveHelper(layoutHelper);
                 }
             }
+        }
+
+        private void view_MouseDown(object sender, MouseEventArgs e)
+        {
+            menu.Items.Clear();
+            GridView view = MainView as GridView;
+            if (showContextMenu && view != null
+                && (showDeleteMenuItem || showEditMenuItem
+                    || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
+            {
+                GridHitInfo info = view.CalcHitInfo(e.Location);
+                if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
+                {
+                    if (showAddMenuItem)
+                    {
+                        ToolStripMenuItem addItem = new ToolStripMenuItem(CONTEXT_MENU_ADD_LABEL);
+                        addItem.Click += delegate
+                                             {
+                                                 if (ContextAction != null)
+                                                     ContextAction(this,
+                                                                   new ContextMenuActionArgs(info.RowHandle,
+                                                                                             ActionType.ADD));
+                                             };
+                        menu.Items.Add(addItem);
+                    }
+
+                    if (showEditMenuItem)
+                    {
+                        ToolStripMenuItem editItem = new ToolStripMenuItem(CONTEXT_MENU_EDIT_LABEL);
+                        editItem.Click += delegate
+                                              {
+                                                  if (ContextAction != null)
+                                                      ContextAction(this,
+                                                                    new ContextMenuActionArgs(info.RowHandle,
+                                                                                              ActionType.EDIT));
+                                              };
+                        menu.Items.Add(editItem);
+                    }
+
+                    if (showDeleteMenuItem)
+                    {
+                        ToolStripMenuItem deleteItem = new ToolStripMenuItem(CONTEXT_MENU_DELETE_LABEL);
+                        deleteItem.Click += delegate
+                                                {
+                                                    if (ContextAction != null)
+                                                        ContextAction(this,
+                                                                      new ContextMenuActionArgs(info.RowHandle,
+                                                                                                ActionType.REMOVE));
+                                                };
+                        menu.Items.Add(deleteItem);
+                    }
+                    foreach (ToolStripItem item in contextMenuItems)
+                    {
+                        menu.Items.Add(item);
+                    }
+                    menu.Show(this, e.Location);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Небольшой хелпер для обработки двойного клика по гриду
+        /// </summary>
+        private void view_DoubleClick(object sender, EventArgs e)
+        {
+            GridView view = MainView as GridView;
+            if (view == null)
+                return;
+            GridHitInfo info = view.CalcHitInfo(Cursor.Position);
+            if (info.InRowCell && RowDoubleClicked != null && info.RowHandle >= 0 &&
+                view.GetDataSourceRowIndex(info.RowHandle) >= 0)
+                RowDoubleClicked(this, info.RowHandle);
         }
 
         private void chooser_DefaultLayoutClicked(object sender, EventArgs e)
@@ -558,7 +689,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
             e.Cancel = isCompletionClicked;
             isCompletionClicked = false;
-            ((IRestoCompletion)sender).QueryCloseUp -= CompletionCloseCancel;
+            ((IRestoCompletion) sender).QueryCloseUp -= CompletionCloseCancel;
         }
 
         /// <summary>
@@ -575,9 +706,9 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (GridColumn idColumn in idColumns)
                 {
-                    if (!((GridView)MainView).SortedColumns.Contains(idColumn))
+                    if (!((GridView) MainView).SortedColumns.Contains(idColumn))
                     {
-                        ((GridView)MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
+                        ((GridView) MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
                     }
                 }
             }
@@ -661,5 +792,24 @@ namespace Resto.Framework.UI.Common
             Stop = stop;
             Handled = handled;
         }
+    }
+
+    public class ContextMenuActionArgs : EventArgs
+    {
+        public ActionType action;
+        public int rowHandle = -1;
+
+        public ContextMenuActionArgs(int rowHandle, ActionType action)
+        {
+            this.rowHandle = rowHandle;
+            this.action = action;
+        }
+    }
+
+    public enum ActionType
+    {
+        ADD,
+        EDIT,
+        REMOVE
     }
 }
