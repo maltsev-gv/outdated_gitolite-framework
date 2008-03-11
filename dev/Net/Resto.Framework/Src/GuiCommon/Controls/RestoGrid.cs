@@ -17,7 +17,7 @@ namespace Resto.Framework.UI.Common
 {
     public delegate void GoToNextCell(GoToNextCellArgs arg);
 
-    public partial class RestoGrid : GridControl
+    public class RestoGrid : GridControl
     {
         private static readonly Font EMPTY_GRID_FONT = new Font("Verdana", 30);
 
@@ -130,12 +130,14 @@ namespace Resto.Framework.UI.Common
             set { emptyGridLabel = value; }
         }
 
+        [Browsable(false)]
         public GridColumn[] IdColumns
         {
             get { return idColumns; }
             set { idColumns = value; }
         }
 
+        [Browsable(false)]
         public FieldChooser Chooser
         {
             get { return chooser; }
@@ -184,7 +186,7 @@ namespace Resto.Framework.UI.Common
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             SizeF size = e.Graphics.MeasureString(emptyGridLabel, EMPTY_GRID_FONT);
             int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
-            e.Graphics.DrawString(emptyGridLabel, EMPTY_GRID_FONT, Brushes.Gray, x, 50);
+            e.Graphics.DrawString(emptyGridLabel, EMPTY_GRID_FONT, Brushes.Gray, x, 80);
         }
 
         private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
@@ -279,10 +281,8 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_ViewRegistered(object sender, ViewOperationEventArgs e)
         {
-            GridView gridView;
-            if (e.View is GridView) gridView = e.View as GridView;
-            else return;
-
+            GridView gridView = e.View as GridView;
+            if (gridView == null) return;
             UpdateView(gridView);
         }
 
@@ -302,48 +302,19 @@ namespace Resto.Framework.UI.Common
         }
 
 
-        private static void gridView_EndGrouping(object sender, EventArgs e)
+        private void gridView_EndGrouping(object sender, EventArgs e)
         {
-            //AfterUpdate();
+            AfterUpdate();
         }
 
-        private static void gridView_StartGrouping(object sender, EventArgs e)
+        private void gridView_StartGrouping(object sender, EventArgs e)
         {
-            //BeforeUpdate();
+            BeforeUpdate();
         }
 
         public void BeforeUpdate()
         {
             stateSaver.SaveState(MainView as GridView);
-            /*return;
-            
-            CheckInitilization();
-            foreach (KeyValuePair<POSITION, Dictionary<GridColumn, object>> pair in idData)
-            {
-                pair.Value.Clear();
-            }
-            if (idColumns != null && idColumns.Length > 0)
-            {
-                GridView view = MainView as GridView;
-                if (view != null && view.FocusedRowHandle >= 0 && view.DataRowCount > 0)
-                {
-                    Dictionary<POSITION, int> rows = new Dictionary<POSITION, int>();
-                    rows[POSITION.CURRENT] = view.FocusedRowHandle;
-                    rows[POSITION.PREVIOUS] = view.GetPrevVisibleRow(view.FocusedRowHandle);
-                    rows[POSITION.NEXT] = view.GetNextVisibleRow(view.FocusedRowHandle);
-
-                    foreach (KeyValuePair<POSITION, int> row in rows)
-                    {
-                        if (row.Value >= 0)
-                        {
-                            foreach (GridColumn column in idColumns)
-                            {
-                                idData[row.Key][column] = view.GetRowCellValue(row.Value, column);
-                            }
-                        }
-                    }
-                }
-            }*/
         }
 
         private static void CheckInitilization()
@@ -356,30 +327,6 @@ namespace Resto.Framework.UI.Common
         {
             AdditionalSort(); // ???
             stateSaver.RestoreState(MainView as GridView);
-            /*return;
-            CheckInitilization();
-            if (idColumns != null && idColumns.Length > 0 && idData.Count > 0)
-            {
-                GridView view = MainView as GridView;
-                if (view != null && view.DataRowCount > 0)
-                {
-                    AdditionalSort();
-                    foreach (POSITION position in Enum.GetValues(typeof (POSITION)))
-                    {
-                        int rowIndex = 0;
-                        foreach (KeyValuePair<GridColumn, object> pair in idData[position])
-                        {
-                            rowIndex = view.LocateByValue(rowIndex, pair.Key, pair.Value);
-                        }
-                        if (rowIndex >= 0)
-                        {
-                            view.SelectRow(rowIndex);
-                            view.FocusedRowHandle = rowIndex;
-                            return;
-                        }
-                    }
-                }
-            }*/
         }
 
         private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
@@ -448,6 +395,11 @@ namespace Resto.Framework.UI.Common
         }
 
         public void UpdateSettings()
+        {
+            //Обновление настроек перенесено в EndInit
+        }
+
+        private void UpdateSettingsNew()
         {
             foreach (object o in ViewCollection)
             {
@@ -665,6 +617,7 @@ namespace Resto.Framework.UI.Common
         /// Метод находящий первую строку в гриде, содержащую 0
         /// </summary>
         /// <param name="column">колонка для проверки</param>
+        /// <param name="notNullColumn"></param>
         /// <returns></returns>
         public int GetFirstZeroRow(GridColumn column, GridColumn notNullColumn)
         {
@@ -685,6 +638,12 @@ namespace Resto.Framework.UI.Common
                 }
             }
             return -1;
+        }
+
+        public override void EndInit()
+        {
+            base.EndInit();
+            UpdateSettingsNew();
         }
     }
 
