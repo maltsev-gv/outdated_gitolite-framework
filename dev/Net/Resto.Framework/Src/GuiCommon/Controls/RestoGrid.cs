@@ -494,7 +494,7 @@ namespace Resto.Framework.UI.Common
 
                 view.DoubleClick += view_DoubleClick;
                 view.MouseDown += view_MouseDown;
-                view.ColumnChanged += new EventHandler(view_ColumnChanged);
+                view.ColumnChanged += view_ColumnChanged;
             }
 
 
@@ -532,10 +532,12 @@ namespace Resto.Framework.UI.Common
         {
             GridView view = MainView as GridView;
             if (view == null) return;
+            view.ColumnChanged -= view_ColumnChanged;
             UpdateColumnsBackground(view);
+            view.ColumnChanged += view_ColumnChanged;
         }
 
-        private void UpdateColumnsBackground(GridView view)
+        private static void UpdateColumnsBackground(ColumnView view)
         {
             bool editable = false;
 
