@@ -190,7 +190,7 @@ namespace Resto.Framework.UI.Common
             set { showContextMenu = value; }
         }
 
-        [Category("Resto properties")]
+        [Category("Resto properties"),MergableProperty(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ToolStripItemCollection ContextMenuItems
         {
             get { return contextMenuItems; }
