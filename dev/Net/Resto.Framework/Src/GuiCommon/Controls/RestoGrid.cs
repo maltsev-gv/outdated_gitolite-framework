@@ -244,7 +244,7 @@ namespace Resto.Framework.UI.Common
                     int lastFocusableColumn = 0;
                     for (int i = 0; i < view.Columns.Count; i++)
                     {
-                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible)
+                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible && view.Columns[i].VisibleIndex > lastFocusableColumn)
                             lastFocusableColumn = view.Columns[i].VisibleIndex;
                     }
                     if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
