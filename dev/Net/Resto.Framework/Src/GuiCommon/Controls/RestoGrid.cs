@@ -242,7 +242,7 @@ namespace Resto.Framework.UI.Common
         {
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             SizeF size = e.Graphics.MeasureString(emptyGridLabel, EMPTY_GRID_FONT);
-            int x = (int) (((GridView) sender).GridControl.Bounds.Width - size.Width)/2;
+            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
             e.Graphics.DrawString(emptyGridLabel, EMPTY_GRID_FONT, Brushes.Gray, x, 80);
         }
 
@@ -452,9 +452,37 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+
+        /// <summary>
+        /// Сей метод необходимо вызвать для сохранения лейаутов
+        /// </summary>
         public void UpdateSettings()
         {
-            //Обновление настроек перенесено в EndInit
+            if (saveLayout)
+            {
+                foreach (object o in ViewCollection)
+                {
+                    GridView view = o as GridView;
+
+                    if (view == null) continue;
+
+                    oldLayouts[view] = SaveLayoutToString(view);
+                }
+
+                if (LayoutSaveHelperBuilder.Factory != null)
+                {
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                        this, layoutCallBack, restoreLayout);
+                    if (useFieldChooser)
+                    {
+                        chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                    }
+                }
+            }
+            else
+            {
+                Debug.WriteLine("Ненужный вызов UpdateSettings");
+            }
         }
 
         private void UpdateSettingsNew()
@@ -497,37 +525,15 @@ namespace Resto.Framework.UI.Common
                 view.RowCellStyle += view_RowCellStyle;
             }
 
+            if (useFieldChooser)
+            {
+                chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
+            }
+
             if (useMultyColumnSortHelper)
             {
                 sortHelper = new MultiColumnSortHelper(this);
                 sortHelper.LayoutRestored();
-            }
-            if (saveLayout)
-            {
-                foreach (object o in ViewCollection)
-                {
-                    GridView view = o as GridView;
-
-                    if (view == null) continue;
-
-                    oldLayouts[view] = SaveLayoutToString(view);
-                }
-
-                if (useFieldChooser)
-                {
-                    chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper) null);
-                    chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
-                }
-
-                if (LayoutSaveHelperBuilder.Factory != null)
-                {
-                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
-                        this, layoutCallBack, restoreLayout);
-                    if (useFieldChooser)
-                    {
-                        chooser.SetLayoutSaveHelper(layoutHelper);
-                    }
-                }
             }
         }
 
@@ -698,7 +704,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
             e.Cancel = isCompletionClicked;
             isCompletionClicked = false;
-            ((IRestoCompletion) sender).QueryCloseUp -= CompletionCloseCancel;
+            ((IRestoCompletion)sender).QueryCloseUp -= CompletionCloseCancel;
         }
 
         /// <summary>
@@ -715,9 +721,9 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (GridColumn idColumn in idColumns)
                 {
-                    if (!((GridView) MainView).SortedColumns.Contains(idColumn))
+                    if (!((GridView)MainView).SortedColumns.Contains(idColumn))
                     {
-                        ((GridView) MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
+                        ((GridView)MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
                     }
                 }
             }
@@ -787,6 +793,9 @@ namespace Resto.Framework.UI.Common
         }
     }
 
+    /// <summary>
+    /// Аргумент события проверяющего можно ли перейти на следующую ячйку
+    /// </summary>
     public class GoToNextCellArgs : EventArgs
     {
         public GridColumn Column;

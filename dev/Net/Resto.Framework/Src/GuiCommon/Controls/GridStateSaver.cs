@@ -57,35 +57,6 @@ namespace Resto.Framework.UI.Common
             return (view.Columns.Count == 0) || (view.RowCount == 0);
         }
 
-        #region Сохранение\восстановление группировки
-        // Не используется - группировка сохраняется в Layout
-        /*
-        private void SaveGrouping(GridView view, GridState state)
-        {
-            if (view.GroupedColumns.Count == 0) return;
-            foreach (GridColumn clmn in view.GroupedColumns)
-            {
-                state.GroupedColumns.Add(clmn, clmn.GroupIndex);
-            }
-        }
-
-        private void RestoreGrouping(GridView view, GridState state)
-        {
-            if ((ViewIsEmpty(view)) || (state.GroupedColumns.Count == 0)) 
-                return;
-            foreach (GridColumn clmn in view.GroupedColumns)
-            {
-                clmn.GroupIndex = -1;
-            }
-            foreach (KeyValuePair<GridColumn, int> info in state.GroupedColumns)
-            {
-                if (!view.Columns.Contains(info.Key)) continue;
-                info.Key.GroupIndex = info.Value;
-            }
-        }
-        */
-        #endregion
-
         #region Сохранение\восстановление состояния строк-группировок
         /// <summary>
         /// Сохранить состояние строк-группировок

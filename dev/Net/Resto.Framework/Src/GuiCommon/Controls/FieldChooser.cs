@@ -90,6 +90,7 @@ namespace Resto.Framework.UI.Common
                                                            });
             defaultsMenuItem =
                 new ToolStripMenuItem("По умолчанию", null);
+            defaultsMenuItem.Visible = false;
             defaultsMenuItem.Click += defaultsMenuItem_Click;
             bestFitMenuItem =
                 new ToolStripMenuItem("Оптимальная ширина", null);
@@ -130,9 +131,11 @@ namespace Resto.Framework.UI.Common
             set { lsh.IgnoreEvent = value; }
         }
 
-        public void SetLayoutSaveHelper(BaseLayoutSaveHelper helper)
+        public void SetLayoutSaveHelper(BaseLayoutSaveHelper helper, EventHandler defaultLayoutClicked)
         {
             lsh = helper;
+            DefaultLayoutClicked += defaultLayoutClicked;
+            defaultsMenuItem.Visible = true;
         }
 
         #endregion
