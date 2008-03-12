@@ -19,7 +19,7 @@ namespace Resto.Framework.UI.Common
         public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture,
           object value, Type destType)
         {
-            if (value != null)
+            if ((value != null) && (value is byte[]))
             {
                 return Convert.ToBase64String((byte[]) value);
             }
