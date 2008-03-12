@@ -475,6 +475,7 @@ namespace Resto.Framework.UI.Common
                         this, layoutCallBack, restoreLayout);
                     if (useFieldChooser)
                     {
+                        chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
                         chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                     }
                 }
