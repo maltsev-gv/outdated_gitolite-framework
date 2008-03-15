@@ -254,6 +254,13 @@ namespace System.Collections.Generic
         {
             return ((IEnumerable)data.Keys).GetEnumerator();
         }
+
+        public static Set<T> Singleton(T value)
+        {
+            Set<T> result = new Set<T>();
+            result.Add(value);
+            return result;
+        }
     }
 
     public class FixedList<T> : IList<T>, IList
