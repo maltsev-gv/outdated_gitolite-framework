@@ -207,14 +207,18 @@ namespace Resto.Framework.UI.Common
             }
 
             string str = string.Empty;
+            List<string> usedStrings = new List<string>();
 
             foreach (Keys keys in keysList)
             {
-                if (str != string.Empty)
+                string keyString = KeysToString(keys);
+                if (keyString != string.Empty && !usedStrings.Contains(keyString))
                 {
-                    str += ", ";
+                    if (str != String.Empty)
+                        str += ", ";
+                    str += keyString;
                 }
-                str += KeysToString(keys);
+                usedStrings.Add(keyString);
             }
 
             return str;
