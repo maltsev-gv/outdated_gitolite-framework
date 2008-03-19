@@ -578,7 +578,7 @@ namespace Resto.Framework.UI.Common
         {
             menu.Items.Clear();
             GridView view = MainView as GridView;
-            if (showContextMenu && view != null
+            if (e.Button == System.Windows.Forms.MouseButtons.Right && showContextMenu && view != null
                 && (showDeleteMenuItem || showEditMenuItem
                     || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
             {
