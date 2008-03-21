@@ -32,7 +32,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="value">значение свойства</param>
         public static void SetProperty(object obj, string propName, object value)
         {
-            obj.GetType().InvokeMember(propName, BindingFlags.SetProperty, null, obj, new object[1] { value });
+            obj.GetType().InvokeMember(propName, BindingFlags.SetProperty, null, obj, new[] { value });
         }
 
         /// <summary>

@@ -16,8 +16,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
     {
         protected override void InternalDispose()
         {
-            if (layoutSettings != null)
-                layoutSettings.Dispose();
+            if (LayoutSettings != null)
+                LayoutSettings.Dispose();
             if (readyForExportEvent != null)
                 readyForExportEvent.Close();
         }
@@ -33,41 +33,25 @@ namespace Resto.Framework.UI.Common.ExcelExport
             get { return readyForExportEvent; }
         }
 
-        private readonly Stream layoutSettings;
         /// <summary>
         /// Поток, содержащий настройки грида из которого нужно произвести экспорт
         /// </summary>
-        public Stream LayoutSettings
-        {
-            get { return layoutSettings; }
-        }
+        public Stream LayoutSettings { get; private set;}
 
-        private readonly object gridData;
         /// <summary>
         /// Источник данных грида
         /// </summary>
-        public object GridData
-        {
-            get { return gridData; }
-        }
+        public object GridData { get; private set; }
 
-        private readonly int selectedRowInd;
         /// <summary>
         /// Индекс выделенной строки в исходном гриде
         /// </summary>
-        public int SelectedRowInd
-        {
-            get { return selectedRowInd; }
-        }
+        public int SelectedRowInd { get; private set;}
 
-        private readonly LongOperationCompleteDelegate completeDelegate;
         /// <summary>
         /// Делегат для оповещения об окончании операции
         /// </summary>
-        public LongOperationCompleteDelegate CompleteDelegate
-        {
-            get { return completeDelegate; }
-        }
+        public LongOperationCompleteDelegate CompleteDelegate { get; private set;}
 
         private string exportFileName;
         /// <summary>
@@ -104,23 +88,15 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
-        private readonly OnProgressDelegate onProgress;
         /// <summary>
         /// Делегат для обработки прогресса
         /// </summary>
-        public OnProgressDelegate OnProgress
-        {
-            get { return onProgress; }
-        }
+        public OnProgressDelegate OnProgress { get; private set; }
 
-        private readonly bool showExcel;
         /// <summary>
         /// Показывать ли Excel после экспорта
         /// </summary>
-        public bool ShowExcel
-        {
-            get { return showExcel; }
-        }
+        public bool ShowExcel { get; private set; }
 
         private ExportModes modes = ExportModes.Default;
         /// <summary>
@@ -132,41 +108,19 @@ namespace Resto.Framework.UI.Common.ExcelExport
             set { modes = value; }
         }
 
-        private readonly CustomColumnSortEventHandler customSortDelegate;
-        public CustomColumnSortEventHandler CustomSortDelegate
-        {
-            get { return customSortDelegate; }
-        }
+        public CustomColumnSortEventHandler CustomSortDelegate { get; private set;}
 
-        private readonly CustomColumnDataEventHandler unboundDataDelegate;
-        public CustomColumnDataEventHandler UnboundDataDelegate
-        {
-            get { return unboundDataDelegate; }
-        }
+        public CustomColumnDataEventHandler UnboundDataDelegate { get; private set;}
 
-        private readonly RowCellStyleEventHandler cellStyleDelegate;
-        public RowCellStyleEventHandler CellStyleDelegate
-        {
-            get { return cellStyleDelegate; }
-        }
+        public RowCellStyleEventHandler CellStyleDelegate { get; private set;}
 
-        private readonly CustomSummaryEventHandler customSummaryDelegate;
-        public CustomSummaryEventHandler CustomSummaryDelegate
-        {
-            get { return customSummaryDelegate; }
-        }
+        public CustomSummaryEventHandler CustomSummaryDelegate { get; private set; }
 
-        private readonly Dictionary<string, object> columnsTags;
-        public Dictionary<string, object> ColumnsTags
-        {
-            get { return columnsTags; }
-        }
+        public RowCellCustomDrawEventHandler CellCustomDrawDelegate { get; private set; }
 
-        private readonly string reportCaption;
-        public string ReportCaption
-        {
-            get { return reportCaption; }
-        }
+        public Dictionary<string, object> ColumnsTags { get; private set; }
+
+        public string ReportCaption { get; private set;}
 
         /// <summary>
         /// Конструктор класса
@@ -184,6 +138,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="unboundDataDelegate">Обработчик пользовательского получения данных грида (для сложных случаев)</param>
         /// <param name="cellStyleDelegate">Обработчик пользовательского определения стиля ячейки (для сложных случаев)</param>
         /// <param name="customSummaryDelegate">Обработчик пользовательского вычисления строк-сумм</param>
+        /// <param name="cellCustomDrawDelegate">Обработчик пользовательской отрисовки ячеек</param>
         /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
         public ExportParams(
             Stream layoutSettings, 
@@ -199,22 +154,24 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CustomColumnDataEventHandler unboundDataDelegate,
             RowCellStyleEventHandler cellStyleDelegate,
             CustomSummaryEventHandler customSummaryDelegate,
+            RowCellCustomDrawEventHandler cellCustomDrawDelegate,
             Dictionary<string, object> columnsTags)
         {
-            this.layoutSettings = layoutSettings;
-            this.reportCaption = reportCaption;
-            this.gridData = gridData;
-            this.completeDelegate = completeDelegate;
+            LayoutSettings = layoutSettings;
+            ReportCaption = reportCaption;
+            GridData = gridData;
+            CompleteDelegate = completeDelegate;
             ExportFileName = exportFileName;
-            this.modes = modes;
-            this.onProgress = onProgress;
-            this.selectedRowInd = selectedRowInd;
-            this.showExcel = showExcel;
-            this.customSortDelegate = customSortDelegate;
-            this.unboundDataDelegate = unboundDataDelegate;
-            this.columnsTags = columnsTags;
-            this.cellStyleDelegate = cellStyleDelegate;
-            this.customSummaryDelegate = customSummaryDelegate;
+            Modes = modes;
+            OnProgress = onProgress;
+            SelectedRowInd = selectedRowInd;
+            ShowExcel = showExcel;
+            CustomSortDelegate = customSortDelegate;
+            UnboundDataDelegate = unboundDataDelegate;
+            ColumnsTags = columnsTags;
+            CellStyleDelegate = cellStyleDelegate;
+            CustomSummaryDelegate = customSummaryDelegate;
+            CellCustomDrawDelegate = cellCustomDrawDelegate;
         }
     }
 }

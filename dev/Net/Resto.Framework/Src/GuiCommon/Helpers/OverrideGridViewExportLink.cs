@@ -83,7 +83,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="allGroups">Список куда помещаются группы в процессе перебора</param>
         /// <param name="action">Действие, которое нужно произвести над группой</param>
         /// <param name="groupRowInd">Группа от которой начинать проход по дереву</param>
-        private void MoveToTopLevelGroup(List<int> allGroups, ListAction action, int groupRowInd)
+        private void MoveToTopLevelGroup(ICollection<int> allGroups, ListAction action, int groupRowInd)
         {
             if (action == ListAction.Add)
             {
@@ -109,7 +109,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="topLevelGroupsForDelete">группы верхнего уровня которые нужно удалить</param>
         /// <param name="bottomLevelGroupsForLive">группы нижнего уровня которые нужно сохранить</param>
         private void CheckTopLevelGroups(IEnumerable<int> bottomLevelGroupsForDelete,
-            List<int> topLevelGroupsForDelete, IEnumerable<int> bottomLevelGroupsForLive)
+            ICollection<int> topLevelGroupsForDelete, IEnumerable<int> bottomLevelGroupsForLive)
         {
             // добавляем все группировки верхнего уровня, достижимые из удаляемых нижнего уровня
             foreach (int bottomLevelGroup in bottomLevelGroupsForDelete)

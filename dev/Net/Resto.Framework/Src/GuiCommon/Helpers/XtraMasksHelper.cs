@@ -43,7 +43,7 @@ namespace Resto.Framework.UI.Common
                         excelMask = clmn.DisplayFormat.FormatString;
                     }
                     break;
-                case FormatType.None:
+                //case FormatType.None:
                 default:
                     break;
             }

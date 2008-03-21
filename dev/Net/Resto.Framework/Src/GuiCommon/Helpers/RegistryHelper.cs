@@ -24,10 +24,9 @@ namespace Resto.Framework.UI.Common
                     return false;
                 clsid = key.GetValue(String.Empty).ToString();
             }
-            if (isInprocServer)
-                filter = String.Format("CLSID\\{0}\\InprocServer32", clsid);
-            else
-                filter = String.Format("CLSID\\{0}\\LocalServer32", clsid);
+            filter = isInprocServer 
+                ? String.Format("CLSID\\{0}\\InprocServer32", clsid) 
+                : String.Format("CLSID\\{0}\\LocalServer32", clsid);
 
             // проверяем наличие на диске
             string dllPath;

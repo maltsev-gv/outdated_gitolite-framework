@@ -31,7 +31,7 @@ namespace Resto.Framework.UI.Common
         // список proxy загруженных объектов, некоторые могут быть невалидны (закрыты пользователем)
         protected ArrayList objectsList = new ArrayList();
 
-        private bool connectToExistingObject = false;
+        private bool connectToExistingObject;
         /// <summary>
         /// Использовать ли для подключения существующий экземпляр Excel
         /// </summary>
@@ -51,7 +51,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Конструктор буз параметров (будет использовано подключения к существующему объекту)
+        /// Конструктор без параметров (будет использовано подключения к существующему объекту)
         /// </summary>
         public OfficeHelper() : this(true)
         {
@@ -399,7 +399,7 @@ namespace Resto.Framework.UI.Common
                 // вызываем метод Quit
                 ReflectionHelper.CallMethod(obj, "Quit");
             }
-            catch { };
+            catch { }
             base.CloseOfficeObj(ref obj);
         }
 

@@ -19,26 +19,16 @@ namespace Resto.Framework.UI.Common.ExcelExport
             get { return headerRows; }
         }
 
-        private int firstRow;
         /// <summary>
         /// Строка с которой нужно начинать выделение группы, в случае, если группа не поместилась
         /// в одном куске
         /// </summary>
-        public int FirstRow
-        {
-            get { return firstRow; }
-            set { firstRow = value; }
-        }
+        public int FirstRow { get; set; }
 
-        private int endRow;
         /// <summary>
         /// Последняя строка (для случая с группировкой может быть только строкой данных)
         /// </summary>
-        public int EndRow
-        {
-            get { return endRow; }
-            set { endRow = value; }
-        }
+        public int EndRow { get; set; }
 
         /// <summary>
         /// Выделить строки грида в соответствии с внутренним состоянием

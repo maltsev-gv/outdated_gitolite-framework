@@ -110,9 +110,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // разбиваем строки на страницы, равные максимально допустимому количеству
             while (curIndex < viewRowCount)
             {
-                ExportPageDescriptor descr = new ExportPageDescriptor();
-                descr.FirstRow = curIndex;
-                descr.EndRow = Math.Min(curIndex + MAX_EXCEL_ROWS, viewRowCount - 1);
+                ExportPageDescriptor descr =
+                    new ExportPageDescriptor
+                        {
+                            FirstRow = curIndex,
+                            EndRow = Math.Min(curIndex + MAX_EXCEL_ROWS, viewRowCount - 1)
+                        };
                 curIndex = descr.EndRow + 1;
                 descriptors.Add(descr);
             }

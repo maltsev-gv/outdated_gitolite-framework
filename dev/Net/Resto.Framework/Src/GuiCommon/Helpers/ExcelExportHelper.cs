@@ -263,9 +263,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     gridExportDummyView.RowCellStyle += ExportParams.CellStyleDelegate;
                 if (ExportParams.CustomSummaryDelegate != null)
                     gridExportDummyView.CustomSummaryCalculate += ExportParams.CustomSummaryDelegate;
+                //if (ExportParams.CellCustomDrawDelegate != null)
+                //    gridExportDummyView.CustomDrawCell += ExportParams.CellCustomDrawDelegate;
 
                 if (ExportParams.LayoutSettings != null)
-                    gridExportDummy.MainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutGrid.FullLayout);
+                    gridExportDummy.MainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutBase.FullLayout);
 
                 foreach(GridColumn clmn in gridExportDummyView.Columns)
                 {
@@ -274,7 +276,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
                 
                 gridExportDummy.DataSource = ExportParams.GridData;
-
 
                 #region Отключение авторавнивания колонок грида. Нужно ли это?
                 gridExportDummyView.OptionsView.ColumnAutoWidth = false;
@@ -321,6 +322,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     gridExportDummyView.RowCellStyle -= ExportParams.CellStyleDelegate;
                 if (ExportParams.CustomSummaryDelegate != null)
                     gridExportDummyView.CustomSummaryCalculate -= ExportParams.CustomSummaryDelegate;
+                //if (ExportParams.CellCustomDrawDelegate != null)
+                //    gridExportDummyView.CustomDrawCell -= ExportParams.CellCustomDrawDelegate;
 
                 if (ExportParams.OnProgress != null)
                 {
@@ -496,7 +499,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             if (view != null)
             {
                 ms = new MemoryStream(1024);
-                view.SaveLayoutToStream(ms, OptionsLayoutGrid.FullLayout);
+                view.SaveLayoutToStream(ms, OptionsLayoutBase.FullLayout);
                 //view.SaveLayoutToXml("c:\\test_layout.xml", OptionsLayoutGrid.FullLayout);
                 ms.Position = 0;
                 foreach (GridColumn clmn in view.Columns)
@@ -534,6 +537,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 GetEventDelegate(view, "customUnboundColumnData") as CustomColumnDataEventHandler,
                 GetEventDelegate(view, "rowCellStyle") as RowCellStyleEventHandler,
                 GetEventDelegate(view, "customSummaryCalculate") as CustomSummaryEventHandler,
+                //GetEventDelegate(view, "customDrawCell") as RowCellCustomDrawEventHandler,
+                null,
                 columnsTags,
                 parentWnd);
         }
@@ -553,6 +558,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CustomColumnDataEventHandler unboundDataDelegate,
             RowCellStyleEventHandler cellStyleDelegate, 
             CustomSummaryEventHandler customSummaryDelegate,
+            RowCellCustomDrawEventHandler cellCustomDrawDelegate,
             Dictionary<string, object> columnsTags,
             IWin32Window parentWnd
             )
@@ -590,11 +596,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 unboundDataDelegate,
                 cellStyleDelegate,
                 customSummaryDelegate,
+                cellCustomDrawDelegate,
                 columnsTags
             );
             // запускаем нить экспорта с низким приоритетом
-            instance.exportThread = new Thread(instance.ExportThreadEntry);
-            instance.exportThread.Priority = ThreadPriority.BelowNormal;
+            instance.exportThread = new Thread(instance.ExportThreadEntry) {Priority = ThreadPriority.BelowNormal};
             instance.exportThread.Start(prms);
 
             //ждем пока загрузится нить и создастся вспомогательная форма экспорта

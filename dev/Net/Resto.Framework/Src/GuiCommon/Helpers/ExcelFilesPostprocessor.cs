@@ -77,7 +77,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
                 finally
                 {
-                    ExcelHelper.ReleaseComReference(ref cell);
+                    OfficeHelper.ReleaseComReference(ref cell);
                 }
             }
         }
@@ -123,8 +123,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="fileName">Имя файла</param>
         internal static bool OpenXlsFileWithoutExcel(string fileName)
         {
-            Process process = new Process();
-            process.StartInfo.FileName = fileName;
+            Process process = new Process {StartInfo = {FileName = fileName}};
             try
             {
                 process.Start();
@@ -211,7 +210,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             #endregion
         }
 
-        private static void ProcessFile(string fileName, ExcelHelper hlp, object appObj,
+        private static void ProcessFile(string fileName, OfficeHelper hlp, object appObj,
             Dictionary<int, string> masks, bool mergedCellsPresent, int columnsCount,
             ExportParams exportParams)
         {
@@ -232,7 +231,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // сохраняем изменения
                 hlp.SaveChanges(appObj, workbook, fileName);
                 ExcelHelper.SetUserControl(appObj, true);
-                ExcelHelper.SetScreenUpdating(appObj, true);
+                OfficeHelper.SetScreenUpdating(appObj, true);
             }
             finally
             {
@@ -277,7 +276,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // показываем Excel
                 if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
                 {
-                    ExcelHelper.SetObjectVisible(appObj, true);
+                    OfficeHelper.SetObjectVisible(appObj, true);
                     // Освобождаем COM-ссылку
                     OfficeHelper.ReleaseComReference(ref appObj);
                 }

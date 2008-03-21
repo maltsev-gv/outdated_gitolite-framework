@@ -47,7 +47,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         // последн€€ запрошенна€ группа
-        private GroupRowInfo lastUsedGroup = null;
+        private GroupRowInfo lastUsedGroup;
         // индекс последней запрошенной группы
         private int lastUsedGroupInd = -1;
 
