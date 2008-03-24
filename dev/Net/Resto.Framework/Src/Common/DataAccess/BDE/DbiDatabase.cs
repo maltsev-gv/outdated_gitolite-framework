@@ -147,6 +147,20 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <seealso cref="Dbi.EmptyTable(Dbi.Db,IntPtr,string,string)"/>
         /// </summary>
         /// <param name="pszTableName">Имя таблицы.</param>
+        public void EmptyTable(string pszTableName)
+        {
+            Dbi.CheckError(Dbi.EmptyTable(
+                db,
+                IntPtr.Zero,
+                pszTableName,
+                null));
+        }
+
+        /// <summary>
+        /// Очистить таблицу, определенную именем.
+        /// <seealso cref="Dbi.EmptyTable(Dbi.Db,IntPtr,string,string)"/>
+        /// </summary>
+        /// <param name="pszTableName">Имя таблицы.</param>
         /// <param name="pszDriverType">Тип драйвера.</param>
         public void EmptyTable(string pszTableName, string pszDriverType)
         {
