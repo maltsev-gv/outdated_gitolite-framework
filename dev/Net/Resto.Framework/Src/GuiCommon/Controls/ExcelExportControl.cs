@@ -123,8 +123,7 @@ namespace Resto.Framework.UI.Common
 
         private void InitPrintableLink(IPrintable printable)
         {
-            link = new PrintableComponentLink(ps);
-            link.Component = printable;
+            link = new PrintableComponentLink(ps) {Component = printable};
             link.CreateReportHeaderArea += link_CreateReportHeaderArea;
             link.CreateDetailArea += link_CreateDetailArea;
             link.CreateDetailFooterArea += link_CreateDetailFooterArea;
@@ -144,11 +143,7 @@ namespace Resto.Framework.UI.Common
         public TreeList List
         {
             get { return _list; }
-            set
-            {
-                _list = value;
-                //InitPrintableLink(_list);
-            }
+            set { _list = value; }
         }
 
         [DefaultValue(null)]
@@ -159,11 +154,7 @@ namespace Resto.Framework.UI.Common
         public GridControl Grid
         {
             get { return _grid; }
-            set
-            {
-                _grid = value;
-                //InitPrintableLink(Grid);
-            }
+            set { _grid = value; }
         }
 
         [DefaultValue(null)]
@@ -199,7 +190,6 @@ namespace Resto.Framework.UI.Common
         private void Button_Click(object sender, EventArgs e)
         {
             Export();
-            //            EForm.Close();
         }
 
         private static bool CtrlShiftPressed()
@@ -207,17 +197,6 @@ namespace Resto.Framework.UI.Common
             return
                 ((ModifierKeys & Keys.Shift) == Keys.Shift) &&
                 ((ModifierKeys & Keys.Control) == Keys.Control);
-        }
-
-        public static string NormalizeFileName(string fileName)
-        {
-            foreach (char badChar in Path.GetInvalidFileNameChars())
-            {
-                int ind = fileName.IndexOf(badChar);
-                if (ind >= 0)
-                    fileName = fileName.Replace(badChar, ' ');
-            }
-            return fileName;
         }
 
         public void Export()
@@ -234,7 +213,7 @@ namespace Resto.Framework.UI.Common
             {
                 fileName = GuidGenerator.Next() + ".xls";
             }
-            string path = Path.GetTempPath() + NormalizeFileName(fileName);
+            string path = Path.GetTempPath() + FileHelper.NormalizeFileName(fileName);
 
             // *** пока старые свойства присутсвуют - их нужно учитывать
             #warning Убрать после удаления obsolete свойств
@@ -272,11 +251,9 @@ namespace Resto.Framework.UI.Common
             else
             {
                 link.CreateDocument();
-                XlsExportOptions options = new XlsExportOptions();
-                options.UseNativeFormat = true;
+                XlsExportOptions options = new XlsExportOptions {UseNativeFormat = true};
                 link.PrintingSystem.ExportToXls(@path, options);
-                Process process = new Process();
-                process.StartInfo.FileName = path;
+                Process process = new Process {StartInfo = {FileName = path}};
                 try
                 {
                     process.Start();
@@ -284,7 +261,7 @@ namespace Resto.Framework.UI.Common
                 catch
                 {
                     GuiUtil.ShowMessageBox(this, "Произошла ошибка при попытке открыть файл \"" + path + "\" в Excel.",
-                                           "Ошибка", new DialogResult[] {DialogResult.OK}, null, 0, MessageBoxIcon.None);
+                                           "Ошибка", new[] {DialogResult.OK}, null, 0, MessageBoxIcon.None);
                 }
             }
 

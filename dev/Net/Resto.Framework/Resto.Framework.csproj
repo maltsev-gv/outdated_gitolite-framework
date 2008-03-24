@@ -142,6 +142,7 @@
     <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
+    <Compile Include="Src\Common\Helpers\FileHelper.cs" />
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />

@@ -172,7 +172,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="columnsCount">Количество колонок грида</param>
         /// <param name="exportParams">Параметры экспорта</param>
         internal static void ProcessSheet(object appObj, object sheet, Dictionary<int, string> masks,
-            bool mergedCellsPresent, int columnsCount, ExportParams exportParams)
+            bool mergedCellsPresent, int columnsCount, ExportParams exportParams, int fileIndex)
         {
             #region Маски
             if ((exportParams.Modes & ExportModes.RestoreMasks) == ExportModes.RestoreMasks)
@@ -202,15 +202,26 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
             #endregion
 
-            #region Заголовок
-            if (!String.IsNullOrEmpty(exportParams.ReportCaption))
+            #region Заголовок и название листа
+            if ((exportParams.ReportsCaptions != null) && 
+                (exportParams.ReportsCaptions.Count > 0) &&
+                (fileIndex < exportParams.ReportsCaptions.Count) && 
+                (!String.IsNullOrEmpty(exportParams.ReportsCaptions[fileIndex])))
             {
-                ExcelHelper.InsertCaption(appObj, sheet, exportParams.ReportCaption);
+                ExcelHelper.InsertCaption(appObj, sheet, exportParams.ReportsCaptions[fileIndex]);
+                try
+                {
+                    ReflectionHelper.SetProperty(sheet, "Name", exportParams.ReportsCaptions[fileIndex]);
+                }
+                catch
+                {
+                    // TODO что-то нужно делать при совпадении имен листов
+                }
             }
             #endregion
         }
 
-        private static void ProcessFile(string fileName, OfficeHelper hlp, object appObj,
+        private static void ProcessFile(string fileName, int fileIndex, OfficeHelper hlp, object appObj,
             Dictionary<int, string> masks, bool mergedCellsPresent, int columnsCount,
             ExportParams exportParams)
         {
@@ -222,16 +233,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // применяем дополнительное форматирование
             try
             {
-                OfficeHelper.SetScreenUpdating(appObj, false);
-                ExcelHelper.SetUserControl(appObj, false);
                 // обрабатываем файл
-                ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams);
-                // выравниваем колонки
-                ExcelHelper.ActivateFirstCell(sheet);
-                // сохраняем изменения
-                hlp.SaveChanges(appObj, workbook, fileName);
-                ExcelHelper.SetUserControl(appObj, true);
-                OfficeHelper.SetScreenUpdating(appObj, true);
+                ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams, fileIndex);
             }
             finally
             {
@@ -241,13 +244,30 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
+        private static void MergeWorkbooks(IList<string> files, object appObj)
+        {
+            // .. мерджим все открытые книги в одну (первую)
+            ExcelHelper.MergeWorkbooks(appObj);
+
+            // .. удаляем все экспортные файлы, кроме одного (первого)
+            for (int i = 1; i < files.Count; i++)
+            {
+                try
+                {
+                    System.IO.File.Delete(files[i]);
+                }
+                catch { }
+            }
+            
+        }
+
         /// <summary>
         /// Произвести дополнительную обработку экспортированных файлов в соответствии с параметрами
         /// </summary>
         /// <param name="files">Список файлов</param>
         /// <param name="view">GridView с исходными данными</param>
         /// <param name="exportParams">Параметры экспорта</param>
-        internal static void ProcessFiles(IEnumerable<string> files, GridView view,
+        internal static void ProcessFiles(List<string> files, GridView view,
             ExportParams exportParams)
         {
             if (((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel) &&
@@ -267,12 +287,29 @@ namespace Resto.Framework.UI.Common.ExcelExport
             object appObj = null;
             try
             {
-                // открываем сгенерированные файлы
+                // создаем объект Excel
                 appObj = hlp.GetOfficeObject();
-                foreach (string fileName in files)
+                OfficeHelper.SetScreenUpdating(appObj, false);
+                ExcelHelper.SetUserControl(appObj, false);
+
+                // .. применяем форматирование
+                for (int fileIndex = 0; fileIndex < files.Count; fileIndex++ )
+                    //foreach (string fileName in files)
                 {
-                    ProcessFile(fileName, hlp, appObj, masks, mergedCellsPresent, columnsCount, exportParams);
+                    string fileName = files[fileIndex];
+                    ProcessFile(fileName, fileIndex, hlp, appObj, masks, mergedCellsPresent, columnsCount, exportParams);
                 }
+                // мерджим все открытые книги в одну (первую)
+                MergeWorkbooks(files, appObj);
+
+                ExcelHelper.ActivateFirstSheet(appObj);
+                object firstWorkbook = ExcelHelper.GetFirstWorkbook(appObj);
+                hlp.SaveChanges(appObj, firstWorkbook, files[0]);
+                OfficeHelper.ReleaseComReference(ref firstWorkbook);
+
+                ExcelHelper.SetUserControl(appObj, true);
+                OfficeHelper.SetScreenUpdating(appObj, true);
+
                 // показываем Excel
                 if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
                 {

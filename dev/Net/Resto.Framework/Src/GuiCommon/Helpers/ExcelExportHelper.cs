@@ -83,7 +83,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             if (exportParams == null)
                 throw new RestoException("Export params must be defined");
-            this.exportParams = exportParams;
+            this.ExportParams = exportParams;
             InitializeComponent();
         }
 
@@ -93,8 +93,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 if (components != null)
                     components.Dispose();
-                if (exportParams != null)
-                    exportParams.Dispose();
+                if (ExportParams != null)
+                    ExportParams.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -105,11 +105,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             Height = Screen.PrimaryScreen.Bounds.Height;
         }
 
-        private readonly ExportParams exportParams;
-        internal ExportParams ExportParams
-        {
-            get { return exportParams; }
-        }
+        internal ExportParams ExportParams { get; private set;}
 
         /// <summary>
         /// Перекрытый метод предка, просигнализируем вызывающей нити о готовности к экспорту
@@ -117,11 +113,23 @@ namespace Resto.Framework.UI.Common.ExcelExport
         protected override void CreateHandle()
         {
             base.CreateHandle();
-            if (exportParams != null)
+            if (ExportParams != null)
             {
                 // форма создана, параметры установлены - взводим событие готовности к экспорту
-                exportParams.ReadyForExportEvent.Set();
+                ExportParams.ReadyForExportEvent.Set();
             }
+        }
+
+
+        private static void GetFileIndex(ICollection<string> generatedFilesNames, string fileName, ref int? fileIndex)
+        {
+            string tmpName = fileIndex == null ? fileName : fileName + "_" + (int) fileIndex;
+
+            if (!generatedFilesNames.Contains(tmpName))
+                return;
+
+            fileIndex = fileIndex == null ? 1 : (int) fileIndex + 1;
+            GetFileIndex(generatedFilesNames, fileName, ref fileIndex);
         }
 
         /// <summary>
@@ -146,6 +154,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 generatedFileName = baseFileName;
             }
+            int? fileIndex = null;
+            GetFileIndex(generatedFilesNames, generatedFileName, ref fileIndex);
+            generatedFileName = fileIndex == null ? generatedFileName : generatedFileName + "_" + (int) fileIndex;
             generatedFilesNames.Add(generatedFileName);
             return generatedFileName;
         }
@@ -196,10 +207,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="generatedFilesNames">Список имен сгенерированных файлов</param>
         private void InnerExportToExcel(ICollection<string> generatedFilesNames)
         {
+            // обнуляем прогресс
+            if (ExportParams.OnProgress != null)
+                ExportParams.OnProgress(this, 0);
+
             // строим список описателей правил экспорта
             ExportMode mode;
             List<ExportPageDescriptor> descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(gridExportDummyView, ExportParams, out mode);
-            //List<ExportPageDescriptor> descriptors = BuildDescriptors(gridExportDummyView, out mode);
+            // TODO вставить корректировку ExportParams.ReportsCaptions для многострочных гридов
             descrCount = descriptors.Count == 0 ? 1 : descriptors.Count;
             positionsForDescriptor = 100 / descrCount;
 
@@ -228,7 +243,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     // 5) устанавливаем общие параметры экспорта
                     link.ExpandAll = true;
                     link.ExportAll = (mode == ExportMode.Simple);
-                    link.ExportCellsAsDisplayText = (exportParams.Modes | ExportModes.ExportAsText) == ExportModes.ExportAsText;
+                    link.ExportCellsAsDisplayText = (ExportParams.Modes | ExportModes.ExportAsText) == ExportModes.ExportAsText;
                     // 6) экспортируем
                     link.ExportTo(true);
                 }
@@ -265,6 +280,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     gridExportDummyView.CustomSummaryCalculate += ExportParams.CustomSummaryDelegate;
                 //if (ExportParams.CellCustomDrawDelegate != null)
                 //    gridExportDummyView.CustomDrawCell += ExportParams.CellCustomDrawDelegate;
+                //if (ExportParams.CustomColumnDisplayTextDelegate != null)
+                //    gridExportDummyView.CustomColumnDisplayText += ExportParams.CustomColumnDisplayTextDelegate;
 
                 if (ExportParams.LayoutSettings != null)
                     gridExportDummy.MainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutBase.FullLayout);
@@ -274,42 +291,49 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     if (ExportParams.ColumnsTags.ContainsKey(clmn.Name))
                         clmn.Tag = ExportParams.ColumnsTags[clmn.Name];
                 }
-                
-                gridExportDummy.DataSource = ExportParams.GridData;
 
-                #region Отключение авторавнивания колонок грида. Нужно ли это?
-                gridExportDummyView.OptionsView.ColumnAutoWidth = false;
-                foreach (GridColumn clmn in gridExportDummyView.Columns)
-                {
-                    if (!clmn.Visible) continue;
-                    int curWidth = clmn.Width;
-                    int bestFitWidth = curWidth;
-                    try
-                    {
-                        bestFitWidth = clmn.GetBestWidth() + EXCEL_FONT_SHIFT_DELTA;
-                    }
-                    catch { }
-
-                    if ((curWidth != 0) &&
-                        (bestFitWidth > curWidth))
-                        clmn.Width = Math.Min(bestFitWidth, MAX_BESTFIT_WIDTH);
-                }
-                #endregion
-
-                gridExportDummyView.ExpandAllGroups();
-                gridExportDummyView.OptionsSelection.MultiSelect = true;
-                
-//#warning Убрать после тестирования
-                /*Top = 0;
-                Left = 0;
-                Visible = true;
-                MessageBox.Show("Grid prepared");*/
-                //
-
-                // производим экспорт
                 List<string> generatedFilesNames = new List<string>();
-                InnerExportToExcel(generatedFilesNames);
-                
+                foreach (IList dataSource in ExportParams.GridData)
+                {
+                    gridExportDummy.DataSource = dataSource;
+
+                    #region Отключение авторавнивания колонок грида. Нужно ли это?
+
+                    gridExportDummyView.OptionsView.ColumnAutoWidth = false;
+                    foreach (GridColumn clmn in gridExportDummyView.Columns)
+                    {
+                        if (!clmn.Visible) continue;
+                        int curWidth = clmn.Width;
+                        int bestFitWidth = curWidth;
+                        try
+                        {
+                            bestFitWidth = clmn.GetBestWidth() + EXCEL_FONT_SHIFT_DELTA;
+                        }
+                        catch
+                        {
+                        }
+
+                        if ((curWidth != 0) &&
+                            (bestFitWidth > curWidth))
+                            clmn.Width = Math.Min(bestFitWidth, MAX_BESTFIT_WIDTH);
+                    }
+
+                    #endregion
+
+                    gridExportDummyView.ExpandAllGroups();
+                    gridExportDummyView.OptionsSelection.MultiSelect = true;
+
+                    //#warning Убрать после тестирования
+                    /*Top = 0;
+                    Left = 0;
+                    Visible = true;
+                    MessageBox.Show("Grid prepared");*/
+                    //
+
+                    // производим экспорт
+                    InnerExportToExcel(generatedFilesNames);
+                }
+
                 // показываем результаты
                 ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, gridExportDummyView, ExportParams);
 
@@ -324,6 +348,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     gridExportDummyView.CustomSummaryCalculate -= ExportParams.CustomSummaryDelegate;
                 //if (ExportParams.CellCustomDrawDelegate != null)
                 //    gridExportDummyView.CustomDrawCell -= ExportParams.CellCustomDrawDelegate;
+                //if (ExportParams.CustomColumnDisplayTextDelegate != null)
+                //    gridExportDummyView.CustomColumnDisplayText -= ExportParams.CustomColumnDisplayTextDelegate;
+
 
                 if (ExportParams.OnProgress != null)
                 {
@@ -425,8 +452,25 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IWin32Window parentWnd
             )
         {
-            InternalExportToExcel(view, viewData, filename, reportCaption, true, modes, showExcel, null, parentWnd);
+            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, true, 
+                modes, showExcel, null, parentWnd);
         }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static void ExportToExcel(
+            GridView view,
+            ICollection<IList> dataSources,
+            String filename,
+            IList<string> reportsCaptions,
+            ExportModes modes,
+            bool showExcel,
+            IWin32Window parentWnd
+            )
+        {
+            InternalExportToExcel(view, dataSources, filename, reportsCaptions, true, 
+                modes, showExcel, null, parentWnd);
+        }
+
 
         /// <summary>
         /// Выполнить экспорт в Excel данных GridView в асинхронном режиме
@@ -449,7 +493,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             LongOperationCompleteDelegate onComplete
             )
         {
-            InternalExportToExcel(view, viewData, filename, reportCaption, false, modes, showExcel, onComplete, null);
+            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, false, 
+                modes, showExcel, onComplete, null);
         }
 
         private static FieldInfo GetKeyObjectField(Type type, string keyName)
@@ -463,8 +508,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             catch
             {
             }
-            if (keyObjectField != null) return keyObjectField;
-            return GetKeyObjectField(type.BaseType, keyName);
+            return keyObjectField ?? GetKeyObjectField(type.BaseType, keyName);
         }
 
         private static object GetEventDelegate(Component cmp, string keyName)
@@ -483,9 +527,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         [MethodImpl(MethodImplOptions.Synchronized)]
         private static void InternalExportToExcel(
             ColumnView view,
-            IList viewData,
+            ICollection<IList> viewData,
             String filename,
-            String reportCaption,
+            IList<String> reportsCaptions,
             bool showProgressForm,
             ExportModes modes,
             bool showExcel,
@@ -529,7 +573,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 ms, 
                 viewData, 
                 filename, 
-                reportCaption,
+                reportsCaptions,
                 showProgressForm, 
                 selectedOnly ? modes : modes & ~ExportModes.SelectedOnly, 
                 selectedRowInd, showExcel, onComplete, 
@@ -539,6 +583,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 GetEventDelegate(view, "customSummaryCalculate") as CustomSummaryEventHandler,
                 //GetEventDelegate(view, "customDrawCell") as RowCellCustomDrawEventHandler,
                 null,
+                GetEventDelegate(view, "customColumnDisplayText") as CustomColumnDisplayTextEventHandler,
                 columnsTags,
                 parentWnd);
         }
@@ -546,9 +591,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         [MethodImpl(MethodImplOptions.Synchronized)]
         private static void InternalExportToExcel(
             Stream viewSettings,
-            IList viewData,
+            ICollection<IList> viewData,
             String filename,
-            String reportCaption,
+            IList<String> reportsCaptions,
             bool showProgressForm,
             ExportModes modes,
             int selectedRowInd, 
@@ -559,6 +604,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             RowCellStyleEventHandler cellStyleDelegate, 
             CustomSummaryEventHandler customSummaryDelegate,
             RowCellCustomDrawEventHandler cellCustomDrawDelegate,
+            CustomColumnDisplayTextEventHandler сustomColumnDisplayTextDelegate,
             Dictionary<string, object> columnsTags,
             IWin32Window parentWnd
             )
@@ -585,7 +631,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ExportParams prms = new ExportParams(
                 viewSettings,
                 viewData,
-                reportCaption,
+                reportsCaptions,
                 instance.InnerExportComplete,
                 onProgress,
                 filename,
@@ -597,6 +643,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 cellStyleDelegate,
                 customSummaryDelegate,
                 cellCustomDrawDelegate,
+                сustomColumnDisplayTextDelegate, 
                 columnsTags
             );
             // запускаем нить экспорта с низким приоритетом
@@ -680,11 +727,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
 
-        private excelExportHelperDummyForm dummyForm;
-        private excelExportHelperDummyForm DummyForm
-        {
-            get { return dummyForm; }
-        }
+        private excelExportHelperDummyForm DummyForm { get; set;}
 
         /// <summary>
         /// Точка входа в поток экспорта
@@ -693,9 +736,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private void ExportThreadEntry(object param)
         {
             // создаем вспомогательную форму
-            dummyForm = new excelExportHelperDummyForm((ExportParams)param);
+            DummyForm = new excelExportHelperDummyForm((ExportParams)param);
             // запускаем цикл обработки сообщений
-            Application.Run(dummyForm);
+            Application.Run(DummyForm);
             // когда форма будет закрыта - корректно выходим из потока
             Application.ExitThread();
         }

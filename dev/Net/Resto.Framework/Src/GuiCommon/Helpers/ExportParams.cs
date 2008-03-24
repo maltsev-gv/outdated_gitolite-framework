@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using System.IO;
@@ -41,7 +42,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <summary>
         /// Источник данных грида
         /// </summary>
-        public object GridData { get; private set; }
+        public ICollection<IList> GridData { get; private set; }
 
         /// <summary>
         /// Индекс выделенной строки в исходном гриде
@@ -118,16 +119,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         public RowCellCustomDrawEventHandler CellCustomDrawDelegate { get; private set; }
 
+        public CustomColumnDisplayTextEventHandler CustomColumnDisplayTextDelegate { get; private set; }
+
         public Dictionary<string, object> ColumnsTags { get; private set; }
 
-        public string ReportCaption { get; private set;}
+        public IList<string> ReportsCaptions { get; private set;}
 
         /// <summary>
         /// Конструктор класса
         /// </summary>
         /// <param name="layoutSettings">Поток с настройками исходного GridView</param>
         /// <param name="gridData">Данные исходного GridView</param>
-        /// <param name="reportCaption">Заголовок отчета</param>
+        /// <param name="reportsCaptions">Заголовки страниц отчета</param>
         /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
         /// <param name="onProgress">Делегат обрботки прогресса</param>
         /// <param name="exportFileName">Имя файла экспорта</param>
@@ -139,11 +142,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="cellStyleDelegate">Обработчик пользовательского определения стиля ячейки (для сложных случаев)</param>
         /// <param name="customSummaryDelegate">Обработчик пользовательского вычисления строк-сумм</param>
         /// <param name="cellCustomDrawDelegate">Обработчик пользовательской отрисовки ячеек</param>
+        /// <param name="customColumnDisplayTextDelegate">Обработчик пользовательского переопределения текста ячеек</param>
         /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
         public ExportParams(
             Stream layoutSettings, 
-            object gridData,
-            string reportCaption,
+            ICollection<IList> gridData,
+            IList<string> reportsCaptions,
             LongOperationCompleteDelegate completeDelegate, 
             OnProgressDelegate onProgress,
             string exportFileName, 
@@ -155,10 +159,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             RowCellStyleEventHandler cellStyleDelegate,
             CustomSummaryEventHandler customSummaryDelegate,
             RowCellCustomDrawEventHandler cellCustomDrawDelegate,
+            CustomColumnDisplayTextEventHandler customColumnDisplayTextDelegate,
             Dictionary<string, object> columnsTags)
         {
             LayoutSettings = layoutSettings;
-            ReportCaption = reportCaption;
+            ReportsCaptions = reportsCaptions;
             GridData = gridData;
             CompleteDelegate = completeDelegate;
             ExportFileName = exportFileName;
@@ -172,6 +177,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CellStyleDelegate = cellStyleDelegate;
             CustomSummaryDelegate = customSummaryDelegate;
             CellCustomDrawDelegate = cellCustomDrawDelegate;
+            CustomColumnDisplayTextDelegate = customColumnDisplayTextDelegate;
         }
     }
 }
