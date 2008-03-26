@@ -131,6 +131,22 @@ namespace Resto.Framework.Common.DataAccess.BDE
             Dbi.CheckError(uiRet);
         }
 
+        public void PutString(int fieldIndex, Encoding encoding, string value)
+        {
+            value = value.Replace('Ё', 'Е');
+            value = value.Replace('ё', 'е');
+
+            byte[] pSrc = encoding.GetBytes(value);
+
+            UInt16 uiRet = Dbi.PutField(
+                m_cursor.RawCursor,
+                (ushort)fieldIndex,
+                record,
+                pSrc);
+
+            Dbi.CheckError(uiRet);
+        }
+
         /// <summary>
         /// Записать в поле значение строкового типа.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],string)"/>
