@@ -327,8 +327,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     /*Top = 0;
                     Left = 0;
                     Visible = true;
-                    MessageBox.Show("Grid prepared");*/
-                    //
+                    MessageBox.Show("Grid prepared");
+                    DateTime start = DateTime.Now;
+                    while (DateTime.Now.Subtract(start) < new TimeSpan(0, 1, 0))
+                    {
+                        Thread.Sleep(10);
+                        Application.DoEvents();
+                    }
+                    */
 
                     // производим экспорт
                     InnerExportToExcel(generatedFilesNames);
