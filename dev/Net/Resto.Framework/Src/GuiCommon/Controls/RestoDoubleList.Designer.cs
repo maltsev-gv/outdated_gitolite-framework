@@ -213,7 +213,7 @@ namespace Resto.Framework.UI.Common
             0,
             0,
             -2147483648});
-            this.teFilterFrom.MyEditValue = "";
+            this.teFilterFrom.EditValue = "";
             this.teFilterFrom.Name = "teFilterFrom";
             this.teFilterFrom.Properties.Appearance.BackColor = System.Drawing.SystemColors.Window;
             this.teFilterFrom.Properties.Appearance.Options.UseBackColor = true;
@@ -263,7 +263,7 @@ namespace Resto.Framework.UI.Common
             0,
             0,
             -2147483648});
-            this.teFilterTo.MyEditValue = "";
+            this.teFilterTo.EditValue = "";
             this.teFilterTo.Name = "teFilterTo";
             this.teFilterTo.Properties.Appearance.BackColor = System.Drawing.SystemColors.Window;
             this.teFilterTo.Properties.Appearance.Options.UseBackColor = true;

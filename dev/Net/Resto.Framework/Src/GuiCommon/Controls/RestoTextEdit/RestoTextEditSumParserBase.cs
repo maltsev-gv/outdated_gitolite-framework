@@ -1,0 +1,66 @@
+﻿using System.Windows.Forms;
+using DevExpress.XtraEditors.Mask;
+
+namespace Resto.Framework.UI.Common
+{
+    public abstract class RestoTextEditSumParserBase : RestoTextEditBaseParser
+    {
+        protected abstract string Format { get; }
+
+        public override object GetValue(object value)
+        {
+            return GetDecimal(value);
+        }
+
+        protected static decimal GetDecimal(object value)
+        {
+            if (value is decimal || value is float)
+                return (decimal)value;
+            if (value is string)
+            {
+                decimal result;
+                if (decimal.TryParse((string)value, out result))
+                    return result;
+            }
+            return 0;
+        }
+
+        public override object TextToValue(string text)
+        {
+            decimal value;
+            if (decimal.TryParse(text, out value))
+            {
+                return value;
+            }
+            return null;
+        }
+
+        public override bool ValueIsValid(object value)
+        {
+            if(value is string)
+                return ValueIsValid((string) value);
+            if (value is decimal || value is int || value is float)
+                return (decimal)value <= MaxDecimalValue && (decimal)value >= MinDecimalValue;
+            return false;
+        }
+
+        public override bool ValueIsValid(string text)
+        {
+            decimal value;
+            return decimal.TryParse(text, out value) && value <= MaxDecimalValue && value >= MinDecimalValue;
+        }
+
+        public override void KeyDown(KeyEventArgs e)
+        {
+
+        }
+
+        internal override MaskProperties GetMask()
+        {
+            var mask = base.GetMask();
+            mask.MaskType = MaskType.Numeric;
+            mask.EditMask = Format;
+            return mask;
+        }
+    }
+}
