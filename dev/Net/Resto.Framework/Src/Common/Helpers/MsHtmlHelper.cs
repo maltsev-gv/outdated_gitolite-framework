@@ -70,7 +70,7 @@ namespace Resto.Framework.Common
             new[]
                 {
                     "Page Setup",
-                    "Настройка страницы"
+                    "Параметры страницы"
                 };
 
         // Возможные названия (WindowText) радиобаттона Partrait 
