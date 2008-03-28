@@ -24,10 +24,21 @@ namespace Resto.Framework.UI.Common
 
     public class RestoGrid : GridControl
     {
+        #region Constants
+
         private const string CONTEXT_MENU_ADD_LABEL = "Добавить...";
         private const string CONTEXT_MENU_DELETE_LABEL = "Удалить...";
         private const string CONTEXT_MENU_EDIT_LABEL = "Редактировать...";
+
+        #endregion
+
+        #region Shared Members
+
         private static readonly Font EMPTY_GRID_FONT = new Font("Verdana", 30);
+
+        #endregion Shared Members
+
+        #region Data Members
 
         private readonly MouseEventHandler CompletionClicked;
         private readonly CancelEventHandler CompletionCloseCancel;
@@ -44,8 +55,6 @@ namespace Resto.Framework.UI.Common
         private string emptyGridLabel = "Список пуст";
 
         private GridColumn[] idColumns;
-
-
         private bool isCompletionClicked = false;
         private DefaultLayoutCallback layoutCallBack = null;
         private BaseLayoutSaveHelper layoutHelper = null;
@@ -60,6 +69,9 @@ namespace Resto.Framework.UI.Common
         private bool useMultyColumnSortHelper = false;
         private bool visibleOnly = true;
 
+        #endregion Data Members
+
+        #region Constructors
 
         /// <summary>
         /// Required designer variable.
@@ -69,6 +81,7 @@ namespace Resto.Framework.UI.Common
             InitializeComponent();
 
             if (DesignMode) return;
+
             ViewRegistered += RestoGrid_ViewRegistered;
             base.ViewRepository.Changed += ViewRepository_Changed;
             KeyDown += RestoGrid_KeyDown;
@@ -76,6 +89,10 @@ namespace Resto.Framework.UI.Common
             CompletionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
         }
+
+        #endregion Constructors
+
+        #region Properties
 
         [DefaultValue(true)]
         [Category("Resto properties")]
@@ -199,186 +216,30 @@ namespace Resto.Framework.UI.Common
             set { stateSaver.OnGetActualObject = value; }
         }
 
-        private void InitializeComponent()
-        {
-            contextMenuItems = new ToolStripItemCollection(menu, new ToolStripItem[0]);
-        }
+        #endregion Properties
+
+        #region Events
 
         public event RowDoubleClicked RowDoubleClicked;
         public event ContextActionDelegate ContextAction;
-
-
         public event GoToNextCell OnGoToNextCell;
+
+        #endregion Events
+
+        #region Methods
 
         public override void RefreshDataSource()
         {
             base.RefreshDataSource();
 
             if (MainView == null) return;
+
             RefreshView();
-        }
-
-        private void RefreshView()
-        {
-            if (MainView.RowCount == 0)
-            {
-                foreach (GridView view in ViewCollection)
-                {
-                    view.Appearance.Empty.BackColor = Color.FromArgb(230, 230, 230);
-                    view.CustomDrawEmptyForeground += drawEmptyGrid;
-                }
-            }
-            else
-            {
-                foreach (GridView view in ViewCollection)
-                {
-                    view.Appearance.Empty.BackColor = Color.White;
-                    view.CustomDrawEmptyForeground -= drawEmptyGrid;
-                }
-            }
-        }
-
-        private void view_CustomDrawEmptyForeground(object sender, CustomDrawEventArgs e)
-        {
-            e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-            SizeF size = e.Graphics.MeasureString(emptyGridLabel, EMPTY_GRID_FONT);
-            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
-            e.Graphics.DrawString(emptyGridLabel, EMPTY_GRID_FONT, Brushes.Gray, x, 80);
-        }
-
-        private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
-        {
-            GridView view = MainView as GridView;
-            if (view == null) return;
-
-            if (e.Control && (e.KeyCode == Keys.Insert || e.KeyCode == Keys.C) && view.FocusedColumn != null)
-            {
-                if (view.GetFocusedRowCellValue(view.FocusedColumn) != null)
-                {
-                    Clipboard.SetText(view.GetFocusedRowCellValue(view.FocusedColumn).ToString());
-                    e.Handled = true;
-                }
-            }
-            else if ((e.Shift && e.KeyCode == Keys.Insert) || (e.Control && e.KeyCode == Keys.V))
-            {
-                view.ShowEditor();
-                if (view.ActiveEditor != null)
-                {
-                    view.ActiveEditor.Text = Clipboard.GetText();
-                }
-                e.Handled = true;
-            }
-            else if (e.KeyCode == Keys.Enter)
-            {
-                if (OnGoToNextCell != null)
-                {
-                    GoToNextCellArgs arg = new GoToNextCellArgs(view.FocusedRowHandle, view.FocusedColumn, false, false);
-                    OnGoToNextCell(this, arg);
-                    if (!arg.Stop)
-                    {
-                        view.ClearSelection();
-                        view.FocusedColumn = arg.Column;
-                        view.FocusedRowHandle = arg.RowHandle;
-                    }
-                    e.Handled = arg.Handled;
-                }
-            }
-            else if (view.FocusedColumn != null)
-            {
-                if (e.KeyCode == Keys.Left)
-                {
-                    int lastFocusableColumn = 0;
-                    for (int i = view.Columns.Count - 1; i >= 0; i--)
-                    {
-                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible)
-                            lastFocusableColumn = view.Columns[i].VisibleIndex;
-                    }
-                    if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
-                        e.Handled = true;
-                }
-                else if (e.KeyCode == Keys.Right)
-                {
-                    int lastFocusableColumn = 0;
-                    for (int i = 0; i < view.Columns.Count; i++)
-                    {
-                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible &&
-                            view.Columns[i].VisibleIndex > lastFocusableColumn)
-                            lastFocusableColumn = view.Columns[i].VisibleIndex;
-                    }
-                    if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
-                        e.Handled = true;
-                }
-            }
-        }
-
-        protected override bool IsInputKey(Keys keyData)
-        {
-            try
-            {
-                return base.IsInputKey(keyData);
-            }
-            catch (NullReferenceException ex)
-            {
-                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
-                Debug.Write(ex);
-                return false;
-            }
-        }
-
-        private void ViewRepository_Changed(object sender, CollectionChangeEventArgs e)
-        {
-            if (e.Action == CollectionChangeAction.Add)
-            {
-                GridView gridView;
-                if (e.Element is GridView) gridView = e.Element as GridView;
-                else return;
-
-                UpdateView(gridView);
-            }
-        }
-
-        private void RestoGrid_ViewRegistered(object sender, ViewOperationEventArgs e)
-        {
-            GridView gridView = e.View as GridView;
-            if (gridView == null) return;
-            UpdateView(gridView);
-        }
-
-        private void UpdateView(GridView gridView)
-        {
-            gridView.DragObjectOver += gridView_DragObjectOver;
-            gridView.StartGrouping += gridView_StartGrouping;
-            gridView.EndGrouping += gridView_EndGrouping;
-            gridView.EndSorting += gridView_EndSorting;
-        }
-
-        private void gridView_EndSorting(object sender, EventArgs e)
-        {
-            // Если указана дополнительная сортировка - применяем
-            if (IdColumns != null)
-                AdditionalSort();
-        }
-
-
-        private void gridView_EndGrouping(object sender, EventArgs e)
-        {
-            AfterUpdate();
-        }
-
-        private void gridView_StartGrouping(object sender, EventArgs e)
-        {
-            BeforeUpdate();
         }
 
         public void BeforeUpdate()
         {
             stateSaver.SaveState(MainView as GridView);
-        }
-
-        private static void CheckInitilization()
-        {
-            //            if (!isInitilized)
-            //                throw new RestoException("Not initialized, use UpdateSettings method");
         }
 
         public void AfterUpdate()
@@ -387,20 +248,12 @@ namespace Resto.Framework.UI.Common
             stateSaver.RestoreState(MainView as GridView);
         }
 
-        private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
-        {
-            CheckInitilization();
-            GridColumn column = e.DragObject as GridColumn;
-            if (column != null && e.DropInfo.Index < 0 && !columnsRemovingAvaible)
-            {
-                e.DropInfo.Valid = false;
-            }
-        }
-
         public void SetGroupPanelText(string text, GridView view)
         {
             CheckInitilization();
+
             view.GroupPanelText = String.Empty;
+
             if (view.OptionsCustomization.AllowGroup)
             {
                 foreach (object column in view.Columns)
@@ -408,38 +261,21 @@ namespace Resto.Framework.UI.Common
                     if (column is GridColumn)
                     {
                         GridColumn gColumn = column as GridColumn;
-                        if (gColumn.OptionsColumn.AllowGroup == DefaultBoolean.True && gColumn.Caption != String.Empty)
+                        if (gColumn.OptionsColumn.AllowGroup == DefaultBoolean.True &&
+                            gColumn.Caption != String.Empty)
+                        {
                             view.GroupPanelText += gColumn.Caption + ", ";
+                        }
                     }
                 }
+
                 if (view.GroupPanelText != String.Empty)
                 {
                     view.GroupPanelText = " (" + view.GroupPanelText.Substring(0, view.GroupPanelText.Length - 2) + ")";
                 }
             }
+
             view.GroupPanelText = text + view.GroupPanelText;
-        }
-
-        private static void LoadLayout(string xml, BaseView gridView)
-        {
-            MemoryStream stream = new MemoryStream();
-            StreamWriter writer = new StreamWriter(stream);
-            writer.Write(xml);
-            writer.Flush();
-            stream.Flush();
-            stream.Seek(0, SeekOrigin.Begin);
-            gridView.RestoreLayoutFromStream(stream);
-            writer.Close();
-            stream.Close();
-        }
-
-        private static string SaveLayoutToString(BaseView gridView)
-        {
-            MemoryStream stream = new MemoryStream();
-            gridView.SaveLayoutToStream(stream);
-            StreamReader reader = new StreamReader(stream);
-            stream.Position = 0;
-            return reader.ReadToEnd();
         }
 
         public void CreateFieldChooser()
@@ -451,7 +287,6 @@ namespace Resto.Framework.UI.Common
                 chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
-
 
         /// <summary>
         /// Сей метод необходимо вызвать для сохранения лейаутов
@@ -472,17 +307,123 @@ namespace Resto.Framework.UI.Common
                 if (LayoutSaveHelperBuilder.Factory != null)
                 {
                     layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
-                        this, layoutCallBack, restoreLayout);
+                        this,
+                        layoutCallBack,
+                        restoreLayout);
+
                     if (useFieldChooser)
                     {
-                        chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
-                        chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                        chooser = new FieldChooser(
+                            this,
+                            changableColumns,
+                            visibleOnly,
+                            (BaseLayoutSaveHelper)null);
+
+                        chooser.SetLayoutSaveHelper(
+                            layoutHelper,
+                            chooser_DefaultLayoutClicked);
                     }
                 }
             }
             else
             {
                 Debug.WriteLine("Ненужный вызов UpdateSettings");
+            }
+        }
+
+        #endregion Methods
+
+        #region Implementation
+
+        private void InitializeComponent()
+        {
+            contextMenuItems = new ToolStripItemCollection(
+                menu,
+                new ToolStripItem[0]);
+        }
+
+        private void RefreshView()
+        {
+            if (MainView.RowCount == 0)
+            {
+                foreach (GridView view in ViewCollection)
+                {
+                    view.Appearance.Empty.BackColor = Color.FromArgb(
+                        230,
+                        230,
+                        230);
+
+                    view.CustomDrawEmptyForeground += drawEmptyGrid;
+                }
+            }
+            else
+            {
+                foreach (GridView view in ViewCollection)
+                {
+                    view.Appearance.Empty.BackColor = Color.White;
+                    view.CustomDrawEmptyForeground -= drawEmptyGrid;
+                }
+            }
+        }
+
+        protected override bool IsInputKey(Keys keyData)
+        {
+            try
+            {
+                return base.IsInputKey(keyData);
+            }
+            catch (NullReferenceException ex)
+            {
+                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
+                Debug.Write(ex);
+                return false;
+            }
+        }
+
+        private void UpdateView(GridView gridView)
+        {
+            gridView.DragObjectOver += gridView_DragObjectOver;
+            gridView.StartGrouping += gridView_StartGrouping;
+            gridView.EndGrouping += gridView_EndGrouping;
+            gridView.EndSorting += gridView_EndSorting;
+        }
+
+        private static void CheckInitilization()
+        {
+            //            if (!isInitilized)
+            //                throw new RestoException("Not initialized, use UpdateSettings method");
+        }
+
+        private static void LoadLayout(string xml, BaseView gridView)
+        {
+            using (MemoryStream stream = new MemoryStream())
+            {
+                using (StreamWriter writer = new StreamWriter(stream))
+                {
+                    writer.Write(xml);
+                    writer.Flush();
+
+                    stream.Flush();
+
+                    stream.Seek(0, SeekOrigin.Begin);
+
+                    gridView.RestoreLayoutFromStream(stream);
+                }
+            }
+        }
+
+        private static string SaveLayoutToString(BaseView gridView)
+        {
+            using (MemoryStream stream = new MemoryStream())
+            {
+                gridView.SaveLayoutToStream(stream);
+
+                using (StreamReader reader = new StreamReader(stream))
+                {
+                    stream.Position = 0;
+
+                    return reader.ReadToEnd();
+                }
             }
         }
 
@@ -497,9 +438,13 @@ namespace Resto.Framework.UI.Common
                 view.HiddenEditor += view_HiddenEditor;
 
                 if (view.GroupPanelText.IndexOf('(') < 0)
+                {
                     SetGroupPanelText(view.GroupPanelText, view);
+                }
                 else
+                {
                     SetGroupPanelText(view.GroupPanelText.Substring(0, view.GroupPanelText.IndexOf('(') - 1), view);
+                }
 
                 view.Appearance.FocusedRow.BackColor = Color.LightSteelBlue;
                 view.Appearance.FocusedRow.ForeColor = Color.Black;
@@ -509,6 +454,7 @@ namespace Resto.Framework.UI.Common
                 view.Appearance.HideSelectionRow.ForeColor = Color.Black;
                 view.Appearance.SelectedRow.BackColor = Color.LightSteelBlue;
                 view.Appearance.SelectedRow.ForeColor = Color.Black;
+
                 view.OptionsView.EnableAppearanceOddRow = true;
 
                 view.Appearance.OddRow.BackColor = Color.FromArgb(245, 245, 245);
@@ -528,13 +474,191 @@ namespace Resto.Framework.UI.Common
 
             if (useFieldChooser)
             {
-                chooser = new FieldChooser(this, changableColumns, visibleOnly, (BaseLayoutSaveHelper)null);
+                chooser = new FieldChooser(
+                    this,
+                    changableColumns,
+                    visibleOnly,
+                    (BaseLayoutSaveHelper)null);
             }
 
             if (useMultyColumnSortHelper)
             {
                 sortHelper = new MultiColumnSortHelper(this);
+
                 sortHelper.LayoutRestored();
+            }
+        }
+
+        #endregion Implementation
+
+        #region Event Handlers
+
+        private void view_CustomDrawEmptyForeground(object sender, CustomDrawEventArgs e)
+        {
+            e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            SizeF size = e.Graphics.MeasureString(
+                emptyGridLabel,
+                EMPTY_GRID_FONT);
+
+            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+
+            e.Graphics.DrawString(
+                emptyGridLabel,
+                EMPTY_GRID_FONT,
+                Brushes.Gray,
+                x,
+                80);
+        }
+
+        private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
+        {
+            GridView view = MainView as GridView;
+            if (view == null) return;
+
+            if (e.Control && (e.KeyCode == Keys.Insert || e.KeyCode == Keys.C) &&
+                view.FocusedColumn != null)
+            {
+                if (view.GetFocusedRowCellValue(view.FocusedColumn) != null)
+                {
+                    Clipboard.SetText(view.GetFocusedRowCellValue(view.FocusedColumn).ToString());
+                    e.Handled = true;
+                }
+            }
+            else if ((e.Shift && e.KeyCode == Keys.Insert) ||
+                (e.Control && e.KeyCode == Keys.V))
+            {
+                view.ShowEditor();
+
+                if (view.ActiveEditor != null)
+                {
+                    view.ActiveEditor.Text = Clipboard.GetText();
+                }
+
+                e.Handled = true;
+            }
+            else if (e.KeyCode == Keys.Enter)
+            {
+                if (OnGoToNextCell != null)
+                {
+                    GoToNextCellArgs arg = new GoToNextCellArgs(
+                        view.FocusedRowHandle,
+                        view.FocusedColumn,
+                        false,
+                        false);
+
+                    OnGoToNextCell(this, arg);
+
+                    if (!arg.Stop)
+                    {
+                        view.ClearSelection();
+                        view.FocusedColumn = arg.Column;
+                        view.FocusedRowHandle = arg.RowHandle;
+                    }
+
+                    e.Handled = arg.Handled;
+                }
+            }
+            else if (view.FocusedColumn != null)
+            {
+                if (e.KeyCode == Keys.Left)
+                {
+                    int lastFocusableColumn = 0;
+
+                    for (int i = view.Columns.Count - 1; i >= 0; i--)
+                    {
+                        if (view.Columns[i].OptionsColumn.AllowFocus &&
+                            view.Columns[i].Visible)
+                        {
+                            lastFocusableColumn = view.Columns[i].VisibleIndex;
+                        }
+                    }
+
+                    if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
+                    {
+                        e.Handled = true;
+                    }
+                }
+                else if (e.KeyCode == Keys.Right)
+                {
+                    int lastFocusableColumn = 0;
+
+                    for (int i = 0; i < view.Columns.Count; i++)
+                    {
+                        if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible &&
+                            view.Columns[i].VisibleIndex > lastFocusableColumn)
+                        {
+                            lastFocusableColumn = view.Columns[i].VisibleIndex;
+                        }
+                    }
+
+                    if (view.FocusedColumn.VisibleIndex == lastFocusableColumn)
+                    {
+                        e.Handled = true;
+                    }
+                }
+            }
+        }
+
+        private void ViewRepository_Changed(object sender, CollectionChangeEventArgs e)
+        {
+            if (e.Action == CollectionChangeAction.Add)
+            {
+                GridView gridView;
+
+                if (e.Element is GridView)
+                {
+                    gridView = e.Element as GridView;
+                }
+                else
+                {
+                    return;
+                }
+
+                UpdateView(gridView);
+            }
+        }
+
+        private void RestoGrid_ViewRegistered(object sender, ViewOperationEventArgs e)
+        {
+            GridView gridView = e.View as GridView;
+            if (gridView == null)
+            {
+                return;
+            }
+
+            UpdateView(gridView);
+        }
+
+        private void gridView_EndSorting(object sender, EventArgs e)
+        {
+            // Если указана дополнительная сортировка - применяем
+            if (IdColumns != null)
+            {
+                AdditionalSort();
+            }
+        }
+
+        private void gridView_EndGrouping(object sender, EventArgs e)
+        {
+            AfterUpdate();
+        }
+
+        private void gridView_StartGrouping(object sender, EventArgs e)
+        {
+            BeforeUpdate();
+        }
+
+        private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
+        {
+            CheckInitilization();
+
+            GridColumn column = e.DragObject as GridColumn;
+            if (column != null &&
+                e.DropInfo.Index < 0 &&
+                !columnsRemovingAvaible)
+            {
+                e.DropInfo.Valid = false;
             }
         }
 
@@ -542,8 +666,11 @@ namespace Resto.Framework.UI.Common
         {
             GridView view = MainView as GridView;
             if (view == null) return;
+
             if (view.IsRowSelected(e.RowHandle))
+            {
                 return;
+            }
 
             bool editable = false;
 
@@ -562,11 +689,13 @@ namespace Resto.Framework.UI.Common
             if (!e.Column.OptionsColumn.AllowEdit && editable)
             {
                 e.Appearance.BackColor = Color.WhiteSmoke;
+
                 switch (e.Column.DisplayFormat.FormatType)
                 {
                     case FormatType.Numeric:
                         e.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
                         break;
+
                     case FormatType.DateTime:
                         e.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
                         break;
@@ -707,6 +836,8 @@ namespace Resto.Framework.UI.Common
             isCompletionClicked = false;
             ((IRestoCompletion)sender).QueryCloseUp -= CompletionCloseCancel;
         }
+
+        #endregion Event Handlers
 
         /// <summary>
         /// Добавляет сортировку по идентификацонным колонкам
