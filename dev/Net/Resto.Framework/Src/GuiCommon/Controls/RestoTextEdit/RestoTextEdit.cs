@@ -359,6 +359,7 @@ namespace Resto.Framework.UI.Common
         protected override void OnTextChanged(EventArgs e)
         {
             base.EditValue = parser.GetValue(base.Text);
+            base.OnTextChanged(e);
         }
 
         public override string Text

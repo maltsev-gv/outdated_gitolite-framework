@@ -21,8 +21,7 @@ namespace Resto.Framework.UI.Common
 
         private static string GetString(object value)
         {
-            var str = value as string;
-            return str ?? "";
+            return value != null ? value.ToString() : "";
         }
 
         public override void KeyPressed(KeyPressEventArgs e)
