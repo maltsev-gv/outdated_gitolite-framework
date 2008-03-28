@@ -5,7 +5,10 @@ namespace Resto.Framework.UI.Common
 {
     public abstract class RestoTextEditSumParserBase : RestoTextEditBaseParser
     {
-        protected abstract string Format { get; }
+        protected string Format
+        {
+            get { return "n" + DecimalDigits; }
+        }
 
         public override object GetValue(object value)
         {
@@ -37,8 +40,8 @@ namespace Resto.Framework.UI.Common
 
         public override bool ValueIsValid(object value)
         {
-            if(value is string)
-                return ValueIsValid((string) value);
+            if (value is string)
+                return ValueIsValid((string)value);
             if (value is decimal || value is int || value is float)
                 return (decimal)value <= MaxDecimalValue && (decimal)value >= MinDecimalValue;
             return false;
@@ -61,6 +64,15 @@ namespace Resto.Framework.UI.Common
             mask.MaskType = MaskType.Numeric;
             mask.EditMask = Format;
             return mask;
+        }
+
+        public override void KeyPressed(KeyPressEventArgs e)
+        {
+        }
+
+        public override string ShowValue(bool b, object value)
+        {
+            return GetDecimal(value).ToString(Format);
         }
     }
 }
