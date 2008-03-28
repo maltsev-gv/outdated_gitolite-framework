@@ -4,6 +4,8 @@
     {
         Text,
         Amount,
-        Sum
+        Sum,
+        Integer,
+        Decimal
     }
 }

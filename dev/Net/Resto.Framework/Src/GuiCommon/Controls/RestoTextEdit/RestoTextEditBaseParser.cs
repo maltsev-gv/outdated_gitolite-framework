@@ -27,6 +27,8 @@ namespace Resto.Framework.UI.Common
             parsers[DataType.Text] = new RestoTextEditTextParser();
             parsers[DataType.Amount] = new RestoTextEditAmountParser();
             parsers[DataType.Sum] = new RestoTextEditSumParser();
+            parsers[DataType.Integer] = new RestoTextEditIntegerParser();
+            parsers[DataType.Decimal] = new RestoTextEditDecimalParser();
         }
 
         public static Dictionary<DataType, RestoTextEditBaseParser> Parsers

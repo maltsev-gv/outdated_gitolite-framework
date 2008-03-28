@@ -171,6 +171,8 @@
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\DataType.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditAmountParser.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditBaseParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditDecimalParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditIntegerParser.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParser.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParserBase.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditTextParser.cs" />

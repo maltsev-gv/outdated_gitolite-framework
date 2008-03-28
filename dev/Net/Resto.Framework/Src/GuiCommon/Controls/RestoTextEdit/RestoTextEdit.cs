@@ -374,9 +374,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-
-
-
         public int DecimalDigits
         {
             get { return parser.DecimalDigits; }

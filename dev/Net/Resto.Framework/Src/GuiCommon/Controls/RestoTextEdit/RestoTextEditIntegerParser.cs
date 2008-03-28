@@ -1,0 +1,84 @@
+﻿using System.Windows.Forms;
+using DevExpress.XtraEditors.Mask;
+
+namespace Resto.Framework.UI.Common
+{
+    public class RestoTextEditIntegerParser : RestoTextEditBaseParser
+    {
+        public override bool ValueIsValid(object value)
+        {
+            if (value is string)
+                return ValueIsValid((string)value);
+            if (value is int || value is short)
+                return (int)value <= MaxDecimalValue && (int)value >= MinDecimalValue;
+            return false;
+        }
+
+        protected static int GetInt(object value)
+        {
+            if (value is int || value is short)
+                return (int)value;
+            if (value is string)
+            {
+                int result;
+                if (int.TryParse((string)value, out result))
+                    return result;
+            }
+            return 0;
+        }
+
+        public override int DecimalDigits
+        {
+            get { return 0; }
+        }
+
+        public override object GetValue(object value)
+        {
+            return GetInt(value);
+        }
+
+        public override void KeyPressed(KeyPressEventArgs e)
+        {
+        }
+
+        public override string ShowValue(bool b, object value)
+        {
+            return GetInt(value).ToString(Format);
+        }
+
+        public override object TextToValue(string text)
+        {
+            int value;
+            if (int.TryParse(text, out value))
+            {
+                return value;
+            }
+            return null;
+        }
+
+
+        public override bool ValueIsValid(string Text)
+        {
+            int value;
+            return int.TryParse(Text, out value) && value <= MaxDecimalValue && value >= MinDecimalValue;
+        }
+
+        public override void KeyDown(KeyEventArgs e)
+        {
+
+        }
+
+        internal override MaskProperties GetMask()
+        {
+            var mask = base.GetMask();
+            mask.MaskType = MaskType.Numeric;
+            mask.EditMask = Format;
+            return mask;
+        }
+
+        private string Format
+        {
+            get { return "n0"; }
+        }
+    }
+}
