@@ -171,6 +171,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="mergedCellsPresent">Есть ли на листе объединенные ячейки</param>
         /// <param name="columnsCount">Количество колонок грида</param>
         /// <param name="exportParams">Параметры экспорта</param>
+        /// <param name="fileIndex">Индекс обрабатываемого файла</param>
         internal static void ProcessSheet(object appObj, object sheet, Dictionary<int, string> masks,
             bool mergedCellsPresent, int columnsCount, ExportParams exportParams, int fileIndex)
         {
@@ -208,7 +209,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 (fileIndex < exportParams.ReportsCaptions.Count) && 
                 (!String.IsNullOrEmpty(exportParams.ReportsCaptions[fileIndex])))
             {
-                ExcelHelper.InsertCaption(appObj, sheet, exportParams.ReportsCaptions[fileIndex]);
+                ExcelHelper.InsertCaption(appObj, sheet, 
+                    exportParams.ReportsCaptions[fileIndex], 
+                    exportParams.ReportsCaptionDetails[fileIndex]);
                 try
                 {
                     ReflectionHelper.SetProperty(sheet, "Name", exportParams.ReportsCaptions[fileIndex]);

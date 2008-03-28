@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -174,6 +175,12 @@ namespace Resto.Framework.UI.Common
             set { _header = value; }
         }
 
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public string[] HeaderDetails { get; set; }
+
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
         {
             if (!String.IsNullOrEmpty(Header))
@@ -239,11 +246,13 @@ namespace Resto.Framework.UI.Common
 
             if ((view != null) && (!CtrlShiftPressed()))
             {
+                List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
                 ExcelExportHelper.ExportToExcel(
                     view,
                     view.GridControl.DataSource as IList,
                     path,
                     Header,
+                    captionDetails,
                     ExportModes.Default,
                     true,
                     MainFormInstance.MainForm);

@@ -45,7 +45,7 @@ namespace Resto.Framework.UI.Common
         /// Параметризованный конструктор
         /// </summary>
         /// <param name="connectToExistingObject">Использовать ли для подключения существующий экземпляр Excel</param>
-        public OfficeHelper(bool connectToExistingObject)
+        protected OfficeHelper(bool connectToExistingObject)
         {
             this.connectToExistingObject = connectToExistingObject;
         }
@@ -53,7 +53,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Конструктор без параметров (будет использовано подключения к существующему объекту)
         /// </summary>
-        public OfficeHelper() : this(true)
+        protected OfficeHelper() : this(true)
         {
         }
 
@@ -674,7 +674,8 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        public static void InsertCaption(object appObj, object sheet, string caption)
+        private static void InsertTopRow(object appObj, object sheet, string fontName, int fontSize,
+            bool isBold, string text)
         {
             ActivateFirstCell(sheet);
             object firstCell = null;
@@ -690,10 +691,10 @@ namespace Resto.Framework.UI.Common
                 firstCell = GetSelection(appObj);
                 ReflectionHelper.SetProperty(firstCell, "NumberFormat", "@");
                 font = ReflectionHelper.GetProperty(firstCell, "Font");
-                ReflectionHelper.SetProperty(font, "Name", "Tahoma");
-                ReflectionHelper.SetProperty(font, "Size", 14);
-                ReflectionHelper.SetProperty(font, "Bold", true);
-                ReflectionHelper.SetProperty(firstCell, "FormulaR1C1", caption);
+                ReflectionHelper.SetProperty(font, "Name", fontName);
+                ReflectionHelper.SetProperty(font, "Size", fontSize);
+                ReflectionHelper.SetProperty(font, "Bold", isBold);
+                ReflectionHelper.SetProperty(firstCell, "FormulaR1C1", text);
             }
             finally
             {
@@ -701,6 +702,22 @@ namespace Resto.Framework.UI.Common
                 ReleaseComReference(ref font);
                 ReleaseComReference(ref firstCell);
             }
+        }
+
+        public static void InsertCaption(object appObj, object sheet,
+            string caption, IList<string> captionDetails)
+        {
+            if ((captionDetails != null) && (captionDetails.Count > 0))
+            {
+                InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
+                for (int i = captionDetails.Count - 1; i >= 0; i--)
+                {
+                    InsertTopRow(appObj, sheet, "Tahoma", 10, false, captionDetails[i]);
+                }
+                InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
+            }
+
+            InsertTopRow(appObj, sheet, "Tahoma", 14, true, caption);
         }
 
         /// <summary>

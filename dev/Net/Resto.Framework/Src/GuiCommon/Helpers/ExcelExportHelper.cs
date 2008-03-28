@@ -444,6 +444,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="viewData">Данные GridView</param>
         /// <param name="filename">Имя файла экспорта</param>
         /// <param name="reportCaption">Заголовок отчета</param>
+        /// <param name="reportCaptionDetails">Шапка отчета</param>
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="parentWnd">Родительское окно</param>
@@ -453,13 +454,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IList viewData,
             String filename,
             String reportCaption,
+            IList<string> reportCaptionDetails,
             ExportModes modes,
             bool showExcel,
             IWin32Window parentWnd
             )
         {
-            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, true, 
-                modes, showExcel, null, parentWnd);
+            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
+                new[] {reportCaptionDetails}, true, modes, showExcel, null, parentWnd);
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
@@ -468,15 +470,15 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ICollection<IList> dataSources,
             String filename,
             IList<string> reportsCaptions,
+            IList<IList<string>> reportsCaptionDetails,
             ExportModes modes,
             bool showExcel,
             IWin32Window parentWnd
             )
         {
-            InternalExportToExcel(view, dataSources, filename, reportsCaptions, true, 
-                modes, showExcel, null, parentWnd);
+            InternalExportToExcel(view, dataSources, filename, reportsCaptions, 
+                reportsCaptionDetails, true, modes, showExcel, null, parentWnd);
         }
-
 
         /// <summary>
         /// Выполнить экспорт в Excel данных GridView в асинхронном режиме
@@ -494,12 +496,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IList viewData,
             String filename,
             String reportCaption,
+            IList<String> reportCaptionDetails,
             ExportModes modes,
             bool showExcel,
             LongOperationCompleteDelegate onComplete
             )
         {
-            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, false, 
+            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
+                new[] {reportCaptionDetails}, false, 
                 modes, showExcel, onComplete, null);
         }
 
@@ -536,6 +540,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ICollection<IList> viewData,
             String filename,
             IList<String> reportsCaptions,
+            IList<IList<string>> reportsCaptionDetails,
             bool showProgressForm,
             ExportModes modes,
             bool showExcel,
@@ -580,6 +585,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 viewData, 
                 filename, 
                 reportsCaptions,
+                reportsCaptionDetails,
                 showProgressForm, 
                 selectedOnly ? modes : modes & ~ExportModes.SelectedOnly, 
                 selectedRowInd, showExcel, onComplete, 
@@ -600,6 +606,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ICollection<IList> viewData,
             String filename,
             IList<String> reportsCaptions,
+            IList<IList<string>> reportsCaptionDetails,
             bool showProgressForm,
             ExportModes modes,
             int selectedRowInd, 
@@ -638,6 +645,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 viewSettings,
                 viewData,
                 reportsCaptions,
+                reportsCaptionDetails,
                 instance.InnerExportComplete,
                 onProgress,
                 filename,

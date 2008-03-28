@@ -125,12 +125,15 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         public IList<string> ReportsCaptions { get; private set;}
 
+        public IList<IList<string>> ReportsCaptionDetails { get; private set; } 
+
         /// <summary>
         /// Конструктор класса
         /// </summary>
         /// <param name="layoutSettings">Поток с настройками исходного GridView</param>
         /// <param name="gridData">Данные исходного GridView</param>
         /// <param name="reportsCaptions">Заголовки страниц отчета</param>
+        /// <param name="reportsCaptionDetails">Шапки страниц отчета</param>
         /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
         /// <param name="onProgress">Делегат обрботки прогресса</param>
         /// <param name="exportFileName">Имя файла экспорта</param>
@@ -148,6 +151,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             Stream layoutSettings, 
             ICollection<IList> gridData,
             IList<string> reportsCaptions,
+            IList<IList<string>> reportsCaptionDetails,
             LongOperationCompleteDelegate completeDelegate, 
             OnProgressDelegate onProgress,
             string exportFileName, 
@@ -164,6 +168,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             LayoutSettings = layoutSettings;
             ReportsCaptions = reportsCaptions;
+            ReportsCaptionDetails = reportsCaptionDetails;
             GridData = gridData;
             CompleteDelegate = completeDelegate;
             ExportFileName = exportFileName;
