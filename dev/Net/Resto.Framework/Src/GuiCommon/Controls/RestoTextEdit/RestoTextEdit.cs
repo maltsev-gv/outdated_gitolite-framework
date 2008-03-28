@@ -272,6 +272,7 @@ namespace Resto.Framework.UI.Common
         #region Properties
 
         [Obsolete]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public object MyEditValue
         {
             get { return parser.GetValue(base.EditValue); }

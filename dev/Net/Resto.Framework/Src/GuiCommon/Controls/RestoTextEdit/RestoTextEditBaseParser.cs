@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors.Mask;
 
@@ -8,19 +6,16 @@ namespace Resto.Framework.UI.Common
 {
     public abstract class RestoTextEditBaseParser
     {
-        protected const int groupSize = 3;
         protected const string groupSeparator = " ";
+        protected const int groupSize = 3;
 
-        private decimal maxDecimalValue = 100000000;
-        private decimal minDecimalValue = -100000000;
+        private static readonly Dictionary<DataType, RestoTextEditBaseParser> parsers =
+            new Dictionary<DataType, RestoTextEditBaseParser>();
+
         private bool allowNegativNumber = true;
         private bool allowNullForNumber = true;
-
-        private static readonly Dictionary<DataType, RestoTextEditBaseParser> parsers = new Dictionary<DataType, RestoTextEditBaseParser>();
-        /// <summary>
-        /// Количество чисел после запятой
-        /// </summary>
-        public abstract int DecimalDigits { get; }
+        private decimal maxDecimalValue = 100000000;
+        private decimal minDecimalValue = -100000000;
 
         static RestoTextEditBaseParser()
         {
@@ -31,55 +26,15 @@ namespace Resto.Framework.UI.Common
             parsers[DataType.Decimal] = new RestoTextEditDecimalParser();
         }
 
+        /// <summary>
+        /// Количество чисел после запятой
+        /// </summary>
+        public abstract int DecimalDigits { get; }
+
         public static Dictionary<DataType, RestoTextEditBaseParser> Parsers
         {
             get { return parsers; }
         }
-
-        /// <summary>
-        /// Парсит текст с целью получения значения
-        /// </summary>
-        /// <param name="text">Текст для разбора</param>
-        /// <returns>Результат (null если не валидный текст)</returns>
-        public abstract object TextToValue(string text);
-        
-        /// <summary>
-        /// Проверяет валидный ли текст
-        /// </summary>
-        /// <param name="Text">Текст для разбора</param>
-        /// <returns>True если текст валидный, false в противном случае</returns>
-        public abstract bool ValueIsValid(string Text);
-
-        public abstract bool ValueIsValid(object value);
-
-        /// <summary>
-        /// Возвращает оьбект в нужном типе
-        /// </summary>
-        /// <param name="value">EditValue</param>
-        /// <returns></returns>
-        public abstract object GetValue(object value);
-
-        /// <summary>
-        /// Обрабатывает нажатие клавиши в текстовом поле
-        /// </summary>
-        /// <param name="e"></param>
-        public abstract void KeyPressed(System.Windows.Forms.KeyPressEventArgs e);
-
-
-        public string ShowValue(object value)
-        {
-            return ShowValue(false, value);
-        }
-            
-        /// <summary>
-        /// Форматирует текст для вывода в текстовом поле
-        /// </summary>
-        /// <param name="b"></param>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public abstract string ShowValue(bool b, object value);
-
-        public abstract void KeyDown(KeyEventArgs e);
 
         public decimal MaxDecimalValue
         {
@@ -104,6 +59,51 @@ namespace Resto.Framework.UI.Common
             get { return allowNullForNumber; }
             set { allowNullForNumber = value; }
         }
+
+        /// <summary>
+        /// Парсит текст с целью получения значения
+        /// </summary>
+        /// <param name="text">Текст для разбора</param>
+        /// <returns>Результат (null если не валидный текст)</returns>
+        public abstract object TextToValue(string text);
+
+        /// <summary>
+        /// Проверяет валидный ли текст
+        /// </summary>
+        /// <param name="Text">Текст для разбора</param>
+        /// <returns>True если текст валидный, false в противном случае</returns>
+        public abstract bool ValueIsValid(string Text);
+
+        public abstract bool ValueIsValid(object value);
+
+        /// <summary>
+        /// Возвращает оьбект в нужном типе
+        /// </summary>
+        /// <param name="value">EditValue</param>
+        /// <returns></returns>
+        public abstract object GetValue(object value);
+
+        /// <summary>
+        /// Обрабатывает нажатие клавиши в текстовом поле
+        /// </summary>
+        /// <param name="e"></param>
+        public abstract void KeyPressed(KeyPressEventArgs e);
+
+
+        public string ShowValue(object value)
+        {
+            return ShowValue(false, value);
+        }
+
+        /// <summary>
+        /// Форматирует текст для вывода в текстовом поле
+        /// </summary>
+        /// <param name="b"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public abstract string ShowValue(bool b, object value);
+
+        public abstract void KeyDown(KeyEventArgs e);
 
         internal virtual MaskProperties GetMask()
         {

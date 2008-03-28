@@ -18,11 +18,11 @@ namespace Resto.Framework.UI.Common
         protected static decimal GetDecimal(object value)
         {
             if (value is decimal || value is float)
-                return (decimal)value;
+                return (decimal) value;
             if (value is string)
             {
                 decimal result;
-                if (decimal.TryParse((string)value, out result))
+                if (decimal.TryParse((string) value, out result))
                     return result;
             }
             return 0;
@@ -41,9 +41,9 @@ namespace Resto.Framework.UI.Common
         public override bool ValueIsValid(object value)
         {
             if (value is string)
-                return ValueIsValid((string)value);
+                return ValueIsValid((string) value);
             if (value is decimal || value is int || value is float)
-                return (decimal)value <= MaxDecimalValue && (decimal)value >= MinDecimalValue;
+                return (decimal) value <= MaxDecimalValue && (decimal) value >= MinDecimalValue;
             return false;
         }
 
@@ -55,12 +55,11 @@ namespace Resto.Framework.UI.Common
 
         public override void KeyDown(KeyEventArgs e)
         {
-
         }
 
         internal override MaskProperties GetMask()
         {
-            var mask = base.GetMask();
+            MaskProperties mask = base.GetMask();
             mask.MaskType = MaskType.Numeric;
             mask.EditMask = Format;
             return mask;
