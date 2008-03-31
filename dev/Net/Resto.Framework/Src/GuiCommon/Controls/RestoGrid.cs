@@ -558,6 +558,8 @@ namespace Resto.Framework.UI.Common
 
                     e.Handled = arg.Handled;
                 }
+                if (ContextAction != null)
+                    ContextAction(this, new ContextMenuActionArgs(view.FocusedRowHandle, ActionType.EDIT));
             }
             else if (view.FocusedColumn != null)
             {
