@@ -121,7 +121,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// Открыть файл Excel с помощью ассоциированной программу
         /// </summary>
         /// <param name="fileName">Имя файла</param>
-        internal static bool OpenXlsFileWithoutExcel(string fileName)
+        public static bool OpenXlsFileWithoutExcel(string fileName)
         {
             Process process = new Process {StartInfo = {FileName = fileName}};
             try
@@ -230,9 +230,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             // загружаем результат экспорта
             object workbook = hlp.LoadFile(appObj, fileName, false);
-            object sheets = ReflectionHelper.GetProperty(workbook, "Sheets");
-            object sheet = ReflectionHelper.GetProperty(sheets, "Item", 1);
-
+            object sheet = ExcelHelper.GetSheet(workbook, 1);
             // применяем дополнительное форматирование
             try
             {
@@ -242,7 +240,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             finally
             {
                 OfficeHelper.ReleaseComReference(ref sheet);
-                OfficeHelper.ReleaseComReference(ref sheets);
                 OfficeHelper.ReleaseComReference(ref workbook);
             }
         }

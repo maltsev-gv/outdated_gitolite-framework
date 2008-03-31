@@ -31,15 +31,10 @@ namespace Resto.Framework.UI.Common
         // список proxy загруженных объектов, некоторые могут быть невалидны (закрыты пользователем)
         protected ArrayList objectsList = new ArrayList();
 
-        private bool connectToExistingObject;
         /// <summary>
         /// Использовать ли для подключения существующий экземпляр Excel
         /// </summary>
-        public bool ConnectToExistingObject
-        {
-            get { return connectToExistingObject; }
-            set { connectToExistingObject = value; }
-        }
+        public bool ConnectToExistingObject { get; set; }
 
         /// <summary>
         /// Параметризованный конструктор
@@ -47,7 +42,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="connectToExistingObject">Использовать ли для подключения существующий экземпляр Excel</param>
         protected OfficeHelper(bool connectToExistingObject)
         {
-            this.connectToExistingObject = connectToExistingObject;
+            ConnectToExistingObject = connectToExistingObject;
         }
 
         /// <summary>
@@ -206,7 +201,7 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         public virtual object GetOfficeObject()
         {
-            return GetOfficeObject(GetProgID(), connectToExistingObject, out isConnected);
+            return GetOfficeObject(GetProgID(), ConnectToExistingObject, out isConnected);
         }
 
         /// <summary>
@@ -256,6 +251,12 @@ namespace Resto.Framework.UI.Common
             return obj;
         }
 
+        /// <summary>
+        /// Создать пустой документ
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="fileName">Путь у файлу</param>
+        /// <returns></returns>
         public abstract object CreateEmptyDocument(object appObj, string fileName);
 
 
@@ -269,6 +270,11 @@ namespace Resto.Framework.UI.Common
             ReflectionHelper.SetProperty(obj, "Visible", visible);
         }
 
+        /// <summary>
+        /// Установить уровень оповещения пользователя о прдупреждениях
+        /// </summary>
+        /// <param name="obj">Объект приложения</param>
+        /// <param name="displayAlert">true - показывать диалоги предупреждений / false - не показывать</param>
         public abstract void SetDisplayAlert(object obj, bool displayAlert);
 
         /// <summary>
@@ -497,7 +503,7 @@ namespace Resto.Framework.UI.Common
             }
             catch (Exception e)
             {
-                throw new RestoException(String.Format("Can not save changes in file {0}", fileName), e);
+                throw new RestoException(String.Format("Can not save changes to file {0}", fileName), e);
             }
         }
 
@@ -584,11 +590,22 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Получить текущую выделенную область
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <returns>Выделенная область</returns>
         private static object GetSelection(object appObj)
         {
             return ReflectionHelper.GetProperty(appObj, "Selection");
         }
 
+        /// <summary>
+        /// Выделить содержимое листа
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <returns>Выделенная область</returns>
         private static object SelectAll(object appObj, object sheet)
         {
             object cells = null;
@@ -604,6 +621,12 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Произвести автовыравнивание
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="propName">Название свойства объектной модели для которого нужно вызвать метод автовыравнивания</param>
         private static void AutofitRangeProp(object appObj, object sheet, string propName)
         {
             object selection = SelectAll(appObj, sheet);
@@ -620,16 +643,31 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Выполнить автовыравнивание для столбцов
+        /// </summary>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="sheet">лист</param>
         public static void AutofitColumns(object appObj, object sheet)
         {
             AutofitRangeProp(appObj, sheet, "Columns");
         }
 
+        /// <summary>
+        /// Выполнить автовыравнивание для строк
+        /// </summary>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="sheet">лист</param>
         public static void AutofitRows(object appObj, object sheet)
         {
             AutofitRangeProp(appObj, sheet, "Rows");
         }
 
+        /// <summary>
+        /// Выбрать оптимальную ориентации страницы
+        /// </summary>
+        /// <param name="appObj">приложние Excel</param>
+        /// <param name="sheet">лист</param>
         public static void PerformAutoScale(object appObj, object sheet)
         {
             object usedRange = null;
@@ -674,8 +712,17 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private static void InsertTopRow(object appObj, object sheet, string fontName, int fontSize,
-            bool isBold, string text)
+        /// <summary>
+        /// Вставить в начало листа строку текста
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="fontName">Название шрифта</param>
+        /// <param name="fontSize">Размер шрифта</param>
+        /// <param name="isBold">true - жирный / false - обычный</param>
+        /// <param name="text">Содержимое строки</param>
+        private static void InsertTopRow(object appObj, object sheet, 
+            string fontName, int fontSize, bool isBold, string text)
         {
             ActivateFirstCell(sheet);
             object firstCell = null;
@@ -704,24 +751,35 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Вставить заголовок отчета
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="caption">Заголовок</param>
+        /// <param name="captionDetails">Шапка</param>
         public static void InsertCaption(object appObj, object sheet,
             string caption, IList<string> captionDetails)
         {
+            // если заданы строки шапки - вставляем их, начиная с последней (так удобней в реализации)
             if ((captionDetails != null) && (captionDetails.Count > 0))
             {
+                // .. пустая строка
                 InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
+                // .. строки шапки
                 for (int i = captionDetails.Count - 1; i >= 0; i--)
                 {
                     InsertTopRow(appObj, sheet, "Tahoma", 10, false, captionDetails[i]);
                 }
+                // .. пустая строка
                 InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
             }
-
+            // вставляем заголовок
             InsertTopRow(appObj, sheet, "Tahoma", 14, true, caption);
         }
 
         /// <summary>
-        /// Устнановить маску для ячеек колонки (работает непправильно если в листе присутствуют объединенные ячейки)
+        /// Установить маску для ячеек колонки (работает непправильно если в листе присутствуют объединенные ячейки)
         /// </summary>
         /// <param name="sheet">лист</param>
         /// <param name="columnIndex">индекс колонки</param>
@@ -781,6 +839,10 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Активировать первый лист перовй книги
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
         public static void ActivateFirstSheet(object appObj)
         {
             object firstSheet = null;
@@ -799,7 +861,13 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private static object GetSheet(object workbook, int sheetIndex)
+        /// <summary>
+        /// Получить лист
+        /// </summary>
+        /// <param name="workbook">Книга</param>
+        /// <param name="sheetIndex">Индекс листа</param>
+        /// <returns>Лист</returns>
+        public static object GetSheet(object workbook, int sheetIndex)
         {
             object sheets = null;
             try
@@ -897,12 +965,18 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Ориентация страницы
+        /// </summary>
         public enum XlPageOrientation
         {
             xlLandscape = 2,
             xlPortrait = 1
         }
 
+        /// <summary>
+        /// Размер бумаги
+        /// </summary>
         public enum XlPaperSize
         {
             xlPaper10x14 = 0x10,
@@ -949,15 +1023,22 @@ namespace Resto.Framework.UI.Common
             xlPaperUser = 0x100
         }
 
+        /// <summary>
+        /// Вспомогательный класс для парсинга размеров страницы
+        /// </summary>
         internal static class PageSizeHelper
         {
+            // коэффициент перевода миллиметров в дюймы
             private const double MILLIMETER_TO_INCH_KOEFF = 0.0393700787;
 
+            // маппинг "Размер бумаги из перечисления Excel" - "Размер в дюймах"
             private static readonly Dictionary<XlPaperSize, SizeF> papperSizeMapping = 
                 new Dictionary<XlPaperSize, SizeF>();
 
             static PageSizeHelper()
             {
+                // заполняем мапинг размеров страниц
+
                 // xlPaper10x14                10 in. x 14 in.
                 // xlPaper11x17                11 in. x 17 in.
                 // xlPaperA3                   A3 (297 mm x 420 mm)
@@ -1040,6 +1121,13 @@ namespace Resto.Framework.UI.Common
                 papperSizeMapping.Add(XlPaperSize.xlPaperTabloid, new SizeF(11, 17));
             }
            
+            /// <summary>
+            /// Преобразовать размер бумаги из перечисления Excel в дюймы
+            /// </summary>
+            /// <param name="val">Размер бумаги из перечисления Excel</param>
+            /// <param name="size">Размер в миллиметрах</param>
+            /// <returns>true - удалось получить размер бумаги  / false - не удалость получить размер бумаги 
+            /// (значение XlPaperSize не содержится во внутреннем маппинге)</returns>
             internal static bool TryParsePaperSize(XlPaperSize val, out SizeF? size)
             {
                 size = null;

@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.IO;
@@ -206,11 +205,8 @@ namespace Resto.Framework.UI.Common
                 ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
-        public void Export()
+        private static string GetExportFileName()
         {
-            if (BeforeExport != null)
-                BeforeExport();
-
             string fileName;
             try
             {
@@ -220,10 +216,11 @@ namespace Resto.Framework.UI.Common
             {
                 fileName = GuidGenerator.Next() + ".xls";
             }
-            string path = Path.GetTempPath() + FileHelper.NormalizeFileName(fileName);
+            return Path.GetTempPath() + FileHelper.NormalizeFileName(fileName);
+        }
 
-            // *** пока старые свойства присутсвуют - их нужно учитывать
-            #warning Убрать после удаления obsolete свойств
+        private void CheckObsoleteDataSources()
+        {
             if (DataSource == null)
             {
                 DataSource = _list;
@@ -235,45 +232,120 @@ namespace Resto.Framework.UI.Common
             if (dataSource == null)
             {
                 throw new RestoException("ExcelExportControl.DataSource property must be defined.");
-            }
-            // ***
+            }            
+        }
 
-            GridView view;
-            if ((link.Component is GridControl)||(link.Component.GetType().IsSubclassOf(typeof(GridControl))))
-                view = ((GridControl)link.Component).DefaultView as GridView;
-            else
-                view = link.Component as GridView;
-
-            if ((view != null) && (!CtrlShiftPressed()))
+        private GridView CastDataSourceToGridView()
+        {
+            if ((link.Component is GridControl) ||
+                (link.Component.GetType().IsSubclassOf(typeof(GridControl))))
             {
-                List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
-                ExcelExportHelper.ExportToExcel(
-                    view,
-                    view.GridControl.DataSource as IList,
-                    path,
-                    Header,
-                    captionDetails,
-                    ExportModes.Default,
-                    true,
-                    MainFormInstance.MainForm);
+                return ((GridControl)link.Component).DefaultView as GridView;
             }
-            else
+            return link.Component as GridView;
+        }
+
+        private void PerformGridExport(GridView view, string exportFilePath)
+        {
+            // .. вызываем механизм экпорта для гридов
+            List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
+            ExcelExportHelper.ExportToExcel(
+                view,
+                view.GridControl.DataSource as IList,
+                exportFilePath,
+                Header,
+                captionDetails,
+                ExportModes.Default,
+                true,
+                MainFormInstance.MainForm);            
+        }
+
+        private void PerformDefaultExport(string exportFilePath)
+        {
+            // .. экпортируем с помощью стандартного механизма DevExpress
+            link.CreateDocument();
+            XlsExportOptions options = new XlsExportOptions { UseNativeFormat = true };
+            link.PrintingSystem.ExportToXls(exportFilePath, options);
+
+            // .. если Excel установлен
+            if (ExcelHelper.ExcelInstalled())
             {
-                link.CreateDocument();
-                XlsExportOptions options = new XlsExportOptions {UseNativeFormat = true};
-                link.PrintingSystem.ExportToXls(@path, options);
-                Process process = new Process {StartInfo = {FileName = path}};
+                // .. открываем полученный файл
+                // создаем объект Excel
+                ExcelHelper hlp = new ExcelHelper(false);
+                object excelObj = null;
+                object workbook = null;
+                object sheet = null;
                 try
                 {
-                    process.Start();
+                    excelObj = hlp.OpenFile(exportFilePath, false, false);
+                    workbook = ExcelHelper.GetFirstWorkbook(excelObj);
+                    sheet = ExcelHelper.GetSheet(workbook, 1);
+                    // .. пытаемся применить автовыравнивание
+                    //ExcelHelper.AutofitColumns(excelObj, sheet);
+                    //ExcelHelper.AutofitRows(excelObj, sheet);
+                    // .. выбираем ориентацию страницы
+                    ExcelHelper.PerformAutoScale(excelObj, sheet);
+                    ExcelHelper.ActivateFirstCell(sheet);
+                    OfficeHelper.SetObjectVisible(excelObj, true);
                 }
-                catch
+                finally
                 {
-                    GuiUtil.ShowMessageBox(this, "Произошла ошибка при попытке открыть файл \"" + path + "\" в Excel.",
-                                           "Ошибка", new[] {DialogResult.OK}, null, 0, MessageBoxIcon.None);
+                    OfficeHelper.ReleaseComReference(ref sheet);
+                    OfficeHelper.ReleaseComReference(ref workbook);
+                    OfficeHelper.ReleaseComReference(ref excelObj);
+                    hlp.Dispose();
+                }
+                
+            }
+            // .. если Excel не установлен
+            else
+            {
+                // .. пытаемся открыть файл с помощью ассоциированной программы
+                if (!ExcelFilesPostprocessor.OpenXlsFileWithoutExcel(exportFilePath))
+                {
+                    GuiUtil.ShowMessageBox(
+                        this,
+                        "Произошла ошибка при попытке открыть файл \"" + exportFilePath + "\" в Excel.",
+                        "Ошибка", new[] { DialogResult.OK }, null, 0, MessageBoxIcon.None);
                 }
             }
+            
+        }
 
+        /// <summary>
+        /// Выполнить экспорт в Excel
+        /// </summary>
+        public void Export()
+        {
+            // вызываем пользовательский обработчик подготовки исходного объекта к экспорту
+            if (BeforeExport != null)
+                BeforeExport();
+
+            // формируем имя файла для экпорта
+            string path = GetExportFileName();
+
+            // *** пока старые свойства присутсвуют - их нужно учитывать
+            #warning Убрать после удаления obsolete свойств
+            CheckObsoleteDataSources();
+
+            // пытаемся преобразовать компонент с данными для экспорта к типу GridView
+            // (для этого типа доступные наиболее продвинутые опции экспорта)
+            GridView view = CastDataSourceToGridView();
+           
+            // если нужно проэкпортировать GridView и не запрошено использование старого режима
+            // (не нажато Ctrl + Shift + Pressed)..
+            if ((view != null) && (!CtrlShiftPressed()))
+            {
+                PerformGridExport(view, path);
+            }
+            // если нужно проэкспортировать не GridView или запрошено использование старого режима
+            else
+            {
+                PerformDefaultExport(path);
+            }
+
+            // вызываем пользовательский обработчик завершения экспорта
             if (AfterExport != null)
                 AfterExport();
         }
