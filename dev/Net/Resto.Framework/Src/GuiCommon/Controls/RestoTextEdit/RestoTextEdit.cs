@@ -204,7 +204,8 @@ namespace Resto.Framework.UI.Common
             parser.AllowNullForNumber = Properties.AllowNullForNumber;
             parser.MaxDecimalValue = Properties.MaxDecimalValue;
             parser.MinDecimalValue = Properties.MinDecimalValue;
-            Properties.Mask.Assign(parser.GetMask());
+            if (Properties.DataType != Common.DataType.Text)
+                Properties.Mask.Assign(parser.GetMask());
             base.Text = parser.ShowValue(EditValue);
         }
 
