@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DevExpress.Utils;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
@@ -63,6 +64,7 @@ namespace Resto.Framework.UI.Common
 
         private readonly string name;
         private readonly ToStringHandler handler;
+        private readonly HorzAlignment alignment = HorzAlignment.Default;
         private CompletionSortOrder sortOrder = CompletionSortOrder.NONE;
         private CompletionValueType valueType = CompletionValueType.NONE;
 
@@ -82,11 +84,21 @@ namespace Resto.Framework.UI.Common
         public CompletionColumn(
             string name,
             ToStringHandler handler,
-            CompletionSortOrder _sortOrder,
-            CompletionValueType _valueType) : this(name, handler)
+            CompletionSortOrder sortOrder,
+            CompletionValueType valueType) : this(name, handler)
         {
-            sortOrder = _sortOrder;
-            valueType = _valueType;
+            this.sortOrder = sortOrder;
+            this.valueType = valueType;
+        }
+
+        public CompletionColumn(
+            string name,
+            HorzAlignment alignment,
+            ToStringHandler handler,
+            CompletionSortOrder sortOrder,
+            CompletionValueType valueType) : this(name, handler, sortOrder, valueType)
+        {
+            this.alignment = alignment;
         }
 
         #endregion
@@ -105,6 +117,11 @@ namespace Resto.Framework.UI.Common
         public string Name
         {
             get { return name; }
+        }
+
+        public HorzAlignment Alignment
+        {
+            get { return alignment; }
         }
 
         public CompletionSortOrder SortOrder
