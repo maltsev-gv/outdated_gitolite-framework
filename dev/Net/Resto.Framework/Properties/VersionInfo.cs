@@ -1,6 +1,6 @@
-﻿using System.Reflection;
+ using System.Reflection;
 
-[assembly: AssemblyCompany("iiko")]
-[assembly: AssemblyCopyright("Copyright © iiko 2007")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+ [assembly: AssemblyCompany("iiko")]
+ [assembly: AssemblyCopyright("Copyright © iiko 2008")]
+ [assembly: AssemblyVersion("0.0.0.0")]
+ [assembly: AssemblyFileVersion("0.0.0.0")]     
