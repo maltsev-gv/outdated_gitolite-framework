@@ -633,6 +633,20 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /*public static void SwithToNormalView(object appObj)
+        {
+            object window = null;
+            try
+            {
+                window = ReflectionHelper.GetProperty(appObj, "ActiveWindow");
+                ReflectionHelper.SetProperty(window, "View", 1);
+            }
+            finally
+            {
+                ReleaseComReference(ref window);
+            }
+        }*/
+
         /// <summary>
         /// Закрыть все листы книги, за исключением первого
         /// </summary>
@@ -642,19 +656,37 @@ namespace Resto.Framework.UI.Common
             int sheetsCount = GetSheetsCount(workbook);
             for (int curSheetInd = sheetsCount; curSheetInd > 1; curSheetInd--)
             {
-                object sheet = null;
-                try
-                {
-                    sheet = GetSheet(workbook, curSheetInd);
-                    ReflectionHelper.CallMethod(sheet, "Delete");
-                }
-                finally
-                {
-                    ReleaseComReference(ref sheet);
-                }
+                CloseSheet(workbook, curSheetInd);
             }
         }
 
+        /// <summary>
+        /// Закрыть первый лист
+        /// </summary>
+        /// <param name="workbook">книга</param>
+        public static void CloseFirstSheet(object workbook)
+        {
+            CloseSheet(workbook, 1);
+        }
+
+        /// <summary>
+        /// Закрыть лист
+        /// </summary>
+        /// <param name="workbook">книга</param>
+        /// <param name="sheetIndex">индекс книги</param>
+        private static void CloseSheet(object workbook, int sheetIndex)
+        {
+            object sheet = null;
+            try
+            {
+                sheet = GetSheet(workbook, sheetIndex);
+                ReflectionHelper.CallMethod(sheet, "Delete");
+            }
+            finally
+            {
+                ReleaseComReference(ref sheet);
+            }            
+        }
 
         /// <summary>
         /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
@@ -791,6 +823,22 @@ namespace Resto.Framework.UI.Common
                     OfficeFileExt.ofExcelDocument);
         }
 
+        private static object PrepareEmptyWorkbook(object appObj)
+        {
+            object workbooks = null;
+            try
+            {
+                workbooks = GetWorkbooks(appObj);
+                object workbook = ReflectionHelper.CallMethod(workbooks, "Add");
+                CloseAllSheetsExcludeFirst(workbook);
+                return workbook;
+            }
+            finally
+            {
+                ReleaseComReference(ref workbooks);
+            }
+        }
+
         /// <summary>
         /// Открыть Html-отчеты с помощью Excel
         /// </summary>
@@ -805,6 +853,7 @@ namespace Resto.Framework.UI.Common
             CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
             ExcelHelper hlp = new ExcelHelper(false);
+            object emptyWorkbook = null;
             try
             {
                 // создаем объект приложения
@@ -813,7 +862,10 @@ namespace Resto.Framework.UI.Common
                 SetObjectVisible(excelObj, false);
                 SetScreenUpdating(excelObj, false);
                 SetUserControl(excelObj, false);
+                //SetObjectVisible(excelObj, true);
                 hlp.SetDisplayAlert(excelObj, false);
+
+                emptyWorkbook = PrepareEmptyWorkbook(excelObj);
 
                 List<string> generatedFiles = new List<string>();
                 // открываем каждый отчет в своей книге
@@ -826,6 +878,8 @@ namespace Resto.Framework.UI.Common
                 }
                 // сливаем все отчеты в одну книгу
                 MergeWorkbooks(excelObj);
+                // удаляем фиктивный лист
+                CloseFirstSheet(emptyWorkbook);
                 // настраиваем ориентацию страниц для печати
                 PerformAutoScale(excelObj);
                 // активируем первый лист
@@ -854,6 +908,7 @@ namespace Resto.Framework.UI.Common
             }
             finally
             {
+                ReleaseComReference(ref emptyWorkbook);
                 ReleaseComReference(ref excelObj);
                 hlp.Dispose();
                 Thread.CurrentThread.CurrentCulture = oldCulture;
