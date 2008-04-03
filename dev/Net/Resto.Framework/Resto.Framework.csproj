@@ -311,6 +311,10 @@
       <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
+      <DependentUpon>MSOfficeHelper.cs</DependentUpon>
+    </Compile>
+
     <Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>

@@ -66,7 +66,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 if (String.IsNullOrEmpty(value))
                 {
-                    exportFileName = Path.GetTempFileName() + "." + OfficeFileExt.ofExcelDocument;
+                    exportFileName = Path.GetTempPath() + Guid.NewGuid() + OfficeFileExt.ofExcelDocument;
                 }
                 else
                 {
