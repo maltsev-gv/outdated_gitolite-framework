@@ -30,7 +30,6 @@ namespace Resto.Framework.UI.Common
 
         private readonly PrintingSystem ps = new PrintingSystem();
         private PrintableComponentLink link;
-        private string _header = "";
         public event CreateAreaEventHandler Link_CreateDetailArea;
         public event CreateAreaEventHandler Link_CreateDetailFooterArea;
         public event CreateAreaEventHandler Link_CreateDetailHeaderArea;
@@ -168,11 +167,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        public string Header
-        {
-            get { return _header; }
-            set { _header = value; }
-        }
+        public string Header { get; set; }
 
         [DefaultValue(null)]
         [Browsable(false)]
@@ -247,13 +242,19 @@ namespace Resto.Framework.UI.Common
 
         private void PerformGridExport(GridView view, string exportFilePath)
         {
-            // .. вызываем механизм экпорта для гридов
+            string header = Header;
+            if (String.IsNullOrEmpty(header))
+            {
+                string tabId = TabManager.INSTANCE.GetCurrentTabId();
+                header = TabManager.INSTANCE.GetTabCaption(tabId);
+            }
             List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
+            // .. вызываем механизм экпорта для гридов
             ExcelExportHelper.ExportToExcel(
                 view,
                 view.GridControl.DataSource as IList,
                 exportFilePath,
-                Header,
+                header,
                 captionDetails,
                 ExportModes.Default,
                 true,
