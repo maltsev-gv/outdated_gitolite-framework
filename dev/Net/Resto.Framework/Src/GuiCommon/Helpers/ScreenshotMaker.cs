@@ -14,10 +14,10 @@ namespace Resto.Framework.UI.Common
     {
         #region "unmanaged api"
 
-        [DllImport("user32")]
+        [DllImport("user32.dll")]
         public static extern IntPtr GetWindowDC(IntPtr handle);
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern bool BitBlt(
             IntPtr hdcDest, // handle to destination DC
             int nXDest, // x-coord of destination upper-left corner
@@ -44,12 +44,12 @@ namespace Resto.Framework.UI.Common
             int nHeightSrc,
             int dwRop);
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern IntPtr CreateCompatibleDC(
             IntPtr hdc // handle to DC
             );
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern IntPtr CreateCompatibleBitmap(
             IntPtr hdc, // handle to DC
             int nWidth, // width of bitmap, in pixels
@@ -57,12 +57,12 @@ namespace Resto.Framework.UI.Common
             );
 
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern bool DeleteObject(
             IntPtr hObject // handle to graphic object
             );
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern bool DeleteDC(
             IntPtr hdc // handle to DC
             );
@@ -73,14 +73,14 @@ namespace Resto.Framework.UI.Common
         public const int SRCCOPY = 0x00CC0020; /* dest = source                            */
 
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern int GetDeviceCaps(
             IntPtr hdc, // handle to DC
             int nIndex // index of capability
             );
 
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern IntPtr CreateDC(
             string lpszDriver, // driver name
             string lpszDevice, // device name
@@ -89,7 +89,7 @@ namespace Resto.Framework.UI.Common
             );
 
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern IntPtr CreateDC(
             string lpszDriver, // driver name
             string lpszDevice, // device name
@@ -97,19 +97,19 @@ namespace Resto.Framework.UI.Common
             );
 
 
-        [DllImport("gdi32")]
+        [DllImport("gdi32.dll")]
         public static extern IntPtr SelectObject(
             IntPtr hdc, // handle to DC
             IntPtr hgdiobj // handle to object
             );
 
-        [DllImport("kernel32")]
+        [DllImport("kernel32.dll")]
         public static extern bool CloseHandle(IntPtr hFile);
 
-        [DllImport("kernel32")]
+        [DllImport("kernel32.dll")]
         public static extern int GetLastError();
 
-        [DllImport("user32")]
+        [DllImport("user32.dll")]
         public static extern int ReleaseDC(
             IntPtr hWnd, // handle to window
             IntPtr hDC // handle to DC

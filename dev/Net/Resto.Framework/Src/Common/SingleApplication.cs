@@ -24,10 +24,10 @@ namespace Resto.Framework.Common
 
         #region Таблица импорта Win32 API
 
-        [DllImport("user32.Dll")]
+        [DllImport("user32.dll")]
 		private static extern int EnumWindows(EnumWinCallBack callBackFunc, int lParam);
 
-		[DllImport("User32.Dll")]
+        [DllImport("user32.dll")]
 		private static extern void GetWindowText(int hWnd, StringBuilder str, int nMaxCount);
 
 		[DllImport("user32.dll",EntryPoint="SetForegroundWindow")]
