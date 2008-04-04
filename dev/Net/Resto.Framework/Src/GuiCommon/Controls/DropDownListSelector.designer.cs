@@ -61,7 +61,7 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
-        private DevExpress.XtraEditors.SimpleButton Button;
+        public DevExpress.XtraEditors.SimpleButton Button;
         private System.Windows.Forms.ContextMenuStrip Menu;
     }
 }
