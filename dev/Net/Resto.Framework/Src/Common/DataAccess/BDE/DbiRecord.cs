@@ -105,6 +105,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="fieldIndex">Индекс поля.</param>
         public void PutNull(int fieldIndex)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             UInt16 uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
@@ -122,6 +127,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Массив байтов.</param>
         public void PutBytes(int fieldIndex, byte[] value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             UInt16 uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
@@ -133,6 +143,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         public void PutString(int fieldIndex, Encoding encoding, string value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             value = value.Replace('Ё', 'Е');
             value = value.Replace('ё', 'е');
 
@@ -155,6 +170,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Значение.</param>
         public void PutString(int fieldIndex, string value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             UInt16 uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
@@ -172,6 +192,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Значение.</param>
         public void PutInt16(int fieldIndex, short value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             short val = value;
 
             UInt16 uiRet = Dbi.PutField(
@@ -191,6 +216,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Значение.</param>
         public void PutInt32(int fieldIndex, int value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             int val = value;
 
             UInt16 uiRet = Dbi.PutField(
@@ -210,6 +240,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Значение.</param>
         public void PutUInt16(int fieldIndex, ushort value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             ushort val = value;
 
             UInt16 uiRet = Dbi.PutField(
@@ -229,6 +264,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Значение.</param>
         public void PutUInt32(int fieldIndex, uint value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             uint val = value;
 
             UInt16 uiRet = Dbi.PutField(
@@ -248,6 +288,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Значение.</param>
         public void PutDouble(int fieldIndex, double value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             double val = value;
 
             UInt16 uiRet = Dbi.PutField(
@@ -257,6 +302,54 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 ref val);
 
             Dbi.CheckError(uiRet);
+        }
+
+        /// <summary>
+        /// Записать в поле значение типа <c>Date</c>.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
+        public void PutDate(int fieldIndex, DateTime value)
+        {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
+            int date;
+            UInt16 uiRet = Dbi.DateEncode(
+                (ushort)value.Month,
+                (ushort)value.Day,
+                (short)value.Year,
+                out date);
+
+            Dbi.CheckError(uiRet);
+
+            PutUInt32(fieldIndex, (UInt32)date);
+        }
+
+        /// <summary>
+        /// Записать в поле значение типа <c>Time</c>.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="value">Значение.</param>
+        public void PutTime(int fieldIndex, DateTime value)
+        {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
+            int time;
+            UInt16 uiRet = Dbi.TimeEncode(
+                (ushort)value.Hour,
+                (ushort)value.Minute,
+                (ushort)value.Millisecond,
+                out time);
+
+            Dbi.CheckError(uiRet);
+
+            PutUInt32(fieldIndex, (UInt32)time);
         }
 
         /// <summary>
@@ -274,6 +367,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <param name="value">Массив байтов.</param>
         public void PutBlob(int fieldIndex, byte[] value)
         {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
             try
             {
                 Debug.Assert(m_blobField == NO_FIELD);
