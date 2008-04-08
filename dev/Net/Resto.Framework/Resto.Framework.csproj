@@ -52,49 +52,29 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DevExpress.Data, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Data.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Utils, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Utils.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraBars, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraBars.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraEditors, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraEditors.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraGrid, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraGrid.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraLayout, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraLayout.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraNavBar, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraPivotGrid, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraPivotGrid.Core, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraPrinting, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraTreeList, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraTreeList.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPrinting.v7.2, Version=7.2.3.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -334,6 +314,7 @@
     <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
       <DependentUpon>MSOfficeHelper.cs</DependentUpon>
     </Compile>
+
     <Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
