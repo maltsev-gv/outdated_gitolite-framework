@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Printing;
+using System.Globalization;
 using System.IO;
+using System.Threading;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
@@ -277,9 +279,12 @@ namespace Resto.Framework.UI.Common
                 object excelObj = null;
                 object workbook = null;
                 object sheet = null;
+                CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
                 try
                 {
                     excelObj = hlp.OpenFile(exportFilePath, false, false);
+                    Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
+
                     workbook = ExcelHelper.GetFirstWorkbook(excelObj);
                     sheet = ExcelHelper.GetSheet(workbook, 1);
                     // .. пытаемся применить автовыравнивание
@@ -296,6 +301,7 @@ namespace Resto.Framework.UI.Common
                     OfficeHelper.ReleaseComReference(ref workbook);
                     OfficeHelper.ReleaseComReference(ref excelObj);
                     hlp.Dispose();
+                    Thread.CurrentThread.CurrentCulture = oldCulture;
                 }
                 
             }
