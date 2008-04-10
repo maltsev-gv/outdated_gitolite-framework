@@ -63,7 +63,6 @@ namespace Resto.Framework.UI.Common
             this.gridFrom.ColumnsRemovingAvaible = true;
             this.gridFrom.EmbeddedNavigator.Name = "";
             this.gridFrom.EmptyGridLabel = "Список пуст";
-            this.gridFrom.IdColumns = null;
             this.gridFrom.Location = new System.Drawing.Point(3, 3);
             this.gridFrom.MainView = this.gvFirst;
             this.gridFrom.Name = "gridFrom";
@@ -145,7 +144,6 @@ namespace Resto.Framework.UI.Common
             this.gridTo.ColumnsRemovingAvaible = true;
             this.gridTo.EmbeddedNavigator.Name = "";
             this.gridTo.EmptyGridLabel = "Список пуст";
-            this.gridTo.IdColumns = null;
             this.gridTo.Location = new System.Drawing.Point(296, 3);
             this.gridTo.MainView = this.gvSecond;
             this.gridTo.Name = "gridTo";

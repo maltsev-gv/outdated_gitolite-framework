@@ -1,4 +1,8 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using DevExpress.Data;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 
 namespace Resto.Framework.UI.Common
@@ -6,13 +10,77 @@ namespace Resto.Framework.UI.Common
     [DesignTimeVisible(false), ToolboxItem(false)]
     public class RestoGridView : GridView
     {
+        private readonly GridStateSaver stateSaver = new GridStateSaver();
+
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public GetActualObjectDelegate OnGetActualObject
+        {
+            get { return stateSaver.OnGetActualObject; }
+            set { stateSaver.OnGetActualObject = value; }
+        }
+
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public GridColumn[] IdColumns { get; set; }
+
+        public RestoGridView()
+        {
+            EndSorting += RestoGridView_EndSorting;
+            EndGrouping +=RestoGridView_EndGrouping;
+            StartGrouping += RestoGridView_StartGrouping;
+        }
+
+        /// <summary>
+        /// Добавляет сортировку по идентификацонным колонкам
+        /// </summary>
+        private void AdditionalSort()
+        {
+            if (IdColumns == null)
+                return;
+
+            if (IdColumns.Length > 0)
+            {
+                foreach (GridColumn idColumn in IdColumns)
+                {
+                    if (!SortedColumns.Contains(idColumn))
+                    {
+                        SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
+                    }
+                }
+            }
+        }
+
+        public void SetIdColumns(List<GridColumn> list)
+        {
+            IdColumns = list.ToArray();
+            AdditionalSort();
+        }
+
+        void RestoGridView_StartGrouping(object sender, EventArgs e)
+        {
+            //BeginDataUpdate();
+        }
+
+        void RestoGridView_EndGrouping(object sender, EventArgs e)
+        {
+            //EndDataUpdate();
+        }
+
+        void RestoGridView_EndSorting(object sender, EventArgs e)
+        {
+            // Если указана дополнительная сортировка - применяем
+            if (IdColumns != null)
+            {
+                AdditionalSort();
+            }
+        }
+
         public override void BeginDataUpdate()
         {
             base.BeginDataUpdate();
             var grid = GridControl as RestoGrid;
             if (grid != null)
             {
-                grid.BeforeUpdate();
+                stateSaver.SaveState(this);
             }
         }
 
@@ -24,7 +92,8 @@ namespace Resto.Framework.UI.Common
                 var grid = GridControl as RestoGrid;
                 if (grid != null)
                 {
-                    grid.AfterUpdate();
+                    AdditionalSort();
+                    stateSaver.RestoreState(this);
                 }
             }
         }

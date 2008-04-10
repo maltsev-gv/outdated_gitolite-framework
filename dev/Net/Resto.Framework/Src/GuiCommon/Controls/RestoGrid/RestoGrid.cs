@@ -46,7 +46,6 @@ namespace Resto.Framework.UI.Common
         private readonly CustomDrawEventHandler drawEmptyGrid;
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
-        private readonly GridStateSaver stateSaver = new GridStateSaver();
         private List<GridColumn> changableColumns = null;
 
         private FieldChooser chooser = null;
@@ -54,8 +53,7 @@ namespace Resto.Framework.UI.Common
         private bool columnsRemovingAvaible = true;
         private ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "Список пуст";
-
-        private GridColumn[] idColumns;
+        
         private bool isCompletionClicked = false;
         private DefaultLayoutCallback layoutCallBack = null;
         private BaseLayoutSaveHelper layoutHelper = null;
@@ -161,14 +159,6 @@ namespace Resto.Framework.UI.Common
             get { return emptyGridLabel; }
             set { emptyGridLabel = value; }
         }
-
-        [Browsable(false)]
-        public GridColumn[] IdColumns
-        {
-            get { return idColumns; }
-            set { idColumns = value; }
-        }
-
         [Browsable(false)]
         public FieldChooser Chooser
         {
@@ -209,14 +199,6 @@ namespace Resto.Framework.UI.Common
         {
             get { return contextMenuItems; }
         }
-
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public GetActualObjectDelegate OnGetActualObject
-        {
-            get { return stateSaver.OnGetActualObject; }
-            set { stateSaver.OnGetActualObject = value; }
-        }
-
         #endregion Properties
 
         #region Events
@@ -248,18 +230,7 @@ namespace Resto.Framework.UI.Common
             RefreshView();
         }
 
-        internal void BeforeUpdate()
-        {
-            stateSaver.SaveState(MainView as RestoGridView);
-        }
-
-        internal void AfterUpdate()
-        {
-            AdditionalSort(); // ???
-            stateSaver.RestoreState(MainView as GridView);
-        }
-
-        public void SetGroupPanelText(string text, RestoGridView view)
+        public void SetGroupPanelText(string text, GridView view)
         {
             CheckInitilization();
 
@@ -308,7 +279,7 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (object o in ViewCollection)
                 {
-                    RestoGridView view = o as RestoGridView;
+                    var view = o as GridView;
 
                     if (view == null) continue;
 
@@ -369,7 +340,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                foreach (RestoGridView view in ViewCollection)
+                foreach (GridView view in ViewCollection)
                 {
                     view.Appearance.Empty.BackColor = Color.White;
                     view.CustomDrawEmptyForeground -= drawEmptyGrid;
@@ -391,12 +362,9 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void UpdateView(RestoGridView gridView)
+        private void UpdateView(GridView gridView)
         {
             gridView.DragObjectOver += gridView_DragObjectOver;
-            gridView.StartGrouping += gridView_StartGrouping;
-            gridView.EndGrouping += gridView_EndGrouping;
-            gridView.EndSorting += gridView_EndSorting;
         }
 
         private static void CheckInitilization()
@@ -442,7 +410,7 @@ namespace Resto.Framework.UI.Common
         {
             foreach (object o in ViewCollection)
             {
-                RestoGridView view = o as RestoGridView;
+                GridView view = o as GridView;
                 if (view == null) continue;
 
                 view.ShownEditor += view_ShownEditor;
@@ -512,7 +480,7 @@ namespace Resto.Framework.UI.Common
                 emptyGridLabel,
                 EMPTY_GRID_FONT);
 
-            int x = (int)(((RestoGridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
 
             e.Graphics.DrawString(
                 emptyGridLabel,
@@ -524,7 +492,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
         {
-            RestoGridView view = MainView as RestoGridView;
+            GridView view = MainView as GridView;
             if (view == null) return;
 
             if (e.Control && (e.KeyCode == Keys.Insert || e.KeyCode == Keys.C) &&
@@ -617,11 +585,11 @@ namespace Resto.Framework.UI.Common
         {
             if (e.Action == CollectionChangeAction.Add)
             {
-                RestoGridView gridView;
+                GridView gridView;
 
-                if (e.Element is RestoGridView)
+                if (e.Element is GridView)
                 {
-                    gridView = e.Element as RestoGridView;
+                    gridView = e.Element as GridView;
                 }
                 else
                 {
@@ -634,7 +602,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_ViewRegistered(object sender, ViewOperationEventArgs e)
         {
-            RestoGridView gridView = e.View as RestoGridView;
+            GridView gridView = e.View as GridView;
             if (gridView == null)
             {
                 return;
@@ -643,24 +611,7 @@ namespace Resto.Framework.UI.Common
             UpdateView(gridView);
         }
 
-        private void gridView_EndSorting(object sender, EventArgs e)
-        {
-            // Если указана дополнительная сортировка - применяем
-            if (IdColumns != null)
-            {
-                AdditionalSort();
-            }
-        }
-
-        private void gridView_EndGrouping(object sender, EventArgs e)
-        {
-            AfterUpdate();
-        }
-
-        private void gridView_StartGrouping(object sender, EventArgs e)
-        {
-            BeforeUpdate();
-        }
+        
 
         private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
         {
@@ -677,7 +628,7 @@ namespace Resto.Framework.UI.Common
 
         private void view_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
-            RestoGridView view = MainView as RestoGridView;
+            GridView view = MainView as GridView;
             if (view == null) return;
 
             if (view.IsRowSelected(e.RowHandle))
@@ -719,7 +670,7 @@ namespace Resto.Framework.UI.Common
         private void view_MouseDown(object sender, MouseEventArgs e)
         {
             menu.Items.Clear();
-            RestoGridView view = MainView as RestoGridView;
+            GridView view = MainView as GridView;
             if (e.Button == System.Windows.Forms.MouseButtons.Right && showContextMenu && view != null
                 && (showDeleteMenuItem || showEditMenuItem
                     || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
@@ -779,7 +730,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void view_DoubleClick(object sender, EventArgs e)
         {
-            RestoGridView view = MainView as RestoGridView;
+            GridView view = MainView as GridView;
             if (view == null)
                 return;
             GridHitInfo info = view.CalcHitInfo(Cursor.Position);
@@ -800,9 +751,9 @@ namespace Resto.Framework.UI.Common
         private void view_HiddenEditor(object sender, EventArgs e)
         {
             CheckInitilization();
-            if (sender is RestoGridView)
+            if (sender is GridView)
             {
-                RestoGridView view = sender as RestoGridView;
+                GridView view = sender as GridView;
                 if (view.ActiveEditor is IRestoCompletion)
                 {
                     view.ActiveEditor.MouseDown -= CompletionClicked;
@@ -816,7 +767,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
             if (sender is RestoGridView)
             {
-                RestoGridView view = sender as RestoGridView;
+                GridView view = sender as GridView;
                 if (view.ActiveEditor is IRestoCompletion)
                 {
                     view.ActiveEditor.MouseDown += CompletionClicked;
@@ -853,34 +804,6 @@ namespace Resto.Framework.UI.Common
         #endregion Event Handlers
 
         /// <summary>
-        /// Добавляет сортировку по идентификацонным колонкам
-        /// </summary>
-        private void AdditionalSort()
-        {
-            CheckInitilization();
-
-            if (idColumns == null)
-                return;
-
-            if (MainView is RestoGridView && idColumns.Length > 0)
-            {
-                foreach (GridColumn idColumn in idColumns)
-                {
-                    if (!((RestoGridView)MainView).SortedColumns.Contains(idColumn))
-                    {
-                        ((RestoGridView)MainView).SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
-                    }
-                }
-            }
-        }
-
-        public void SetIdColumns(List<GridColumn> list)
-        {
-            idColumns = list.ToArray();
-            AdditionalSort();
-        }
-
-        /// <summary>
         /// Метод, проверяющий, что все значения в колонке == 0
         /// Нечисловые данные игнорируются
         /// </summary>
@@ -888,7 +811,7 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         public bool IsAllCellsEqZero(GridColumn column)
         {
-            RestoGridView view = MainView as RestoGridView;
+            var view = MainView as GridView;
             if (view != null)
             {
                 for (int i = 0; i < view.DataRowCount; i++)
@@ -900,8 +823,9 @@ namespace Resto.Framework.UI.Common
                             return false;
                     }
                 }
+                return true;
             }
-            return true;
+            return false;
         }
 
         /// <summary>
@@ -912,7 +836,7 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         public int GetFirstZeroRow(GridColumn column, GridColumn notNullColumn)
         {
-            RestoGridView view = MainView as RestoGridView;
+            var view = MainView as GridView;
             if (view != null)
             {
                 for (int i = 0; i < view.DataRowCount; i++)
