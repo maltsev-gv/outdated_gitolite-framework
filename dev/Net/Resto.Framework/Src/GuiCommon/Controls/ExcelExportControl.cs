@@ -333,7 +333,7 @@ namespace Resto.Framework.UI.Common
             string path = GetExportFileName();
 
             // *** пока старые свойства присутсвуют - их нужно учитывать
-            #warning Убрать после удаления obsolete свойств
+            // Убрать после удаления obsolete свойств!
             CheckObsoleteDataSources();
 
             // пытаемся преобразовать компонент с данными для экспорта к типу GridView
