@@ -188,6 +188,8 @@ namespace Resto.Framework.UI.Common
             state.HScrollPosition = view.LeftCoord;
             // сохраняем индекс активной колонки
             state.SelectedColumnIndex = view.FocusedColumn == null ? -1 : view.FocusedColumn.VisibleIndex;
+
+            state.DataSource = datasource;
         }
 
         /// <summary>
@@ -267,8 +269,13 @@ namespace Resto.Framework.UI.Common
             // для первоначальной инициализации устанавливаем верхнюю видимую строку
             view.TopRowIndex = state.TopRowVisibleIndex;
 
+            object newOobject;
+            //если в процессе обновления добавилась ровно одна строка
+            if (GetDataSourcesDifferenceDif(view.DataSource as IList, state.DataSource, out newOobject) == 1
+                && ActivateDataSourceObjectRow(view, view.DataSource as IList, newOobject))
+            {}
             // была выделена строка-группировка
-            if (state.SelectedRowHandle < 0)
+            else if (state.SelectedRowHandle < 0)
             {
                 // если она сохранилась - делаем ее активной
                 if (view.IsValidRowHandle(state.SelectedRowHandle))
@@ -292,6 +299,36 @@ namespace Resto.Framework.UI.Common
             if ((state.SelectedColumnIndex >= 0) && (state.SelectedColumnIndex < view.Columns.Count))
                 view.FocusedColumn = view.Columns[state.SelectedColumnIndex];
         }
+
+        /// <summary>
+        /// Находит количество различающихся обьктов в старом и новом источниках данных
+        /// </summary>
+        /// <param name="newDataSource">новый источник данных</param>
+        /// <param name="oldDataSource">старый источник данных</param>
+        /// <param name="newObject">новый добавленый обьект</param>
+        /// <returns>количество различающихся значений</returns>
+        private static int GetDataSourcesDifferenceDif(IList newDataSource, IList oldDataSource, out object newObject)
+        {
+            newObject = null;
+            int dif = 0;
+            if (oldDataSource != null && newDataSource != null)
+            {
+                foreach (object obj in newDataSource)
+                {
+                    if (!oldDataSource.Contains(obj))
+                    {
+                        dif++;
+                        newObject = obj;
+                    }
+                }
+                if (newDataSource.Count - oldDataSource.Count != dif)
+                {
+                    dif = int.MaxValue;
+                }
+            }
+            return dif;
+        }
+
         #endregion
 
         #region Общие методы сохранения\восстановления

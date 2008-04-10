@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 
 namespace Resto.Framework.UI.Common
@@ -7,75 +8,40 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     internal sealed class GridState
     {
-        private int selectedRowHandle;
         /// <summary>
         /// Хэндл активной строки
         /// </summary>
-        public int SelectedRowHandle
-        {
-            get { return selectedRowHandle; }
-            set { selectedRowHandle = value; }
-        }
+        public int SelectedRowHandle { get; set; }
 
-        private int topRowVisibleIndex;
         /// <summary>
         /// Индекс верхней видимой строки
         /// </summary>
-        public int TopRowVisibleIndex
-        {
-            get { return topRowVisibleIndex; }
-            set { topRowVisibleIndex = value; }
-        }
+        public int TopRowVisibleIndex { get; set; }
 
-        private int hScrollPosition;
         /// <summary>
         /// Позиция скроллера по X
         /// </summary>
-        public int HScrollPosition
-        {
-            get { return hScrollPosition; }
-            set { hScrollPosition = value; }
-        }
+        public int HScrollPosition { get; set; }
 
-        private int selectedColumnIndex;
         /// <summary>
         /// Индекс активной колонки 
         /// </summary>
-        public int SelectedColumnIndex
-        {
-            get { return selectedColumnIndex; }
-            set { selectedColumnIndex = value; }
-        }
-        
-        private object currentObject;
+        public int SelectedColumnIndex { get; set; }
+
         /// <summary>
         /// Активный объект источника данных
         /// </summary>
-        public object CurrentObject
-        {
-            get { return currentObject; }
-            set { currentObject = value; }
-        }
+        public object CurrentObject { get; set; }
 
-        private object prevObject;
         /// <summary>
         /// Предыдущий объект источника данных
         /// </summary>
-        public object PrevObject
-        {
-            get { return prevObject; }
-            set { prevObject = value; }
-        }
+        public object PrevObject { get; set; }
 
-        private object nextObject;
         /// <summary>
         /// Следующий объект источника данных
         /// </summary>
-        public object NextObject
-        {
-            get { return nextObject; }
-            set { nextObject = value; }
-        }
+        public object NextObject { get; set; }
 
         /*private Dictionary<GridColumn, int> groupedColumns = new Dictionary<GridColumn, int>();
         public Dictionary<GridColumn, int> GroupedColumns
@@ -92,6 +58,23 @@ namespace Resto.Framework.UI.Common
             get { return expandedGroupedRowsHandles; }
         }
 
+        private IList dataSource;
+
+        /// <summary>
+        /// Обьект источник данных
+        /// </summary>
+        public IList DataSource
+        {
+            get { return dataSource; }
+            set
+            {
+                dataSource = new ArrayList();
+                foreach (var o in value)
+                {
+                    dataSource.Add(o);
+                }
+            }
+        }
     }
 
 }
