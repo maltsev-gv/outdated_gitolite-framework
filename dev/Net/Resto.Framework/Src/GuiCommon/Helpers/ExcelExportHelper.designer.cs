@@ -16,7 +16,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private void InitializeComponent()
         {
             this.gridExportDummy = new DevExpress.XtraGrid.GridControl();
-            this.gridExportDummyView = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gridExportDummyView = new Resto.Framework.UI.Common.RestoGridView();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummyView)).BeginInit();
             this.SuspendLayout();
@@ -60,7 +60,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         #endregion
 
-        private DevExpress.XtraGrid.Views.Grid.GridView gridExportDummyView;
+        private Resto.Framework.UI.Common.RestoGridView gridExportDummyView;
         internal DevExpress.XtraGrid.GridControl gridExportDummy;
     }
 }

@@ -31,11 +31,11 @@ namespace Resto.Framework.UI.Common
         private void InitializeComponent()
         {
             this.gridFrom = new Resto.Framework.UI.Common.RestoGrid();
-            this.gvFirst = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gvFirst = new Resto.Framework.UI.Common.RestoGridView();
             this.sbRemove = new DevExpress.XtraEditors.SimpleButton();
             this.sbAdd = new DevExpress.XtraEditors.SimpleButton();
             this.gridTo = new Resto.Framework.UI.Common.RestoGrid();
-            this.gvSecond = new DevExpress.XtraGrid.Views.Grid.GridView();
+            this.gvSecond = new Resto.Framework.UI.Common.RestoGridView();
             this.teFilterFrom = new Resto.Framework.UI.Common.RestoTextEdit();
             this.sbFilterFromClear = new DevExpress.XtraEditors.SimpleButton();
             this.sbFilterToClear = new DevExpress.XtraEditors.SimpleButton();
@@ -375,11 +375,11 @@ namespace Resto.Framework.UI.Common
         #endregion
 
         private RestoGrid gridFrom;
-        private DevExpress.XtraGrid.Views.Grid.GridView gvFirst;
+        private Resto.Framework.UI.Common.RestoGridView gvFirst;
         private DevExpress.XtraEditors.SimpleButton sbRemove;
         private DevExpress.XtraEditors.SimpleButton sbAdd;
         private RestoGrid gridTo;
-        private DevExpress.XtraGrid.Views.Grid.GridView gvSecond;
+        private Resto.Framework.UI.Common.RestoGridView gvSecond;
         private RestoTextEdit teFilterFrom;
         private DevExpress.XtraEditors.SimpleButton sbFilterFromClear;
         private DevExpress.XtraEditors.SimpleButton sbFilterToClear;

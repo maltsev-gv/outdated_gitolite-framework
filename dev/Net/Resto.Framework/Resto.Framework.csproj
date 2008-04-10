@@ -170,6 +170,10 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridInfoRegistrator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\DataType.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditAmountParser.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditBaseParser.cs" />
@@ -225,17 +229,17 @@
     <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.designer.cs">
       <DependentUpon>ExcelExportControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\FieldChooser.cs">
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.cs">
       <SubType>UserControl</SubType>
       <DependentUpon>RestoGrid.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\FieldChooser.designer.cs">
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.designer.cs">
       <DependentUpon>FieldChooser.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\GridState.cs">
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridState.cs">
       <DependentUpon>RestoGrid.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\GridStateSaver.cs">
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridStateSaver.cs">
       <DependentUpon>RestoGrid.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\IEntityEditForm.cs" />
@@ -246,7 +250,7 @@
     <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.designer.cs">
       <DependentUpon>RestoDoubleList.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid.cs">
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEdit.cs">
@@ -314,7 +318,6 @@
     <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
       <DependentUpon>MSOfficeHelper.cs</DependentUpon>
     </Compile>
-
     <Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
@@ -347,7 +350,7 @@
       <DependentUpon>ExcelExportControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\FieldChooser.resx">
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.resx">
       <DependentUpon>FieldChooser.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -359,7 +362,7 @@
       <DependentUpon>RestoDoubleList.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid.resx">
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.resx">
       <DependentUpon>RestoGrid.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
