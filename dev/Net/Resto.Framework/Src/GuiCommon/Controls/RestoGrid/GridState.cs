@@ -69,6 +69,10 @@ namespace Resto.Framework.UI.Common
             set
             {
                 dataSource = new ArrayList();
+                if (value == null)
+                {
+                    return;
+                }
                 foreach (var o in value)
                 {
                     dataSource.Add(o);
