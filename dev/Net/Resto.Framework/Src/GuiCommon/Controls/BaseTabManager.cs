@@ -13,6 +13,8 @@ namespace Resto.Framework.UI.Common
     {
         public event VisibilityUpdated VisibilityUpdatedEvent;
 
+        public static List<ContextMenuStrip> AttachedMenus = new List<ContextMenuStrip>();
+
         #region Fields
         private readonly XtraTabControl tabControl;
         private readonly ContextMenuStrip contextMenu;
@@ -37,6 +39,7 @@ namespace Resto.Framework.UI.Common
             this.tabControl.MouseDown += tabControl_MouseDown;
 
             contextMenu = new ContextMenuStrip();
+            BaseTabManager.AttachedMenus.Add(contextMenu);
             MainFormInstance.MainForm.Deactivate += MainForm_Deactivate;
             contextMenu.ShowCheckMargin = false;
             contextMenu.ShowImageMargin = false;
