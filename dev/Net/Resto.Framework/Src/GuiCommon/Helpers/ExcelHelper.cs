@@ -19,6 +19,8 @@ namespace Resto.Framework.UI.Common
         private static bool excelInstalled;
         private static bool excelInstalledChecked;
 
+        private const int SHEET_NAME_LENGTH = 28;
+
         /// <summary>
         /// Инсталлирован ли Excel?
         /// </summary>
@@ -796,6 +798,9 @@ namespace Resto.Framework.UI.Common
                 CloseAllSheetsExcludeFirst(workbook);
                 firstSheet = GetSheet(workbook, 1);
                 // переименовываем первый лист
+                if (fileCaption.Length > SHEET_NAME_LENGTH)
+                    fileCaption = fileCaption.Substring(0, SHEET_NAME_LENGTH) + "...";
+                //string cuttedCaption = fileCaption.Substring(0, Math.Min(fileCaption.Length, SHEET_NAME_LENGTH));
                 ReflectionHelper.SetProperty(firstSheet, "Name", fileCaption);
                 // если нужно - вызываем дополнительный обработчик
                 if (additionalSheetProcesssing != null)
@@ -902,7 +907,7 @@ namespace Resto.Framework.UI.Common
                 SetScreenUpdating(excelObj, true);
                 SetObjectVisible(excelObj, true);
             }
-            catch
+            catch(Exception ex)
             {
                 hlp.CloseOfficeObj(ref excelObj);
             }
