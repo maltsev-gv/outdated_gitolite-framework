@@ -100,6 +100,11 @@ namespace Resto.Framework.UI.Common
         void button_Click(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
+            ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все");
+            itemCloseAll.Click += new EventHandler(itemCloseAll_Click);
+            ToolStripSeparator separator = new ToolStripSeparator();
+            contextMenu.Items.Add(itemCloseAll);
+            contextMenu.Items.Add(separator);
             foreach (KeyValuePair<string, RestoTabPage> pair in tabMap)
             {
                 ToolStripMenuItem item = new ToolStripMenuItem(pair.Value.Text);
@@ -111,6 +116,13 @@ namespace Resto.Framework.UI.Common
             if (btn == null)
                 return;
             contextMenu.Show(button, 0, button.Top + button.Height);
+        }
+
+        void itemCloseAll_Click(object sender, EventArgs e)
+        {
+            List<string> keys = new List<string>(tabMap.Keys);
+            foreach (string tabPagesId in keys)                
+                DeleteTab(tabPagesId);
         }
 
         void item_Click(object sender, EventArgs e)
