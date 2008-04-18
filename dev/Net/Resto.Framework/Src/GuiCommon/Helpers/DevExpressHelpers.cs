@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
-
+using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
@@ -15,7 +15,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Идентификатор неправильной (несуществующей) строки xtraGrid
         /// </summary>
-        public const int BAD_ROW_INDEX = -999999;
+        public const int BAD_ROW_INDEX = DataController.InvalidRow;
 
         /// <summary>
         /// Получить первую строку данных в группе
