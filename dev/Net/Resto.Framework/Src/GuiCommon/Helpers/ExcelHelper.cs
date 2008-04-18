@@ -907,7 +907,7 @@ namespace Resto.Framework.UI.Common
                 SetScreenUpdating(excelObj, true);
                 SetObjectVisible(excelObj, true);
             }
-            catch(Exception ex)
+            catch
             {
                 hlp.CloseOfficeObj(ref excelObj);
             }
