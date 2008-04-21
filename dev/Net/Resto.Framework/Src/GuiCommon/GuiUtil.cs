@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 
@@ -106,6 +107,8 @@ namespace Resto.Framework.Common
                         form.Close();
                     }
                 };
+            form.FormBorderStyle = FormBorderStyle.FixedSingle;
+            form.StartPosition = FormStartPosition.CenterParent;
             return
                 form.ShowMessageBoxDialog(
                     new XtraMessageBoxArgs(null, owner, text, caption, buttons, icon, defaultButton));
