@@ -244,6 +244,101 @@ namespace Resto.Framework.Data
                 return mainEntity;
             }
         }
+
+        protected bool ProcessUpdateInternal(ParsedEntitiesUpdate update)
+        {
+            if (update.Revision < entitiesUpdateRevision)
+            {
+                LOG.Info("Obsolete server update revision " + update.Revision + ". Local timestamp: " + entitiesUpdateRevision);
+                return false;
+            }
+
+            if (serverInstanceId == null)
+            {
+                serverInstanceId = update.ServerInstanceId;
+            }
+
+            Dictionary<PersistedEntity, EntityEventType> entityEvents;
+
+            try
+            {
+                entityEvents = new Dictionary<PersistedEntity, EntityEventType>();
+                Set<Guid> existingIds = new Set<Guid>();
+
+                int updateCounter = 0;
+                int createCounter = 0;
+                int deleteCounter = 0;
+
+                foreach (ParsedEntitiesUpdateItem item in update.Items)
+                {
+                    existingIds.Add(item.Entity.Id);
+                    if (Contains(item.Entity.Id))
+                    {
+                        PersistedEntity oldValue = Get(item.Entity.Id);
+                        XMLConverter.ShallowCopy(item.Entity, oldValue);
+                        if (item.Deleted)
+                        {
+                            Remove(oldValue);
+                            entityEvents[oldValue] = EntityEventType.REMOVED;
+                            deleteCounter++;
+                        }
+                        else
+                        {
+                            entityEvents[oldValue] = EntityEventType.UPDATED;
+                            updateCounter++;
+                        }
+                    }
+                    else if (!item.Deleted)
+                    {
+                        Add(item.Entity);
+                        entityEvents[item.Entity] = EntityEventType.CREATED;
+                        createCounter++;
+                    }
+                }
+
+                if (update.FullUpdate)
+                {
+                    Set<Guid> containedIds = new Set<Guid>(entities.Keys);
+                    foreach (Guid id in containedIds.Difference(existingIds))
+                    {
+                        PersistedEntity entity = Get(id);
+                        Remove(entity);
+                        entityEvents[entity] = EntityEventType.REMOVED;
+                        deleteCounter++;
+                    }
+                }
+
+                entitiesUpdateRevision = update.Revision;
+
+                LOG.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Timestamp: " + entitiesUpdateRevision);
+
+            }
+            catch (Exception e)
+            {
+                LOG.Warn("Cannot load update from server", e);
+
+                return false;
+            }
+
+            LOG.Info("Processing listeners");
+
+            foreach (PersistedEntity entity in entityEvents.Keys)
+            {
+                EntityEventType eventType = entityEvents[entity];
+
+                for (Type entityType = entity.GetType(); entityType != null && !entityType.Equals(typeof(object)); entityType = entityType.BaseType)
+                {
+                    //Application.DoEvents();
+                    if (listenersByType.ContainsKey(entityType))
+                    {
+                        CallEntityListeners(listenersByType[entityType], entity, eventType);
+                    }
+                }
+            }
+
+            return true;
+        }
+
         #endregion
 
         #region Listeners
