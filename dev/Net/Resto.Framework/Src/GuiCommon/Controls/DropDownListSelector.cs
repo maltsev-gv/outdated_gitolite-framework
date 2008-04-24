@@ -32,6 +32,8 @@ namespace Resto.Framework.UI.Common
         private string caption = "";
         private string visibleCaption = "";
 
+        public bool NeedCheckAll { get; set; }
+
         /// <summary> 
         /// Required designer variable.
         /// </summary>
