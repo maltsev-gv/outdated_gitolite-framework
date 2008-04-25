@@ -23,27 +23,22 @@ namespace Resto.Framework.Xml
             {
                 return persistedEntities[id];
             }
-            else
-            {
-                CompoundConverter converter = (CompoundConverter)XMLConverter.GetConverter(type);
-                PersistedEntity entity = (PersistedEntity)converter.ConstructObject();
-                CompoundConverter.idField.SetValue(entity, id);
-                persistedEntities[id] = entity;
-                uninitializedEntities[id] = entity;
-                return entity;
-            }
+
+            CompoundConverter converter = (CompoundConverter)XMLConverter.GetConverter(type);
+            PersistedEntity entity = (PersistedEntity)converter.ConstructObject();
+            CompoundConverter.idField.SetValue(entity, id);
+            persistedEntities[id] = entity;
+            uninitializedEntities[id] = entity;
+            return entity;
         }
 
         public override PersistedEntity GetPersistedEntity(Guid id, Type type)
         {
-            if (em.Contains(id))
+            if ((em != null) && (em.Contains(id)))
             {
                 return em.Get(id);
             }
-            else
-            {
-                return CreatePersistedEntity(id, type);
-            }
+            return CreatePersistedEntity(id, type);
         }
 
         public override void OnDeserialized(PersistedEntity entity)

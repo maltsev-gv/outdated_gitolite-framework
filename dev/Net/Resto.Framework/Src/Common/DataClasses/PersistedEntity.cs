@@ -51,11 +51,13 @@ namespace Resto.Framework.Data
         public DateTime Created
         {
             get { return created; }
+            protected set { created = value; }
         }
 
         public DateTime Modified
         {
             get { return modified; }
+            protected set { modified = value; }
         }
     }
 
