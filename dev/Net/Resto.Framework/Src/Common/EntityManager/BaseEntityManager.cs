@@ -14,6 +14,11 @@ namespace Resto.Framework.Data
             get { return logWrapper.Log; }
         }
 
+        public virtual string CacheFilePath
+        {
+            get { return ""; }
+        }
+
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
         protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
