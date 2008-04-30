@@ -100,7 +100,7 @@ namespace Resto.Framework.UI.Common
         void button_Click(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
-            ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все");
+            ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все, кроме текущей");
             itemCloseAll.Click += new EventHandler(itemCloseAll_Click);
             ToolStripSeparator separator = new ToolStripSeparator();
             contextMenu.Items.Add(itemCloseAll);
@@ -120,9 +120,21 @@ namespace Resto.Framework.UI.Common
 
         void itemCloseAll_Click(object sender, EventArgs e)
         {
+            if (tabControl.SelectedTabPage == null)
+                return;
+            RestoTabPage curTab = (RestoTabPage)tabControl.SelectedTabPage;
+            string curId = "";
+            foreach (KeyValuePair<string, RestoTabPage> tabs in tabMap)
+                if (tabs.Value.Equals(curTab))
+                {
+                    curId = tabs.Key;
+                    break;
+                }
+
             List<string> keys = new List<string>(tabMap.Keys);
-            foreach (string tabPagesId in keys)                
-                DeleteTab(tabPagesId);
+            foreach (string tabPagesId in keys)
+                if (!tabPagesId.Equals(curId))
+                    DeleteTab(tabPagesId);
         }
 
         void item_Click(object sender, EventArgs e)
@@ -376,7 +388,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="page"></param>
         public void AddOrSelectPage(BaseTabPage page)
         {
-            string id = page.GetTabPageId();
+            string id = page.GetTabPageId();            
 
             if (id != null && tabMap.ContainsKey(id))
             {
