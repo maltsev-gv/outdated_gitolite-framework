@@ -168,6 +168,7 @@
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
+    <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridInfoRegistrator.cs" />

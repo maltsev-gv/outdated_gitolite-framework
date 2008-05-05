@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Text;
@@ -34,7 +35,7 @@ namespace Resto.Framework.Xml
             converters[typeof(decimal)] = new DecimalConverter();
             converters[typeof(double)] = new DoubleConverter();
             converters[typeof(string)] = new StringConverter();
-
+            converters[typeof(Color)] = new RMSColorConverter();
             converters[typeof(DateTime)] = new DateConverter();
             converters[typeof(Guid)] = new GuidConverter();
         }
