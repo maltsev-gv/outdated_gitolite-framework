@@ -47,21 +47,24 @@ namespace Resto.Framework.Xml
             {
                 FieldInfo[] baseFields = baseType.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                 foreach (FieldInfo field in baseFields)
-                {
+                {                    
                     if (field.GetCustomAttributes(typeof(Transient), false).Length == 0)
                     {
                         if (!field.IsStatic)
                         {
-                            fields.Add(field);
-                            if (field.GetCustomAttributes(typeof(HasDefaultValue), true).Length > 0)
+                            if (!field.FieldType.IsSubclassOf(typeof(Delegate)))
                             {
-                                helper.AddOptionalElement(field.Name);
+                                fields.Add(field);
+                                if (field.GetCustomAttributes(typeof(HasDefaultValue), true).Length > 0)
+                                {
+                                    helper.AddOptionalElement(field.Name);
+                                }
+                                if (field.GetCustomAttributes(typeof(NotNull), true).Length > 0)
+                                {
+                                    helper.AddNotNullElement(field.Name);
+                                }
+                                helper.AddElement(field.Name, field.FieldType);
                             }
-                            if (field.GetCustomAttributes(typeof(NotNull), true).Length > 0)
-                            {
-                                helper.AddNotNullElement(field.Name);
-                            }
-                            helper.AddElement(field.Name, field.FieldType);
                         }
                     }
                 }
