@@ -212,11 +212,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 ExcelHelper.InsertCaption(appObj, sheet, 
                     exportParams.ReportsCaptions[fileIndex], 
                     exportParams.ReportsCaptionDetails[fileIndex]);
-                try
-                {
-                    ReflectionHelper.SetProperty(sheet, "Name", exportParams.ReportsCaptions[fileIndex]);
-                }
-                catch
+
+                if (!ExcelHelper.SetSheetName(sheet, exportParams.ReportsCaptions[fileIndex]))
                 {
                     // TODO что-то нужно делать при совпадении имен листов
                 }

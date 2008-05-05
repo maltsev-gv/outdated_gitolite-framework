@@ -690,6 +690,21 @@ namespace Resto.Framework.UI.Common
             }            
         }
 
+        public static bool SetSheetName(object sheet, string sheetName)
+        {
+            try
+            {
+                if (sheetName.Length > SHEET_NAME_LENGTH)
+                    sheetName = sheetName.Substring(0, SHEET_NAME_LENGTH) + "...";
+                ReflectionHelper.SetProperty(sheet, "Name", sheetName);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         /// <summary>
         /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
         /// </summary>
@@ -743,11 +758,7 @@ namespace Resto.Framework.UI.Common
                         // снимаем выделение
                         ActivateFirstCell(newSheet);
                         // пытаемся переименовать
-                        try
-                        {
-                            ReflectionHelper.SetProperty(newSheet, "Name", sheetName);
-                        }
-                        catch
+                        if (!SetSheetName(newSheet, sheetName))
                         {
                             // TODO что-то нужно делать при совпадении имен
                         }
@@ -798,10 +809,7 @@ namespace Resto.Framework.UI.Common
                 CloseAllSheetsExcludeFirst(workbook);
                 firstSheet = GetSheet(workbook, 1);
                 // переименовываем первый лист
-                if (fileCaption.Length > SHEET_NAME_LENGTH)
-                    fileCaption = fileCaption.Substring(0, SHEET_NAME_LENGTH) + "...";
-                //string cuttedCaption = fileCaption.Substring(0, Math.Min(fileCaption.Length, SHEET_NAME_LENGTH));
-                ReflectionHelper.SetProperty(firstSheet, "Name", fileCaption);
+                SetSheetName(firstSheet, fileCaption);
                 // если нужно - вызываем дополнительный обработчик
                 if (additionalSheetProcesssing != null)
                     additionalSheetProcesssing(appObj, firstSheet);
