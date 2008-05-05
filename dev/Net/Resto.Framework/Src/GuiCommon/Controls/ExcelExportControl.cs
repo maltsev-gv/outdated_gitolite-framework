@@ -288,8 +288,8 @@ namespace Resto.Framework.UI.Common
                     workbook = ExcelHelper.GetFirstWorkbook(excelObj);
                     sheet = ExcelHelper.GetSheet(workbook, 1);
                     // .. пытаемся применить автовыравнивание
-                    //ExcelHelper.AutofitColumns(excelObj, sheet);
-                    //ExcelHelper.AutofitRows(excelObj, sheet);
+                    ExcelHelper.AutofitColumns(excelObj, sheet);
+                    ExcelHelper.AutofitRows(excelObj, sheet);
                     // .. выбираем ориентацию страницы
                     ExcelHelper.PerformAutoScale(excelObj, sheet);
                     ExcelHelper.ActivateFirstCell(sheet);
