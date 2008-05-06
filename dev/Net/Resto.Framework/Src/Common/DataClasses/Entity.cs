@@ -10,7 +10,7 @@ namespace Resto.Framework.Data
         public Guid Id
         {
             get { return id; }
-            protected set { id = value; }
+            set { id = value; }
         }
 
         public Entity()
