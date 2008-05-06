@@ -413,7 +413,7 @@ namespace Resto.Framework.UI.Common
             if (control == null) return;
 
             string name = page.GetTabPageName();
-            //id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
+            id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
 
 
             if (CheckPermissionForPage(id))

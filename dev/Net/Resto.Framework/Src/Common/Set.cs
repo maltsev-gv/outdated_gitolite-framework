@@ -286,7 +286,32 @@ namespace System.Collections.Generic
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return list.GetEnumerator();
+            return list.GetEnumerator();            
+        }
+
+        /*
+        public T Find(Predicate<T> match)
+        {
+            if (list.Count == 0)
+                return null;
+            for (int i = 0; i < list.Count; i++)
+                if (match.Invoke((T)list[i]))
+                    return (T)list[i];
+            return null;
+        }
+         */
+
+        public FixedList<T> FindAll(Predicate<T> match)
+        {
+            IList resList = new List<T>();
+            FixedList<T> result = new FixedList<T>(resList);
+            if (list.Count == 0)
+                return result;
+            for (int i = 0; i < list.Count; i++)
+                if (match.Invoke((T)list[i]))
+                    resList.Add((T)list[i]);
+            //result = new FixedList<T>(resList);
+            return result;
         }
 
         private class Enumerator : IEnumerator<T>
@@ -310,6 +335,7 @@ namespace System.Collections.Generic
 
             public void Dispose()
             {
+               
             }
 
             public bool MoveNext()
