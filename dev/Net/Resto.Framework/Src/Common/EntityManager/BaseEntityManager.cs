@@ -112,7 +112,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        private static Type GetRootType(Type entityType)
+        protected static Type GetRootType(Type entityType)
         {
             Type rootType = entityType;
             while (rootType != null)
