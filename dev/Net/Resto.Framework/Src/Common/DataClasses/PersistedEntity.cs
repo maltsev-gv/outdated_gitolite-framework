@@ -12,6 +12,8 @@ namespace Resto.Framework.Data
 
         private long localId = -1;
 
+        private int? lastModifiedHash;
+
         public bool Deleted
         {
             get { return deleted; }
@@ -21,7 +23,13 @@ namespace Resto.Framework.Data
         public long LocalId
         {
             get { return localId; }
-            protected set { localId = value; }
+            set { localId = value; }
+        }
+
+        public int? LastModifiedHash
+        {
+            get { return lastModifiedHash; }
+            set { lastModifiedHash = value; }
         }
 
         public PersistedEntity()
@@ -51,13 +59,13 @@ namespace Resto.Framework.Data
         public DateTime Created
         {
             get { return created; }
-            protected set { created = value; }
+            set { created = value; }
         }
 
         public DateTime Modified
         {
             get { return modified; }
-            protected set { modified = value; }
+            set { modified = value; }
         }
     }
 
