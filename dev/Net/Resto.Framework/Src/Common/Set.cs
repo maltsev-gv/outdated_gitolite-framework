@@ -300,7 +300,7 @@ namespace System.Collections.Generic
             return null;
         }
          */
-
+                
         public FixedList<T> FindAll(Predicate<T> match)
         {
             IList resList = new List<T>();
@@ -310,7 +310,6 @@ namespace System.Collections.Generic
             for (int i = 0; i < list.Count; i++)
                 if (match.Invoke((T)list[i]))
                     resList.Add((T)list[i]);
-            //result = new FixedList<T>(resList);
             return result;
         }
 
