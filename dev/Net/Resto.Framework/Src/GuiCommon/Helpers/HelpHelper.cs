@@ -12,9 +12,12 @@ namespace Resto.Framework
                                                     ? new DirectoryInfo(Application.StartupPath).Parent.FullName
                                                     : "";
 
-        public static void ShowHelp(Control ctrl)
+        public static void ShowHelp(Control ctrl, string index)
         {
-            Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TableOfContents, "Настройка конфигурации ресторана");
+            if (!string.IsNullOrEmpty(index))
+                Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TopicId, index);
+            else
+                Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TableOfContents);
         }
 
         public static void ShowPopup(Control ctrl)
