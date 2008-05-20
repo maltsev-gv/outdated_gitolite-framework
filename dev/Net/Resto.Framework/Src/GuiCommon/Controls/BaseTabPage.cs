@@ -5,10 +5,17 @@ namespace Resto.Framework.UI.Common
     public abstract class BaseTabPage
     {
         protected string tabBaseName = string.Empty;
+        protected string tabHelpIndex = string.Empty;
 
-        public BaseTabPage(string baseTabName)
+        protected BaseTabPage(string baseTabName)
         {
             tabBaseName = baseTabName;
+        }
+
+        protected BaseTabPage(string tabBaseName, string tabHelpIndex)
+        {
+            this.tabBaseName = tabBaseName;
+            this.tabHelpIndex = tabHelpIndex;
         }
 
         /// <summary>
@@ -57,6 +64,11 @@ namespace Resto.Framework.UI.Common
         public string TabBaseName
         {
             get { return tabBaseName; }
+        }
+
+        public string TabHelpIndex
+        {
+            get { return tabHelpIndex; }
         }
     }
 }

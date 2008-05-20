@@ -109,9 +109,10 @@ namespace Resto.Framework.Common
                 };
             form.FormBorderStyle = FormBorderStyle.FixedSingle;
             form.StartPosition = FormStartPosition.CenterParent;
+            form.ControlBox = true;
             return
                 form.ShowMessageBoxDialog(
-                    new XtraMessageBoxArgs(null, owner, text, caption, buttons, icon, defaultButton));
+                    new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton));
         }
 
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,

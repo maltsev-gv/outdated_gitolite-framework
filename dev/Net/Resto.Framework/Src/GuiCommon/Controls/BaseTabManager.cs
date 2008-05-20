@@ -21,6 +21,7 @@ namespace Resto.Framework.UI.Common
         private readonly SimpleButton button;
         private bool updatetingVisibility;
         private readonly Dictionary<string, RestoTabPage> tabMap = new Dictionary<string, RestoTabPage>();
+        private readonly Dictionary<string, string> helpMap = new Dictionary<string, string>();
         private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
         private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
         private readonly Dictionary<string, FocusTabHandler> focusHandlersMap = new Dictionary<string, FocusTabHandler>();
@@ -311,6 +312,7 @@ namespace Resto.Framework.UI.Common
             tabMap.Remove(id);
             controlMap.Remove(id);
             handlersMap.Remove(id);
+            helpMap.Remove(id);
             focusHandlersMap.Remove(id);
             tabPage.Dispose();
             //а соберем ка мы мусор
@@ -366,6 +368,16 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Хэлп
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public string GetTabHelpIndex(string id)
+        {
+            return helpMap.ContainsKey(id) ? helpMap[id] : string.Empty;
+        }
+
+        /// <summary>
         /// Устанавливает загаловок текущего таба
         /// </summary>
         /// <param name="caption"></param>
@@ -388,7 +400,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="page"></param>
         public void AddOrSelectPage(BaseTabPage page)
         {
-            string id = page.GetTabPageId();            
+            string id = page.GetTabPageId();
 
             if (id != null && tabMap.ContainsKey(id))
             {
@@ -415,15 +427,16 @@ namespace Resto.Framework.UI.Common
             string name = page.GetTabPageName();
             id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
 
-
             if (CheckPermissionForPage(id))
             {
-                AddOrSelectPage(control, name, id, page.Closed, page.Focused);
+                AddOrSelectPage(control, name, id, page.Closed, page.Focused, page.TabHelpIndex);
             }
             else
             {
                 GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, NOT_ENONUGTH_PERMISSIONS_CAPTION, "Ошибка");
             }
+
+            UpdateVisibility();
 
             if (!page.LoadData(control))
             {
@@ -431,7 +444,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                GuiUtil.InvokeLater(delegate { UpdateVisibility(); });
+                UpdateVisibility();
 
                 AfterTabLoadDate(control);
             }
@@ -456,6 +469,20 @@ namespace Resto.Framework.UI.Common
         /// <param name="focusTabHandler"></param>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler)
         {
+            AddOrSelectPage(userControl, name, id, closeTabHandler, focusTabHandler, string.Empty);
+        }
+
+        /// <summary>
+        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// </summary>
+        /// <param name="userControl"></param>
+        /// <param name="name"></param>
+        /// <param name="id"></param>
+        /// <param name="closeTabHandler"></param>
+        /// <param name="focusTabHandler"></param>
+        /// <param name="helpIndex"></param>
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler, string helpIndex)
+        {
             if (id == null) return;
             if (tabMap.ContainsKey(id))
             {
@@ -472,6 +499,7 @@ namespace Resto.Framework.UI.Common
             controlMap.Add(id, userControl);
             handlersMap.Add(id, closeTabHandler);
             focusHandlersMap.Add(id, focusTabHandler);
+            helpMap.Add(id, helpIndex);
 
             tabControl.SelectedTabPage = tabPage;
             ShortcutHelper.SubscribeToShortcut(userControl, Keys.Control | Keys.F4, delegate { DeleteCurrentTab(); });

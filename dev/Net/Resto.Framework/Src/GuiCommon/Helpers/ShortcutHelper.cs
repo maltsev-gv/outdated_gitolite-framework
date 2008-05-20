@@ -9,6 +9,9 @@ namespace Resto.Framework.UI.Common
 {
     public delegate void ShortcutActionDelegate();
 
+    /// <summary>
+    /// Класс помогающий подписывать контролы на горячие клавиши
+    /// </summary>
     public static class ShortcutHelper
     {
         private static readonly Dictionary<Keys, string> altKeys = new Dictionary<Keys, string>();
@@ -36,6 +39,11 @@ namespace Resto.Framework.UI.Common
             altKeys[Keys.Shift] = "Shift";
         }
 
+        /// <summary>
+        /// Обрабатываем нажатия клавиш
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private static void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
             UserControl curControl = TabManager.INSTANCE.GetCurrentControl();
@@ -64,6 +72,13 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Подписываем контрол на горячую клавишу
+        /// </summary>
+        /// <param name="parent">Родительский контрол</param>
+        /// <param name="dlg">Делегат, вызываемый по горячей клавише</param>
+        /// <param name="ParentChanged"></param>
+        /// <param name="keys">Клавиша</param>
         public static void SubscribeControl(Control parent, ShortcutActionDelegate dlg, EventHandler ParentChanged,
                                             Keys keys)
         {
@@ -87,6 +102,13 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Подписываем книпку на горячую клавишу
+        /// </summary>
+        /// <param name="parent">Родительский контрол</param>
+        /// <param name="button">Кнопка, подписываемая на клавишу</param>
+        /// <param name="ParentChanged"></param>
+        /// <param name="keys">Клавиша</param>
         public static void SubscribeControl(Control parent, SimpleButton button, EventHandler ParentChanged, Keys keys)
         {
             while (parent != null)
@@ -108,6 +130,12 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Подписываем книпку на горячую клавишу
+        /// </summary>
+        /// <param name="ctrl">Родительский контрол</param>
+        /// <param name="button">Кнопка</param>
+        /// <param name="keys">Клавиша</param>
         public static void SubscribeToShortcut(UserControl ctrl, SimpleButton button, Keys keys)
         {
             if (ctrl == null || button == null || keys == Keys.None)
@@ -131,6 +159,11 @@ namespace Resto.Framework.UI.Common
             button.ToolTip = GetToolTip(ctrl, button);
         }
 
+        /// <summary>
+        /// Отписываем кнопку от горячих клавиш
+        /// </summary>
+        /// <param name="ctrl"></param>
+        /// <param name="button"></param>
         public static void UnSubscribeToShortcut(UserControl ctrl, SimpleButton button)
         {
             if (ctrl == null || button == null)
@@ -145,6 +178,12 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ctrl"></param>
+        /// <param name="keys"></param>
+        /// <param name="dlg"></param>
         public static void SubscribeToShortcut(UserControl ctrl, Keys keys, ShortcutActionDelegate dlg)
         {
             if (!delegateAssocList.ContainsKey(ctrl))
@@ -154,6 +193,12 @@ namespace Resto.Framework.UI.Common
             delegateAssocList[ctrl][keys] = dlg;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ctrl"></param>
+        /// <param name="keys"></param>
+        /// <param name="dlg"></param>
         public static void UnSubscribeToShortcut(UserControl ctrl, Keys keys, ShortcutActionDelegate dlg)
         {
             if (delegateAssocList.ContainsKey(ctrl) && delegateAssocList[ctrl].ContainsKey(keys))
@@ -162,6 +207,11 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Создаем тултип для клавиши
+        /// </summary>
+        /// <param name="keys"></param>
+        /// <returns></returns>
         private static string KeysToString(Keys keys)
         {
             string str = string.Empty;
@@ -191,6 +241,12 @@ namespace Resto.Framework.UI.Common
             return str;
         }
 
+        /// <summary>
+        /// Создаем тултип для клавишы
+        /// </summary>
+        /// <param name="control"></param>
+        /// <param name="button"></param>
+        /// <returns></returns>
         private static string GetToolTip(UserControl control, SimpleButton button)
         {
             if (!controlButtonKeysAssoc.ContainsKey(control) ||
