@@ -270,6 +270,32 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        public void InitFieldChooser()
+        {
+            if (LayoutSaveHelperBuilder.Factory != null&&layoutHelper==null)
+            {
+                /*
+                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                    this,
+                    layoutCallBack,
+                    restoreLayout);
+                 */ 
+
+                if (useFieldChooser)
+                {
+                    chooser = new FieldChooser(
+                        this,
+                        changableColumns,
+                        visibleOnly,
+                        (BaseLayoutSaveHelper)null);
+
+                    chooser.SetLayoutSaveHelper(
+                        layoutHelper,
+                        chooser_DefaultLayoutClicked);
+                }
+            }
+        }
+
         /// <summary>
         /// Сей метод необходимо вызвать для сохранения лейаутов
         /// </summary>
