@@ -40,12 +40,12 @@ namespace Resto.Framework.UI.Common
             this.tabControl.MouseDown += tabControl_MouseDown;
 
             contextMenu = new ContextMenuStrip();
-            BaseTabManager.AttachedMenus.Add(contextMenu);
+            AttachedMenus.Add(contextMenu);
             MainFormInstance.MainForm.Deactivate += MainForm_Deactivate;
             contextMenu.ShowCheckMargin = false;
             contextMenu.ShowImageMargin = false;
             this.button = button;
-            this.button.Click += button_Click;
+            this.button.Click += ContextMenuButtonClick;
 
             AfterInitInternal();
 
@@ -65,6 +65,12 @@ namespace Resto.Framework.UI.Common
         protected virtual void AfterInit()
         {
 
+        }
+
+        public void HideContextMenu()
+        {
+            if (contextMenu != null)
+                contextMenu.Hide();
         }
 
         #endregion
@@ -98,7 +104,7 @@ namespace Resto.Framework.UI.Common
 
         #region Methods
 
-        void button_Click(object sender, EventArgs e)
+        void ContextMenuButtonClick(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
             ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все, кроме текущей");
