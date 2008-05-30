@@ -60,7 +60,7 @@ namespace Resto.Framework.UI.Common
                         | System.Windows.Forms.AnchorStyles.Left)
                         | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.SetColumnSpan(this.gridFrom, 3);
-            this.gridFrom.ColumnsRemovingAvailable = true;
+            this.gridFrom.ColumnsRemovingAvailable= true;
             this.gridFrom.EmbeddedNavigator.Name = "";
             this.gridFrom.EmptyGridLabel = "Список пуст";
             this.gridFrom.Location = new System.Drawing.Point(3, 3);

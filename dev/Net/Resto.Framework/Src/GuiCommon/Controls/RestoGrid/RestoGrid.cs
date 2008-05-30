@@ -56,7 +56,7 @@ namespace Resto.Framework.UI.Common
 
         private FieldChooser chooser = null;
 
-        private bool columnsRemovingAvaible = true;
+        private bool columnsRemovingAvailable = true;
         private ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "Список пуст";
         
@@ -181,10 +181,10 @@ namespace Resto.Framework.UI.Common
 
         [Description("Определяет можно ли удалять колонки таблицы их перетаскиванием."), Browsable(true),
          Category("Resto properties")]
-        public bool ColumnsRemovingAvaible
+        public bool ColumnsRemovingAvailable
         {
-            get { return columnsRemovingAvaible; }
-            set { columnsRemovingAvaible = value; }
+            get { return columnsRemovingAvailable; }
+            set { columnsRemovingAvailable = value; }
         }
 
         public string EmptyGridLabel
@@ -718,7 +718,7 @@ namespace Resto.Framework.UI.Common
             GridColumn column = e.DragObject as GridColumn;
             if (column != null &&
                 e.DropInfo.Index < 0 &&
-                !columnsRemovingAvaible)
+                !columnsRemovingAvailable)
             {
                 e.DropInfo.Valid = false;
             }
