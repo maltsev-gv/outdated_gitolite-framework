@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Drawing.Text;
 using System.IO;
 using System.Windows.Forms;
-using DevExpress.Data;
 using DevExpress.Utils;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
@@ -57,7 +56,7 @@ namespace Resto.Framework.UI.Common
 
         private FieldChooser chooser = null;
 
-        private bool columnsRemovingAvailable = true;
+        private bool columnsRemovingAvaible = true;
         private ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "Список пуст";
         
@@ -182,10 +181,10 @@ namespace Resto.Framework.UI.Common
 
         [Description("Определяет можно ли удалять колонки таблицы их перетаскиванием."), Browsable(true),
          Category("Resto properties")]
-        public bool ColumnsRemovingAvailable
+        public bool ColumnsRemovingAvaible
         {
-            get { return columnsRemovingAvailable; }
-            set { columnsRemovingAvailable = value; }
+            get { return columnsRemovingAvaible; }
+            set { columnsRemovingAvaible = value; }
         }
 
         public string EmptyGridLabel
@@ -267,6 +266,32 @@ namespace Resto.Framework.UI.Common
             }
         }        
 
+        public void InitFieldChooser()
+        {
+            if (LayoutSaveHelperBuilder.Factory != null && layoutHelper == null)
+            {
+                /*
+                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                    this,
+                    layoutCallBack,
+                    restoreLayout);
+                 */
+
+                if (useFieldChooser)
+                {
+                    chooser = new FieldChooser(
+                        this,
+                        changableColumns,
+                        visibleOnly,
+                        (BaseLayoutSaveHelper)null);
+
+                    chooser.SetLayoutSaveHelper(
+                        layoutHelper,
+                        chooser_DefaultLayoutClicked);
+                }
+            }
+        }
+
         public override void RefreshDataSource()
         {
             base.RefreshDataSource();
@@ -313,32 +338,6 @@ namespace Resto.Framework.UI.Common
                 //chooser = new FieldChooser(this, changableColumns, visibleOnly, layoutHelper);
                 chooser = new FieldChooser(this, null, true, delegate { });
                 chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
-            }
-        }
-
-        public void InitFieldChooser()
-        {
-            if (LayoutSaveHelperBuilder.Factory != null&&layoutHelper==null)
-            {
-                /*
-                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
-                    this,
-                    layoutCallBack,
-                    restoreLayout);
-                 */ 
-
-                if (useFieldChooser)
-                {
-                    chooser = new FieldChooser(
-                        this,
-                        changableColumns,
-                        visibleOnly,
-                        (BaseLayoutSaveHelper)null);
-
-                    chooser.SetLayoutSaveHelper(
-                        layoutHelper,
-                        chooser_DefaultLayoutClicked);
-                }
             }
         }
 
@@ -719,7 +718,7 @@ namespace Resto.Framework.UI.Common
             GridColumn column = e.DragObject as GridColumn;
             if (column != null &&
                 e.DropInfo.Index < 0 &&
-                !columnsRemovingAvailable)
+                !columnsRemovingAvaible)
             {
                 e.DropInfo.Valid = false;
             }
