@@ -11,6 +11,8 @@ namespace Resto.Framework.UI.Common
     public class RestoGridView : GridView
     {
         private readonly GridStateSaver stateSaver = new GridStateSaver();
+        private bool allowCopy = true;
+        private bool allowPaste = true;
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GetActualObjectDelegate OnGetActualObject
@@ -19,8 +21,23 @@ namespace Resto.Framework.UI.Common
             set { stateSaver.OnGetActualObject = value; }
         }
 
+
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GridColumn[] IdColumns { get; set; }
+
+        [Browsable(true)]
+        public bool AllowCopy
+        {
+            get { return allowCopy; }
+            set { allowCopy = value; }
+        }
+
+        [Browsable(true)]
+        public bool AllowPaste
+        {
+            get { return allowPaste; }
+            set { allowPaste = value; }
+        }
 
         public RestoGridView()
         {
@@ -47,6 +64,11 @@ namespace Resto.Framework.UI.Common
                     }
                 }
             }
+        }
+
+        protected override GridColumnCollection CreateColumnCollection()
+        {
+            return new RestoGridColumnCollection(this);
         }
 
         public void SetIdColumns(List<GridColumn> list)

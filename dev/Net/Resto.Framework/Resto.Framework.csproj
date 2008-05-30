@@ -172,6 +172,27 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumnCollection.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataLoader.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboard.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardData.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardGridColumn.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardOperationInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataLoader.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardHandler.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridColumn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboard.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridColumnCollection.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridInfoRegistrator.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridView.cs">
       <SubType>Component</SubType>

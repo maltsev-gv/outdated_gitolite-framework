@@ -190,7 +190,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private bool IsAllItemsSelected()
+        public bool IsAllItemsSelected()
         {
             if (_data.Count == 0) return false;
             foreach (object o in _data)

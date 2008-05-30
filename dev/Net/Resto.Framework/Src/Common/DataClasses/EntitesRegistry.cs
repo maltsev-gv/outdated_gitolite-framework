@@ -47,7 +47,7 @@ namespace Resto.Framework.Data
             }
             else
             {
-                return type.Name;
+                return type.AssemblyQualifiedName;
             }
         }
 

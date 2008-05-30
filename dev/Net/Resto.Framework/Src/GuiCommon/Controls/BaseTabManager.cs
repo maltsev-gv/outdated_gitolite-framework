@@ -499,7 +499,7 @@ namespace Resto.Framework.UI.Common
             if (userControl == null) return;
 
             tabControl.BeginUpdate();
-            RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);
+            RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);            
 
             tabMap.Add(id, tabPage);
             controlMap.Add(id, userControl);
