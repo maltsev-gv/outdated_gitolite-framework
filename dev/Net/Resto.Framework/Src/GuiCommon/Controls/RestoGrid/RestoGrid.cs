@@ -875,7 +875,7 @@ namespace Resto.Framework.UI.Common
             GridView view = MainView as GridView;
             if (view == null)
                 return;
-            GridHitInfo info = view.CalcHitInfo(Cursor.Position);
+            GridHitInfo info = view.CalcHitInfo(PointToClient(Cursor.Position));
             if (info.InRowCell && RowDoubleClicked != null && info.RowHandle >= 0 &&
                 view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 RowDoubleClicked(this, info.RowHandle);
