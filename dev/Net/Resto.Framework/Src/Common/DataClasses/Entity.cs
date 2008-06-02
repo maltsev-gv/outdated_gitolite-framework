@@ -22,6 +22,18 @@ namespace Resto.Framework.Data
             this.id = id;
         }
 
+        public override int GetHashCode()
+        {
+            return id.GetHashCode();
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (!(obj is Entity))
+                return false;
+            return id.Equals(((Entity)obj).id);
+        }
+
         public override string ToString()
         {
             return GetType().Name + "[" + Id + "]";
