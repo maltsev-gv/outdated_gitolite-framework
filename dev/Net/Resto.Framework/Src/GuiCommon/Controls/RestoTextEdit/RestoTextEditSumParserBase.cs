@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.Windows.Forms;
 using DevExpress.XtraEditors.Mask;
 
 namespace Resto.Framework.UI.Common
@@ -10,22 +11,24 @@ namespace Resto.Framework.UI.Common
             get { return "n" + DecimalDigits; }
         }
 
-        public override object GetValue(object value)
+        protected override object GetValueInternal(object value)
         {
+            if ((value as string) == "")
+                return null;
             return GetDecimal(value);
         }
 
-        protected static decimal GetDecimal(object value)
+        protected static decimal? GetDecimal(object value)
         {
             if (value is decimal || value is float)
-                return (decimal) value;
+                return (decimal)value;
             if (value is string)
             {
                 decimal result;
-                if (decimal.TryParse((string) value, out result))
+                if (decimal.TryParse((string)value, out result))
                     return result;
             }
-            return 0;
+            return null;
         }
 
         public override object TextToValue(string text)
@@ -41,9 +44,9 @@ namespace Resto.Framework.UI.Common
         public override bool ValueIsValid(object value)
         {
             if (value is string)
-                return ValueIsValid((string) value);
+                return ValueIsValid((string)value);
             if (value is decimal || value is int || value is float)
-                return (decimal) value <= MaxDecimalValue && (decimal) value >= MinDecimalValue;
+                return (decimal)value <= MaxDecimalValue && (decimal)value >= MinDecimalValue;
             return false;
         }
 
@@ -69,9 +72,10 @@ namespace Resto.Framework.UI.Common
         {
         }
 
-        public override string ShowValue(bool b, object value)
+        protected override string ShowValueInternal(bool b, object value)
         {
-            return GetDecimal(value).ToString(Format);
+            decimal? decValue = GetDecimal(value);
+            return decValue.HasValue ? decValue.Value.ToString(Format) : "";
         }
     }
 }

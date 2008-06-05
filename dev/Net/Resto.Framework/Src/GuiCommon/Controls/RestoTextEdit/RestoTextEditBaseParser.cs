@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors.Mask;
+using System;
 
 namespace Resto.Framework.UI.Common
 {
@@ -81,7 +82,14 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="value">EditValue</param>
         /// <returns></returns>
-        public abstract object GetValue(object value);
+        public object GetValue(object value)
+        {
+            if (value == null)
+                return null;
+            return GetValueInternal(value);
+        }
+
+        protected abstract object GetValueInternal(object value);
 
         /// <summary>
         /// Обрабатывает нажатие клавиши в текстовом поле
@@ -101,7 +109,14 @@ namespace Resto.Framework.UI.Common
         /// <param name="b"></param>
         /// <param name="value"></param>
         /// <returns></returns>
-        public abstract string ShowValue(bool b, object value);
+        public string ShowValue(bool b, object value)
+        {
+            if (value == null)
+                return String.Empty;
+            return ShowValueInternal(b, value);
+        }
+
+        protected abstract string ShowValueInternal(bool b, object value);
 
         public abstract void KeyDown(KeyEventArgs e);
 

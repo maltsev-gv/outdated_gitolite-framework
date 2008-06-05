@@ -14,7 +14,7 @@ namespace Resto.Framework.UI.Common
             get { return 0; }
         }
 
-        public override object GetValue(object value)
+        protected override object GetValueInternal(object value)
         {
             return GetString(value);
         }
@@ -28,7 +28,7 @@ namespace Resto.Framework.UI.Common
         {
         }
 
-        public override string ShowValue(bool b, object value)
+        protected override string ShowValueInternal(bool b, object value)
         {
             return GetString(value);
         }

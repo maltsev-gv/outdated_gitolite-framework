@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.Windows.Forms;
 using DevExpress.XtraEditors.Mask;
 
 namespace Resto.Framework.UI.Common
@@ -32,8 +33,10 @@ namespace Resto.Framework.UI.Common
             get { return 0; }
         }
 
-        public override object GetValue(object value)
+        protected override object GetValueInternal(object value)
         {
+            if ((value as string) == "")
+                return null;
             return GetInt(value);
         }
 
@@ -41,7 +44,7 @@ namespace Resto.Framework.UI.Common
         {
         }
 
-        public override string ShowValue(bool b, object value)
+        protected override string ShowValueInternal(bool b, object value)
         {
             return GetInt(value).ToString(Format);
         }

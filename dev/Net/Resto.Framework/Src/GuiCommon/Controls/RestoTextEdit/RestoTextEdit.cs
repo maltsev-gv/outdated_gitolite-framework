@@ -170,6 +170,7 @@ namespace Resto.Framework.UI.Common
 
         private bool shouldSelectAllOnMouseUp = true;
         private bool leaved;
+        private bool suppresCheckValue = false;
 
         private RestoTextEditBaseParser parser = RestoTextEditBaseParser.Parsers[DataType.Text];
 
@@ -184,16 +185,30 @@ namespace Resto.Framework.UI.Common
         {
             Properties.Appearance.BackColor = SystemColors.Window;
             Properties.MaxLength = 100;
+            UpdateEvents();
+        }
+
+        private void UpdateEvents()
+        {
             KeyDown += RestoTextEdit_KeyDown;
             KeyPress += RestoTextEdit_KeyPress;
             Enter += RestoTextEdit_Enter;
             Leave += RestoTextEdit_Leave;
             MouseUp += RestoTextEdit_MouseUp;
             Properties.Changed += Properties_Changed;
+            Properties.KeyPress += RestoTextEdit_KeyPress;
+            Properties.KeyDown += RestoTextEdit_KeyDown;
+            Properties.Enter += RestoTextEdit_Enter;
+            Properties.Leave += RestoTextEdit_Leave;
+            Properties.MouseUp += RestoTextEdit_MouseUp;
         }
 
         void Properties_Changed(object sender, EventArgs e)
         {
+            suppresCheckValue = true;
+            base.Text = "";
+            base.EditValue = null;
+            suppresCheckValue = false;
             RefreshParser();
         }
 
@@ -345,7 +360,7 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnEditValueChanging(ChangingEventArgs e)
         {
-            if (parser.ValueIsValid(e.NewValue))
+            if (suppresCheckValue || parser.ValueIsValid(e.NewValue))
             {
                 base.OnEditValueChanging(e);
             }
