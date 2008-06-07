@@ -6,7 +6,13 @@ namespace Resto.Framework.Common
 {
     public static class AssemblyHelper
     {
+        #region Shared Members
+
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(AssemblyHelper));
+
+        #endregion Shared Members
+
+        #region Methods
 
         /// <summary>
         /// Получить версию сборки
@@ -20,9 +26,13 @@ namespace Resto.Framework.Common
 
             object[] attr = assembly.GetCustomAttributes(typeof(AssemblyFileVersionAttribute), false);
             if (attr.Length > 0)
+            {
                 return ((AssemblyFileVersionAttribute)attr[0]).Version;
+            }
             else
+            {
                 return String.Empty;
+            }
         }
 
         /// <summary>
@@ -55,37 +65,45 @@ namespace Resto.Framework.Common
             // если сборки нет - генерируем исключение
             if (!File.Exists(assemblyName))
             {
-                throw new RestoException(String.Format("Assembly not found: '{0}'",
+                throw new RestoException(
+                    String.Format("Assembly not found: '{0}'",
                     assemblyName));
             }
 
-            logWrapper.Log.DebugFormat("Try to load assembly {0} and create instance of {1}",
-                assemblyName, typeName);
+            logWrapper.Log.DebugFormat(
+                "Try to load assembly {0} and create instance of {1}",
+                assemblyName,
+                typeName);
 
             if (separateDomain)
             {
                 // создаем домен приложения и загружаем в него сборку
                 AppDomainSetup setup = new AppDomainSetup();
                 setup.ApplicationBase = AppDomain.CurrentDomain.BaseDirectory;
+
                 domain = AppDomain.CreateDomain(assemblyName, null, setup);
             }
             else
             {
                 domain = AppDomain.CurrentDomain;
             }
+
             // получаем инстанс объкт
-            object instance = domain.CreateInstanceFromAndUnwrap(assemblyName, typeName);
+            object instance = domain.CreateInstanceFromAndUnwrap(
+                assemblyName,
+                typeName);
 
             if (instance == null)
             {
                 throw new RestoException(
                     String.Format("Can not create instance of type '{0}' from assembly '{1}'",
-                    typeName, assemblyName));
+                    typeName,
+                    assemblyName));
             }
 
             return (T)instance;
-
         }
 
+        #endregion Methods
     }
 }
