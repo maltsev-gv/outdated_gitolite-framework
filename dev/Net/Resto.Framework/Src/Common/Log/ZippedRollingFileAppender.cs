@@ -10,7 +10,7 @@ namespace log4net.Appender
     /// Наследник RollingFileAppender - выполняет сжатие старого лог-файла 
     /// после переключения Appender'a на новый
     /// </summary>
-    internal class ZippedRollingFileAppender : RollingFileAppender
+    public class ZippedRollingFileAppender : RollingFileAppender
     {
         private const string DATE_PATTERN = ".dd.MM.yyy";
         //private const int MAX_LOG_SIZE = 1024*1024*10;
@@ -22,7 +22,7 @@ namespace log4net.Appender
         /// Конструктор класса
         /// </summary>
         /// <param name="autoCompress">Выполнять ли автоархивацию</param>
-        internal ZippedRollingFileAppender(bool autoCompress)
+        public ZippedRollingFileAppender(bool autoCompress)
         {
             this.autoCompress = autoCompress;
             // устанавливаем параметры appender'a
