@@ -76,9 +76,17 @@ namespace Resto.Framework.Xml
                         if (keyItem != null)
                         {
                             if (dict.Contains(keyItem))
-                                Console.WriteLine("Error");
+                            {
+                                XMLConverter.ObjectToString(valueItem);
+                                logWrapper.Log.WarnFormat(
+                                    "Key already exists. Can not add item with key '{0}' and value '{1}'",
+                                    XMLConverter.ObjectToString(keyItem), 
+                                    XMLConverter.ObjectToString(valueItem));
+                            }
                             else
+                            {
                                 dict.Add(keyItem, valueItem);
+                            }
                         }
                         else
                             logWrapper.Log.Warn("Null key in dictionary: " + keysType);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Xml;
@@ -10,11 +11,86 @@ namespace Resto.Framework.Xml
 {
     public class CompoundConverter : ITypeConverter
     {
+        #region Оптимизация чтения/записи данных в объекты
+
+        // Делегат для доступа к RtFieldInfo.GetValue
+        internal delegate object GetValueDelegate(object obj, bool doVisibilityCheck, 
+            bool doCheckConsistency);
+
+        // Делегат для доступа к RtFieldInfo.SetValue
+        internal delegate void SetValueDelegate(
+            object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture,
+            bool doVisibilityCheck, bool doCheckConsistency);
+        
+        /// <summary>
+        /// Вспомогательный класс для быстрого чтения / записи полей объектов через Reflection.
+        /// В отличие от стандартной реализации (MemberInfo.GetValue / SetValue), 
+        /// отключает проверки видимости поля для вызывающего поля и консистентного состояния объекта, 
+        /// что дает прирост скорости ~25..30%
+        /// </summary>
+        internal class FieldInfoEx
+        {
+            // Исходное MemberInfo 
+            private readonly FieldInfo fieldInfo;
+            // Делегат получения значения поля
+            private readonly GetValueDelegate getValue;
+            // Делегат установки значения поля
+            private readonly SetValueDelegate setValue;
+            // Binder по умолчанию (оптимизировать так оптимизировать :))
+            private readonly Binder binder = Type.DefaultBinder;
+
+            /// <summary>
+            /// Конструктор инстанса
+            /// </summary>
+            /// <param name="fi">FieldInfo с которым будут осуществляться операции</param>
+            internal FieldInfoEx(FieldInfo fi)
+            {
+                // Запоминаем FieldInfo
+                fieldInfo = fi;
+                // Получаем делегат для чтения значения
+                getValue = (GetValueDelegate)Delegate.CreateDelegate(
+                    typeof(GetValueDelegate), fi, "InternalGetValue");
+                // Получаем делегат для записи значения
+                setValue = (SetValueDelegate)Delegate.CreateDelegate(
+                    typeof(SetValueDelegate), fi, "InternalSetValue");
+            }
+
+            /// <summary>
+            /// Получить значения поля
+            /// </summary>
+            /// <param name="obj">Объект, содержащий поле</param>
+            /// <returns>Значение поля</returns>
+            internal object GetValue(object obj)
+            {
+                return getValue(obj, false, false);
+            }
+
+            /// <summary>
+            /// Установить значение поля
+            /// </summary>
+            /// <param name="obj">Объект, содержащий поле</param>
+            /// <param name="value">Значение поля</param>
+            internal void SetValue(object obj, object value)
+            {
+                setValue(obj, value, BindingFlags.Default, binder, null, false, false);
+            }
+
+            /// <summary>
+            /// Название поля
+            /// </summary>
+            internal string Name
+            {
+                get { return fieldInfo.Name; }
+            }
+
+        }
+        #endregion
+
         private static readonly object notFoundValue = new object();
 
         private readonly Type type;
         private readonly XmlCompoundHelper helper;
-        private readonly List<FieldInfo> fields;
+        private readonly List<FieldInfoEx> fields;
         private readonly object[] valuesPrototype;
         internal static readonly FieldInfo idField = typeof(Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         private readonly ConstructorInfo cons;
@@ -39,7 +115,7 @@ namespace Resto.Framework.Xml
             }
 
             if (cons == null) throw new ConverterException("Unable to find default constructor for " + type);
-            fields = new List<FieldInfo>();
+            fields = new List<FieldInfoEx>();
 
             helper = new XmlCompoundHelper(type.ToString());
 
@@ -54,7 +130,7 @@ namespace Resto.Framework.Xml
                         {
                             if (!field.FieldType.IsSubclassOf(typeof(Delegate)))
                             {
-                                fields.Add(field);
+                                fields.Add(new FieldInfoEx(field));
                                 if (field.GetCustomAttributes(typeof(HasDefaultValue), true).Length > 0)
                                 {
                                     helper.AddOptionalElement(field.Name);
@@ -114,7 +190,7 @@ namespace Resto.Framework.Xml
                 object[] values = new object[fields.Count];
                 for (int i = 0; i < fields.Count; i++)
                 {
-                    FieldInfo field = fields[i];
+                    FieldInfoEx field = fields[i];
                     values[i] = field.GetValue(value);
                 }
 
@@ -198,7 +274,7 @@ namespace Resto.Framework.Xml
 
             for (int i = 0; i < fields.Count; i++)
             {
-                FieldInfo field = fields[i];
+                FieldInfoEx field = fields[i];
                 object value = values[i];
                 if (value == notFoundValue) continue;
                 field.SetValue(obj, value);
@@ -209,7 +285,7 @@ namespace Resto.Framework.Xml
         {
             if (from.GetType() != type) throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
             if (to.GetType() != type) throw new ConverterException("Invalid object type: " + to.GetType() + ". Expected: " + type);
-            foreach (FieldInfo field in fields)
+            foreach (FieldInfoEx field in fields)
             {
                 object fieldValue = field.GetValue(from);
                 field.SetValue(to, fieldValue);
@@ -236,7 +312,7 @@ namespace Resto.Framework.Xml
 
                 for (int i = 0; i < fields.Count; i++)
                 {
-                    FieldInfo field = fields[i];
+                    FieldInfoEx field = fields[i];
                     object fieldValue = field.GetValue(value);
                     if (i > 0) builder.Append(", ");
                     builder.Append(field.Name);

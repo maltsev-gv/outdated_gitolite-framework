@@ -168,8 +168,8 @@ namespace Resto.Framework.Common
         public static void InitForBack()
         {
             Configure(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) 
-                    + @"\iiko\" + "back-log.log");
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
+                    + @"\iiko\" + "back-log.log", SHORT_LOG_PATTERN);
         }
 
         /// <summary>
