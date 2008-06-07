@@ -28,6 +28,8 @@ namespace Resto.Framework.Xml
                 throw new ArgumentException("Type is not collection: " + collectionType);
             }
 
+            collectionType = Normalize(collectionType);
+
             elementType = GetElementType(collectionType);
             this.isByValueList = isByValueList;
             this.allowNulls = allowNulls;
@@ -46,8 +48,16 @@ namespace Resto.Framework.Xml
             return args[0];
         }
 
+        private static Type Normalize(Type type)
+        {
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>))
+                return typeof(List<>).MakeGenericType(type.GetGenericArguments());
+            return type;
+        }
+
         public static bool IsCollection(Type type)
         {
+            type = Normalize(type);
             return typeof(ICollection).IsAssignableFrom(type) && !DictionaryConverter.IsDictionary(type);
         }
 
