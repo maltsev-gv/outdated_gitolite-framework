@@ -19,6 +19,8 @@ namespace Resto.Framework.UI.Common
 
         public event EventHandler Changed;
 
+        public event EventHandler PropertiesAssigned;
+
         private bool allowNegativNumber = true;
         private bool allowNullForNumber = true;
         private DataType dataType = DataType.Text;
@@ -30,6 +32,8 @@ namespace Resto.Framework.UI.Common
         private decimal minDecimalValue = -100000000;
 
         private bool selectAllOnEnter = true;
+
+        private bool clearValueOnProprtiesChange = false;
 
         public static void RegisterRestoTextEdit()
         {
@@ -55,10 +59,13 @@ namespace Resto.Framework.UI.Common
                 AllowNullForNumber = source.allowNullForNumber;
                 MinDecimalValue = source.minDecimalValue;
                 MaxDecimalValue = source.maxDecimalValue;
+                ClearValueOnProprtiesChange = source.ClearValueOnProprtiesChange;
                 DataType = source.dataType;
             }
             finally
             {
+                if (PropertiesAssigned != null)
+                    PropertiesAssigned(this, EventArgs.Empty);
                 EndUpdate();
             }
         }
@@ -162,6 +169,17 @@ namespace Resto.Framework.UI.Common
                 FireChanged();
             }
         }
+
+        [Description(""), Category("Resto properties")]
+        public bool ClearValueOnProprtiesChange
+        {
+            get { return clearValueOnProprtiesChange; }
+            set
+            {
+                clearValueOnProprtiesChange = value;
+                FireChanged();
+            }
+        }
     }
 
     public class RestoTextEdit : TextEdit
@@ -201,14 +219,22 @@ namespace Resto.Framework.UI.Common
             Properties.Enter += RestoTextEdit_Enter;
             Properties.Leave += RestoTextEdit_Leave;
             Properties.MouseUp += RestoTextEdit_MouseUp;
+            Properties.PropertiesAssigned += Properties_PropertiesAssigned;
+        }
+
+        void Properties_PropertiesAssigned(object sender, EventArgs e)
+        {
+            if (Properties.ClearValueOnProprtiesChange)
+            {
+                suppresCheckValue = true;
+                base.Text = "";
+                base.EditValue = null;
+                suppresCheckValue = false;
+            }
         }
 
         void Properties_Changed(object sender, EventArgs e)
         {
-            suppresCheckValue = true;
-            base.Text = "";
-            base.EditValue = null;
-            suppresCheckValue = false;
             RefreshParser();
         }
 
