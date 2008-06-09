@@ -29,9 +29,10 @@ namespace Resto.Framework.Data
 
         public override bool Equals(object obj)
         {
-            if (!(obj is Entity))
+            var entity = obj as Entity;
+            if (entity == null)
                 return false;
-            return id.Equals(((Entity)obj).id);
+            return id.Equals(entity.id);
         }
 
         public override string ToString()
