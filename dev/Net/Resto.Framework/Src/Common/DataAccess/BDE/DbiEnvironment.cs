@@ -26,7 +26,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         #region Data Members
 
-        private bool disposed = false;
+        private bool disposed = true;
 
         #endregion
 
@@ -38,6 +38,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         public DbiEnvironment(string filePath)
         {
+            if (!String.IsNullOrEmpty(filePath))
+            {
             string path = Environment.GetEnvironmentVariable("PATH");
 
             path += ";" + filePath;
@@ -46,8 +48,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 "PATH",
                 path,
                 EnvironmentVariableTarget.Process);
+            }
 
             Dbi.CheckError(Dbi.Init(null));
+
+            disposed = false;
         }
 
         /// <summary>
@@ -57,6 +62,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment()
         {
             Dbi.CheckError(Dbi.Init(null));
+
+            disposed = false;
         }
 
         /// <summary>
