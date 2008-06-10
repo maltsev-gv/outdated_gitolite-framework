@@ -56,7 +56,7 @@ namespace Resto.Framework.UI.Common
             Dictionary<int, string> result = new Dictionary<int, string>();
             foreach (GridColumn clmn in view.Columns)
             {
-                if ((!clmn.Visible) || (clmn.VisibleIndex < 0))
+                if ((!clmn.Visible) || (clmn.VisibleIndex < 0) || (clmn.GroupIndex >= 0))
                     continue;
 
                 string excelMask;
