@@ -451,15 +451,16 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <None Include="vjscor.dll">
+    <None Include="..\..\..\ThirdParty\Net\vjscor.dll">
+      <Link>vjscor.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="vjsnativ.dll">
+    <None Include="..\..\..\ThirdParty\Net\vjslib.dll">
+      <Link>vjslib.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="vjslib.dll">
+    <None Include="..\..\..\ThirdParty\Net\vjsnativ.dll">
+      <Link>vjsnativ.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
