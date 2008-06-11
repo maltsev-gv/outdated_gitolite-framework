@@ -1,0 +1,291 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraTreeList;
+
+namespace Resto.Framework.UI.Common
+{
+    public partial class DropDownTreeControl : XtraUserControl
+    {
+        #region Delegates
+
+        public delegate void BeforOpen();
+        public delegate void Closed();
+
+        #endregion
+        
+        public event BeforOpen OnBeforOpen;
+        public event Closed OnClosed;
+
+        public DropDownTreeControl()
+        {
+            InitializeComponent();
+
+            this.treeList.GetStateImage += new DevExpress.XtraTreeList.GetStateImageEventHandler(this.treeList1_GetStateImage);
+            this.treeList.MouseDown += new System.Windows.Forms.MouseEventHandler(this.treeList1_MouseDown);
+            this.treeList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.treeList1_KeyDown);
+
+            this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
+            this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+        }
+
+        public TreeList TreeList
+        {
+            get { return treeList; }
+            set { treeList = value; }
+        }
+
+        public void SetCaption(String caption)
+        {
+            popupContainerEdit.Text = caption;
+        }
+
+        private void popupContainerEditGroup_Popup(object sender, EventArgs e)
+        {
+            if (OnBeforOpen != null)
+                OnBeforOpen();
+        }
+
+        void popupContainerEditGroup_Closed(object sender, ClosedEventArgs e)
+        {
+            if (OnClosed != null)
+                OnClosed();
+        }
+
+        #region TreeList
+
+        public void UpdateTreeList(bool bFirstUpdate)
+        {
+            if(!bFirstUpdate)
+                return;
+
+            UndateTreeListData(bFirstUpdate);
+            treeList.RefreshDataSource();
+        }
+
+        private void UndateTreeListData(bool bFirstUpdate)
+        {
+            for(int i = 0; i < treeList.Nodes.Count; i++)
+            {
+                UpdateNode(treeList.Nodes[i], bFirstUpdate);
+            }
+        }
+
+        private void UpdateNode(DevExpress.XtraTreeList.Nodes.TreeListNode node, bool bFirstUpdate)
+        {
+            TreeNode treeNode = node.Tag as TreeNode;
+            if (!bFirstUpdate || treeNode == null)
+            {
+                treeNode = (TreeNode) treeList.GetDataRecordByNode(node);
+                treeNode.TreeListNode = node;
+                node.Tag = treeNode;
+            }
+
+            node.Visible = treeNode.Visible;
+
+            int visibleCount = 0;
+            int countGroupNodes = 0;
+            for (int i = 0; i < node.Nodes.Count; i++)
+            {
+                UpdateNode(node.Nodes[i], bFirstUpdate);
+                if (node.Nodes[i].Visible)
+                {
+                    visibleCount++;
+                    if ((node.Nodes[i].Tag as TreeNode).IsGroupNode())
+                        countGroupNodes++; 
+                }
+
+            } 
+            
+            if (bFirstUpdate)
+            {
+                SetCheckedParentNodes(node, treeNode.InMenu);
+            }
+            
+            if (bFirstUpdate && treeNode.IsGroupNode())
+            {
+                if (visibleCount == 0)
+                {
+                    node.Visible = false;
+                    treeNode.Visible = false;
+                }
+                if (countGroupNodes == 0)
+                {
+                    node.Expanded = false;
+                }
+                else
+                {
+                    node.Expanded = true;
+                }
+            }
+        }
+
+        private TreeNode GetTreeNode(DevExpress.XtraTreeList.Nodes.TreeListNode node)
+        {
+            TreeNode treeNode = node.Tag as TreeNode; 
+            if(treeNode != null)
+                return treeNode;
+            treeNode = (TreeNode)treeList.GetDataRecordByNode(node);
+            treeNode.TreeListNode = node;
+            node.Tag = treeNode;
+            return treeNode;
+        }
+
+        private CheckState GetCheckState(DevExpress.XtraTreeList.Nodes.TreeListNode node)
+        {
+            return GetTreeNode(node).InMenu;
+        }
+
+        private void SetCheckState(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState state)
+        {
+            GetTreeNode(node).InMenu = state;
+        }
+
+        public void SetCheckedNode(DevExpress.XtraTreeList.Nodes.TreeListNode node)
+        {
+            CheckState check = GetCheckState(node);
+            if (check == CheckState.Indeterminate || check == CheckState.Unchecked)
+                check = CheckState.Checked;
+            else
+                check = CheckState.Unchecked;
+            SetCheckedNode(node, check);
+        }
+
+        public void SetCheckedNode(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
+        {
+            treeList.BeginUpdate();
+            SetCheckState(node, check);
+            SetCheckedChildNodes(node, check);
+            SetCheckedParentNodes(node, check);
+            treeList.EndUpdate();
+        }
+
+        private void SetCheckedChildNodes(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
+        {
+            for (int i = 0; i < node.Nodes.Count; i++)
+            {
+                //if (!GetTreeNode(node.Nodes[i]).Visible)
+                //    continue;
+                SetCheckState(node.Nodes[i], check);
+                SetCheckedChildNodes(node.Nodes[i], check);
+            }
+        }
+
+
+        private void SetCheckedParentNodes(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
+        {
+            if (node.ParentNode != null)
+            {
+                bool b = false;
+                CheckState state;
+                for (int i = 0; i < node.ParentNode.Nodes.Count; i++)
+                {
+                    if (!node.ParentNode.Nodes[i].Visible)
+                        continue;
+                    state = GetCheckState(node.ParentNode.Nodes[i]);
+                    if (!check.Equals(state))
+                    {
+                        b = !b;
+                        break;
+                    }
+                }
+                SetCheckState(node.ParentNode, b ? CheckState.Indeterminate : check);
+                SetCheckedParentNodes(node.ParentNode, check);
+            }
+        }
+
+        private void treeList1_GetStateImage(object sender, DevExpress.XtraTreeList.GetStateImageEventArgs e)
+        {
+            CheckState check = GetCheckState(e.Node);
+            if (check == CheckState.Unchecked)
+                e.NodeImageIndex = 0;
+            else if (check == CheckState.Checked)
+                e.NodeImageIndex = 1;
+            else e.NodeImageIndex = 2;
+        }
+
+        private void treeList1_KeyDown(object sender, System.Windows.Forms.KeyEventArgs e)
+        {
+            if (e.KeyData == Keys.Space)
+            {
+                SetCheckedNode(treeList.FocusedNode);
+                if (OnClosed != null)
+                    OnClosed();
+            }
+        }
+
+        private void treeList1_MouseDown(object sender, System.Windows.Forms.MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                DevExpress.XtraTreeList.TreeListHitInfo hInfo = treeList.CalcHitInfo(new Point(e.X, e.Y));
+                if (hInfo.HitInfoType == HitInfoType.SelectImage)//StateImage)
+                    SetCheckedNode(hInfo.Node);
+                if (OnClosed != null)
+                    OnClosed();
+            }
+        }
+
+        #endregion
+
+        public abstract class TreeNode
+        {
+            protected CheckState inMenu;
+            protected string name;
+            protected Guid? parentGuid;
+            protected Guid? thisId;
+            private Boolean visible = true;
+            private DevExpress.XtraTreeList.Nodes.TreeListNode treeListNode;
+
+            public TreeNode(Guid? thisId, Guid? parentGuid, CheckState inMenu, string name)
+            {
+                this.thisId = thisId;
+                this.parentGuid = parentGuid;
+                this.inMenu = inMenu;
+                this.name = name;
+            }
+
+            public string Name
+            {
+                get { return name; }
+            }
+
+            public CheckState InMenu
+            {
+                get { return inMenu; }
+                set { inMenu = value; }
+            }
+
+            public Guid Id
+            {
+                get { return thisId.HasValue ? thisId.Value : Guid.Empty; }
+            }
+
+            public Guid? ParentId
+            {
+                get
+                {
+                    if (parentGuid.HasValue)
+                        return parentGuid;
+                    return Guid.Empty;
+                }
+            }
+
+            public Boolean Visible
+            {
+                get { return visible; }
+                set { visible = value; }
+            }
+
+            public DevExpress.XtraTreeList.Nodes.TreeListNode TreeListNode
+            {
+                get { return treeListNode; }
+                set { treeListNode = value; }
+            }
+
+            abstract public Boolean IsGroupNode();
+        }
+    }
+}
