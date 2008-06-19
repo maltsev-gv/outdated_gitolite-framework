@@ -13,6 +13,7 @@ namespace Resto.Framework.UI.Common
     {
         private bool allowCopy = true;
         private bool allowPaste = true;
+        private bool allowCut = true;
 
         [Browsable(true)]
         public bool AllowCopy
@@ -26,6 +27,13 @@ namespace Resto.Framework.UI.Common
         {
             get { return allowPaste; }
             set { allowPaste = value; }
+        }
+
+        [Browsable(true)]
+        public bool AllowCut
+        {
+            get { return allowCut; }
+            set { allowCut = value; }
         }
 
         protected override DevExpress.XtraGrid.Columns.GridColumnCollection CreateColumnCollection()

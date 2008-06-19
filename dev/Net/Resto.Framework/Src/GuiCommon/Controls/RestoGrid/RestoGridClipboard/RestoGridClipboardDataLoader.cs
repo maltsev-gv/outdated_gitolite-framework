@@ -29,6 +29,10 @@ namespace Resto.Framework.UI.Common
                 return new List<int>();
             IList dataSource = (IList)gridView.DataSource;
             IList pasteData = new List<object>();
+            int fRowIndex = gridView.FocusedRowHandle;
+            if (fRowIndex < 0)
+                fRowIndex = 0;
+
             foreach (Dictionary<string, object> record in clipboardData.DataSource)
             {
                 Type type = instanceType;
@@ -36,7 +40,8 @@ namespace Resto.Framework.UI.Common
                     type=genericArguments[0];
                 object data = CreateObject(type, record);
                 pasteData.Add(data);
-                dataSource.Insert(0, data);
+                dataSource.Insert(fRowIndex, data);
+                fRowIndex++;
                 if (PasteRecord != null)
                     PasteRecord(data);
             }

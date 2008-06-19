@@ -770,9 +770,64 @@ namespace Resto.Framework.UI.Common
             menu.Items.Clear();
             GridView view = MainView as GridView;
             if (e.Button == System.Windows.Forms.MouseButtons.Right && showContextMenu && view != null
-                && (showDeleteMenuItem || showEditMenuItem||ShowClipboardMenu
+                && (showDeleteMenuItem || showEditMenuItem || ShowClipboardMenu
                     || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
             {
+                if (ShowClipboardMenu && Clipboard != null && (this.MainView is RestoGridView ||
+                                                               this.MainView is RestoBandedGridView))
+                {
+                    bool isShowCopy = true;
+                    bool isShowPaste = true;
+                    bool isShowCut = true;
+
+                    if (this.MainView is RestoGridView)
+                    {
+                        isShowCopy = (this.MainView as RestoGridView).AllowCopy;
+                        isShowPaste = (this.MainView as RestoGridView).AllowPaste;
+                        isShowCut = (this.MainView as RestoGridView).AllowCut;
+                    }
+                    else if (this.MainView is RestoBandedGridView)
+                    {
+                        isShowCopy = (this.MainView as RestoBandedGridView).AllowCopy;
+                        isShowPaste = (this.MainView as RestoBandedGridView).AllowPaste;
+                        isShowCut = (this.MainView as RestoBandedGridView).AllowCut;
+                    }
+
+                    if (isShowCopy)
+                    {
+                        ToolStripMenuItem copyItem = new ToolStripMenuItem(CONTEXT_MENU_CLIPBOARD_COPY);
+                        copyItem.Click += delegate
+                                              {
+                                                  Clipboard.CopyToClipboard();
+                                              };
+                        menu.Items.Add(copyItem);
+                    }
+                    if (isShowCut)
+                    {
+                        ToolStripMenuItem cutItem = new ToolStripMenuItem(CONTEXT_MENU_CLIPBOARD_CUT);
+                        cutItem.Click += delegate
+                                             {
+                                                 Clipboard.CutToClipBoard();
+                                             };
+                        //bool cutEnabled =
+                        //    !(((this.MainView as GridView).FocusedRowHandle) == this.MainView.RowCount - 1);
+                        //cutEnabled = cutEnabled & (this.MainView.RowCount > 1);
+                        //cutItem.Enabled = cutEnabled;
+                        menu.Items.Add(cutItem);
+                    }
+
+                    if (isShowPaste)
+                    {
+                        ToolStripMenuItem pasteItem = new ToolStripMenuItem(CONTEXT_MENU_CLIPBOARD_PASTE);
+                        pasteItem.Click += delegate
+                                               {
+                                                   Clipboard.PasteFromClipBoard();
+                                               };
+                        menu.Items.Add(pasteItem);
+                    }
+                }
+
+
                 GridHitInfo info = view.CalcHitInfo(e.Location);
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
@@ -814,56 +869,15 @@ namespace Resto.Framework.UI.Common
                                                 };
                         menu.Items.Add(deleteItem);
                     }
-                    if (ShowClipboardMenu&&Clipboard!=null&&(this.MainView is RestoGridView||
-                        this.MainView is RestoBandedGridView))
-                    {
-                        bool isShowCopy = true;
-                        bool isShowPaste = true;
-                        if (this.MainView is RestoGridView)
-                        {
-                            isShowCopy = (this.MainView as RestoGridView).AllowCopy;
-                            isShowPaste = (this.MainView as RestoGridView).AllowPaste;
-                        }
-                        else if (this.MainView is RestoBandedGridView)
-                        {
-                            isShowCopy = (this.MainView as RestoBandedGridView).AllowCopy;
-                            isShowPaste = (this.MainView as RestoBandedGridView).AllowPaste;
-                        }
-
-                        if (isShowCopy)
-                        {
-                            ToolStripMenuItem copyItem = new ToolStripMenuItem(CONTEXT_MENU_CLIPBOARD_COPY);
-                            copyItem.Click += delegate
-                                                  {
-                                                      Clipboard.CopyToClipboard();
-                                                  };
-                            menu.Items.Add(copyItem);
-
-                            ToolStripMenuItem cutItem = new ToolStripMenuItem(CONTEXT_MENU_CLIPBOARD_CUT);
-                            cutItem.Click += delegate
-                                                 {
-                                                     Clipboard.CutToClipBoard();
-                                                 };
-                            menu.Items.AddRange(new ToolStripItem[] {copyItem, cutItem});
-                        }
-                        if (isShowPaste)
-                        {
-                            ToolStripMenuItem pasteItem = new ToolStripMenuItem(CONTEXT_MENU_CLIPBOARD_PASTE);
-                            pasteItem.Click += delegate
-                                                   {
-                                                       Clipboard.PasteFromClipBoard();
-                                                   };
-                            menu.Items.Add(pasteItem);
-                        }
-                    }
                     foreach (ToolStripItem item in contextMenuItems)
                     {
                         menu.Items.Add(item);
                     }
-                    if (OnShowContextMenu != null)
-                        OnShowContextMenu(this, e);
-                    menu.Show(this, e.Location);
                 }
+                if (OnShowContextMenu != null)
+                    OnShowContextMenu(this, e);
+                menu.Show(this, e.Location);
+
             }
         }
 

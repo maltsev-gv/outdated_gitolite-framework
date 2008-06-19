@@ -17,6 +17,8 @@ namespace Resto.Framework.UI.Common
             List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
             foreach (object obj in data)
             {
+                if (IsEmptyRow(obj))
+                    continue;
                 Dictionary<string,object> element=new Dictionary<string,object>();
                 foreach (RestoClipBoardGridColumn column in columns)
                 {
@@ -31,6 +33,19 @@ namespace Resto.Framework.UI.Common
                     result.Add(element);
             }
             return result;
+        }
+
+        //TODO - пока пустота определяется по полю Product.
+        private bool IsEmptyRow(object dataRow)
+        {
+            Type rowType = dataRow.GetType();
+            PropertyInfo[] props = rowType.GetProperties();
+            foreach(PropertyInfo prop in props)
+            {
+                if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase))
+                    return (prop.GetValue(dataRow, null) == null);
+            }
+            return false;
         }
 
         private object FillElementField(object source, string FieldName)
@@ -68,9 +83,12 @@ namespace Resto.Framework.UI.Common
             IList gridDataSource = (IList)gridView.DataSource;
             foreach (int ind in selectedRowIndexes)
             {
-                int dataSourceIndex = gridView.GetDataSourceRowIndex(ind);                
-                result.ClipboardDataIndexes.Add(dataSourceIndex);
-                selectedSource.Add(gridDataSource[dataSourceIndex]);
+                int dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
+                if (dataSourceIndex > -1)
+                {
+                    result.ClipboardDataIndexes.Add(dataSourceIndex);
+                    selectedSource.Add(gridDataSource[dataSourceIndex]);
+                }
             }
             if (operationType == RestoClipboardOperationType.Cut)
                 RemoveRowsFromDataSource(selectedSource);
@@ -83,7 +101,8 @@ namespace Resto.Framework.UI.Common
         {
             IList dataSource = (IList)gridView.DataSource;
             foreach (object obj in removedObjects)
-                dataSource.Remove(obj);
+                if(!IsEmptyRow(obj))
+                    dataSource.Remove(obj);
             if (dataSource.Count == 0)
             {
                 Type t = dataSource.GetType();

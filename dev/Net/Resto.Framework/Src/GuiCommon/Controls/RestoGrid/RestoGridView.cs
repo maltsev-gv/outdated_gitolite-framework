@@ -13,6 +13,14 @@ namespace Resto.Framework.UI.Common
         private readonly GridStateSaver stateSaver = new GridStateSaver();
         private bool allowCopy = true;
         private bool allowPaste = true;
+        private bool allowCut = true;
+
+        [Browsable(true)]
+        public bool AllowCut
+        {
+            get { return allowCut; }
+            set { allowCut = value; }
+        }
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GetActualObjectDelegate OnGetActualObject

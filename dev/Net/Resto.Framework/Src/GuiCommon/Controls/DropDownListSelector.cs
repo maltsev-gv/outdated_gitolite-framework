@@ -31,6 +31,7 @@ namespace Resto.Framework.UI.Common
         private ToStringHandler _listCaptionHandler;
         private string caption = "";
         private string visibleCaption = "";
+        private bool isNeedSelectAll = true;
 
         public bool NeedCheckAll { get; set; }
 
@@ -147,6 +148,12 @@ namespace Resto.Framework.UI.Common
                 _listCaptionHandler = value;
                 FillList();
             }
+        }
+
+        public bool IsNeedSelectAll
+        {
+            get { return isNeedSelectAll; }
+            set { isNeedSelectAll = value; }
         }
 
         #region IChangeable Members
@@ -309,20 +316,23 @@ namespace Resto.Framework.UI.Common
         {
             SuspendLayout();
             Menu.SuspendLayout();
-            foreach (object o in Menu.Items)
+            if (isNeedSelectAll)
             {
-                ToolStripMenuItem item = o as ToolStripMenuItem;
-
-                if (item == null || !_data.Contains(item.Tag) || _selectedData.Contains(item.Tag))
+                foreach (object o in Menu.Items)
                 {
-                    continue;
+                    ToolStripMenuItem item = o as ToolStripMenuItem;
+
+                    if (item == null || !_data.Contains(item.Tag) || _selectedData.Contains(item.Tag))
+                    {
+                        continue;
+                    }
+                    _selectedData.Add(item.Tag);
+                    item.Checked = true;
                 }
-                _selectedData.Add(item.Tag);
-                item.Checked = true;
-            }
-            if (OnSelectionChanged != null)
-            {
-                OnSelectionChanged();
+                if (OnSelectionChanged != null)
+                {
+                    OnSelectionChanged();
+                }
             }
             Menu.ResumeLayout();
             ResumeLayout();
