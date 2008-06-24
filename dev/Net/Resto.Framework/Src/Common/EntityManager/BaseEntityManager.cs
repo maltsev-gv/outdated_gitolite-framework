@@ -16,7 +16,7 @@ namespace Resto.Framework.Data
 
         public virtual string CacheFilePath
         {
-            get { return ""; }
+            get { return String.Empty; }
         }
 
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();

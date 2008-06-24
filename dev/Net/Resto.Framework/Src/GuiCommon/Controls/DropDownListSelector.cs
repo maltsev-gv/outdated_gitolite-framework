@@ -29,8 +29,8 @@ namespace Resto.Framework.UI.Common
         private readonly ToolStripItem closeMenuItem;
         private ToStringHandler _buttonCaptionHandler;
         private ToStringHandler _listCaptionHandler;
-        private string caption = "";
-        private string visibleCaption = "";
+        private string caption = String.Empty;
+        private string visibleCaption = String.Empty;
         private bool isNeedSelectAll = true;
 
         public bool NeedCheckAll { get; set; }
@@ -226,13 +226,13 @@ namespace Resto.Framework.UI.Common
 
         private void UpdateCaption()
         {
-            Button.ToolTip = "";
+            Button.ToolTip = String.Empty;
             visibleCaption = "";
             foreach (object o in _selectedData)
             {
-                Button.ToolTip += Button.ToolTip != "" ? ", " : "";
+                Button.ToolTip += Button.ToolTip != String.Empty ? ", " : String.Empty;
                 Button.ToolTip += _buttonCaptionHandler(o);
-                visibleCaption += visibleCaption != "" ? ", " : "";
+                visibleCaption += visibleCaption != String.Empty ? ", " : String.Empty;
                 visibleCaption += _buttonCaptionHandler(o);
             }
             if (_selectedData.Count > 0)
