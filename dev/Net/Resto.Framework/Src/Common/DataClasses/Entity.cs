@@ -15,6 +15,7 @@ namespace Resto.Framework.Data
 
         public Entity()
         {
+            this.id = Guid.NewGuid();
         }
 
         public Entity(Guid id)
