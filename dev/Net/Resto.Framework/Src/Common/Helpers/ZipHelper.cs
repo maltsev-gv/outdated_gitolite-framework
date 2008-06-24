@@ -13,11 +13,12 @@ namespace Resto.Framework.Common
     public static class ZipHelper
     {
         #region Общие свойста и методы
-        // внутренний экземпляр логгера
-        //private static readonly ILog LOG = LogFactory.GetLogger(typeof(ZipHelper));
 
         // размера буфера для чтения/записи данных. Меньше 10Кб чтобы не загружать Large Object Heap
         private const int BUFF_SIZE = 1024 * 8;
+
+        // дефолтное расширение для файлов
+        public const string DEFAULT_EXTENSION = ".zip";
 
         /// <summary>
         /// Получить название для временного файла
@@ -39,9 +40,8 @@ namespace Resto.Framework.Common
                 if (File.Exists(tempFileName))
                     File.Delete(tempFileName);
             }
-            catch //(Exception e)
+            catch 
             {
-                //LOG.ErrorFormat("Error on temporary file '{0}' deleting: {1}", tempFileName, e.Message);
             }
         }
         #endregion
@@ -116,10 +116,9 @@ namespace Resto.Framework.Common
         {
             ZipOutputStream outStream = new ZipOutputStream(new java.io.FileOutputStream(zipFileName));
             outStream.setLevel(Deflater.BEST_COMPRESSION);
-            string comment = String.Format("Zipped '{0}' by {1} at {2}",
+            /*string comment = String.Format("Zipped '{0}' by {1} at {2}",
                 packedObjectName, typeof(ZipHelper), DateTime.Now);
-            outStream.setComment(comment);
-            //LOG.Debug("Creating : " + zipFileName);
+            outStream.setComment(comment);*/
             return outStream;
         }
 
@@ -350,7 +349,17 @@ namespace Resto.Framework.Common
                 // получаем оригинальное имя файла
                 string fname = Path.GetFileName(entry.getName());
                 // формируем абсолютный путь к папке, содержащей файл (относительно папки для распаковки)
-                string newpath = Path.Combine(rootPath, Path.GetDirectoryName(entry.getName()));
+                string dname = Path.GetDirectoryName(entry.getName());
+                string newpath;
+                if (String.IsNullOrEmpty(dname) || (dname == "\\"))
+                {
+                    newpath = rootPath;
+                }
+                else
+                {
+                    newpath = Path.Combine(rootPath, dname);    
+                }
+                
                 // создаем папку
                 Directory.CreateDirectory(newpath);
                 // форимруем абсолютный путь для извлекаемого файла

@@ -75,6 +75,11 @@ namespace Resto.Framework.Xml
         {
             try
             {
+                if (doc.DocumentElement == null)
+                {
+                    throw new RestoException("Invalid XmlDocument: DocumentElement is null");
+                }
+
                 if (doc.DocumentElement.HasAttribute("xmlns"))
                 {
                     doc.DocumentElement.RemoveAttribute("xmlns");
