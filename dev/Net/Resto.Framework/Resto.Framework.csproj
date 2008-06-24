@@ -214,11 +214,13 @@
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
+    <Compile Include="Src\Common\IDiscountStrategyManager.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
     <Compile Include="Src\Common\Log\LogWrapper.cs" />
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
+    <Compile Include="Src\Common\NamedValue.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
@@ -228,6 +230,13 @@
     <Compile Include="Src\GuiCommon\Controls\DropDownTreeControl.Designer.cs">
       <DependentUpon>DropDownTreeControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Controls\CommonEditDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\CommonEditDialog.Designer.cs">
+      <DependentUpon>CommonEditDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\IValidator.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumn.cs">
@@ -263,6 +272,15 @@
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParser.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParserBase.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditTextParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\ValidatedControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\WizardControl.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\WizardControl.Designer.cs">
+      <DependentUpon>WizardControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
@@ -421,6 +439,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
       <DependentUpon>ActiveButton.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\CommonEditDialog.resx">
+      <DependentUpon>CommonEditDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
