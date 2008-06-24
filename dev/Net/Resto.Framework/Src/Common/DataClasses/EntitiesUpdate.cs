@@ -8,6 +8,7 @@ namespace Resto.Framework.Data
     {
         private List<EntitiesUpdateItem> items;
         private bool fullUpdate;
+        private string version;
 
         public EntitiesUpdate() { }
 
@@ -30,6 +31,11 @@ namespace Resto.Framework.Data
             set { fullUpdate = value; }
         }
 
+        public string Version
+        {
+            get { return version; }
+            set { version = value; }
+        }
     }
 
 }
