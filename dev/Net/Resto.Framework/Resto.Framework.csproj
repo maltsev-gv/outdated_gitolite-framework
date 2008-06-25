@@ -473,6 +473,10 @@
       <DependentUpon>RestoGrid.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\WizardControl.resx">
+      <DependentUpon>WizardControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
       <SubType>Designer</SubType>
