@@ -7,4 +7,12 @@
             get { return 3; }
         }
     }
+
+    public class RestoTextEditAmountSpecialParser : RestoTextEditSumParserBase
+    {
+        public override int DecimalDigits
+        {
+            get { return 4; }
+        }
+    }
 }
