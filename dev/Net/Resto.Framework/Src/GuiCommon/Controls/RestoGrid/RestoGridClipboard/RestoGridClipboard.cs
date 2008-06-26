@@ -12,6 +12,9 @@ namespace Resto.Framework.UI.Common
     public delegate void RestoClipboardDataOperationDelegate(RestoClipboardOperationDataInfo e);
     public delegate void RestoClipboardPasteRecordDelegate(object pastedRecord);
 
+    /// <summary>
+    /// Буфер обмена, работающий с RestoGrid
+    /// </summary>
     public class RestoGridClipboard
     {
         private List<Dictionary<string, object>> dataSource = 
@@ -49,6 +52,9 @@ namespace Resto.Framework.UI.Common
 
         public Type InstanceType { get; set; }
 
+        /// <summary>
+        /// Событие, возникающее после полного копирования в у
+        /// </summary>
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforeCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;

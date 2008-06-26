@@ -240,6 +240,7 @@ namespace Resto.Framework.UI.Common
         public event ContextActionDelegate ContextAction;
         public event GoToNextCell OnGoToNextCell;
         public event ContexMenuShowedDelegate OnShowContextMenu;
+        public event EventHandler DefaultLayoutClicked;
 
         #endregion Events
 
@@ -897,6 +898,8 @@ namespace Resto.Framework.UI.Common
 
         private void chooser_DefaultLayoutClicked(object sender, EventArgs e)
         {
+            if (DefaultLayoutClicked != null)
+                DefaultLayoutClicked(sender, e);
             BaseView view = MainView;
             if (view == null || !oldLayouts.ContainsKey(view))
                 return;

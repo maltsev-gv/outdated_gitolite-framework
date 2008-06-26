@@ -200,8 +200,16 @@ namespace Resto.Framework.UI.Common
             else
             {
                 item.Checked = true;
-                column.VisibleIndex = savedData[column].VisibleIndex;
+                //column.VisibleIndex = savedData[column].VisibleIndex;
+                //if (column.VisibleIndex == -1)
+                //    column.VisibleIndex = cMenu.Items.IndexOf(item);
                 column.Visible = true;
+            }
+            for(int i=0;i<cMenu.Items.Count;i++)
+            {
+                GridColumn curColumn = (GridColumn)cMenu.Items[i].Tag;
+                if(curColumn!=null&&curColumn.Visible)
+                    curColumn.VisibleIndex = i;
             }
             if (lsh != null)
                 lsh.SaveLayout();

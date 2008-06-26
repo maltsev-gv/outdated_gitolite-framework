@@ -5,15 +5,25 @@ using System.Collections;
 
 namespace Resto.Framework.UI.Common
 {
+    /// <summary>
+    /// Перечисление, описывающее тип операции над буфером обмена
+    /// </summary>
     public enum RestoClipboardOperationType
     {
         Copy,Cut,Paste
     }
 
+    /// <summary>
+    /// Класс, описывающий текущее действие с буфером обмена.
+    /// Используется в событиях буфера обмена.
+    /// </summary>
     public class RestoClipboardOperationInfo
     {
         private bool cancel = false;
 
+        /// <summary>
+        /// Свойство, отвечающее за проведение операции
+        /// </summary>
         public bool Cancel
         {
             get { return cancel; }

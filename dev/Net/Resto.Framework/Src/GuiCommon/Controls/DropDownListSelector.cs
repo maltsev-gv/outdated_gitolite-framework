@@ -52,7 +52,7 @@ namespace Resto.Framework.UI.Common
             chooseAllMenuItem = new ToolStripMenuItem("Выбрать все", null);
             chooseNoneMenuItem = new ToolStripMenuItem("Очистить все", null);
 
-            chooseAllMenuItem.Click += defaultsMenuItem_Click;
+            chooseAllMenuItem.Click += new EventHandler(chooseAllMenuItem_Click);
             chooseNoneMenuItem.Click += chooseNoneMenuItem_Click;
             OnSelectionChanged += DropDownListSelector_OnSelectionChanged;
             Button.ShowToolTips = true;
@@ -60,6 +60,15 @@ namespace Resto.Framework.UI.Common
             Menu.Closed += Menu_Closed;
             Menu.Opened += Menu_Opened;
             Menu.Closing += Menu_Closing;
+        }
+
+        void chooseAllMenuItem_Click(object sender, EventArgs e)
+        {
+            SuspendLayout();
+            Menu.SuspendLayout();
+            selectAll();
+            Menu.ResumeLayout();
+            ResumeLayout();
         }
 
         public DropDownListSelector(IList data)
@@ -312,27 +321,32 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        private void selectAll()
+        {
+            foreach (object o in Menu.Items)
+            {
+                ToolStripMenuItem item = o as ToolStripMenuItem;
+
+                if (item == null || !_data.Contains(item.Tag) || _selectedData.Contains(item.Tag))
+                {
+                    continue;
+                }
+                _selectedData.Add(item.Tag);
+                item.Checked = true;
+            }
+            if (OnSelectionChanged != null)
+            {
+                OnSelectionChanged();
+            }
+        }
+
         private void defaultsMenuItem_Click(object sender, EventArgs e)
         {
             SuspendLayout();
             Menu.SuspendLayout();
             if (isNeedSelectAll)
             {
-                foreach (object o in Menu.Items)
-                {
-                    ToolStripMenuItem item = o as ToolStripMenuItem;
-
-                    if (item == null || !_data.Contains(item.Tag) || _selectedData.Contains(item.Tag))
-                    {
-                        continue;
-                    }
-                    _selectedData.Add(item.Tag);
-                    item.Checked = true;
-                }
-                if (OnSelectionChanged != null)
-                {
-                    OnSelectionChanged();
-                }
+                selectAll();
             }
             Menu.ResumeLayout();
             ResumeLayout();

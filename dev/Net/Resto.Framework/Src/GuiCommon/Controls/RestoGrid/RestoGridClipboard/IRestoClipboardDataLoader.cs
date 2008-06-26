@@ -5,6 +5,7 @@ using DevExpress.XtraGrid.Views.Grid;
 
 namespace Resto.Framework.UI.Common
 {
+
     public interface IRestoClipboardDataLoader
     {
         List<int> LoadData(RestoClipboardData data,GridView gridView);

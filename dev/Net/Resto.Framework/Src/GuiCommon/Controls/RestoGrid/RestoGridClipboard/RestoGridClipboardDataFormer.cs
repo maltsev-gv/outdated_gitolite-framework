@@ -113,8 +113,9 @@ namespace Resto.Framework.UI.Common
                     dataSource.Add(data);
                 }
             }
-
+            
             gridView.RefreshData();
+            gridView.ClearSelection();
         }
 
         public RestoGridClipboardDataFormer()
