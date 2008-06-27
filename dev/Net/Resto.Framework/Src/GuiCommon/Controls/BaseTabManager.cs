@@ -505,10 +505,9 @@ namespace Resto.Framework.UI.Common
             controlMap.Add(id, userControl);
             handlersMap.Add(id, closeTabHandler);
             focusHandlersMap.Add(id, focusTabHandler);
-            helpMap.Add(id, helpIndex);
-
+            helpMap[id] = helpIndex;
             tabControl.SelectedTabPage = tabPage;
-            ShortcutHelper.SubscribeToShortcut(userControl, Keys.Control | Keys.F4, delegate { DeleteCurrentTab(); });
+            ShortcutHelper.SubscribeToShortcut(userControl, Keys.Control | Keys.F4, DeleteCurrentTab);
 
             AfterAddOrSelectPage(userControl);
 

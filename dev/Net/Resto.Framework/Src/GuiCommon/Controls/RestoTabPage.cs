@@ -21,7 +21,7 @@ namespace Resto.Framework.UI.Common
             this.userControl = userControl;
             Tag = id;
 
-            parent.TabPages.Insert(parent.SelectedTabPageIndex + 1, this);
+            parent.TabPages.Insert(0, this);
 
             group = new GroupControl();
             group.Dock = DockStyle.Fill;
