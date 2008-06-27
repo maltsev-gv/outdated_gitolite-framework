@@ -92,7 +92,7 @@ namespace Resto.Framework.Xml
         private readonly XmlCompoundHelper helper;
         private readonly List<FieldInfoEx> fields;
         private readonly object[] valuesPrototype;
-        internal static readonly FieldInfo idField = typeof(Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        public static readonly FieldInfo idField = typeof(Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
         private readonly ConstructorInfo cons;
         private readonly bool isEntity;
         private readonly bool isPersistedEntity;
