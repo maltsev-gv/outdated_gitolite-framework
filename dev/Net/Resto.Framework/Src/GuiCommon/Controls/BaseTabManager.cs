@@ -173,6 +173,7 @@ namespace Resto.Framework.UI.Common
                 FocusTabHandler focusHandler = focusHandlersMap[lastId];
                 focusHandlersMap.Remove(lastId);
                 focusHandlersMap.Add(newId, focusHandler);
+                helpMap[newId] = helpMap[lastId];
             }
         }
 
@@ -451,8 +452,6 @@ namespace Resto.Framework.UI.Common
             else
             {
                 UpdateVisibility();
-
-                AfterTabLoadDate(control);
             }
         }
 
@@ -515,6 +514,8 @@ namespace Resto.Framework.UI.Common
             tabPage.Focus();
             userControl.Focus();
             tabControl.FirstVisiblePageIndex = tabControl.SelectedTabPageIndex;
+
+            AfterTabLoadDate(userControl);
 
 
             //TODO : изучить некорректный переход по TAB в CashBook
