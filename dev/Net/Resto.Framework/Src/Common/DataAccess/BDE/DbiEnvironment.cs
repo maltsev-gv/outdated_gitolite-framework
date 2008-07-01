@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel;
+using System.IO;
 using System.Runtime.InteropServices;
 
 namespace Resto.Framework.Common.DataAccess.BDE
@@ -18,15 +20,22 @@ namespace Resto.Framework.Common.DataAccess.BDE
     /// </exception>
     public class DbiEnvironment : IDisposable
     {
-        private static class NativeMethods
+        private static class SafeNativeMethods
         {
-            [DllImport("kernel32.dll", EntryPoint = "SetDllDirectory", CharSet = CharSet.Auto)]
+            [DllImport("kernel32.dll", EntryPoint="SetDllDirectory", CharSet=CharSet.Auto, SetLastError=true)]
             public static extern bool SetDllDirectory(string path);
+
+            [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+            public static extern IntPtr LoadLibrary(string libFilename);
+
+            [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+            public static extern bool FreeLibrary(HandleRef hModule);
         }
 
         #region Data Members
 
         private bool disposed = true;
+        private IntPtr handle = IntPtr.Zero;
 
         #endregion
 
@@ -36,23 +45,25 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// Initializes a new instance of the <see cref="Resto.Framework.Common.DataAccess.BDE.DbiEnvironment"/> with the directory where BDE dlls are located.
         /// <seealso cref="Dbi.Init"/>
         /// </summary>
-        public DbiEnvironment(string filePath)
+        public DbiEnvironment(string dllPath)
         {
-            if (!String.IsNullOrEmpty(filePath))
+            string fileName = "idapi32.dll";
+
+            if (!String.IsNullOrEmpty(dllPath))
             {
-            string path = Environment.GetEnvironmentVariable("PATH");
+                fileName = Path.Combine(dllPath, fileName);
+            }
 
-            path += ";" + filePath;
+            this.handle = SafeNativeMethods.LoadLibrary(fileName);
 
-            Environment.SetEnvironmentVariable(
-                "PATH",
-                path,
-                EnvironmentVariableTarget.Process);
+            if (this.handle == IntPtr.Zero)
+            {
+                throw new Win32Exception("Библиотеки BDE не найдены. Попробуйте переустановить приложение.");
             }
 
             Dbi.CheckError(Dbi.Init(null));
 
-            disposed = false;
+            this.disposed = false;
         }
 
         /// <summary>
@@ -62,8 +73,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment()
         {
             Dbi.CheckError(Dbi.Init(null));
-
-            disposed = false;
+            this.disposed = false;
         }
 
         /// <summary>
@@ -74,6 +84,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment(Dbi.Env pEnv)
         {
             Dbi.CheckError(Dbi.Init(pEnv));
+            this.disposed = false;
         }
 
         #endregion
@@ -114,6 +125,21 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 if (!disposed)
                 {
                     Dbi.Exit();
+
+                    //
+                    // Dirty Hack - calling FreeLibrary in loop to ensure library actually unloaded
+                    //
+
+                    HandleRef handle = new HandleRef(null, this.handle);
+
+                    bool ret;
+
+                    do
+                    {
+                        ret = SafeNativeMethods.FreeLibrary(handle);
+                    }
+                    while (ret);
+
                     disposed = true;
                 }
             }
