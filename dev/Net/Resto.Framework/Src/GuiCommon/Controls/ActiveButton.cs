@@ -11,7 +11,8 @@ namespace Resto.Framework.UI.Common
     public enum ActiveButtonType
     {
         RefreshButton,
-        ApplyButton
+        ApplyButton,
+        SensitiveButton
     }
 
     public interface IChangeable
@@ -39,7 +40,6 @@ namespace Resto.Framework.UI.Common
         public ActiveButton()
         {
             Click += ActiveButton_Click;
-
             ParentChanged += ActiveButton_ParentChanged;
         }
 
@@ -53,12 +53,32 @@ namespace Resto.Framework.UI.Common
             switch (type)
             {
                 case ActiveButtonType.RefreshButton:
-                    ShortcutHelper.SubscribeControl(this, this, ActiveButton_ParentChanged, (Keys.Control | Keys.R));
-                    ShortcutHelper.SubscribeControl(this, this, ActiveButton_ParentChanged, Keys.F5);
+                {
+                    ShortcutHelper.SubscribeControl(
+                        this,
+                        this,
+                        ActiveButton_ParentChanged,
+                        (Keys.Control | Keys.R));
+
+                    ShortcutHelper.SubscribeControl(
+                        this,
+                        this,
+                        ActiveButton_ParentChanged,
+                        Keys.F5);
+
                     break;
+                }
+
                 case ActiveButtonType.ApplyButton:
-                    ShortcutHelper.SubscribeControl(this, this, ActiveButton_ParentChanged, (Keys.Control | Keys.S));
+                {
+                    ShortcutHelper.SubscribeControl(
+                        this,
+                        this,
+                        ActiveButton_ParentChanged,
+                        (Keys.Control | Keys.S));
+
                     break;
+                }
             }
         }
 
@@ -128,6 +148,7 @@ namespace Resto.Framework.UI.Common
             switch (type)
             {
                 case ActiveButtonType.RefreshButton:
+                case ActiveButtonType.SensitiveButton:
                     Font = new Font(Font, FontStyle.Bold);
                     break;
 
@@ -160,6 +181,7 @@ namespace Resto.Framework.UI.Common
             switch (type)
             {
                 case ActiveButtonType.RefreshButton:
+                case ActiveButtonType.SensitiveButton:
                     Font = new Font(Font, FontStyle.Regular);
                     break;
 
@@ -207,10 +229,13 @@ namespace Resto.Framework.UI.Common
                 for (int i = 0; i < value.Length; i++)
                 {
                     SubscribedControlWrap cw = value[i];
-                    if (cw.SubscribedControl == null || list.Contains(cw.SubscribedControl))
+
+                    if (cw.SubscribedControl == null ||
+                        list.Contains(cw.SubscribedControl))
                     {
                         continue;
                     }
+
                     list.Add(cw.SubscribedControl);
                 }
 
@@ -225,7 +250,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        #endregion
+        #endregion Properties
 
         #region Classes
 
