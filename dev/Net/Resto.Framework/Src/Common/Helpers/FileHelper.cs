@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 
 namespace Resto.Framework.Common
 {
@@ -27,11 +28,28 @@ namespace Resto.Framework.Common
         /// <returns>Результирующее имя файла</returns>
         public static string NormalizeFileName(string fileName, char replaceChar)
         {
-            foreach (char badChar in Path.GetInvalidFileNameChars())
+            return NormalizeFileName(fileName, replaceChar, null);
+        }
+
+        /// <summary>
+        /// Заменить все недопустимые символы в имени файла
+        /// </summary>
+        /// <param name="fileName">Исходное имя файла</param>
+        /// <param name="replaceChar">Символ, который будет использоваться при замене</param>
+        /// <param name="additionalInvalidChars">Дополнительные символы, использование которых в имени файлов запрещено</param>
+        /// <returns>Результирующее имя файла</returns>
+        public static string NormalizeFileName(string fileName, char replaceChar, char[] additionalInvalidChars)
+        {
+            List<char> invalidChars = new List<char>(Path.GetInvalidFileNameChars());
+            if (additionalInvalidChars != null)
+            {
+                invalidChars.AddRange(additionalInvalidChars);
+            }
+            foreach (char badChar in invalidChars)
             {
                 int ind = fileName.IndexOf(badChar);
                 if (ind >= 0)
-                    fileName = fileName.Replace(badChar, ' ');
+                    fileName = fileName.Replace(badChar, replaceChar);
             }
             return fileName;
         }

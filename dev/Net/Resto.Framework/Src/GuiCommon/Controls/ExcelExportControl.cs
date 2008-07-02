@@ -213,7 +213,7 @@ namespace Resto.Framework.UI.Common
             {
                 fileName = GuidGenerator.Next() + ".xls";
             }
-            return Path.GetTempPath() + FileHelper.NormalizeFileName(fileName);
+            return OfficeHelper.GetNormalizeFilePath(Path.GetTempPath(), fileName);
         }
 
         private void CheckObsoleteDataSources()

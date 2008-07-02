@@ -19,6 +19,8 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public abstract class OfficeHelper : DisposableObject
     {
+        public const int MAX_FILE_NAME_LENGTH = 180;
+
         protected static readonly object staticSyncObj = new object();
 
         // список proxy загруженных объектов, некоторые могут быть невалидны (закрыты пользователем)
@@ -331,6 +333,30 @@ namespace Resto.Framework.UI.Common
         /// <param name="docObj">документ</param>
         /// <param name="fileName">имя файла</param>
         public abstract void SaveChanges(object appObj, object docObj, string fileName);
+
+
+        /// <summary>
+        /// Заменить все недопустимые символы в имени файла на подчеркивание
+        /// </summary>
+        /// <param name="dir">Каталог для сохранения</param>
+        /// <param name="fileName">Исходное имя файла</param>
+        /// <returns>Нормализованное имя файла</returns>
+        public static string GetNormalizeFilePath(string dir, string fileName)
+        {
+            // fix #4158: Помимо стандартного набора символов, запрещенных для использования 
+            // в именах файлов (Path.GetInvalidChars()), приложения Office, в частности Excel,
+            // не понимают квадратные кавычки
+            string result = dir + FileHelper.NormalizeFileName(fileName, '_', new[] {'[', ']'});
+            // и файлы с названием длиной более 218 символов
+            if (result.Length >= MAX_FILE_NAME_LENGTH)
+            {
+                string extension = Path.GetExtension(result);
+                result = 
+                    result.Substring(0, MAX_FILE_NAME_LENGTH - extension.Length) + 
+                    extension;
+            }
+            return result;
+        }
 
     }
 
