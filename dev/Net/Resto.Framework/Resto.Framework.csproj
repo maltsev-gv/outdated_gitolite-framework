@@ -214,6 +214,7 @@
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
+    <Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
     <Compile Include="Src\Common\IDiscountStrategyManager.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
