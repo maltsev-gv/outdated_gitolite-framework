@@ -120,6 +120,15 @@ namespace Resto.Framework.UI.Common
             page.Wizard = this;
         }
 
+        public void RemovePage(WizardPage page)
+        {
+            if (page != null)
+            {
+                wizardPages.Remove(page);
+                page.Wizard = null;
+            }
+        }
+
         public void Next()
         {
             if (pageIndex == wizardPages.Count - 1)
