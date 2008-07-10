@@ -234,9 +234,9 @@ namespace Resto.Framework.Xml
                                 {
                                     case XmlNodeType.Text:
                                     case XmlNodeType.CDATA:
-                                        throw new ConverterException("Unexpected content in reference field: " + reader.Name);
+                                        throw new ConverterException("Unexpected content in reference field: " + reader.Name + " id: " + id);
                                     case XmlNodeType.Element:
-                                        throw new ConverterException("Unexpected element in reference field: " + reader.Name);
+                                        throw new ConverterException("Unexpected element in reference field: " + reader.Name + " id: " + id);
                                 }
                             }
                         }

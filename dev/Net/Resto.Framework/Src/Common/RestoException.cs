@@ -61,6 +61,8 @@ namespace Resto.Framework.Common
             get { return m_originalMessage; }
         }
 
+        public bool IsWarning{get; set;}
+
         #endregion
 
         #region Data Members
