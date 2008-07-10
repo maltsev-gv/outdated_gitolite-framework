@@ -1,5 +1,7 @@
 ﻿using System;
 using System.IO;
+using System.IO.IsolatedStorage;
+using System.Reflection;
 using System.Text;
 using log4net;
 
@@ -10,14 +12,20 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class UniqueFileNameHelper
     {
+        #region Delegates
+
+        private delegate string ToBase32StringSuitableForDirNameDelegate(byte[] buff);
+
+        #endregion
+
         #region Consts
-        
+
         // Разделитель частей имени файла
         private const string PARTS_SEPARATOR = "_";
         // Формат даты, которая будет включена в имя файла
         private const string DATE_FORMAT_STRING = "yyyyMMddHHmmss";
         // максимальное значение для случайной части имени
-        private const int MAX_SALT_PATH = 1000000;
+        private const int SALT_LENGTH = 8;
 
         #endregion
 
@@ -30,6 +38,22 @@ namespace Resto.Framework.Common
         private static ILog LOG
         {
             get { return logWrapper.Log; }
+        }
+
+        private static ToBase32StringSuitableForDirNameDelegate toBase32StringSuitableForDirName;
+
+        #endregion
+
+        #region Constructors
+
+        static UniqueFileNameHelper()
+        {
+            MethodInfo mi = typeof(IsolatedStorage).GetMethod(
+                "ToBase32StringSuitableForDirName",
+                BindingFlags.Static | BindingFlags.NonPublic);
+            toBase32StringSuitableForDirName = 
+                (ToBase32StringSuitableForDirNameDelegate) Delegate.CreateDelegate(
+                    typeof(ToBase32StringSuitableForDirNameDelegate), mi);
         }
 
         #endregion
@@ -66,7 +90,10 @@ namespace Resto.Framework.Common
         /// <returns></returns>
         private static string GetSaltPart()
         {
-            return new Random(Environment.TickCount).Next(MAX_SALT_PATH).ToString();
+            byte[] data = new byte[SALT_LENGTH];
+            new System.Security.Cryptography.RNGCryptoServiceProvider().GetBytes(data);
+            return toBase32StringSuitableForDirName(data);
+            //return new Random(Environment.TickCount).Next(MAX_SALT_PATH).ToString();
         }
 
         /// <summary>
@@ -148,7 +175,7 @@ namespace Resto.Framework.Common
         /// <returns>Маска для поиска</returns>
         public static string GetSearchMask(string sourceFileName, Type ownerType)
         {
-            return GetUniqueFileName(sourceFileName, ownerType, true);
+            return GetUniqueFileName(sourceFileName, ownerType, true, false);
         }
 
         /// <summary>
