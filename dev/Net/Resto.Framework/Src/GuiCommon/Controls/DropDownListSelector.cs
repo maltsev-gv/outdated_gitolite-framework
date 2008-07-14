@@ -185,6 +185,10 @@ namespace Resto.Framework.UI.Common
         {
             Button.Image = Resources.Down;
             UpdateCaption();
+            if (OnClosed != null)
+            {
+                OnClosed();
+            }
         }
 
         private void chooseNoneMenuItem_Click(object sender, EventArgs e)
@@ -395,14 +399,6 @@ namespace Resto.Framework.UI.Common
                     }
                 }
             }
-            if (!e.Cancel)
-            {
-                if (OnClosed != null)
-                {
-                    OnClosed();
-                }
-            }
-            DropDownListSelector_OnSelectionChanged();
         }
 
         public void ShowMenu()
