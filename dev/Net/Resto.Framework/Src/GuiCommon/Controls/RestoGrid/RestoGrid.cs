@@ -22,7 +22,7 @@ namespace Resto.Framework.UI.Common
 
     public delegate void ContextActionDelegate(object sender, ContextMenuActionArgs arg);
 
-    public delegate void ContexMenuShowedDelegate(object sender,EventArgs e);
+    public delegate void ContexMenuShowedDelegate(object sender,EventArgs e,ToolStripItemCollection toolStrip);
 
     public class RestoGrid : GridControl
     {
@@ -240,6 +240,7 @@ namespace Resto.Framework.UI.Common
         public event ContextActionDelegate ContextAction;
         public event GoToNextCell OnGoToNextCell;
         public event ContexMenuShowedDelegate OnShowContextMenu;
+        //public event Action<ToolStripItemCollection> OnShowContextMenu;
         public event EventHandler DefaultLayoutClicked;
 
         #endregion Events
@@ -876,7 +877,7 @@ namespace Resto.Framework.UI.Common
                     }
                 }
                 if (OnShowContextMenu != null)
-                    OnShowContextMenu(this, e);
+                    OnShowContextMenu(this,e,menu.Items);
                 menu.Show(this, e.Location);
 
             }

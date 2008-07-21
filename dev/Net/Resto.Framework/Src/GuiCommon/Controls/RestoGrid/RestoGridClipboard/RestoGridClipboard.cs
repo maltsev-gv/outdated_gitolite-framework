@@ -30,25 +30,47 @@ namespace Resto.Framework.UI.Common
 
         private IRestoClipboard clipboardHandler;
 
+        public void setClipboardHandler(IRestoClipboard clipboardHandler)
+        {
+            this.clipboardHandler = clipboardHandler;
+        }
+
+        /*
         public IRestoClipboard ClipboardHandler
         {
             get { return clipboardHandler; }
             set { clipboardHandler = value; }
         }
+         */ 
+
         private IRestoClipboardDataFormer cilpboardDataFormer;
 
+        /*
         public IRestoClipboardDataFormer CilpboardDataFormer
         {
             get { return cilpboardDataFormer; }
             set { cilpboardDataFormer = value; }
         }
+         */
+        public void setClipboardDataFormer
+            (IRestoClipboardDataFormer clipboardDataFormer)
+        {
+            this.cilpboardDataFormer = clipboardDataFormer;
+        }
         private IRestoClipboardDataLoader clipboardDataLoader;
 
+        public void setClipboardDataLoader(IRestoClipboardDataLoader 
+            clipboardDataLoader)
+        {
+            this.clipboardDataLoader = clipboardDataLoader;
+        }
+        /*
         public IRestoClipboardDataLoader ClipboardDataLoader
         {
             get { return clipboardDataLoader; }
             set { clipboardDataLoader = value; }
         }
+         */ 
 
         public Type InstanceType { get; set; }
 
