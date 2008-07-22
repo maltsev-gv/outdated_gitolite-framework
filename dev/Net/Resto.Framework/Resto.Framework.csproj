@@ -225,6 +225,9 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
+    <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\DropDownTreeControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -236,6 +239,9 @@
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\CommonEditDialog.Designer.cs">
       <DependentUpon>CommonEditDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\HotImageSimpleButton.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\IValidator.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
