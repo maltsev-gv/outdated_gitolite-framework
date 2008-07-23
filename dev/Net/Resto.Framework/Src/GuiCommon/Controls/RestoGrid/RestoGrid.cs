@@ -22,7 +22,7 @@ namespace Resto.Framework.UI.Common
 
     public delegate void ContextActionDelegate(object sender, ContextMenuActionArgs arg);
 
-    public delegate void ContexMenuShowedDelegate(object sender,EventArgs e,ToolStripItemCollection toolStrip);
+    public delegate void ContexMenuShowedDelegate(object sender, EventArgs e, ToolStripItemCollection toolStrip);
 
     public class RestoGrid : GridControl
     {

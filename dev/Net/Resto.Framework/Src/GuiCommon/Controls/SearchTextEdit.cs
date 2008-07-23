@@ -8,7 +8,6 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
-using DevExpress.XtraTab;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
@@ -210,7 +209,7 @@ namespace Resto.Framework.UI.Common
             //
             // если фильтр убит извне - восстановить
             //
-            if (null == filter[gridColumn])
+            if (null == filter[gridColumn] && !filter.IsEmpty)
             {
                 SetFilter(filter);
             }
@@ -299,7 +298,8 @@ namespace Resto.Framework.UI.Common
 
         public void Add(string fieldName)
         {
-            if (fieldName.Length < 1 || searchFieldNames.Contains(fieldName))
+            if (fieldName.Length < 1 ||
+                searchFieldNames.Contains(fieldName))
             {
                 return;
             }
