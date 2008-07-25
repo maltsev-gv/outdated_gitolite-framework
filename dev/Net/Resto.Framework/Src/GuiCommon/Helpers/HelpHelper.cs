@@ -1,6 +1,7 @@
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using Resto.Framework.UI.Common;
 
 namespace Resto.Framework
 {
@@ -12,9 +13,9 @@ namespace Resto.Framework
                                                     ? new DirectoryInfo(Application.StartupPath).Parent.FullName
                                                     : "";
 
-        public static void ShowHelp(Control ctrl, string index)
+        public static void ShowHelp(Control ctrl, TabHelpIndexes index)
         {
-            if (!string.IsNullOrEmpty(index))
+            if (index != TabHelpIndexes.None)
                 Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TopicId, index);
             else
                 Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TableOfContents);

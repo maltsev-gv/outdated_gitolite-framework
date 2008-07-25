@@ -21,7 +21,7 @@ namespace Resto.Framework.UI.Common
         private readonly SimpleButton button;
         private bool updatetingVisibility;
         private readonly Dictionary<string, RestoTabPage> tabMap = new Dictionary<string, RestoTabPage>();
-        private readonly Dictionary<string, string> helpMap = new Dictionary<string, string>();
+        private readonly Dictionary<string, TabHelpIndexes> helpMap = new Dictionary<string, TabHelpIndexes>();
         private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
         private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
         private readonly Dictionary<string, FocusTabHandler> focusHandlersMap = new Dictionary<string, FocusTabHandler>();
@@ -379,9 +379,9 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        public string GetTabHelpIndex(string id)
+        public TabHelpIndexes GetTabHelpIndex(string id)
         {
-            return helpMap.ContainsKey(id) ? helpMap[id] : string.Empty;
+            return helpMap.ContainsKey(id) ? helpMap[id] : TabHelpIndexes.None;
         }
 
         /// <summary>
@@ -474,7 +474,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="focusTabHandler"></param>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler)
         {
-            AddOrSelectPage(userControl, name, id, closeTabHandler, focusTabHandler, string.Empty);
+            AddOrSelectPage(userControl, name, id, closeTabHandler, focusTabHandler, TabHelpIndexes.None);
         }
 
         /// <summary>
@@ -486,7 +486,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="closeTabHandler"></param>
         /// <param name="focusTabHandler"></param>
         /// <param name="helpIndex"></param>
-        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler, string helpIndex)
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler, TabHelpIndexes helpIndex)
         {
             if (id == null) return;
             if (tabMap.ContainsKey(id))
