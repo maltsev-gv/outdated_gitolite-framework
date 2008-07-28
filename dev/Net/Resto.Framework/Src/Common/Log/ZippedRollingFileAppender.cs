@@ -15,8 +15,19 @@ namespace log4net.Appender
         private const string DATE_PATTERN = ".dd.MM.yyy";
         //private const int MAX_LOG_SIZE = 1024*1024*10;
 
-        private readonly bool autoCompress;
-        private readonly FieldInfo scheduledFileFieldInfo;
+        private bool autoCompress;
+        private FieldInfo scheduledFileFieldInfo;
+
+        public bool AutoCompress
+        {
+            get { return autoCompress; }
+            set { autoCompress = value; }
+        }
+
+        public ZippedRollingFileAppender()
+        {
+            init();
+        }
 
         /// <summary>
         /// Конструктор класса
@@ -25,6 +36,11 @@ namespace log4net.Appender
         public ZippedRollingFileAppender(bool autoCompress)
         {
             this.autoCompress = autoCompress;
+            init();
+        }
+
+        private void init()
+        {
             // устанавливаем параметры appender'a
             // ..тип - по дате 
             RollingStyle = RollingMode.Date;

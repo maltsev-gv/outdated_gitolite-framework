@@ -1,9 +1,11 @@
 using System;
+using System.IO;
 using log4net;
 using log4net.Appender;
 using log4net.Config;
 using log4net.Core;
 using log4net.Layout;
+using log4net.Repository.Hierarchy;
 
 namespace Resto.Framework.Common
 {
@@ -126,7 +128,14 @@ namespace Resto.Framework.Common
             BasicConfigurator.Configure(fileAppender);
             fileAppender.ActivateOptions();
             consoleAppender.ActivateOptions();
-            configured = true;           
+            configured = true;
+        }
+
+        public static void ConfigureFromAppConfig(string logFilesDirectory)
+        {
+            log4net.ThreadContext.Properties["LogFileDir"] = logFilesDirectory;
+            XmlConfigurator.Configure();
+            configured = true;
         }
 
         /// <summary>
