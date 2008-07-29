@@ -73,7 +73,7 @@ namespace Resto.Framework.UI.Common
         private bool useFieldChooser = false;
         private bool useMultyColumnSortHelper = false;
         private bool visibleOnly = true;
-        private bool showClipboardMenu = true;
+        private bool showClipboardMenu = false;
 
         #endregion Data Members
 
@@ -132,7 +132,7 @@ namespace Resto.Framework.UI.Common
             get { return clipboard; }
             set { clipboard = value; }
         }
-        [DefaultValue(true)]
+
         [Category("Resto properties")]
         public bool ShowClipboardMenu
         {
@@ -573,14 +573,31 @@ namespace Resto.Framework.UI.Common
         private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
         {
             GridView view = MainView as GridView;
+            bool allowCopy = false;
+            bool allowPaste = false;
+            bool allowCut = false;
+            
+            if (this.MainView is RestoGridView)
+            {
+                allowCopy = (this.MainView as RestoGridView).AllowCopy;
+                allowPaste = (this.MainView as RestoGridView).AllowPaste;
+                allowCut = (this.MainView as RestoGridView).AllowCut;
+            }
+            else if (this.MainView is RestoBandedGridView)
+            {
+                allowCopy = (this.MainView as RestoBandedGridView).AllowCopy;
+                allowPaste = (this.MainView as RestoBandedGridView).AllowPaste;
+                allowCut = (this.MainView as RestoBandedGridView).AllowCut;
+            }
+
+
             if (view == null) return;
 
             if (e.Control && (e.KeyCode == Keys.Insert || e.KeyCode == Keys.C) &&
-                view.FocusedColumn != null)
+                view.FocusedColumn != null && showClipboardMenu && allowCopy)
             {
-                /*
                 if (view.GetFocusedRowCellValue(view.FocusedColumn) != null)
-                {                    
+                {
                     if (clipboard == null || this.MainView == null)
                         return;
                     //else if (clipboard == null && this.MainView != null)
@@ -589,27 +606,17 @@ namespace Resto.Framework.UI.Common
                     //Clipboard.SetText(view.GetFocusedRowCellValue(view.FocusedColumn).ToString());
                     e.Handled = true;
                 }
-                 */ 
             }
-            else if ((e.Shift && e.KeyCode == Keys.Insert) ||
-                (e.Control && e.KeyCode == Keys.V))
+            else if (((e.Shift && e.KeyCode == Keys.Insert) ||
+                (e.Control && e.KeyCode == Keys.V)) && showClipboardMenu && allowPaste)
             {
-                /*
                 if (clipboard == null || this.MainView == null)
                     return;
                 (MainView as GridView).HideEditor();
                 clipboard.PasteFromClipBoard();
-                //view.ShowEditor();
-
-                //if (view.ActiveEditor != null)
-                //{
-                //    view.ActiveEditor.Text = Clipboard.GetText();
-                //}
-
                 e.Handled = true;
-                 */ 
             }
-            else if (e.Control && e.KeyCode == Keys.X)
+            else if (e.Control && e.KeyCode == Keys.X&&showClipboardMenu&&allowCut)
             {
                 if (clipboard == null || this.MainView == null)
                     return;

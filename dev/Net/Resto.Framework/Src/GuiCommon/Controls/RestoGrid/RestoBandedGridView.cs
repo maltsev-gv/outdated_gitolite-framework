@@ -11,9 +11,9 @@ namespace Resto.Framework.UI.Common
 {
     public class RestoBandedGridView:BandedGridView
     {
-        private bool allowCopy = true;
-        private bool allowPaste = true;
-        private bool allowCut = true;
+        private bool allowCopy = false;
+        private bool allowPaste = false;
+        private bool allowCut = false;
 
         [Browsable(true)]
         public bool AllowCopy
