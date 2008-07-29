@@ -432,7 +432,6 @@
     <Compile Include="Src\GuiCommon\Helpers\RegistryHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ScreenshotMaker.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\TabHelpIndexes.cs" />
     <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -13,10 +13,10 @@ namespace Resto.Framework
                                                     ? new DirectoryInfo(Application.StartupPath).Parent.FullName
                                                     : "";
 
-        public static void ShowHelp(Control ctrl, TabHelpIndexes index)
+        public static void ShowHelp(Control ctrl, int? index)
         {
-            if (index != TabHelpIndexes.None)
-                Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TopicId, index);
+            if (index.HasValue)
+                Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TopicId, index.Value);
             else
                 Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TableOfContents);
         }
