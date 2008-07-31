@@ -16,7 +16,7 @@ namespace Resto.Framework
         public static void ShowHelp(Control ctrl, int? index)
         {
             if (index.HasValue)
-                Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TopicId, index.Value);
+                Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TopicId, index.Value.ToString());
             else
                 Help.ShowHelp(ctrl, Path.Combine(parent, helpFile), HelpNavigator.TableOfContents);
         }
