@@ -3,7 +3,7 @@ using System;
 namespace Resto.Framework.Data
 {
     //This class is used to serialize entity by value
-    public class ByValue<T> where T : PersistedEntity
+    public class ByValue<T> where T : CachedEntity
     {
         private readonly T value;
 
