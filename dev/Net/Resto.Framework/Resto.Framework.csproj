@@ -192,6 +192,7 @@
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
     <Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
     <Compile Include="Src\Common\IDiscountTypeManager.cs" />
+    <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
     <Compile Include="Src\Common\Log\LogWrapper.cs" />

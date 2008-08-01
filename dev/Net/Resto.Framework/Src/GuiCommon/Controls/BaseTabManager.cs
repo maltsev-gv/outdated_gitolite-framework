@@ -257,6 +257,20 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Вызывает асинхронное обновление данных у контролов реализующих интерфейс ISupportAsyncUpdate
+        /// </summary>
+        public void AsyncUpdateTabPages()
+        {
+            foreach(UserControl control in controlMap.Values)
+            {
+                if(control is ISupportAsyncUpdate)
+                {
+                    ((ISupportAsyncUpdate)control).AsyncUpdateControl();
+                }
+            }
+        }
+
+        /// <summary>
         /// Удаляет текущий таб
         /// </summary>
         public void DeleteCurrentTab()
