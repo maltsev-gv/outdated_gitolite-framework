@@ -6,8 +6,8 @@ namespace Resto.Framework.Data
 {
     public class EntityList<TEntity> : ICollection<TEntity>, ICollection where TEntity : Entity
     {
-        private Dictionary<Guid, TEntity> id2entity = new Dictionary<Guid, TEntity>();
-        private List<TEntity> entities = new List<TEntity>();
+        private readonly Dictionary<Guid, TEntity> id2entity = new Dictionary<Guid, TEntity>();
+        private readonly List<TEntity> entities = new List<TEntity>();
 
         public void Add(TEntity entity)
         {
@@ -20,7 +20,7 @@ namespace Resto.Framework.Data
 
         public void AddAll<SEntity>(ICollection<SEntity> coll) where SEntity : TEntity
         {
-            foreach (TEntity e in coll) Add(e);
+            foreach (SEntity e in coll) Add(e);
         }
 
         public TEntity Get(Guid id)

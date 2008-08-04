@@ -196,13 +196,26 @@ namespace Resto.Framework.Data
 
         public TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity
         {
+            return GetSingleton<TEntity>(false);
+        }
+
+        public TEntity GetSingleton<TEntity>(bool raiseExceptionOnIncorrectState) where TEntity : PersistedEntity
+        {
             Type type = typeof(TEntity);
             if (!entitiesByType.ContainsKey(type)) return null;
             EntityList<PersistedEntity> list = entitiesByType[type];
             if (list.Count == 0) return null;
+            if ((raiseExceptionOnIncorrectState) && (list.Count > 1))
+            {
+                string errorStr = String.Format(
+                    "Too many instances of '{0}': {1}. Must be only one.", 
+                    typeof(TEntity).Name, list.Count);
+                LOG.Error(errorStr);
+                throw new RestoException(errorStr);
+            }
             IEnumerator<PersistedEntity> enumerator = list.GetEnumerator();
             enumerator.MoveNext();
-            return (TEntity)enumerator.Current;
+            return (TEntity)enumerator.Current;            
         }
 
         protected virtual void RemoveInternal(PersistedEntity entity)
