@@ -151,6 +151,11 @@ namespace Resto.Framework.Xml
                     return defaultValue;
                 }
 
+                if (typeof(T).IsEnum)
+                {
+                    return (T)Enum.Parse(typeof(T), value);
+                }
+
                 switch (defaultValue.GetTypeCode())
                 {
                     case TypeCode.Boolean:
