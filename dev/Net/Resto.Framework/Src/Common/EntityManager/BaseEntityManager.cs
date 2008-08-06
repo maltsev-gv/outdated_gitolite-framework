@@ -265,16 +265,18 @@ namespace Resto.Framework.Data
 
         protected bool ProcessUpdateInternal(ParsedEntitiesUpdate update)
         {
-            if (update.Revision < entitiesUpdateRevision)
+            if (update.Revision == entitiesUpdateRevision && update.Items.Count == 0)
+            {
+                //≈сли не изменилась ни ревизи€, ни один объект, то это пустой update, просто выходим
+                return true;
+            }
+
+            if (update.Revision <= entitiesUpdateRevision && update.ServerInstanceId == serverInstanceId)
             {
                 LOG.Info("Obsolete server update revision " + update.Revision + ". Local timestamp: " + entitiesUpdateRevision);
                 return false;
             }
 
-            if (serverInstanceId == null)
-            {
-                serverInstanceId = update.ServerInstanceId;
-            }
 
             Dictionary<PersistedEntity, EntityEventType> entityEvents;
 
@@ -327,6 +329,21 @@ namespace Resto.Framework.Data
                 }
 
                 entitiesUpdateRevision = update.Revision;
+
+                if (serverInstanceId != update.ServerInstanceId)
+                {
+                    /* TODO  усок кода закоментирован, т.к. из-за него глючит номенклатура после перезагрузки сервера
+                                        //≈сли изменилс€ сервер ID, то сервер сменилс€ и нужно на вс€кий случай запросить полный update
+                                        if (serverInstanceId != null)
+                                        {
+                                            //„тобы запросить полный update, ставим ревизию в -1
+                                            entitiesUpdateRevision = -1;
+                                            LOG.Info("Server instance id was changed, resetting revision number");
+                                        }
+                    */
+                    serverInstanceId = update.ServerInstanceId;
+                    LOG.Info("New server instance id: " + serverInstanceId);
+                }
 
                 LOG.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Timestamp: " + entitiesUpdateRevision);
 
