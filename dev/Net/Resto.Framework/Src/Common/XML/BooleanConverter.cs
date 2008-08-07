@@ -11,7 +11,14 @@ namespace Resto.Framework.Xml
 
         public override string ObjectToString(object value, int depth)
         {
-            return (bool) value ? "true" : "false";
+            return Format(value);
+        }
+
+        public override string Format(object value)
+        {
+            if (value == null)
+                return null;
+            return (bool)value ? "true" : "false";
         }
     }
 }
