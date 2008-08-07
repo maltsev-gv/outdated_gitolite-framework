@@ -8,5 +8,10 @@ namespace Resto.Framework.Xml
         {
             return Boolean.Parse(text);
         }
+
+        public override string ObjectToString(object value, int depth)
+        {
+            return (bool) value ? "true" : "false";
+        }
     }
 }
