@@ -125,7 +125,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         public IList<string> ReportsCaptions { get; private set;}
 
-        public IList<IList<string>> ReportsCaptionDetails { get; private set; } 
+        public IList<IList<string>> ReportsCaptionDetails { get; private set; }
+
+        public IList<string> ExportedFilesName { get; set; }
 
         /// <summary>
         /// Конструктор класса

@@ -30,6 +30,8 @@ namespace Resto.Framework.UI.Common
 
         private IPrintable dataSource;
 
+        private IList<GridView> additionalDataSources = new List<GridView>();
+
         private readonly PrintingSystem ps = new PrintingSystem();
         private PrintableComponentLink link;
         public event CreateAreaEventHandler Link_CreateDetailArea;
@@ -177,6 +179,17 @@ namespace Resto.Framework.UI.Common
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string[] HeaderDetails { get; set; }
 
+        /// <summary>
+        /// Дополнительные гриды с данными.
+        /// </summary>
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public IList<GridView> AdditionalDataSources
+        {
+            get { return this.additionalDataSources; }
+        }
+
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
         {
             if (!String.IsNullOrEmpty(Header))
@@ -202,7 +215,7 @@ namespace Resto.Framework.UI.Common
                 ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
-        private static string GetExportFileName()
+        public static string GetExportFileName()
         {
             string fileName;
             try
@@ -242,8 +255,11 @@ namespace Resto.Framework.UI.Common
             return link.Component as GridView;
         }
 
-        private void PerformGridExport(GridView view, string exportFilePath)
+        private void PerformGridExport(GridView view, string exportFilePath, IList<GridView> additionalViews)
         {
+            if (additionalViews == null)
+                throw new ArgumentNullException("additionalViews");
+
             string header = Header;
             if (String.IsNullOrEmpty(header))
             {
@@ -252,15 +268,84 @@ namespace Resto.Framework.UI.Common
             }
             List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
             // .. вызываем механизм экпорта для гридов
-            ExcelExportHelper.ExportToExcel(
+            bool hasAddViews = additionalViews.Count > 0;
+            ExportModes exportModes = hasAddViews ? ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
+            IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
                 view,
                 view.GridControl.DataSource as IList,
                 exportFilePath,
                 header,
                 captionDetails,
-                ExportModes.Default,
-                true,
-                MainFormInstance.MainForm);            
+                exportModes,
+                !hasAddViews,
+                MainFormInstance.MainForm);
+
+            if (exportedFiles == null)
+                return; // нет информации о сгенерированых файлах - выходим без добавления
+
+            if (exportedFiles.Count == 0)
+                return; // нет информации о сгенерированых файлах - выходим без добавления
+
+            if (!hasAddViews)
+                return; // нет дополнительных гридов - выходим
+
+            List<string> addViewFiles = new List<string>();
+            addViewFiles.Add(exportedFiles[exportedFiles.Count - 1]); // берем последний файл для добавления
+            foreach (GridView addView in additionalViews)
+            {
+                string addViewFilePath = Path.GetTempFileName();
+                exportedFiles = ExcelExportHelper.ExportToExcel(
+                    addView,
+                    addView.GridControl.DataSource as IList,
+                    addViewFilePath,
+                    "",
+                    null,
+                    ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale,
+                    false,
+                    MainFormInstance.MainForm);
+                addViewFiles.AddRange(exportedFiles);
+            }
+
+            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
+            ExcelHelper hlp = new ExcelHelper(false);
+            object appObj = null;
+            try
+            {
+                appObj = hlp.GetOfficeObject();
+                OfficeHelper.SetScreenUpdating(appObj, false);
+                ExcelHelper.SetUserControl(appObj, false);
+
+                foreach (var fileName in addViewFiles)
+                {
+                    object workbook = hlp.LoadFile(appObj, fileName, false);
+                    OfficeHelper.ReleaseComReference(ref workbook);
+                }
+                // мерджим все открытые книги в одну (первую)
+                ExcelHelper.MergeWorkbooks(appObj, true);
+
+                ExcelHelper.ActivateFirstSheet(appObj);
+                object firstWorkbook = ExcelHelper.GetFirstWorkbook(appObj);
+                hlp.SaveChanges(appObj, firstWorkbook, addViewFiles[0]);
+                OfficeHelper.ReleaseComReference(ref firstWorkbook);
+
+                ExcelHelper.SetUserControl(appObj, true);
+                OfficeHelper.SetScreenUpdating(appObj, true);
+
+                // показываем Excel
+                OfficeHelper.SetObjectVisible(appObj, true);
+                // Освобождаем COM-ссылку
+                OfficeHelper.ReleaseComReference(ref appObj);
+            }
+            catch (ThreadAbortException)
+            {
+                hlp.CloseOfficeObj(ref appObj);
+            }
+            finally
+            {
+                hlp.Dispose();
+                Thread.CurrentThread.CurrentCulture = oldCulture;
+            }
         }
 
         private void PerformDefaultExport(string exportFilePath)
@@ -344,7 +429,7 @@ namespace Resto.Framework.UI.Common
             // (не нажато Ctrl + Shift + Pressed)..
             if ((view != null) && (!CtrlShiftPressed()))
             {
-                PerformGridExport(view, path);
+                PerformGridExport(view, path, additionalDataSources);
             }
             // если нужно проэкспортировать не GridView или запрошено использование старого режима
             else

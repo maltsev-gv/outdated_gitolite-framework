@@ -357,6 +357,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 //if (ExportParams.CustomColumnDisplayTextDelegate != null)
                 //    gridExportDummyView.CustomColumnDisplayText -= ExportParams.CustomColumnDisplayTextDelegate;
 
+                ExportParams.ExportedFilesName = generatedFilesNames;
 
                 if (ExportParams.OnProgress != null)
                 {
@@ -449,7 +450,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="parentWnd">Родительское окно</param>
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ExportToExcel(
+        public static IList<string> ExportToExcel(
             GridView view,
             IList viewData,
             String filename,
@@ -460,12 +461,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IWin32Window parentWnd
             )
         {
-            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
+            return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
                 new[] {reportCaptionDetails}, true, modes, showExcel, null, parentWnd);
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ExportToExcel(
+        public static IList<string> ExportToExcel(
             GridView view,
             ICollection<IList> dataSources,
             String filename,
@@ -476,7 +477,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IWin32Window parentWnd
             )
         {
-            InternalExportToExcel(view, dataSources, filename, reportsCaptions, 
+            return InternalExportToExcel(view, dataSources, filename, reportsCaptions, 
                 reportsCaptionDetails, true, modes, showExcel, null, parentWnd);
         }
 
@@ -491,7 +492,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="onComplete">Делегат завершения операции эскпорта</param>
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ExportToExcelAsync(
+        public static IList<string> ExportToExcelAsync(
             GridView view,
             IList viewData,
             String filename,
@@ -502,7 +503,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             LongOperationCompleteDelegate onComplete
             )
         {
-            InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
+            return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
                 new[] {reportCaptionDetails}, false, 
                 modes, showExcel, onComplete, null);
         }
@@ -535,7 +536,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
         
         [MethodImpl(MethodImplOptions.Synchronized)]
-        private static void InternalExportToExcel(
+        private static IList<string> InternalExportToExcel(
             ColumnView view,
             ICollection<IList> viewData,
             String filename,
@@ -580,7 +581,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
             }
 
-            InternalExportToExcel(
+            return InternalExportToExcel(
                 ms, 
                 viewData, 
                 filename, 
@@ -601,7 +602,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        private static void InternalExportToExcel(
+        private static IList<string> InternalExportToExcel(
             Stream viewSettings,
             ICollection<IList> viewData,
             String filename,
@@ -678,6 +679,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 instance.TerminateThread();
             }
+
+            return prms.ExportedFilesName;
         }
         #endregion
 

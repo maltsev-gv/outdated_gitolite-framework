@@ -241,7 +241,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
-        private static void MergeWorkbooks(IList<string> files, object appObj)
+        internal static void MergeWorkbooks(IList<string> files, object appObj)
         {
             // .. мерджим все открытые книги в одну (первую)
             ExcelHelper.MergeWorkbooks(appObj);
