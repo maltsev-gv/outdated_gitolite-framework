@@ -361,17 +361,22 @@ namespace Resto.Framework.Data
             {
                 EntityEventType eventType = entityEvents[entity];
 
-                for (Type entityType = entity.GetType(); entityType != null && !entityType.Equals(typeof(object)); entityType = entityType.BaseType)
-                {
-                    //Application.DoEvents();
-                    if (listenersByType.ContainsKey(entityType))
-                    {
-                        CallEntityListeners(listenersByType[entityType], entity, eventType);
-                    }
-                }
+                CallEntityEvent(entity, eventType);
             }
 
             return true;
+        }
+
+        public void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
+        {
+            for (Type entityType = entity.GetType(); entityType != null && !entityType.Equals(typeof(object)); entityType = entityType.BaseType)
+            {
+                //Application.DoEvents();
+                if (listenersByType.ContainsKey(entityType))
+                {
+                    CallEntityListeners(listenersByType[entityType], entity, eventType);
+                }
+            }
         }
 
         #endregion
