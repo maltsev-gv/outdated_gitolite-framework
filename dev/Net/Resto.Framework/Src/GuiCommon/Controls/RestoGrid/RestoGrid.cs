@@ -566,7 +566,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
-            if (this.MainView != null)
+            if (this.MainView != null&&clipboard!=null)
                 clipboard.GridView = (GridView)this.MainView;
         }
 

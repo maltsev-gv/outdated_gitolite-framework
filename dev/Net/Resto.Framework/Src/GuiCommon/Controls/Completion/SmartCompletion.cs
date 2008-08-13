@@ -139,15 +139,28 @@ namespace Resto.Framework.UI.Common
         #endregion
     }
 
+    public delegate int ComparerDelegate(object x, object y);
+
     public class CompletionDataSorting
     {
         private ToStringHandler column;
         private CompletionSortOrder sortOrder;
+        //ƒобавленно дл€ возможности
+        //сортировки по типу номенклатуры
+        //в 1.2 необходимо помен€ть на ComparerDelegate<T>
+        //а класс CompletionDataSorting на CompletionDataSorting<T>
+        private ComparerDelegate comparer;
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder)
         {
             this.column = column;
             this.sortOrder = sortOrder;
+        }
+
+        public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
+            ComparerDelegate comparer):this(column,sortOrder)
+        {
+            this.Comparer = comparer;
         }
 
         public ToStringHandler CompletionColumn
@@ -160,6 +173,12 @@ namespace Resto.Framework.UI.Common
         {
             get { return sortOrder; }
             set { sortOrder = value; }
+        }
+
+        public ComparerDelegate Comparer
+        {
+            get { return comparer; }
+            set { comparer = value; }
         }
     }
 
@@ -194,7 +213,11 @@ namespace Resto.Framework.UI.Common
         {
             foreach (CompletionDataSorting handler in handlers)
             {
-                int result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
+                int result=0;
+                if (handler.Comparer == null)
+                    result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
+                else
+                    result = handler.Comparer(x, y);
                 if (result != 0)
                 {
                     if (handler.SortOrder == CompletionSortOrder.ASC)
