@@ -327,8 +327,8 @@ namespace Resto.Framework.UI.Common
         private void DeleteTabWithNoCheck(string id)
         {
             RestoTabPage tabPage = tabMap[id];
-            if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex > 0)
-                tabControl.SelectedTabPageIndex -= 1;
+            if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex < tabControl.TabPages.Count - 1)
+                tabControl.SelectedTabPageIndex += 1;
             tabControl.TabPages.Remove(tabPage);
             tabMap.Remove(id);
             controlMap.Remove(id);
