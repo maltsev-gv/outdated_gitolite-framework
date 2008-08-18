@@ -68,6 +68,17 @@ namespace Resto.Framework.Data
         #endregion
 
         #region Entities
+        /// <summary>
+        /// Приходит ли entity в апдейтах с сервера или создается локально
+        /// </summary>
+        /// <param name="entity">Entity</param>
+        /// <returns>true - entity приходит в апдейтах с сервера / 
+        /// false - entity не приходит в апдейтах с сервера (создается локально)</returns>
+        protected virtual bool IsServerSideEntity(Entity entity)
+        {
+            return true;
+        }
+
         public bool Contains(Guid id)
         {
             lock (updatingLock)
@@ -163,35 +174,38 @@ namespace Resto.Framework.Data
 
         private FixedList<TEntity> GetAll<TEntity>(bool notDeleted) where TEntity : PersistedEntity
         {
-            Type entityType = typeof(TEntity);
-            Type type = GetRootType(entityType);
-            if (!entitiesByType.ContainsKey(type)) return FixedList<TEntity>.Empty();
-            EntityList<PersistedEntity> list = entitiesByType[type];
-            List<TEntity> result = new List<TEntity>();
-
-            if (entityType == type)
+            lock (updatingLock)
             {
+                Type entityType = typeof (TEntity);
+                Type type = GetRootType(entityType);
+                if (!entitiesByType.ContainsKey(type)) return FixedList<TEntity>.Empty();
+                EntityList<PersistedEntity> list = entitiesByType[type];
+                List<TEntity> result = new List<TEntity>();
+
+                if (entityType == type)
+                {
+                    foreach (PersistedEntity e in list)
+                    {
+                        if (!notDeleted || !e.Deleted)
+                        {
+                            result.Add((TEntity) e);
+                        }
+                    }
+                    return new FixedList<TEntity>(result);
+                }
+
                 foreach (PersistedEntity e in list)
                 {
-                    if (!notDeleted || !e.Deleted)
+                    if (e is TEntity)
                     {
-                        result.Add((TEntity)e);
+                        if (!notDeleted || !e.Deleted)
+                        {
+                            result.Add((TEntity) e);
+                        }
                     }
                 }
                 return new FixedList<TEntity>(result);
             }
-
-            foreach (PersistedEntity e in list)
-            {
-                if (e is TEntity)
-                {
-                    if (!notDeleted || !e.Deleted)
-                    {
-                        result.Add((TEntity)e);
-                    }
-                }
-            }
-            return new FixedList<TEntity>(result);
         }
 
         public TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity
@@ -201,21 +215,24 @@ namespace Resto.Framework.Data
 
         public TEntity GetSingleton<TEntity>(bool raiseExceptionOnIncorrectState) where TEntity : PersistedEntity
         {
-            Type type = typeof(TEntity);
-            if (!entitiesByType.ContainsKey(type)) return null;
-            EntityList<PersistedEntity> list = entitiesByType[type];
-            if (list.Count == 0) return null;
-            if ((raiseExceptionOnIncorrectState) && (list.Count > 1))
+            lock (updatingLock)
             {
-                string errorStr = String.Format(
-                    "Too many instances of '{0}': {1}. Must be only one.", 
-                    typeof(TEntity).Name, list.Count);
-                LOG.Error(errorStr);
-                throw new RestoException(errorStr);
+                Type type = typeof (TEntity);
+                if (!entitiesByType.ContainsKey(type)) return null;
+                EntityList<PersistedEntity> list = entitiesByType[type];
+                if (list.Count == 0) return null;
+                if ((raiseExceptionOnIncorrectState) && (list.Count > 1))
+                {
+                    string errorStr = String.Format(
+                        "Too many instances of '{0}': {1}. Must be only one.",
+                        typeof (TEntity).Name, list.Count);
+                    LOG.Error(errorStr);
+                    throw new RestoException(errorStr);
+                }
+                IEnumerator<PersistedEntity> enumerator = list.GetEnumerator();
+                enumerator.MoveNext();
+                return (TEntity) enumerator.Current;
             }
-            IEnumerator<PersistedEntity> enumerator = list.GetEnumerator();
-            enumerator.MoveNext();
-            return (TEntity)enumerator.Current;            
         }
 
         protected virtual void RemoveInternal(PersistedEntity entity)
@@ -322,9 +339,13 @@ namespace Resto.Framework.Data
                     foreach (Guid id in containedIds.Difference(existingIds))
                     {
                         PersistedEntity entity = Get(id);
-                        Remove(entity);
-                        entityEvents[entity] = EntityEventType.REMOVED;
-                        deleteCounter++;
+                        // удаляем только Entity, которые присылаются с сервера
+                        if (IsServerSideEntity(entity))
+                        {
+                            Remove(entity);
+                            entityEvents[entity] = EntityEventType.REMOVED;
+                            deleteCounter++;
+                        }
                     }
                 }
 
