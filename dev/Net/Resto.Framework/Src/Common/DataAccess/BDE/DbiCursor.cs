@@ -215,6 +215,18 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
+        /// Получить следующую запись и передвинуть курсор на одну позицию вперед без блокировки.
+        /// <seealso cref="Dbi.GetNextRecord"/>
+        /// </summary>
+        /// <param name="record">Запись, куда будет загружена запись.</param>
+        /// <returns><c>true</c> - если запись успешно считана, <c>false</c> - если курсор
+        /// указывает на конец таблицы.</returns>
+        public bool GetNextRecordNoLock(DbiRecord record)
+        {
+            return GetNextRecord(record, Dbi.LockType.dbiNOLOCK);
+        }
+
+        /// <summary>
         /// Получить следующую запись и передвинуть курсор на одну позицию вперед.
         /// <seealso cref="Dbi.GetNextRecord"/>
         /// </summary>
