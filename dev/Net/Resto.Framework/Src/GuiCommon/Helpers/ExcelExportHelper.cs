@@ -7,7 +7,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.IO;
 using System.Windows.Forms;
 using System.Threading;
@@ -83,7 +82,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             if (exportParams == null)
                 throw new RestoException("Export params must be defined");
-            this.ExportParams = exportParams;
+            ExportParams = exportParams;
             InitializeComponent();
         }
 
@@ -383,6 +382,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             finally
             {
                 Close();
+                
             }
         }
 
@@ -396,6 +396,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
     [Serializable]
     public class ExcelExportHelper
     {
+        private static readonly object syncObj = new object();
+        private static readonly object runningInstancesSyncObj = new object();
+
         #region Статические свойства и методы
         // список запущенных опреаций экспорта
         private static readonly List<ExcelExportHelper> runningInstances = new List<ExcelExportHelper>();
@@ -404,38 +407,44 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// Зарегистрировать процесс экспорта в списке выполняющихся 
         /// </summary>
         /// <param name="instance"></param>
-        [MethodImpl(MethodImplOptions.Synchronized)]
         private static void RegisterRunningInstance(ExcelExportHelper instance)
         {
-            if (instance == null)
-                return;
-            runningInstances.Add(instance);
+            lock (runningInstancesSyncObj)
+            {
+                if (instance == null)
+                    return;
+                runningInstances.Add(instance);
+            }
         }
 
         /// <summary>
         /// Удалить процесс экспорта из списка выполняющихся
         /// </summary>
         /// <param name="instance"></param>
-        [MethodImpl(MethodImplOptions.Synchronized)]
         private static void UnregisterRunningInstance(ExcelExportHelper instance)
         {
-            if (instance == null)
-                return;
-            if (runningInstances.Contains(instance))
-                runningInstances.Remove(instance);
+            lock (runningInstancesSyncObj)
+            {
+                if (instance == null)
+                    return;
+                if (runningInstances.Contains(instance))
+                    runningInstances.Remove(instance);
+            }
         }
 
         /// <summary>
         /// Экстренное завершение всех выполняющихся процессов экспорта
         /// </summary>
-        [MethodImpl(MethodImplOptions.Synchronized)]
         public static void TerminateAll()
         {
-            foreach (ExcelExportHelper hlp in runningInstances)
+            lock (runningInstancesSyncObj)
             {
-                hlp.InternalTerminateThread(false);
+                foreach (ExcelExportHelper hlp in runningInstances)
+                {
+                    hlp.InternalTerminateThread(false);
+                }
+                runningInstances.Clear();
             }
-            runningInstances.Clear();
         }
 
         /// <summary>
@@ -449,7 +458,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="parentWnd">Родительское окно</param>
-        [MethodImpl(MethodImplOptions.Synchronized)]
+        /// <param name="showProgressForm">Показывать ли прогресс бар при экспорте файла</param>        
         public static IList<string> ExportToExcel(
             GridView view,
             IList viewData,
@@ -458,14 +467,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IList<string> reportCaptionDetails,
             ExportModes modes,
             bool showExcel,
-            IWin32Window parentWnd
+            IWin32Window parentWnd,
+            bool showProgressForm
             )
         {
-            return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
-                new[] {reportCaptionDetails}, true, modes, showExcel, null, parentWnd);
+            lock (syncObj)
+            {
+                return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
+                                             new[] {reportCaptionDetails}, showProgressForm, modes, showExcel, null,
+                                             parentWnd);
+            }
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
         public static IList<string> ExportToExcel(
             GridView view,
             ICollection<IList> dataSources,
@@ -477,8 +490,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IWin32Window parentWnd
             )
         {
-            return InternalExportToExcel(view, dataSources, filename, reportsCaptions, 
-                reportsCaptionDetails, true, modes, showExcel, null, parentWnd);
+            lock (syncObj)
+            {
+                return InternalExportToExcel(view, dataSources, filename, reportsCaptions,
+                                             reportsCaptionDetails, true, modes, showExcel, null, parentWnd);
+            }
         }
 
         /// <summary>
@@ -488,10 +504,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="viewData">Данные GridView</param>
         /// <param name="filename">Имя файла экспорта</param>
         /// <param name="reportCaption">Заголовок отчета</param>
+        /// <param name="reportCaptionDetails"></param>
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="onComplete">Делегат завершения операции эскпорта</param>
-        [MethodImpl(MethodImplOptions.Synchronized)]
         public static IList<string> ExportToExcelAsync(
             GridView view,
             IList viewData,
@@ -503,9 +519,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             LongOperationCompleteDelegate onComplete
             )
         {
-            return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption}, 
-                new[] {reportCaptionDetails}, false, 
-                modes, showExcel, onComplete, null);
+            lock (syncObj)
+            {
+                return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
+                                             new[] {reportCaptionDetails}, false,
+                                             modes, showExcel, onComplete, null);
+            }
         }
 
         private static FieldInfo GetKeyObjectField(Type type, string keyName)
@@ -534,8 +553,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             return events[keyObject];
         }
-        
-        [MethodImpl(MethodImplOptions.Synchronized)]
+                
         private static IList<string> InternalExportToExcel(
             ColumnView view,
             ICollection<IList> viewData,
@@ -549,59 +567,61 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IWin32Window parentWnd
             )
         {
-            // копируем настройки исходного грида 
-            MemoryStream ms = null;
-            Dictionary<string, object> columnsTags = new Dictionary<string, object>();
-            if (view != null)
+            lock (syncObj)
             {
-                ms = new MemoryStream(1024);
-                view.SaveLayoutToStream(ms, OptionsLayoutBase.FullLayout);
-                //view.SaveLayoutToXml("c:\\test_layout.xml", OptionsLayoutGrid.FullLayout);
-                ms.Position = 0;
-                foreach (GridColumn clmn in view.Columns)
+                // копируем настройки исходного грида 
+                MemoryStream ms = null;
+                Dictionary<string, object> columnsTags = new Dictionary<string, object>();
+                if (view != null)
                 {
-                    if (columnsTags.ContainsKey(clmn.Name))
-                        columnsTags[clmn.Name] = clmn.Tag;
-                    else
-                        columnsTags.Add(clmn.Name, clmn.Tag);
+                    ms = new MemoryStream(1024);
+                    view.SaveLayoutToStream(ms, OptionsLayoutBase.FullLayout);
+                    //view.SaveLayoutToXml("c:\\test_layout.xml", OptionsLayoutGrid.FullLayout);
+                    ms.Position = 0;
+                    foreach (GridColumn clmn in view.Columns)
+                    {
+                        if (columnsTags.ContainsKey(clmn.Name))
+                            columnsTags[clmn.Name] = clmn.Tag;
+                        else
+                            columnsTags.Add(clmn.Name, clmn.Tag);
+                    }
                 }
-            }
 
-            int selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
-            // настройка "экспортировать только выделенные" работает только для сгруппированных гридов
-            bool selectedOnly = (modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly;
-            selectedOnly = (selectedOnly) && (view != null) && (view.GroupedColumns.Count > 0);
-            if (selectedOnly)
-            {
-                int[] selectedRows = view.GetSelectedRows();
-                selectedOnly = (selectedRows != null);
+                int selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
+                // настройка "экспортировать только выделенные" работает только для сгруппированных гридов
+                bool selectedOnly = (modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly;
+                selectedOnly = (selectedOnly) && (view != null) && (view.GroupedColumns.Count > 0);
                 if (selectedOnly)
                 {
-                    selectedRowInd = selectedRows[0];
+                    int[] selectedRows = view.GetSelectedRows();
+                    selectedOnly = (selectedRows != null);
+                    if (selectedOnly)
+                    {
+                        selectedRowInd = selectedRows[0];
+                    }
                 }
-            }
 
-            return InternalExportToExcel(
-                ms, 
-                viewData, 
-                filename, 
-                reportsCaptions,
-                reportsCaptionDetails,
-                showProgressForm, 
-                selectedOnly ? modes : modes & ~ExportModes.SelectedOnly, 
-                selectedRowInd, showExcel, onComplete, 
-                GetEventDelegate(view, "customColumnSort") as CustomColumnSortEventHandler,
-                GetEventDelegate(view, "customUnboundColumnData") as CustomColumnDataEventHandler,
-                GetEventDelegate(view, "rowCellStyle") as RowCellStyleEventHandler,
-                GetEventDelegate(view, "customSummaryCalculate") as CustomSummaryEventHandler,
-                //GetEventDelegate(view, "customDrawCell") as RowCellCustomDrawEventHandler,
-                null,
-                GetEventDelegate(view, "customColumnDisplayText") as CustomColumnDisplayTextEventHandler,
-                columnsTags,
-                parentWnd);
+                return InternalExportToExcel(
+                    ms,
+                    viewData,
+                    filename,
+                    reportsCaptions,
+                    reportsCaptionDetails,
+                    showProgressForm,
+                    selectedOnly ? modes : modes & ~ExportModes.SelectedOnly,
+                    selectedRowInd, showExcel, onComplete,
+                    GetEventDelegate(view, "customColumnSort") as CustomColumnSortEventHandler,
+                    GetEventDelegate(view, "customUnboundColumnData") as CustomColumnDataEventHandler,
+                    GetEventDelegate(view, "rowCellStyle") as RowCellStyleEventHandler,
+                    GetEventDelegate(view, "customSummaryCalculate") as CustomSummaryEventHandler,
+                    //GetEventDelegate(view, "customDrawCell") as RowCellCustomDrawEventHandler,
+                    null,
+                    GetEventDelegate(view, "customColumnDisplayText") as CustomColumnDisplayTextEventHandler,
+                    columnsTags,
+                    parentWnd);
+            }
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
         private static IList<string> InternalExportToExcel(
             Stream viewSettings,
             ICollection<IList> viewData,
@@ -623,64 +643,73 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IWin32Window parentWnd
             )
         {
-            // создаем новый инстанс объекта-экспортера
-            ExcelExportHelper instance = new ExcelExportHelper(onComplete);
-            // регистрируем его в списке выполняющихся
-            RegisterRunningInstance(instance);
-            
-            OnProgressDelegate onProgress = null;
-            if (showProgressForm)
+            lock (syncObj)
             {
-                instance.formProgress = new ProgressBarForm();
-                onProgress = instance.formProgress.SetProgress;
-                // progressForm.OnCancel = new OnCancelDelegate(instance.TerminateThread);
+                // создаем новый инстанс объекта-экспортера
+                ExcelExportHelper instance = new ExcelExportHelper(onComplete);
+                // регистрируем его в списке выполняющихся
+                RegisterRunningInstance(instance);
+
+                OnProgressDelegate onProgress = null;
+                if (showProgressForm)
+                {
+                    instance.formProgress = new ProgressBarForm();
+                    onProgress = instance.formProgress.SetProgress;
+                    // progressForm.OnCancel = new OnCancelDelegate(instance.TerminateThread);
+                }
+
+                if (viewSettings != null)
+                {
+                    viewSettings.Position = 0;
+                }
+
+                // создаем объект для хранения параметров экспорта
+                ExportParams prms = new ExportParams(
+                    viewSettings,
+                    viewData,
+                    reportsCaptions,
+                    reportsCaptionDetails,
+                    instance.InnerExportComplete,
+                    onProgress,
+                    filename,
+                    modes,
+                    selectedRowInd,
+                    showExcel,
+                    customSortDelegate,
+                    unboundDataDelegate,
+                    cellStyleDelegate,
+                    customSummaryDelegate,
+                    cellCustomDrawDelegate,
+                    сustomColumnDisplayTextDelegate,
+                    columnsTags
+                    );
+                prms.IsWaitFinishedExport = !showProgressForm && !showExcel;
+
+                // запускаем нить экспорта с низким приоритетом
+                instance.exportThread = new Thread(instance.ExportThreadEntry) {Priority = ThreadPriority.BelowNormal};
+                instance.exportThread.Start(prms);
+
+                //ждем пока загрузится нить и создастся вспомогательная форма экспорта
+                prms.ReadyForExportEvent.WaitOne();
+
+                // Отдельный GUI поток создан, форма загружена, параметры установлены.
+                // Запускаем процесс импорта
+                instance.DummyForm.BeginInvoke(new VoidDelegate(instance.DummyForm.DoExport));
+
+                // Заглушка - до тех пор пока не будет полноценного мэнэджера фоновых процессов,
+                // форма прогресса будет блокировать главную форму приложения
+                if ((showProgressForm) &&
+                    (instance.formProgress.ShowDialog(parentWnd) == DialogResult.Cancel))
+                {
+                    instance.TerminateThread();
+                }
+                else if (prms.IsWaitFinishedExport)
+                {
+                    prms.FinishedExportEvent.WaitOne();
+                }
+
+                return prms.ExportedFilesName;
             }
-
-            if (viewSettings != null)
-            {
-                viewSettings.Position = 0;
-            }
-
-            // создаем объект для хранения параметров экспорта
-            ExportParams prms = new ExportParams(
-                viewSettings,
-                viewData,
-                reportsCaptions,
-                reportsCaptionDetails,
-                instance.InnerExportComplete,
-                onProgress,
-                filename,
-                modes,
-                selectedRowInd,
-                showExcel,
-                customSortDelegate,
-                unboundDataDelegate,
-                cellStyleDelegate,
-                customSummaryDelegate,
-                cellCustomDrawDelegate,
-                сustomColumnDisplayTextDelegate, 
-                columnsTags
-            );
-            // запускаем нить экспорта с низким приоритетом
-            instance.exportThread = new Thread(instance.ExportThreadEntry) {Priority = ThreadPriority.BelowNormal};
-            instance.exportThread.Start(prms);
-
-            //ждем пока загрузится нить и создастся вспомогательная форма экспорта
-            prms.ReadyForExportEvent.WaitOne();
-
-            // Отдельный GUI поток создан, форма загружена, параметры установлены.
-            // Запускаем процесс импорта
-            instance.DummyForm.BeginInvoke(new VoidDelegate(instance.DummyForm.DoExport));
-
-            // Заглушка - до тех пор пока не будет полноценного мэнэджера фоновых процессов,
-            // форма прогресса будет блокировать главную форму приложения
-            if ((showProgressForm) &&
-                (instance.formProgress.ShowDialog(parentWnd) == DialogResult.Cancel))
-            {
-                instance.TerminateThread();
-            }
-
-            return prms.ExportedFilesName;
         }
         #endregion
 
@@ -709,15 +738,17 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             InternalTerminateThread(true);
         }
-
-        [MethodImpl(MethodImplOptions.Synchronized)]
+        
         private void InternalTerminateThread(bool unregister)
         {
-            if ((exportThread != null) && (exportThread.ThreadState == ThreadState.Running))
+            lock (syncObj)
             {
-                exportThread.Abort();
-                if (unregister)
-                    UnregisterRunningInstance(this);
+                if ((exportThread != null) && (exportThread.ThreadState == ThreadState.Running))
+                {
+                    exportThread.Abort();
+                    if (unregister)
+                        UnregisterRunningInstance(this);
+                }
             }
         }
 
@@ -756,6 +787,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             DummyForm = new excelExportHelperDummyForm((ExportParams)param);
             // запускаем цикл обработки сообщений
             Application.Run(DummyForm);
+
+            if (((ExportParams)param).IsWaitFinishedExport)
+            {
+                ((ExportParams) param).FinishedExportEvent.Set();
+            }
             // когда форма будет закрыта - корректно выходим из потока
             Application.ExitThread();
         }

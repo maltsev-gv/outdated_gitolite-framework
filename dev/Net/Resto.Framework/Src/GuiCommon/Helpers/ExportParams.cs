@@ -21,6 +21,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 LayoutSettings.Dispose();
             if (readyForExportEvent != null)
                 readyForExportEvent.Close();
+            if (finishedExportEvent != null)
+                finishedExportEvent.Close();
         }
 
         private readonly AutoResetEvent readyForExportEvent = new AutoResetEvent(false);
@@ -32,6 +34,15 @@ namespace Resto.Framework.UI.Common.ExcelExport
         public AutoResetEvent ReadyForExportEvent
         {
             get { return readyForExportEvent; }
+        }
+
+        private readonly AutoResetEvent finishedExportEvent = new AutoResetEvent(false);
+        /// <summary>
+        /// Событие для оповещения о том, что экспорт закончился.
+        /// </summary>
+        public AutoResetEvent FinishedExportEvent
+        {
+            get { return finishedExportEvent; }
         }
 
         /// <summary>
@@ -54,6 +65,16 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// </summary>
         public LongOperationCompleteDelegate CompleteDelegate { get; private set;}
 
+        /// <summary>
+        /// Изменять ли имя файла при экспорте
+        /// </summary>
+        public static bool ChangeFileName { get; set; }
+
+        /// <summary>
+        /// Сбрасывать ли ожидание окончания экспорта
+        /// </summary>
+        public bool IsWaitFinishedExport { get; set; }
+
         private string exportFileName;
         /// <summary>
         /// Имя экспортного файла. Если не задано - генерируется случайным образом.
@@ -68,7 +89,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 {
                     exportFileName = Path.GetTempPath() + Guid.NewGuid() + OfficeFileExt.ofExcelDocument;
                 }
-                else
+                else if (ChangeFileName)
                 {
                     string dirName = Path.GetDirectoryName(value) + "\\";
                     if (String.IsNullOrEmpty(dirName))
@@ -85,6 +106,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
                         " ",
                         DateTime.Now.ToString("dd.MM.yyyy HH.mm.ss"),
                         extension);
+                }
+                else
+                {
+                    exportFileName = value;
                 }
             }
         }

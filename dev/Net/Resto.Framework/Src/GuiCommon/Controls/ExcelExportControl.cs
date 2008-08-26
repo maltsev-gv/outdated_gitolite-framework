@@ -187,7 +187,7 @@ namespace Resto.Framework.UI.Common
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList<GridView> AdditionalDataSources
         {
-            get { return this.additionalDataSources; }
+            get { return additionalDataSources; }
         }
 
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
@@ -255,7 +255,7 @@ namespace Resto.Framework.UI.Common
             return link.Component as GridView;
         }
 
-        private void PerformGridExport(GridView view, string exportFilePath, IList<GridView> additionalViews)
+        private void PerformGridExport(GridView view, string exportFilePath, ICollection<GridView> additionalViews, bool showProgressForm)
         {
             if (additionalViews == null)
                 throw new ArgumentNullException("additionalViews");
@@ -268,8 +268,8 @@ namespace Resto.Framework.UI.Common
             }
             List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
             // .. вызываем механизм экпорта для гридов
-            bool hasAddViews = additionalViews.Count > 0;
-            ExportModes exportModes = hasAddViews ? ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
+            bool showExcel = additionalViews.Count > 0 ? false : showProgressForm;
+            ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
             IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
                 view,
                 view.GridControl.DataSource as IList,
@@ -277,8 +277,9 @@ namespace Resto.Framework.UI.Common
                 header,
                 captionDetails,
                 exportModes,
-                !hasAddViews,
-                MainFormInstance.MainForm);
+                showExcel,
+                MainFormInstance.MainForm,
+                showProgressForm);
 
             if (exportedFiles == null)
                 return; // нет информации о сгенерированых файлах - выходим без добавления
@@ -286,7 +287,7 @@ namespace Resto.Framework.UI.Common
             if (exportedFiles.Count == 0)
                 return; // нет информации о сгенерированых файлах - выходим без добавления
 
-            if (!hasAddViews)
+            if (additionalViews.Count == 0)
                 return; // нет дополнительных гридов - выходим
 
             List<string> addViewFiles = new List<string>();
@@ -302,7 +303,8 @@ namespace Resto.Framework.UI.Common
                     null,
                     ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale,
                     false,
-                    MainFormInstance.MainForm);
+                    MainFormInstance.MainForm,
+                    showProgressForm);
                 addViewFiles.AddRange(exportedFiles);
             }
 
@@ -410,12 +412,25 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void Export()
         {
+            // формируем имя файла для экпорта
+            ExportParams.ChangeFileName = true;
+            DoExport(GetExportFileName(), true);
+        }
+
+        /// <summary>
+        /// Выполнить экспорт в Excel с указанием имени файла
+        /// </summary>
+        public void Export(string path, bool showProgressForm)
+        {
+            ExportParams.ChangeFileName = false;
+            DoExport(path, showProgressForm);
+        }
+
+        private void DoExport(string path, bool showProgressForm)
+        {
             // вызываем пользовательский обработчик подготовки исходного объекта к экспорту
             if (BeforeExport != null)
                 BeforeExport();
-
-            // формируем имя файла для экпорта
-            string path = GetExportFileName();
 
             // *** пока старые свойства присутсвуют - их нужно учитывать
             // Убрать после удаления obsolete свойств!
@@ -424,12 +439,12 @@ namespace Resto.Framework.UI.Common
             // пытаемся преобразовать компонент с данными для экспорта к типу GridView
             // (для этого типа доступные наиболее продвинутые опции экспорта)
             GridView view = CastDataSourceToGridView();
-           
+
             // если нужно проэкпортировать GridView и не запрошено использование старого режима
             // (не нажато Ctrl + Shift + Pressed)..
             if ((view != null) && (!CtrlShiftPressed()))
             {
-                PerformGridExport(view, path, additionalDataSources);
+                PerformGridExport(view, path, additionalDataSources, showProgressForm);
             }
             // если нужно проэкспортировать не GridView или запрошено использование старого режима
             else
@@ -440,6 +455,7 @@ namespace Resto.Framework.UI.Common
             // вызываем пользовательский обработчик завершения экспорта
             if (AfterExport != null)
                 AfterExport();
+            
         }
 
         public SimpleButton ExportButton
