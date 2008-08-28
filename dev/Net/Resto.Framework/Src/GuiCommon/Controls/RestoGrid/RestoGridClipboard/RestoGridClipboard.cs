@@ -5,6 +5,7 @@ using DevExpress.XtraGrid.Views.Grid;
 using System.Collections;
 using Resto.Framework.Xml;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {     
@@ -35,23 +36,8 @@ namespace Resto.Framework.UI.Common
             this.clipboardHandler = clipboardHandler;
         }
 
-        /*
-        public IRestoClipboard ClipboardHandler
-        {
-            get { return clipboardHandler; }
-            set { clipboardHandler = value; }
-        }
-         */ 
-
         private IRestoClipboardDataFormer cilpboardDataFormer;
 
-        /*
-        public IRestoClipboardDataFormer CilpboardDataFormer
-        {
-            get { return cilpboardDataFormer; }
-            set { cilpboardDataFormer = value; }
-        }
-         */
         public void setClipboardDataFormer
             (IRestoClipboardDataFormer clipboardDataFormer)
         {
@@ -64,21 +50,12 @@ namespace Resto.Framework.UI.Common
         {
             this.clipboardDataLoader = clipboardDataLoader;
         }
-        /*
-        public IRestoClipboardDataLoader ClipboardDataLoader
-        {
-            get { return clipboardDataLoader; }
-            set { clipboardDataLoader = value; }
-        }
-         */ 
 
         public Type InstanceType { get; set; }
 
-        /// <summary>
-        /// Событие, возникающее после полного копирования в у
-        /// </summary>
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforeCopyToClipBoard;
+        //public event Action<RestoClipboardOperationInfo> BeforeCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;
         public event RestoClipboardDataOperationDelegate AfterPasteFromClipBoard;
         public event RestoClipboardPasteRecordDelegate AfterPasteRecord;
