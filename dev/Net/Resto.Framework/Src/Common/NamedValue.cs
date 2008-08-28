@@ -4,6 +4,7 @@ using System.Text;
 
 namespace Resto.Framework.Common
 {
+    [Serializable]
     public class NamedValue : ICloneable
     {
         private readonly string name = string.Empty;
