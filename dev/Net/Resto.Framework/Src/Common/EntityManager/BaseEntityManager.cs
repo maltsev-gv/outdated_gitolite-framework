@@ -388,7 +388,7 @@ namespace Resto.Framework.Data
             return true;
         }
 
-        public void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
+        public virtual void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
         {
             for (Type entityType = entity.GetType(); entityType != null && !entityType.Equals(typeof(object)); entityType = entityType.BaseType)
             {
