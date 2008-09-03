@@ -1,4 +1,5 @@
 using System;
+using Resto.Framework.Common;
 using Resto.Framework.Xml;
 
 namespace Resto.Framework.Data
@@ -15,7 +16,7 @@ namespace Resto.Framework.Data
 
         public Entity()
         {
-            this.id = Guid.NewGuid();
+            id = GuidGenerator.Next();
         }
 
         public Entity(Guid id)
