@@ -132,6 +132,11 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Src\Common\DynamicLinq.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuGroup.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuItem.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuSubGroupLabel.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuSeparator.cs" />
     <Compile Include="Src\Common\Helpers\AssemblyHelper.cs" />
     <Compile Include="Src\Common\BackgroundWorkerWrapper.cs" />
     <Compile Include="Src\Common\EntityManager\BaseEntityManager.cs" />
@@ -204,6 +209,10 @@
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\Common\NamedValue.cs" />
+    <Compile Include="Src\Common\Plugin\INavBarPluginAdapter.cs" />
+    <Compile Include="Src\Common\Plugin\IPlugin.cs" />
+    <Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
+    <Compile Include="Src\Common\Plugin\PluginManager.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
