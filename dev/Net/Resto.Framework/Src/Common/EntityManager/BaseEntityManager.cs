@@ -8,7 +8,26 @@ namespace Resto.Framework.Data
 {
     public abstract class BaseEntityManager
     {
+        #region Shared Members
+
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseEntityManager));
+
+        #endregion Shared Members
+
+        #region Data Members
+
+        protected readonly object updatingLock = new object();
+        protected int entitiesUpdateRevision = -1;
+        protected Guid? serverInstanceId;
+
+        protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
+        protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
+        protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
+
+        #endregion Data Members
+
+        #region Properties
+
         protected static ILog LOG
         {
             get { return logWrapper.Log; }
@@ -19,21 +38,9 @@ namespace Resto.Framework.Data
             get { return String.Empty; }
         }
 
-        protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
-        protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
-        protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
+        #endregion Properties
 
-        protected readonly object updatingLock = new object();
-        protected int entitiesUpdateRevision = -1;
-        protected Guid? serverInstanceId;
-
-
-        #region Common
-        protected virtual void ResetInternal()
-        {
-            entitiesUpdateRevision = -1;
-            serverInstanceId = null;
-        }
+        #region Methods
 
         public void Reset()
         {
@@ -41,6 +48,7 @@ namespace Resto.Framework.Data
             {
                 entities.Clear();
                 entitiesByType.Clear();
+
                 ResetInternal();
             }
         }
@@ -52,7 +60,6 @@ namespace Resto.Framework.Data
 
         public virtual void SaveEntities()
         {
-            
         }
 
         public virtual ParsedEntitiesUpdate LoadEntites()
@@ -64,10 +71,23 @@ namespace Resto.Framework.Data
         {
             return null;
         }
+
         public abstract bool OnDataUpdate(ParsedEntitiesUpdate update);
-        #endregion
+
+        #endregion Methods
+
+        #region Implementation
+
+        protected virtual void ResetInternal()
+        {
+            entitiesUpdateRevision = -1;
+            serverInstanceId = null;
+        }
+
+        #endregion Implementation
 
         #region Entities
+
         /// <summary>
         /// Приходит ли entity в апдейтах с сервера или создается локально
         /// </summary>
@@ -237,7 +257,6 @@ namespace Resto.Framework.Data
 
         protected virtual void RemoveInternal(PersistedEntity entity)
         {
-            
         }
         
         protected void Remove(PersistedEntity entity)
@@ -403,6 +422,7 @@ namespace Resto.Framework.Data
         #endregion
 
         #region Listeners
+
         public void AddListener<T>(EntityEventListener<T> listener) where T : PersistedEntity
         {
             lock (updatingLock)
@@ -443,8 +463,7 @@ namespace Resto.Framework.Data
                 }
             }
         }
-        #endregion
 
-
+        #endregion Listeners
     }
 }
