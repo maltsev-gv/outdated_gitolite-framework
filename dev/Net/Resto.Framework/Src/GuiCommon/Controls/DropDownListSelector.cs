@@ -84,6 +84,7 @@ namespace Resto.Framework.UI.Common
             get { return caption; }
             set
             {
+                Button.ToolTip = value;
                 Button.Text = value;
                 caption = value;
             }
