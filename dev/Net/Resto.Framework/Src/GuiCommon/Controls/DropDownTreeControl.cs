@@ -40,6 +40,7 @@ namespace Resto.Framework.UI.Common
         public void SetCaption(String caption)
         {
             popupContainerEdit.Text = caption;
+            popupContainerEdit.ToolTip = caption;
         }
 
         private void popupContainerEditGroup_Popup(object sender, EventArgs e)

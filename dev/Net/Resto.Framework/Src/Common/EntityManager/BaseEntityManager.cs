@@ -99,7 +99,7 @@ namespace Resto.Framework.Data
             return true;
         }
 
-        public bool Contains(Guid id)
+        public virtual bool Contains(Guid id)
         {
             lock (updatingLock)
             {
@@ -107,7 +107,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        public bool Contains<T>(Guid id) where T : PersistedEntity
+        public virtual bool Contains<T>(Guid id) where T : PersistedEntity
         {
             lock (updatingLock)
             {
@@ -115,7 +115,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        public bool Contains(PersistedEntity entity)
+        public virtual bool Contains(PersistedEntity entity)
         {
             lock (updatingLock)
             {
@@ -123,7 +123,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        public PersistedEntity Get(Guid id)
+        public virtual PersistedEntity Get(Guid id)
         {
             lock (updatingLock)
             {
@@ -135,7 +135,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        public T Get<T>(Guid id) where T : PersistedEntity
+        public virtual T Get<T>(Guid id) where T : PersistedEntity
         {
             lock (updatingLock)
             {
@@ -182,12 +182,12 @@ namespace Resto.Framework.Data
             }
         }
 
-        public FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
+        public virtual FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
         {
             return GetAll<TEntity>(false);
         }
 
-        public FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity
+        public virtual FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity
         {
             return GetAll<TEntity>(true);
         }
