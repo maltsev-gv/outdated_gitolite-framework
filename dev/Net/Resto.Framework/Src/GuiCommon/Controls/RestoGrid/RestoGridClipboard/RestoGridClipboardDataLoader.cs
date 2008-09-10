@@ -27,6 +27,7 @@ namespace Resto.Framework.UI.Common
             Type[] genericArguments = gridView.DataSource.GetType().GetGenericArguments();
             if (genericArguments.Length < 1)
                 return new List<int>();
+            
             IList dataSource = (IList)gridView.DataSource;
             IList pasteData = new List<object>();
             int fRowIndex = gridView.FocusedRowHandle;

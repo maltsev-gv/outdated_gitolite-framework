@@ -48,7 +48,7 @@ namespace Resto.Framework.UI.Common
         private readonly MouseEventHandler CompletionClicked;
         private readonly CancelEventHandler CompletionCloseCancel;
         private readonly CustomDrawEventHandler drawEmptyGrid;
-        private readonly ContextMenuStrip menu = new ContextMenuStrip();
+        protected readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
         private List<GridColumn> changableColumns = null;
         private RestoGridClipboard clipboard = null;
@@ -57,7 +57,7 @@ namespace Resto.Framework.UI.Common
         private FieldChooser chooser = null;
 
         private bool columnsRemovingAvailable = true;
-        private ToolStripItemCollection contextMenuItems;
+        protected ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "Список пуст";
         
         private bool isCompletionClicked = false;
