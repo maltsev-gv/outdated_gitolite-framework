@@ -52,11 +52,13 @@ namespace Resto.Framework.UI.Common
         {
             Type sourceType = source.GetType();
             PropertyInfo[] sourceProperties = sourceType.GetProperties();
-            foreach(PropertyInfo property in sourceProperties)
-                if (property.Name == FieldName&&property.CanRead)
+            foreach (PropertyInfo property in sourceProperties)
+            {
+                if (property.Name == FieldName && property.CanRead)
                 {
                     return property.GetValue(source, null);
                 }
+            }
             return null;
         }
 

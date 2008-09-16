@@ -244,7 +244,9 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataLoader.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboard.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardColumnAttribute.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardData.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardDataClass.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardGridColumn.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardOperationInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataFormer.cs" />
