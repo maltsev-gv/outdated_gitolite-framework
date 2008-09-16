@@ -215,7 +215,9 @@
     <Compile Include="Src\Common\Plugin\PluginManager.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
+    <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
+    <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
     </Compile>

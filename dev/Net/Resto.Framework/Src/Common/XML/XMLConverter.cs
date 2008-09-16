@@ -38,6 +38,8 @@ namespace Resto.Framework.Xml
             converters[typeof(Color)] = new RMSColorConverter();
             converters[typeof(DateTime)] = new DateConverter();
             converters[typeof(Guid)] = new GuidConverter();
+            converters[typeof (Type)] = new TypeByNameConverter();
+            converters[typeof (FieldInfo)] = new FieldByNameConverter();
         }
 
         public static ITypeConverter GetConverter(Type type)
@@ -99,6 +101,8 @@ namespace Resto.Framework.Xml
                     type = type.GetGenericArguments()[0];
                 }
                 Type actualType = value.GetType();
+                if (value is Type) actualType = typeof(Type);
+                if (value is FieldInfo) actualType = typeof(FieldInfo);
                 if (actualType != type)
                 {
                     writer.WriteAttributeString(ATTR_TYPE, EntitiesRegistryBase.GetClassName(actualType));
@@ -237,7 +241,15 @@ namespace Resto.Framework.Xml
                 {
                     return new ByValueConverter(type);
                 }
-                else if (!type.Namespace.StartsWith("System"))
+            if (typeof(Type).IsAssignableFrom(type))
+            {
+                return new TypeByNameConverter();
+            }
+            if (typeof(FieldInfo).IsAssignableFrom(type))
+            {
+                return new FieldByNameConverter();
+            }
+                if (!type.Namespace.StartsWith("System"))
                 {
                     return new CompoundConverter(type);
                 }
