@@ -197,6 +197,7 @@
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
     <Compile Include="Src\Common\Helpers\FileHelper.cs" />
+    <Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
