@@ -184,15 +184,25 @@ namespace Resto.Framework.Data
 
         public virtual FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
         {
-            return GetAll<TEntity>(false);
+            return GetAll<TEntity>(false, null);
         }
 
         public virtual FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity
         {
-            return GetAll<TEntity>(true);
+            return GetAll<TEntity>(true, null);
         }
 
-        private FixedList<TEntity> GetAll<TEntity>(bool notDeleted) where TEntity : PersistedEntity
+        public virtual FixedList<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
+        {
+            return GetAll<TEntity>(false, filter);
+        }
+
+        public virtual FixedList<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
+        {
+            return GetAll<TEntity>(true, filter);
+        }
+
+        private FixedList<TEntity> GetAll<TEntity>(bool notDeleted, Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
             lock (updatingLock)
             {
@@ -208,7 +218,10 @@ namespace Resto.Framework.Data
                     {
                         if (!notDeleted || !e.Deleted)
                         {
-                            result.Add((TEntity) e);
+                            if (filter == null || filter((TEntity)e))
+                            {
+                                result.Add((TEntity)e);
+                            }
                         }
                     }
                     return new FixedList<TEntity>(result);
@@ -220,7 +233,10 @@ namespace Resto.Framework.Data
                     {
                         if (!notDeleted || !e.Deleted)
                         {
-                            result.Add((TEntity) e);
+                            if (filter == null || filter((TEntity)e))
+                            {
+                                result.Add((TEntity)e);
+                            }
                         }
                     }
                 }
