@@ -118,6 +118,9 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
     <Reference Include="vjslib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\vjslib.dll</HintPath>
@@ -215,6 +218,68 @@
     <Compile Include="Src\Common\Plugin\IPlugin.cs" />
     <Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
     <Compile Include="Src\Common\Plugin\PluginManager.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignBase.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignCenter.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignJustify.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignLeft.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignRight.cs" />
+    <Compile Include="Src\Common\Print\Alignment\IAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\ITag.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagBase.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagBr.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagDoc.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFill.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFLine.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFont.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFormatter.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagNobr.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagNp.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagSets.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnFont.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTape.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTapeActions.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.VAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Br.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Cell.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Cells.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Center.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Column.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Columns.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Cut.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Doc.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\F0.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\F1.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\F2.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Fill.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FillRow.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FitToContentColumn.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FontAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FormatterAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Justify.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Left.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Line.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\NoBr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Np.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Right.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Split.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Table.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\TextCell.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\VAlignAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\WidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Wrap.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\CutFormatter.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlock.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlockFormatter.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\SplitFormatter.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\WrapFormatter.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Font.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
@@ -527,6 +592,10 @@
       <Link>vjsnativ.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="Src\Common\Print\Doc.xsd" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

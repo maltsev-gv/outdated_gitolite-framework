@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns="http://iiko.ru/Doc.xsd" xmlns:mstns="http://iiko.ru/Doc.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://iiko.ru/Doc.xsd" elementFormDefault="qualified" id="Doc">
+	<xs:element name="doc">
+		<xs:annotation>
+			<xs:documentation>Comment describing your root element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="anyInput">
+					<xs:attribute name="font">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="f0"/>
+								<xs:enumeration value="f1"/>
+								<xs:enumeration value="f2"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+					<xs:attribute name="align">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="center"/>
+								<xs:enumeration value="justify"/>
+								<xs:enumeration value="left"/>
+								<xs:enumeration value="right"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+					<xs:attribute name="formatter">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="cut"/>
+								<xs:enumeration value="split"/>
+								<xs:enumeration value="wrap"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="anyInput" mixed="true">
+		<xs:sequence minOccurs="0" maxOccurs="unbounded">
+			<xs:choice>
+				<xs:element name="br">
+					<xs:complexType/>
+				</xs:element>
+				<xs:element name="center" type="anyInput"/>
+				<xs:element name="cut" type="anyInput"/>
+				<xs:element name="f0" type="anyInput"/>
+				<xs:element name="f1" type="anyInput"/>
+				<xs:element name="f2" type="anyInput"/>
+				<xs:element name="fill">
+					<xs:complexType>
+						<xs:complexContent>
+							<xs:extension base="anyInput">
+								<xs:attribute name="symbols" use="required">
+									<xs:simpleType>
+										<xs:restriction base="xs:string">
+											<xs:minLength value="1"/>
+										</xs:restriction>
+									</xs:simpleType>
+								</xs:attribute>
+							</xs:extension>
+						</xs:complexContent>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="justify" type="anyInput"/>
+				<xs:element name="left" type="anyInput"/>
+				<xs:element name="nobr">
+					<xs:complexType/>
+				</xs:element>
+				<xs:element name="np">
+					<xs:complexType/>
+				</xs:element>
+				<xs:element name="right" type="anyInput"/>
+				<xs:element name="split" type="anyInput"/>
+				<xs:element name="table">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="columns">
+								<xs:complexType>
+									<xs:sequence maxOccurs="unbounded">
+										<xs:element name="column">
+											<xs:complexType>
+												<xs:attribute name="align">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:enumeration value="center"/>
+															<xs:enumeration value="justify"/>
+															<xs:enumeration value="left"/>
+															<xs:enumeration value="right"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+												<xs:attribute name="font">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:enumeration value="f0"/>
+															<xs:enumeration value="f1"/>
+															<xs:enumeration value="f2"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+												<xs:attribute name="formatter">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:enumeration value="cut"/>
+															<xs:enumeration value="split"/>
+															<xs:enumeration value="wrap"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+												<xs:attribute name="valign">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:enumeration value="bottom"/>
+															<xs:enumeration value="center"/>
+															<xs:enumeration value="top"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+												<xs:attribute name="width" type="xs:string"/>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="cells">
+								<xs:complexType>
+									<xs:sequence maxOccurs="unbounded">
+										<xs:element name="c" type="anyInput"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="wrap" type="anyInput"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>
