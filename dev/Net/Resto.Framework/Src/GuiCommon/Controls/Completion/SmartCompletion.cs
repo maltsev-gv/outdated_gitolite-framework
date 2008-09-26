@@ -182,6 +182,12 @@ namespace Resto.Framework.UI.Common
         }
     }
 
+    public interface ISortable
+    {
+        bool CanSort();
+        void SortData();
+    }
+
     public interface ICompletionDataModel : IDisposable
     {
         IList Data { get; }
@@ -199,17 +205,33 @@ namespace Resto.Framework.UI.Common
 
     public delegate void ValueChanged(object oldValue, object newValue);
 
+    public class RestoCompletionSortingComparer<T>:RestoCompletionSortingComparer,IComparer<T>
+    {
+        public RestoCompletionSortingComparer(List<CompletionDataSorting> handlers) : base(handlers)
+        {
+        }
+
+        #region IComparer<T> Members
+
+        public int Compare(T x, T y)
+        {
+            return Compare((object)x, (object)y);
+        }
+
+        #endregion
+    }
+
     public class RestoCompletionSortingComparer : IComparer
     {
-        private readonly List<CompletionDataSorting> handlers;
-        private readonly CaseInsensitiveComparer Comparer = new CaseInsensitiveComparer();
+        protected readonly List<CompletionDataSorting> handlers;
+        protected readonly CaseInsensitiveComparer Comparer = new CaseInsensitiveComparer();
 
         public RestoCompletionSortingComparer(List<CompletionDataSorting> handlers)
         {
             this.handlers = handlers;
         }
 
-        int IComparer.Compare(Object x, Object y)
+        public int Compare(Object x, Object y)
         {
             foreach (CompletionDataSorting handler in handlers)
             {
