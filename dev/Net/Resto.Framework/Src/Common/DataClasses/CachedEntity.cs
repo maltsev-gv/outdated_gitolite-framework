@@ -8,7 +8,7 @@ namespace Resto.Framework.Data
         [HasDefaultValue]
         private int revision = 0;
         [HasDefaultValue]
-        private Guid lastModifyNode;
+        private Guid? lastModifyNode = null;
 
         public CachedEntity() { }
 
