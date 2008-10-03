@@ -233,6 +233,7 @@
     <Compile Include="Src\Common\Print\Tags\TagFLine.cs" />
     <Compile Include="Src\Common\Print\Tags\TagFont.cs" />
     <Compile Include="Src\Common\Print\Tags\TagFormatter.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagLiteral.cs" />
     <Compile Include="Src\Common\Print\Tags\TagNobr.cs" />
     <Compile Include="Src\Common\Print\Tags\TagNp.cs" />
     <Compile Include="Src\Common\Print\Tags\TagSets.cs" />
@@ -262,6 +263,7 @@
     <Compile Include="Src\Common\Print\Tags\Xml\Justify.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Left.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Line.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Literal.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\NoBr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Np.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Pair.cs" />
