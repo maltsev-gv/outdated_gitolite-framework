@@ -18,7 +18,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         void AppendTextBlock(string s);
         void AppendLineWithoutFormatting(string s);
-        void AppendLineLiteral(string s);
         void Clean();
         void Print(XmlNode node, Dictionary<string, ITag> tags);
         void Print(XNode node, Dictionary<string, ITag> tags);

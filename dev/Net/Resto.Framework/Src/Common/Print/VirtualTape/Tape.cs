@@ -114,11 +114,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             Lines.Add(s);
         }
 
-        public void AppendLineLiteral(string s)
-        {
-            Lines.Add(s);
-        }
-
         public void AppendTextBlock(string format, object arg0)
         {
             AppendTextBlock(string.Format(format, arg0));

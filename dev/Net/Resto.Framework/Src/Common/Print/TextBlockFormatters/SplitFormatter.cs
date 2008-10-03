@@ -30,6 +30,12 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             get { return CharIndex - WhiteSpaceSequenceStart > LineLength; }
         }
 
+        private bool IsLineBreakAfterSpaces
+        {
+            get { return WhiteSpaceSequenceEnd == CharIndex - 1; }
+        }
+
+
         private int RemainLength
         {
             get { return LineLength - TextBlock.Position; }
@@ -62,6 +68,7 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             if (IsWordExceededLineLength)
             {
                 TextBlock.Append(Text, LineStart, LineLength);
+                HandleRN();
                 LineStart = CharIndex;
             }
             else if (WhiteSpaceSequenceStart >= 0)
@@ -89,20 +96,41 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
         private void HandleChar()
         {
+            if (IsLineSeparator(CharIndex))
+            {
+                var lineLength = IsLineBreakAfterSpaces 
+                    ? WhiteSpaceSequenceStart - LineStart
+                    : CharIndex - LineStart;
+                TextBlock.Append(Text, LineStart, lineLength);
+                HandleRN();
+                LineStart = CharIndex + 1;
+                TextBlock.NewLine();
+            }
+            
             if (IsWhiteSpace(CharIndex))
             {
                 UpdateWhiteSpaceSequence();
             }
 
-            if (IsRemainLengthExceeded || IsLineSeparator(CharIndex))
+            if (IsRemainLengthExceeded)
             {
                 BreakLine();
             }
         }
 
+
+        private void HandleRN()
+        {
+            if (Text[CharIndex] == '\r' && Text[CharIndex + 1] == '\n')
+            {
+                CharIndex++;
+            }
+        }
+
         private bool IsLineSeparator(int index)
         {
-            return char.GetUnicodeCategory(Text, index) == UnicodeCategory.LineSeparator;
+            var c = Text[index];
+            return char.GetUnicodeCategory(c) == UnicodeCategory.LineSeparator || c == '\r' || c == '\n';
         }
 
         private bool IsWhiteSpace(int index)
