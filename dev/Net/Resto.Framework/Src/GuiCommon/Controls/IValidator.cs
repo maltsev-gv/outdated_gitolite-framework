@@ -12,5 +12,4 @@ namespace Resto.Framework.UI.Common
         string Info { get; }
         Callback Callback { set; }
     }
-
 }
