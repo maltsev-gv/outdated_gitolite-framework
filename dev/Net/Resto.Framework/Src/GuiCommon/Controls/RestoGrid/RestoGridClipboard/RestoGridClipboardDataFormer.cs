@@ -4,6 +4,7 @@ using System.Text;
 using System.Collections;
 using System.Reflection;
 using DevExpress.XtraGrid.Views.Grid;
+using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {
@@ -22,10 +23,11 @@ namespace Resto.Framework.UI.Common
                 Dictionary<string,object> element=new Dictionary<string,object>();
                 foreach (RestoClipBoardGridColumn column in columns)
                 {
-                    if (column.AllowCopy&&column.Column.FieldName!=""&&column.BoundedDataId!=null)
+                    if (column.AllowCopy && column.Column.FieldName != "" && 
+                        column.BoundedDataId != null)
                     {
                         object fieldValue = FillElementField(obj, column.Column.FieldName);
-                        if(fieldValue!=null)
+                        if (fieldValue != null)
                             element[column.BoundedDataId] = fieldValue;
                     }
                 }
@@ -52,6 +54,11 @@ namespace Resto.Framework.UI.Common
         {
             Type sourceType = source.GetType();
             PropertyInfo[] sourceProperties = sourceType.GetProperties();
+            PropertyInfo property = sourceProperties.Where(
+                prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
+            if (property != null)
+                return property.GetValue(source, null);
+            /*
             foreach (PropertyInfo property in sourceProperties)
             {
                 if (property.Name == FieldName && property.CanRead)
@@ -59,6 +66,7 @@ namespace Resto.Framework.UI.Common
                     return property.GetValue(source, null);
                 }
             }
+            */ 
             return null;
         }
 
@@ -73,16 +81,17 @@ namespace Resto.Framework.UI.Common
             List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
             if (gridView.Columns is RestoGridColumnCollection)
                 columns = RestoClipBoardGridColumn.CreateColumns((RestoGridColumnCollection)
-                    gridView.Columns);
+                                                                 gridView.Columns);
             else if (gridView.Columns is RestoBandedGridColumnCollection)
                 columns = RestoClipBoardGridColumn.CreateColumns((RestoBandedGridColumnCollection)
-                    gridView.Columns);
+                                                                 gridView.Columns);
             else
-                throw new Exception(@"Columns must inherits from RestoBandedGridColumnCollection or from RestoGridColumnCollection");
+                throw new Exception(
+                    @"Columns must inherits from RestoBandedGridColumnCollection or from RestoGridColumnCollection");
             RestoClipboardData result = new RestoClipboardData();
             int[] selectedRowIndexes = gridView.GetSelectedRows();
             IList selectedSource = new List<object>();
-            IList gridDataSource = (IList)gridView.DataSource;
+            IList gridDataSource = (IList) gridView.DataSource;
             foreach (int ind in selectedRowIndexes)
             {
                 int dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
@@ -97,6 +106,7 @@ namespace Resto.Framework.UI.Common
             result.DataSource = FormClipboardData(selectedSource, columns);
             return result;
         }
+
         #endregion
 
         private void RemoveRowsFromDataSource(IList removedObjects)

@@ -34,10 +34,10 @@ namespace Resto.Framework.UI.Common
         public RestoClipboardData LoadFromClipboard()
         {
             IDataObject clipboardData = Clipboard.GetDataObject();
-            if (clipboardData.GetDataPresent(typeof(RestoGridXMLClipBoard)))
+            if (clipboardData.GetDataPresent(typeof (RestoGridXMLClipBoard)))
             {
-                RestoGridXMLClipBoard xmlString = (RestoGridXMLClipBoard)clipboardData.GetData
-                    (typeof(RestoGridXMLClipBoard));
+                RestoGridXMLClipBoard xmlString = (RestoGridXMLClipBoard) clipboardData.GetData
+                                                                              (typeof (RestoGridXMLClipBoard));
                 RestoClipboardData result = XMLConverter.ParseXml<RestoClipboardData>
                     (xmlString.XmlString, true);
                 return result;

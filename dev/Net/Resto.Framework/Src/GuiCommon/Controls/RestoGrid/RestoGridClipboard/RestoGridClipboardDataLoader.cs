@@ -46,6 +46,7 @@ namespace Resto.Framework.UI.Common
                 if (PasteRecord != null)
                     PasteRecord(data);
             }
+
             foreach (object data in pasteData)
             {
                 int ind = dataSource.IndexOf(data);
@@ -60,7 +61,7 @@ namespace Resto.Framework.UI.Common
 
         private object CreateObject(Type gridDataSourceType,Dictionary<string,object> record)
         {
-            object result = Activator.CreateInstance(gridDataSourceType);
+            object result = Activator.CreateInstance(gridDataSourceType,true);
             foreach (KeyValuePair<string, object> element in record)
             {
                 RestoClipBoardGridColumn column = columns.Find(col => element.Key.Equals(
