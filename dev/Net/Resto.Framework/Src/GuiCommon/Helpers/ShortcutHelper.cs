@@ -146,6 +146,7 @@ namespace Resto.Framework.UI.Common
             if (!controlButtonKeysAssoc.ContainsKey(ctrl))
             {
                 controlButtonKeysAssoc[ctrl] = new Dictionary<SimpleButton, List<Keys>>();
+                ctrl.Disposed += new EventHandler(control_Disposed);
             }
 
             if (!controlButtonKeysAssoc[ctrl].ContainsKey(button) ||
@@ -157,6 +158,30 @@ namespace Resto.Framework.UI.Common
             controlButtonKeysAssoc[ctrl][button].Add(keys);
 
             button.ToolTip = GetToolTip(ctrl, button);
+        }
+
+        private static void control_Disposed(object sender, EventArgs e)
+        {
+            UserControl control = (UserControl)sender;
+            if (controlButtonKeysAssoc.ContainsKey(control))
+            {
+                Dictionary<SimpleButton, List<Keys>> shortcuts = controlButtonKeysAssoc[control];
+                if (shortcuts != null && shortcuts.Count > 0)
+                {
+                    // Так как при вызове UnSubscribeToShortcut коллекция изменяется, предварительно копируем элементы.
+                    SimpleButton[] buttons = new SimpleButton[shortcuts.Keys.Count];
+                    shortcuts.Keys.CopyTo(buttons, 0);
+                    foreach (SimpleButton button in buttons)
+                    {
+                        UnSubscribeToShortcut(control, button);
+                    }
+                }
+                controlButtonKeysAssoc.Remove(control);
+            }
+            if (delegateAssocList.ContainsKey(control))
+            {
+                delegateAssocList.Remove(control);
+            }
         }
 
         /// <summary>
@@ -189,6 +214,7 @@ namespace Resto.Framework.UI.Common
             if (!delegateAssocList.ContainsKey(ctrl))
             {
                 delegateAssocList[ctrl] = new Dictionary<Keys, ShortcutActionDelegate>();
+                ctrl.Disposed += new EventHandler(control_Disposed);
             }
             delegateAssocList[ctrl][keys] = dlg;
         }
