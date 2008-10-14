@@ -421,29 +421,38 @@ namespace Resto.Framework.UI.Common
                 valueType = Record.Columns[e.Column.VisibleIndex - 1].ValueType;
             }
 
-            switch (valueType)
+            // Для value-типов
+            if (valueType == CompletionValueType.DATE
+                || valueType == CompletionValueType.DATETIME
+                || valueType == CompletionValueType.DECIMAL
+                || valueType == CompletionValueType.INT)
             {
-                case CompletionValueType.DECIMAL:
-                    e.Value = Decimal.Parse((string) e.Value);
-                    break;
+                // делаем обработку null-значений
+                if (string.IsNullOrEmpty((string)e.Value))
+                {
+                    e.Value = null;
+                }
+                else
+                {
+                    switch (valueType)
+                    {
+                        case CompletionValueType.DECIMAL:
+                            e.Value = Decimal.Parse((string)e.Value);
+                            break;
 
-                case CompletionValueType.INT:
-                    e.Value = Int32.Parse((string) e.Value);
-                    break;
+                        case CompletionValueType.INT:
+                            e.Value = Int32.Parse((string)e.Value);
+                            break;
 
-                case CompletionValueType.DATE:
-                    e.Value = DateTime.Parse((string) e.Value);
-                    break;
+                        case CompletionValueType.DATE:
+                            e.Value = DateTime.Parse((string)e.Value);
+                            break;
 
-                case CompletionValueType.DATETIME:
-                    e.Value = DateTime.Parse((string) e.Value);
-                    break;
-
-                case CompletionValueType.STRING:
-                    break;
-
-                case CompletionValueType.NONE:
-                    break;
+                        case CompletionValueType.DATETIME:
+                            e.Value = DateTime.Parse((string)e.Value);
+                            break;
+                    }
+                }
             }
         }
 
