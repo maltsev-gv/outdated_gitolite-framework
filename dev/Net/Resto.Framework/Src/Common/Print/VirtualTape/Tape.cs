@@ -111,7 +111,15 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         public void AppendLineWithoutFormatting(string s)
         {
             NewParagraph(true);
-            Lines.Add(s);
+            if (StartLineWithFontEsc)
+            {
+                Lines.Add(CurrentFont.Esc + s);
+                StartLineWithFontEsc = false;
+            }
+            else
+            {
+                Lines.Add(s);
+            }
         }
 
         public void AppendTextBlock(string format, object arg0)
