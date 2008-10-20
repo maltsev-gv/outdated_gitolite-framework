@@ -18,7 +18,10 @@ namespace Resto.Framework.Xml
         {
             get { return childEntities; }
         }
+
+        public virtual bool SaveZeroChildEntities
+        {
+            get { return false; }
+        }
     }
-
-
 }

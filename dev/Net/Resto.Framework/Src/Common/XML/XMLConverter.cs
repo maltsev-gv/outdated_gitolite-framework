@@ -64,10 +64,15 @@ namespace Resto.Framework.Xml
 
         public static string GetXmlText(object value)
         {
+            return GetXmlText(value, new WriteContext());
+        }
+
+        public static string GetXmlText(object value, WriteContext context)
+        {
             StringWriter w = new StringWriter();
             XmlTextWriter writer = new XmlTextWriter(w);
             writer.WriteStartDocument();
-            WriteObjectElement("r", value.GetType(), value, writer, true, new WriteContext());
+            WriteObjectElement("r", value.GetType(), value, writer, true, context);
             writer.WriteEndDocument();
             return w.ToString();
         }

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using Resto.Framework.Data;
 using Resto.Framework.Xml;
 using System.Windows.Forms;
 using System.Xml;
@@ -20,30 +22,29 @@ namespace Resto.Framework.UI.Common
         }
     }
 
-    public class RestoGridClipboardHandler:IRestoClipboard
+    public class RestoGridClipboardHandler : IRestoClipboard
     {
         #region IRestoClipboard Members
 
         public void CopyToClipboard(RestoClipboardData data)
         {
-            string xmlText = XMLConverter.GetXmlText(data);
-            RestoGridXMLClipBoard xmlData = new RestoGridXMLClipBoard(xmlText);
+            string xmlText = XMLConverter.GetXmlText(data, new ZeroWriteContext());
+            var xmlData = new RestoGridXMLClipBoard(xmlText);
             Clipboard.SetDataObject(xmlData);
         }
 
         public RestoClipboardData LoadFromClipboard()
         {
             IDataObject clipboardData = Clipboard.GetDataObject();
-            if (clipboardData.GetDataPresent(typeof (RestoGridXMLClipBoard)))
+            if (clipboardData.GetDataPresent(typeof(RestoGridXMLClipBoard)))
             {
-                RestoGridXMLClipBoard xmlString = (RestoGridXMLClipBoard) clipboardData.GetData
-                                                                              (typeof (RestoGridXMLClipBoard));
-                RestoClipboardData result = XMLConverter.ParseXml<RestoClipboardData>
-                    (xmlString.XmlString, true);
-                return result;
+                var xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
+                return XMLConverter.ParseXml<RestoClipboardData>(
+                    new XmlTextReader(new StringReader(xmlString.XmlString)),
+                    new ZeroEntitiesCache(EntityManager.INSTANCE),
+                    true);
             }
-            else
-                return null;
+            return null;
         }
 
         #endregion

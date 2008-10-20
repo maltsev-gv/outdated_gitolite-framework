@@ -172,7 +172,7 @@ namespace Resto.Framework.Xml
                     String idStr = GuidGenerator.FormatGuid(id);
                     writer.WriteAttributeString("eid", idStr);
 
-                    if (!isPersistedEntity)
+                    if (!isPersistedEntity && (id != Guid.Empty || !context.SaveZeroChildEntities))
                     {
                         if (context.ChildEntities.ContainsKey(id))
                         {
@@ -185,7 +185,7 @@ namespace Resto.Framework.Xml
                         }
                     }
                 }
-                WriteContext childContext = isPersistedEntity ? new WriteContext() : context;
+                WriteContext childContext = isPersistedEntity ? context.CreateNew() : context;
 
                 object[] values = new object[fields.Count];
                 for (int i = 0; i < fields.Count; i++)
@@ -248,7 +248,10 @@ namespace Resto.Framework.Xml
                         obj = ConstructObject();
                         Entity e = (Entity)obj;
                         idField.SetValue(e, id);
-                        context.ChildEntities[id.Value] = e;
+                        if (id.Value != Guid.Empty || !context.SaveZeroChildEntities)
+                        {
+                            context.ChildEntities[id.Value] = e;
+                        }
                     }
                 }
                 else

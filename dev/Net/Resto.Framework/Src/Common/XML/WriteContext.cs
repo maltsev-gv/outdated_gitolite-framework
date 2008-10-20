@@ -10,10 +10,17 @@ namespace Resto.Framework.Xml
 
         public Dictionary<Guid, Entity> ChildEntities
         {
-            get
-            {
-                return childEntities;
-            }
+            get { return childEntities; }
+        }
+
+        public virtual bool SaveZeroChildEntities
+        {
+            get { return false; }
+        }
+
+        public virtual WriteContext CreateNew()
+        {
+            return new WriteContext();
         }
     }
 
