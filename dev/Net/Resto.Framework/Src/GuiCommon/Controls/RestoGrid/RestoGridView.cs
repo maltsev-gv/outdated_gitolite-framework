@@ -86,7 +86,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает заголовок колонки, с учётом текущей настройки валюты в системе.
+        /// Устанавливает заголовок и tooltip колонки, с учётом текущей настройки валюты в системе.
         /// </summary>
         /// <param name="fieldName">имя поля, текущей колонки</param>
         /// <param name="mainUnit">имя валюты</param>
@@ -94,7 +94,12 @@ namespace Resto.Framework.UI.Common
         {            
             if(Columns.ColumnByFieldName(fieldName)!= null)
             {
-                Columns[fieldName].Caption = String.Format(Columns[fieldName].Caption, mainUnit);   
+                Columns[fieldName].Caption = String.Format(Columns[fieldName].Caption, mainUnit);
+
+                if (!string.IsNullOrEmpty(Columns[fieldName].ToolTip))
+                {
+                    Columns[fieldName].ToolTip = String.Format(Columns[fieldName].ToolTip, mainUnit);   
+                }
             }
         }
 
