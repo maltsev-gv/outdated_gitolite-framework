@@ -85,6 +85,19 @@ namespace Resto.Framework.UI.Common
             AdditionalSort();
         }
 
+        /// <summary>
+        /// Устанавливает заголовок колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        /// <param name="fieldName">имя поля, текущей колонки</param>
+        /// <param name="mainUnit">имя валюты</param>
+        public void SetCurrencyCaption(string fieldName, string mainUnit)
+        {            
+            if(Columns.ColumnByFieldName(fieldName)!= null)
+            {
+                Columns[fieldName].Caption = String.Format(Columns[fieldName].Caption, mainUnit);   
+            }
+        }
+
         void RestoGridView_StartGrouping(object sender, EventArgs e)
         {
             //BeginDataUpdate();
