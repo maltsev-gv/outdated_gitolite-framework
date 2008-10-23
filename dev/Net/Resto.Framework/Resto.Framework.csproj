@@ -116,6 +116,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Design" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Remoting" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq">
@@ -204,6 +205,7 @@
     <Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
+    <Compile Include="Src\Common\Helpers\RemotingHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
     <Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
     <Compile Include="Src\Common\IDiscountTypeManager.cs" />
