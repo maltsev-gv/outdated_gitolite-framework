@@ -146,7 +146,14 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         public void Print(XmlNode node, Dictionary<string, ITag> tags)
         {
             Reset();
-            tags[node.Name].Format(this, node, tags);
+            try
+            {
+                tags[node.Name].Format(this, node, tags);
+            } 
+            catch (Exception e)
+            {
+                throw new Exception("Cannot print xml: " + node.OuterXml, e);   
+            }
         }
 
         public void Print(XNode node, Dictionary<string, ITag> tags)
