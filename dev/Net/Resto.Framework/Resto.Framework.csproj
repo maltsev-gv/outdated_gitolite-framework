@@ -205,9 +205,11 @@
     <Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
+    <Compile Include="Src\Common\Helpers\NamedEventsHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemotingHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
     <Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
+    <Compile Include="Src\Common\Helpers\Win32Helper.cs" />
     <Compile Include="Src\Common\IDiscountTypeManager.cs" />
     <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />

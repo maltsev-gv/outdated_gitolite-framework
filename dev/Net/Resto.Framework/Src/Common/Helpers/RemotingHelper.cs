@@ -1,15 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.Runtime.Remoting;
 using System.Runtime.Remoting.Channels;
 using System.Runtime.Remoting.Channels.Ipc;
-using System.Security;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Threading;
-using Microsoft.Win32.SafeHandles;
 
 namespace Resto.Framework.Common
 {
@@ -27,7 +24,7 @@ namespace Resto.Framework.Common
         private const int MAX_IDENTIFIER = 1000;
         private const string SERVER_CHANNEL_NAME = "srv_channel";
         private const string CLIENT_CHANNEL_NAME = "client_channel";
-        private const string MUTEX_PREFIX = "Global\\";
+        //private const string MUTEX_PREFIX = "Global\\";
 
         #endregion Constants
 
@@ -181,7 +178,7 @@ namespace Resto.Framework.Common
 
             Mutex mutex = new Mutex(
                 false,
-                MUTEX_PREFIX + channelName,
+                Win32Helper.NormalizeKernelObjectName(channelName),
                 out isNew,
                 mutexSecurity);
 
@@ -194,6 +191,7 @@ namespace Resto.Framework.Common
                 objectInterface.Name);
         }
 
+        // TODO Устранить копипаст
         public static IpcChannel RegisterSingetonObjectLight(Type objectType)
         {
             //
@@ -306,18 +304,6 @@ namespace Resto.Framework.Common
 
         #region Implementation
 
-        [DllImport("kernel32.dll")]
-        [SuppressUnmanagedCodeSecurity]
-        private static extern SafeWaitHandle OpenMutex(uint dwDesiredAccess, bool bInheritHandle, string lpName);
-
-        private static bool MutexExists(string mutexName)
-        {
-            using (SafeHandle mutexHandle = OpenMutex((uint)MutexRights.Synchronize, false, mutexName))
-            {
-                return !mutexHandle.IsInvalid;
-            }
-        }
-
         private static List<string> GetAllRegisteredChannels(string objectInterfaceName)
         {
             List<string> result = new List<string>();
@@ -326,7 +312,7 @@ namespace Resto.Framework.Common
             {
                 string mutexName = GetChannelName(objectInterfaceName, i);
 
-                if (MutexExists(MUTEX_PREFIX + mutexName))
+                if (Win32Helper.MutexExists(mutexName))
                 {
                     result.Add(mutexName);
                 }

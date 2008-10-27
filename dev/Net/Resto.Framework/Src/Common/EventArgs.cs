@@ -2,6 +2,7 @@
 
 namespace Resto.Framework.Common
 {
+    [Serializable]
     public class EventArgs<TValue> : EventArgs
     {
         public EventArgs(TValue value)
