@@ -29,7 +29,7 @@ namespace Resto.Framework.UI.Common
         public void CopyToClipboard(RestoClipboardData data)
         {
             string xmlText = XMLConverter.GetXmlText(data, new ZeroWriteContext());
-            var xmlData = new RestoGridXMLClipBoard(xmlText);
+            RestoGridXMLClipBoard xmlData = new RestoGridXMLClipBoard(xmlText);
             Clipboard.SetDataObject(xmlData);
         }
 
@@ -38,7 +38,7 @@ namespace Resto.Framework.UI.Common
             IDataObject clipboardData = Clipboard.GetDataObject();
             if (clipboardData.GetDataPresent(typeof(RestoGridXMLClipBoard)))
             {
-                var xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
+                RestoGridXMLClipBoard xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
                 return XMLConverter.ParseXml<RestoClipboardData>(
                     new XmlTextReader(new StringReader(xmlString.XmlString)),
                     new ZeroEntitiesCache(EntityManager.INSTANCE),

@@ -5,6 +5,7 @@ using System.Collections;
 using System.Reflection;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Linq;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -58,15 +59,6 @@ namespace Resto.Framework.UI.Common
                 prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
             if (property != null)
                 return property.GetValue(source, null);
-            /*
-            foreach (PropertyInfo property in sourceProperties)
-            {
-                if (property.Name == FieldName && property.CanRead)
-                {
-                    return property.GetValue(source, null);
-                }
-            }
-            */ 
             return null;
         }
 
@@ -80,14 +72,20 @@ namespace Resto.Framework.UI.Common
                 throw new Exception("DataSource must implemetnt IList interface");
             List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
             if (gridView.Columns is RestoGridColumnCollection)
+            {
                 columns = RestoClipBoardGridColumn.CreateColumns((RestoGridColumnCollection)
                                                                  gridView.Columns);
+            }
             else if (gridView.Columns is RestoBandedGridColumnCollection)
+            {
                 columns = RestoClipBoardGridColumn.CreateColumns((RestoBandedGridColumnCollection)
                                                                  gridView.Columns);
+            }
             else
+            {
                 throw new Exception(
                     @"Columns must inherits from RestoBandedGridColumnCollection or from RestoGridColumnCollection");
+            }
             RestoClipboardData result = new RestoClipboardData();
             int[] selectedRowIndexes = gridView.GetSelectedRows();
             IList selectedSource = new List<object>();
@@ -121,7 +119,12 @@ namespace Resto.Framework.UI.Common
                 if (t.IsGenericType)
                 {
                     Type genericParametr = t.GetGenericArguments()[0];
-                    object data = Activator.CreateInstance(genericParametr);
+                    ConstructorInfo constructor = genericParametr.GetConstructor(BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic,
+                                                   null, Type.EmptyTypes, null);
+                    if (constructor == null)
+                        throw new RestoException("A class " + genericParametr.Name + " must have empty constructor");
+                    //object data = Activator.CreateInstance(genericParametr);
+                    object data = constructor.Invoke(null);
                     dataSource.Add(data);
                 }
             }
