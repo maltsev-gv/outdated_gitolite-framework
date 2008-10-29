@@ -30,6 +30,11 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             get { return CharIndex - WhiteSpaceSequenceStart > LineLength; }
         }
 
+        private bool IsLastChar
+        {
+            get { return CharIndex + 1 == Text.Length; }
+        }
+
         private bool IsLineOfSpacesBeforeCurrentChar
         {
             get { return WhiteSpaceSequenceStart <= LineStart && WhiteSpaceSequenceEnd == CharIndex - 1; }
@@ -89,11 +94,13 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
         private void EnsureLastLineAppended()
         {
+            if (Text.Length == LineStart) { return; }
+
             if (WhiteSpaceSequenceEnd != Text.Length - 1 || LineStart == WhiteSpaceSequenceStart)
             {
                 TextBlock.Append(Text, LineStart, Text.Length - LineStart);
             }
-            else if (LineStart < Text.Length)
+            else
             {
                 TextBlock.Append(Text, LineStart, WhiteSpaceSequenceStart - LineStart);
             }
@@ -108,6 +115,8 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
                 HandleRN();
                 LineStart = CharIndex + 1;
                 TextBlock.NewLine();
+
+                if (IsLastChar) { return; }
             }
             
             if (IsWhiteSpace(CharIndex))

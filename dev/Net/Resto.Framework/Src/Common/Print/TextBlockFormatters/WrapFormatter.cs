@@ -15,7 +15,7 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
         public void Format(ITextBlock textBlock, string text)
         {
             var start = 0;
-            var length = Math.Min(textBlock.LineLength - textBlock.Position, text.Length - start);
+            var length = Math.Min(textBlock.LineLength - textBlock.Position, text.Length);
             while (start < text.Length)
             {
                 if (start > 0 || length == 0)
