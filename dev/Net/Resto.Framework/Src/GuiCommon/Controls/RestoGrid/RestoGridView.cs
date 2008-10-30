@@ -103,6 +103,45 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Сравнивает два объекта.
+        /// </summary>
+        /// <param name="val1"></param>
+        /// <param name="val2"></param>
+        /// <returns></returns>
+        public int CompareValues(object val1, object val2)
+        {
+            int res;
+
+            try
+            {                
+                var num1String = (string) val1;
+                var num2String = (string) val2;
+
+                int num1, num2;
+                /// сравнение целых чисел
+                if (int.TryParse(num1String, out num1) && int.TryParse(num2String, out num2))
+                {
+                    res = num1.CompareTo(num2);
+                }
+                /// сравнение строк
+                else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
+                {
+                    res = num1String.CompareTo(num2String);
+                }
+                /// если одно из значений равно null
+                else
+                {
+                    res = string.IsNullOrEmpty(num1String) ? -1 : 1;
+                }
+            }
+            catch(Exception)
+            {
+                res = -1;
+            }
+            return res;
+        }
+
         void RestoGridView_StartGrouping(object sender, EventArgs e)
         {
             //BeginDataUpdate();
