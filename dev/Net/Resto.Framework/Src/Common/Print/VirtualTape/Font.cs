@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Resto.CashServer.Agent.Print.VirtualTape
+﻿namespace Resto.CashServer.Agent.Print.VirtualTape
 {
     public class Font
     {
+        public Font()
+        {
+            Esc = string.Empty;
+        }
+
         public string Esc { get; set; }
         public int Width { get; set; }
 
