@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Resto.Framework.Plugin;
 using Resto.Framework.Common;
 using log4net;
 
@@ -13,6 +12,12 @@ namespace Resto.Framework.Plugin
     /// </summary>
     public class PluginManager
     {
+        #region Consts
+
+        private const string ASSEMBLY_SEARCH_MASK = "*.dll";
+
+        #endregion
+
         #region Fields
         private static PluginManager instance;
         private readonly List<IPlugin> plugins = new List<IPlugin>();
@@ -42,11 +47,11 @@ namespace Resto.Framework.Plugin
         /// <typeparam name="T">Тип загружаемых объектов</typeparam>
         /// <param name="objList">(in/out) Список загружаемых объектов</param>
         /// <param name="path">Директория с библиотеками</param>
-        private static void LoadLibs<T> (List<T> objList, string path)
+        public static void LoadLibs<T> (ICollection<T> objList, string path)
         {
             try
             {
-                foreach (var pluginFile in Directory.GetFiles(path, "*.dll"))
+                foreach (var pluginFile in Directory.GetFiles(path, ASSEMBLY_SEARCH_MASK))
                 {
                     try
                     {
