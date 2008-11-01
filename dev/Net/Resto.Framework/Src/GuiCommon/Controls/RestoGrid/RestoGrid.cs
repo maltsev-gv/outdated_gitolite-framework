@@ -239,6 +239,15 @@ namespace Resto.Framework.UI.Common
         public event RowDoubleClicked RowDoubleClicked;
         public event ContextActionDelegate ContextAction;
         public event GoToNextCell OnGoToNextCell;
+        /// <summary>
+        /// ¬озникает перед заполнением контекстного меню элементами
+        /// (каждый раз перед тем как меню будет показано пользователю.)
+        /// </summary>
+        /// <remarks>
+        /// ѕозвол€ет повли€ть на содержимое контекстного меню как с помощью свойств грида
+        /// (например AllowCopy), так и добавл€€ собственные элементы.
+        /// </remarks>
+        public event ContexMenuShowedDelegate OnPopulateContextMenu;
         public event ContexMenuShowedDelegate OnShowContextMenu;
         //public event Action<ToolStripItemCollection> OnShowContextMenu;
         public event EventHandler DefaultLayoutClicked;
@@ -776,12 +785,20 @@ namespace Resto.Framework.UI.Common
 
         private void view_MouseDown(object sender, MouseEventArgs e)
         {
-            menu.Items.Clear();
             GridView view = MainView as GridView;
             if (e.Button == System.Windows.Forms.MouseButtons.Right && showContextMenu && view != null
                 && (showDeleteMenuItem || showEditMenuItem || ShowClipboardMenu
                     || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
             {
+                menu.Items.Clear();
+                // ѕозвол€ем пользователю повли€ть на содержание контекстного меню.
+                if (OnPopulateContextMenu != null)
+                {
+                    OnPopulateContextMenu(this, e, menu.Items);
+                }
+
+                #region Copy / Paste / Cut
+
                 if (ShowClipboardMenu && Clipboard != null && (this.MainView is RestoGridView ||
                                                                this.MainView is RestoBandedGridView))
                 {
@@ -836,10 +853,20 @@ namespace Resto.Framework.UI.Common
                     }
                 }
 
+                #endregion Copy / Paste / Cut
 
                 GridHitInfo info = view.CalcHitInfo(e.Location);
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
+                    // ƒобавл€ем сепаратор.
+                    if (menu.Items.Count > 0
+                        && (showAddMenuItem || showEditMenuItem || showDeleteMenuItem))
+                    {
+                        menu.Items.Add("-");
+                    }
+
+                    #region Add / Edit / Delete
+
                     if (showAddMenuItem)
                     {
                         ToolStripMenuItem addItem = new ToolStripMenuItem(CONTEXT_MENU_ADD_LABEL);
@@ -878,6 +905,15 @@ namespace Resto.Framework.UI.Common
                                                 };
                         menu.Items.Add(deleteItem);
                     }
+
+                    #endregion Add / Edit / Delete
+
+                    if (menu.Items.Count > 0
+                        && contextMenuItems.Count > 0)
+                    {
+                        menu.Items.Add("-");
+                    }
+
                     foreach (ToolStripItem item in contextMenuItems)
                     {
                         menu.Items.Add(item);
