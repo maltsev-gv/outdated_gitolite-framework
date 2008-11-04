@@ -59,18 +59,24 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
         private SplitFormatter() { }
 
+        private readonly object syncRoot = new object();
+
         public void Format(ITextBlock textBlock, string text)
         {
-            TextBlock = textBlock;
-            Text = text;
-
-            Reset();
-
-            for (CharIndex = 0; CharIndex < Text.Length; CharIndex++)
+            //TODO: [ASh] Заплатка, нужно комплексное решение, лучше фабрика тэгов
+            lock (syncRoot) 
             {
-                HandleChar();
+                TextBlock = textBlock;
+                Text = text;
+
+                Reset();
+
+                for (CharIndex = 0; CharIndex < Text.Length; CharIndex++)
+                {
+                    HandleChar();
+                }
+                EnsureLastLineAppended();
             }
-            EnsureLastLineAppended();
         }
 
         private void BreakLine()
