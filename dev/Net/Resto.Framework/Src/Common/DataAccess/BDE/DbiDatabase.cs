@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Text;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
@@ -72,7 +74,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <value>Директория базы данных.</value>
         public string Directory
         {
-            set { Dbi.CheckError(Dbi.SetDirectory(db, value)); }
+            set
+            {
+                Dbi.CheckError(Dbi.SetDirectory(db, Encoding.GetEncoding(866).GetBytes(value)));
+            }
         }
 
         #endregion

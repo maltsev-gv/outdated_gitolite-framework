@@ -341,7 +341,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         [DllImport(IDAPI32, EntryPoint = "DbiSetDirectory")]
         public static extern UInt16 SetDirectory(
             Db hDb,                     // Universal database handle
-            string pszDir);             // Directory/NULL
+            byte[] pszDir);             // Directory/NULL
 
         // Add a password to current session
         [DllImport(IDAPI32, EntryPoint = "DbiAddPassword")]
