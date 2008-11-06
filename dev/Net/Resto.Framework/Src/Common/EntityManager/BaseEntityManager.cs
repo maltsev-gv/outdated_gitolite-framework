@@ -401,7 +401,7 @@ namespace Resto.Framework.Data
                     LOG.Info("New server instance id: " + serverInstanceId);
                 }
 
-                LOG.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Timestamp: " + entitiesUpdateRevision);
+                LOG.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Revision: " + entitiesUpdateRevision);
 
             }
             catch (Exception e)
