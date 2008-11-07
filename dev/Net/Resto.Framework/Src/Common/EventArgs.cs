@@ -2,6 +2,18 @@
 
 namespace Resto.Framework.Common
 {
+    public class ErrorEventArgs<TValue> : EventArgs
+    {
+        public ErrorEventArgs(TValue value, bool result)
+        {
+            Value = value;
+            Result = result;
+        }
+
+        public TValue Value { get; private set; }
+        public bool Result{ get; private set;}
+    }
+
     [Serializable]
     public class EventArgs<TValue> : EventArgs
     {
