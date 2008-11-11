@@ -8,6 +8,8 @@ using DevExpress.XtraEditors.Drawing;
 using DevExpress.XtraEditors.Registrator;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
+using DevExpress.XtraEditors.Mask;
+
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
@@ -245,8 +247,16 @@ namespace Resto.Framework.UI.Common
             parser.AllowNullForNumber = Properties.AllowNullForNumber;
             parser.MaxDecimalValue = Properties.MaxDecimalValue;
             parser.MinDecimalValue = Properties.MinDecimalValue;
-            if (Properties.DataType != Common.DataType.Text)
+            if (Properties.DataType == DataType.Decimal)
+            {
+                MaskProperties maskProps = parser.GetMask();
+                maskProps.EditMask = this.Properties.EditFormat.FormatString;
+                Properties.Mask.Assign(maskProps);
+            }
+            else if (Properties.DataType != DataType.Text)
+            {
                 Properties.Mask.Assign(parser.GetMask());
+            }
             base.Text = parser.ShowValue(EditValue);
         }
 
