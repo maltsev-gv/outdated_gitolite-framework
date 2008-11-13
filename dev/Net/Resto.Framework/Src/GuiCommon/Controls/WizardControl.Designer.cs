@@ -47,7 +47,7 @@ namespace Resto.Framework.UI.Common
             // 
             this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonCancel.Location = new System.Drawing.Point(367, 455);
+            this.buttonCancel.Location = new System.Drawing.Point(367, 505);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(90, 23);
             this.buttonCancel.TabIndex = 2;
@@ -57,8 +57,7 @@ namespace Resto.Framework.UI.Common
             // buttonNext
             // 
             this.buttonNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonNext.ImageLocation = ImageLocation.Default;
-            this.buttonNext.Location = new System.Drawing.Point(271, 455);
+            this.buttonNext.Location = new System.Drawing.Point(271, 505);
             this.buttonNext.Name = "buttonNext";
             this.buttonNext.Size = new System.Drawing.Size(90, 23);
             this.buttonNext.TabIndex = 1;
@@ -68,8 +67,7 @@ namespace Resto.Framework.UI.Common
             // buttonBack
             // 
             this.buttonBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonBack.ImageLocation = ImageLocation.Default;
-            this.buttonBack.Location = new System.Drawing.Point(175, 455);
+            this.buttonBack.Location = new System.Drawing.Point(175, 505);
             this.buttonBack.Name = "buttonBack";
             this.buttonBack.Size = new System.Drawing.Size(90, 23);
             this.buttonBack.TabIndex = 0;
@@ -81,10 +79,11 @@ namespace Resto.Framework.UI.Common
             this.panelControl.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
                         | System.Windows.Forms.AnchorStyles.Left)
                         | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelControl.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowOnly;
             this.panelControl.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelControl.Location = new System.Drawing.Point(13, 79);
             this.panelControl.Name = "panelControl";
-            this.panelControl.Size = new System.Drawing.Size(444, 359);
+            this.panelControl.Size = new System.Drawing.Size(444, 409);
             this.panelControl.TabIndex = 4;
             // 
             // panelControl1
@@ -93,6 +92,7 @@ namespace Resto.Framework.UI.Common
                         | System.Windows.Forms.AnchorStyles.Right)));
             this.panelControl1.Appearance.BackColor = System.Drawing.Color.White;
             this.panelControl1.Appearance.Options.UseBackColor = true;
+            this.panelControl1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowOnly;
             this.panelControl1.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelControl1.Controls.Add(this.lbPageDescription);
             this.panelControl1.Controls.Add(this.lbPageCaption);
@@ -136,7 +136,7 @@ namespace Resto.Framework.UI.Common
             // 
             this.AcceptButton = this.buttonNext;
             this.CancelButton = this.buttonCancel;
-            this.ClientSize = new System.Drawing.Size(469, 490);
+            this.ClientSize = new System.Drawing.Size(469, 540);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.buttonNext);
@@ -148,6 +148,7 @@ namespace Resto.Framework.UI.Common
             this.MinimizeBox = false;
             this.Name = "WizardControl";
             this.ShowIcon = false;
+            this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Shown += new System.EventHandler(this.WizardControl_Shown);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WizardControl_FormClosing);
