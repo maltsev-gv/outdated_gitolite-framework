@@ -6,6 +6,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Registrator;
 using System.ComponentModel;
+using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 
 namespace Resto.Framework.UI.Common
 {
@@ -14,6 +15,22 @@ namespace Resto.Framework.UI.Common
         private bool allowCopy = false;
         private bool allowPaste = false;
         private bool allowCut = false;
+
+        public RestoBandedGridView()
+        {
+            this.FocusedColumnChanged += new FocusedColumnChangedEventHandler(RestoBandedGridView_FocusedColumnChanged);
+        }
+
+        private void RestoBandedGridView_FocusedColumnChanged(object sender, FocusedColumnChangedEventArgs e)
+        {
+            GridViewInfo info = this.GetViewInfo() as GridViewInfo;
+            GridCellInfo cell = info.GetGridCellInfo(this.FocusedRowHandle,
+                                                     this.FocusedColumn.AbsoluteIndex);
+            if (cell != null && !cell.ColumnInfo.Column.ReadOnly)
+            {
+                this.ActivateEditor(cell);
+            }
+        }
 
         [Browsable(true)]
         public bool AllowCopy
