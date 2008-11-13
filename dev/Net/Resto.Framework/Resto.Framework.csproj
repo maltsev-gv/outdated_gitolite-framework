@@ -135,6 +135,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\DataClasses\IEntity.cs" />
     <Compile Include="Src\Common\DecimalUtils.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
     <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />

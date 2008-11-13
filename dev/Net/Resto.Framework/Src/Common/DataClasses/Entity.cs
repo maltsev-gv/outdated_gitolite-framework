@@ -4,7 +4,7 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Data
 {
-    public class Entity
+    public class Entity : IEntity
     {
         private Guid id;
 
