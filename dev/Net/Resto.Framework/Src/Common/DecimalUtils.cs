@@ -4,6 +4,16 @@ namespace Resto.Framework.Common
 {
     public class DecimalUtils
     {
+        /// <summary>
+        /// Округлить денежную сумму до второго знака после запятой.
+        /// </summary>
+        /// <param name="sum">Сумма</param>
+        /// <returns>Округленная сумма</returns>
+        public static decimal MoneyRound(decimal sum)
+        {
+            return Math.Round(sum, 2, MidpointRounding.AwayFromZero);
+        }
+
         public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum)
         {
             if (sums.Length == 0)
