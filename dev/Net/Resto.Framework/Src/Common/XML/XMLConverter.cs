@@ -33,6 +33,7 @@ namespace Resto.Framework.Xml
             converters[typeof(long)] = new LongConverter();
             converters[typeof(Int64)] = new LongConverter();
             converters[typeof(decimal)] = new DecimalConverter();
+            converters[typeof(float)] = new FloatConverter();
             converters[typeof(double)] = new DoubleConverter();
             converters[typeof(string)] = new StringConverter();
             converters[typeof(Color)] = new RMSColorConverter();

@@ -300,6 +300,7 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
+    <Compile Include="Src\Common\XML\FloatConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
     <Compile Include="Src\Common\XML\ZeroEntitiesCache.cs" />
