@@ -14,6 +14,11 @@ namespace Resto.Framework.UI.Common
             get { return 0; }
         }
 
+        public override DataType DataType
+        {
+            get { return DataType.Text; }
+        }
+
         protected override object GetValueInternal(object value)
         {
             return GetString(value);

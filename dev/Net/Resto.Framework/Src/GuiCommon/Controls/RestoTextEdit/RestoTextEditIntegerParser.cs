@@ -6,6 +6,11 @@ namespace Resto.Framework.UI.Common
 {
     public class RestoTextEditIntegerParser : RestoTextEditBaseParser
     {
+        public override DataType DataType
+        {
+            get { return DataType.Integer; }
+        }
+
         public override bool ValueIsValid(object value)
         {
             if (value is string)

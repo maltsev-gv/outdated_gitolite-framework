@@ -17,6 +17,7 @@ namespace Resto.Framework.UI.Common
         private bool allowNullForNumber = true;
         private decimal maxDecimalValue = 100000000;
         private decimal minDecimalValue = -100000000;
+        private DataType type;
 
         static RestoTextEditBaseParser()
         {
@@ -28,10 +29,34 @@ namespace Resto.Framework.UI.Common
             parsers[DataType.AmountSpecial] = new RestoTextEditAmountSpecialParser();
         }
 
+        public static RestoTextEditBaseParser CreateParser(DataType type)
+        {
+            switch (type)
+            {
+                case DataType.Text:
+                    return new RestoTextEditTextParser();
+                case DataType.Amount:
+                    return new RestoTextEditAmountParser();
+                case DataType.Sum:
+                    return new RestoTextEditSumParser(); ;
+                case DataType.Integer:
+                    return new RestoTextEditIntegerParser(); ;
+                case DataType.Decimal:
+                    return new RestoTextEditDecimalParser();                
+                default:
+                    return new RestoTextEditAmountSpecialParser();
+            }
+        }
+
         /// <summary>
         /// Количество чисел после запятой
         /// </summary>
         public abstract int DecimalDigits { get; }
+
+        /// <summary>
+        /// Тип данных
+        /// </summary>
+        public abstract DataType DataType { get; }
 
         public static Dictionary<DataType, RestoTextEditBaseParser> Parsers
         {

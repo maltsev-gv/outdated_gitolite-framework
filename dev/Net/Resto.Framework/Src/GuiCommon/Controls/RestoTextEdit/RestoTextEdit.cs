@@ -241,8 +241,12 @@ namespace Resto.Framework.UI.Common
         }
 
         private void RefreshParser()
-        {
-            parser = RestoTextEditBaseParser.Parsers[Properties.DataType];
+        {            
+            if (parser.DataType != Properties.DataType)
+            {
+                parser = RestoTextEditBaseParser.CreateParser(Properties.DataType);
+            }
+
             parser.AllowNegativNumber = Properties.AllowNegativNumber;
             parser.AllowNullForNumber = Properties.AllowNullForNumber;
             parser.MaxDecimalValue = Properties.MaxDecimalValue;
