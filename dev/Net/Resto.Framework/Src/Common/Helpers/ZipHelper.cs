@@ -238,7 +238,7 @@ namespace Resto.Framework.Common
             {
                 //  в зависимости от типа объекта архивируем его соответствующим способом
                 // во временный файл
-                if ((File.GetAttributes(sourceObject) |
+                if ((File.GetAttributes(sourceObject) &
                     FileAttributes.Directory) == FileAttributes.Directory)
                 {
                     ZipDir(tempFileName, sourceObject);
