@@ -221,6 +221,13 @@ namespace Resto.Framework.Common
             return ShowConfirmationDialog(owner, "Несохраненные изменения будут утеряны. Продолжить?",
                                                       "Предупреждение", "Да");
         }
+
+        public static DialogResult SaveDataQuestion(IWin32Window owner)
+        {
+            return ShowMessageBox(owner, "Сохранить изменения?", "Предупреждение", MessageBoxButtons.YesNoCancel,
+                                  MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+        }
+
         #endregion
 
         #region Работа с Color
