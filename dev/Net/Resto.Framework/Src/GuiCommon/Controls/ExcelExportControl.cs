@@ -126,7 +126,7 @@ namespace Resto.Framework.UI.Common
 
         private void InitPrintableLink(IPrintable printable)
         {
-            link = new PrintableComponentLink(ps) {Component = printable};
+            link = new PrintableComponentLink(ps) { Component = printable };
             link.CreateReportHeaderArea += link_CreateReportHeaderArea;
             link.CreateDetailArea += link_CreateDetailArea;
             link.CreateDetailFooterArea += link_CreateDetailFooterArea;
@@ -135,7 +135,7 @@ namespace Resto.Framework.UI.Common
             link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
             link.CreateReportFooterArea += link_CreateReportFooterArea;
             link.Margins = new Margins(10, 10, 10, 10);
-            link.Landscape = true;            
+            link.Landscape = true;
         }
 
         [DefaultValue(null)]
@@ -194,10 +194,10 @@ namespace Resto.Framework.UI.Common
         {
             if (!String.IsNullOrEmpty(Header))
             {
-                e.Graph.StringFormat = new BrickStringFormat(StringAlignment.Near);
-                e.Graph.Font = new Font("Tahoma", 14, FontStyle.Bold);
-                RectangleF rec = new RectangleF(0, 0, e.Graph.ClientPageSize.Width, 30);
-                e.Graph.DrawString(Header, Color.Black, rec, BorderSide.None);
+                //e.Graph.StringFormat = new BrickStringFormat(StringAlignment.Near);
+                //e.Graph.Font = new Font("Tahoma", 14, FontStyle.Bold);
+                //RectangleF rec = new RectangleF(0, 0, e.Graph.ClientPageSize.Width, 30);
+                //e.Graph.DrawString(Header, Color.Black, rec, BorderSide.None);
             }
             else if (Link_CreateReportHeaderArea != null)
                 Link_CreateReportHeaderArea(sender, e);
@@ -242,7 +242,7 @@ namespace Resto.Framework.UI.Common
             if (dataSource == null)
             {
                 throw new RestoException("ExcelExportControl.DataSource property must be defined.");
-            }            
+            }
         }
 
         private GridView CastDataSourceToGridView()
@@ -380,6 +380,9 @@ namespace Resto.Framework.UI.Common
                     // .. выбираем ориентацию страницы
                     ExcelHelper.PerformAutoScale(excelObj, sheet);
                     ExcelHelper.ActivateFirstCell(sheet);
+                    // .. вставляем заголовок
+                    if (!string.IsNullOrEmpty(Header))
+                        ExcelHelper.InsertCaption(excelObj, sheet, Header, new List<string>(HeaderDetails));
                     OfficeHelper.SetObjectVisible(excelObj, true);
                 }
                 finally
@@ -390,7 +393,7 @@ namespace Resto.Framework.UI.Common
                     hlp.Dispose();
                     Thread.CurrentThread.CurrentCulture = oldCulture;
                 }
-                
+
             }
             // .. если Excel не установлен
             else
@@ -404,7 +407,7 @@ namespace Resto.Framework.UI.Common
                         "Ошибка", new[] { DialogResult.OK }, null, 0, MessageBoxIcon.None);
                 }
             }
-            
+
         }
 
         /// <summary>
@@ -455,7 +458,7 @@ namespace Resto.Framework.UI.Common
             // вызываем пользовательский обработчик завершения экспорта
             if (AfterExport != null)
                 AfterExport();
-            
+
         }
 
         public SimpleButton ExportButton
