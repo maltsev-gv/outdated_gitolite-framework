@@ -15,6 +15,7 @@ using DevExpress.XtraPrinting;
 using DevExpress.XtraTreeList;
 using Resto.Framework.Common;
 using Resto.Framework.UI.Common.ExcelExport;
+using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {
@@ -269,10 +270,12 @@ namespace Resto.Framework.UI.Common
             List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
             // .. вызываем механизм экпорта для гридов
             bool showExcel = additionalViews.Count > 0 ? false : showProgressForm;
-            ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
+            ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
+                ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
+            
             IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
                 view,
-                view.GridControl.DataSource as IList,
+                GetVisibleData(view),
                 exportFilePath,
                 header,
                 captionDetails,
@@ -297,7 +300,7 @@ namespace Resto.Framework.UI.Common
                 string addViewFilePath = Path.GetTempFileName();
                 exportedFiles = ExcelExportHelper.ExportToExcel(
                     addView,
-                    addView.GridControl.DataSource as IList,
+                    GetVisibleData(addView),
                     addViewFilePath,
                     "",
                     null,
@@ -348,6 +351,15 @@ namespace Resto.Framework.UI.Common
                 hlp.Dispose();
                 Thread.CurrentThread.CurrentCulture = oldCulture;
             }
+        }
+
+        private IList GetVisibleData(GridView view)
+        {
+            IList dataSource = (IList)view.GridControl.DataSource;
+            if (dataSource == null)
+                return new List<object>();
+            return dataSource.Cast<object>().Where(
+                data => view.GetRowHandle(dataSource.IndexOf(data)) > -1).ToList();
         }
 
         private void PerformDefaultExport(string exportFilePath)

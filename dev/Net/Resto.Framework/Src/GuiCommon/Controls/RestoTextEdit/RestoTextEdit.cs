@@ -63,6 +63,7 @@ namespace Resto.Framework.UI.Common
                 MaxDecimalValue = source.maxDecimalValue;
                 ClearValueOnProprtiesChange = source.ClearValueOnProprtiesChange;
                 DataType = source.dataType;
+                SelectAllOnEnter = source.SelectAllOnEnter;
             }
             finally
             {
@@ -222,6 +223,17 @@ namespace Resto.Framework.UI.Common
             Properties.Leave += RestoTextEdit_Leave;
             Properties.MouseUp += RestoTextEdit_MouseUp;
             Properties.PropertiesAssigned += Properties_PropertiesAssigned;
+        }
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            if (Properties.SelectAllOnEnter)
+            {
+                //this.SelectionStart = 0;
+                //this.SelectionLength = this.Text.Length;
+                SelectAll();
+            }
+            base.OnGotFocus(e);
         }
 
         void Properties_PropertiesAssigned(object sender, EventArgs e)

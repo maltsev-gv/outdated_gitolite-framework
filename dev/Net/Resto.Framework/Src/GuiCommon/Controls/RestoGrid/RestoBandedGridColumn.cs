@@ -10,6 +10,7 @@ namespace Resto.Framework.UI.Common
     {
         private bool allowCopy = true;
         private bool allowPaste = true;
+        private bool selectAllOnEnter = true;
 
         [Category("Resto properties")]
         public string BoundedDataId { get; set; }
@@ -42,5 +43,11 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        [Category("Resto properties")]
+        public bool SelectAllOnEnter
+        {
+            get { return selectAllOnEnter; }
+            set { selectAllOnEnter = value; }
+        }
     }
 }
