@@ -272,7 +272,7 @@ namespace Resto.Framework.UI.Common
             bool showExcel = additionalViews.Count > 0 ? false : showProgressForm;
             ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
                 ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
-            
+
             IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
                 view,
                 GetVisibleData(view),
@@ -394,7 +394,11 @@ namespace Resto.Framework.UI.Common
                     ExcelHelper.ActivateFirstCell(sheet);
                     // .. вставляем заголовок
                     if (!string.IsNullOrEmpty(Header))
+                    {
+                        if (HeaderDetails == null)
+                            HeaderDetails = new[] { string.Empty };
                         ExcelHelper.InsertCaption(excelObj, sheet, Header, new List<string>(HeaderDetails));
+                    }
                     OfficeHelper.SetObjectVisible(excelObj, true);
                 }
                 finally
