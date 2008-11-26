@@ -216,7 +216,7 @@ namespace Resto.Framework.Common
                 SystemIcons.Information, 0, MessageBoxIcon.Information);
         }
 
-        public static DialogResult IfCloseWithUnsavedData(IWin32Window owner)
+        public static DialogResult ContinueWithUnsavedData(IWin32Window owner)
         {
             return ShowConfirmationDialog(owner, "Несохраненные изменения будут утеряны. Продолжить?",
                                                       "Предупреждение", "Да");
