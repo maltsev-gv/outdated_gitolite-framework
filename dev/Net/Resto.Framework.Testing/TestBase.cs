@@ -9,13 +9,12 @@ namespace Resto.Framework.Testing
     [TestClass]
     public abstract class TestBase
     {
-        protected static readonly MockFactory Mockery;
+        protected MockFactory Mockery;
         private static readonly StringBuilder RandomStringBuilder;
         private static readonly Random RandomNumbers;
         
         static TestBase()
         {
-            Mockery = new MockFactory(MockBehavior.Strict);
             RandomStringBuilder = new StringBuilder();
             RandomNumbers = new Random();
         }
@@ -25,6 +24,7 @@ namespace Resto.Framework.Testing
         [TestInitialize]
         public void BaseTestInitialize()
         {
+            Mockery = new MockFactory(MockBehavior.Strict);
             TestInitialize();
         }
 
