@@ -12,6 +12,7 @@ namespace Resto.CashServer.Agent.Print.Tags
         private const string ALIGN_ATTRIBUTE = "align";
         private const string FONT_ATTRIBUTE = "font";
         private const string FORMATTER_ATTRIBUTE = "formatter";
+        private const string BELL_ATTRIBUTE = "bell";
 
         public static readonly TagDoc Instance;
         private static readonly ActionDictionary Actions;
@@ -30,7 +31,8 @@ namespace Resto.CashServer.Agent.Print.Tags
                 {FONT_ATTRIBUTE, TagFont.F2.Name, tape => tape.SetFont(tape.Fonts.Font2)},
                 {FORMATTER_ATTRIBUTE, TagFormatter.Cut.Name, tape => tape.TextBlockFormatter = CutFormatter.Instance},
                 {FORMATTER_ATTRIBUTE, TagFormatter.Split.Name, tape => tape.TextBlockFormatter = SplitFormatter.Instance},
-                {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, tape => tape.TextBlockFormatter = WrapFormatter.Instance}
+                {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, tape => tape.TextBlockFormatter = WrapFormatter.Instance},
+                {BELL_ATTRIBUTE, string.Empty, tape => {}}
             };
         }
 
@@ -51,7 +53,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             {
                 if (!ContainsKey(name))
                 {
-                    Add(name, new Dictionary<string, Action<ITape>> ());
+                    Add(name, new Dictionary<string, Action<ITape>>());
                 }
                 this[name].Add(value, action);
             }

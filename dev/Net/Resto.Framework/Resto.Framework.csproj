@@ -2,7 +2,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
+    <ProductVersion>9.0.21022</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</ProjectGuid>
     <OutputType>Library</OutputType>
@@ -240,6 +240,7 @@
     <Compile Include="Src\Common\Print\Alignment\AlignLeft.cs" />
     <Compile Include="Src\Common\Print\Alignment\AlignRight.cs" />
     <Compile Include="Src\Common\Print\Alignment\IAlign.cs" />
+    <Compile Include="Src\Common\Print\PrintUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\ITag.cs" />
     <Compile Include="Src\Common\Print\Tags\TagAlign.cs" />
     <Compile Include="Src\Common\Print\Tags\TagBase.cs" />
@@ -258,7 +259,10 @@
     <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTapeActions.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.VAlign.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Bell.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\BellAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Br.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Cell.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Cells.cs" />
