@@ -198,6 +198,51 @@ namespace Resto.Framework.Common
                     new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.Cancel }, SystemIcons.Question, 1));
         }
 
+        /// <summary>
+        /// Показывает модальный диалог с кнопками подтверждения, альтернативного выбора и отмены. 
+        /// Заголовок кнопки подтверждения и альтернативного выбора можно менять.
+        /// </summary>
+        /// <param name="owner"></param>
+        /// <param name="message"></param>
+        /// <param name="caption"></param>
+        /// <param name="yesButtonCaption"></param>
+        /// <param name="noButtonCaption"></param>
+        /// <returns></returns>
+        public static DialogResult ShowExtraConfirmationDialog(IWin32Window owner, string message, string caption, string yesButtonCaption, string noButtonCaption)
+        {
+            XtraMessageBoxForm form = new XtraMessageBoxForm();
+            form.KeyDown += delegate(object sender, KeyEventArgs e)
+                {
+                    if (e.KeyCode == Keys.Escape)
+                    {
+                        form.DialogResult = DialogResult.Cancel;
+                        form.Close();
+                    }
+                };
+            form.ControlAdded += delegate(object sender, ControlEventArgs e)
+            {
+                if (e.Control.Text == Localizer.Active.GetLocalizedString(StringId.XtraMessageBoxYesButtonText))
+                {
+                    e.Control.Text = yesButtonCaption;
+                }
+                if (e.Control is SimpleButton)
+                    e.Control.Width += 20;
+            };
+
+            form.ControlAdded += delegate(object sender, ControlEventArgs e)
+            {
+                if (e.Control.Text == Localizer.Active.GetLocalizedString(StringId.XtraMessageBoxNoButtonText))
+                {
+                    e.Control.Text = noButtonCaption;
+                }
+                if (e.Control is SimpleButton)
+                    e.Control.Width += 20;
+            };
+
+            return form.ShowMessageBoxDialog(
+                   new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel }, SystemIcons.Question, 1));
+        }
+
         public static void ShowErrorMessage(IWin32Window owner, string text, string caption)
         {
             ShowMessageBox(owner, text, caption, new DialogResult[] { DialogResult.OK },
