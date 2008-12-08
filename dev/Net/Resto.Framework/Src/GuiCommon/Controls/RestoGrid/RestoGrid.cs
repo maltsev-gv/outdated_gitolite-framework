@@ -530,7 +530,8 @@ namespace Resto.Framework.UI.Common
                 view.OptionsMenu.EnableGroupPanelMenu = false;
 
                 view.DoubleClick += view_DoubleClick;
-                view.MouseDown += view_MouseDown;
+                //view.MouseDown += view_MouseDown;
+                view.MouseUp += view_MouseDown;
                 view.RowCellStyle += view_RowCellStyle;
             }
 
