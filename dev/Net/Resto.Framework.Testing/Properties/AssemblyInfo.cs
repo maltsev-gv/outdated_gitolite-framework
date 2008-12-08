@@ -19,3 +19,4 @@ using System.Runtime.InteropServices;
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("738c14da-5169-4fef-8838-8a045388b4ed")]
+[assembly: InternalsVisibleTo("Resto.UnitTests.Front.MVC")]
