@@ -59,7 +59,7 @@ namespace Resto.Framework.UI.Common
         private bool columnsRemovingAvailable = true;
         protected ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "—писок пуст";
-        
+
         private bool isCompletionClicked = false;
         private DefaultLayoutCallback layoutCallBack = null;
         private BaseLayoutSaveHelper layoutHelper = null;
@@ -117,8 +117,8 @@ namespace Resto.Framework.UI.Common
         {
             get { return useFieldChooser; }
             set { useFieldChooser = value; }
-        } 
-      
+        }
+
         [Category("Resto properties")]
         public bool UseMultyColumnSortHelper
         {
@@ -126,7 +126,7 @@ namespace Resto.Framework.UI.Common
             set { useMultyColumnSortHelper = value; }
         }
 
-        [Browsable(false)]        
+        [Browsable(false)]
         public RestoGridClipboard Clipboard
         {
             get { return clipboard; }
@@ -144,7 +144,7 @@ namespace Resto.Framework.UI.Common
             {
                 showClipboardMenu = value;
             }
-         
+
         }
 
 
@@ -249,6 +249,7 @@ namespace Resto.Framework.UI.Common
         /// </remarks>
         public event ContexMenuShowedDelegate OnPopulateContextMenu;
         public event ContexMenuShowedDelegate OnShowContextMenu;
+        public event CancelEventHandler OnShowingContextMenu;
         //public event Action<ToolStripItemCollection> OnShowContextMenu;
         public event EventHandler DefaultLayoutClicked;
 
@@ -272,10 +273,10 @@ namespace Resto.Framework.UI.Common
             {
                 InfoCollection views = base.AvailableViews;
                 views.Add(new RestoBandedGridViewRegistrator());
-                views.Add(new RestoGridInfoRegistrator());                
+                views.Add(new RestoGridInfoRegistrator());
                 return views;
             }
-        }        
+        }
 
         public void InitFieldChooser()
         {
@@ -575,7 +576,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
-            if (this.MainView != null&&clipboard!=null)
+            if (this.MainView != null && clipboard != null)
                 clipboard.GridView = (GridView)this.MainView;
         }
 
@@ -585,7 +586,7 @@ namespace Resto.Framework.UI.Common
             bool allowCopy = false;
             bool allowPaste = false;
             bool allowCut = false;
-            
+
             if (this.MainView is RestoGridView)
             {
                 allowCopy = (this.MainView as RestoGridView).AllowCopy;
@@ -625,7 +626,7 @@ namespace Resto.Framework.UI.Common
                 clipboard.PasteFromClipBoard();
                 e.Handled = true;
             }
-            else if (e.Control && e.KeyCode == Keys.X&&showClipboardMenu&&allowCut)
+            else if (e.Control && e.KeyCode == Keys.X && showClipboardMenu && allowCut)
             {
                 if (clipboard == null || this.MainView == null)
                     return;
@@ -727,7 +728,7 @@ namespace Resto.Framework.UI.Common
             UpdateView(gridView);
         }
 
-        
+
 
         private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
         {
@@ -790,11 +791,21 @@ namespace Resto.Framework.UI.Common
                 && (showDeleteMenuItem || showEditMenuItem || ShowClipboardMenu
                     || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
             {
+                var showingContextMenu = OnShowingContextMenu;
+                if (showingContextMenu != null)
+                {
+                    CancelEventArgs cancelEventArgs = new CancelEventArgs(false);
+                    showingContextMenu(this, cancelEventArgs);
+                    if (cancelEventArgs.Cancel)
+                        return;
+                }
+
                 menu.Items.Clear();
                 // ѕозвол€ем пользователю повли€ть на содержание контекстного меню.
-                if (OnPopulateContextMenu != null)
+                var populateContextMenuHandle = OnPopulateContextMenu;
+                if (populateContextMenuHandle != null)
                 {
-                    OnPopulateContextMenu(this, e, menu.Items);
+                    populateContextMenuHandle(this, e, menu.Items);
                 }
 
                 #region Copy / Paste / Cut
@@ -919,8 +930,9 @@ namespace Resto.Framework.UI.Common
                         menu.Items.Add(item);
                     }
                 }
-                if (OnShowContextMenu != null)
-                    OnShowContextMenu(this,e,menu.Items);
+                var showContextMenuHandle = OnShowContextMenu;
+                if (showContextMenuHandle != null)
+                    showContextMenuHandle(this, e, menu.Items);
                 menu.Show(this, e.Location);
 
             }
