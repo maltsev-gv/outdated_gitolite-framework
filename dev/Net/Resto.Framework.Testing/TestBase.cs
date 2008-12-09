@@ -38,6 +38,22 @@ namespace Resto.Framework.Testing
 
         protected virtual void TestCleanup() { }
 
+        protected IEnumerable<T> GetMockedObjects<T>(int count) where T : class
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return Mockery.Create<T>().Object;
+            }
+        }
+
+        protected IEnumerable<IMock<T>> GetMocks<T>(int count) where T : class 
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return Mockery.Create<T>();
+            }
+        }
+
         #region Base Types Helpers
 
         public static bool GetRandomBool()
