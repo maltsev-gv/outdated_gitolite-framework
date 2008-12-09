@@ -35,6 +35,11 @@ namespace Resto.Framework.Testing
                           order.Current);
         }
 
+        public static List<T> MocksToObjects<T>(this IEnumerable<IMock<T>> list) where T : class
+        {
+            return list.Select(o => o.Object).ToList();
+        }
+
         private class OrderedExpect : IExpect
         {
             private readonly IExpect BaseExpect;
