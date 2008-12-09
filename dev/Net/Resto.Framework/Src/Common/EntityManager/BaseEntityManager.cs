@@ -139,7 +139,16 @@ namespace Resto.Framework.Data
         {
             lock (updatingLock)
             {
-                return (T)entities[id];
+                try
+                {
+                    return (T)entities[id];
+                }
+                catch (Exception ex)
+                {
+                    LOG.Error(
+                        string.Format("Can't find entitiy of type {0}, id: {1}", typeof(T), id), ex);
+                    throw;
+                }
             }
         }
 
@@ -206,7 +215,7 @@ namespace Resto.Framework.Data
         {
             lock (updatingLock)
             {
-                Type entityType = typeof (TEntity);
+                Type entityType = typeof(TEntity);
                 Type type = GetRootType(entityType);
                 if (!entitiesByType.ContainsKey(type)) return FixedList<TEntity>.Empty();
                 EntityList<PersistedEntity> list = entitiesByType[type];
@@ -253,7 +262,7 @@ namespace Resto.Framework.Data
         {
             lock (updatingLock)
             {
-                Type type = typeof (TEntity);
+                Type type = typeof(TEntity);
                 if (!entitiesByType.ContainsKey(type)) return null;
                 EntityList<PersistedEntity> list = entitiesByType[type];
                 if (list.Count == 0) return null;
@@ -261,20 +270,20 @@ namespace Resto.Framework.Data
                 {
                     string errorStr = String.Format(
                         "Too many instances of '{0}': {1}. Must be only one.",
-                        typeof (TEntity).Name, list.Count);
+                        typeof(TEntity).Name, list.Count);
                     LOG.Error(errorStr);
                     throw new RestoException(errorStr);
                 }
                 IEnumerator<PersistedEntity> enumerator = list.GetEnumerator();
                 enumerator.MoveNext();
-                return (TEntity) enumerator.Current;
+                return (TEntity)enumerator.Current;
             }
         }
 
         protected virtual void RemoveInternal(PersistedEntity entity)
         {
         }
-        
+
         protected void Remove(PersistedEntity entity)
         {
             lock (updatingLock)

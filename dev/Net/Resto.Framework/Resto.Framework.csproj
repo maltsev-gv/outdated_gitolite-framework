@@ -30,6 +30,7 @@
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
     <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <TargetFrameworkSubset>Client</TargetFrameworkSubset>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -519,6 +520,7 @@
     <Compile Include="Src\GuiCommon\Helpers\ScreenshotMaker.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
+    <Compile Include="Src\Pair.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\licenses.licx" />
