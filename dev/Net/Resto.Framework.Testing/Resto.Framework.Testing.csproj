@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.21022</ProductVersion>
+    <ProductVersion>9.0.30729</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{10DD04CD-E581-46FC-90C2-EF37D1A889E9}</ProjectGuid>
     <OutputType>Library</OutputType>
@@ -36,6 +36,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\Moq\Moq.dll</HintPath>
     </Reference>
+    <Reference Include="Resto.Framework, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Resto.Framework\bin\Debug\Resto.Framework.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
@@ -51,8 +55,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CallOrder.cs" />
-    <Compile Include="GenericIdComparer.cs" />
+    <Compile Include="EnumerableAssert.cs" />
     <Compile Include="Moq.cs" />
+    <Compile Include="Moq.OrderedExpect.cs" />
+    <Compile Include="Moq.OrderedExpectSetter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="PropertyTesting\IProperty.cs" />
