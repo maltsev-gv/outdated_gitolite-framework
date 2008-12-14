@@ -36,10 +36,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\Moq\Moq.dll</HintPath>
     </Reference>
-    <Reference Include="Resto.Framework, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Resto.Framework\bin\Debug\Resto.Framework.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
@@ -69,6 +65,12 @@
     <Compile Include="PropertyTesting\ReadOnlyProperty.cs" />
     <Compile Include="PropertyTesting\ReadOnlyPropertyList.cs" />
     <Compile Include="TestBase.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Resto.Framework\Resto.Framework.csproj">
+      <Project>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</Project>
+      <Name>Resto.Framework</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
