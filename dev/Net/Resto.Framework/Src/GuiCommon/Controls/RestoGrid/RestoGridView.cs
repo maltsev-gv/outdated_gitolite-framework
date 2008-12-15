@@ -4,6 +4,7 @@ using System.ComponentModel;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
+using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {
@@ -31,7 +32,7 @@ namespace Resto.Framework.UI.Common
 
 
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public GridColumn[] IdColumns { get; set; }
+        public GridColumnSortInfo[] IdColumns { get; set; }
 
         [Browsable(true)]
         public bool AllowCopy
@@ -64,11 +65,12 @@ namespace Resto.Framework.UI.Common
 
             if (IdColumns.Length > 0)
             {
-                foreach (GridColumn idColumn in IdColumns)
+                foreach (GridColumnSortInfo idColumn in IdColumns)
                 {
-                    if (!SortedColumns.Contains(idColumn))
+                    if (!SortedColumns.Contains(idColumn.Column))
                     {
-                        SortInfo.Add(idColumn, ColumnSortOrder.Ascending);
+                        SortInfo.Add(idColumn.Column, idColumn.SortOrder != ColumnSortOrder.None ?
+                            idColumn.SortOrder : ColumnSortOrder.Ascending);
                     }
                 }
             }
@@ -79,7 +81,7 @@ namespace Resto.Framework.UI.Common
             return new RestoGridColumnCollection(this);
         }
 
-        public void SetIdColumns(List<GridColumn> list)
+        public void SetIdColumns(List<GridColumnSortInfo> list)
         {
             IdColumns = list.ToArray();
             AdditionalSort();
