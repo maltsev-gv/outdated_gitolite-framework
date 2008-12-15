@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Moq;
 using Moq.Language;
 using Moq.Language.Flow;
@@ -47,6 +44,11 @@ namespace Resto.Framework.Testing
                 return BaseExpect.Callback(VerifyOrder).AtMostOnce();
             }
 
+            public IVerifies AtMost(int callCount)
+            {
+                return BaseExpect.Callback(VerifyOrder).AtMost(callCount);
+            }
+
             public void Verifiable()
             {
                 BaseExpect.Callback(VerifyOrder).Verifiable();
@@ -85,6 +87,11 @@ namespace Resto.Framework.Testing
             private void VerifyOrder(TProperty prop)
             {
                 Moq.VerifyOrder(Order, PlacesInOrder);
+            }
+
+            public void Never()
+            {
+                BaseExpect.Never();
             }
         }
     }

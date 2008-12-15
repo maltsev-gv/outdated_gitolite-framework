@@ -80,6 +80,11 @@ namespace Resto.Framework.Testing
                 return BaseExpect.Callback(VerifyOrder).AtMostOnce();
             }
 
+            public IVerifies AtMost(int callCount)
+            {
+                return BaseExpect.Callback(VerifyOrder).AtMost(callCount);
+            }
+
             public void Verifiable()
             {
                 BaseExpect.Verifiable();
@@ -118,6 +123,11 @@ namespace Resto.Framework.Testing
             private void VerifyOrder()
             {
                 Moq.VerifyOrder(Order, PlacesInOrder);
+            }
+
+            public void Never()
+            {
+                BaseExpect.Never();
             }
         }
 
@@ -222,6 +232,11 @@ namespace Resto.Framework.Testing
             private void VerifyOrder()
             {
                 Moq.VerifyOrder(Order, PlacesInOrder);
+            }
+
+            public void Never()
+            {
+                BaseExpect.Never();
             }
         }
     }
