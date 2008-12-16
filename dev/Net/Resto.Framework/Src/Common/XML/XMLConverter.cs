@@ -39,8 +39,8 @@ namespace Resto.Framework.Xml
             converters[typeof(Color)] = new RMSColorConverter();
             converters[typeof(DateTime)] = new DateConverter();
             converters[typeof(Guid)] = new GuidConverter();
-            converters[typeof (Type)] = new TypeByNameConverter();
-            converters[typeof (FieldInfo)] = new FieldByNameConverter();
+            converters[typeof(Type)] = new TypeByNameConverter();
+            converters[typeof(FieldInfo)] = new FieldByNameConverter();
         }
 
         public static ITypeConverter GetConverter(Type type)
@@ -225,7 +225,10 @@ namespace Resto.Framework.Xml
             else
                 if (type.IsEnum)
                 {
-                    return new EnumConverter(type);
+                    if (IsFlag(type))
+                        return new FlagConverter(type);
+                    else
+                        return new EnumConverter(type);
                 }
                 else if (IsEnumClass(type))
                 {
@@ -255,10 +258,10 @@ namespace Resto.Framework.Xml
             {
                 return new FieldByNameConverter();
             }
-                if (!type.Namespace.StartsWith("System"))
-                {
-                    return new CompoundConverter(type);
-                }
+            if (!type.Namespace.StartsWith("System"))
+            {
+                return new CompoundConverter(type);
+            }
 
             throw new ArgumentException("Cannot create converter for " + type);
         }
@@ -266,6 +269,11 @@ namespace Resto.Framework.Xml
         private static Boolean IsEnumClass(ICustomAttributeProvider type)
         {
             return type.GetCustomAttributes(typeof(EnumClass), false).Length > 0;
+        }
+
+        private static Boolean IsFlag(ICustomAttributeProvider type)
+        {
+            return type.GetCustomAttributes(typeof(FlagsAttribute), false).Length > 0;
         }
 
         public static string ObjectToString(object value)

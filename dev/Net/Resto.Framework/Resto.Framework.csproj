@@ -304,6 +304,7 @@
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
+    <Compile Include="Src\Common\XML\FlagConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
     <Compile Include="Src\Common\XML\FloatConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
