@@ -23,5 +23,23 @@ namespace Resto.Framework.Common
             }
             return factoryContainer;
         }
+
+        private static IUnityContainer defaultContainer;
+        public static IUnityContainer GetDefaultContainer()
+        {
+            if (defaultContainer == null)
+            {
+                var section = (UnityConfigurationSection)ConfigurationManager.GetSection("unity");
+                if (section == null) { throw new InvalidOperationException("No unity section defined"); }
+
+                var defaultContainerSection = section.Containers["defaultContainer"];
+                if (defaultContainerSection == null) { throw new InvalidOperationException("defaultContainer not configured"); }
+
+                defaultContainer = new UnityContainer();
+                defaultContainerSection.Configure(defaultContainer);
+            }
+            return defaultContainer;
+        }
+
     }
 }
