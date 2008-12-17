@@ -6,7 +6,97 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Data
 {
-    public abstract class BaseEntityManager
+    public interface IBaseEntityManager
+    {
+        /// <summary>
+        /// Путь до файла, где хранится кэш Persisted entities
+        /// </summary>
+        string CacheFilePath { get; }
+        /// <summary>
+        /// Текущая версия PE
+        /// </summary>
+        int EntitiesUpdateRevision { get; }
+        /// <summary>
+        /// Очищает EM, выставляет ревизию в -1
+        /// </summary>
+        void Reset();
+        /// <summary>
+        /// Сохраняте PE в кэш
+        /// </summary>
+        void SaveEntities();
+        /// <summary>
+        /// Загружает PE из кэша
+        /// </summary>
+        /// <returns>Весь кэш PE одним объектом</returns>
+        ParsedEntitiesUpdate LoadEntites();
+        /// <summary>
+        /// Разбирает оновление пришедшее с сервера
+        /// </summary>
+        /// <param name="update">Апдейт</param>
+        /// <returns>Разобранные PE</returns>
+        ParsedEntitiesUpdate ParseUpdate(EntitiesUpdate update);
+        /// <summary>
+        /// Обработка разробранного обновление пришедшего с сервера или загруженного из кэша
+        /// </summary>
+        /// <param name="update">Разобранный апдейт</param>
+        /// <returns>Успешно ли был обработан апдейт</returns>
+        bool OnDataUpdate(ParsedEntitiesUpdate update);
+        /// <summary>
+        /// Содержет ли EM PE c таким id
+        /// </summary>
+        /// <param name="id">GUID PE</param>
+        /// <returns></returns>
+        bool Contains(Guid id);
+        /// <summary>
+        /// Содержет ли EM PE c таким id типа T
+        /// </summary>
+        /// <typeparam name="T">Тип PE</typeparam>
+        /// <param name="id">GUID PE</param>
+        /// <returns></returns>
+        bool Contains<T>(Guid id) where T : PersistedEntity;
+        /// <summary>
+        /// Содежит ли PE этот объект
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        bool Contains(PersistedEntity entity);
+        /// <summary>
+        /// Получение не типизированного объекта из EM
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        PersistedEntity Get(Guid id);
+        /// <summary>
+        /// Получение объекта из EM по идентификатору и типу
+        /// </summary>
+        /// <typeparam name="T">Тип PE</typeparam>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        T Get<T>(Guid id) where T : PersistedEntity;
+        FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity;
+        FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity;
+        FixedList<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
+        FixedList<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
+        TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity;
+        TEntity GetSingleton<TEntity>(bool raiseExceptionOnIncorrectState) where TEntity : PersistedEntity;
+        TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity;
+        TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity;
+        void CallEntityEvent(PersistedEntity entity, EntityEventType eventType);
+        /// <summary>
+        /// Добавление подписки на события изменения всех объектов типа
+        /// </summary>
+        /// <typeparam name="T">Тип объектов</typeparam>
+        /// <param name="listener"></param>
+        void AddListener<T>(EntityEventListener<T> listener) where T : PersistedEntity;
+        /// <summary>
+        /// Удаление подписки на события изменения всех объектов типа
+        /// </summary>
+        /// <typeparam name="T">Тип объектов</typeparam>
+        /// <param name="listener"></param>
+        void RemoveListener<T>(EntityEventListener<T> listener) where T : PersistedEntity;
+    }
+
+    public abstract class BaseEntityManager : IBaseEntityManager
     {
         #region Shared Members
 

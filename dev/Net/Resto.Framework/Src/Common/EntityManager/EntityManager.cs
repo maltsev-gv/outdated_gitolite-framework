@@ -4,7 +4,7 @@ namespace Resto.Framework.Data
 {
     public static class EntityManager
     {
-        private static BaseEntityManager instance;
+        private static IBaseEntityManager instance;
 
         private static EntityManagerAbstractFactory entityManagerFactory;
         public static EntityManagerAbstractFactory EntityManagerFactory
@@ -27,7 +27,7 @@ namespace Resto.Framework.Data
             instance = EntityManagerFactory.CreateInstance();
         }
 
-        public static BaseEntityManager INSTANCE
+        public static IBaseEntityManager INSTANCE
         {
             get
             {

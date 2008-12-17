@@ -2,6 +2,6 @@ namespace Resto.Framework.Data
 {
     public abstract class EntityManagerAbstractFactory
     {
-        public abstract BaseEntityManager CreateInstance();
+        public abstract IBaseEntityManager CreateInstance();
     }
 }

@@ -4,7 +4,7 @@ namespace Resto.Framework.Xml
 {
     class ZeroEntitiesCache : SimpleEntitiesCache
     {
-        public ZeroEntitiesCache(BaseEntityManager em)
+        public ZeroEntitiesCache(IBaseEntityManager em)
             : base(em)
         {
         }

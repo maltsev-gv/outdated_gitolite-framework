@@ -7,14 +7,26 @@ namespace Resto.Framework.Xml
     public class UpdateEntitiesCache : EntitiesCache
     {
         /** Entities which were created during deserialization. */
+        private readonly IBaseEntityManager em;
         private readonly Dictionary<Guid, PersistedEntity> persistedEntities = new Dictionary<Guid, PersistedEntity>();
         /** Entities which were created, but weren't initialized. */
-        private readonly Dictionary<Guid, PersistedEntity> uninitializedEntities = new Dictionary<Guid, PersistedEntity>();
-        private readonly BaseEntityManager em;
 
-        public UpdateEntitiesCache(BaseEntityManager em)
+        private readonly Dictionary<Guid, PersistedEntity> uninitializedEntities =
+            new Dictionary<Guid, PersistedEntity>();
+
+        public UpdateEntitiesCache(IBaseEntityManager em)
         {
             this.em = em;
+        }
+
+        public Dictionary<Guid, PersistedEntity> UninitializedEntities
+        {
+            get { return uninitializedEntities; }
+        }
+
+        public Dictionary<Guid, PersistedEntity> PersistedEntities
+        {
+            get { return persistedEntities; }
         }
 
         public override PersistedEntity CreatePersistedEntity(Guid id, Type type)
@@ -24,8 +36,8 @@ namespace Resto.Framework.Xml
                 return persistedEntities[id];
             }
 
-            CompoundConverter converter = (CompoundConverter)XMLConverter.GetConverter(type);
-            PersistedEntity entity = (PersistedEntity)converter.ConstructObject();
+            var converter = (CompoundConverter) XMLConverter.GetConverter(type);
+            var entity = (PersistedEntity) converter.ConstructObject();
             CompoundConverter.idField.SetValue(entity, id);
             persistedEntities[id] = entity;
             uninitializedEntities[id] = entity;
@@ -50,16 +62,5 @@ namespace Resto.Framework.Xml
         {
             uninitializedEntities[entity.Id] = entity;
         }
-
-        public Dictionary<Guid, PersistedEntity> UninitializedEntities
-        {
-            get { return uninitializedEntities; }
-        }
-
-        public Dictionary<Guid, PersistedEntity> PersistedEntities
-        {
-            get { return persistedEntities; }
-        }
     }
-
 }
