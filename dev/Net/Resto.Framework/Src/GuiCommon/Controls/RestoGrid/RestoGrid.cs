@@ -868,29 +868,34 @@ namespace Resto.Framework.UI.Common
                 #endregion Copy / Paste / Cut
 
                 GridHitInfo info = view.CalcHitInfo(e.Location);
+                if (showAddMenuItem)
+                {
+                    if (menu.Items.Count > 0)
+                    {
+                        menu.Items.Add("-");
+                    }
+                    ToolStripMenuItem addItem = new ToolStripMenuItem(CONTEXT_MENU_ADD_LABEL);
+                    addItem.Click += delegate
+                    {
+                        if (ContextAction != null)
+                            ContextAction(this,
+                                          new ContextMenuActionArgs(info.RowHandle,
+                                                                    ActionType.ADD));
+                    };
+                    menu.Items.Add(addItem);
+                }
+
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
                     // Добавляем сепаратор.
-                    if (menu.Items.Count > 0
-                        && (showAddMenuItem || showEditMenuItem || showDeleteMenuItem))
+                    if (!showAddMenuItem &&
+                        menu.Items.Count > 0 &&
+                        (showEditMenuItem || showDeleteMenuItem))
                     {
                         menu.Items.Add("-");
                     }
 
                     #region Add / Edit / Delete
-
-                    if (showAddMenuItem)
-                    {
-                        ToolStripMenuItem addItem = new ToolStripMenuItem(CONTEXT_MENU_ADD_LABEL);
-                        addItem.Click += delegate
-                                             {
-                                                 if (ContextAction != null)
-                                                     ContextAction(this,
-                                                                   new ContextMenuActionArgs(info.RowHandle,
-                                                                                             ActionType.ADD));
-                                             };
-                        menu.Items.Add(addItem);
-                    }
 
                     if (showEditMenuItem)
                     {
