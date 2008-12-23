@@ -12,18 +12,31 @@ namespace Resto.Framework.Common
     /// <summary>
     /// Класс-фабрика для получения экземпляров логгера
     /// </summary>
-    public static class LogFactory
+    public class LogFactory
     {
+        private static LogFactory instance;
+        public static LogFactory Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    instance = new LogFactory();
+                }
+                return instance;
+            }
+        }
+        
         // признак инициализированности класса
-        private static bool configured;
-        public static bool Configured
+        private bool configured;
+        public bool Configured
         {
             get { return configured; }
         }
         // аppender для консоли
-        private static ConsoleAppender consoleAppender;
+        private ConsoleAppender consoleAppender;
         // appender для файла
-        private static FileAppender fileAppender;
+        private FileAppender fileAppender;
         
         /// <summary>
         /// Полная маска форматирования лога
@@ -52,7 +65,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Зыкрыть все используемые логгеры, освободить рессурсы
         /// </summary>
-        public static void Close()
+        public void Close()
         {
             if (!configured)
                 return;
@@ -68,7 +81,7 @@ namespace Resto.Framework.Common
         /// Задать конфигурационные параметры
         /// </summary>
         /// <param name="logFileName">Полный путь к лог-файлу</param>
-        public static void Configure(string logFileName)
+        public void Configure(string logFileName)
         {
             Configure(logFileName, DEFAULT_LOG_PATTERN);
         }
@@ -78,7 +91,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="logFileName">Полный путь к лог-файлу</param>
         /// <param name="logPattern">Шаблон форматирования лога</param>
-        public static void Configure(string logFileName, string logPattern)
+        public void Configure(string logFileName, string logPattern)
         {
             Configure(logFileName, logPattern, new FileAppender.ExclusiveLock());
         }
@@ -89,7 +102,7 @@ namespace Resto.Framework.Common
         /// <param name="logFileName">Полный путь к лог-файлу</param>
         /// <param name="logPattern">Шаблон форматирования лога</param>
         /// <param name="lockingModel">Модель блокировки лог-файла</param>
-        public static void Configure(string logFileName, string logPattern, 
+        public void Configure(string logFileName, string logPattern, 
             FileAppender.LockingModelBase lockingModel)
         {
             Configure(logFileName, logPattern, lockingModel, false, false);
@@ -103,7 +116,7 @@ namespace Resto.Framework.Common
         /// <param name="lockingModel">Модель блокировки лог-файла</param>
         /// <param name="useAutoSplit">Использовать ли авторазбиение лога</param>
         /// <param name="useAutoCompress">Использовать ли автосжатие лога</param>
-        public static void Configure(string logFileName, string logPattern, 
+        public void Configure(string logFileName, string logPattern, 
             FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress)
         {
             Close();
@@ -131,7 +144,7 @@ namespace Resto.Framework.Common
             configured = true;
         }
 
-        public static void ConfigureFromAppConfig(string logFilesDirectory)
+        public void ConfigureFromAppConfig(string logFilesDirectory)
         {
             log4net.ThreadContext.Properties["LogFileDir"] = logFilesDirectory;
             XmlConfigurator.Configure();
@@ -143,7 +156,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="logThreshold">Уровень логгирования (регистронечувствительно). Возможные значения  - 
         /// 'ALL', 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'FATAL', 'OFF'</param>
-        public static void SetLogThreshold(string logThreshold)
+        public void SetLogThreshold(string logThreshold)
         {
             switch (logThreshold.Trim().ToUpper())
             {
@@ -174,7 +187,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Инициализировать фабрику "по старой схеме" для BackOffice
         /// </summary>
-        public static void InitForBack()
+        public void InitForBack()
         {
             Configure(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
@@ -186,10 +199,10 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="type">Тип, который будет ассоциирован с логгером</param>
         /// <returns>интерфейс ILog для использования</returns>
-        public static ILog GetLogger(Type type)
+        public ILog GetLogger(Type type)
         {
             if (!configured)
-                throw new RestoException("Log factory not configured. Use LogFactory.Configure() method first");
+                throw new RestoException("Log factory not configured. Use LogFactory.Instance.Configure() method first");
             return LogManager.GetLogger(type);
         }
     }

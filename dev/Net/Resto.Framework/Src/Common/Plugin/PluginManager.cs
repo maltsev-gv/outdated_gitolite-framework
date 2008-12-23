@@ -22,7 +22,7 @@ namespace Resto.Framework.Plugin
         private static PluginManager instance;
         private readonly List<IPlugin> plugins = new List<IPlugin>();
         private readonly List<IPluginAdapter> adapters = new List<IPluginAdapter>();
-        private static readonly ILog LOG = LogFactory.GetLogger(typeof(PluginManager));
+        private static readonly ILog LOG = LogFactory.Instance.GetLogger(typeof(PluginManager));
         #endregion
 
         #region Properties

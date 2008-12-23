@@ -18,7 +18,7 @@ namespace Resto.Framework.Common
             {
                 if (innerLog == null)
                 {
-                    innerLog = LogFactory.GetLogger(loggedType);
+                    innerLog = LogFactory.Instance.GetLogger(loggedType);
                 }
                 return innerLog;
             }
