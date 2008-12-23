@@ -74,7 +74,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void SetFilter()
+        public void SetFilter()
         {
             if (null == grid || null == grid.MainView)
             {
