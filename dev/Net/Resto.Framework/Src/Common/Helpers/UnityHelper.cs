@@ -8,35 +8,56 @@ namespace Resto.Framework.Common
     public static class UnityHelper
     {
         private static IUnityContainer factoryContainer;
+        
+        private static readonly object SyncRoot = new object();
+
         public static IUnityContainer GetFactoryContainer()
         {
-            if (factoryContainer == null)
+            lock (SyncRoot)
             {
-                var section = (UnityConfigurationSection) ConfigurationManager.GetSection("unity");
-                if (section == null) { throw new InvalidOperationException("No unity section defined"); }
+                if (factoryContainer == null)
+                {
+                    var section = (UnityConfigurationSection)ConfigurationManager.GetSection("unity");
+                    if (section == null)
+                    {
+                        throw new InvalidOperationException("No unity section defined");
+                    }
 
-                var factoryContainerSection = section.Containers["factoryContainer"];
-                if (factoryContainerSection == null) { throw new InvalidOperationException("factoryContainer not configured"); }
+                    var factoryContainerSection = section.Containers["factoryContainer"];
+                    if (factoryContainerSection == null)
+                    {
+                        throw new InvalidOperationException("factoryContainer not configured");
+                    }
 
-                factoryContainer = new UnityContainer();
-                factoryContainerSection.Configure(factoryContainer);
+                    factoryContainer = new UnityContainer();
+                    factoryContainerSection.Configure(factoryContainer);
+                }
+                return factoryContainer;
             }
-            return factoryContainer;
         }
 
         private static IUnityContainer defaultContainer;
         public static IUnityContainer GetDefaultContainer()
         {
-            if (defaultContainer == null)
+            lock (SyncRoot)
             {
-                var section = (UnityConfigurationSection)ConfigurationManager.GetSection("unity");
-                if (section == null) { throw new InvalidOperationException("No unity section defined"); }
+                if (defaultContainer == null)
+                {
+                    var section = (UnityConfigurationSection)ConfigurationManager.GetSection("unity");
+                    if (section == null)
+                    {
+                        throw new InvalidOperationException("No unity section defined");
+                    }
 
-                var defaultContainerSection = section.Containers["defaultContainer"];
-                if (defaultContainerSection == null) { throw new InvalidOperationException("defaultContainer not configured"); }
+                    var defaultContainerSection = section.Containers["defaultContainer"];
+                    if (defaultContainerSection == null)
+                    {
+                        throw new InvalidOperationException("defaultContainer not configured");
+                    }
 
-                defaultContainer = new UnityContainer();
-                defaultContainerSection.Configure(defaultContainer);
+                    defaultContainer = new UnityContainer();
+                    defaultContainerSection.Configure(defaultContainer);
+                }
             }
             return defaultContainer;
         }
