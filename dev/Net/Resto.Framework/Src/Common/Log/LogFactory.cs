@@ -1,32 +1,96 @@
 using System;
-using System.IO;
 using log4net;
 using log4net.Appender;
 using log4net.Config;
 using log4net.Core;
 using log4net.Layout;
-using log4net.Repository.Hierarchy;
 
 namespace Resto.Framework.Common
 {
-    /// <summary>
-    /// Класс-фабрика для получения экземпляров логгера
-    /// </summary>
-    public class LogFactory
+    public interface ILogFactory
     {
-        private static LogFactory instance;
-        public static LogFactory Instance
+        bool Configured { get; }
+
+        /// <summary>
+        /// Зыкрыть все используемые логгеры, освободить рессурсы
+        /// </summary>
+        void Close();
+
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        void Configure(string logFileName);
+
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
+        void Configure(string logFileName, string logPattern);
+
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
+        /// <param name="lockingModel">Модель блокировки лог-файла</param>
+        void Configure(string logFileName, string logPattern, 
+                                       FileAppender.LockingModelBase lockingModel);
+
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
+        /// <param name="lockingModel">Модель блокировки лог-файла</param>
+        /// <param name="useAutoSplit">Использовать ли авторазбиение лога</param>
+        /// <param name="useAutoCompress">Использовать ли автосжатие лога</param>
+        void Configure(string logFileName, string logPattern, 
+                                       FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress);
+
+        void ConfigureFromAppConfig(string logFilesDirectory);
+
+        /// <summary>
+        /// Учтановить уровень логгирования для текущего AppDomain
+        /// </summary>
+        /// <param name="logThreshold">Уровень логгирования (регистронечувствительно). Возможные значения  - 
+        /// 'ALL', 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'FATAL', 'OFF'</param>
+        void SetLogThreshold(string logThreshold);
+
+        /// <summary>
+        /// Инициализировать фабрику "по старой схеме" для BackOffice
+        /// </summary>
+        void InitForBack();
+
+        /// <summary>
+        /// Получить экземпляр логгера
+        /// </summary>
+        /// <param name="type">Тип, который будет ассоциирован с логгером</param>
+        /// <returns>интерфейс ILog для использования</returns>
+        ILog GetLogger(Type type);
+    }
+
+    public static class LogFactory
+    {
+        /// <summary>
+        /// Безопасная инициализация синглтона. Либо надо перевести на Unity
+        /// </summary>
+        private static readonly ILogFactory instance = new LogFactoryInternal();
+        public static ILogFactory Instance
         {
             get
             {
-                if (instance == null)
-                {
-                    instance = new LogFactory();
-                }
                 return instance;
             }
         }
-        
+    }
+
+    /// <summary>
+    /// Класс-фабрика для получения экземпляров логгера
+    /// </summary>
+    public class LogFactoryInternal : ILogFactory
+    {
         // признак инициализированности класса
         private bool configured;
         public bool Configured
@@ -146,7 +210,7 @@ namespace Resto.Framework.Common
 
         public void ConfigureFromAppConfig(string logFilesDirectory)
         {
-            log4net.ThreadContext.Properties["LogFileDir"] = logFilesDirectory;
+            ThreadContext.Properties["LogFileDir"] = logFilesDirectory;
             XmlConfigurator.Configure();
             configured = true;
         }
