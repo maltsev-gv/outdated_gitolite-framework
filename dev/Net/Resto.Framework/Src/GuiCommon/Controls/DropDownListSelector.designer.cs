@@ -39,7 +39,7 @@ namespace Resto.Framework.UI.Common
             // 
             this.Button.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Button.Image = global::Resto.Framework.Properties.Resources.Down;
-            this.Button.ImageLocation = ImageLocation.MiddleRight;
+            this.Button.ImageLocation = DevExpress.XtraEditors.ImageLocation.MiddleRight;
             this.Button.Location = new System.Drawing.Point(0, 0);
             this.Button.Name = "Button";
             this.Button.Size = new System.Drawing.Size(130, 36);

@@ -9,11 +9,6 @@ using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
-    public class ClosingDropDownListSelectorArgs : EventArgs
-    {
-        public bool Cancel;
-    }
-
     public delegate void SelectionChanged();
 
     public delegate void Closed();
@@ -251,8 +246,20 @@ namespace Resto.Framework.UI.Common
             }
             if (_selectedData.Count > 0)
             {
-                visibleCaption = (visibleCaption.Length > 9 ? visibleCaption.Substring(0, 10) : visibleCaption) + "...(" +
-                                 _selectedData.Count + ")";
+                /// если оптимальный размер текста больше размера кнопки, то добавляется "окончание"
+                Button.Text = visibleCaption;
+                string str = (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width) ? string.Format("...({0})", _selectedData.Count) : string.Empty;
+                visibleCaption += str;                
+                
+                int n = visibleCaption.Length - str.Length;
+                /// если оптимальный размер текста больше размера кнопки, то текст уменьшается
+                while (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width && n > 0)
+                {
+                    /// удаляется один символ из строки
+                    visibleCaption = visibleCaption.Remove(n - 1, visibleCaption.Length > 0 ? 1:0);
+                    Button.Text = visibleCaption;
+                    n--;                    
+                }
             }
             else
             {
@@ -263,8 +270,9 @@ namespace Resto.Framework.UI.Common
             {
                 visibleCaption = "Все";
             }
-
+            
             Button.Text = (Menu.Visible) ? "Закрыть" : visibleCaption;
+            
         }
 
         public List<T> GetSelectedData<T>()
@@ -406,5 +414,10 @@ namespace Resto.Framework.UI.Common
         {
             Button.PerformClick();
         }
+    }
+
+    public class ClosingDropDownListSelectorArgs : EventArgs
+    {
+        public bool Cancel;
     }
 }
