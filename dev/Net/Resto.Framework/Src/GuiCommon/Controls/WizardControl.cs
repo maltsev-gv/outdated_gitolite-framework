@@ -177,6 +177,7 @@ namespace Resto.Framework.UI.Common
         {
             buttonBack.Enabled = pageIndex != 0;
             buttonBack.Visible = this.wizardPages.Count > 1;
+            buttonNext.Enabled = true;
             buttonNext.Text = pageIndex == (wizardPages.Count - 1) ? lastNextName : "Далее >";
 
             //buttonNext.Image = pageIndex == (wizardPages.Count - 1) ? null : Resources.Right;
