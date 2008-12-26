@@ -27,7 +27,7 @@ namespace Resto.Framework.UI.Common
             if (value is string)
             {
                 int result;
-                if (int.TryParse((string)value, out result))
+                if (int.TryParse(value as string, out result))
                     return result;
             }
             return 0;

@@ -253,7 +253,7 @@ namespace Resto.Framework.UI.Common
         }
 
         private void RefreshParser()
-        {            
+        {
             if (parser.DataType != Properties.DataType)
             {
                 parser = RestoTextEditBaseParser.CreateParser(Properties.DataType);
@@ -314,7 +314,7 @@ namespace Resto.Framework.UI.Common
 
             shouldSelectAllOnMouseUp = true;
 
-            if (!parser.ValueIsValid(base.Text))
+            if (!parser.ValueIsValid(base.EditValue))
             {
                 GuiUtil.ShowMessageBox(this, Properties.ErrorMessage, Properties.ErrorCaption, new[] { DialogResult.OK }, null, 0, 0);
                 Focus();
@@ -419,14 +419,14 @@ namespace Resto.Framework.UI.Common
             else
             {
                 e.Cancel = true;
-                base.Text = parser.ShowValue(e.OldValue);
+                //base.Text = parser.ShowValue(e.OldValue);
                 UpdateDisplayText();
             }
         }
 
         protected override void OnTextChanged(EventArgs e)
         {
-            base.EditValue = parser.GetValue(base.Text);
+            base.EditValue = parser.GetValue(base.EditValue);
             base.OnTextChanged(e);
         }
 
