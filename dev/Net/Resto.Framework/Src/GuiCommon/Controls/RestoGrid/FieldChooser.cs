@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.BandedGrid;
+using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.UI.Common;
@@ -19,6 +22,7 @@ namespace Resto.Framework.UI.Common
 
         private readonly Dictionary<GridColumn, SaveColumnData> savedData = new Dictionary<GridColumn, SaveColumnData>();
         private List<GridColumn> columns = new List<GridColumn>();
+        private List<GridBand> bands = new List<GridBand>();
         private readonly GridControl savedGrid;
         private readonly ToolStripItem closeMenuItem;
         private readonly ToolStripItem defaultsMenuItem;
@@ -88,12 +92,10 @@ namespace Resto.Framework.UI.Common
                                                                    ToolStripDropDownCloseReason.
                                                                        CloseCalled);
                                                            });
-            defaultsMenuItem =
-                new ToolStripMenuItem("По умолчанию", null);
+            defaultsMenuItem = new ToolStripMenuItem("По умолчанию", null);
             defaultsMenuItem.Visible = false;
             defaultsMenuItem.Click += defaultsMenuItem_Click;
-            bestFitMenuItem =
-                new ToolStripMenuItem("Оптимальная ширина", null);
+            bestFitMenuItem = new ToolStripMenuItem("Оптимальная ширина", null);
             bestFitMenuItem.Click += bestFitMenuItem_Click;
             if (changableColumns == null)
             {
@@ -124,6 +126,33 @@ namespace Resto.Framework.UI.Common
             columns.AddRange(newColumns);
         }
 
+        public void UpdateColumns(List<GridColumn> newColumns, List<GridBand> newBands)
+        {
+            UpdateColumns(newColumns);
+
+            bands = new List<GridBand>();
+            bands.AddRange(newBands);
+            UpdateBands();
+        }
+
+        /// <summary>
+        /// Обновление band-ов
+        /// </summary>
+        private void UpdateBands()
+        {
+            foreach (GridBand band in bands)
+            {
+                if (band.Columns == null || band.Columns.VisibleColumnCount == 0)
+                {
+                    /// колонок у band-а нету или кол-во видимых колонок равно нулю
+                    band.Visible = false;
+                }
+                else
+                {
+                    band.Visible = true;
+                }
+            }            
+        }
 
         public bool IgnoreEvent
         {
@@ -143,9 +172,29 @@ namespace Resto.Framework.UI.Common
         void grid_MouseDown(object sender, MouseEventArgs e)
         {
             GridHitInfo hitInfo = ((GridView)savedGrid.MainView).CalcHitInfo(e.Location);
-            if (hitInfo.InColumnPanel && e.Button == MouseButtons.Right)
+            if (e.Button == MouseButtons.Right)
             {
-                ShowDialog(e.X, e.Y, (GridView)savedGrid.MainView);
+                bool show = false;
+
+                /// проверяется случай BandedGridView
+                if (hitInfo is BandedGridHitInfo)
+                {
+                    BandedGridHitInfo bandHitInfo = (BandedGridHitInfo) hitInfo;                    
+                    if (bandHitInfo.InColumnPanel || bandHitInfo.InBandPanel)
+                    {
+                        show = true;
+                    }
+                }
+                /// проверяется случай GridView
+                else if (hitInfo.InColumnPanel)
+                {
+                    show = true;
+                }
+
+                if(show)
+                {
+                    ShowDialog(e.X, e.Y, (GridView)savedGrid.MainView);
+                }
             }
         }
 
@@ -162,18 +211,34 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void ShowDialog(int x, int y, GridView view)
         {
-            cMenu.Items.Clear();
-            ToolStripMenuItem item;
-            foreach (GridColumn column in columns)
+            cMenu.Items.Clear();            
+
+            if(bands != null && bands.Count > 0)
             {
-                if (view != null && !view.Equals(column.View)) continue;
-                item = new ToolStripMenuItem(column.Caption);
-                item.Click += item_Click;
-                item.Tag = column;
-                cMenu.Items.Add(item);
-                item.Checked = column.Visible;
+                /// строится меню в случае наличия band-ов
+                foreach(GridBand band in bands)
+                {                    
+                    ToolStripLabel item = new ToolStripLabel(band.Caption);    
+                    Font f = new Font(item.Font, FontStyle.Bold);
+                    item.Font = f;
+                    cMenu.Items.Add(item);
+                    ToolStripSeparator toolStripSeparator = new ToolStripSeparator();
+                    cMenu.Items.Add(toolStripSeparator);
+
+                    foreach (GridColumn column in band.Columns)
+                    {
+                        AddToolItemByColumn(view, column);
+                    }
+                }
             }
-            ToolStripSeparator toolStripSeparator1 = new ToolStripSeparator();
+            else
+            {
+                foreach (GridColumn column in columns)
+                {
+                    AddToolItemByColumn(view, column);
+                }
+            }
+            ToolStripSeparator toolStripSeparator1 = new ToolStripSeparator();           
             cMenu.Items.Add(toolStripSeparator1);
             cMenu.Items.Add(defaultsMenuItem);
             cMenu.Items.Add(bestFitMenuItem);
@@ -181,6 +246,16 @@ namespace Resto.Framework.UI.Common
             cMenu.Items.Add(toolStripSeparator2);
             cMenu.Items.Add(closeMenuItem);
             cMenu.Show(savedGrid, x, y);
+        }
+
+        private void AddToolItemByColumn(GridView view, GridColumn column)
+        {
+            if (view != null && !view.Equals(column.View)) return;
+            ToolStripMenuItem item = new ToolStripMenuItem(column.Caption);
+            item.Click += item_Click;
+            item.Tag = column;
+            cMenu.Items.Add(item);
+            item.Checked = column.Visible;
         }
 
         #region Обработчики событий нажатий кнопок
@@ -211,6 +286,9 @@ namespace Resto.Framework.UI.Common
                 if(curColumn!=null&&curColumn.Visible)
                     curColumn.VisibleIndex = i;
             }
+
+            UpdateBands();
+
             if (lsh != null)
                 lsh.SaveLayout();
 
