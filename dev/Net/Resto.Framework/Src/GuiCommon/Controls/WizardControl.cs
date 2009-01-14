@@ -86,6 +86,21 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        public int PageCount
+        {
+            get
+            {
+                if (this.wizardPages != null)
+                {
+                    return this.wizardPages.Count;
+                }
+                else
+                {
+                    return 0;
+                }
+            }
+        }
+
         public string PageCaption
         {
             get { return lbPageCaption.Text; }
