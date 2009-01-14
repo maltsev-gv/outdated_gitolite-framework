@@ -25,6 +25,17 @@ namespace Resto.Framework.Common
         public TValue Value { get; private set; }
     }
 
+    public class EventArgsWithResult<TValue, TResult> : EventArgs
+    {
+        public EventArgsWithResult(TValue value)
+        {
+            Value = value;
+        }
+
+        public TValue Value { get; private set; }
+        public TResult Result { get; set; }
+    }
+
     public class EventArgs<TSender, TValue> : EventArgs<TValue>
     {
         public EventArgs(TSender sender, TValue value)
