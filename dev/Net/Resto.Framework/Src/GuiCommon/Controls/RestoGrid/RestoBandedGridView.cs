@@ -23,18 +23,16 @@ namespace Resto.Framework.UI.Common
 
         private void RestoBandedGridView_FocusedColumnChanged(object sender, FocusedColumnChangedEventArgs e)
         {
-            //убрано, т.к эта логика ломала работу инвентаризации
-            //см баг 6737
-            /*
-            GridViewInfo info = this.GetViewInfo() as GridViewInfo;
-            GridCellInfo cell = info.GetGridCellInfo(this.FocusedRowHandle,
-                                                     this.FocusedColumn.AbsoluteIndex);            
-            if (cell != null && !cell.ColumnInfo.Column.ReadOnly&&
-                (e.PrevFocusedColumn as RestoBandedGridColumn).SelectAllOnEnter)
-            {
-                this.ActivateEditor(cell);
-            }
-            */ 
+            //GridViewInfo info = this.GetViewInfo() as GridViewInfo;
+            //if (this.FocusedColumn != null && this.FocusedRowHandle >= 0)
+            //{
+            //    GridCellInfo cell = info.GetGridCellInfo(this.FocusedRowHandle,
+            //                                             this.FocusedColumn.AbsoluteIndex);
+            //    if (cell != null && !cell.ColumnInfo.Column.ReadOnly)
+            //    {
+            //        this.ActivateEditor(cell);
+            //    }
+            //}
         }
 
         [Browsable(true)]

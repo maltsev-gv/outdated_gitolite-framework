@@ -29,6 +29,15 @@ namespace Resto.Framework.UI.Common
 
             public virtual void OnActivate(bool byNextButton) {}
 
+            //ѕроверка состо€ни€ страницы. ≈сли ф-€ возвращает false, то перехода 
+            //на следующую страницу не происходит. ¬ этом случае, в validationResult 
+            //необходимо записать сообщение о причине фола дл€ показа в диалоговом окне.
+            public virtual bool ValidatePageState(out string validationResult) 
+            {
+                validationResult = "";
+                return true; 
+            }
+
             #endregion
 
             #region Properties
@@ -224,7 +233,16 @@ namespace Resto.Framework.UI.Common
             if (visiblePage != null && !visiblePage.BeforeNext())
                 return;
 
-            Next();
+            string validationResult;
+            if (visiblePage.ValidatePageState(out validationResult))
+            {
+                Next();
+            }
+            else
+            {
+                GuiUtil.ShowMessageBox(this, validationResult, this.Text, 
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void buttonBack_Click(object sender, EventArgs e)
