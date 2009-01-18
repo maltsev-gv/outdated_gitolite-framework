@@ -669,7 +669,7 @@ namespace System.Linq.Dynamic
                 }
                 else
                 {
-                    AddSymbol("@" + i.ToString(System.Globalization.CultureInfo.InvariantCulture), value);
+                    AddSymbol("@" + i.ToString(CultureInfo.InvariantCulture), value);
                 }
             }
         }
@@ -1005,11 +1005,13 @@ namespace System.Linq.Dynamic
         Expression ParseIntegerLiteral()
         {
             ValidateToken(TokenId.IntegerLiteral);
+            var formatInfo = NumberFormatInfo.InvariantInfo;
+
             string text = token.text;
             if (text[0] != '-')
             {
                 ulong value;
-                if (!UInt64.TryParse(text, out value))
+                if (!UInt64.TryParse(text, NumberStyles.Integer, formatInfo, out value))
                     throw ParseError(Res.InvalidIntegerLiteral, text);
                 NextToken();
                 if (value <= (ulong)Int32.MaxValue) return CreateLiteral((int)value, text);
@@ -1020,7 +1022,7 @@ namespace System.Linq.Dynamic
             else
             {
                 long value;
-                if (!Int64.TryParse(text, out value))
+                if (!Int64.TryParse(text, NumberStyles.Integer, formatInfo, out value))
                     throw ParseError(Res.InvalidIntegerLiteral, text);
                 NextToken();
                 if (value >= Int32.MinValue && value <= Int32.MaxValue)
@@ -1035,16 +1037,16 @@ namespace System.Linq.Dynamic
             string text = token.text;
             object value = null;
             char last = text[text.Length - 1];
-            var culture = CultureInfo.InvariantCulture;
+            var formatInfo = NumberFormatInfo.InvariantInfo;
             if (last == 'F' || last == 'f')
             {
                 float f;
-                if (Single.TryParse(text.Substring(0, text.Length - 1), NumberStyles.Float | NumberStyles.AllowThousands, culture, out f)) value = f;
+                if (Single.TryParse(text.Substring(0, text.Length - 1), NumberStyles.Float | NumberStyles.AllowThousands, formatInfo, out f)) value = f;
             }
             else
             {
                 double d;
-                if (Double.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, culture, out d)) value = d;
+                if (Double.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, formatInfo, out d)) value = d;
             }
             if (value == null) throw ParseError(Res.InvalidRealLiteral, text);
             NextToken();
@@ -1669,51 +1671,52 @@ namespace System.Linq.Dynamic
 
         static object ParseNumber(string text, Type type)
         {
+            var formatInfo = NumberFormatInfo.InvariantInfo;
             switch (Type.GetTypeCode(GetNonNullableType(type)))
             {
                 case TypeCode.SByte:
                     sbyte sb;
-                    if (sbyte.TryParse(text, out sb)) return sb;
+                    if (sbyte.TryParse(text, NumberStyles.Integer, formatInfo, out sb)) return sb;
                     break;
                 case TypeCode.Byte:
                     byte b;
-                    if (byte.TryParse(text, out b)) return b;
+                    if (byte.TryParse(text, NumberStyles.Integer, formatInfo, out b)) return b;
                     break;
                 case TypeCode.Int16:
                     short s;
-                    if (short.TryParse(text, out s)) return s;
+                    if (short.TryParse(text, NumberStyles.Integer, formatInfo, out s)) return s;
                     break;
                 case TypeCode.UInt16:
                     ushort us;
-                    if (ushort.TryParse(text, out us)) return us;
+                    if (ushort.TryParse(text, NumberStyles.Integer, formatInfo, out us)) return us;
                     break;
                 case TypeCode.Int32:
                     int i;
-                    if (int.TryParse(text, out i)) return i;
+                    if (int.TryParse(text, NumberStyles.Integer, formatInfo, out i)) return i;
                     break;
                 case TypeCode.UInt32:
                     uint ui;
-                    if (uint.TryParse(text, out ui)) return ui;
+                    if (uint.TryParse(text, NumberStyles.Integer, formatInfo, out ui)) return ui;
                     break;
                 case TypeCode.Int64:
                     long l;
-                    if (long.TryParse(text, out l)) return l;
+                    if (long.TryParse(text, NumberStyles.Integer, formatInfo, out l)) return l;
                     break;
                 case TypeCode.UInt64:
                     ulong ul;
-                    if (ulong.TryParse(text, out ul)) return ul;
+                    if (ulong.TryParse(text, NumberStyles.Integer, formatInfo, out ul)) return ul;
                     break;
                 case TypeCode.Single:
                     float f;
-                    if (float.TryParse(text, out f)) return f;
+                    if (float.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, formatInfo, out f)) return f;
                     break;
                 case TypeCode.Double:
                     double d;
-                    if (double.TryParse(text, out d)) return d;
+                    if (double.TryParse(text, NumberStyles.Float | NumberStyles.AllowThousands, formatInfo, out d)) return d;
                     break;
                 case TypeCode.Decimal:
                     decimal e;
-                    if (decimal.TryParse(text, out e)) return e;
+                    if (decimal.TryParse(text, NumberStyles.Number, formatInfo, out e)) return e;
                     break;
             }
             return null;
@@ -2225,7 +2228,7 @@ namespace System.Linq.Dynamic
 
         Exception ParseError(int pos, string format, params object[] args)
         {
-            return new ParseException(string.Format(System.Globalization.CultureInfo.CurrentCulture, format, args), pos);
+            return new ParseException(string.Format(CultureInfo.CurrentCulture, format, args), pos);
         }
 
         static Dictionary<string, object> CreateKeywords()
