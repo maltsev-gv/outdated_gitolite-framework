@@ -46,9 +46,9 @@ namespace Resto.Framework.Data
             return XMLConverter.ObjectToString(this);
         }
 
-        public bool Copied
+        public bool IsSavedEntity
         {
-            get { return !EntityManager.INSTANCE.Contains(this); }
+            get { return EntityManager.INSTANCE.Contains(this); }
         }
 
         public PersistedEntity CreateCopy()

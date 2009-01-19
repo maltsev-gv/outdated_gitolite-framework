@@ -25,6 +25,7 @@ namespace Resto.Framework.UI.Common
         private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
         private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
         private readonly Dictionary<string, FocusTabHandler> focusHandlersMap = new Dictionary<string, FocusTabHandler>();
+        private XtraTabPage prevSelectedPage = null;
 
         #endregion
 
@@ -38,7 +39,6 @@ namespace Resto.Framework.UI.Common
             this.tabControl.MouseLeave += tabControl_MouseLeave;
             this.tabControl.SelectedPageChanged += tabControl_SelectedPageChanged;
             this.tabControl.MouseDown += tabControl_MouseDown;
-
             contextMenu = new ContextMenuStrip();
             AttachedMenus.Add(contextMenu);
             MainFormInstance.MainForm.Deactivate += MainForm_Deactivate;
@@ -107,10 +107,13 @@ namespace Resto.Framework.UI.Common
         void ContextMenuButtonClick(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
-            ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все, кроме текущей");
+            ToolStripMenuItem itemCloseAll =new ToolStripMenuItem("Закрыть все");
             itemCloseAll.Click += new EventHandler(itemCloseAll_Click);
+            ToolStripMenuItem itemCloseAllExceptCurrent = new ToolStripMenuItem("Закрыть все, кроме текущей");
+            itemCloseAllExceptCurrent.Click += new EventHandler(itemCloseAllExceptCurrent_Click);
             ToolStripSeparator separator = new ToolStripSeparator();
             contextMenu.Items.Add(itemCloseAll);
+            contextMenu.Items.Add(itemCloseAllExceptCurrent);
             contextMenu.Items.Add(separator);
             foreach (KeyValuePair<string, RestoTabPage> pair in tabMap)
             {
@@ -125,7 +128,18 @@ namespace Resto.Framework.UI.Common
             contextMenu.Show(button, 0, button.Top + button.Height);
         }
 
-        void itemCloseAll_Click(object sender, EventArgs e)
+        private void itemCloseAll_Click(object sender, EventArgs e)
+        {
+            if (tabControl.SelectedTabPage == null)
+                return;
+            List<string> keys = new List<string>(tabMap.Keys);
+            foreach (string tabPagesId in keys)
+            {
+                DeleteTab(tabPagesId);
+            }
+        }
+
+        void itemCloseAllExceptCurrent_Click(object sender, EventArgs e)
         {
             if (tabControl.SelectedTabPage == null)
                 return;
@@ -327,8 +341,14 @@ namespace Resto.Framework.UI.Common
         private void DeleteTabWithNoCheck(string id)
         {
             RestoTabPage tabPage = tabMap[id];
-            if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex < tabControl.TabPages.Count - 1)
+            if (tabControl.SelectedTabPage == tabPage&&prevSelectedPage!=null&&tabControl.TabPages.Contains(prevSelectedPage))
+            {
+                tabControl.SelectedTabPage = prevSelectedPage;
+            }
+            else if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex < tabControl.TabPages.Count - 1)
+            {
                 tabControl.SelectedTabPageIndex += 1;
+            }
             tabControl.TabPages.Remove(tabPage);
             tabMap.Remove(id);
             controlMap.Remove(id);
@@ -604,12 +624,16 @@ namespace Resto.Framework.UI.Common
         /// <param name="e"></param>
         private void tabControl_SelectedPageChanged(object sender, TabPageChangedEventArgs e)
         {
-            if (e.Page == null || e.Page == e.PrevPage) return;
+            if (e.Page == null || e.Page == e.PrevPage)
+                return;
+            prevSelectedPage = e.PrevPage;
             UserControl control = GetControlById(e.Page.Tag as string);
             if (control == null) return;
             SelectedPageChanged(control);
             if (focusHandlersMap.ContainsKey(e.Page.Tag as string) && focusHandlersMap[e.Page.Tag as string] != null)
+            {
                 focusHandlersMap[e.Page.Tag as string](control);
+            }
             control.Focus();
         }
 

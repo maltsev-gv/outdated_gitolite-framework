@@ -3,6 +3,7 @@ using System.Drawing;
 using DevExpress.XtraTab;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
+using DevExpress.Utils;
 
 namespace Resto.Framework.UI.Common
 {
@@ -32,6 +33,7 @@ namespace Resto.Framework.UI.Common
             userControl.Dock = DockStyle.Fill;
             group.Controls.Add(userControl);
             Text = name;
+            ShowCloseButton = DefaultBoolean.True;
         }
 
         public override string Text
