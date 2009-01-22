@@ -27,6 +27,7 @@ namespace Resto.Framework.UI.Common
     public class RestoGrid : GridControl
     {
         #region Constants
+        public const string EXTENDED = "extended";
 
         private const string CONTEXT_MENU_ADD_LABEL = "Добавить...";
         private const string CONTEXT_MENU_DELETE_LABEL = "Удалить...";
@@ -375,7 +376,7 @@ namespace Resto.Framework.UI.Common
                         this,
                         layoutCallBack,
                         restoreLayout);
-
+                    
                     if (useFieldChooser)
                     {
                         chooser = new FieldChooser(
@@ -396,6 +397,63 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Метод, проверяющий, что все значения в колонке == 0
+        /// Нечисловые данные игнорируются
+        /// </summary>
+        /// <param name="column">колонка для проверки</param>
+        /// <returns></returns>
+        public bool IsAllCellsEqZero(GridColumn column)
+        {
+            var view = MainView as GridView;
+            if (view != null)
+            {
+                for (int i = 0; i < view.DataRowCount; i++)
+                {
+                    double val;
+                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                    {
+                        if (val != 0)
+                            return false;
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Метод находящий первую строку в гриде, содержащую 0
+        /// </summary>
+        /// <param name="column">колонка для проверки</param>
+        /// <param name="notNullColumn"></param>
+        /// <returns></returns>
+        public int GetFirstZeroRow(GridColumn column, GridColumn notNullColumn)
+        {
+            var view = MainView as GridView;
+            if (view != null)
+            {
+                for (int i = 0; i < view.DataRowCount; i++)
+                {
+                    if (notNullColumn == null || view.GetRowCellValue(view.GetRowHandle(i), notNullColumn) != null)
+                    {
+                        double val;
+                        if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                        {
+                            if (val == 0)
+                                return view.GetRowHandle(i);
+                        }
+                    }
+                }
+            }
+            return -1;
+        }
+
+        public override void EndInit()
+        {
+            base.EndInit();
+            UpdateSettingsNew();
+        }
         #endregion Methods
 
         #region Implementation
@@ -552,6 +610,74 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Сравнивает два объекта.
+        /// </summary>
+        /// <param name="val1"></param>
+        /// <param name="val2"></param>
+        /// <returns></returns>
+        public static int CompareValues(object val1, object val2)
+        {
+            int res;
+
+            try
+            {
+                var num1String = val1.ToString();
+                var num2String = val2.ToString();
+
+                int num1, num2;
+                DateTime dt1, dt2;
+
+                /// сравнение целых чисел
+                if (int.TryParse(num1String, out num1) && int.TryParse(num2String, out num2))
+                {
+                    res = num1.CompareTo(num2);
+                }
+                /// сравнение дат
+                else if (DateTime.TryParse(num1String, out dt1) && DateTime.TryParse(num2String, out dt2))
+                {
+                    res = dt1.CompareTo(dt2);
+                }
+                /// сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
+                else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
+                {
+                    res = num1String.CompareTo(num2String);
+                }
+                /// если одно из значений равно null
+                else
+                {
+                    res = string.IsNullOrEmpty(num1String) ? -1 : 1;
+                }
+            }
+            catch (Exception)
+            {
+                res = -1;
+            }
+            return res;
+        }
+
+        /// <summary>
+        /// Устанавливает заголовок и tooltip колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        /// <param name="fieldName">имя поля, текущей колонки</param>
+        /// <param name="mainUnit">имя валюты</param>
+        public void SetCurrencyCaption(string fieldName, string mainUnit)
+        {
+            GridView view = MainView as GridView;
+
+            if (view != null && view.Columns.Count > 0)
+            {
+                if (view.Columns.ColumnByFieldName(fieldName) != null)
+                {
+                    view.Columns[fieldName].Caption = String.Format(view.Columns[fieldName].Caption, mainUnit);
+
+                    if (!string.IsNullOrEmpty(view.Columns[fieldName].ToolTip))
+                    {
+                        view.Columns[fieldName].ToolTip = String.Format(view.Columns[fieldName].ToolTip, mainUnit);
+                    }
+                }
+            }
+        }
         #endregion Implementation
 
         #region Event Handlers
@@ -1023,64 +1149,6 @@ namespace Resto.Framework.UI.Common
         }
 
         #endregion Event Handlers
-
-        /// <summary>
-        /// Метод, проверяющий, что все значения в колонке == 0
-        /// Нечисловые данные игнорируются
-        /// </summary>
-        /// <param name="column">колонка для проверки</param>
-        /// <returns></returns>
-        public bool IsAllCellsEqZero(GridColumn column)
-        {
-            var view = MainView as GridView;
-            if (view != null)
-            {
-                for (int i = 0; i < view.DataRowCount; i++)
-                {
-                    double val;
-                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
-                    {
-                        if (val != 0)
-                            return false;
-                    }
-                }
-                return true;
-            }
-            return false;
-        }
-
-        /// <summary>
-        /// Метод находящий первую строку в гриде, содержащую 0
-        /// </summary>
-        /// <param name="column">колонка для проверки</param>
-        /// <param name="notNullColumn"></param>
-        /// <returns></returns>
-        public int GetFirstZeroRow(GridColumn column, GridColumn notNullColumn)
-        {
-            var view = MainView as GridView;
-            if (view != null)
-            {
-                for (int i = 0; i < view.DataRowCount; i++)
-                {
-                    if (notNullColumn == null || view.GetRowCellValue(view.GetRowHandle(i), notNullColumn) != null)
-                    {
-                        double val;
-                        if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
-                        {
-                            if (val == 0)
-                                return view.GetRowHandle(i);
-                        }
-                    }
-                }
-            }
-            return -1;
-        }
-
-        public override void EndInit()
-        {
-            base.EndInit();
-            UpdateSettingsNew();
-        }
     }
 
     /// <summary>

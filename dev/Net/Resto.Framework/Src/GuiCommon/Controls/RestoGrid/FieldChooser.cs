@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Linq;
+
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
@@ -105,14 +107,19 @@ namespace Resto.Framework.UI.Common
                     columns.AddRange(savedData.Keys);
                 }
                 else
-                {
+                {                                        
                     foreach (GridColumn key in savedData.Keys)
                     {
-                        if (key.Visible) columns.Add(key);
+                        /// добавляются видимые колонки и колонки которые могут появится потом
+                        if (key.Visible || (key.Tag != null && key.Tag.ToString() == RestoGrid.EXTENDED))
+                        {
+                            columns.Add(key);
+                        }                        
                     }
                 }
             }
             grid.MouseDown += grid_MouseDown;
+            SortColumns();
         }
 
         public void UpdateColumns(List<GridColumn> newColumns)
@@ -124,6 +131,7 @@ namespace Resto.Framework.UI.Common
                     new SaveColumnData(column.VisibleIndex, column.Visible);
             }
             columns.AddRange(newColumns);
+            SortColumns();
         }
 
         public void UpdateColumns(List<GridColumn> newColumns, List<GridBand> newBands)
@@ -133,6 +141,25 @@ namespace Resto.Framework.UI.Common
             bands = new List<GridBand>();
             bands.AddRange(newBands);
             UpdateBands();
+        }
+
+        /// <summary>
+        /// Сортирует колонки по VisibleIndex, колонки с отрицательным индексом ставятся в самый конец
+        /// </summary>
+        private void SortColumns()
+        {
+            int[] indexList = columns.Select(c => c.VisibleIndex).ToArray();
+            for( int i = 0; i < indexList.Length; i++)
+            {
+                if(indexList[i] < 0)
+                {
+                    indexList[i] = indexList.Length;
+                }
+            }
+            GridColumn[] sortedColumns = columns.ToArray();
+            Array.Sort(indexList, sortedColumns);
+            columns.Clear();
+            columns.AddRange(sortedColumns);            
         }
 
         /// <summary>
@@ -227,7 +254,10 @@ namespace Resto.Framework.UI.Common
 
                     foreach (GridColumn column in band.Columns)
                     {
-                        AddToolItemByColumn(view, column);
+                        if (columns.Contains(column))
+                        {
+                            AddToolItemByColumn(view, column);
+                        }
                     }
                 }
             }
@@ -250,12 +280,20 @@ namespace Resto.Framework.UI.Common
 
         private void AddToolItemByColumn(GridView view, GridColumn column)
         {
-            if (view != null && !view.Equals(column.View)) return;
-            ToolStripMenuItem item = new ToolStripMenuItem(column.Caption);
-            item.Click += item_Click;
-            item.Tag = column;
-            cMenu.Items.Add(item);
-            item.Checked = column.Visible;
+            if (view != null)
+            {
+                if (view.Equals(column.View))
+                {
+                    ToolStripMenuItem item = new ToolStripMenuItem(column.Caption);
+                    item.Click += item_Click;
+                    item.Tag = column;
+                    cMenu.Items.Add(item);
+
+                    item.Checked = column.Visible || view.GroupedColumns.Contains(column);
+                    /// если колонка образует группу, галочку снять нельзя
+                    item.Enabled = !view.GroupedColumns.Contains(column);
+                }
+            }
         }
 
         #region Обработчики событий нажатий кнопок
