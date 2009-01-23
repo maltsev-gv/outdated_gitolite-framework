@@ -110,8 +110,8 @@ namespace Resto.Framework.UI.Common
                 {                                        
                     foreach (GridColumn key in savedData.Keys)
                     {
-                        /// добавляются видимые колонки и колонки которые могут появится потом
-                        if (key.Visible || (key.Tag != null && key.Tag.ToString() == RestoGrid.EXTENDED))
+                        /// добавляются видимые колонки
+                        if (key.Visible)
                         {
                             columns.Add(key);
                         }                        
