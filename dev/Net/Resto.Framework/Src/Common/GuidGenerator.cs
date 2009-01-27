@@ -1,4 +1,8 @@
 using System;
+using System.Security.Cryptography;
+using System.Text;
+using java.lang;
+using java.math;
 
 namespace Resto.Framework.Common
 {
@@ -7,6 +11,13 @@ namespace Resto.Framework.Common
         public static Guid Next()
         {
             return Guid.NewGuid();
+        }
+
+        public static Guid GetHashGuid(string str)
+        {
+            var md5 = MD5.Create();
+            var hash = md5.ComputeHash(Encoding.GetEncoding("utf-16LE").GetBytes(str));
+            return new Guid(string.Concat(hash.ToHexString()));
         }
 
         public static Guid ParseGuid(string text)
