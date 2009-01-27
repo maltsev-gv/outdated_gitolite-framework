@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Xml;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Data;
 
@@ -135,7 +136,7 @@ namespace Resto.Framework.Xml
                                 {
                                     helper.AddOptionalElement(field.Name);
                                 }
-                                if (field.GetCustomAttributes(typeof(NotNull), true).Length > 0)
+                                if (field.GetCustomAttributes(typeof(NotNullAttribute), true).Length > 0)
                                 {
                                     helper.AddNotNullElement(field.Name);
                                 }

@@ -34,10 +34,6 @@ namespace Resto.Framework.Data
     {
     }
 
-    public class NotNull : Attribute
-    {
-    }
-
     public class DataClass : Attribute
     {
         private readonly string name;
