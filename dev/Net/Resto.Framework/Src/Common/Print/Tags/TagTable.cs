@@ -47,17 +47,25 @@ namespace Resto.CashServer.Agent.Print.Tags {
         {
             int totalWidth = tape.CurrentFont.Width;
 
+            // Случай, когда все колонки уместить по ширине ленты невозможно
+            // (например, ширина ленты — 20, количество колонок — 30),
+            // обрабатывается выбросом исключения, т.к. пока непонятно, как форматировать такой текст для печати.
+            if (totalWidth < columns.Count)
+                throw new InvalidOperationException(string.Format("Can't allocate {0} columns in tape with width {1}", columns.Count, totalWidth));
+
+
             var columnsWithUndefinedWidth = columns
                 .Where(ci => ci.WidthType == WidthType.Auto)
                 .ToList();
-            var totalDefinedWidth = columns
+            var columnsWithDefinedWidth = columns
                 .Where(ci => ci.WidthType != WidthType.Auto)
-                .Sum(ci => ci.Width);
+                .ToList();
+            var totalDefinedWidth = columnsWithDefinedWidth.Sum(ci => ci.Width);
 
             if (columnsWithUndefinedWidth.Count > 0)
             {
-                var width = (totalWidth - totalDefinedWidth)/columnsWithUndefinedWidth.Count;
-                var rest = totalWidth - totalDefinedWidth - columnsWithUndefinedWidth.Count*width;
+                var width = (totalWidth - totalDefinedWidth) / columnsWithUndefinedWidth.Count;
+                var rest = totalWidth - totalDefinedWidth - columnsWithUndefinedWidth.Count * width;
 
                 for (var i = 0; i < columnsWithUndefinedWidth.Count - rest; i++)
                 {
@@ -70,9 +78,69 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 }
             }
 
+            // Корректируем ширину колонок на случай, если есть колонки с шириной меньше 1.
+            // Это всегда те колонки, ширина которых жёстко не задана (WidthType == WidthType.Auto).
+            // Задаём их ширину равной 1, недостающее место отнимаем у колонок с жёстко заданной шириной,
+            // пропорционально их ширине.
+            // Такая ситуация может воникнуть, если ширина ленты меньше или равна суммарной
+            // ширине колонок с жёстко заданной шириной (баг № 7922).
+            if (columnsWithUndefinedWidth.Any(c => c.Width < 1))
+            {
+                var summaryWidthSizeToReduce = 0;
+                foreach (var column in columnsWithUndefinedWidth.Where(c => c.Width < 1))
+                {
+                    summaryWidthSizeToReduce += 1 - column.Width;
+                    column.Width = 1;
+                }
+
+                ReduceColumnsWidth(columnsWithDefinedWidth, summaryWidthSizeToReduce);
+            }
+
+
             UpdateFontWidth(columns, tape, fp => fp.Font0);
             UpdateFontWidth(columns, tape, fp => fp.Font1);
             UpdateFontWidth(columns, tape, fp => fp.Font2);
+        }
+
+        private static void ReduceColumnsWidth(ICollection<TableColumnTape> columns, int widthSizeToReduce)
+        {
+            if (widthSizeToReduce < 1)
+                throw new ArgumentOutOfRangeException("widthSizeToReduce", widthSizeToReduce, "Width size to reduce should be positive");
+            if (columns == null)
+                throw new ArgumentNullException("columns");
+            if (columns.Count == 0)
+                throw new ArgumentException("Columns list is empty", "columns");
+
+            var sortedColumns = columns.OrderByDescending(c => c.Width).ToArray();
+            var valuesToReduce = AllocateValueInProportion(widthSizeToReduce, sortedColumns.Select(c => c.Width).ToArray());
+
+            for (int i = 0; i < sortedColumns.Length; i++)
+            {
+                sortedColumns[i].Width -= valuesToReduce[i];
+            }
+        }
+
+        private static int[] AllocateValueInProportion(int value, ICollection<int> weights)
+        {
+            if (value < 0)
+                throw new ArgumentOutOfRangeException("value", value, "Value should be non-negative");
+            if (weights == null)
+                throw new ArgumentNullException("weights");
+            if (weights.Count == 0)
+                throw new ArgumentException("Weights liost is empty", "weights");
+
+            var weightsSum = weights.Sum();
+
+            var valueForUnitOfWeight = (double)value / weightsSum;
+            var allocation = weights.Select(w => (int)(w * valueForUnitOfWeight)).ToArray();
+
+            // Остаток от деления распределяем по еденице, с начала списка распределённых значений
+            for (int i = 0; i < value - allocation.Sum(); i++)
+            {
+                ++allocation[i];
+            }
+
+            return allocation;
         }
 
         private static void FillLines(ITape tape, List<TableColumnTape> columns, int columnsCount)
