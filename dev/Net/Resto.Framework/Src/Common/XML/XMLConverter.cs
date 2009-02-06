@@ -46,7 +46,7 @@ namespace Resto.Framework.Xml
         public static ITypeConverter GetConverter(Type type)
         {
             //Разворачиваем Nullable<T> в T, конвертер для них один и тот же
-            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof (Nullable<>))
             {
                 type = type.GetGenericArguments()[0];
             }
@@ -57,10 +57,7 @@ namespace Resto.Framework.Xml
                 converters[type] = converter;
                 return converter;
             }
-            else
-            {
-                return converters[type];
-            }
+            return converters[type];
         }
 
         public static string GetXmlText(object value)
@@ -86,14 +83,14 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public static void WriteObjectElement(string name, Type type, object value, XmlTextWriter writer, bool byValue, WriteContext context)
+        public static void WriteObjectElement(string name, Type type, object value, XmlWriter writer, bool byValue, WriteContext context)
         {
             writer.WriteStartElement(name);
             WriteObjectElementContent(type, value, writer, byValue, context);
             writer.WriteEndElement();
         }
 
-        internal static void WriteObjectElementContent(Type type, object value, XmlTextWriter writer, bool byValue, WriteContext context)
+        internal static void WriteObjectElementContent(Type type, object value, XmlWriter writer, bool byValue, WriteContext context)
         {
             if (value == null)
             {
@@ -117,7 +114,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public static void WriteObjectXml<T>(T value, XmlTextWriter writer, string name)
+        public static void WriteObjectXml<T>(T value, XmlWriter writer, string name)
         {
             writer.WriteStartDocument();
             WriteObjectElement(name, typeof(T), value, writer, true, new WriteContext());
@@ -139,17 +136,17 @@ namespace Resto.Framework.Xml
             return ParseXml<T>(new XmlTextReader(stream), byValue);
         }
 
-        public static T ParseXml<T>(XmlTextReader reader, bool byValue)
+        public static T ParseXml<T>(XmlReader reader, bool byValue)
         {
             return ParseXml<T>(reader, new SimpleEntitiesCache(EntityManager.INSTANCE), byValue);
         }
 
-        public static T ParseXml<T>(XmlTextReader reader, EntitiesCache context, bool byValue)
+        public static T ParseXml<T>(XmlReader reader, EntitiesCache context, bool byValue)
         {
             return (T)ParseXml(typeof(T), reader, context, byValue);
         }
 
-        public static object ParseXml(Type type, XmlTextReader reader, EntitiesCache context, bool byValue)
+        public static object ParseXml(Type type, XmlReader reader, EntitiesCache context, bool byValue)
         {
             while (reader.Read())
             {
@@ -161,7 +158,7 @@ namespace Resto.Framework.Xml
             throw new ConverterException("Root element not found");
         }
 
-        public static object ParseElement(Type type, XmlTextReader reader, EntitiesCache context, bool byValue)
+        public static object ParseElement(Type type, XmlReader reader, EntitiesCache context, bool byValue)
         {
             if ("1".Equals(reader.GetAttribute("null")))
             {
@@ -222,39 +219,37 @@ namespace Resto.Framework.Xml
             {
                 throw new ArgumentException("Converters for primitive classes should be created manually");
             }
-            else
-                if (type.IsEnum)
-                {
-                    if (IsFlag(type))
-                        return new FlagConverter(type);
-                    else
-                        return new EnumConverter(type);
-                }
-                else if (IsEnumClass(type))
-                {
-                    return new EnumClassConverter(type);
-                }
-                else if (CollectionConverter.IsEntityContainer(type))
-                {
-                    return new CollectionConverter(type, true, true);
-                }
-                else if (CollectionConverter.IsCollection(type))
-                {
-                    return new CollectionConverter(type, false, CollectionConverter.IsNullsAllowed(type));
-                }
-                else if (DictionaryConverter.IsDictionary(type))
-                {
-                    return new DictionaryConverter(type);
-                }
-                else if (ByValueConverter.IsEntityContainer(type))
-                {
-                    return new ByValueConverter(type);
-                }
-            if (typeof(Type).IsAssignableFrom(type))
+            if (type.IsEnum)
+            {
+                if (IsFlag(type))
+                    return new FlagConverter(type);
+                return new EnumConverter(type);
+            }
+            if (IsEnumClass(type))
+            {
+                return new EnumClassConverter(type);
+            }
+            if (CollectionConverter.IsEntityContainer(type))
+            {
+                return new CollectionConverter(type, true, true);
+            }
+            if (CollectionConverter.IsCollection(type))
+            {
+                return new CollectionConverter(type, false, CollectionConverter.IsNullsAllowed(type));
+            }
+            if (DictionaryConverter.IsDictionary(type))
+            {
+                return new DictionaryConverter(type);
+            }
+            if (ByValueConverter.IsEntityContainer(type))
+            {
+                return new ByValueConverter(type);
+            }
+            if (typeof (Type).IsAssignableFrom(type))
             {
                 return new TypeByNameConverter();
             }
-            if (typeof(FieldInfo).IsAssignableFrom(type))
+            if (typeof (FieldInfo).IsAssignableFrom(type))
             {
                 return new FieldByNameConverter();
             }

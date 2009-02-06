@@ -44,7 +44,7 @@ namespace Resto.Framework.Xml
             get { return names.Count; }
         }
 
-        public void Write(XmlTextWriter writer, object[] values, bool byValue, WriteContext context)
+        public void Write(XmlWriter writer, object[] values, bool byValue, WriteContext context)
         {
             if (Count != values.Length)
             {
@@ -63,7 +63,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public void Read(XmlTextReader reader, EntitiesCache context, object[] values)
+        public void Read(XmlReader reader, EntitiesCache context, object[] values)
         {
             bool[] valuesRead = new bool[Count];
 

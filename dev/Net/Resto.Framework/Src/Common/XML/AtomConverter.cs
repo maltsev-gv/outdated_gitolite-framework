@@ -12,12 +12,12 @@ namespace Resto.Framework.Xml
             return value.ToString();
         }
 
-        public void WriteElementContent(XmlTextWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
             writer.WriteString(Format(value));
         }
 
-        public object ReadElementContent(XmlTextReader reader, bool byValue, EntitiesCache context)
+        public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             if (reader.IsEmptyElement)
             {

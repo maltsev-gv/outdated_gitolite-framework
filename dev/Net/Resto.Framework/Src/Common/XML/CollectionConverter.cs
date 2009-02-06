@@ -37,7 +37,7 @@ namespace Resto.Framework.Xml
             cons = collectionType.GetConstructor(new Type[0]);
             if (cons == null) throw new ArgumentException();
 
-            methodAdd = collectionType.GetMethod("Add", new Type[] { elementType });
+            methodAdd = collectionType.GetMethod("Add", new [] { elementType });
             if (methodAdd == null) throw new ArgumentException();
         }
 
@@ -71,7 +71,7 @@ namespace Resto.Framework.Xml
             return type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ByValueList<>);
         }
 
-        public void WriteElementContent(XmlTextWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
             ICollection coll = (ICollection)value;
             IEnumerator en = coll.GetEnumerator();
@@ -83,7 +83,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public object ReadElementContent(XmlTextReader reader, bool byValue, EntitiesCache context)
+        public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             object value = cons.Invoke(new object[0]);
             ICollection coll = (ICollection)value;
@@ -106,7 +106,7 @@ namespace Resto.Framework.Xml
                         }
                         else
                         {
-                            methodAdd.Invoke(coll, new object[] { item });
+                            methodAdd.Invoke(coll, new [] { item });
                         }
                         break;
 
@@ -120,27 +120,24 @@ namespace Resto.Framework.Xml
 
         public string ObjectToString(object value, int depth)
         {
-            ICollection coll = (ICollection)value;
+            ICollection coll = (ICollection) value;
 
             if (depth == 0)
             {
                 return "[..." + coll.Count + "]";
             }
-            else
+            StringBuilder builder = new StringBuilder();
+
+            IEnumerator en = coll.GetEnumerator();
+
+            while (en.MoveNext())
             {
-                StringBuilder builder = new StringBuilder();
-
-                IEnumerator en = coll.GetEnumerator();
-
-                while (en.MoveNext())
-                {
-                    object item = en.Current;
-                    if (builder.Length > 0) builder.Append(", ");
-                    builder.Append(XMLConverter.ObjectToString(item, depth - 1));
-                }
-
-                return "[" + builder + "]";
+                object item = en.Current;
+                if (builder.Length > 0) builder.Append(", ");
+                builder.Append(XMLConverter.ObjectToString(item, depth - 1));
             }
+
+            return "[" + builder + "]";
         }
     }
 

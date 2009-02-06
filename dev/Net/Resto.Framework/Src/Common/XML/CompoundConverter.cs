@@ -156,7 +156,7 @@ namespace Resto.Framework.Xml
 
         }
 
-        public void WriteElementContent(XmlTextWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
             if (isPersistedEntity && !byValue)
             {
@@ -199,7 +199,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public object ReadElementContent(XmlTextReader reader, bool byValue, EntitiesCache context)
+        public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             if (!byValue && isPersistedEntity)
             {
@@ -270,7 +270,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public void ReadObject(EntitiesCache context, object obj, XmlTextReader reader)
+        public void ReadObject(EntitiesCache context, object obj, XmlReader reader)
         {
             object[] values = (object[])valuesPrototype.Clone();
 

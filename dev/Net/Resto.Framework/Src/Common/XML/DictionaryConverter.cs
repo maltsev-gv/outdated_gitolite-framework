@@ -45,7 +45,7 @@ namespace Resto.Framework.Xml
             return typeof(IDictionary).IsAssignableFrom(type);
         }
 
-        public void WriteElementContent(XmlTextWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
             IDictionary dict = (IDictionary)value;
             IDictionaryEnumerator en = dict.GetEnumerator();
@@ -57,7 +57,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public object ReadElementContent(XmlTextReader reader, bool byValue, EntitiesCache context)
+        public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             object value = cons.Invoke(new object[0]);
             IDictionary dict = (IDictionary)value;
@@ -98,7 +98,7 @@ namespace Resto.Framework.Xml
             throw new ConverterException("Unexpected end of data");
         }
 
-        private object ReadValue(XmlTextReader reader, EntitiesCache context)
+        private object ReadValue(XmlReader reader, EntitiesCache context)
         {
             while (reader.Read())
             {
@@ -121,28 +121,25 @@ namespace Resto.Framework.Xml
 
         public string ObjectToString(object value, int depth)
         {
-            IDictionary dict = (IDictionary)value;
+            IDictionary dict = (IDictionary) value;
 
             if (depth == 0)
             {
                 return "{..." + dict.Count + "}";
             }
-            else
+            StringBuilder builder = new StringBuilder();
+
+            IDictionaryEnumerator en = dict.GetEnumerator();
+
+            while (en.MoveNext())
             {
-                StringBuilder builder = new StringBuilder();
-
-                IDictionaryEnumerator en = dict.GetEnumerator();
-
-                while (en.MoveNext())
-                {
-                    if (builder.Length > 0) builder.Append("; ");
-                    builder.Append(XMLConverter.ObjectToString(en.Key, depth - 1));
-                    builder.Append("=");
-                    builder.Append(XMLConverter.ObjectToString(en.Value, depth - 1));
-                }
-
-                return "{" + builder + "}";
+                if (builder.Length > 0) builder.Append("; ");
+                builder.Append(XMLConverter.ObjectToString(en.Key, depth - 1));
+                builder.Append("=");
+                builder.Append(XMLConverter.ObjectToString(en.Value, depth - 1));
             }
+
+            return "{" + builder + "}";
         }
     }
 

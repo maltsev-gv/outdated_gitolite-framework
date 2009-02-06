@@ -24,20 +24,20 @@ namespace Resto.Framework.Xml
             }
 
             entityType = entityContainerType.GetGenericArguments()[0];
-            cons = entityContainerType.GetConstructor(new Type[] { entityType });
+            cons = entityContainerType.GetConstructor(new [] { entityType });
             valueGetter = entityContainerType.GetProperty("Value").GetGetMethod();
         }
 
-        public void WriteElementContent(XmlTextWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
             object entity = valueGetter.Invoke(value, new object[0]);
             XMLConverter.WriteObjectElementContent(entityType, entity, writer, true, context);
         }
 
-        public object ReadElementContent(XmlTextReader reader, bool byValue, EntitiesCache context)
+        public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             object entity = XMLConverter.ParseElement(entityType, reader, context, true);
-            return cons.Invoke(new object[] { entity });
+            return cons.Invoke(new [] { entity });
         }
 
         public string ObjectToString(object value, int depth)
