@@ -265,7 +265,6 @@
     <Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
     <Compile Include="Src\Common\Print\Tags\TagUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
-    <Compile Include="Src\Common\Print\Tags\Xml\Bell.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\BellAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Br.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Cell.cs" />
