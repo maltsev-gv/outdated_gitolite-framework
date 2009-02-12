@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using log4net;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
@@ -106,7 +107,9 @@ namespace Resto.Framework.Data
 
         #region Data Members
 
-        protected readonly object updatingLock = new object();
+        //protected readonly object updatingLock = new object();
+        protected readonly ReaderWriterLockSlim accessLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
+
         protected int entitiesUpdateRevision = -1;
         protected Guid? serverInstanceId;
 
@@ -134,12 +137,17 @@ namespace Resto.Framework.Data
 
         public void Reset()
         {
-            lock (updatingLock)
+            accessLock.EnterWriteLock();
+            try
             {
                 entities.Clear();
                 entitiesByType.Clear();
 
                 ResetInternal();
+            }
+            finally
+            {
+                accessLock.ExitWriteLock();
             }
         }
 
@@ -191,31 +199,47 @@ namespace Resto.Framework.Data
 
         public virtual bool Contains(Guid id)
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
                 return entities.ContainsKey(id);
+            }
+            finally
+            {
+                accessLock.ExitReadLock();
             }
         }
 
         public virtual bool Contains<T>(Guid id) where T : PersistedEntity
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
                 return entities.ContainsKey(id) && entities[id] is T;
+            }
+            finally
+            {
+                accessLock.ExitReadLock();
             }
         }
 
         public virtual bool Contains(PersistedEntity entity)
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
                 return entities.ContainsKey(entity.Id) && entities[entity.Id] == entity;
+            }
+            finally
+            {
+                accessLock.ExitReadLock();
             }
         }
 
         public virtual PersistedEntity Get(Guid id)
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
                 if (!entities.ContainsKey(id))
                 {
@@ -223,22 +247,28 @@ namespace Resto.Framework.Data
                 }
                 return entities[id];
             }
+            finally
+            {
+                accessLock.ExitReadLock();
+            }
         }
 
         public virtual T Get<T>(Guid id) where T : PersistedEntity
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
-                try
-                {
-                    return (T)entities[id];
-                }
-                catch (Exception ex)
-                {
-                    LOG.Error(
-                        string.Format("Can't find entitiy of type {0}, id: {1}", typeof(T), id), ex);
-                    throw;
-                }
+                return (T)entities[id];
+            }
+            catch (Exception ex)
+            {
+                LOG.Error(
+                    string.Format("Can't find entitiy of type {0}, id: {1}", typeof(T), id), ex);
+                throw;
+            }
+            finally
+            {
+                accessLock.ExitReadLock();
             }
         }
 
@@ -255,7 +285,8 @@ namespace Resto.Framework.Data
 
         protected void Add(PersistedEntity entity)
         {
-            lock (updatingLock)
+            accessLock.EnterWriteLock();
+            try
             {
                 if (entities.ContainsKey(entity.Id))
                 {
@@ -279,6 +310,10 @@ namespace Resto.Framework.Data
 
                 entities[entity.Id] = entity;
             }
+            finally
+            {
+                accessLock.ExitWriteLock();
+            }
         }
 
         public virtual FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
@@ -293,17 +328,18 @@ namespace Resto.Framework.Data
 
         public virtual FixedList<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
-            return GetAll<TEntity>(false, filter);
+            return GetAll(false, filter);
         }
 
         public virtual FixedList<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
-            return GetAll<TEntity>(true, filter);
+            return GetAll(true, filter);
         }
 
         private FixedList<TEntity> GetAll<TEntity>(bool notDeleted, Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
                 Type entityType = typeof(TEntity);
                 Type type = GetRootType(entityType);
@@ -341,6 +377,10 @@ namespace Resto.Framework.Data
                 }
                 return new FixedList<TEntity>(result);
             }
+            finally
+            {
+                accessLock.ExitReadLock();
+            }
         }
 
         public TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity
@@ -350,7 +390,8 @@ namespace Resto.Framework.Data
 
         public TEntity GetSingleton<TEntity>(bool raiseExceptionOnIncorrectState) where TEntity : PersistedEntity
         {
-            lock (updatingLock)
+            accessLock.EnterReadLock();
+            try
             {
                 Type type = typeof(TEntity);
                 if (!entitiesByType.ContainsKey(type)) return null;
@@ -368,6 +409,10 @@ namespace Resto.Framework.Data
                 enumerator.MoveNext();
                 return (TEntity)enumerator.Current;
             }
+            finally
+            {
+                accessLock.ExitReadLock();
+            }
         }
 
         protected virtual void RemoveInternal(PersistedEntity entity)
@@ -376,7 +421,8 @@ namespace Resto.Framework.Data
 
         protected void Remove(PersistedEntity entity)
         {
-            lock (updatingLock)
+            accessLock.EnterWriteLock();
+            try
             {
                 if (!entities.ContainsKey(entity.Id))
                 {
@@ -387,6 +433,10 @@ namespace Resto.Framework.Data
                 list.Remove(entity);
                 entities.Remove(entity.Id);
                 RemoveInternal(entity);
+            }
+            finally
+            {
+                accessLock.ExitWriteLock();
             }
         }
 
@@ -430,7 +480,7 @@ namespace Resto.Framework.Data
 
 
             Dictionary<PersistedEntity, EntityEventType> entityEvents;
-
+            accessLock.EnterWriteLock();
             try
             {
                 entityEvents = new Dictionary<PersistedEntity, EntityEventType>();
@@ -509,6 +559,10 @@ namespace Resto.Framework.Data
 
                 return false;
             }
+            finally
+            {
+                accessLock.ExitWriteLock();
+            }
 
             LOG.Info("Processing listeners");
 
@@ -526,7 +580,6 @@ namespace Resto.Framework.Data
         {
             for (Type entityType = entity.GetType(); entityType != null && !entityType.Equals(typeof(object)); entityType = entityType.BaseType)
             {
-                //Application.DoEvents();
                 if (listenersByType.ContainsKey(entityType))
                 {
                     CallEntityListeners(listenersByType[entityType], entity, eventType);
@@ -540,7 +593,8 @@ namespace Resto.Framework.Data
 
         public void AddListener<T>(EntityEventListener<T> listener) where T : PersistedEntity
         {
-            lock (updatingLock)
+            accessLock.EnterWriteLock();
+            try
             {
                 Type type = typeof(T);
                 if (!listenersByType.ContainsKey(type))
@@ -549,11 +603,16 @@ namespace Resto.Framework.Data
                 }
                 listenersByType[type].Add(new EntityEventListenersNoGenImpl<T>(listener));
             }
+            finally
+            {
+                accessLock.ExitWriteLock();
+            }
         }
 
         public void RemoveListener<T>(EntityEventListener<T> listener) where T : PersistedEntity
         {
-            lock (updatingLock)
+            accessLock.EnterWriteLock();
+            try
             {
                 Type type = typeof(T);
                 if (!listenersByType.ContainsKey(type))
@@ -561,6 +620,10 @@ namespace Resto.Framework.Data
                     return;
                 }
                 listenersByType[type].Remove(new EntityEventListenersNoGenImpl<T>(listener));
+            }
+            finally
+            {
+                accessLock.ExitWriteLock();
             }
         }
 
