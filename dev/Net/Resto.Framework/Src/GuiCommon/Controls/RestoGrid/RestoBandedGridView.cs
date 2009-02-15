@@ -60,6 +60,27 @@ namespace Resto.Framework.UI.Common
         {
             return new RestoBandedGridColumnCollection(this);
         }
+
+        public void SetCurrencyName(string findPattern,string currencyName)
+        {
+            SetCurrencyNameInternal(Bands,findPattern,currencyName);
+        }
+
+        private void SetCurrencyNameInternal(GridBandCollection bandCollection,string findPattern,string currencyName)
+        {
+            foreach (GridBand band in bandCollection)
+            {
+                if (!String.IsNullOrEmpty(band.Caption) && band.Caption.Contains(findPattern))
+                {
+                    band.Caption = String.Format(band.Caption, currencyName);
+                }
+                if (band.Children != null && band.Children.Count != 0)
+                {
+                    SetCurrencyNameInternal(band.Children, findPattern, currencyName);
+                }
+            }
+            
+        }
     }
 
     public class RestoBandedGridViewRegistrator : GridInfoRegistrator

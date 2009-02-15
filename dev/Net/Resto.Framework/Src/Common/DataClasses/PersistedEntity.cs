@@ -48,7 +48,7 @@ namespace Resto.Framework.Data
 
         public bool IsSavedEntity
         {
-            get { return EntityManager.INSTANCE.Contains(this); }
+            get { return EntityManager.INSTANCE.Contains(this.Id); }
         }
 
         public PersistedEntity CreateCopy()
