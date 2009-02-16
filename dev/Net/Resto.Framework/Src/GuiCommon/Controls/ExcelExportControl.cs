@@ -367,7 +367,17 @@ namespace Resto.Framework.UI.Common
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
             XlsExportOptions options = new XlsExportOptions { UseNativeFormat = true };
-            link.PrintingSystem.ExportToXls(exportFilePath, options);
+            try
+            {
+                link.PrintingSystem.ExportToXls(exportFilePath, options);
+            }
+            catch
+            {
+                GuiUtil.ShowMessageBox(this,
+                                       "Невозможно выполнить экспорт. Возможно превышено допустимое количество колонок - 256.",
+                                       "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             // .. если Excel установлен
             if (ExcelHelper.ExcelInstalled())
