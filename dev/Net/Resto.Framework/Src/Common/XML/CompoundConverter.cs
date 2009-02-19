@@ -156,7 +156,7 @@ namespace Resto.Framework.Xml
 
         }
 
-        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
+        public virtual void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
             if (isPersistedEntity && !byValue)
             {
