@@ -29,7 +29,7 @@ namespace Resto.Framework.UI.Common
                 return new List<int>();
             
             IList dataSource = (IList)gridView.DataSource;
-            IList pasteData = new List<object>();
+            IList pastedData = new List<object>();
             int fRowIndex = gridView.FocusedRowHandle;
             if (fRowIndex < 0)
                 fRowIndex = 0;
@@ -37,17 +37,19 @@ namespace Resto.Framework.UI.Common
             foreach (Dictionary<string, object> record in clipboardData.DataSource)
             {
                 Type type = instanceType;
-                if(type==null)
-                    type=genericArguments[0];
+                if (type == null)
+                {
+                    type = genericArguments[0];
+                }
                 object data = CreateObject(type, record);
-                pasteData.Add(data);
+                pastedData.Add(data);
                 dataSource.Insert(fRowIndex, data);
                 fRowIndex++;
                 if (PasteRecord != null)
                     PasteRecord(data);
             }
 
-            foreach (object data in pasteData)
+            foreach (object data in pastedData)
             {
                 int ind = dataSource.IndexOf(data);
                 if (ind > -1)

@@ -51,8 +51,6 @@ namespace Resto.Framework.UI.Common
             this.clipboardDataLoader = clipboardDataLoader;
         }
 
-        public Type InstanceType { get; set; }
-
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforeCopyToClipBoard;
         //public event Action<RestoClipboardOperationInfo> BeforeCopyToClipBoard;
@@ -107,7 +105,7 @@ namespace Resto.Framework.UI.Common
                 if (opInfo.Cancel)
                     return;
             }
-            RestoClipboardData data = cilpboardDataFormer.FormClipboardData(operationType,gridView);
+            RestoClipboardData data = cilpboardDataFormer.FormClipboardData(operationType, gridView);
             clipboardHandler.CopyToClipboard(data);
             if (AfterCopyToClipBoard != null)
             {
