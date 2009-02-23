@@ -38,6 +38,7 @@ namespace Resto.Framework.Xml
             converters[typeof(string)] = new StringConverter();
             converters[typeof(Color)] = new RMSColorConverter();
             converters[typeof(DateTime)] = new DateConverter();
+            converters[typeof(TimeSpan)] = new TimeSpanConverter();
             converters[typeof(Guid)] = new GuidConverter();
             converters[typeof(Type)] = new TypeByNameConverter();
             converters[typeof(FieldInfo)] = new FieldByNameConverter();
