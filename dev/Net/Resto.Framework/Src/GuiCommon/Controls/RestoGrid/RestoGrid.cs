@@ -13,6 +13,7 @@ using DevExpress.XtraGrid.Registrator;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using System.Collections;
 
 namespace Resto.Framework.UI.Common
 {
@@ -678,6 +679,38 @@ namespace Resto.Framework.UI.Common
                 }
             }
         }
+
+        /// <summary>
+        /// Возвращает список child элементов по номеру хэндла. 
+        /// </summary>
+        /// <param name="view"></param>
+        /// <param name="rowHandle">номер хэндла</param>
+        /// <param name="childRows">список возвращаемых элементов</param>
+        public static void GetChildRows(GridView view, int rowHandle, IList childRows)
+        {
+            if (view.IsGroupRow(rowHandle))
+            {
+                int childCount = view.GetChildRowCount(rowHandle);
+                for (int i = 0; i < childCount; i++)
+                {
+                    int childHandle = view.GetChildRowHandle(rowHandle, i);
+
+                    if (view.IsGroupRow(childHandle))
+                    {
+                        GetChildRows(view, childHandle, childRows);
+                    }
+                    else
+                    {
+                        object row = view.GetRow(childHandle);
+                        if (!childRows.Contains(row))
+                        {
+                            childRows.Add(row);
+                        }
+                    }
+                }
+            }
+        }
+
         #endregion Implementation
 
         #region Event Handlers
