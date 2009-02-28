@@ -191,6 +191,12 @@ namespace Resto.Framework.UI.Common
             get { return additionalDataSources; }
         }
 
+        /// <summary>
+        /// Признак использования форматирования при экспорте в старом формате.
+        /// </summary>
+        [DefaultValue(false)]
+        public bool UseCurrentFormat { get; set; }
+
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
         {
             if (!String.IsNullOrEmpty(Header))
@@ -366,7 +372,7 @@ namespace Resto.Framework.UI.Common
         {
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
-            XlsExportOptions options = new XlsExportOptions { UseNativeFormat = true };
+            XlsExportOptions options = new XlsExportOptions { UseNativeFormat = !UseCurrentFormat };
             try
             {
                 link.PrintingSystem.ExportToXls(exportFilePath, options);
