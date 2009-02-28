@@ -63,7 +63,7 @@ namespace Resto.Framework.UI.Common
 
             grid.FocusedViewChanged += grid_FocusedViewChanged;
             grid.DataSourceChanged += grid_DataSourceChanged;
-            grid.KeyPress += grid_KeyPress;
+            AllowHandleGridKeyPress = true;
 
             foreach (BaseView v in grid.Views)
             {
@@ -287,6 +287,20 @@ namespace Resto.Framework.UI.Common
             get { return searchFieldNames; }
         }
 
+        public bool AllowHandleGridKeyPress
+        {
+            set
+            {          
+                if(value)
+                {
+                    grid.KeyPress += grid_KeyPress;
+                }
+                else
+                {
+                    grid.KeyPress -= grid_KeyPress;
+                }                
+            }
+        }
         #endregion
 
         #region Public Methods
