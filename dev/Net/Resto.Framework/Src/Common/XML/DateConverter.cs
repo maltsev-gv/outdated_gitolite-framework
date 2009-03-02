@@ -20,14 +20,13 @@ namespace Resto.Framework.Xml
         {
             //отрезаем временную зону
             text = text.Substring(0, text.Length - 6);
-            DateTime dateTime = DateTime.Parse(text, readFormatInfo, DateTimeStyles.AssumeLocal);
-            return dateTime;
+            return DateTime.Parse(text, readFormatInfo, DateTimeStyles.AssumeLocal);
         }
 
         public override string Format(object value)
         {
             DateTime dateTime = (DateTime)value;
-            return dateTime.ToLocalTime().ToString("F", writeFormatInfo);
+            return dateTime.ToString("F", writeFormatInfo);
         }
 
         public override string ObjectToString(object value, int depth)
