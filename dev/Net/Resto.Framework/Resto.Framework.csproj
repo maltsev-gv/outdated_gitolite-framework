@@ -523,6 +523,7 @@
     <Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
     <Compile Include="Src\Pair.cs" />
+    <Compile Include="Src\Triplet.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\licenses.licx" />
