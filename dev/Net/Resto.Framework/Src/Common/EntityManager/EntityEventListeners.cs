@@ -15,7 +15,11 @@ namespace Resto.Framework.Data
         /// <summary>
         /// Тип события "объект удален".
         /// </summary>
-        REMOVED
+        REMOVED,
+        /// <summary>
+        /// Тип события "объект откатили".
+        /// </summary>
+        ROLLEDBACK
     }
 
     /// <summary>
