@@ -139,9 +139,9 @@ namespace Resto.Framework.UI.Common
         #endregion
     }
 
-    public delegate int ComparerDelegate(object x, object y);
+    public delegate int ComparerDelegate<T>(T x, T y);
 
-    public class CompletionDataSorting
+    public class CompletionDataSorting<T>
     {
         private ToStringHandler column;
         private CompletionSortOrder sortOrder;
@@ -149,7 +149,7 @@ namespace Resto.Framework.UI.Common
         //сортировки по типу номенклатуры
         //в 1.2 необходимо поменять на ComparerDelegate<T>
         //а класс CompletionDataSorting на CompletionDataSorting<T>
-        private ComparerDelegate comparer;
+        private ComparerDelegate<T> comparer;
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder)
         {
@@ -158,7 +158,7 @@ namespace Resto.Framework.UI.Common
         }
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
-            ComparerDelegate comparer):this(column,sortOrder)
+            ComparerDelegate<T> comparer):this(column,sortOrder)
         {
             this.Comparer = comparer;
         }
@@ -175,7 +175,7 @@ namespace Resto.Framework.UI.Common
             set { sortOrder = value; }
         }
 
-        public ComparerDelegate Comparer
+        public ComparerDelegate<T> Comparer
         {
             get { return comparer; }
             set { comparer = value; }
@@ -205,37 +205,23 @@ namespace Resto.Framework.UI.Common
 
     public delegate void ValueChanged(object oldValue, object newValue);
 
-    public class RestoCompletionSortingComparer<T>:RestoCompletionSortingComparer,IComparer<T>
+    public class RestoCompletionSortingComparer<T>:IComparer<T>
     {
-        public RestoCompletionSortingComparer(List<CompletionDataSorting> handlers) : base(handlers)
+        protected readonly List<CompletionDataSorting<T>> handlers;
+        protected readonly CaseInsensitiveComparer Comparer = new CaseInsensitiveComparer();
+
+        public RestoCompletionSortingComparer(List<CompletionDataSorting<T>> handlers)
         {
+            this.handlers = handlers;
         }
 
         #region IComparer<T> Members
 
         public int Compare(T x, T y)
         {
-            return Compare((object)x, (object)y);
-        }
-
-        #endregion
-    }
-
-    public class RestoCompletionSortingComparer : IComparer
-    {
-        protected readonly List<CompletionDataSorting> handlers;
-        protected readonly CaseInsensitiveComparer Comparer = new CaseInsensitiveComparer();
-
-        public RestoCompletionSortingComparer(List<CompletionDataSorting> handlers)
-        {
-            this.handlers = handlers;
-        }
-
-        public int Compare(Object x, Object y)
-        {
-            foreach (CompletionDataSorting handler in handlers)
+            foreach (CompletionDataSorting<T> handler in handlers)
             {
-                int result=0;
+                int result = 0;
                 if (handler.Comparer == null)
                     result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
                 else
@@ -257,6 +243,10 @@ namespace Resto.Framework.UI.Common
                 }
             }
             return 0;
+
+            //return Compare((object)x, (object)y);
         }
+
+        #endregion
     }
 }
