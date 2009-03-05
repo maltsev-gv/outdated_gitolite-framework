@@ -145,10 +145,6 @@ namespace Resto.Framework.UI.Common
     {
         private ToStringHandler column;
         private CompletionSortOrder sortOrder;
-        //ƒобавленно дл€ возможности
-        //сортировки по типу номенклатуры
-        //в 1.2 необходимо помен€ть на ComparerDelegate<T>
-        //а класс CompletionDataSorting на CompletionDataSorting<T>
         private ComparerDelegate<T> comparer;
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder)
