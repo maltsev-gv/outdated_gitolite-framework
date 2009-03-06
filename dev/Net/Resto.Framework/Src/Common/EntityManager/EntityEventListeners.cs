@@ -19,7 +19,11 @@ namespace Resto.Framework.Data
         /// <summary>
         /// Тип события "объект откатили".
         /// </summary>
-        ROLLEDBACK
+        ROLLBACK,
+        /// <summary>
+        /// Тип события "объект освобожден".
+        /// </summary>
+        RELEASED
     }
 
     /// <summary>
