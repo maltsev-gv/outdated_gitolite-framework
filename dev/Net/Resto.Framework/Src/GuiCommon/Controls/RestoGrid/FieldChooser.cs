@@ -118,8 +118,7 @@ namespace Resto.Framework.UI.Common
                     }
                 }
             }
-            grid.MouseDown += grid_MouseDown;
-            SortColumns();
+            grid.MouseDown += grid_MouseDown;            
         }
 
         public void UpdateColumns(List<GridColumn> newColumns)
@@ -131,7 +130,6 @@ namespace Resto.Framework.UI.Common
                     new SaveColumnData(column.VisibleIndex, column.Visible);
             }
             columns.AddRange(newColumns);
-            SortColumns();
         }
 
         public void UpdateColumns(List<GridColumn> newColumns, List<GridBand> newBands)
@@ -141,25 +139,6 @@ namespace Resto.Framework.UI.Common
             bands = new List<GridBand>();
             bands.AddRange(newBands);
             UpdateBands();
-        }
-
-        /// <summary>
-        /// Сортирует колонки по VisibleIndex, колонки с отрицательным индексом ставятся в самый конец
-        /// </summary>
-        private void SortColumns()
-        {
-            int[] indexList = columns.Select(c => c.VisibleIndex).ToArray();
-            for( int i = 0; i < indexList.Length; i++)
-            {
-                if(indexList[i] < 0)
-                {
-                    indexList[i] = indexList.Length;
-                }
-            }
-            GridColumn[] sortedColumns = columns.ToArray();
-            Array.Sort(indexList, sortedColumns);
-            columns.Clear();
-            columns.AddRange(sortedColumns);            
         }
 
         /// <summary>
@@ -308,21 +287,15 @@ namespace Resto.Framework.UI.Common
             {
                 item.Checked = false;
                 column.Visible = false;
-                column.VisibleIndex = -1;
             }
             else
             {
                 item.Checked = true;
-                //column.VisibleIndex = savedData[column].VisibleIndex;
-                //if (column.VisibleIndex == -1)
-                //    column.VisibleIndex = cMenu.Items.IndexOf(item);
                 column.Visible = true;
-            }
-            for(int i=0;i<cMenu.Items.Count;i++)
-            {
-                GridColumn curColumn = (GridColumn)cMenu.Items[i].Tag;
-                if(curColumn!=null&&curColumn.Visible)
-                    curColumn.VisibleIndex = i;
+                if (item.Tag != null)
+                {
+                    column.VisibleIndex = ((GridColumn) item.Tag).VisibleIndex;
+                }
             }
 
             UpdateBands();
