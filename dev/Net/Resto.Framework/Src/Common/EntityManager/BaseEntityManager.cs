@@ -393,9 +393,7 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                Type type = typeof(TEntity);
-                if (!entitiesByType.ContainsKey(type)) return null;
-                EntityList<PersistedEntity> list = entitiesByType[type];
+                IList<TEntity> list = GetAll<TEntity>();
                 if (list.Count == 0) return null;
                 if ((raiseExceptionOnIncorrectState) && (list.Count > 1))
                 {
@@ -405,9 +403,7 @@ namespace Resto.Framework.Data
                     LOG.Error(errorStr);
                     throw new RestoException(errorStr);
                 }
-                IEnumerator<PersistedEntity> enumerator = list.GetEnumerator();
-                enumerator.MoveNext();
-                return (TEntity)enumerator.Current;
+                return list[0];
             }
             finally
             {
