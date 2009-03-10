@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+﻿namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     public class Pair : Table
     {
