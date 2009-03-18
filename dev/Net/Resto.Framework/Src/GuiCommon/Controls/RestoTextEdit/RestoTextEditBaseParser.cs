@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
+
 using DevExpress.XtraEditors.Mask;
-using System;
 
 namespace Resto.Framework.UI.Common
 {

@@ -2,13 +2,14 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.Drawing;
+using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraEditors.Registrator;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
-using DevExpress.XtraEditors.Mask;
 
 using Resto.Framework.Common;
 
@@ -23,6 +24,8 @@ namespace Resto.Framework.UI.Common
 
         public event EventHandler PropertiesAssigned;
 
+        private bool isInUpdate = false;
+
         private bool allowNegativNumber = true;
         private bool allowNullForNumber = true;
         private DataType dataType = DataType.Text;
@@ -36,6 +39,8 @@ namespace Resto.Framework.UI.Common
         private bool selectAllOnEnter = true;
 
         private bool clearValueOnProprtiesChange = false;
+
+        private RestoTextEditBaseParser parser = RestoTextEditBaseParser.Parsers[DataType.Text];
 
         public static void RegisterRestoTextEdit()
         {
@@ -78,11 +83,58 @@ namespace Resto.Framework.UI.Common
             RegisterRestoTextEdit();
         }
 
+        private void RefreshParser()
+        {
+            if (parser.DataType != DataType)
+            {
+                parser = RestoTextEditBaseParser.CreateParser(DataType);
+            }
+
+            parser.AllowNegativNumber = AllowNegativNumber;
+            parser.AllowNullForNumber = AllowNullForNumber;
+            parser.MaxDecimalValue = MaxDecimalValue;
+            parser.MinDecimalValue = MinDecimalValue;
+            if (DataType == DataType.Decimal)
+            {
+                MaskProperties maskProps = parser.GetMask();
+                maskProps.EditMask = this.Properties.EditFormat.FormatString;
+                Mask.Assign(maskProps);
+            }
+            else if (DataType != DataType.Text)
+            {
+                Mask.Assign(parser.GetMask());
+            }
+        }
+
         protected override void FireChanged()
         {
             if (Changed != null)
                 Changed(this, EventArgs.Empty);
             base.FireChanged();
+        }
+
+        protected override void RaiseEditValueChanging(ChangingEventArgs e)
+        {
+            ChangingEventArgs args = new ChangingEventArgs(parser.GetValue(e.OldValue), parser.GetValue(e.NewValue));
+            base.RaiseEditValueChanging(args);
+        }
+
+        protected override void OnPropertiesChanged()
+        {
+            if (isInUpdate)
+                return;
+
+            try
+            {
+                isInUpdate = true;
+                RefreshParser();
+            }
+            finally
+            {
+                isInUpdate = false;
+            }
+
+            base.OnPropertiesChanged();
         }
 
         [Description(""), Category("Resto properties")]
@@ -183,6 +235,11 @@ namespace Resto.Framework.UI.Common
                 FireChanged();
             }
         }
+
+        public RestoTextEditBaseParser Parser
+        {
+            get { return parser; }
+        }
     }
 
     public class RestoTextEdit : TextEdit
@@ -192,8 +249,6 @@ namespace Resto.Framework.UI.Common
         private bool shouldSelectAllOnMouseUp = true;
         private bool leaved;
         private bool suppresCheckValue = false;
-
-        private RestoTextEditBaseParser parser = RestoTextEditBaseParser.Parsers[DataType.Text];
 
         static RestoTextEdit()
         {
@@ -249,39 +304,14 @@ namespace Resto.Framework.UI.Common
 
         void Properties_Changed(object sender, EventArgs e)
         {
-            RefreshParser();
-        }
-
-        private void RefreshParser()
-        {
-            if (parser.DataType != Properties.DataType)
-            {
-                parser = RestoTextEditBaseParser.CreateParser(Properties.DataType);
-            }
-
-            parser.AllowNegativNumber = Properties.AllowNegativNumber;
-            parser.AllowNullForNumber = Properties.AllowNullForNumber;
-            parser.MaxDecimalValue = Properties.MaxDecimalValue;
-            parser.MinDecimalValue = Properties.MinDecimalValue;
-            if (Properties.DataType == DataType.Decimal)
-            {
-                MaskProperties maskProps = parser.GetMask();
-                maskProps.EditMask = this.Properties.EditFormat.FormatString;
-                Properties.Mask.Assign(maskProps);
-            }
-            else if (Properties.DataType != DataType.Text)
-            {
-                Properties.Mask.Assign(parser.GetMask());
-            }
-            base.Text = parser.ShowValue(EditValue);
+            base.Text = Properties.Parser.ShowValue(EditValue);
         }
 
         #region RestoTextEdit Event Handlers
 
-
         private void RestoTextEdit_KeyDown(object sender, KeyEventArgs e)
         {
-            parser.KeyDown(e);
+            Properties.Parser.KeyDown(e);
         }
 
         private void RestoTextEdit_KeyPress(object sender, KeyPressEventArgs e)
@@ -292,7 +322,7 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            parser.KeyPressed(e);
+            Properties.Parser.KeyPressed(e);
         }
 
         private void RestoTextEdit_Enter(object sender, EventArgs e)
@@ -314,7 +344,7 @@ namespace Resto.Framework.UI.Common
 
             shouldSelectAllOnMouseUp = true;
 
-            if (!parser.ValueIsValid(base.EditValue))
+            if (!Properties.Parser.ValueIsValid(base.EditValue))
             {
                 GuiUtil.ShowMessageBox(this, Properties.ErrorMessage, Properties.ErrorCaption, new[] { DialogResult.OK }, null, 0, 0);
                 Focus();
@@ -343,14 +373,14 @@ namespace Resto.Framework.UI.Common
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public object MyEditValue
         {
-            get { return parser.GetValue(base.EditValue); }
-            set { base.EditValue = parser.GetValue(value); }
+            get { return Properties.Parser.GetValue(base.EditValue); }
+            set { base.EditValue = Properties.Parser.GetValue(value); }
         }
 
         public override object EditValue
         {
-            get { return parser.GetValue(base.EditValue); }
-            set { base.EditValue = parser.GetValue(value); }
+            get { return Properties.Parser.GetValue(base.EditValue); }
+            set { base.EditValue = Properties.Parser.GetValue(value); }
         }
 
 
@@ -412,7 +442,7 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnEditValueChanging(ChangingEventArgs e)
         {
-            if (suppresCheckValue || parser.ValueIsValid(e.NewValue))
+            if (suppresCheckValue || Properties.Parser.ValueIsValid(e.NewValue))
             {
                 base.OnEditValueChanging(e);
             }
@@ -426,27 +456,27 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnTextChanged(EventArgs e)
         {
-            base.EditValue = parser.GetValue(base.EditValue);
+            base.EditValue = Properties.Parser.GetValue(base.EditValue);
             base.OnTextChanged(e);
         }
 
         public override string Text
         {
-            get { return parser.ShowValue(base.EditValue); }
+            get { return Properties.Parser.ShowValue(base.EditValue); }
             set
             {
                 base.Text = value;
-                if (!parser.ValueIsValid(value))
+                if (!Properties.Parser.ValueIsValid(value))
                 {
                     base.EditValue = null;
-                    base.Text = parser.ShowValue(base.EditValue);
+                    base.Text = Properties.Parser.ShowValue(base.EditValue);
                 }
             }
         }
 
         public int DecimalDigits
         {
-            get { return parser.DecimalDigits; }
+            get { return Properties.Parser.DecimalDigits; }
         }
 
         public static char DecimalSeparator

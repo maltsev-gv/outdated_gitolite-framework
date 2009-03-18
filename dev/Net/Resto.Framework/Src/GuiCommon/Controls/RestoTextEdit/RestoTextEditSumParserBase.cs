@@ -1,5 +1,5 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
+
 using DevExpress.XtraEditors.Mask;
 
 namespace Resto.Framework.UI.Common
@@ -26,7 +26,17 @@ namespace Resto.Framework.UI.Common
             {
                 decimal result;
                 if (decimal.TryParse((string)value, out result))
+                {
                     return result;
+                }
+                // В связи с глючными особенностями DevExpress'а (например, он в событии EditValueChanging
+                // значения передает в текстовом представлении, созданным в инвариантной культуре)
+                // пробуем распарсить значение, используя настройки инвариантной культуры.
+                else if (decimal.TryParse(
+                    (string)value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out result))
+                {
+                    return result;
+                }
             }
             return null;
         }
