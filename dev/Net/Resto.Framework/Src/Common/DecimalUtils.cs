@@ -2,14 +2,14 @@
 
 namespace Resto.Framework.Common
 {
-    public class DecimalUtils
+    public static class DecimalUtils
     {
         /// <summary>
         /// Округлить денежную сумму до второго знака после запятой.
         /// </summary>
         /// <param name="sum">Сумма</param>
         /// <returns>Округленная сумма</returns>
-        public static decimal MoneyRound(decimal sum)
+        public static decimal MoneyRound(this decimal sum)
         {
             return Math.Round(sum, 2, MidpointRounding.AwayFromZero);
         }
@@ -42,6 +42,29 @@ namespace Resto.Framework.Common
             }
             result[sums.Length - 1] = Math.Round(expectedSum - previousFixedPartialSum, 2);
             return result;
+        }
+
+        /// <summary>
+        /// Вычисление процента <paramref name="percent"/> от суммы <paramref name="sum"/>
+        /// </summary>
+        /// 
+        /// <param name="sum">
+        /// Сумма, процент которой вычисляется
+        /// </param>
+        /// <param name="percent">
+        /// Процент, который вычисляется от суммы
+        /// </param>
+        /// 
+        /// <returns>
+        /// Возвращает процент от суммы
+        /// </returns>
+        /// 
+        /// <remarks>
+        /// Получившаяся сумма не округляется!
+        /// </remarks>
+        public static decimal GetPercentOfSum(this decimal sum, decimal percent)
+        {
+            return sum * percent / 100.0m;
         }
     }
 }
