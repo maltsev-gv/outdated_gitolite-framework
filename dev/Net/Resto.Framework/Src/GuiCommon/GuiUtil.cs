@@ -306,6 +306,12 @@ namespace Resto.Framework.Common
             int b = Math.Min(255, (int)(color.B / factor));
             return Color.FromArgb(a, r, g, b);
         }
+
+        public static void SetTextBackColor(Control control, bool errorCondition)
+        {
+            control.BackColor = errorCondition ? GuiUtil.ErrorBackColor : Color.White;
+        }
+
         #endregion
 
         public static bool CheckForClose(UserControl control)
