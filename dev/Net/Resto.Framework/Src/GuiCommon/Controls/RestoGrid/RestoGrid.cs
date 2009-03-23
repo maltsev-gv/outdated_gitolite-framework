@@ -52,7 +52,7 @@ namespace Resto.Framework.UI.Common
         private readonly CustomDrawEventHandler drawEmptyGrid;
         protected readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
-        private List<GridColumn> changableColumns = null;
+        private List<GridColumn> unChangableColumns = null;
         private RestoGridClipboard clipboard = null;
 
 
@@ -149,14 +149,15 @@ namespace Resto.Framework.UI.Common
 
         }
 
-
-
+        /// <summary>
+        /// —писок колонок которые не управл€ютс€ через FieldChooser
+        /// </summary>
         [DefaultValue(null)]
         [Category("Resto properties")]
-        public List<GridColumn> ChangableColumns
+        public List<GridColumn> UnChangableColumns
         {
-            get { return changableColumns; }
-            set { changableColumns = value; }
+            get { return unChangableColumns; }
+            set { unChangableColumns = value; }
         }
 
         [DefaultValue(null)]
@@ -295,7 +296,7 @@ namespace Resto.Framework.UI.Common
                 {
                     chooser = new FieldChooser(
                         this,
-                        changableColumns,
+                        unChangableColumns,
                         visibleOnly,
                         (BaseLayoutSaveHelper)null);
 
@@ -382,7 +383,7 @@ namespace Resto.Framework.UI.Common
                     {
                         chooser = new FieldChooser(
                             this,
-                            changableColumns,
+                            unChangableColumns,
                             visibleOnly,
                             (BaseLayoutSaveHelper)null);
 
@@ -598,7 +599,7 @@ namespace Resto.Framework.UI.Common
             {
                 chooser = new FieldChooser(
                     this,
-                    changableColumns,
+                    unChangableColumns,
                     visibleOnly,
                     (BaseLayoutSaveHelper)null);
             }

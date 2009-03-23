@@ -41,13 +41,13 @@ namespace Resto.Framework.UI.Common
             InitializeComponent();
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, DefaultLayoutCallback callback)
-            : this(grid, changableColumns, visibleOnly, callback, true)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback callback)
+            : this(grid, unChangableColumns, visibleOnly, callback, true)
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, DefaultLayoutCallback callback)
-            : this(grid, changableColumns, true, callback, true)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, DefaultLayoutCallback callback)
+            : this(grid, unChangableColumns, true, callback, true)
         {
         }
 
@@ -56,25 +56,24 @@ namespace Resto.Framework.UI.Common
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore)
-            : this(grid, changableColumns, visibleOnly)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore)
+            : this(grid, unChangableColumns, visibleOnly)
         {
             //lsh = new LayoutSaveHelper(grid, layoutcallback, restore);
             lsh = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(grid, layoutcallback, restore);
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly, BaseLayoutSaveHelper saveHelper)
-            : this(grid, changableColumns, visibleOnly)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, BaseLayoutSaveHelper saveHelper)
+            : this(grid, unChangableColumns, visibleOnly)
         {
             lsh = saveHelper;
         }
 
 
-        public FieldChooser(GridControl grid, List<GridColumn> changableColumns, bool visibleOnly)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly)
             : this()
         {
             savedGrid = grid;
-            columns = changableColumns;
             foreach (object o in grid.ViewCollection)
             {
                 if (o is GridView)
@@ -82,8 +81,12 @@ namespace Resto.Framework.UI.Common
                     foreach (object column in (o as GridView).Columns)
                     {
                         GridColumn clmn = (GridColumn)column;
-                        savedData[clmn] =
-                            new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
+                        if (unChangableColumns == null ||
+                            !unChangableColumns.Contains(clmn))
+                        {
+                            savedData[clmn] =
+                                new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
+                        }
                     }
                 }
             }
@@ -99,25 +102,24 @@ namespace Resto.Framework.UI.Common
             defaultsMenuItem.Click += defaultsMenuItem_Click;
             bestFitMenuItem = new ToolStripMenuItem("ќптимальна€ ширина", null);
             bestFitMenuItem.Click += bestFitMenuItem_Click;
-            if (changableColumns == null)
+            
+            columns = new List<GridColumn>();
+            if (!visibleOnly)
             {
-                columns = new List<GridColumn>();
-                if (!visibleOnly)
+                columns.AddRange(savedData.Keys);
+            }
+            else
+            {                                        
+                foreach (GridColumn key in savedData.Keys)
                 {
-                    columns.AddRange(savedData.Keys);
-                }
-                else
-                {                                        
-                    foreach (GridColumn key in savedData.Keys)
+                    /// добавл€ютс€ видимые колонки
+                    if (key.Visible)
                     {
-                        /// добавл€ютс€ видимые колонки
-                        if (key.Visible)
-                        {
-                            columns.Add(key);
-                        }                        
-                    }
+                        columns.Add(key);
+                    }                        
                 }
             }
+            
             grid.MouseDown += grid_MouseDown;            
         }
 
