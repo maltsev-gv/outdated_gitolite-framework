@@ -174,6 +174,20 @@ namespace Resto.Framework.Common
         /// <returns></returns>
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string message, string caption, string confirmButtonCaption)
         {
+            return ShowConfirmationDialog(owner, message, caption, confirmButtonCaption, DialogResult.Cancel);
+        }
+
+        /// <summary>
+        /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения можно менять.
+        /// </summary>
+        /// <param name="owner"></param>
+        /// <param name="message"></param>
+        /// <param name="caption"></param>
+        /// <param name="confirmButtonCaption"></param>
+        /// <param name="cancelResult"></param>
+        /// <returns></returns>
+        public static DialogResult ShowConfirmationDialog(IWin32Window owner, string message, string caption, string confirmButtonCaption, DialogResult cancelResult)
+        {
             XtraMessageBoxForm form = new XtraMessageBoxForm();
             form.KeyDown +=
                 delegate(object sender, KeyEventArgs e)
@@ -195,7 +209,7 @@ namespace Resto.Framework.Common
             };
             return
                 form.ShowMessageBoxDialog(
-                    new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.Cancel }, SystemIcons.Question, 1));
+                    new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, cancelResult }, SystemIcons.Question, 1));
         }
 
         /// <summary>
