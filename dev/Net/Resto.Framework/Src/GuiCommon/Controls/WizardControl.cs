@@ -240,8 +240,11 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                GuiUtil.ShowMessageBox(this, validationResult, this.Text, 
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!string.IsNullOrEmpty(validationResult))
+                {
+                    GuiUtil.ShowMessageBox(this, validationResult, this.Text,
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
