@@ -27,6 +27,7 @@ namespace Resto.Framework.UI.Common
             group = new GroupControl();
             group.Dock = DockStyle.Fill;
             group.AppearanceCaption.Font = CAPTION_FONT;
+            group.AppearanceCaption.TextOptions.Trimming = Trimming.EllipsisWord;
             group.ShowCaption = true;
             Controls.Add(group);
 
