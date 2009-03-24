@@ -52,30 +52,30 @@ namespace Resto.Framework.UI.Common
         private readonly CustomDrawEventHandler drawEmptyGrid;
         protected readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
-        private List<GridColumn> unChangableColumns = null;
-        private RestoGridClipboard clipboard = null;
+        private List<GridColumn> unChangableColumns;
+        private RestoGridClipboard clipboard;
 
-
-        private FieldChooser chooser = null;
+        private FieldChooser chooser;
+        private Font emptyGridLabelFont = EMPTY_GRID_FONT;
 
         private bool columnsRemovingAvailable = true;
         protected ToolStripItemCollection contextMenuItems;
         private string emptyGridLabel = "Список пуст";
 
-        private bool isCompletionClicked = false;
-        private DefaultLayoutCallback layoutCallBack = null;
-        private BaseLayoutSaveHelper layoutHelper = null;
+        private bool isCompletionClicked;
+        private DefaultLayoutCallback layoutCallBack;
+        private BaseLayoutSaveHelper layoutHelper;
         private bool restoreLayout = true;
         private bool saveLayout = true;
-        private bool showAddMenuItem = false;
-        private bool showContextMenu = false;
-        private bool showDeleteMenuItem = false;
-        private bool showEditMenuItem = false;
-        private MultiColumnSortHelper sortHelper = null;
-        private bool useFieldChooser = false;
-        private bool useMultyColumnSortHelper = false;
+        private bool showAddMenuItem;
+        private bool showContextMenu;
+        private bool showDeleteMenuItem;
+        private bool showEditMenuItem;
+        private MultiColumnSortHelper sortHelper;
+        private bool useFieldChooser;
+        private bool useMultyColumnSortHelper;
         private bool visibleOnly = true;
-        private bool showClipboardMenu = false;
+        private bool showClipboardMenu;
 
         #endregion Data Members
 
@@ -96,8 +96,7 @@ namespace Resto.Framework.UI.Common
             CompletionClicked = ActiveEditor_MouseDown;
             CompletionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
-            this.FocusedViewChanged += new ViewFocusEventHandler(RestoGrid_FocusedViewChanged);
-            //clipboard = new RestoGridClipboard();            
+            FocusedViewChanged += new ViewFocusEventHandler(RestoGrid_FocusedViewChanged);                       
         }
 
 
@@ -235,6 +234,13 @@ namespace Resto.Framework.UI.Common
         {
             get { return contextMenuItems; }
         }
+
+        [Description("Шрифт надписи в гриде, когда грид пустой."), Category("Resto properties")]
+        public Font EmptyGridLabelFont
+        {
+            get { return emptyGridLabelFont; }
+            set { emptyGridLabelFont = value; }
+        }
         #endregion Properties
 
         #region Events
@@ -264,9 +270,9 @@ namespace Resto.Framework.UI.Common
         {
             base.CreateMainView();
             if (clipboard == null)
-                clipboard = new RestoGridClipboard((GridView)this.MainView);
+                clipboard = new RestoGridClipboard((GridView)MainView);
             else
-                clipboard.GridView = (GridView)this.MainView;
+                clipboard.GridView = (GridView)MainView;
             //clipboard.GridView = (GridView)this.MainView;
         }
 
@@ -722,13 +728,13 @@ namespace Resto.Framework.UI.Common
 
             SizeF size = e.Graphics.MeasureString(
                 emptyGridLabel,
-                EMPTY_GRID_FONT);
+                emptyGridLabelFont);
 
             int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
 
             e.Graphics.DrawString(
                 emptyGridLabel,
-                EMPTY_GRID_FONT,
+                emptyGridLabelFont,
                 Brushes.Gray,
                 x,
                 80);
@@ -737,8 +743,10 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
-            if (this.MainView != null && clipboard != null)
-                clipboard.GridView = (GridView)this.MainView;
+            if (MainView != null && clipboard != null)
+            {
+                clipboard.GridView = (GridView) MainView;
+            }
         }
 
         private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
@@ -748,17 +756,17 @@ namespace Resto.Framework.UI.Common
             bool allowPaste = false;
             bool allowCut = false;
 
-            if (this.MainView is RestoGridView)
+            if (MainView is RestoGridView)
             {
-                allowCopy = (this.MainView as RestoGridView).AllowCopy;
-                allowPaste = (this.MainView as RestoGridView).AllowPaste;
-                allowCut = (this.MainView as RestoGridView).AllowCut;
+                allowCopy = (MainView as RestoGridView).AllowCopy;
+                allowPaste = (MainView as RestoGridView).AllowPaste;
+                allowCut = (MainView as RestoGridView).AllowCut;
             }
-            else if (this.MainView is RestoBandedGridView)
+            else if (MainView is RestoBandedGridView)
             {
-                allowCopy = (this.MainView as RestoBandedGridView).AllowCopy;
-                allowPaste = (this.MainView as RestoBandedGridView).AllowPaste;
-                allowCut = (this.MainView as RestoBandedGridView).AllowCut;
+                allowCopy = (MainView as RestoBandedGridView).AllowCopy;
+                allowPaste = (MainView as RestoBandedGridView).AllowPaste;
+                allowCut = (MainView as RestoBandedGridView).AllowCut;
             }
 
 
@@ -769,7 +777,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (view.GetFocusedRowCellValue(view.FocusedColumn) != null)
                 {
-                    if (clipboard == null || this.MainView == null)
+                    if (clipboard == null || MainView == null)
                         return;
                     //else if (clipboard == null && this.MainView != null)
                     //    clipboard = new RestoGridClipboardContainer((GridView)this.MainView);
@@ -781,15 +789,15 @@ namespace Resto.Framework.UI.Common
             else if (((e.Shift && e.KeyCode == Keys.Insert) ||
                 (e.Control && e.KeyCode == Keys.V)) && showClipboardMenu && allowPaste)
             {
-                if (clipboard == null || this.MainView == null)
+                if (clipboard == null || MainView == null)
                     return;
-                (MainView as GridView).HideEditor();
+                MainView.HideEditor();
                 clipboard.PasteFromClipBoard();
                 e.Handled = true;
             }
             else if (e.Control && e.KeyCode == Keys.X && showClipboardMenu && allowCut)
             {
-                if (clipboard == null || this.MainView == null)
+                if (clipboard == null || MainView == null)
                     return;
                 clipboard.CutToClipBoard();
                 e.Handled = true;
@@ -948,7 +956,7 @@ namespace Resto.Framework.UI.Common
         private void view_MouseDown(object sender, MouseEventArgs e)
         {
             GridView view = MainView as GridView;
-            if (e.Button == System.Windows.Forms.MouseButtons.Right && showContextMenu && view != null
+            if (e.Button == MouseButtons.Right && showContextMenu && view != null
                 && (showDeleteMenuItem || showEditMenuItem || ShowClipboardMenu
                     || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
             {
@@ -971,24 +979,24 @@ namespace Resto.Framework.UI.Common
 
                 #region Copy / Paste / Cut
 
-                if (ShowClipboardMenu && Clipboard != null && (this.MainView is RestoGridView ||
-                                                               this.MainView is RestoBandedGridView))
+                if (ShowClipboardMenu && Clipboard != null && (MainView is RestoGridView ||
+                                                               MainView is RestoBandedGridView))
                 {
                     bool isShowCopy = true;
                     bool isShowPaste = true;
                     bool isShowCut = true;
 
-                    if (this.MainView is RestoGridView)
+                    if (MainView is RestoGridView)
                     {
-                        isShowCopy = (this.MainView as RestoGridView).AllowCopy;
-                        isShowPaste = (this.MainView as RestoGridView).AllowPaste;
-                        isShowCut = (this.MainView as RestoGridView).AllowCut;
+                        isShowCopy = (MainView as RestoGridView).AllowCopy;
+                        isShowPaste = (MainView as RestoGridView).AllowPaste;
+                        isShowCut = (MainView as RestoGridView).AllowCut;
                     }
-                    else if (this.MainView is RestoBandedGridView)
+                    else if (MainView is RestoBandedGridView)
                     {
-                        isShowCopy = (this.MainView as RestoBandedGridView).AllowCopy;
-                        isShowPaste = (this.MainView as RestoBandedGridView).AllowPaste;
-                        isShowCut = (this.MainView as RestoBandedGridView).AllowCut;
+                        isShowCopy = (MainView as RestoBandedGridView).AllowCopy;
+                        isShowPaste = (MainView as RestoBandedGridView).AllowPaste;
+                        isShowCut = (MainView as RestoBandedGridView).AllowCut;
                     }
 
                     if (isShowCopy)
@@ -1191,7 +1199,7 @@ namespace Resto.Framework.UI.Common
     public class GoToNextCellArgs : EventArgs
     {
         public GridColumn Column;
-        public bool Handled = false;
+        public bool Handled;
         public int RowHandle;
         public bool Stop;
 
