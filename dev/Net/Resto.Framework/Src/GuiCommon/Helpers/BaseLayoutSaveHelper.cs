@@ -12,6 +12,18 @@ namespace Resto.Framework.UI.Common
 {
     public delegate void DefaultLayoutCallback();
 
+    public interface IBaseLayout
+    {
+        /// <summary>
+        /// Гарантирует создание уникального имени layout файла,
+        /// используется в тех случаях, когда несколько контролов имеют Parent-а с одним и тем же именем.
+        /// </summary>
+        string UniqueLayoutName
+        {
+            get; set;
+        }
+    }
+
     public abstract class BaseLayoutSaveHelper
     {
         protected TreeList treeList;
@@ -26,23 +38,23 @@ namespace Resto.Framework.UI.Common
             get { return logWrapper.Log; }
         }
         #region Constructors
-        public BaseLayoutSaveHelper(Control control)
-            : this(control, null)
+        public BaseLayoutSaveHelper(Control control, string uniqueLayoutName)
+            : this(control, null, uniqueLayoutName)
         {
         }
 
-        public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback)
-            : this(control, layoutCallback, true)
+        public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, string uniqueLayoutName)
+            : this(control, layoutCallback, true, uniqueLayoutName)
         {
         }
 
-        public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore)
+        public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
             BeforeInitInternal();
             if (control is GridControl)
-                Initialize(control as GridControl, layoutCallback, restore);
+                Initialize(control as GridControl, layoutCallback, restore, uniqueLayoutName);
             else if (control is TreeList)
-                Initialize(control as TreeList, layoutCallback, restore);
+                Initialize(control as TreeList, layoutCallback, restore, uniqueLayoutName);
             else
                 throw new RestoException("LayoutSaveHelper doesn't support type " + control.GetType());
         }
@@ -57,13 +69,13 @@ namespace Resto.Framework.UI.Common
         {            
         }
 
-        private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore)
+        private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
             treeList = treeListParam;
             treeList.ColumnWidthChanged += ChangeStateHandler;
             treeList.ColumnChanged += ChangeStateHandler;
             treeList.EndSorting += ChangeStateHandler;
-            savePath = SaveDir + treeList.Parent.Name + '$' + treeList.Name + ".xml";
+            savePath = SaveDir + uniqueLayoutName + '$' + treeList.Name + ".xml";
             if (restore)
             {
                 try
@@ -78,12 +90,12 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void Initialize(GridControl gridControlParam, DefaultLayoutCallback layoutCallback, bool restore)
+        private void Initialize(GridControl gridControlParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
             gridControl = gridControlParam;
             if (!(gridControl.MainView is GridView))
                 throw new RestoException("LayoutSaveHelper cannot be used with non GridView views.");
-            savePath = SaveDir + (gridControl.Parent != null ? gridControl.Parent.Name : "") + '$' + gridControl.Name + '$';
+            savePath = SaveDir + uniqueLayoutName + '$' + gridControl.Name + '$';
             foreach (BaseView baseView in gridControl.ViewCollection)
             {
                 GridView gridView;

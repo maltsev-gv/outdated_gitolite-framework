@@ -41,26 +41,26 @@ namespace Resto.Framework.UI.Common
             InitializeComponent();
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback callback)
-            : this(grid, unChangableColumns, visibleOnly, callback, true)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback callback, string uniqueLayoutName)
+            : this(grid, unChangableColumns, visibleOnly, callback, true, uniqueLayoutName)
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, DefaultLayoutCallback callback)
-            : this(grid, unChangableColumns, true, callback, true)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, DefaultLayoutCallback callback, string uniqueLayoutName)
+            : this(grid, unChangableColumns, true, callback, true, uniqueLayoutName)
         {
         }
 
-        public FieldChooser(GridControl grid, bool restore)
-            : this(grid, null, false, null, restore)
+        public FieldChooser(GridControl grid, bool restore, string uniqueLayoutName)
+            : this(grid, null, false, null, restore, uniqueLayoutName)
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore)
+        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore,
+                            string uniqueLayoutName)
             : this(grid, unChangableColumns, visibleOnly)
         {
-            //lsh = new LayoutSaveHelper(grid, layoutcallback, restore);
-            lsh = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(grid, layoutcallback, restore);
+            lsh = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(grid, layoutcallback, restore, uniqueLayoutName);
         }
 
         public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, BaseLayoutSaveHelper saveHelper)

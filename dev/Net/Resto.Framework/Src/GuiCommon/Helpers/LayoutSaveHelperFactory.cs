@@ -10,13 +10,15 @@ namespace Resto.Framework.UI.Common
 
         public abstract BaseLayoutSaveHelper CreateInstance(
             Control control, 
-            DefaultLayoutCallback layoutCallback
+            DefaultLayoutCallback layoutCallback,
+            string uniqueLayoutName
         );
 
         public abstract BaseLayoutSaveHelper CreateInstance(
             Control control,
             DefaultLayoutCallback layoutCallback,
-            bool restore
+            bool restore,
+            string uniqueLayoutName
         );
 
     }

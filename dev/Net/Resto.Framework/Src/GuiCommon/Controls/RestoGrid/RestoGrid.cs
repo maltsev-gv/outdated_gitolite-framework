@@ -352,12 +352,21 @@ namespace Resto.Framework.UI.Common
             view.GroupPanelText = text + view.GroupPanelText;
         }
 
-        public void CreateFieldChooser()
+        public void CreateFieldChooser(Control control)
+        {
+            string layoutName = string.Empty;
+            if(control != null)
+            {
+                layoutName = control.Parent != null ? control.Parent.Name : string.Empty;
+            }
+            CreateFieldChooser(layoutName);
+        }
+
+        public void CreateFieldChooser(string uniqueLayoutName)
         {
             if (useFieldChooser)
             {
-                //chooser = new FieldChooser(this, changableColumns, visibleOnly, layoutHelper);
-                chooser = new FieldChooser(this, null, true, delegate { });
+                chooser = new FieldChooser(this, null, true, delegate { }, uniqueLayoutName);
                 chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
@@ -383,7 +392,8 @@ namespace Resto.Framework.UI.Common
                     layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                         this,
                         layoutCallBack,
-                        restoreLayout);
+                        restoreLayout,
+                        Parent != null ? Parent.Name : string.Empty);
                     
                     if (useFieldChooser)
                     {

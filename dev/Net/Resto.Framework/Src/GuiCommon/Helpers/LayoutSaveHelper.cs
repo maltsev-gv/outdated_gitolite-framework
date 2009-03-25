@@ -19,16 +19,16 @@ namespace Resto.Framework.UI.Common
             return Factory.CreateInstance(control);
         }
 
-        public static BaseLayoutSaveHelper  CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback)
+        public static BaseLayoutSaveHelper CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, string uniqueLayoutName)
         {
             CheckFactory();
-            return Factory.CreateInstance(control, layoutCallback);
+            return Factory.CreateInstance(control, layoutCallback, uniqueLayoutName);
         }
 
-        public static BaseLayoutSaveHelper  CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore)
+        public static BaseLayoutSaveHelper CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
             CheckFactory();
-            return Factory.CreateInstance(control, layoutCallback, restore);
+            return Factory.CreateInstance(control, layoutCallback, restore, uniqueLayoutName);
         }
 
     }
