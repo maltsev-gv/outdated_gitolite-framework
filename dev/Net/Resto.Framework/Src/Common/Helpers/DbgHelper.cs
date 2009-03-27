@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
-using System.Reflection;
 
 namespace Resto.Framework.Common
 {
@@ -14,7 +13,7 @@ namespace Resto.Framework.Common
         private const string DEBUGGER_SCRIPT_NAME = "adplus.vbs";
         private const string DUMPS_DIR_NAME = "Dumps";
 
-        private const string CMD_TEMPATE = "{0} -crash -p {1} -quiet -o {2}";
+        private const string CMD_TEMPATE = "\"{0}\" -crash -p {1} -quiet -o \"{2}\"";
 
         /// <summary>
         /// Если в папке с приложением присутствует папка с дебаггером ("DBG") -
@@ -23,7 +22,7 @@ namespace Resto.Framework.Common
         /// </summary>
         public static void AttachDebuggerIfPresent()
         {
-            string currentDir = Path.GetDirectoryName(Assembly.GetCallingAssembly().Location);
+            string currentDir = AppDomain.CurrentDomain.BaseDirectory;
             string dbgScriptPath = Path.Combine(
                 Path.Combine(currentDir, DBG_DIR_NAME), 
                 DEBUGGER_SCRIPT_NAME);
@@ -32,7 +31,9 @@ namespace Resto.Framework.Common
                 return;
             }
 
-            string dumpsDirPath = Path.Combine(currentDir, DUMPS_DIR_NAME);
+            string dumpsDirPath = Path.Combine(
+                currentDir.Contains(" ") ? "c:\\" : currentDir, 
+                DUMPS_DIR_NAME);
             if (!Directory.Exists(dumpsDirPath))
             {
                 Directory.CreateDirectory(dumpsDirPath);
