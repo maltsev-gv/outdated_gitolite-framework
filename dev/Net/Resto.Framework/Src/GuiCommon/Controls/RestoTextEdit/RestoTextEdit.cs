@@ -460,6 +460,37 @@ namespace Resto.Framework.UI.Common
             base.OnTextChanged(e);
         }
 
+        /// <summary>
+        /// Производит валидацию значения редактора.
+        /// </summary>
+        /// <param name="force"><code>true</code> для проведения принудительной валидации, иначе - <code>false</code></param>
+        /// <returns><code>true</code> в случае успешной валидации, иначе - <code>false</code>.</returns>
+        /// <remarks>
+        /// Если <paramref name="force"/> равен <code>false</code>, метод ведет себя так же как <see cref="RestoTextEdit.DoValidate()"/>
+        ///  - валидация производится, если значение контрола изменялось после последней валидации (<see cref="RestoTextEdit.IsModified"/>
+        /// равен <code>true</code>).
+        /// Если <paramref name="force"/> равен <code>true</code>, метод производит валидацию (вызов соответсвующих событий)
+        /// в любом случае.
+        /// </remarks>
+        public bool DoValidate(bool force)
+        {
+            if (IsModified)
+            {
+                return DoValidate();
+            }
+            else if (!force)
+                return true;
+
+            CancelEventArgs e = new CancelEventArgs();
+            OnValidating(e);
+            if (e.Cancel)
+            {
+                return false;
+            }
+            OnValidated(EventArgs.Empty);
+            return true;
+        }
+
         public override string Text
         {
             get { return Properties.Parser.ShowValue(base.EditValue); }
