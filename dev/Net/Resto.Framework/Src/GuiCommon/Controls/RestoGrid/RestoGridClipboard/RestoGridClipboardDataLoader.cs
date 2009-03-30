@@ -36,6 +36,10 @@ namespace Resto.Framework.UI.Common
 
             foreach (Dictionary<string, object> record in clipboardData.DataSource)
             {
+                if(record.Count == 0)
+                {
+                    continue;
+                }
                 Type type = instanceType;
                 if (type == null)
                 {

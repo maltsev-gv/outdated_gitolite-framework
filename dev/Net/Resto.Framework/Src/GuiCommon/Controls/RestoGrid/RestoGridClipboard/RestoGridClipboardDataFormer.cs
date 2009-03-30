@@ -6,6 +6,7 @@ using System.Reflection;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Linq;
 using Resto.Framework.Common;
+using DevExpress.Data;
 
 namespace Resto.Framework.UI.Common
 {
@@ -13,27 +14,33 @@ namespace Resto.Framework.UI.Common
     {
         private GridView gridView = null;
 
-        private List<Dictionary<string, object>> FormClipboardData(IList data,
+        protected virtual List<Dictionary<string, object>> FormClipboardData(IList data,
             List<RestoClipBoardGridColumn> columns)
         {
             List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
             foreach (object obj in data)
             {
                 if (IsEmptyRow(obj))
+                {
                     continue;
-                Dictionary<string,object> element=new Dictionary<string,object>();
+                }
+                Dictionary<string, object> element = new Dictionary<string, object>();
                 foreach (RestoClipBoardGridColumn column in columns)
                 {
-                    if (column.AllowCopy && column.Column.FieldName != "" && 
-                        column.BoundedDataId != null)
+                    if (column.AllowCopy && column.Column.FieldName != "" &&
+                        column.BoundedDataId != null && column.Column.UnboundType == UnboundColumnType.Bound)
                     {
                         object fieldValue = FillElementField(obj, column.Column.FieldName);
                         if (fieldValue != null)
+                        {
                             element[column.BoundedDataId] = fieldValue;
+                        }
                     }
                 }
-                if(element.Count>0)
+                if (element.Count > 0)
+                {
                     result.Add(element);
+                }
             }
             return result;
         }
@@ -46,7 +53,9 @@ namespace Resto.Framework.UI.Common
             foreach(PropertyInfo prop in props)
             {
                 if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase))
+                {
                     return (prop.GetValue(dataRow, null) == null);
+                }
             }
             return false;
         }
@@ -100,7 +109,9 @@ namespace Resto.Framework.UI.Common
                 }
             }
             if (operationType == RestoClipboardOperationType.Cut)
+            {
                 RemoveRowsFromDataSource(selectedSource);
+            }
             result.DataSource = FormClipboardData(selectedSource, columns);
             return result;
         }

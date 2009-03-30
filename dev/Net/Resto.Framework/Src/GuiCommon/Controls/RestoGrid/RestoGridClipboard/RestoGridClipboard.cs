@@ -22,6 +22,10 @@ namespace Resto.Framework.UI.Common
             new List<Dictionary<string, object>>();
 
         private GridView gridView = null;
+        private IRestoClipboard clipboardHandler;
+        private IRestoClipboardDataFormer cilpboardDataFormer;
+        private IRestoClipboardDataLoader clipboardDataLoader;
+
 
         public GridView GridView
         {
@@ -29,26 +33,23 @@ namespace Resto.Framework.UI.Common
             set { gridView = value; }
         }
 
-        private IRestoClipboard clipboardHandler;
 
-        public void setClipboardHandler(IRestoClipboard clipboardHandler)
+        public IRestoClipboard ClipboardHandler
         {
-            this.clipboardHandler = clipboardHandler;
+            get { return clipboardHandler; }
+            set { clipboardHandler = value; }
         }
 
-        private IRestoClipboardDataFormer cilpboardDataFormer;
-
-        public void setClipboardDataFormer
-            (IRestoClipboardDataFormer clipboardDataFormer)
+        public IRestoClipboardDataFormer CilpboardDataFormer
         {
-            this.cilpboardDataFormer = clipboardDataFormer;
+            get { return cilpboardDataFormer; }
+            set { cilpboardDataFormer = value; }
         }
-        private IRestoClipboardDataLoader clipboardDataLoader;
 
-        public void setClipboardDataLoader(IRestoClipboardDataLoader 
-            clipboardDataLoader)
+        public IRestoClipboardDataLoader ClipboardDataLoader
         {
-            this.clipboardDataLoader = clipboardDataLoader;
+            get { return clipboardDataLoader; }
+            set { clipboardDataLoader = value; }
         }
 
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
@@ -62,19 +63,19 @@ namespace Resto.Framework.UI.Common
             IRestoClipboardDataFormer cilpboardDataFormer,IRestoClipboardDataLoader clipBoardDataLoader)
         {
             this.gridView = gridView;
-            this.clipboardHandler = clipboardHandler;
-            this.cilpboardDataFormer = cilpboardDataFormer;
-            this.clipboardDataLoader = clipBoardDataLoader;
-            this.clipboardDataLoader.PasteRecord+=new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
+            this.ClipboardHandler = clipboardHandler;
+            this.CilpboardDataFormer = cilpboardDataFormer;
+            this.ClipboardDataLoader = clipBoardDataLoader;
+            this.ClipboardDataLoader.PasteRecord+=new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
         }
 
         public RestoGridClipboard(GridView gridView)
         {
             this.gridView = gridView;
-            this.clipboardHandler = new RestoGridClipboardHandler();
-            this.cilpboardDataFormer = new RestoGridClipboardDataFormer();
-            this.clipboardDataLoader = new RestoGridClipboardDataLoader();
-            this.clipboardDataLoader.PasteRecord += new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
+            this.ClipboardHandler = new RestoGridClipboardHandler();
+            this.CilpboardDataFormer = new RestoGridClipboardDataFormer();
+            this.ClipboardDataLoader = new RestoGridClipboardDataLoader();
+            this.ClipboardDataLoader.PasteRecord += new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
         }
 
         void clipboardDataLoader_PasteRecord(object pastedRecord)
@@ -105,8 +106,8 @@ namespace Resto.Framework.UI.Common
                 if (opInfo.Cancel)
                     return;
             }
-            RestoClipboardData data = cilpboardDataFormer.FormClipboardData(operationType, gridView);
-            clipboardHandler.CopyToClipboard(data);
+            RestoClipboardData data = CilpboardDataFormer.FormClipboardData(operationType,gridView);
+            ClipboardHandler.CopyToClipboard(data);
             if (AfterCopyToClipBoard != null)
             {
                 RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
@@ -127,10 +128,10 @@ namespace Resto.Framework.UI.Common
                 if (opInfo.Cancel)
                     return;
             }
-            RestoClipboardData data = clipboardHandler.LoadFromClipboard();
+            RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
             if (data == null)
                 return;
-            List<int> pasteDataIndexes = clipboardDataLoader.LoadData(data,gridView);
+            List<int> pasteDataIndexes = ClipboardDataLoader.LoadData(data, gridView);
             if (AfterPasteFromClipBoard != null)
             {
                 RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
