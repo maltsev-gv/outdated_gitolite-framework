@@ -9,11 +9,21 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class DbgHelper
     {
+        #region Consts
+
         private const string DBG_DIR_NAME = "DBG";
         private const string DEBUGGER_SCRIPT_NAME = "adplus.vbs";
         private const string DUMPS_DIR_NAME = "Dumps";
 
         private const string CMD_TEMPATE = "\"{0}\" -crash -p {1} -quiet -o \"{2}\"";
+
+        #endregion
+
+        #region Fields / Properties
+
+        public static bool IsDebuggerAttached {get; private set;}
+
+        #endregion
 
         /// <summary>
         /// Если в папке с приложением присутствует папка с дебаггером ("DBG") -
@@ -51,6 +61,7 @@ namespace Resto.Framework.Common
                         UseShellExecute = false
                     };
             Process.Start(pi);
+            IsDebuggerAttached = true;
         }
     }
 }
