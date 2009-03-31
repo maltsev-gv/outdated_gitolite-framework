@@ -4,14 +4,16 @@ using System.Collections;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Globalization;
-
+using System.Windows.Forms;
 using Resto.Framework.Common;
+using System.Diagnostics;
 
 namespace Resto.Framework.UI.Common
 {
     public static class OfficeFileExt
     {
         public const string ofExcelDocument = ".xls";
+        public const string ofIExplorerDocument = ".html";
     }
 
     /// <summary>
@@ -20,6 +22,7 @@ namespace Resto.Framework.UI.Common
     public abstract class OfficeHelper : DisposableObject
     {
         public const int MAX_FILE_NAME_LENGTH = 180;
+        public static string TEMP_FOLDER_RESTO = Path.GetTempPath() + "Resto\\";
 
         protected static readonly object staticSyncObj = new object();
 
@@ -358,6 +361,40 @@ namespace Resto.Framework.UI.Common
             return result;
         }
 
+        /// <summary>
+        /// Создает временную папку Resto в которой создаются *.xls, *.html файлы отчётов и другой информации.
+        /// </summary>
+        public static void CreateTempFolderResto()
+        {
+            if (!Directory.Exists(TEMP_FOLDER_RESTO))
+            {
+                Directory.CreateDirectory(TEMP_FOLDER_RESTO);
+            }            
+        }
+
+        /// <summary>
+        /// Открывает временную папку Resto.
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="message"></param>
+        /// <param name="path"></param>
+        public static void OpenTempFolderResto(IWin32Window parent, string message, string path)
+        {
+            message += Environment.NewLine;
+            message += "Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов.";
+            message += Environment.NewLine;
+            message += "Открыть папку куда был сохранён файл?";            
+
+            if (GuiUtil.ShowYesNoMessageBox(parent, message, "Информация") == DialogResult.Yes)
+            {
+                path = Path.GetDirectoryName(path);
+                string windir = Environment.GetEnvironmentVariable("WINDIR");
+                Process prc = new Process();
+                prc.StartInfo.FileName = windir + @"\explorer.exe";
+                prc.StartInfo.Arguments = path;
+                prc.Start();
+            }            
+        }
     }
 
 }

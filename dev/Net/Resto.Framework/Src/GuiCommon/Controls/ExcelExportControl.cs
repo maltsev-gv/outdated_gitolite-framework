@@ -233,7 +233,7 @@ namespace Resto.Framework.UI.Common
             {
                 fileName = GuidGenerator.Next() + ".xls";
             }
-            return OfficeHelper.GetNormalizeFilePath(Path.GetTempPath(), fileName);
+            return OfficeHelper.GetNormalizeFilePath(OfficeHelper.TEMP_FOLDER_RESTO, fileName);
         }
 
         private void CheckObsoleteDataSources()
@@ -463,6 +463,8 @@ namespace Resto.Framework.UI.Common
 
         private void DoExport(string path, bool showProgressForm)
         {
+            OfficeHelper.CreateTempFolderResto();
+
             // вызываем пользовательский обработчик подготовки исходного объекта к экспорту
             if (BeforeExport != null)
                 BeforeExport();

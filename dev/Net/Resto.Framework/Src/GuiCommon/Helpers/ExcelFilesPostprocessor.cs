@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Text;
 using System.Threading;
+using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.Grid;
 using Resto.Framework.Common;
 
@@ -142,22 +144,24 @@ namespace Resto.Framework.UI.Common.ExcelExport
         internal static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
         {
             StringBuilder sb = new StringBuilder();
+            string pathToFile = string.Empty;
+
             foreach (string fileName in files)
             {
                  if (!OpenXlsFileWithoutExcel(fileName))
                  {
                      if (sb.Length == 0)
+                     {
                          sb.AppendLine("Не удалось открыть файл:");
+                     }
                      sb.AppendLine("  " + fileName);
+                     pathToFile = fileName;
                  }
             }
             if (sb.Length != 0)
             {
-                sb.AppendLine();
-                sb.AppendLine("Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов");
-                GuiUtil.ShowErrorMessage(null, sb.ToString(), "Ошибка");
-            }
-                
+                OfficeHelper.OpenTempFolderResto(null, sb.ToString(), pathToFile);
+            }                
         }
 
         #endregion

@@ -87,13 +87,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 if (String.IsNullOrEmpty(value))
                 {
-                    exportFileName = Path.GetTempPath() + GuidGenerator.Next() + OfficeFileExt.ofExcelDocument;
+                    exportFileName = OfficeHelper.TEMP_FOLDER_RESTO + GuidGenerator.Next() + OfficeFileExt.ofExcelDocument;
                 }
                 else if (ChangeFileName)
                 {
                     string dirName = Path.GetDirectoryName(value) + "\\";
                     if (String.IsNullOrEmpty(dirName))
-                        dirName = Path.GetTempPath();
+                        dirName = OfficeHelper.TEMP_FOLDER_RESTO;
                     string fileName = Path.GetFileNameWithoutExtension(value);
                     string extension = Path.GetExtension(value);
                     if (String.IsNullOrEmpty(extension))

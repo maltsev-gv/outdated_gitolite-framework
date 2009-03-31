@@ -955,7 +955,7 @@ namespace Resto.Framework.UI.Common
             return
                 String.Format(
                     "{0}{1}_{2:dd.MM.yyyy_HH.mm.ss}{3}",
-                    Path.GetTempPath(), masterName, DateTime.Now,
+                    TEMP_FOLDER_RESTO, masterName, DateTime.Now,
                     OfficeFileExt.ofExcelDocument);
         }
 
