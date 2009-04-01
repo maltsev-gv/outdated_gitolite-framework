@@ -14,27 +14,28 @@ namespace Resto.Framework.UI.Common
     {
         private GridView gridView = null;
 
-        protected virtual List<Dictionary<string, object>> FormClipboardData(IList data,
+        protected virtual List<Dictionary<string, object>> FormClipboardData(List<int> selectedRowIndexes,//,IList data,
             List<RestoClipBoardGridColumn> columns)
         {
             List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
-            foreach (object obj in data)
+            foreach (int index in selectedRowIndexes)
             {
-                if (IsEmptyRow(obj))
+                object obj = gridView.GetRow(index);
+                if (obj == null || IsEmptyRow(obj))
                 {
                     continue;
                 }
                 Dictionary<string, object> element = new Dictionary<string, object>();
                 foreach (RestoClipBoardGridColumn column in columns)
                 {
-                    if (column.AllowCopy && column.Column.FieldName != "" &&
-                        column.BoundedDataId != null && column.Column.UnboundType == UnboundColumnType.Bound)
+                    if(!column.AllowCopy || string.IsNullOrEmpty(column.Column.FieldName) || string.IsNullOrEmpty(column.BoundedDataId))
                     {
-                        object fieldValue = FillElementField(obj, column.Column.FieldName);
-                        if (fieldValue != null)
-                        {
-                            element[column.BoundedDataId] = fieldValue;
-                        }
+                        continue;
+                    }
+                    object fieldValue = gridView.GetRowCellValue(index, column.Column);
+                    if (fieldValue != null)
+                    {
+                        element[column.BoundedDataId] = fieldValue;
                     }
                 }
                 if (element.Count > 0)
@@ -58,17 +59,6 @@ namespace Resto.Framework.UI.Common
                 }
             }
             return false;
-        }
-
-        private object FillElementField(object source, string FieldName)
-        {
-            Type sourceType = source.GetType();
-            PropertyInfo[] sourceProperties = sourceType.GetProperties();
-            PropertyInfo property = sourceProperties.Where(
-                prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
-            if (property != null)
-                return property.GetValue(source, null);
-            return null;
         }
 
         #region IRestoClipboardDataFormer Members
@@ -96,8 +86,8 @@ namespace Resto.Framework.UI.Common
                     @"Columns must inherits from RestoBandedGridColumnCollection or from RestoGridColumnCollection");
             }
             RestoClipboardData result = new RestoClipboardData();
-            int[] selectedRowIndexes = gridView.GetSelectedRows();
-            IList selectedSource = new List<object>();
+            List<int> selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
+            //IList selectedSource = new List<object>();
             IList gridDataSource = (IList) gridView.DataSource;
             foreach (int ind in selectedRowIndexes)
             {
@@ -105,25 +95,31 @@ namespace Resto.Framework.UI.Common
                 if (dataSourceIndex > -1)
                 {
                     result.ClipboardDataIndexes.Add(dataSourceIndex);
-                    selectedSource.Add(gridDataSource[dataSourceIndex]);
+                    //selectedSource.Add(gridDataSource[dataSourceIndex]);
                 }
             }
             if (operationType == RestoClipboardOperationType.Cut)
             {
-                RemoveRowsFromDataSource(selectedSource);
+                RemoveRowsFromDataSource(selectedRowIndexes);
             }
-            result.DataSource = FormClipboardData(selectedSource, columns);
+            result.DataSource = FormClipboardData(selectedRowIndexes, columns);
             return result;
         }
 
         #endregion
 
-        private void RemoveRowsFromDataSource(IList removedObjects)
+        private void RemoveRowsFromDataSource(List<int> selectedIndexes)//IList removedObjects)
         {
             IList dataSource = (IList)gridView.DataSource;
-            foreach (object obj in removedObjects)
-                if(!IsEmptyRow(obj))
+            //foreach (object obj in removedObjects)
+            foreach (int index in selectedIndexes)
+            {
+                object obj = gridView.GetRow(index);
+                if (obj != null && !IsEmptyRow(obj))
+                {
                     dataSource.Remove(obj);
+                }
+            }
             if (dataSource.Count == 0)
             {
                 Type t = dataSource.GetType();
