@@ -180,7 +180,7 @@ namespace Resto.Framework.Xml
 
             Type actualType;
             string typeName = reader.GetAttribute(ATTR_TYPE);
-            if (typeName != null)
+            if (typeName != null && (!type.IsGenericType || !typeof(ByValue<>).IsAssignableFrom(type.GetGenericTypeDefinition())))
             {
                 actualType = EntitiesRegistryBase.GetType(typeName);
                 if (!type.IsAssignableFrom(actualType))
