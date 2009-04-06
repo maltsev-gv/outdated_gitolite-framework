@@ -72,24 +72,31 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <returns>Сообщение об ошибке</returns>
         public static string GetErrorMessage(string message, ushort result)
         {
-            Dbi.ErrInfo info;
-            Dbi.GetErrorInfo(true, out info);
-
-            string text;
-
-            if (info.iError == result)
+            
+            string text = null;
+            try
             {
-                text = info.szErrCode;
-                if (info.szContext1.Length > 0)
-                    text += info.szContext1;
-                if (info.szContext2.Length > 0)
-                    text += info.szContext2;
-                if (info.szContext3.Length > 0)
-                    text += info.szContext3;
-                if (info.szContext4.Length > 0)
-                    text += info.szContext4;
+                Dbi.ErrInfo info;
+                Dbi.GetErrorInfo(true, out info);
+                if (info.iError == result)
+                {
+                    text = info.szErrCode;
+                    if (info.szContext1.Length > 0)
+                        text += info.szContext1;
+                    if (info.szContext2.Length > 0)
+                        text += info.szContext2;
+                    if (info.szContext3.Length > 0)
+                        text += info.szContext3;
+                    if (info.szContext4.Length > 0)
+                        text += info.szContext4;
+                }
             }
-            else
+            catch(Exception)
+            {
+                text = null;
+            }
+
+            if (string.IsNullOrEmpty(text))
             {
                 Dbi.ErrorString str;
                 Dbi.GetErrorString(result, out str);

@@ -61,7 +61,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new Win32Exception("Библиотеки BDE не найдены. Попробуйте переустановить приложение.");
             }
 
-            Dbi.CheckError(Dbi.Init(null));
+            Dbi.CheckError("Ошибка инициализации драйвера Paradox.\nВозможно запущенны другие приложения использующие этот драйвер (например UCS StoreHouse, ImportRK).\nЗакройте эти приложения и повторите попытку.\n\nКод ошибки: ", Dbi.Init(null));
 
             this.disposed = false;
         }
