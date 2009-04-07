@@ -1,0 +1,88 @@
+﻿using System.Text.RegularExpressions;
+
+namespace Resto.Framework.Common.BarCode
+{
+    /// <summary>
+    /// Линейный штрих-код
+    /// </summary>
+    public abstract class LinearBarCode : BarCode
+    {
+        #region Members
+
+        /// <summary>
+        /// ШТРИХ-КОД
+        /// </summary>
+        private readonly string data;
+
+        /// <summary>
+        /// Высота штрих-кода
+        /// </summary>
+        public int Height { get; set; }
+
+        /// <summary>
+        /// Ширина штрих-кода
+        /// </summary>
+        public int Width { get; set; }
+
+        /// <summary>
+        /// Выравнивание штрих-кода
+        /// </summary>
+        public int Alingnment { get; set; }
+
+        /// <summary>
+        /// Позиция штрих-кода
+        /// </summary>
+        public int TextPosition { get; set; }
+
+        #endregion
+
+        #region Constructor
+
+        protected LinearBarCode(string data)
+        {
+            if (ValidateData(data))
+            {
+                this.data = data;
+            }
+        }
+
+        #endregion
+
+        #region Properties
+
+        public string Data
+        {
+            get { return IsValid ? (data ?? string.Empty) : string.Empty; }
+        }
+
+        /// <summary>
+        /// Длина штрих-кода
+        /// </summary>
+        protected abstract int DataLength { get; }
+
+        /// <summary>
+        /// Регулярное выражение для проверки штрих-кода
+        /// </summary>
+        protected virtual string RegularExpression
+        {
+            get { return null; }
+        }
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// Проверяем данные штрих-кода
+        /// </summary>
+        private bool ValidateData(string dataToValid)
+        {
+            isValid = dataToValid != null && dataToValid.Length == DataLength &&
+                      (RegularExpression == null || Regex.IsMatch(dataToValid, RegularExpression));
+
+            return isValid;
+        }
+
+        #endregion
+    }
+}

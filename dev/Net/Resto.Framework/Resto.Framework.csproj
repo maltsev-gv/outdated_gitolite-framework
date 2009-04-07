@@ -145,6 +145,12 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Src\Common\Annotations.cs" />
+    <Compile Include="Src\Common\BarCode\BarCodeClassFactory.cs" />
+    <Compile Include="Src\Common\BarCode\BarCode.cs" />
+    <Compile Include="Src\Common\BarCode\LinearBarCode.cs" />
+    <Compile Include="Src\Common\BarCode\RFIDBarCode.cs" />
+    <Compile Include="Src\Common\BarCode\TwoDimensionalBarCode.cs" />
+    <Compile Include="Src\Common\BarCode\UPCABarCode.cs" />
     <Compile Include="Src\Common\CloneSafeSynchronizedDictionary.cs" />
     <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
     <Compile Include="Src\Common\DataClasses\IEntity.cs" />
