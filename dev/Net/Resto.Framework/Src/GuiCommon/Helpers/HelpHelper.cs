@@ -7,7 +7,7 @@ namespace Resto.Framework
 {
     public class HelpHelper
     {
-        private const string helpFile = "iiko_help.chm";
+        private const string helpFile = "iikoRMS.chm";
 
         private static readonly string parent = new DirectoryInfo(Application.StartupPath).Parent != null
                                                     ? new DirectoryInfo(Application.StartupPath).Parent.FullName
