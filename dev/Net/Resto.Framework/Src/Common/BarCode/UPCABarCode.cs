@@ -1,12 +1,16 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Штрих-код UPC 
+    /// Штрих-код UPC-A
     /// </summary>
-    public class UPCABarCode : LinearBarCode
+    public class UPCABarCode : UPCEANBaseBarCode
     {
         #region Constructor
 
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="data">Строка, содержащая 12 цифр</param>
         public UPCABarCode(string data)
             : base(data)
         {
@@ -35,11 +39,6 @@
         protected override int DataLength
         {
             get { return 12; }
-        }
-
-        protected override string RegularExpression
-        {
-            get { return @"^\d{"+ DataLength + @"}$"; }
         }
 
         #endregion

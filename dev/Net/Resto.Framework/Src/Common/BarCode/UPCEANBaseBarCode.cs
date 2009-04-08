@@ -1,0 +1,26 @@
+﻿namespace Resto.Framework.Common.BarCode
+{
+    /// <summary>
+    /// Общая часть для UPC-EAN кодов
+    /// </summary>
+    public abstract class UPCEANBaseBarCode : LinearBarCode
+    {
+        #region Constructor
+
+        protected UPCEANBaseBarCode(string data)
+            : base(data)
+        {
+        }
+
+        #endregion
+
+        #region Override
+
+        protected override string RegularExpression
+        {
+            get { return @"^\d{" + DataLength + @"}$"; }
+        }
+
+        #endregion
+    }
+}

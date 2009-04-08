@@ -19,6 +19,10 @@
             {
                 code = new UPCABarCode(data);
             }
+            else if (data.Length == 13)
+            {
+                code = new EAN13BarCode(data);
+            }
 
             return code != null && code.IsValid ? code : null;
         }

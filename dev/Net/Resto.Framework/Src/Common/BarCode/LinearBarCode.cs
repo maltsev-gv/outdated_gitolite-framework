@@ -38,6 +38,9 @@ namespace Resto.Framework.Common.BarCode
 
         #region Constructor
 
+        // TODO - Если в дальнейшем будем работать только через фабрику кодов, конструктор следует
+        // оставить пустым, а данные устанавливать в методе
+
         protected LinearBarCode(string data)
         {
             if (ValidateData(data))
