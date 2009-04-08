@@ -3,7 +3,7 @@
     /// <summary>
     /// Штрих-код EAN-13
     /// </summary>
-    public class EAN13BarCode : UPCEANBaseBarCode
+    public class EAN13BarCode : EANBarCode
     {
         #region Constructor
 
@@ -23,16 +23,6 @@
         public override string Type
         {
             get { return "EAN-13"; }
-        }
-
-        public override string Description
-        {
-            get
-            {
-                return "European Article Number (европейский номер товара) — Европейский стандарт штрихкода, " +
-                       "предназначенный для кодирования идентификатора товара и производителя. " +
-                       "Является надмножеством американского стандарта UPC.";
-            }
         }
 
         protected override int DataLength

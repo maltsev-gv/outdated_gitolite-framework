@@ -1,7 +1,7 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Общая часть для UPC-EAN кодов
+    /// Общая часть для кодов UPC и EAN
     /// </summary>
     public abstract class UPCEANBaseBarCode : LinearBarCode
     {

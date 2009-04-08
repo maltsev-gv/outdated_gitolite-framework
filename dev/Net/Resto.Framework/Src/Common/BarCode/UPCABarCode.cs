@@ -3,7 +3,7 @@
     /// <summary>
     /// Штрих-код UPC-A
     /// </summary>
-    public class UPCABarCode : UPCEANBaseBarCode
+    public class UPCABarCode : UPCBarCode
     {
         #region Constructor
 
@@ -23,17 +23,6 @@
         public override string Type
         {
             get { return "UPC-A"; }
-        }
-
-        public override string Description
-        {
-            get
-            {
-                return "Universal Product Code (универсальный код товара) — американский стандарт штрихкода, " +
-                       "предназначенный для кодирования идентификатора товара и производителя. " +
-                       "Широко применяется для кодировки товара производителями США и Канады для " +
-                       "автоматизации розничной торговли с 1973 года и до настоящего времени.";
-            }
         }
 
         protected override int DataLength
