@@ -1,0 +1,89 @@
+﻿<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3A7B8BAB-FFBA-461D-AE2A-06FB4A9EF097}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Resto.UnitTests.Framework</RootNamespace>
+    <AssemblyName>Resto.UnitTests.Framework</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Moq, Version=2.6.1014.1, Culture=neutral, PublicKeyToken=69f491c39445e920, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\Moq\Moq.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.XML" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\Print\Alignment\AlignCenterTest.cs" />
+    <Compile Include="Common\Print\Alignment\AlignJustifyTest.cs" />
+    <Compile Include="Common\Print\Alignment\AlignLeftTest.cs" />
+    <Compile Include="Common\Print\Alignment\AlignRightTest.cs" />
+    <Compile Include="Common\Print\Tags\TagAlignTest.cs" />
+    <Compile Include="Common\Print\Tags\TagBaseTest.cs" />
+    <Compile Include="Common\Print\Tags\TagBrTest.cs" />
+    <Compile Include="Common\Print\Tags\TagDocTest.cs" />
+    <Compile Include="Common\Print\Tags\TagFillTest.cs" />
+    <Compile Include="Common\Print\Tags\TagFLineTest.cs" />
+    <Compile Include="Common\Print\Tags\TagFontTest.cs" />
+    <Compile Include="Common\Print\Tags\TagFormatterTest.cs" />
+    <Compile Include="Common\Print\Tags\TagNobrTest.cs" />
+    <Compile Include="Common\Print\Tags\TagNpTest.cs" />
+    <Compile Include="Common\Print\Tags\TagTableTest.cs" />
+    <Compile Include="Common\Print\TextBlockFormatters\CutFormatterTest.cs" />
+    <Compile Include="Common\Print\TextBlockFormatters\SplitFormatterTest.cs" />
+    <Compile Include="Common\Print\TextBlockFormatters\WrapFormatterTest.cs" />
+    <Compile Include="Common\Print\VirtualTape\TapeTest.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\VersionInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Resto.Framework.Testing\Resto.Framework.Testing.csproj">
+      <Project>{10DD04CD-E581-46FC-90C2-EF37D1A889E9}</Project>
+      <Name>Resto.Framework.Testing</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Resto.Framework\Resto.Framework.csproj">
+      <Project>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</Project>
+      <Name>Resto.Framework</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
