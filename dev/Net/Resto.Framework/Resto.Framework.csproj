@@ -145,7 +145,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Src\Common\Annotations.cs" />
-    <Compile Include="Src\Common\BarCode\BarCodeClassFactory.cs" />
+    <Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
     <Compile Include="Src\Common\BarCode\BarCode.cs" />
     <Compile Include="Src\Common\BarCode\EAN13BarCode.cs" />
     <Compile Include="Src\Common\BarCode\EANBarCode.cs" />

@@ -3,7 +3,7 @@
     /// <summary>
     /// Фабрика штрих-кодов
     /// </summary>
-    public static class BarCodeClassFactory
+    public static class BarCodeFactory
     {
         /// <summary>
         /// Создаем линейный штрих-код
