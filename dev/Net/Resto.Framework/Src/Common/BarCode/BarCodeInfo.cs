@@ -8,11 +8,17 @@
         /// <summary>
         /// Длина кода UPC-A
         /// </summary>
-        public static int UPCALength = 12;
+        public static int UPCALength
+        {
+            get { return 12; }
+        }
 
         /// <summary>
         /// Длина кода EAN-13
         /// </summary>
-        public static int EAN13Length = 13;
+        public static int EAN13Length
+        {
+            get { return 13; }
+        }
     }
 }
