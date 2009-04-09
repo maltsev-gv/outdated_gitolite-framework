@@ -16,6 +16,9 @@
 
         #region Override
 
+        // <summary>
+        /// Регулярное выражение для проверки штрих-кода
+        /// </summary>
         protected override string RegularExpression
         {
             get { return @"^\d{" + DataLength + @"}$"; }

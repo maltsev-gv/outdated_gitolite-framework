@@ -87,5 +87,10 @@ namespace Resto.Framework.Common.BarCode
         }
 
         #endregion
+
+        public override string ToString()
+        {
+            return Data;
+        }
     }
 }

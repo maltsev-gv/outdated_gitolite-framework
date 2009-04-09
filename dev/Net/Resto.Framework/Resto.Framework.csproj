@@ -147,9 +147,11 @@
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
     <Compile Include="Src\Common\BarCode\BarCode.cs" />
+    <Compile Include="Src\Common\BarCode\BarCodeInfo.cs" />
     <Compile Include="Src\Common\BarCode\EAN13BarCode.cs" />
     <Compile Include="Src\Common\BarCode\EANBarCode.cs" />
     <Compile Include="Src\Common\BarCode\LinearBarCode.cs" />
+    <Compile Include="Src\Common\BarCode\RestoBarCodeGenerator.cs" />
     <Compile Include="Src\Common\BarCode\RFIDBarCode.cs" />
     <Compile Include="Src\Common\BarCode\TwoDimensionalBarCode.cs" />
     <Compile Include="Src\Common\BarCode\UPCABarCode.cs" />

@@ -19,6 +19,9 @@ namespace Resto.Framework.Common.BarCode
 
         #region Override
 
+        /// <summary>
+        /// Описание штрих-кода
+        /// </summary>
         public override string Description
         {
             get

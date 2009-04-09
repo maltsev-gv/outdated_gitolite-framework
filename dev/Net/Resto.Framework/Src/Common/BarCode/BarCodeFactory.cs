@@ -15,11 +15,11 @@
         {
             LinearBarCode code = null;
 
-            if (data.Length == 12)
+            if (data.Length == BarCodeInfo.UPCALength)
             {
                 code = new UPCABarCode(data);
             }
-            else if (data.Length == 13)
+            else if (data.Length == BarCodeInfo.EAN13Length)
             {
                 code = new EAN13BarCode(data);
             }

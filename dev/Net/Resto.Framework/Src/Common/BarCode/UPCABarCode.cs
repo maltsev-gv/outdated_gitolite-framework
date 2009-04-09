@@ -20,14 +20,20 @@
 
         #region Override
 
+        /// <summary>
+        /// Строковая метка для типа штрих-кода
+        /// </summary>
         public override string Type
         {
             get { return "UPC-A"; }
         }
 
+        /// <summary>
+        /// Длина штрих-кода
+        /// </summary>
         protected override int DataLength
         {
-            get { return 12; }
+            get { return BarCodeInfo.UPCALength; }
         }
 
         #endregion
