@@ -22,18 +22,26 @@ namespace Resto.Front.Common.Core
                 {
                     if (____dispatcher == null)
                     {
-                        var evt = new AutoResetEvent(false);
-                        Application.Current.Dispatcher.BeginInvoke(
-                            new Action(
-                                ()
-                                =>
-                                    {
-                                        ____dispatcher = Application.Current.MainWindow.Dispatcher;
-                                        evt.Set();
-                                    }
-                                )
-                            );
-                        evt.WaitOne();
+                        if (Dispatcher.CurrentDispatcher != Application.Current.Dispatcher)
+                        {
+                            var evt = new AutoResetEvent(false);
+                            Application.Current.Dispatcher.BeginInvoke(
+                                DispatcherPriority.Send,
+                                new Action(
+                                    ()
+                                    =>
+                                        {
+                                            ____dispatcher = Application.Current.MainWindow.Dispatcher;
+                                            evt.Set();
+                                        }
+                                    )
+                                );
+                            evt.WaitOne();
+                        }
+                        else
+                        {
+                            ____dispatcher = Application.Current.MainWindow.Dispatcher;
+                        }
                     }
                     return ____dispatcher;
                 }
