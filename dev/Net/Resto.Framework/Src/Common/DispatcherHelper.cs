@@ -11,7 +11,7 @@ namespace Resto.Front.Common.Core
     /// </summary>
     public static class DispatcherHelper
     {
-        private static Dispatcher ____dispatcher;
+        private static Dispatcher mainDispatcher;
         private static readonly object syncObject = new object();
 
         private static Dispatcher MainDispatcher
@@ -20,7 +20,7 @@ namespace Resto.Front.Common.Core
             {
                 lock (syncObject)
                 {
-                    if (____dispatcher == null)
+                    if (mainDispatcher == null)
                     {
                         if (Dispatcher.CurrentDispatcher != Application.Current.Dispatcher)
                         {
@@ -31,7 +31,7 @@ namespace Resto.Front.Common.Core
                                     ()
                                     =>
                                         {
-                                            ____dispatcher = Application.Current.MainWindow.Dispatcher;
+                                            mainDispatcher = Application.Current.MainWindow.Dispatcher;
                                             evt.Set();
                                         }
                                     )
@@ -40,10 +40,10 @@ namespace Resto.Front.Common.Core
                         }
                         else
                         {
-                            ____dispatcher = Application.Current.MainWindow.Dispatcher;
+                            mainDispatcher = Application.Current.MainWindow.Dispatcher;
                         }
                     }
-                    return ____dispatcher;
+                    return mainDispatcher;
                 }
             }
         }
@@ -230,7 +230,7 @@ namespace Resto.Front.Common.Core
                 var result = default(TResult);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(delegate
+                    new Action(delegate
                     {
                         result = func(arg1, arg2);
                         evt.Set();
