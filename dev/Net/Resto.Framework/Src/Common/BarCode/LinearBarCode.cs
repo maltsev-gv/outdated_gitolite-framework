@@ -52,6 +52,11 @@ namespace Resto.Framework.Common.BarCode
         }
 
         /// <summary>
+        /// Данные без контрольной суммы
+        /// </summary>
+        public abstract string DataWithoutControlSum { get; }
+
+        /// <summary>
         /// Длина штрих-кода
         /// </summary>
         protected abstract int DataLength { get; }

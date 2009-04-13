@@ -15,6 +15,14 @@
 
         #region Override
 
+        /// <summary>
+        /// Данные без контрольной суммы
+        /// </summary>
+        public override string DataWithoutControlSum
+        {
+            get { return IsValid ? (Data.Substring(0, DataLength - 1) ?? string.Empty) : string.Empty; }
+        }
+
         // <summary>
         /// Регулярное выражение для проверки штрих-кода
         /// </summary>
