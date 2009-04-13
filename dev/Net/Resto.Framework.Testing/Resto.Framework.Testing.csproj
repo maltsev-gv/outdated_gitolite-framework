@@ -48,10 +48,14 @@
     </Reference>
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />
+    <Compile Include="MockDispatcherHelperAttribute.cs" />
     <Compile Include="Moq.cs" />
     <Compile Include="Moq.OrderedExpect.cs" />
     <Compile Include="Moq.OrderedExpectSetter.cs" />
@@ -71,6 +75,12 @@
       <Project>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</Project>
       <Name>Resto.Framework</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\ThirdParty\Net\vjsnativ.dll">
+      <Link>vjsnativ.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

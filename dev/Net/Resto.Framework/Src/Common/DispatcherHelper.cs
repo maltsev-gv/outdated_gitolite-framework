@@ -12,13 +12,13 @@ namespace Resto.Front.Common.Core
     public static class DispatcherHelper
     {
         private static Dispatcher mainDispatcher;
-        private static readonly object syncObject = new object();
+        private static readonly object SyncObject = new object();
 
         private static Dispatcher MainDispatcher
         {
             get
             {
-                lock (syncObject)
+                lock (SyncObject)
                 {
                     if (mainDispatcher == null)
                     {
@@ -47,6 +47,12 @@ namespace Resto.Front.Common.Core
                 }
             }
         }
+
+        public static void VerifyMainDispatcher()
+        {
+            MainDispatcher.VerifyAccess();
+        }
+
         #region ExecuteInGuiDispatcher
 
         public static TResult ExecuteInMainDispacter<TResult>(this Func<TResult> func)
@@ -58,7 +64,7 @@ namespace Resto.Front.Common.Core
                 var result = default(TResult);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(delegate
+                    new Action(delegate
                     {
                         try
                         {
@@ -91,7 +97,7 @@ namespace Resto.Front.Common.Core
                 var evt = new AutoResetEvent(false);
                 MainDispatcher.BeginInvoke(
                     priority,
-                    new GuiUtil.Runnable(() =>
+                    new Action(() =>
                         {
                             try
                             {
@@ -121,7 +127,7 @@ namespace Resto.Front.Common.Core
                 var evt = new AutoResetEvent(false);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(() =>
+                    new Action(() =>
                     {
                         try
                         {
@@ -151,7 +157,7 @@ namespace Resto.Front.Common.Core
                 var evt = new AutoResetEvent(false);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(() =>
+                    new Action(() =>
                     {
                         try
                         {
@@ -181,7 +187,7 @@ namespace Resto.Front.Common.Core
                 var evt = new AutoResetEvent(false);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(() =>
+                    new Action(() =>
                     {
                         try
                         {
@@ -211,7 +217,7 @@ namespace Resto.Front.Common.Core
                 var result = default(TResult);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(delegate
+                    new Action(delegate
                     {
                         result = func(arg1);
                         evt.Set();
@@ -249,11 +255,11 @@ namespace Resto.Front.Common.Core
                 var result = default(TResult);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(delegate
-                        {
-                            result = func(arg1, arg2, arg3);
-                            evt.Set();
-                        }));
+                    new Action(delegate
+                    {
+                        result = func(arg1, arg2, arg3);
+                        evt.Set();
+                    }));
                 evt.WaitOne();
                 return result;
             }
@@ -268,7 +274,7 @@ namespace Resto.Front.Common.Core
                 var result = default(TResult);
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
-                    new GuiUtil.Runnable(delegate
+                    new Action(delegate
                     {
                         result = func(arg1, arg2, arg3, arg4);
                         evt.Set();

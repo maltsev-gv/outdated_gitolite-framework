@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Linq;
 using System.Text;
+using System.Windows.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Resto.Front.Common.Core;
 
 namespace Resto.Framework.Testing
 {
@@ -12,26 +16,55 @@ namespace Resto.Framework.Testing
         protected internal MockFactory Mockery;
         private static readonly StringBuilder RandomStringBuilder;
         private static readonly Random RandomNumbers;
-        
+        private static readonly FieldInfo DispatcherHelperMainDispatcherField;
+
+        public TestContext TestContext { get; set; }
+
         static TestBase()
         {
             RandomStringBuilder = new StringBuilder();
             RandomNumbers = new Random();
+            DispatcherHelperMainDispatcherField =
+                typeof(DispatcherHelper).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "mainDispatcher");
         }
-
-        public TestContext TestContext { get; set; }
 
         [TestInitialize]
         public void BaseTestInitialize()
         {
             Mockery = new MockFactory(MockBehavior.Strict);
+            SetTestPrerequisites();
             TestInitialize();
+        }
+
+        private void SetTestPrerequisites()
+        {
+            foreach (var attr in GetTestAttributes())
+            {
+                if (attr is MockDispatcherHelperAttribute)
+                    MockDispatcherHelper();
+            }
+        }
+
+        private void MockDispatcherHelper()
+        {
+            DispatcherHelperMainDispatcherField.SetValue(null, Dispatcher.CurrentDispatcher);
         }
 
         [TestCleanup]
         public void BaseTestCleanup()
         {
             TestCleanup();
+            ClearTestPrerequisites();
+        }
+
+        private void ClearTestPrerequisites()
+        {
+            ClearDispatcherHelperMock();
+        }
+
+        private void ClearDispatcherHelperMock()
+        {
+            DispatcherHelperMainDispatcherField.SetValue(null, null);
         }
 
         protected virtual void TestInitialize() { }
@@ -52,6 +85,26 @@ namespace Resto.Framework.Testing
             {
                 yield return Mockery.Create<T>();
             }
+        }
+
+        private Attribute[] GetTestAttributes()
+        {
+            var testType = GetType();
+            var attributes = new List<Attribute>();
+
+            attributes.AddRange(Attribute.GetCustomAttributes(testType));
+
+            var testMethod = testType.GetMethod(TestContext.TestName, BindingFlags.Public | BindingFlags.Instance);
+            if (testMethod != null && HasAttribute(testMethod, typeof(TestMethodAttribute)))
+            {
+                attributes.AddRange(Attribute.GetCustomAttributes(testMethod));
+            }
+            return attributes.ToArray();
+        }
+
+        private static bool HasAttribute(MemberInfo element, Type attributeType)
+        {
+            return Attribute.GetCustomAttributes(element, attributeType).Length > 0;
         }
 
         #region Base Types Helpers
