@@ -10,9 +10,7 @@
         /// <summary>
         /// Конструктор
         /// </summary>
-        /// <param name="data">Строка, содержащая 13 цифр</param>
-        public EAN13BarCode(string data)
-            : base(data)
+        internal EAN13BarCode()
         {
         }
 

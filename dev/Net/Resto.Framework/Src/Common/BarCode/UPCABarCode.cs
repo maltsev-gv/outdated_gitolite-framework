@@ -10,9 +10,7 @@
         /// <summary>
         /// Конструктор
         /// </summary>
-        /// <param name="data">Строка, содержащая 12 цифр</param>
-        public UPCABarCode(string data)
-            : base(data)
+        internal UPCABarCode()
         {
         }
 

@@ -10,8 +10,7 @@
         /// <summary>
         /// Конструктор
         /// </summary>
-        protected EANBarCode(string data)
-            : base(data)
+        protected EANBarCode()
         {
         }
 

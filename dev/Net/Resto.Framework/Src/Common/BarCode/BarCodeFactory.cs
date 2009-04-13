@@ -17,14 +17,20 @@
 
             if (data.Length == BarCodeInfo.UPCALength)
             {
-                code = new UPCABarCode(data);
+                code = new UPCABarCode();
             }
             else if (data.Length == BarCodeInfo.EAN13Length)
             {
-                code = new EAN13BarCode(data);
+                code = new EAN13BarCode();
+            }
+            else
+            {
+                return null;
             }
 
-            return code != null && code.IsValid ? code : null;
+            code.SetData(data);
+
+            return code.IsValid ? code : null;
         }
     }
 }

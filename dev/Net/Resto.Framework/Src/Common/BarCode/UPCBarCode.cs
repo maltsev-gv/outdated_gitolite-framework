@@ -10,8 +10,7 @@ namespace Resto.Framework.Common.BarCode
         /// <summary>
         /// Конструктор
         /// </summary>
-        protected UPCBarCode(string data)
-            : base(data)
+        protected UPCBarCode()
         {
         }
 

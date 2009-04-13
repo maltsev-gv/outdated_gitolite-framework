@@ -10,7 +10,7 @@
         /// <summary>
         /// Является ли штрих-код валидным
         /// </summary>
-        protected bool isValid;
+        protected bool isValid = false;
 
         #endregion
 

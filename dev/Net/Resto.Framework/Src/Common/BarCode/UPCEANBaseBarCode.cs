@@ -7,8 +7,7 @@
     {
         #region Constructor
 
-        protected UPCEANBaseBarCode(string data)
-            : base(data)
+        protected UPCEANBaseBarCode()
         {
         }
 

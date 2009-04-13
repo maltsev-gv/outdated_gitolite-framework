@@ -45,7 +45,7 @@ namespace Resto.UnitTests.Framework.Common.BarCode
             const string data2 = "777";
 
             // генерим код EAN-13
-            BarCodeBase barCode_EAN_13 =
+            BarCodeBase barCode_EAN_13 = 
                 BarCodeFactory.CreateLinearBarCode(RestoBarCodeGenerator.Generate(country, type, data1));
             Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
             Assert.AreEqual(barCode_EAN_13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),

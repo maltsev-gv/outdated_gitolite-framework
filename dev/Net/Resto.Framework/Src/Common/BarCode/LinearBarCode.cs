@@ -12,7 +12,7 @@ namespace Resto.Framework.Common.BarCode
         /// <summary>
         /// ШТРИХ-КОД
         /// </summary>
-        private readonly string data;
+        private string data;
 
         /// <summary>
         /// Высота штрих-кода
@@ -38,15 +38,8 @@ namespace Resto.Framework.Common.BarCode
 
         #region Constructor
 
-        // TODO - Если в дальнейшем будем работать только через фабрику кодов, конструктор следует
-        // оставить пустым, а данные устанавливать в методе
-
-        protected LinearBarCode(string data)
+        protected LinearBarCode()
         {
-            if (ValidateData(data))
-            {
-                this.data = data;
-            }
         }
 
         #endregion
@@ -74,6 +67,18 @@ namespace Resto.Framework.Common.BarCode
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// Устанавливаем данные для линейного кода
+        /// </summary>
+        /// <param name="data"></param>
+        internal void SetData(string data)
+        {
+            if (ValidateData(data))
+            {
+                this.data = data;
+            }
+        }
 
         /// <summary>
         /// Проверяем данные штрих-кода
