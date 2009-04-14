@@ -37,5 +37,16 @@ namespace Resto.Framework.Common.BarCode
 
             return result.ToString();
         }
+
+        /// <summary>
+        /// Генерим внутренний iiko-код (первая цифра - 2)
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public static string GenerateRestoCode(RestoBarCodeType type, string data)
+        {
+            return Generate("2", type, data);
+        }
     }
 }

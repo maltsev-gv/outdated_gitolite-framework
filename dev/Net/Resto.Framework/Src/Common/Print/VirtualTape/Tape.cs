@@ -51,6 +51,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 return SummarizedStoredLinesLength + CurrentLine.Length;
             }
         }
+        public BarCodeFormatter BarCodeFormatter { get; private set; }
 
         protected int StoredLinesCount
         {
@@ -89,9 +90,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             get { return Position; }
         }
 
-        public Tape(FontPack fonts)
+        public Tape(FontPack fonts, BarCodeFormatter barCodeFormatter)
         {
             Fonts = fonts;
+            BarCodeFormatter = barCodeFormatter;
 
             Align = AlignLeft.Instance;
             CurrentLine = new StringBuilder(MaxLineLength);
@@ -101,6 +103,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             TextBlockFormatter = WrapFormatter.Instance;
 
             SetFontInternal(Fonts.Font0);
+        }
+
+        public Tape(FontPack fonts)
+            : this(fonts, new BarCodeFormatter(string.Empty, string.Empty, false))
+        {
         }
 
         public virtual void AppendTextBlock(string text)
@@ -275,6 +282,25 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         void ITextBlock.Append(string text, int start, int width)
         {
             CurrentLine.Append(text, start, width);
+        }
+
+        /// <summary>
+        /// Добавляем штрих-код
+        /// </summary>
+        /// <param name="data">штрих-код</param>
+        public void AddBarCode(string data)
+        {
+            // Если устройство не печатает штрих-коды, ничего не делаем
+            if (!BarCodeFormatter.NeedToPrint)
+            {
+                return;
+            }
+
+            CurrentLine.Append("\n");
+            CurrentLine.Append(BarCodeFormatter.Begin);
+            CurrentLine.Append(data);
+            CurrentLine.Append(BarCodeFormatter.End);
+            CurrentLine.Append("\n");
         }
     }
 }

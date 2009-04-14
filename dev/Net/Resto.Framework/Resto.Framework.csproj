@@ -273,6 +273,7 @@
     <Compile Include="Src\Common\Print\PrintUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\ITag.cs" />
     <Compile Include="Src\Common\Print\Tags\TagAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagBarCode.cs" />
     <Compile Include="Src\Common\Print\Tags\TagBase.cs" />
     <Compile Include="Src\Common\Print\Tags\TagBr.cs" />
     <Compile Include="Src\Common\Print\Tags\TagDoc.cs" />
@@ -291,6 +292,7 @@
     <Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
     <Compile Include="Src\Common\Print\Tags\TagUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\BarCodeElement.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\BellAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Br.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Cell.cs" />
@@ -326,6 +328,7 @@
     <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlockFormatter.cs" />
     <Compile Include="Src\Common\Print\TextBlockFormatters\SplitFormatter.cs" />
     <Compile Include="Src\Common\Print\TextBlockFormatters\WrapFormatter.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\BarCodeFormatter.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Font.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />

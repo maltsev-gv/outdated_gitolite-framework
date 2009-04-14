@@ -15,6 +15,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         FontPack Fonts { get; }
         ITextBlockFormatter TextBlockFormatter { get; set; }
         int TotalLength { get; }
+        BarCodeFormatter BarCodeFormatter { get; }
 
         void AppendTextBlock(string s);
         void AppendLineWithoutFormatting(string s);
@@ -27,5 +28,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         void Reset();
         void SetAlign(IAlign align);
         void SetFont(Font font);
+        void AddBarCode(string data);
     }
 }
