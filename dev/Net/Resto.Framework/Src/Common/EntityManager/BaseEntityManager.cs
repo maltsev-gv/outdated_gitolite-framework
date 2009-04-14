@@ -625,7 +625,8 @@ namespace Resto.Framework.Data
 
         protected static void CallEntityListeners(Set<IEntityEventListenersNoGen> listeners, PersistedEntity entity, EntityEventType eventType)
         {
-            foreach (IEntityEventListenersNoGen listener in listeners)
+            var list = new List<IEntityEventListenersNoGen>(listeners);
+            foreach (IEntityEventListenersNoGen listener in list)
             {
                 try
                 {
