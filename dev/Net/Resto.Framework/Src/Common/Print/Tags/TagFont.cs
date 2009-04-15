@@ -28,10 +28,10 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
-            var oldFormatter = tape.CurrentFont;
+            var oldFont = tape.CurrentFont;
             tape.SetFont(GetFontMethod(tape));
             base.Format(tape, node, tags);
-            tape.SetFont(oldFormatter);
+            tape.SetFont(oldFont);
         }
     }
 }

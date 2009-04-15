@@ -13,7 +13,7 @@
         /// если он не удовлетворяет никакому формату</returns>
         public static LinearBarCode CreateLinearBarCode(string data)
         {
-            LinearBarCode code = null;
+            LinearBarCode code;
 
             if (data.Length == BarCodeInfo.UPCALength)
             {
