@@ -7,41 +7,39 @@ using DevExpress.XtraGrid.Views.Grid;
 using System.Linq;
 using Resto.Framework.Common;
 using DevExpress.Data;
+using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {
     public class RestoGridClipboardDataFormer : IRestoClipboardDataFormer
     {
-        private GridView gridView = null;
+        protected GridView gridView = null;
 
-        protected virtual List<Dictionary<string, object>> FormClipboardData(List<int> selectedRowIndexes,//,IList data,
-            List<RestoClipBoardGridColumn> columns)
+        protected virtual List<Dictionary<string, object>> GetRowData(int index, List<RestoClipBoardGridColumn> columns)
         {
             List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
-            foreach (int index in selectedRowIndexes)
+            object obj = gridView.GetRow(index);
+            if (obj == null || IsEmptyRow(obj))
             {
-                object obj = gridView.GetRow(index);
-                if (obj == null || IsEmptyRow(obj))
+                return result;
+            }
+            Dictionary<string, object> element = new Dictionary<string, object>();
+            foreach (RestoClipBoardGridColumn column in columns)
+            {
+                if (!column.AllowCopy || string.IsNullOrEmpty(column.Column.FieldName) ||
+                    string.IsNullOrEmpty(column.BoundedDataId))
                 {
                     continue;
                 }
-                Dictionary<string, object> element = new Dictionary<string, object>();
-                foreach (RestoClipBoardGridColumn column in columns)
+                object fieldValue = gridView.GetRowCellValue(index, column.Column);
+                if (fieldValue != null)
                 {
-                    if(!column.AllowCopy || string.IsNullOrEmpty(column.Column.FieldName) || string.IsNullOrEmpty(column.BoundedDataId))
-                    {
-                        continue;
-                    }
-                    object fieldValue = gridView.GetRowCellValue(index, column.Column);
-                    if (fieldValue != null)
-                    {
-                        element[column.BoundedDataId] = fieldValue;
-                    }
+                    element[column.BoundedDataId] = fieldValue;
                 }
-                if (element.Count > 0)
-                {
-                    result.Add(element);
-                }
+            }
+            if (element.Count > 0)
+            {
+                result.Add(element);
             }
             return result;
         }
@@ -102,32 +100,38 @@ namespace Resto.Framework.UI.Common
             {
                 RemoveRowsFromDataSource(selectedRowIndexes);
             }
-            result.DataSource = FormClipboardData(selectedRowIndexes, columns);
+            result.DataSource = new List<Dictionary<string, object>>();
+            foreach(int ind in selectedRowIndexes)
+            {
+                result.DataSource.AddRange(GetRowData(ind, columns));
+            }
             return result;
         }
 
         #endregion
 
-        private void RemoveRowsFromDataSource(List<int> selectedIndexes)//IList removedObjects)
+        private void RemoveRowsFromDataSource(List<int> selectedIndexes)
         {
             IList dataSource = (IList)gridView.DataSource;
-            //foreach (object obj in removedObjects)
-            foreach (int index in selectedIndexes)
+            gridView.BeginUpdate();
+            List<object> removedObjects =
+                selectedIndexes.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
+            foreach (object removedObject in removedObjects)
             {
-                object obj = gridView.GetRow(index);
-                if (obj != null && !IsEmptyRow(obj))
-                {
-                    dataSource.Remove(obj);
-                }
+                dataSource.Remove(removedObject);
             }
+            gridView.EndUpdate();
+            //Защита от косячного кода )
             if (dataSource.Count == 0)
             {
                 Type t = dataSource.GetType();
-                if (t.IsGenericType)
+                if (t.IsGenericType && t.GetGenericArguments().Count() > 0)
                 {
                     Type genericParametr = t.GetGenericArguments()[0];
-                    ConstructorInfo constructor = genericParametr.GetConstructor(BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic,
-                                                   null, Type.EmptyTypes, null);
+                    ConstructorInfo constructor =
+                        genericParametr.GetConstructor(
+                            BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic,
+                            null, Type.EmptyTypes, null);
                     if (constructor == null)
                         throw new RestoException("A class " + genericParametr.Name + " must have empty constructor");
                     //object data = Activator.CreateInstance(genericParametr);
@@ -135,7 +139,7 @@ namespace Resto.Framework.UI.Common
                     dataSource.Add(data);
                 }
             }
-            
+
             gridView.RefreshData();
             gridView.ClearSelection();
         }

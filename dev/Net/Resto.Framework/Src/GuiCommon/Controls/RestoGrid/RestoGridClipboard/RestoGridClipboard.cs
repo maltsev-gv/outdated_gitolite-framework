@@ -59,14 +59,15 @@ namespace Resto.Framework.UI.Common
         public event RestoClipboardDataOperationDelegate AfterPasteFromClipBoard;
         public event RestoClipboardPasteRecordDelegate AfterPasteRecord;
 
-        public RestoGridClipboard(GridView gridView,IRestoClipboard clipboardHandler,
-            IRestoClipboardDataFormer cilpboardDataFormer,IRestoClipboardDataLoader clipBoardDataLoader)
+        public RestoGridClipboard(GridView gridView, IRestoClipboard clipboardHandler,
+            IRestoClipboardDataFormer cilpboardDataFormer, IRestoClipboardDataLoader clipBoardDataLoader)
         {
             this.gridView = gridView;
             this.ClipboardHandler = clipboardHandler;
             this.CilpboardDataFormer = cilpboardDataFormer;
             this.ClipboardDataLoader = clipBoardDataLoader;
-            this.ClipboardDataLoader.PasteRecord+=new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
+            this.ClipboardDataLoader.PasteRecord +=
+                new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
         }
 
         public RestoGridClipboard(GridView gridView)
