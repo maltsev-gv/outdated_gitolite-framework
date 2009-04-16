@@ -20,5 +20,13 @@
         {
             get { return 13; }
         }
+
+        /// <summary>
+        /// 1-я цифра для штрих-кодов внутреннего использования (EAN13)
+        /// </summary>
+        public static char InnerEAN13Prefix
+        {
+            get { return '2'; }
+        }
     }
 }

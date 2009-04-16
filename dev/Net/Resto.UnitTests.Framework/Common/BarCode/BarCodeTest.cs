@@ -52,7 +52,7 @@ namespace Resto.UnitTests.Framework.Common.BarCode
                             country + (short)type + data1);
 
             // генерим код EAN-13
-            barCode_EAN_13 = BarCodeFactory.CreateLinearBarCode(RestoBarCodeGenerator.Generate(country, type, data2));
+            barCode_EAN_13 = BarCodeFactory.CreateLinearBarCode(RestoBarCodeGenerator.GenerateRestoCode(type, data2));
             Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
             Assert.AreEqual(barCode_EAN_13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
                             country + (short)type + "0000000" + data2);

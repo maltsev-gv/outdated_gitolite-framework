@@ -43,5 +43,22 @@
         public abstract string Description { get; }
 
         #endregion
+
+        #region Utils
+
+        /// <summary>
+        /// Является ли штрих-код внутренним кодом iiko
+        /// </summary>
+        public bool IsInternalIIKOBarCode
+        {
+            get
+            {
+                return (this.IsValid && (this as EAN13BarCode != null))
+                           ? (this as EAN13BarCode).DataWithoutControlSum[0] == BarCodeInfo.InnerEAN13Prefix
+                           : false;
+            }
+        }
+
+        #endregion
     }
 }

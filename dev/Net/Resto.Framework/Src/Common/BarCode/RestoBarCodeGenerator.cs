@@ -46,7 +46,7 @@ namespace Resto.Framework.Common.BarCode
         /// <returns></returns>
         public static string GenerateRestoCode(RestoBarCodeType type, string data)
         {
-            return Generate("2", type, data);
+            return Generate(new string(BarCodeInfo.InnerEAN13Prefix, 1), type, data);
         }
     }
 }
