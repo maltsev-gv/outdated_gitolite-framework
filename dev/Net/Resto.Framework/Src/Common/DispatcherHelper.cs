@@ -2,7 +2,6 @@
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
-using Resto.Framework.Common;
 
 namespace Resto.Front.Common.Core
 {

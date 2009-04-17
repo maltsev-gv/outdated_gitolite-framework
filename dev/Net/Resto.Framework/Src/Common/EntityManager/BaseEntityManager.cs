@@ -574,12 +574,22 @@ namespace Resto.Framework.Data
 
         public virtual void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
         {
-            for (Type entityType = entity.GetType(); entityType != null && !entityType.Equals(typeof(object)); entityType = entityType.BaseType)
+            accessLock.EnterUpgradeableReadLock();
+            try
             {
-                if (listenersByType.ContainsKey(entityType))
+                for (Type entityType = entity.GetType();
+                     entityType != null && !entityType.Equals(typeof (object));
+                     entityType = entityType.BaseType)
                 {
-                    CallEntityListeners(listenersByType[entityType], entity, eventType);
+                    if (listenersByType.ContainsKey(entityType))
+                    {
+                        CallEntityListeners(listenersByType[entityType], entity, eventType);
+                    }
                 }
+            }
+            finally
+            {
+                accessLock.ExitUpgradeableReadLock();
             }
         }
 
