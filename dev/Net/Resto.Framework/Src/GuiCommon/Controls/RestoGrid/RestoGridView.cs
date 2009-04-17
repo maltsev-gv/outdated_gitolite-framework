@@ -87,6 +87,17 @@ namespace Resto.Framework.UI.Common
             AdditionalSort();
         }
 
+        public void SetCurrencyName(string findPattern, string currencyName)
+        {
+            foreach (GridColumn column in Columns)
+            {
+                if (!String.IsNullOrEmpty(column.Caption) && column.Caption.Contains(findPattern))
+                {
+                    column.Caption = String.Format(column.Caption, currencyName);
+                }
+            }
+        }
+
         void RestoGridView_StartGrouping(object sender, EventArgs e)
         {
             //BeginDataUpdate();
