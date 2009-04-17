@@ -51,12 +51,7 @@
         /// </summary>
         public bool IsInternalIIKOBarCode
         {
-            get
-            {
-                return (this.IsValid && (this as EAN13BarCode != null))
-                           ? (this as EAN13BarCode).DataWithoutControlSum[0] == BarCodeInfo.InnerEAN13Prefix
-                           : false;
-            }
+            get { return BarCodeHelper.IsInternalIIKOBarCode(this); }
         }
 
         #endregion

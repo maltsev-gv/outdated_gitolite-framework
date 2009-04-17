@@ -3,17 +3,6 @@
 namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Тип iiko-кода
-    /// </summary>
-    public enum RestoBarCodeType : short
-    {
-        /// <summary>
-        /// Заказ на кухню
-        /// </summary>
-        ORDER = 0
-    }
-
-    /// <summary>
     /// Создаем штрих-код для iiko
     /// </summary>
     public static class RestoBarCodeGenerator
