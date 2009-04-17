@@ -27,10 +27,10 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             var barCodeFont = tape.Fonts.BarCode;
             var oldFont = tape.CurrentFont;
-            if (barCodeFont.IsSupported)
+            if (barCodeFont != null && barCodeFont.IsSupported)
             {
                 tape.SetFont(barCodeFont);
-                tape.AppendLineWithoutFormatting(node.ChildNodes[0].Value + barCodeFont.EndEsc);
+                tape.AppendLineWithoutFormatting("01234_" + node.ChildNodes[0].Value + barCodeFont.EndEsc);
                 tape.SetFont(oldFont);
             }
         }

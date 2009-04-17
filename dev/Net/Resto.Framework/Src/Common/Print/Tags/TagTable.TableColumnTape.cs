@@ -56,7 +56,8 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 {
                     Font0 = new TableColumnFont (fonts.Font0),
                     Font1 = new TableColumnFont (fonts.Font1),
-                    Font2 = new TableColumnFont (fonts.Font2)
+                    Font2 = new TableColumnFont (fonts.Font2),
+                    BarCode = fonts.BarCode
                 };
             }
 
