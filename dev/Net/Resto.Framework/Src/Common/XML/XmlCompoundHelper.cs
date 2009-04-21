@@ -81,7 +81,9 @@ namespace Resto.Framework.Xml
                         string elementName = reader.Name;
                         if (!nameToIndex.ContainsKey(elementName))
                         {
-                            throw new ConverterException("Unknown field " + elementName + ". " + description);
+                            //Для обратной совместимости игнорируем незнакомые поля
+                            logWrapper.Log.Warn("Unknown field " + elementName + ". " + description);
+                            continue;
                         }
                         int index = nameToIndex[reader.Name];
                         Type type = types[index];
