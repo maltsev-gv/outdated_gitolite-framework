@@ -3,7 +3,7 @@
     public class Pair : Table
     {
         public Pair(string leftContent, string rightContent)
-            : base(GetColumns(false), new Cells(new TextCell(leftContent), new TextCell(rightContent)))
+            : base(GetColumns(false), new Cells(new TextCell(leftContent), new TextCell(rightContent)), true)
         {
         }
 
