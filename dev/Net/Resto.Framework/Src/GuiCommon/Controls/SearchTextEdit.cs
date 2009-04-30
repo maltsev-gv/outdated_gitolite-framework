@@ -337,6 +337,11 @@ namespace Resto.Framework.UI.Common
             Remove(column.FieldName);
         }
 
+        public void RemoveAll()
+        {
+            searchFieldNames.Clear();
+        }
+
         #endregion
     }
 }
