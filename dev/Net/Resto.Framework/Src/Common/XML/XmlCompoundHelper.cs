@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Xml;
 using Resto.Framework.Common;
+using log4net.Core;
 
 namespace Resto.Framework.Xml
 {
@@ -82,7 +83,10 @@ namespace Resto.Framework.Xml
                         if (!nameToIndex.ContainsKey(elementName))
                         {
                             //Для обратной совместимости игнорируем незнакомые поля
-                            logWrapper.Log.Warn("Unknown field " + elementName + ". " + description);
+                            if (logWrapper.Log.Logger.IsEnabledFor(Level.Trace))
+                            {
+                                logWrapper.Log.Logger.Log(typeof(XmlCompoundHelper), Level.Trace, "Unknown field " + elementName + ". " + description, null);
+                            }
                             while (reader.NodeType != XmlNodeType.EndElement)
                             {
                                 reader.Read();
