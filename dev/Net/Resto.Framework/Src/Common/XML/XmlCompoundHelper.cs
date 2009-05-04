@@ -73,7 +73,8 @@ namespace Resto.Framework.Xml
                 return;
             }
 
-            while (reader.Read())
+            reader.Read();
+            while (reader.NodeType != XmlNodeType.None)
             {
                 switch (reader.NodeType)
                 {
@@ -87,10 +88,7 @@ namespace Resto.Framework.Xml
                             {
                                 logWrapper.Log.Logger.Log(typeof(XmlCompoundHelper), Level.Trace, "Unknown field " + elementName + ". " + description, null);
                             }
-                            while (reader.NodeType != XmlNodeType.EndElement)
-                            {
-                                reader.Read();
-                            }
+                            reader.Skip();
                             continue;
                         }
                         int index = nameToIndex[reader.Name];
@@ -107,10 +105,15 @@ namespace Resto.Framework.Xml
                             logWrapper.Log.Warn("Null value in not-null field: " + reader.Name + ". " + description);
                         }
                         valuesRead[index] = true;
+                        reader.Read();
                         break;
 
                     case XmlNodeType.EndElement:
                         return;
+
+                    default:
+                        reader.Read();
+                        break;
                 }
             }
             throw new ConverterException("Unexpected end of data. " + description);
