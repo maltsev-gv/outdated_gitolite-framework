@@ -83,6 +83,10 @@ namespace Resto.Framework.Xml
                         {
                             //Для обратной совместимости игнорируем незнакомые поля
                             logWrapper.Log.Warn("Unknown field " + elementName + ". " + description);
+                            while (reader.NodeType != XmlNodeType.EndElement)
+                            {
+                                reader.Read();
+                            }
                             continue;
                         }
                         int index = nameToIndex[reader.Name];
