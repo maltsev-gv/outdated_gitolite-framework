@@ -574,6 +574,7 @@ namespace Resto.Framework.Data
 
         public virtual void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
         {
+            var listeners = new List<Set<IEntityEventListenersNoGen>>();
             accessLock.EnterUpgradeableReadLock();
             try
             {
@@ -583,7 +584,7 @@ namespace Resto.Framework.Data
                 {
                     if (listenersByType.ContainsKey(entityType))
                     {
-                        CallEntityListeners(listenersByType[entityType], entity, eventType);
+                        listeners.Add(listenersByType[entityType]);
                     }
                 }
             }
@@ -591,6 +592,12 @@ namespace Resto.Framework.Data
             {
                 accessLock.ExitUpgradeableReadLock();
             }
+            
+            foreach (var listener in listeners)
+            {
+                CallEntityListeners(listener, entity, eventType);
+            }
+
         }
 
         #endregion
