@@ -85,7 +85,6 @@ namespace Resto.Framework.UI.Common
             }
             RestoClipboardData result = new RestoClipboardData();
             List<int> selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
-            //IList selectedSource = new List<object>();
             IList gridDataSource = (IList) gridView.DataSource;
             foreach (int ind in selectedRowIndexes)
             {
@@ -93,17 +92,17 @@ namespace Resto.Framework.UI.Common
                 if (dataSourceIndex > -1)
                 {
                     result.ClipboardDataIndexes.Add(dataSourceIndex);
-                    //selectedSource.Add(gridDataSource[dataSourceIndex]);
                 }
             }
-            if (operationType == RestoClipboardOperationType.Cut)
-            {
-                RemoveRowsFromDataSource(selectedRowIndexes);
-            }
+
             result.DataSource = new List<Dictionary<string, object>>();
             foreach(int ind in selectedRowIndexes)
             {
                 result.DataSource.AddRange(GetRowData(ind, columns));
+            }
+            if (operationType == RestoClipboardOperationType.Cut)
+            {
+                RemoveRowsFromDataSource(selectedRowIndexes);
             }
             return result;
         }
@@ -122,6 +121,7 @@ namespace Resto.Framework.UI.Common
             }
             gridView.EndUpdate();
             //Защита от косячного кода )
+            //который позволяет удалять последнюю "пустую" строку
             if (dataSource.Count == 0)
             {
                 Type t = dataSource.GetType();
