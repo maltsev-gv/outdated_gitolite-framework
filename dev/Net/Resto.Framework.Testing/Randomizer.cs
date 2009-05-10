@@ -1,0 +1,148 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Resto.Framework.Testing
+{
+    public static class Randomizer
+    {
+        private static readonly StringBuilder RandomStringBuilder = new StringBuilder();
+        private static readonly Random RandomNumbers = new Random();
+
+        private static readonly StringBuilder Log = new StringBuilder();
+
+        internal static string GetLog()
+        {
+            var logResult = Log.ToString();
+            Log.Length = 0;
+            return logResult;
+        }
+
+        internal static void ClearLog()
+        {
+            Log.Length = 0;
+        }
+
+        private static T WriteLog<T>(string message, T value)
+        {
+            if (Log.Length == 0)
+                Log.AppendFormat("Randomizer log:").AppendLine();
+            Log.AppendFormat("    {0}{1}", message, value).AppendLine();
+            return value;
+        }
+
+
+        public static bool GetRandomBool()
+        {
+            return WriteLog("Random bool: ", GetRandomBoolInternal());
+        }
+
+        public static char GetRandomChar()
+        {
+            return WriteLog("Random char: ", GetRandomCharInternal());
+        }
+
+        public static char GetRandomChar(int minValue, int maxValue)
+        {
+            return WriteLog("Random char: ", GetRandomCharInternal(minValue, maxValue));
+        }
+
+        public static decimal GetRandomDecimal(int maxIntSize, int maxFractSize)
+        {
+            return WriteLog("Random decimal: ", (decimal)GetRandomDoubleInternal(maxIntSize, maxFractSize));
+        }
+
+        public static double GetRandomDouble(int maxIntSize, int maxFractSize)
+        {
+            return WriteLog("Random double: ", GetRandomDoubleInternal(maxIntSize, maxFractSize));
+        }
+
+        public static int GetRandomInt32()
+        {
+            return WriteLog("Random int: ", GetRandomInt32Internal(Int32.MinValue, Int32.MaxValue));
+        }
+
+        public static int GetRandomInt32(int minValue, int maxValue)
+        {
+            return WriteLog("Random int: ", GetRandomInt32Internal(minValue, maxValue));
+        }
+
+
+        public static string GetRandomString(int length)
+        {
+            RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
+            for (var i = 0; i < length; i++)
+            {
+                RandomStringBuilder.Append(GetRandomCharInternal());
+            }
+            return WriteLog("Random string: ", RandomStringBuilder.ToString());
+        }
+
+        public static string GetRandomStringLatin1(int length)
+        {
+            const int MIN_VALUE_UPPER = (int)'A';
+            const int MAX_VALUE_UPPER = (int)'Z';
+            const int MIN_VALUE_LOWER = (int)'a';
+            const int MAX_VALUE_LOWER = (int)'z';
+
+            RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
+            
+            for (var i = 0; i < length; i++)
+            {
+                RandomStringBuilder.Append(GetRandomBoolInternal()
+                    ? GetRandomCharInternal(MIN_VALUE_UPPER, MAX_VALUE_UPPER)
+                    : GetRandomCharInternal(MIN_VALUE_LOWER, MAX_VALUE_LOWER));
+            }
+            return WriteLog("Random Latin1 string: ", RandomStringBuilder.ToString());
+        }
+
+        private static double GetRandomDoubleInternal(int maxIntSize, int maxFractSize)
+        {
+            var intSize = GetRandomInt32Internal(0, maxIntSize + 1);
+            var fractSize = GetRandomInt32Internal(0, maxFractSize + 1);
+            var intPart = GetRandomInt32Internal(0, (int)Math.Pow(10, intSize));
+            var fractPart = GetRandomInt32Internal(0, (int)Math.Pow(10, fractSize));
+
+            return fractPart * Math.Pow(0.1, fractSize) + intPart;
+        }
+
+        private static bool GetRandomBoolInternal()
+        {
+            return GetRandomInt32Internal(0, 2) == 1;
+        }
+
+        private static char GetRandomCharInternal()
+        {
+            return (char)GetRandomInt32Internal(0x0000, 0xFFFF);
+        }
+
+        private static char GetRandomCharInternal(int minValue, int maxValue)
+        {
+            return (char)GetRandomInt32Internal(minValue, maxValue);
+        }
+
+        private static int GetRandomInt32Internal(int minValue, int maxValue)
+        {
+            return RandomNumbers.Next(minValue, maxValue);
+        }
+
+        public static T GetRandomObject<T>(params T[] objects)
+        {
+            return objects[GetRandomInt32(0, objects.Length)];
+        }
+
+        public static void Shuffle<T>(IList<T> items)
+        {
+            var n = items.Count;
+            while (n > 1)
+            {
+                var k = RandomNumbers.Next(n);
+                n--;
+                var temp = items[n];
+                items[n] = items[k];
+                items[k] = temp;
+            }
+        }
+
+    }
+}
