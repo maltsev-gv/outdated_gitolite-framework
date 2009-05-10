@@ -26,7 +26,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf5Symbols()
         {
-            var str = GetRandomString(5);
+            var str = Randomizer.GetRandomString(5);
             textBlock.Expect(tb => tb.Append(str, 0, 5)).Callback(() => position = 15);
             SplitFormatter.Instance.Format(textBlock.Object, str);
             Assert.AreEqual(15, position);
@@ -36,7 +36,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf15Symbols()
         {
-            var str = GetRandomStringLatin1(15);
+            var str = Randomizer.GetRandomStringLatin1(15);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 15)).InOrder(order, 1).Callback(() => position = 15);
@@ -53,7 +53,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf38Symbols()
         {
-            var str = GetRandomStringLatin1(38);
+            var str = Randomizer.GetRandomStringLatin1(38);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 1).Callback(() => position = 20);
@@ -73,7 +73,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void SplitFormatter_Format_LineOf26SymbolsFullLine()
         {
             position = lineLength;
-            var str = GetRandomStringLatin1(26);
+            var str = Randomizer.GetRandomStringLatin1(26);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 1).Callback(() => position = 20);
@@ -92,8 +92,8 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void SplitFormatter_Format_LineOf16SymbolsFullLineWithSpaces()
         {
             position = lineLength;
-            var str = string.Concat(new string(' ', 2), GetRandomStringLatin1(8),
-                                    new string(' ', 3), GetRandomStringLatin1(3));
+            var str = string.Concat(new string(' ', 2), Randomizer.GetRandomStringLatin1(8),
+                                    new string(' ', 3), Randomizer.GetRandomStringLatin1(3));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 2, 14)).InOrder(order, 1).Callback(() => position = 16);
@@ -111,7 +111,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void SplitFormatter_Format_LineOf40SymbolsEmptyLine()
         {
             position = 0;
-            var str = GetRandomStringLatin1(40);
+            var str = Randomizer.GetRandomStringLatin1(40);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 0).Callback(() => position = 20);
@@ -130,9 +130,9 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void SplitFormatter_Format_LineOf40SymbolsEmptyLineWithSpaces()
         {
             position = 0;
-            var str = string.Concat(GetRandomStringLatin1(10), new string(' ', 2), GetRandomStringLatin1(8),
-                                    new string(' ', 3), GetRandomStringLatin1(3),
-                                    new string(' ', 2), GetRandomStringLatin1(8), new string(' ', 4));
+            var str = string.Concat(Randomizer.GetRandomStringLatin1(10), new string(' ', 2), Randomizer.GetRandomStringLatin1(8),
+                                    new string(' ', 3), Randomizer.GetRandomStringLatin1(3),
+                                    new string(' ', 2), Randomizer.GetRandomStringLatin1(8), new string(' ', 4));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 0).Callback(() => position = 20);
@@ -150,9 +150,9 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf40SymbolsWithSpaces()
         {
-            var str = string.Join(" ", new[] {GetRandomStringLatin1(3),
-                                              GetRandomStringLatin1(4), GetRandomStringLatin1(8), 
-                                              GetRandomStringLatin1(8), GetRandomStringLatin1(13)});
+            var str = string.Join(" ", new[] {Randomizer.GetRandomStringLatin1(3),
+                                              Randomizer.GetRandomStringLatin1(4), Randomizer.GetRandomStringLatin1(8), 
+                                              Randomizer.GetRandomStringLatin1(8), Randomizer.GetRandomStringLatin1(13)});
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 8)).InOrder(order, 0).Callback(() => position = 20);
@@ -171,10 +171,10 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf35WithSpacesAtStart()
         {
-            var str = string.Concat(" ", GetRandomStringLatin1(3), " ",
-                                    GetRandomStringLatin1(4), new string(' ', 5),
-                                    GetRandomStringLatin1(8), new string(' ', 2),
-                                    GetRandomStringLatin1(11));
+            var str = string.Concat(" ", Randomizer.GetRandomStringLatin1(3), " ",
+                                    Randomizer.GetRandomStringLatin1(4), new string(' ', 5),
+                                    Randomizer.GetRandomStringLatin1(8), new string(' ', 2),
+                                    Randomizer.GetRandomStringLatin1(11));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 9)).InOrder(order, 0).Callback(() => position = 20);
@@ -193,10 +193,10 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf40SpacesAtEnd()
         {
-            var str = string.Concat(GetRandomStringLatin1(3), " ",
-                                    GetRandomStringLatin1(4), new string(' ', 5),
-                                    GetRandomStringLatin1(5), new string(' ', 2),
-                                    GetRandomStringLatin1(7), new string(' ', 6));
+            var str = string.Concat(Randomizer.GetRandomStringLatin1(3), " ",
+                                    Randomizer.GetRandomStringLatin1(4), new string(' ', 5),
+                                    Randomizer.GetRandomStringLatin1(5), new string(' ', 2),
+                                    Randomizer.GetRandomStringLatin1(7), new string(' ', 6));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 8)).InOrder(order, 0).Callback(() => position = 20);
@@ -214,10 +214,10 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf39SpacesAtEndExceededLine()
         {
-            var str = string.Concat(GetRandomStringLatin1(3), " ",
-                                    GetRandomStringLatin1(4), new string(' ', 5),
-                                    GetRandomStringLatin1(5), new string(' ', 2),
-                                    GetRandomStringLatin1(11), new string(' ', 8));
+            var str = string.Concat(Randomizer.GetRandomStringLatin1(3), " ",
+                                    Randomizer.GetRandomStringLatin1(4), new string(' ', 5),
+                                    Randomizer.GetRandomStringLatin1(5), new string(' ', 2),
+                                    Randomizer.GetRandomStringLatin1(11), new string(' ', 8));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 8)).InOrder(order, 0).Callback(() => position = 20);
@@ -235,13 +235,13 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf64WithLineBreaks()
         {
-            var str = string.Concat(GetRandomStringLatin1(3), " ",
-                                    GetRandomStringLatin1(4), new string(' ', 5),
-                                    GetRandomStringLatin1(5), "\n",
-                                    GetRandomStringLatin1(11), new string(' ', 8), "\n",
-                                    GetRandomStringLatin1(10), new string(' ', 3),
-                                    GetRandomStringLatin1(5), "\r\n",
-                                    GetRandomStringLatin1(5));
+            var str = string.Concat(Randomizer.GetRandomStringLatin1(3), " ",
+                                    Randomizer.GetRandomStringLatin1(4), new string(' ', 5),
+                                    Randomizer.GetRandomStringLatin1(5), "\n",
+                                    Randomizer.GetRandomStringLatin1(11), new string(' ', 8), "\n",
+                                    Randomizer.GetRandomStringLatin1(10), new string(' ', 3),
+                                    Randomizer.GetRandomStringLatin1(5), "\r\n",
+                                    Randomizer.GetRandomStringLatin1(5));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 8)).InOrder(order, 0).Callback(() => position = 20);
@@ -262,7 +262,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf30WithLineBreaksAndSpaces()
         {
-            var str = string.Concat(GetRandomStringLatin1(10), new string(' ', 15),
+            var str = string.Concat(Randomizer.GetRandomStringLatin1(10), new string(' ', 15),
                                     "\r\n", new string(' ', 3));
             var order = new CallOrder();
 
@@ -278,10 +278,10 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf72WithLineBreaksAtTheEnd()
         {
-            var str = string.Concat(GetRandomStringLatin1(20), "\n",
-                                    GetRandomStringLatin1(11), new string(' ', 9), "\r\n",
-                                    GetRandomStringLatin1(5), new string(' ', 2),
-                                    GetRandomStringLatin1(18), new string(' ', 2), "\r\n");
+            var str = string.Concat(Randomizer.GetRandomStringLatin1(20), "\n",
+                                    Randomizer.GetRandomStringLatin1(11), new string(' ', 9), "\r\n",
+                                    Randomizer.GetRandomStringLatin1(5), new string(' ', 2),
+                                    Randomizer.GetRandomStringLatin1(18), new string(' ', 2), "\r\n");
             var order = new CallOrder();
 
             position = 20;

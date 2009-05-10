@@ -14,8 +14,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         public void TagFLine_Format()
         {
             var tapeMock = Mockery.Create<ITape>();
-            var oldFillSymbols = GetRandomStringLatin1(3);
-            var newFillSymbols = GetRandomStringLatin1(4);
+            var oldFillSymbols = Randomizer.GetRandomStringLatin1(3);
+            var newFillSymbols = Randomizer.GetRandomStringLatin1(4);
             var currentSymbols = oldFillSymbols;
 
             var callOrder = new CallOrder();

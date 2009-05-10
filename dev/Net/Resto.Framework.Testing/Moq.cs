@@ -39,5 +39,13 @@ namespace Resto.Framework.Testing
         {
             return list.Select(o => o.Object);
         }
+
+        public static IEnumerable<IMock<T>> CreateEnumerable<T>(int count) where T : class 
+        {
+            for (var i = 0; i < count; i++)
+            {
+                yield return TestBase.Mockery.Create<T>();
+            }
+        }
     }
 }

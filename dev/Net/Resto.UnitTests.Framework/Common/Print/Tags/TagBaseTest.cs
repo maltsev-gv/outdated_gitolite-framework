@@ -15,14 +15,14 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         public void TagBase_Format() {
             var tapeMock = Mockery.Create<ITape>();
 
-            var tagBaseName = GetRandomStringLatin1(5);
+            var tagBaseName = Randomizer.GetRandomStringLatin1(5);
             var tagBaseMock = new Mock<TagBase>(MockBehavior.Default, tagBaseName) {CallBase = true};
 
-            var innerTag1Name = GetRandomStringLatin1(5);
+            var innerTag1Name = Randomizer.GetRandomStringLatin1(5);
             var innerTag1Mock = Mockery.Create<ITag>();
             
 
-            var innerTag2Name = GetRandomStringLatin1(5);
+            var innerTag2Name = Randomizer.GetRandomStringLatin1(5);
             var innerTag2Mock = Mockery.Create<ITag>();
             
 
@@ -37,11 +37,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                            };
 
             var tagBaseNode = doc.CreateElement(tagBaseName);
-            var innerText1Node = doc.CreateTextNode(GetRandomStringLatin1(15));
+            var innerText1Node = doc.CreateTextNode(Randomizer.GetRandomStringLatin1(15));
             var innerTag1Node = doc.CreateElement(innerTag1Name);
-            var innerText2Node = doc.CreateTextNode(GetRandomStringLatin1(20));
+            var innerText2Node = doc.CreateTextNode(Randomizer.GetRandomStringLatin1(20));
             var innerTag2Node = doc.CreateElement(innerTag2Name);
-            var innerText3Node = doc.CreateTextNode(GetRandomStringLatin1(25));
+            var innerText3Node = doc.CreateTextNode(Randomizer.GetRandomStringLatin1(25));
 
             doc.DocumentElement.AppendChild(tagBaseNode);
             tagBaseNode.AppendChild(innerText1Node);

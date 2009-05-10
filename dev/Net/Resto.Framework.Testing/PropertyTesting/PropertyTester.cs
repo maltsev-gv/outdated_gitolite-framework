@@ -7,7 +7,7 @@
             properties.ForEach(p => p.SetOldValue());
             properties.ForEach(p => p.SetNewValue());
             properties.ForEach(p => p.CheckNewValue());
-            TestBase.Shuffle(properties);
+            Randomizer.Shuffle(properties);
             properties.ForEach(p => p.SetOldValue());
             properties.ForEach(p => p.CheckOldValue());
         }
@@ -18,7 +18,7 @@
             readOnlyPropertyGetters.ForEach(p => p.SaveValue());
             properties.ForEach(p => p.SetNewValue());
             properties.ForEach(p => p.CheckNewValue());
-            TestBase.Shuffle(properties);
+            Randomizer.Shuffle(properties);
             properties.ForEach(p => p.SetOldValue());
             properties.ForEach(p => p.CheckOldValue());
             readOnlyPropertyGetters.ForEach(p => p.CheckValue());

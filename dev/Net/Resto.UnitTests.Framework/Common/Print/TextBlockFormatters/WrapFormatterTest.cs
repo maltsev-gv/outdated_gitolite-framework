@@ -26,7 +26,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void WrapFormatter_Format_LineOf5Symbols()
         {
-            var str = GetRandomString(5);
+            var str = Randomizer.GetRandomString(5);
             textBlock.Expect(tb => tb.Append(str, 0, 5)).Callback(() => position = 15);
             WrapFormatter.Instance.Format(textBlock.Object, str);
             Assert.AreEqual(15, position);
@@ -36,7 +36,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void WrapFormatter_Format_LineOf15Symbols()
         {
-            var str = GetRandomString(15);
+            var str = Randomizer.GetRandomString(15);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 10)).InOrder(order, 0).Callback(() => position = 20);
@@ -53,7 +53,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void WrapFormatter_Format_LineOf38Symbols()
         {
-            var str = GetRandomString(38);
+            var str = Randomizer.GetRandomString(38);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 10)).InOrder(order, 0).Callback(() => position = 20);
@@ -73,7 +73,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void WrapFormatter_Format_LineOf26SymbolsFullLine()
         {
             position = lineLength;
-            var str = GetRandomString(26);
+            var str = Randomizer.GetRandomString(26);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 1).Callback(() => position = 20);
@@ -92,7 +92,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void WrapFormatter_Format_LineOf40SymbolsEmptyLine()
         {
             position = 0;
-            var str = GetRandomString(40);
+            var str = Randomizer.GetRandomString(40);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 0).Callback(() => position = 20);
@@ -110,8 +110,8 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void WrapFormatter_Format_LineOf40SymbolsWithSpaces()
         {
-            var str = string.Format("{0} {1} {2} {3}", GetRandomString(7),
-                                    GetRandomString(11), GetRandomString(8), GetRandomString(11));
+            var str = string.Format("{0} {1} {2} {3}", Randomizer.GetRandomString(7),
+                                    Randomizer.GetRandomString(11), Randomizer.GetRandomString(8), Randomizer.GetRandomString(11));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 10)).InOrder(order, 0).Callback(() => position = 20);

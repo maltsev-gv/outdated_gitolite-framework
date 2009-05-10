@@ -7,6 +7,22 @@ namespace Resto.Framework.Testing
 {
     public static class EnumerableAssert
     {
+        public static bool CompareById<U, V>(IEnumerable<U> expected, IEnumerable<V> actual)
+            where U : IEntity
+            where V : IEntity
+        {
+            var actualEnumerator = actual.GetEnumerator();
+            foreach (U u in expected)
+            {
+                if (!actualEnumerator.MoveNext())
+                    return false;
+                var v = actualEnumerator.Current;
+                if (u.Id != v.Id)
+                    return false;
+            }
+            return !actualEnumerator.MoveNext();
+        }
+        
         public static void AreEqualById<U, V>(IEnumerable<U> expected, IEnumerable<V> actual)
             where U : IEntity
             where V : IEntity
@@ -41,12 +57,13 @@ namespace Resto.Framework.Testing
 
         private static string ElementsNotEqualMessage(object u, object v, int position)
         {
-            return string.Format("Element {0} at position {2} in actual collection isn't equal to element {1} in expected one", v, u, position);
+            return String.Format("Element {0} at position {2} in actual collection isn't equal to element {1} in expected one", v, u, position);
         }
 
         private static string ActualCollectionLongerThanExpectedMessage()
         {
             return "Actual collection is longer than expected one";
         }
+
     }
 }

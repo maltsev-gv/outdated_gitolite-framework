@@ -20,9 +20,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
         public void AlignCenter_Format()
         {
             var line = new StringBuilder(15, 15);
-            var fillSymbols = GetRandomString(3);
+            var fillSymbols = Randomizer.GetRandomString(3);
             var width = 13;
-            var initialString = GetRandomString(4);
+            var initialString = Randomizer.GetRandomString(4);
             var expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1),
                                          initialString, fillSymbols, fillSymbols.Substring(0, 2));
 
@@ -36,7 +36,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
         public void AlignCenter_Format_EmptyString()
         {
             var line = new StringBuilder(10, 10);
-            var fillSymbols = GetRandomString(3);
+            var fillSymbols = Randomizer.GetRandomString(3);
             var width = 9;
             var expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1),
                                          fillSymbols, fillSymbols.Substring(0, 2));

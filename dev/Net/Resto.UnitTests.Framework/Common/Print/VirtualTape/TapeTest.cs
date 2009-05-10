@@ -29,7 +29,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             defaultFontPack = CreateFontPack(20, 30, 40);
             defaultFont = defaultFontPack.Font0;
             defaultAlignMock = Mockery.Create<IAlign>();
-            defaultFillSymbols = GetRandomStringLatin1(3);
+            defaultFillSymbols = Randomizer.GetRandomStringLatin1(3);
             defaultFormatterMock = Mockery.Create<ITextBlockFormatter>();
             
             defaultTape = new Tape(defaultFontPack)
@@ -67,7 +67,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(WrapFormatter.Instance, tape.TextBlockFormatter);
             Assert.AreEqual(AlignLeft.Instance, tape.Align);
 
-            var input = GetRandomStringLatin1(10);
+            var input = Randomizer.GetRandomStringLatin1(10);
             textBlock.Append(input);
             Assert.AreEqual(10, textBlock.Position);
             Assert.AreEqual(tape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
@@ -82,7 +82,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             PropertyTester.VerifyPropertySet(new PropertyList
                                                  {
                                                      {() => tape.FillSymbols, v => tape.FillSymbols = v,
-                                                         GetRandomStringLatin1(3), GetRandomStringLatin1(4)},
+                                                         Randomizer.GetRandomStringLatin1(3), Randomizer.GetRandomStringLatin1(4)},
                                                      {() => tape.TextBlockFormatter, v => tape.TextBlockFormatter = v,
                                                          defaultFormatterMock.Object, Mockery.Create<ITextBlockFormatter>().Object}
                                                  }, new ReadOnlyPropertyList
@@ -114,7 +114,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_Append()
         {
             var length = 10;
-            var input = GetRandomStringLatin1(length);
+            var input = Randomizer.GetRandomStringLatin1(length);
             var textBlock = (ITextBlock) defaultTape;
             var expected = input;
 
@@ -146,7 +146,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_NewLine()
         {
             var inputStringLength = 10;
-            var input = GetRandomStringLatin1(inputStringLength);
+            var input = Randomizer.GetRandomStringLatin1(inputStringLength);
             var textBlock = (ITextBlock)defaultTape;
 
             defaultAlignMock
@@ -178,7 +178,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             inputStringLength = 12;
-            input = GetRandomStringLatin1(inputStringLength);
+            input = Randomizer.GetRandomStringLatin1(inputStringLength);
             textBlock.Append(input);
             Assert.AreEqual(inputStringLength, textBlock.Position);
             textBlock.NewLine();
@@ -191,7 +191,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
-            input = GetRandomStringLatin1(inputStringLength) + "  " + GetRandomStringLatin1(inputStringLength);
+            input = Randomizer.GetRandomStringLatin1(inputStringLength) + "  " + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line = new StringBuilder(input);
             AlignJustify.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
             var justifyFormatted = line.ToString();
@@ -207,7 +207,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_AppendTextBlock()
         {
             var length = 10;
-            var input = GetRandomStringLatin1(length);
+            var input = Randomizer.GetRandomStringLatin1(length);
             defaultFormatterMock
                 .Expect(f => f.Format(defaultTape, input))
                 .Callback(() => ((ITextBlock)defaultTape).Append(input));
@@ -223,8 +223,8 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [TestMethod]
         public void Tape_AppendTextBlock_WithFormat_1Paramter()
         {
-            var formatString = GetRandomStringLatin1(10) + "{0}" + GetRandomStringLatin1(10);
-            var param = GetRandomStringLatin1(13);
+            var formatString = Randomizer.GetRandomStringLatin1(10) + "{0}" + Randomizer.GetRandomStringLatin1(10);
+            var param = Randomizer.GetRandomStringLatin1(13);
             var extectedString = formatString.Replace("{0}", param);
             Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack);
             tapeMock.Expect(f => f.AppendTextBlock(extectedString));
@@ -235,10 +235,10 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [TestMethod]
         public void Tape_AppendTextBlock_WithFormat_2Paramters()
         {
-            var formatString = GetRandomStringLatin1(10) + "{1}" + GetRandomStringLatin1(10)
-                               + "{0}" + GetRandomStringLatin1(5);
-            var param1 = GetRandomStringLatin1(13);
-            var param2 = GetRandomStringLatin1(14);
+            var formatString = Randomizer.GetRandomStringLatin1(10) + "{1}" + Randomizer.GetRandomStringLatin1(10)
+                               + "{0}" + Randomizer.GetRandomStringLatin1(5);
+            var param1 = Randomizer.GetRandomStringLatin1(13);
+            var param2 = Randomizer.GetRandomStringLatin1(14);
             var extectedString = formatString.Replace("{0}", param1).Replace("{1}", param2);
             Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack);
             tapeMock.Expect(f => f.AppendTextBlock(extectedString));
@@ -255,8 +255,8 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var parameters = new object[n];
             for(int i=0; i<n; i++ )
             {
-                var salt = GetRandomStringLatin1(4);
-                parameters[i] = GetRandomStringLatin1(7);
+                var salt = Randomizer.GetRandomStringLatin1(4);
+                parameters[i] = Randomizer.GetRandomStringLatin1(7);
                 formatStringBuilder.AppendFormat("{0}{{{1}}}", salt, i);
                 expectedStringBuilder.AppendFormat("{0}{1}", salt, parameters[i]);
             }
@@ -274,11 +274,11 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             newAlign.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultFillSymbols));
             defaultAlignMock.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols));
 
-            textBlock.Append(GetRandomStringLatin1(GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
+            textBlock.Append(Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
             defaultTape.SetFont(defaultFontPack.Font2);
-            textBlock.Append(GetRandomStringLatin1(GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
+            textBlock.Append(Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
             defaultTape.SetAlign(newAlign.Object);
-            textBlock.Append(GetRandomStringLatin1(GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
+            textBlock.Append(Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
 
             Assert.IsTrue(defaultTape.TotalLength > 0);
             Assert.IsTrue(textBlock.Position > 0);
@@ -295,7 +295,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(WrapFormatter.Instance, defaultTape.TextBlockFormatter);
             Assert.AreEqual(AlignLeft.Instance, defaultTape.Align);
 
-            var input = GetRandomStringLatin1(10);
+            var input = Randomizer.GetRandomStringLatin1(10);
             textBlock.Append(input);
             Assert.AreEqual(10, textBlock.Position);
             Assert.AreEqual(defaultTape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
@@ -306,7 +306,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_GetLines()
         {
             var inputStringLength = 5;
-            var input = GetRandomStringLatin1(inputStringLength);
+            var input = Randomizer.GetRandomStringLatin1(inputStringLength);
             var textBlock = (ITextBlock)defaultTape;
             Func<string, string> getExpected = s => string.Concat(defaultTape.CurrentFont.Esc, s,
                                                                   new string(' ', defaultTape.CurrentFont.Width - s.Length));
@@ -336,7 +336,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(1, defaultTape.GetLines().Count);
             Assert.AreEqual(getExpected(input), defaultTape.GetLines()[0]);
 
-            var newInput = input + GetRandomStringLatin1(inputStringLength);
+            var newInput = input + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line0Expected = getExpected(input + newInput);
 
             textBlock.Append(newInput);
@@ -351,7 +351,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             inputStringLength = 8;
-            var anotherInput = GetRandomStringLatin1(inputStringLength);
+            var anotherInput = Randomizer.GetRandomStringLatin1(inputStringLength);
             var line1Expected = getExpected(anotherInput);
 
             textBlock.Append(anotherInput);
@@ -370,7 +370,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
-            input = GetRandomStringLatin1(inputStringLength) + "  " + GetRandomStringLatin1(inputStringLength);
+            input = Randomizer.GetRandomStringLatin1(inputStringLength) + "  " + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line = new StringBuilder(input);
             AlignLeft.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
             var leftFormatted = line.ToString();
@@ -385,7 +385,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_NewParagraph()
         {
             var inputStringLength = 10;
-            var input = GetRandomStringLatin1(inputStringLength);
+            var input = Randomizer.GetRandomStringLatin1(inputStringLength);
             var textBlock = (ITextBlock)defaultTape;
 
             defaultAlignMock
@@ -418,7 +418,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 12;
-            input = GetRandomStringLatin1(inputStringLength);
+            input = Randomizer.GetRandomStringLatin1(inputStringLength);
             defaultTape.AppendTextBlock(input);
             Assert.AreEqual(inputStringLength, textBlock.Position);
             defaultTape.NewParagraph();
@@ -431,7 +431,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(3, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
-            input = GetRandomStringLatin1(inputStringLength) + "  " + GetRandomStringLatin1(inputStringLength);
+            input = Randomizer.GetRandomStringLatin1(inputStringLength) + "  " + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line = new StringBuilder(input);
             AlignLeft.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
             var leftFormatted = line.ToString();
@@ -446,9 +446,9 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [TestMethod]
         public void Tape_Print_IEnumerable()
         {
-            var tagName1 = GetRandomStringLatin1(3);
-            var tagName2 = GetRandomStringLatin1(4);
-            var tagName3 = GetRandomStringLatin1(5);
+            var tagName1 = Randomizer.GetRandomStringLatin1(3);
+            var tagName2 = Randomizer.GetRandomStringLatin1(4);
+            var tagName3 = Randomizer.GetRandomStringLatin1(5);
             var tag1 = Mockery.Create<ITag>();
             var tag2 = Mockery.Create<ITag>();
             var tag3 = Mockery.Create<ITag>();
@@ -500,9 +500,9 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [TestMethod]
         public void Tape_Print_Dictionary()
         {
-            var tagName1 = GetRandomStringLatin1(3);
-            var tagName2 = GetRandomStringLatin1(4);
-            var tagName3 = GetRandomStringLatin1(5);
+            var tagName1 = Randomizer.GetRandomStringLatin1(3);
+            var tagName2 = Randomizer.GetRandomStringLatin1(4);
+            var tagName3 = Randomizer.GetRandomStringLatin1(5);
             var tag1 = Mockery.Create<ITag>();
             var tag2 = Mockery.Create<ITag>();
             var tag3 = Mockery.Create<ITag>();
@@ -542,7 +542,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_SetAlign()
         {
             var inputStringLength = 10;
-            var input = GetRandomStringLatin1(inputStringLength);
+            var input = Randomizer.GetRandomStringLatin1(inputStringLength);
             var textBlock = (ITextBlock)defaultTape;
 
             var sb = new StringBuilder(defaultFontPack.Font2.Width + 4, defaultFontPack.Font2.Width + 4);
@@ -591,7 +591,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_SetFont()
         {
             var inputStringLength = 10;
-            var input = GetRandomStringLatin1(inputStringLength);
+            var input = Randomizer.GetRandomStringLatin1(inputStringLength);
             var textBlock = (ITextBlock)defaultTape;
             defaultTape.SetAlign(AlignJustify.Instance);
 
@@ -636,7 +636,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void Tape_SetFont_ArgumentOutOfRangeException()
         {
-            defaultTape.SetFont(new Font{Esc = GetRandomStringLatin1(5), Width = 50});
+            defaultTape.SetFont(new Font{Esc = Randomizer.GetRandomStringLatin1(5), Width = 50});
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)

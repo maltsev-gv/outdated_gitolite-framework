@@ -19,15 +19,15 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
         [TestMethod]
         public void AlignJustify_Format()
         {
-            var fillSymbols = GetRandomStringLatin1(3);
-            var word0 = GetRandomStringLatin1(5);
+            var fillSymbols = Randomizer.GetRandomStringLatin1(3);
+            var word0 = Randomizer.GetRandomStringLatin1(5);
             var word0Space = new string(' ', 2);
-            var word1 = GetRandomStringLatin1(3);
+            var word1 = Randomizer.GetRandomStringLatin1(3);
             var word1NoBreakSpace = "\u00A0";
             var word1Space = new string(' ', 1);
-            var word2 = GetRandomStringLatin1(4);
+            var word2 = Randomizer.GetRandomStringLatin1(4);
             var word2Space = new string(' ', 3);
-            var word3 = GetRandomStringLatin1(4);
+            var word3 = Randomizer.GetRandomStringLatin1(4);
             var initialString = string.Concat(word0, word0Space, word1, word1Space, word1NoBreakSpace,
                                               word2, word2Space, word3);
             var width = initialString.Length + 16;
@@ -47,8 +47,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
         [TestMethod]
         public void AlignJustify_Format_NoSpaces()
         {
-            var fillSymbols = GetRandomStringLatin1(3);
-            var initialString = GetRandomStringLatin1(5);
+            var fillSymbols = Randomizer.GetRandomStringLatin1(3);
+            var initialString = Randomizer.GetRandomStringLatin1(5);
             var width = initialString.Length + 5;
             var line = new StringBuilder(width + 2, width + 2);
 
@@ -63,7 +63,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
         public void AlignJustify_FormatEmpty_String()
         {
             var line = new StringBuilder(10, 10);
-            var fillSymbols = GetRandomString(3);
+            var fillSymbols = Randomizer.GetRandomString(3);
             var width = 8;
             var expected = string.Concat(fillSymbols, fillSymbols, fillSymbols.Substring(0, 2));
 

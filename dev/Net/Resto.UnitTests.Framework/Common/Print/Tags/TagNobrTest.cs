@@ -22,8 +22,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var doc = new XmlDocument();
             doc.LoadXml("<doc></doc>");
 
-            var line1 = GetRandomStringLatin1(15);
-            var line2 = GetRandomStringLatin1(14);
+            var line1 = Randomizer.GetRandomStringLatin1(15);
+            var line2 = Randomizer.GetRandomStringLatin1(14);
 
             doc.DocumentElement.AppendChild(doc.CreateTextNode(line1));
             doc.DocumentElement.AppendChild(doc.CreateElement(TagNobr.Instance.Name));

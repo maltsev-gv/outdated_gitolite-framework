@@ -53,8 +53,15 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Aspects\ActivatorWrapper.cs" />
+    <Compile Include="Aspects\ITestAspect.cs" />
+    <Compile Include="Aspects\RandomDataLoggingAspect.cs" />
+    <Compile Include="Aspects\RandomDataLoggingAttribute.cs" />
+    <Compile Include="Aspects\TestAspect.cs" />
+    <Compile Include="Aspects\TestProperty.cs" />
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />
+    <Compile Include="ExtendedTestAttribute.cs" />
     <Compile Include="MockDispatcherHelperAttribute.cs" />
     <Compile Include="Moq.cs" />
     <Compile Include="Moq.OrderedExpect.cs" />
@@ -68,7 +75,9 @@
     <Compile Include="PropertyTesting\PropertyTester.cs" />
     <Compile Include="PropertyTesting\ReadOnlyProperty.cs" />
     <Compile Include="PropertyTesting\ReadOnlyPropertyList.cs" />
+    <Compile Include="Randomizer.cs" />
     <Compile Include="TestBase.cs" />
+    <Compile Include="TestContextAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Resto.Framework\Resto.Framework.csproj">
