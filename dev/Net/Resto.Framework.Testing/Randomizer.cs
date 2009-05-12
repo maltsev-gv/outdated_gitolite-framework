@@ -67,6 +67,12 @@ namespace Resto.Framework.Testing
             return WriteLog("Random int: ", GetRandomInt32Internal(minValue, maxValue));
         }
 
+        private static TimeSpan maxOffset = DateTime.MaxValue - DateTime.MinValue;
+
+        public static DateTime GetRandomDateTime()
+        {
+            return WriteLog("Random date: ", new DateTime(DateTime.MinValue.Ticks + GetRandomInt32(0, Math.Abs((int)maxOffset.Ticks))));
+        }
 
         public static string GetRandomString(int length)
         {
