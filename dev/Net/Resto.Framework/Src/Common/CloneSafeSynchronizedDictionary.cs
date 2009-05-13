@@ -1,6 +1,6 @@
 ﻿namespace System.Collections.Generic
 {
-    public class CloneSafeSynchronizedDictionary<TKey, TValue> : IDictionary<TKey, TValue>, IDictionary, ICloneable
+    public class CloneSafeSynchronizedDictionary<TKey, TValue> : IClonebleDictionary<TKey, TValue>, IDictionary, ICloneable
     {
         #region Fields / Properties
 

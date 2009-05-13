@@ -252,6 +252,7 @@
     <Compile Include="Src\Common\Helpers\UnityHelper.cs" />
     <Compile Include="Src\Common\Helpers\UserProfilesHelper.cs" />
     <Compile Include="Src\Common\Helpers\Win32Helper.cs" />
+    <Compile Include="Src\Common\ICustomCollections.cs" />
     <Compile Include="Src\Common\IDiscountTypeManager.cs" />
     <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />

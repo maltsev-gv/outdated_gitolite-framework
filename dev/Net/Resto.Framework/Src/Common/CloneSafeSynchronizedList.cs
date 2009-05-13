@@ -1,13 +1,36 @@
 ﻿namespace System.Collections.Generic
 {
 
+    public static class CollectionsHelper
+    {
+        public static CloneSafeSynchronizedList<T> ToCloneSafeList<T>(this IEnumerable<T> list)
+        {
+            return new CloneSafeSynchronizedList<T>(new object(), list);
+        }
+
+        public static DeepCloneSafeSynchronizedList<T> ToDeepCloneSafeList<T>(this IEnumerable<T> list) where T : ICloneable
+        {
+            return new DeepCloneSafeSynchronizedList<T>(new object(), list);
+        }
+
+        public static CloneSafeSynchronizedDictionary<TKey, TValue> ToDeepCloneSafeDictionary<TKey, TValue>(this IDictionary<TKey, TValue> list)
+        {
+            var dictionary = new CloneSafeSynchronizedDictionary<TKey, TValue>();
+            foreach (var value in new Dictionary<TKey, TValue>(list))
+            {
+                dictionary[value.Key] = value.Value;
+            }
+            return dictionary;
+        }
+    }
+
     public class DeepCloneSafeSynchronizedList<T> : CloneSafeSynchronizedList<T> where T : ICloneable
     {
         public DeepCloneSafeSynchronizedList()
         {
         }
 
-        protected DeepCloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
+        public DeepCloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
             : base(syncRoot, list)
         {
         }
@@ -25,7 +48,7 @@
             }
         }
     }
-    public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, ICloneable
+    public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, IClonebleList<T>
     {
         #region Contructors
 
@@ -34,7 +57,7 @@
 
         }
 
-        protected CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
+        public CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
             : base(syncRoot, list)
         {
 
