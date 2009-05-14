@@ -66,5 +66,13 @@ namespace Resto.Framework.Common
         {
             return sum * percent / 100.0m;
         }
+
+        public static decimal[] Split(decimal amount, decimal multiplicand, decimal divisor)
+        {
+            var results = new decimal[2];
+            results[0] = MoneyRound(amount * multiplicand / divisor);
+            results[1] = amount - results[0];
+            return results;
+        }
     }
 }
