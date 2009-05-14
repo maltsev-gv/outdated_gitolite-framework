@@ -180,6 +180,9 @@
     <Compile Include="Src\Common\BarCode\UPCABarCode.cs" />
     <Compile Include="Src\Common\BarCode\UPCBarCode.cs" />
     <Compile Include="Src\Common\BarCode\UPCEANBaseBarCode.cs" />
+    <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
+    <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
+    <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
     <Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
