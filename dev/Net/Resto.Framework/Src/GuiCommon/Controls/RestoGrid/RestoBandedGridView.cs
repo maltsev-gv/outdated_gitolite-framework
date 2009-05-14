@@ -7,6 +7,10 @@ using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Registrator;
 using System.ComponentModel;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using DevExpress.XtraGrid.Columns;
+using System.Windows.Forms;
+using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
+using DevExpress.Data;
 
 namespace Resto.Framework.UI.Common
 {
@@ -15,10 +19,47 @@ namespace Resto.Framework.UI.Common
         private bool allowCopy = false;
         private bool allowPaste = false;
         private bool allowCut = false;
+        private bool supportSorting = false;
 
         public RestoBandedGridView()
         {
             this.FocusedColumnChanged += new FocusedColumnChangedEventHandler(RestoBandedGridView_FocusedColumnChanged);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(RestoBandedGridView_MouseDown);
+        }
+
+        private void RestoBandedGridView_MouseDown(object sender, MouseEventArgs e)
+        {
+            if(!supportSorting)
+            {
+                return;
+            }
+            
+            BandedGridHitInfo hi = CalcHitInfo(e.Location);
+            if (hi.HitTest == BandedGridHitTest.Band && Columns!=null && hi.Band != null && hi.Band.Columns.Count > 0)
+            {
+                ColumnSortOrder currentSortOrder = hi.Band.Columns[0].SortOrder;
+                for (int i = 0; i < Columns.Count; i++)
+                {
+                    Columns[i].SortOrder = ColumnSortOrder.None;
+                }
+                GridColumn column = hi.Band.Columns[0];
+                ColumnSortOrder newSortOrder = ColumnSortOrder.Ascending;
+                if(currentSortOrder == ColumnSortOrder.Ascending)
+                {
+                    newSortOrder = ColumnSortOrder.Descending;
+                }
+                else
+                {
+                    newSortOrder = ColumnSortOrder.Ascending;
+                }
+                for (int i = 0; i < hi.Band.Columns.Count; i++)
+                {
+                    hi.Band.Columns[i].SortOrder = newSortOrder;
+                }
+
+                BeginSort();
+                EndSort();
+            }
         }
 
         private void RestoBandedGridView_FocusedColumnChanged(object sender, FocusedColumnChangedEventArgs e)
@@ -33,6 +74,13 @@ namespace Resto.Framework.UI.Common
             //        this.ActivateEditor(cell);
             //    }
             //}
+        }
+
+        [Browsable(true)]
+        public bool SupportSorting
+        {
+            get { return supportSorting; }
+            set { supportSorting = value; }
         }
 
         [Browsable(true)]
@@ -56,7 +104,7 @@ namespace Resto.Framework.UI.Common
             set { allowCut = value; }
         }
 
-        protected override DevExpress.XtraGrid.Columns.GridColumnCollection CreateColumnCollection()
+        protected override GridColumnCollection CreateColumnCollection()
         {
             return new RestoBandedGridColumnCollection(this);
         }
