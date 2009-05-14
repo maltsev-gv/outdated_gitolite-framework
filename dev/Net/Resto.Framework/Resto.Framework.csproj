@@ -102,9 +102,21 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraVerticalGrid.dll</HintPath>
     </Reference>
+    <Reference Include="GemCard, Version=1.0.3154.23777, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\ThirdParty\Net\SmartCardFmwk\GemCard.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.PointOfService, Version=1.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\ThirdParty\Net\POS\Microsoft.PointOfService.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.PointOfService.ControlBase, Version=1.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\ThirdParty\Net\POS\Microsoft.PointOfService.ControlBase.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.Unity, Version=1.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -168,6 +180,12 @@
     <Compile Include="Src\Common\BarCode\UPCABarCode.cs" />
     <Compile Include="Src\Common\BarCode\UPCBarCode.cs" />
     <Compile Include="Src\Common\BarCode\UPCEANBaseBarCode.cs" />
+    <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
+    <Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
+    <Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
+    <Compile Include="Src\Common\CardProcessor\IPOSCardReaderConfig.cs" />
+    <Compile Include="Src\Common\CardProcessor\IProcessor.cs" />
+    <Compile Include="Src\Common\CardProcessor\MagneticCardData.cs" />
     <Compile Include="Src\Common\CloneSafeSynchronizedDictionary.cs" />
     <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
     <Compile Include="Src\Common\DataClasses\IEntity.cs" />
@@ -267,6 +285,10 @@
     <Compile Include="Src\Common\Plugin\IPlugin.cs" />
     <Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
     <Compile Include="Src\Common\Plugin\PluginManager.cs" />
+    <Compile Include="Src\Common\POS\MagneticStripeReaderWraper.cs" />
+    <Compile Include="Src\Common\POS\PCSCHelpers.cs" />
+    <Compile Include="Src\Common\POS\PCSCSmartCardReader.cs" />
+    <Compile Include="Src\Common\POS\POSWraper.cs" />
     <Compile Include="Src\Common\Print\Alignment\AlignBase.cs" />
     <Compile Include="Src\Common\Print\Alignment\AlignCenter.cs" />
     <Compile Include="Src\Common\Print\Alignment\AlignJustify.cs" />
@@ -337,6 +359,7 @@
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
+    <Compile Include="Src\Common\WINAPI.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FlagConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />

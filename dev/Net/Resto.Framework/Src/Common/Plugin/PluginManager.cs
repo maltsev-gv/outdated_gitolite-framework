@@ -26,28 +26,33 @@ namespace Resto.Framework.Plugin
         #endregion
 
         #region Properties
-        
+
         /// <summary>
         /// Список загруженных плагинов
         /// </summary>
         public IList<IPlugin> Plugins { get { return plugins; } }
-        
+
         /// <summary>
         /// Список загруженных адаптеров
         /// </summary>
         public IList<IPluginAdapter> Adapters { get { return adapters; } }
-        
+
         #endregion
 
         #region Methods
-        
+        public static void LoadLibs<T>(ICollection<T> objList, string path)
+        {
+            LoadLibs(objList, path, false);
+        }
+
         /// <summary>
         /// Загрузить библиотеки (с плагинами или адаптерами)
         /// </summary>
         /// <typeparam name="T">Тип загружаемых объектов</typeparam>
         /// <param name="objList">(in/out) Список загружаемых объектов</param>
+        /// <param name="multyPluginLibs">Может ли в библиотеки быть несколько плагинов</param>
         /// <param name="path">Директория с библиотеками</param>
-        public static void LoadLibs<T> (ICollection<T> objList, string path)
+        public static void LoadLibs<T>(ICollection<T> objList, string path, bool multyPluginLibs)
         {
             try
             {
@@ -64,7 +69,8 @@ namespace Resto.Framework.Plugin
                                 if (type.GetInterface(interfaceFullName) != null)
                                 {
                                     objList.Add((T)Activator.CreateInstance(type));
-                                    break;
+                                    if (!multyPluginLibs)
+                                        break;
                                 }
                             }
                         }
@@ -108,9 +114,9 @@ namespace Resto.Framework.Plugin
         /// </summary>
         public void Activate()
         {
-            foreach(IPluginAdapter adapter in adapters)
+            foreach (IPluginAdapter adapter in adapters)
             {
-                foreach(IPlugin plugin in plugins)
+                foreach (IPlugin plugin in plugins)
                 {
                     if (adapter.IsSupportedPlugin(plugin))
                     {
@@ -127,7 +133,7 @@ namespace Resto.Framework.Plugin
         /// </summary>
         public void Deactivate()
         {
-            foreach(IPluginAdapter adapter in adapters)
+            foreach (IPluginAdapter adapter in adapters)
             {
                 adapter.Deactivate();
             }
