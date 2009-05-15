@@ -37,11 +37,11 @@ namespace Resto.Front.Common
         /// <param name="onErrorEvent"></param>
         void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent);
         ///<summary>
-        ///
+        /// Подключает все доступные на данный момент процессоры
         ///</summary>
         void Attach();
         ///<summary>
-        ///
+        /// Отключает все доступные на данный момент процессоры
         ///</summary>
         void Detach();
     }

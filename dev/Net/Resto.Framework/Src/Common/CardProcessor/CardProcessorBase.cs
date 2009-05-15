@@ -11,15 +11,12 @@ using Resto.Framework.Plugin;
 
 namespace Resto.Front.Common.Core.CardProcessor
 {
-    public class CardProcessorBase : ICardProcessor
+    public abstract class CardProcessorBase: ICardProcessor
     {
         private static readonly ILog LOG = LogFactory.Instance.GetLogger(typeof(CardProcessorBase));
 
-        protected readonly Dictionary<string, Stack<Pair<EventHandler<EventArgs<ICardInfo>>, EventHandler>>> handlers =
-            new Dictionary<string, Stack<Pair<EventHandler<EventArgs<ICardInfo>>, EventHandler>>>();
-
         protected readonly List<IProcessor> processors = new List<IProcessor>();
-        private bool claimed;
+        protected bool claimed;
 
         private const string PROCESSORS_FOLDER = "Processors";
 
@@ -29,57 +26,45 @@ namespace Resto.Front.Common.Core.CardProcessor
             set { processors.ForEach(processor => processor.Enabled = value); }
         }
 
-        public void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, string type)
-        {
-            AddCardRolledHandler(onCardRolledEvent, null, type);
-        }
-
         ///<summary>
-        ///
+        /// Загружает из плагина все доступные процессоры,
+        /// проверяет включены ли они в конфигурации и если да - подключает
         ///</summary>
-        ///<param name="onCardRolledEvent"></param>
-        /// <param name="errorHandler"></param>
-        ///<param name="type"></param>
-        public void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler errorHandler,
-                                         string type)
+        ///<param name="config"></param>
+        public virtual void CreateKeyProcessor(ICardReaderConfig config)
         {
-            if (!handlers.ContainsKey(type))
+            LOG.DebugFormat("CreateKeyProcessor called. Configured=[{0}]", config.Configured);
+            if (!config.Configured)
             {
-                handlers[type] = new Stack<Pair<EventHandler<EventArgs<ICardInfo>>, EventHandler>>();
+                return;
             }
-            handlers[type].Push(new Pair<EventHandler<EventArgs<ICardInfo>>, EventHandler>(onCardRolledEvent,
-                                                                                           errorHandler));
-            if (!claimed)
-            {
-                processors.ForEach(processor => processor.Claim());
-            }
-            claimed = true;
-        }
 
-        ///<summary>
-        ///
-        ///</summary>
-        ///<param name="onCardRolledEvent"></param>
-        public void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent)
-        {
-            foreach (var stack in handlers.Values)
+            foreach (IProcessor processor in processors)
             {
-                if (stack.Count > 0 && Equals(stack.Peek().First, onCardRolledEvent))
-                {
-                    stack.Pop();
-                }
+                LOG.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
+                processor.OnCardRolledEvent -= ProcessorOnCardRolledEvent;
+                processor.OnErrorEvent -= ProcessorOnErrorEvent;
             }
-            if (claimed && handlers.Sum(stack => stack.Value.Count) == 0)
+
+            processors.Clear();
+
+            AddExternalCardProcessors(config);
+
+            foreach (IProcessor processor in processors)
             {
-                processors.ForEach(processor => processor.Release());
-                claimed = false;
+                LOG.DebugFormat("Subscribing processor [{0}]", processor.GetType());
+                processor.Configurate(config);
+                processor.OnCardRolledEvent += ProcessorOnCardRolledEvent;
+                processor.OnErrorEvent += ProcessorOnErrorEvent;
             }
         }
 
-        public void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent)
-        {
-            errorHandlers += onErrorEvent;
-        }
+        protected abstract void ProcessorOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e);
+        protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
+        public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, string type);
+        public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler errorHandler, string type);
+        public abstract void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent);
+        public abstract void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent);
 
         ///<summary>
         ///
@@ -123,7 +108,9 @@ namespace Resto.Front.Common.Core.CardProcessor
             PluginManager.LoadLibs(externalProcessors, pluginsDir, true);
             foreach (var processor in externalProcessors)
             {
-                if (processor.IsActive(config))
+                bool active = processor.IsActive(config);
+                LOG.DebugFormat("New processor [{0}] is active: [{1}]", processor.GetType(), active);
+                if (active)
                 {
                     processors.Add(processor);
                 }
