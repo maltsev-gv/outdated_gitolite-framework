@@ -250,7 +250,7 @@
   </component>
   <component name="WebServicesPlugin" addRequiredLibraries="true" />
   <component name="libraryTable">
-    <library name="Common">
+    <library name="FrameworkCommon">
       <CLASSES>
         <root url="jar://D:/workspace/Framework.0.2/ThirdParty/Java/bin/junit-3.8.1.jar!/" />
         <root url="jar://D:/workspace/Framework.0.2/ThirdParty/Java/bin/log4j-1.2.14.jar!/" />
