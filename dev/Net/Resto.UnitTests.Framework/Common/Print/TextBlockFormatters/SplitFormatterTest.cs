@@ -26,7 +26,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         [TestMethod]
         public void SplitFormatter_Format_LineOf5Symbols()
         {
-            var str = Randomizer.GetRandomString(5);
+            var str = Randomizer.GetRandomStringLatin1(5);
             textBlock.Expect(tb => tb.Append(str, 0, 5)).Callback(() => position = 15);
             SplitFormatter.Instance.Format(textBlock.Object, str);
             Assert.AreEqual(15, position);
