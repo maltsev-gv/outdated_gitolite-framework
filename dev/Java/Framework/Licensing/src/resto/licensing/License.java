@@ -10,6 +10,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
@@ -39,6 +41,7 @@ public class License
     private static final BigDecimal V = new BigDecimal(1.2).setScale(1, RoundingMode.HALF_UP);
     // TODO дата, до которой действуют старые лицензии, убрать по истечении срока
     public static final Date OLD_LICENSES_EXPIRATION_DATE;
+
     static {
         Calendar oldLicenseExpireCalendar = Calendar.getInstance();
         oldLicenseExpireCalendar.set(Calendar.YEAR, 2009);
@@ -97,7 +100,8 @@ public class License
     }
 
     // TODO убрать поддержку старых лецензий после обновления всех старых лицензий на новые или после 1 марта 2009
-    public boolean isValidOldLicense(List<InstallationInfo> installationInfos, Date date) {
+    public boolean isValidOldLicense(List<InstallationInfo> installationInfos, Date date)
+    {
         for (InstallationInfo info : installationInfos) {
             if (getOldHash(this, info).equals(hash)) {
                 return OLD_LICENSES_EXPIRATION_DATE.after(date);
@@ -109,16 +113,19 @@ public class License
 
     private static String sprintf(String fmt, Object... args)
     {
+        //TODO        return String.format(fmt, args);
         StringWriter w = new StringWriter();
         new PrintWriter(w).format(fmt, args);
         return w.toString();
     }
 
-    public static String getHash(License license, InstallationInfo info) {
+    public static String getHash(License license, InstallationInfo info)
+    {
         return getHash(license, info, true);
     }
 
-    public static String getOldHash(License license, InstallationInfo info) {
+    public static String getOldHash(License license, InstallationInfo info)
+    {
         return getHash(license, info, false);
     }
 
@@ -209,11 +216,11 @@ public class License
 
     public String getKey()
     {
-        short  validDays  = (short) (validTill.getTime() / MILLIS_PER_DAY);
-        byte   bytes[]    = new byte[8];
-        byte[] validBuf   = toByteArray(validDays                                   );
-        byte[] clientsBuf = toByteArray(maxClients                                  );
-        byte[] demoBuf    = toByteArray(demo ? DEMO_KEY_PREFIX : NOT_DEMO_KEY_PREFIX);
+        short validDays = (short) (validTill.getTime() / MILLIS_PER_DAY);
+        byte bytes[] = new byte[8];
+        byte[] validBuf = toByteArray(validDays);
+        byte[] clientsBuf = toByteArray(maxClients);
+        byte[] demoBuf = toByteArray(demo ? DEMO_KEY_PREFIX : NOT_DEMO_KEY_PREFIX);
         for (int i = 0; i < 8; i++) {
             if (i % 2 == 0) {
                 bytes[i] = demoBuf[i / 2];
@@ -229,11 +236,24 @@ public class License
     public static License restore(String str)
     {
         try {
-            ByteArrayInputStream in          = new ByteArrayInputStream(str.getBytes(SERIAL_CHARSET));
-            ObjectInputStream    objIn       = new ObjectInputStream(in);
-            String               companyName = (String) objIn.readObject();
-            String               key         = (String) objIn.readObject();
-            return restore(key, companyName);
+            byte[] buf = str.getBytes(SERIAL_CHARSET);
+            return restore(new ByteArrayInputStream(buf));
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static License restore(InputStream in)
+    {
+        try {
+            ObjectInputStream objIn = new ObjectInputStream(in);
+            try {
+                String companyName = (String) objIn.readObject();
+                String key = (String) objIn.readObject();
+                return restore(key, companyName);
+            } finally {
+                objIn.close();
+            }
         } catch (Exception e) {
             throw new RuntimeException("Failed to restore license", e);
         }
@@ -241,11 +261,11 @@ public class License
 
     public static License restore(String key, String companyName)
     {
-        String[] parts        = key.split("-");
-        byte[]   typeInfo     = new BigInteger(parts[0] + parts[1], 16).toByteArray();
-        byte[]   validBytes   = new byte[2];
-        byte[]   clientsBytes = new byte[2];
-        byte[]   demoBytes    = new byte[4];
+        String[] parts = key.split("-");
+        byte[] typeInfo = new BigInteger(parts[0] + parts[1], 16).toByteArray();
+        byte[] validBytes = new byte[2];
+        byte[] clientsBytes = new byte[2];
+        byte[] demoBytes = new byte[4];
         for (int i = 0; i < 8; i++) {
             if (i % 2 == 0) {
                 demoBytes[i / 2] = typeInfo[i];
@@ -305,8 +325,12 @@ public class License
 
     public boolean equals(Object o)
     {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         License license = (License) o;
 
