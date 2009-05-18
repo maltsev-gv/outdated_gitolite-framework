@@ -1,0 +1,119 @@
+package resto.licensing;
+
+import com.google.common.collect.Lists;
+import org.apache.log4j.Logger;
+
+import java.math.BigInteger;
+import java.net.NetworkInterface;
+import java.net.SocketException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Enumeration;
+import java.util.List;
+
+public class HardwareIdHelper
+{
+    private static final MessageDigest DIGEST;
+    private static final Logger LOG;
+    private static final List<String> macAddresses = Lists.newArrayList();
+
+    static {
+        //Нельзя гарантировать, что LOG4J будет доступен, т.к. этот класс используется в LicenseGenerator
+        //и может запускаться без лишних зависимостей
+
+        Logger logger;
+        try {
+            Class.forName("org.apache.log4j.Logger");
+            logger = Logger.getLogger(HardwareIdHelper.class);
+        } catch (ClassNotFoundException e) {
+            //noinspection UseOfSystemOutOrSystemErr
+            System.out.printf("Log4J not found, will print log info to console. %s", e);
+            logger = null;
+        }
+        LOG = logger;
+    }
+
+    static {
+        try {
+            DIGEST = MessageDigest.getInstance("MD5");
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("Can't initilaize MD5 algorithm", e);
+        }
+    }
+
+    public static List<String> getAvailableIds()
+    {
+        List<String> macAddresses = getAvailableMacAddresses();
+        if (macAddresses.isEmpty()) {
+            log("No mac addresses found or not enough permissions");
+        }
+        List<String> r = new ArrayList<String>();
+        for (String macAddress : macAddresses) {
+            r.add(hardwareIdFromMacAddress(macAddress));
+        }
+        return r;
+    }
+
+    public static List<String> getAvailableMacAddresses()
+    {
+        //Определяем MAC адреса только один раз
+        synchronized (macAddresses) {
+            if (!macAddresses.isEmpty()) {
+                return macAddresses;
+            }
+            try {
+                Enumeration<NetworkInterface> enumeration = NetworkInterface.getNetworkInterfaces();
+                while (enumeration.hasMoreElements()) {
+                    NetworkInterface networkInterface = enumeration.nextElement();
+
+                    log("Acquiring address for '%s'", networkInterface.getDisplayName());
+
+                    byte[] val = networkInterface.getHardwareAddress();
+                    if (val != null && val.length > 0) {
+                        StringBuilder buf = new StringBuilder();
+                        for (byte b : val) {
+                            buf.append('-');
+                            buf.append(Integer.toHexString((b & 0xF0) >> 4).toUpperCase());
+                            buf.append(Integer.toHexString(b & 0x0F).toUpperCase());
+                        }
+                        String mac = buf.substring(1);
+                        macAddresses.add(mac);
+
+                        log("Address '%s' obtained for '%s'", mac, networkInterface.getDisplayName());
+                    } else {
+                        log("Address not available for '%s'", networkInterface.getDisplayName());
+                    }
+                }
+                return macAddresses.isEmpty() ? Collections.<String>emptyList() : macAddresses;
+            } catch (SocketException e) {
+                throw new RuntimeException("Can't get mac-adress", e);
+            }
+        }
+    }
+
+    @SuppressWarnings({"UseOfSystemOutOrSystemErr"})
+    private static void log(String format, Object... args) {
+        if (LOG == null) {
+            System.out.printf(format, args);
+            System.out.println();
+        } else {
+            if (LOG.isInfoEnabled()) {
+                LOG.info(String.format(format, args));
+            }
+        }
+    }
+
+    public static String hardwareIdFromMacAddress(String mac)
+    {
+        BigInteger macInteger = new BigInteger(mac.replace("-", ""), 16);
+        return new BigInteger(1, doHash(macInteger.toByteArray())).toString();
+    }
+
+    private static synchronized byte[] doHash(byte[] bytes)
+    {
+        DIGEST.reset();
+        return DIGEST.digest(bytes);
+    }
+}
