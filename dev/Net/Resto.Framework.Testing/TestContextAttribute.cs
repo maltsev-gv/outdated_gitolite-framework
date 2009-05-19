@@ -28,6 +28,7 @@ namespace Resto.Framework.Testing
             
             // Добавляем аспекты
             msg.ContextProperties.Add(new TestProperty<RandomDataLoggingAspect>());
+            msg.ContextProperties.Add(new TestProperty<UnityMockAspect>());
         }
     }
 }

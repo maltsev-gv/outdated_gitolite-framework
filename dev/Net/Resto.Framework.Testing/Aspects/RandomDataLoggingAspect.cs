@@ -16,17 +16,17 @@ namespace Resto.Framework.Testing.Aspects
         {
             const string exceptionMessageFieldName = "_message";
             const string exceptionUtfMessageFieldName = "m_message";
-            
-            MessageFieldInfo = GetFieldInfo(typeof(Exception), exceptionMessageFieldName);
-            UtfMessageFieldInfo = GetFieldInfo(typeof(UnitTestAssertException), exceptionUtfMessageFieldName);
+
+            MessageFieldInfo = GetFieldInfo(typeof (Exception), exceptionMessageFieldName);
+            UtfMessageFieldInfo = GetFieldInfo(typeof (UnitTestAssertException), exceptionUtfMessageFieldName);
         }
         
-        public override IMessage SyncProcessMessage(IMessage msg)
+        public override IMessage SyncProcessMessage(IMessage message)
         {
-            if (msg == null)
-                throw new ArgumentNullException("msg");
+            if (message == null)
+                throw new ArgumentNullException("message");
             
-            var returnMethod = NextSink.SyncProcessMessage(msg);
+            var returnMethod = NextSink.SyncProcessMessage(message);
             var returnMessage = returnMethod as ReturnMessage;
             if (returnMessage != null)
             {
@@ -43,7 +43,7 @@ namespace Resto.Framework.Testing.Aspects
 
         public override IMessageCtrl AsyncProcessMessage(IMessage msg, IMessageSink replySink)
         {
-            throw new InvalidOperationException();
+            throw new NotSupportedException();
         }
 
         // Если этот метод перестанет работать, значит имена полей, отвечающего за сообщение в исключении, изменились

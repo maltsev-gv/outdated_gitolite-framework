@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Moq.Language;
@@ -10,7 +12,23 @@ namespace Resto.Framework.Testing
 {
     public static partial class Moq
     {
-        private const string INVALID_ORDER_FORMAT = "Wrong method call order. Expected place in order: {0}. Actual: {1}";
+        private const string InvalidOrderFormat = "Wrong method call order. Expected place in order: {0}. Actual: {1}";
+        private static readonly MethodInfo CreateMethodInfo = typeof(MockFactory).GetMethod("Create", new Type[0]);
+        
+        public static Mock Create(this MockFactory mockery, Type type)
+        {
+            return (Mock)CreateMethodInfo.MakeGenericMethod(type).Invoke(mockery, new object[0]);
+        }
+
+        public static IExpect MoqExpect<T>(this T obj, Expression<Action<T>> action) where T : class
+        {
+            return Mock.Get(obj).Expect(action);
+        }
+
+        public static IExpect<TResult> MoqExpect<T, TResult>(this T obj, Expression<Func<T, TResult>> func) where T : class
+        {
+            return Mock.Get(obj).Expect(func);
+        }
         
         public static IExpect InOrder(this IExpect expect, CallOrder order, params int[] placesInOrder)
         {
@@ -30,7 +48,7 @@ namespace Resto.Framework.Testing
         private static void VerifyOrder(CallOrder order, IEnumerable<int> placesInOrder)
         {
             order.Increment();
-            Assert.IsTrue(placesInOrder.Contains(order.Current), INVALID_ORDER_FORMAT,
+            Assert.IsTrue(placesInOrder.Contains(order.Current), InvalidOrderFormat,
                           placesInOrder.Select(i => i.ToString()).Aggregate((result, next) => result + ", " + next),
                           order.Current);
         }
@@ -40,11 +58,11 @@ namespace Resto.Framework.Testing
             return list.Select(o => o.Object);
         }
 
-        public static IEnumerable<IMock<T>> CreateEnumerable<T>(int count) where T : class 
+        public static IEnumerable<IMock<T>> CreateEnumerable<T>(this MockFactory mockery, int count) where T : class 
         {
             for (var i = 0; i < count; i++)
             {
-                yield return TestBase.Mockery.Create<T>();
+                yield return mockery.Create<T>();
             }
         }
     }

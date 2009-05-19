@@ -15,10 +15,21 @@ namespace Resto.Framework.Testing
     [TestContext]
     public abstract class TestBase : ContextBoundObject
     {
-        public static MockFactory Mockery;
+        protected MockFactory Mockery;
+        public const string MockeryTestContextKey = "$$Mockery";
         public static readonly FieldInfo DispatcherHelperMainDispatcherField;
 
-        public TestContext TestContext { get; set; }
+        private TestContext testContext;
+        public TestContext TestContext
+        {
+            get { return testContext; }
+            set
+            {
+                testContext = value;
+                Mockery = new MockFactory(MockBehavior.Strict);
+                testContext.Properties.Add(MockeryTestContextKey, Mockery);
+            }
+        }
 
         static TestBase()
         {
@@ -29,7 +40,6 @@ namespace Resto.Framework.Testing
         [TestInitialize]
         public void BaseTestInitialize()
         {
-            Mockery = new MockFactory(MockBehavior.Strict);
             SetTestPrerequisites();
             TestInitialize();
         }

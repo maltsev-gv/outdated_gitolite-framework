@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting;
 using System.Runtime.Remoting.Contexts;
 using System.Runtime.Remoting.Messaging;
 using System.Security.Permissions;
@@ -34,6 +35,7 @@ namespace Resto.Framework.Testing.Aspects
         {
             var testAspect = new T();
             testAspect.AddMessageSink(nextSink);
+            testAspect.AddTestInstance(obj as TestBase);
             return testAspect;
         }
     }
