@@ -260,6 +260,7 @@
     <Compile Include="Src\Common\EntityManager\EntityManager.cs" />
     <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
+    <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
     <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
     <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
     <Compile Include="Src\Common\Helpers\FileHelper.cs" />

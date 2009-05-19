@@ -127,7 +127,7 @@ namespace Resto.CashServer.Agent.Print.Tags {
             if (weights == null)
                 throw new ArgumentNullException("weights");
             if (weights.Count == 0)
-                throw new ArgumentException("Weights liost is empty", "weights");
+                throw new ArgumentException("Weights list is empty", "weights");
 
             var weightsSum = weights.Sum();
 
