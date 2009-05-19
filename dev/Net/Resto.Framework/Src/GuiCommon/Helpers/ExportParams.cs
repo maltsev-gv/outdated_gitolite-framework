@@ -75,6 +75,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// </summary>
         public bool IsWaitFinishedExport { get; set; }
 
+        /// <summary>
+        /// Тип грида
+        /// </summary>
+        public bool IsBandedGridView { get; set; }
+
         private string exportFileName;
         /// <summary>
         /// Имя экспортного файла. Если не задано - генерируется случайным образом.
@@ -176,6 +181,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
         public ExportParams(
             Stream layoutSettings, 
+            bool isBandedGridView,
             ICollection<IList> gridData,
             IList<string> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
@@ -194,6 +200,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             Dictionary<string, object> columnsTags)
         {
             LayoutSettings = layoutSettings;
+            IsBandedGridView = isBandedGridView;
             ReportsCaptions = reportsCaptions;
             ReportsCaptionDetails = reportsCaptionDetails;
             GridData = gridData;

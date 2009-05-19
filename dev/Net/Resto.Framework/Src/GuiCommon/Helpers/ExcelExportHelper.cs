@@ -19,6 +19,7 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Utils;
 
 using Resto.Framework.Common;
+using DevExpress.XtraGrid.Views.BandedGrid;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
@@ -209,10 +210,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // обнуляем прогресс
             if (ExportParams.OnProgress != null)
                 ExportParams.OnProgress(this, 0);
+            GridView mainView = (GridView)gridExportDummy.MainView;
+            if (mainView == null)
+                return;
 
             // строим список описателей правил экспорта
             ExportMode mode;
-            List<ExportPageDescriptor> descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(gridExportDummyView, ExportParams, out mode);
+            List<ExportPageDescriptor> descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(mainView, ExportParams, out mode);
             // TODO вставить корректировку ExportParams.ReportsCaptions для многострочных гридов
             descrCount = descriptors.Count == 0 ? 1 : descriptors.Count;
             positionsForDescriptor = 100 / descrCount;
@@ -227,20 +231,24 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     descriptors.Count == 1 ? -1 : descrInd, 
                     generatedFilesNames);
                 // 2) сбрасываем предыдущее выделение 
-                gridExportDummyView.ClearSelection();
+                mainView.ClearSelection();
                 // 3) выделяем нужный диапазон
-                descriptor.SelectRows(gridExportDummyView);
-                // 4) создаем кастомизированный линк                    
-                GridViewExportLink link = new OverrideGridViewExportLink(
+                descriptor.SelectRows(mainView);
+                // 4) создаем кастомизированный линк      
+                GridViewExportLink link = (GridViewExportLink)mainView.CreateExportLink(new ExportXlsProvider(fileName));
+                    /*
+                    new OverrideGridViewExportLink(
                         gridExportDummyView,
                         new ExportXlsProvider(fileName),
-                        descriptor);                       
+                        descriptor);        
+                                           */ 
 
                 link.Progress += ExportProgressHandler;
                 try
                 {
                     // 5) устанавливаем общие параметры экспорта
                     link.ExpandAll = true;
+                    link.ExportDetails = true;
                     link.ExportAll = (mode == ExportMode.Simple);
                     link.ExportCellsAsDisplayText = (ExportParams.Modes | ExportModes.ExportAsText) == ExportModes.ExportAsText;
                     // 6) экспортируем
@@ -267,25 +275,33 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             try
             {
+                if(ExportParams.IsBandedGridView)
+                {
+                    BandedGridView bandedGridView=new BandedGridView(gridExportDummy);
+                    gridExportDummy.ViewCollection.Add(bandedGridView);
+                    gridExportDummy.MainView = bandedGridView;
+                }
+                GridView mainView = (GridView) gridExportDummy.MainView;
+                if (mainView == null)
+                    return;
                 // Настраиваем вспомогательный грид так же как исходный
-                
                 if (ExportParams.CustomSortDelegate != null)
-                    gridExportDummyView.CustomColumnSort += ExportParams.CustomSortDelegate;
+                    mainView.CustomColumnSort += ExportParams.CustomSortDelegate;
                 if (ExportParams.UnboundDataDelegate != null)
-                    gridExportDummyView.CustomUnboundColumnData += ExportParams.UnboundDataDelegate;
+                    mainView.CustomUnboundColumnData += ExportParams.UnboundDataDelegate;
                 if (ExportParams.CellStyleDelegate != null)
-                    gridExportDummyView.RowCellStyle += ExportParams.CellStyleDelegate;
+                    mainView.RowCellStyle += ExportParams.CellStyleDelegate;
                 if (ExportParams.CustomSummaryDelegate != null)
-                    gridExportDummyView.CustomSummaryCalculate += ExportParams.CustomSummaryDelegate;
+                    mainView.CustomSummaryCalculate += ExportParams.CustomSummaryDelegate;
                 //if (ExportParams.CellCustomDrawDelegate != null)
                 //    gridExportDummyView.CustomDrawCell += ExportParams.CellCustomDrawDelegate;
                 //if (ExportParams.CustomColumnDisplayTextDelegate != null)
                 //    gridExportDummyView.CustomColumnDisplayText += ExportParams.CustomColumnDisplayTextDelegate;
 
                 if (ExportParams.LayoutSettings != null)
-                    gridExportDummy.MainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutBase.FullLayout);
+                    mainView.RestoreLayoutFromStream(ExportParams.LayoutSettings, OptionsLayoutBase.FullLayout);
 
-                foreach(GridColumn clmn in gridExportDummyView.Columns)
+                foreach (GridColumn clmn in mainView.Columns)
                 {
                     if (ExportParams.ColumnsTags.ContainsKey(clmn.Name))
                         clmn.Tag = ExportParams.ColumnsTags[clmn.Name];
@@ -298,8 +314,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
                     #region Отключение авторавнивания колонок грида. Нужно ли это?
 
-                    gridExportDummyView.OptionsView.ColumnAutoWidth = false;
-                    foreach (GridColumn clmn in gridExportDummyView.Columns)
+                    mainView.OptionsView.ColumnAutoWidth = false;
+                    foreach (GridColumn clmn in mainView.Columns)
                     {
                         if (!clmn.Visible) continue;
                         int curWidth = clmn.Width;
@@ -319,8 +335,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
                     #endregion
 
-                    gridExportDummyView.ExpandAllGroups();
-                    gridExportDummyView.OptionsSelection.MultiSelect = true;
+                    mainView.ExpandAllGroups();
+                    mainView.OptionsSelection.MultiSelect = true;
 
                     //#warning Убрать после тестирования
                     /*Top = 0;
@@ -340,17 +356,17 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
 
                 // показываем результаты
-                ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, gridExportDummyView, ExportParams);
+                ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, mainView, ExportParams);
 
                 gridExportDummy.DataSource = null;
                 if (ExportParams.CustomSortDelegate != null)
-                    gridExportDummyView.CustomColumnSort -= ExportParams.CustomSortDelegate;
+                    mainView.CustomColumnSort -= ExportParams.CustomSortDelegate;
                 if (ExportParams.UnboundDataDelegate != null)
-                    gridExportDummyView.CustomUnboundColumnData -= ExportParams.UnboundDataDelegate;
+                    mainView.CustomUnboundColumnData -= ExportParams.UnboundDataDelegate;
                 if (ExportParams.CellStyleDelegate != null)
-                    gridExportDummyView.RowCellStyle -= ExportParams.CellStyleDelegate;
+                    mainView.RowCellStyle -= ExportParams.CellStyleDelegate;
                 if (ExportParams.CustomSummaryDelegate != null)
-                    gridExportDummyView.CustomSummaryCalculate -= ExportParams.CustomSummaryDelegate;
+                    mainView.CustomSummaryCalculate -= ExportParams.CustomSummaryDelegate;
                 //if (ExportParams.CellCustomDrawDelegate != null)
                 //    gridExportDummyView.CustomDrawCell -= ExportParams.CellCustomDrawDelegate;
                 //if (ExportParams.CustomColumnDisplayTextDelegate != null)
@@ -603,6 +619,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
                 return InternalExportToExcel(
                     ms,
+                    (view is BandedGridView),
                     viewData,
                     filename,
                     reportsCaptions,
@@ -624,6 +641,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         private static IList<string> InternalExportToExcel(
             Stream viewSettings,
+            bool isBandedGridView,
             ICollection<IList> viewData,
             String filename,
             IList<String> reportsCaptions,
@@ -666,6 +684,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // создаем объект для хранения параметров экспорта
                 ExportParams prms = new ExportParams(
                     viewSettings,
+                    isBandedGridView,
                     viewData,
                     reportsCaptions,
                     reportsCaptionDetails,
