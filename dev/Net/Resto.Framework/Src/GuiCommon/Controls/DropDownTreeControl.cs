@@ -13,11 +13,13 @@ namespace Resto.Framework.UI.Common
 
         public delegate void BeforOpen();
         public delegate void Closed();
+        public delegate void Updated(bool closed);
 
         #endregion
         
         public event BeforOpen OnBeforOpen;
         public event Closed OnClosed;
+        public event Updated OnUpdated;
 
         public DropDownTreeControl()
         {
@@ -53,6 +55,8 @@ namespace Resto.Framework.UI.Common
         {
             if (OnClosed != null)
                 OnClosed();
+            if (OnUpdated != null)
+                OnUpdated(true);
         }
 
         #region TreeList
@@ -214,6 +218,8 @@ namespace Resto.Framework.UI.Common
                 SetCheckedNode(treeList.FocusedNode);
                 if (OnClosed != null)
                     OnClosed();
+                if (OnUpdated != null)
+                    OnUpdated(false);
             }
         }
 
@@ -222,10 +228,17 @@ namespace Resto.Framework.UI.Common
             if (e.Button == MouseButtons.Left)
             {
                 DevExpress.XtraTreeList.TreeListHitInfo hInfo = treeList.CalcHitInfo(new Point(e.X, e.Y));
+                if (hInfo == null || hInfo.Node == null)
+                {
+                    popupContainerEdit.ClosePopup();
+                    return;
+                }
                 if (hInfo.HitInfoType == HitInfoType.SelectImage)//StateImage)
                     SetCheckedNode(hInfo.Node);
                 if (OnClosed != null)
                     OnClosed();
+                if (OnUpdated != null)
+                    OnUpdated(false);
             }
         }
 
