@@ -987,9 +987,10 @@ namespace Resto.Framework.UI.Common
                     populateContextMenuHandle(this, e, menu.Items);
                 }
 
+                GridHitInfo info = view.CalcHitInfo(e.Location);
                 #region Copy / Paste / Cut
 
-                if (ShowClipboardMenu && Clipboard != null && (MainView is RestoGridView ||
+                if (ShowClipboardMenu && info.InRow && Clipboard != null && (MainView is RestoGridView ||
                                                                MainView is RestoBandedGridView))
                 {
                     bool isShowCopy = true;
@@ -1045,7 +1046,6 @@ namespace Resto.Framework.UI.Common
 
                 #endregion Copy / Paste / Cut
 
-                GridHitInfo info = view.CalcHitInfo(e.Location);
                 if (showAddMenuItem)
                 {
                     if (menu.Items.Count > 0)
