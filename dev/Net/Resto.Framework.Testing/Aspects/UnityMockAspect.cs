@@ -33,7 +33,7 @@ namespace Resto.Framework.Testing.Aspects
             if (IsTestMethod(methodMessage))
                 return HandleTestMethod(methodMessage);
 
-            throw new NotSupportedException();
+            return NextSink.SyncProcessMessage(message);
         }
 
         private IMessage HandleSetContext(IMethodMessage message)

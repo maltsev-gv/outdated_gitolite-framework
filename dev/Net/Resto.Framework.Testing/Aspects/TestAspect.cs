@@ -36,7 +36,8 @@ namespace Resto.Framework.Testing.Aspects
             var typeName = message.TypeName;
             var methodName = message.MethodName;
             var callingType = Type.GetType(typeName);
-            var methodInfo = callingType.GetMethod(methodName);
+            var methodInfo = callingType.GetMethod(methodName, 
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public); 
             return methodInfo.GetCustomAttributes(typeof(TAttr), true).Cast<TAttr>().ToArray();
         }
 
