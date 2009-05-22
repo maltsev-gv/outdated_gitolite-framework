@@ -560,12 +560,20 @@ namespace Resto.Framework.Common
             public string Name { get; private set; }
             public DirectoryInfo RootDirectory { get; private set; }
             public bool IsRestoDevice { get; private set; }
+            public bool PluginRemoteResource { get; private set; }
 
             internal DriveInfoEx(DriveInfo info, bool isRestoDevice)
             {
                 Name = info.Name;
                 RootDirectory = info.RootDirectory;
                 IsRestoDevice = isRestoDevice;
+                PluginRemoteResource = false;
+            }
+
+            public DriveInfoEx(string name)
+            {
+                Name = name;
+                PluginRemoteResource = true;
             }
 
             public override string ToString()
