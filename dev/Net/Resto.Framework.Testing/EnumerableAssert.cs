@@ -54,19 +54,13 @@ namespace Resto.Framework.Testing
         public static void AreEquivalent<U, V>(IEnumerable<U> expected, IEnumerable<V> actual, Func<U, V, bool> predicate)
         {
             Assert.AreEqual(expected.Count(), actual.Count(), CollectionsHasDifferentLength(expected.Count(), actual.Count()));
+            var expectedList = new List<U>(expected);
+
             foreach (var act in actual)
             {
-                var finded = false;
-                foreach (var exp in expected)
-                {
-                    if (predicate(exp, act))
-                    {
-                        finded = true;
-                        break;
-                    }
-                }
-                if (!finded)
-                    Assert.Fail(ElementNotInActualCollectionMessage(act));
+                var finded = expectedList.Find(item => predicate(item, act));
+                Assert.AreNotEqual(null, finded, ElementNotInActualCollectionMessage(act));
+                expectedList.Remove(finded);
             }
         }
 
