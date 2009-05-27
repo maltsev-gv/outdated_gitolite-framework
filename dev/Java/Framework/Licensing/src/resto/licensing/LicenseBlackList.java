@@ -42,7 +42,7 @@ public class LicenseBlackList
 
     private static final String DIGEST_ALGORITHM = "SHA";
 
-    final void checkBlackListSignature() {
+    public final void checkBlackListSignature() {
         if (!StringUtils.isEmpty(version)) {
             try {
                 if (getSignature() == null || !getSignature().equals(calculateSignature())) {
@@ -73,7 +73,7 @@ public class LicenseBlackList
         this.canceledLicenseKeys = canceledLicenseKeys;
     }
 
-    final String getSignature()
+    public final String getSignature()
     {
         return signature;
     }
