@@ -1,0 +1,309 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using JetBrains.Annotations;
+
+namespace Resto.Framework.Common
+{
+    public static class EnumerableExtensions
+    {
+        /// <summary>
+        /// Возвращает последовательность, образованную добавлением <paramref name="item"/> в
+        /// конец последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в конец которой добавляется элемент <paramref name="item"/>.</param>
+        /// <param name="item">Добавляемый элемент.</param>
+        /// <returns>
+        /// Последовательность, образованная добавлением <paramref name="item"/> в
+        /// конец последовательности <paramref name="sequence"/>.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        public static IEnumerable<TSource> Add<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+
+            return sequence.Concat(item.AsEnumerable());
+        }
+
+        /// <summary>
+        /// Возвращает последовательность, образованную добавлением <paramref name="item"/> в
+        /// начало последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в начало которой добавляется элемент <paramref name="item"/>.</param>
+        /// <param name="item">Добавляемый элемент.</param>
+        /// <returns>
+        /// Последовательность, образованная добавлением <paramref name="item"/> в
+        /// начало последовательности <paramref name="sequence"/>.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        public static IEnumerable<TSource> AddFirst<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+
+            return item.AsEnumerable().Concat(sequence);
+        }
+
+        /// <summary>
+        /// Возвращает последовательность, образованную вставкой <paramref name="item"/> в
+        /// последовательность <paramref name="sequence"/> в позицию с индексом <paramref name="index"/>.
+        /// Если количество элементов в последовательности <paramref name="sequence"/> больше или равно
+        /// значению <paramref name="index"/>, <paramref name="item"/> добавляется в конец последовательности.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в которую вставляется элемент <paramref name="item"/>.</param>
+        /// <param name="index">
+        /// Отсчитываемый от нуля индекс позиции в последовательности <paramref name="sequence"/>
+        /// в которую будет вставлен элемент <paramref name="item"/>.
+        /// </param>
+        /// <param name="item">Вставляемый элемент.</param>
+        /// <returns>
+        /// Последовательность, образованная вставкой <paramref name="item"/> в
+        /// последовательность <paramref name="sequence"/> в позицию с индексом <paramref name="index"/>.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="index"/><c> &lt; 0</c>.
+        /// </exception>
+        public static IEnumerable<TSource> Insert<TSource>([NotNull] this IEnumerable<TSource> sequence, int index,
+                                                           TSource item)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (index < 0)
+                throw new ArgumentOutOfRangeException("index", index, "Index cannot be less than zero.");
+
+
+            var counter = 0;
+            var inserted = false;
+
+            foreach (var t in sequence)
+            {
+                if (!inserted)
+                {
+                    if (counter == index)
+                    {
+                        inserted = true;
+                        yield return item;
+                    }
+                    else
+                    {
+                        counter++;
+                    }
+                }
+                
+                yield return t;
+            }
+
+            if (!inserted)
+                yield return item;
+        }
+
+        /// <summary>
+        /// Преобразует элемент <paramref name="item"/> в последовательность, состоящую из одного элемента.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элемента <paramref name="item"/> и тип элементов возвращаемой последовательности.</typeparam>
+        /// <param name="item">Элемент, преобразуемый в последовательность.</param>
+        /// <returns>Последовательность, состоящая из одного элемента, <paramref name="item"/>.</returns>
+        public static IEnumerable<TSource> AsEnumerable<TSource>(this TSource item)
+        {
+            return Enumerable.Repeat(item, 1);
+        }
+
+        /// <summary>
+        /// Преобразует последовательности <paramref name="left"/> и <paramref name="right"/> в последовательность,
+        /// полученную преобразованием <paramref name="selector"/> парных элементов исходных последовательностей.
+        /// Количество элементов в результирующей последовательности равно количеству элементов в исходной последовательности с минимальной длиной.
+        /// </summary>
+        /// <typeparam name="TSource1">Тип элементов в последовательности <paramref name="left"/>.</typeparam>
+        /// <typeparam name="TSource2">Тип элементов в последовательности <paramref name="right"/>.</typeparam>
+        /// <typeparam name="TResult">Тип элементов в результирующей последовательности.</typeparam>
+        /// <param name="left">Первая полседовательность.</param>
+        /// <param name="right">Вторая последовательность.</param>
+        /// <param name="selector">
+        /// Преобразование, выполняемое над элементами исходных последовательностей для получения результирующей последовательности.
+        /// </param>
+        /// <returns>
+        /// Последовательность, полученная преобразованием <paramref name="selector"/> парных элементов исходных последовательностей.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="left"/><c> == null</c> или
+        /// <paramref name="right"/><c> == null</c> или
+        /// <paramref name="selector"/><c> == null</c>.
+        /// </exception>
+        public static IEnumerable<TResult> Merge<TSource1, TSource2, TResult>([NotNull] this IEnumerable<TSource1> left,
+                                                                              [NotNull] IEnumerable<TSource2> right,
+                                                                              [NotNull] Func<TSource1, TSource2, TResult> selector)
+        {
+            if (left == null)
+                throw new ArgumentNullException("left");
+            if (right == null)
+                throw new ArgumentNullException("right");
+            if (selector == null)
+                throw new ArgumentNullException("selector");
+
+
+            using (var leftEn = left.GetEnumerator())
+                using (var rightEn = right.GetEnumerator())
+                    while (leftEn.MoveNext() && rightEn.MoveNext())
+                        yield return selector(leftEn.Current, rightEn.Current);
+        }
+
+        /// <summary>
+        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
+        /// не менее чем <paramref name="count"/> элементов.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Проверяемая последовательность</param>
+        /// <param name="count">Минимально допустимое количество элементов.</param>
+        /// <returns>
+        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/> больше или равно <paramref name="count"/>,
+        /// <c>false</c> в противном случае.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="count"/><c> &lt; 0.</c>
+        /// </exception>
+        public static bool AtLeast<TSource>([NotNull] this IEnumerable<TSource> sequence, int count)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (count < 0)
+                throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
+
+
+            int counter = 0;
+            using (var enumerable = sequence.GetEnumerator())
+            {
+                while (enumerable.MoveNext())
+                {
+                    if (++counter >= count)
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
+        /// не менее чем <paramref name="count"/> элементов, удовлетворяющих предикату <paramref name="predicate"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Проверяемая последовательность</param>
+        /// <param name="count">Минимально допустимое количество элементов.</param>
+        /// <param name="predicate">Предикат, определяющий учитываемые элементы.</param>
+        /// <returns>
+        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/>, удовлетворяющих предикату,
+        /// больше или равно <paramref name="count"/>,
+        /// <c>false</c> в противном случае.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="count"/><c> &lt; 0.</c>
+        /// </exception>
+        public static bool AtLeast<TSource>([NotNull] this IEnumerable<TSource> sequence, int count,
+                                            [NotNull] Func<TSource, bool> predicate)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (predicate == null)
+                throw new ArgumentNullException("predicate");
+            if (count < 0)
+                throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
+
+            return sequence.Where(predicate).AtLeast(count);
+        }
+
+        /// <summary>
+        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
+        /// не более чем <paramref name="count"/> элементов.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Проверяемая последовательность</param>
+        /// <param name="count">Максимально допустимое количество элементов.</param>
+        /// <returns>
+        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/> меньше или равно <paramref name="count"/>,
+        /// <c>false</c> в противном случае.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="count"/><c> &lt; 0.</c>
+        /// </exception>
+        public static bool AtMost<TSource>([NotNull] this IEnumerable<TSource> sequence, int count)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (count < 0)
+                throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
+
+
+            int counter = 0;
+            using (var enumerable = sequence.GetEnumerator())
+            {
+                while (enumerable.MoveNext())
+                {
+                    if (++counter > count)
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
+        /// не более чем <paramref name="count"/> элементов, удовлетворяющих предикату <paramref name="predicate"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Проверяемая последовательность</param>
+        /// <param name="count">Максимально допустимое количество элементов.</param>
+        /// <param name="predicate">Предикат, определяющий учитываемые элементы.</param>
+        /// <returns>
+        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/>, удовлетворяющих предикату,
+        /// меньше или равно <paramref name="count"/>,
+        /// <c>false</c> в противном случае.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="count"/><c> &lt; 0.</c>
+        /// </exception>
+        public static bool AtMost<TSource>([NotNull] this IEnumerable<TSource> sequence, int count,
+                                           [NotNull] Func<TSource, bool> predicate)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (predicate == null)
+                throw new ArgumentNullException("predicate");
+            if (count < 0)
+                throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
+
+            return sequence.Where(predicate).AtMost(count);
+        }
+    }
+}

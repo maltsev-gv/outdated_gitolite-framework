@@ -48,6 +48,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\BarCode\BarCodeTest.cs" />
+    <Compile Include="Common\EnumerableExtensionsTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignCenterTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignJustifyTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignLeftTest.cs" />
