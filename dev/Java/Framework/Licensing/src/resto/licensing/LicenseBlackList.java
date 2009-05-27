@@ -41,11 +41,15 @@ public class LicenseBlackList
     private String version = "";
 
     private static final String DIGEST_ALGORITHM = "SHA";
+    private static final String COMMAND_SIGN = "sign";
+    private static final String COMMAND_SIGNATURE = "signature";
 
     public final void checkBlackListSignature() {
         if (!StringUtils.isEmpty(version)) {
             try {
-                if (getSignature() == null || !getSignature().equals(calculateSignature())) {
+                if (getSignature() == null) {
+                    throw new IllegalStateException("List is not signed.");
+                } else if (!getSignature().equals(calculateSignature())) {
                     throw new IllegalStateException("List digest is incorrect.");
                 }
             } catch (NoSuchAlgorithmException e) {
@@ -109,8 +113,12 @@ public class LicenseBlackList
             System.out.println("      where:");
             System.out.println("        <black-list-spring-file> ");
             System.out.println("        <version> - full version of system");
+            return;
         }
-        if ("sign".equalsIgnoreCase(args[0])) {
+        
+        final String command = args[0];
+        if (COMMAND_SIGN.equalsIgnoreCase(command)
+                || COMMAND_SIGNATURE.equalsIgnoreCase(command)) {
             // подписываем чёрный список в spring-config-е
             Preconditions.checkArgument(args.length == 3, "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)");
             final File xmlFile = new File(args[1]);
@@ -131,16 +139,23 @@ public class LicenseBlackList
             }
             blackList.setCanceledLicenseKeys(keys);
 
-            final Node blackListBeanNode = (Node)
-                    xPath.compile("//bean[@class='resto.licensing.LicenseBlackList']")
-                    .evaluate(document, XPathConstants.NODE);
-            final Attr signatureAttribute = document.createAttribute("p:signature");
-            signatureAttribute.setValue(blackList.calculateSignature());
-            blackListBeanNode.getAttributes().setNamedItem(signatureAttribute);
+            final String signature = blackList.calculateSignature();
 
-            DOMSource source = new DOMSource(document);
-            StreamResult result = new StreamResult(xmlFile);
-            TransformerFactory.newInstance().newTransformer().transform(source, result);
+
+            if (COMMAND_SIGN.equalsIgnoreCase(command)) {
+                final Node blackListBeanNode = (Node)
+                        xPath.compile("//bean[@class='resto.licensing.LicenseBlackList']")
+                                .evaluate(document, XPathConstants.NODE);
+                final Attr signatureAttribute = document.createAttribute("p:signature");
+                signatureAttribute.setValue(signature);
+                blackListBeanNode.getAttributes().setNamedItem(signatureAttribute);
+
+                DOMSource source = new DOMSource(document);
+                StreamResult result = new StreamResult(xmlFile);
+                TransformerFactory.newInstance().newTransformer().transform(source, result);
+            } else {
+                System.out.println("signature: " + signature);
+            }
         } else {
             throw new IllegalArgumentException("Unknown command: " + args[0]);
         }
