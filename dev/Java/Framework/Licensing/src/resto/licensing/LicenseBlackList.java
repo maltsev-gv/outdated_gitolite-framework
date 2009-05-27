@@ -1,10 +1,30 @@
 package resto.licensing;
 
+import com.google.common.base.Preconditions;
 import org.apache.commons.lang.StringUtils;
+import org.w3c.dom.Attr;
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 import resto.utils.Util;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.xpath.XPath;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathExpressionException;
+import javax.xml.xpath.XPathFactory;
+import java.io.File;
+import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 
@@ -17,15 +37,20 @@ public class LicenseBlackList
     private Collection<String> canceledLicenseKeys = new HashSet<String>();
     /** Подпись для защиты списка лицензий от модификации. */
     private String signature;
+    /** Версия, для контроля подписи, привязаной к версии. */
+    private String version = "";
+
     private static final String DIGEST_ALGORITHM = "SHA";
 
     final void checkBlackListSignature() {
-        try {
-            if (getSignature() == null || !getSignature().equals(calculateSignature())) {
-                throw new IllegalStateException("List digest is incorrect.");
+        if (!StringUtils.isEmpty(version)) {
+            try {
+                if (getSignature() == null || !getSignature().equals(calculateSignature())) {
+                    throw new IllegalStateException("List digest is incorrect.");
+                }
+            } catch (NoSuchAlgorithmException e) {
+                throw new IllegalStateException("Digest algorithm not supported by system.");
             }
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("Digest algorithm not supported by system.");
         }
     }
 
@@ -60,13 +85,74 @@ public class LicenseBlackList
 
     public final String calculateSignature() throws NoSuchAlgorithmException
     {
-        return Util.convertToHex(
-                MessageDigest.getInstance(DIGEST_ALGORITHM).digest(
-                        StringUtils.join(getCanceledLicenseKeys(), ';').getBytes()));
+        final String digestInputString = version + '@' + StringUtils.join(getCanceledLicenseKeys(), ';');
+        return getDigest(digestInputString);
     }
 
-    public static void main(String[] args) throws NoSuchAlgorithmException
+    private String getDigest(String digestInputString) throws NoSuchAlgorithmException
     {
-        System.out.println(new LicenseBlackList().calculateSignature());
+        return Util.convertToHex(
+                MessageDigest.getInstance(DIGEST_ALGORITHM).digest(
+                        digestInputString.getBytes()));
+    }
+
+    public static void main(String[] args)
+            throws NoSuchAlgorithmException, ParserConfigurationException, IOException, SAXException,
+            XPathExpressionException, TransformerException
+    {
+        if (args.length == 0) {
+            System.out.println("Usages:");
+            System.out.println("  java resto.licensing.LicenseBlackList <command> [<command arguments>]");
+            System.out.println();
+            System.out.println("  Signing blacklist:");
+            System.out.println("    java resto.licensing.LicenseBlackList sign <black-list-spring-file> <version>");
+            System.out.println("      where:");
+            System.out.println("        <black-list-spring-file> ");
+            System.out.println("        <version> - full version of system");
+        }
+        if ("sign".equalsIgnoreCase(args[0])) {
+            // подписываем чёрный список в spring-config-е
+            Preconditions.checkArgument(args.length == 3, "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)");
+            final File xmlFile = new File(args[1]);
+            final String version = args[2];
+            final DocumentBuilder documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+            final Document document = documentBuilder.parse(xmlFile);
+            final XPath xPath = XPathFactory.newInstance().newXPath();
+
+            final NodeList valueNodes = (NodeList)
+                    xPath.compile("//bean[@class='resto.licensing.LicenseBlackList']/property[@name='canceledLicenseKeys']//value")
+                    .evaluate(document, XPathConstants.NODESET);
+
+            LicenseBlackList blackList = new LicenseBlackList();
+            blackList.setVersion(version);
+            final ArrayList<String> keys = new ArrayList<String>();
+            for (int i = 0; i < valueNodes.getLength(); i++) {
+                keys.add(valueNodes.item(i).getNodeValue());
+            }
+            blackList.setCanceledLicenseKeys(keys);
+
+            final Node blackListBeanNode = (Node)
+                    xPath.compile("//bean[@class='resto.licensing.LicenseBlackList']")
+                    .evaluate(document, XPathConstants.NODE);
+            final Attr signatureAttribute = document.createAttribute("p:signature");
+            signatureAttribute.setValue(blackList.calculateSignature());
+            blackListBeanNode.getAttributes().setNamedItem(signatureAttribute);
+
+            DOMSource source = new DOMSource(document);
+            StreamResult result = new StreamResult(xmlFile);
+            TransformerFactory.newInstance().newTransformer().transform(source, result);
+        } else {
+            throw new IllegalArgumentException("Unknown command: " + args[0]);
+        }
+    }
+
+    public String getVersion()
+    {
+        return version;
+    }
+
+    public void setVersion(String version)
+    {
+        this.version = version;
     }
 }

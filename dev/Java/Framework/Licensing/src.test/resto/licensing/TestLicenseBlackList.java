@@ -20,12 +20,14 @@ public class TestLicenseBlackList extends TestCase
 
         blackList = new LicenseBlackList();
         blackList.setCanceledLicenseKeys(canceledLicenses);
+        blackList.setVersion("first");
         blackList.setSignature(blackList.calculateSignature());
     }
 
     public void testSignatureCheck()
     {
         blackList.checkBlackListSignature();
+        String signature = blackList.getSignature();
         blackList.setSignature("otherSihmature");
         try {
             blackList.checkBlackListSignature();
@@ -34,6 +36,15 @@ public class TestLicenseBlackList extends TestCase
             assertEquals(IllegalStateException.class, e.getClass()); 
         }
 
+        blackList.setSignature(signature);
+        blackList.checkBlackListSignature();
+        blackList.setVersion("second");
+        try {
+            blackList.checkBlackListSignature();
+            fail("Exception should be throwed when system version changed!");
+        } catch (Exception e) {
+            assertEquals(IllegalStateException.class, e.getClass());
+        }
     }
 
     public void testLicenseCheck()
@@ -41,5 +52,12 @@ public class TestLicenseBlackList extends TestCase
         assertTrue(blackList.isLicenseCanceled("41001427-60009C10-1686451D-566FE8AF-DD6A3473-06DEA90B-4DE96778"));
         assertTrue(blackList.isLicenseCanceled("41001427-60009C10-C3F53122-64CFE348-92BB8BD0-8FC7A057-03D3FF45"));
         assertFalse(blackList.isLicenseCanceled("71001427-60009C10-C3F53122-64CFE348-92BB8BD0-8FC7A057-03D3FF45"));        
+    }
+
+    public void testLicenseAndVersionCheck()
+    {
+        assertTrue(blackList.isLicenseCanceled("41001427-60009C10-1686451D-566FE8AF-DD6A3473-06DEA90B-4DE96778"));
+        assertTrue(blackList.isLicenseCanceled("41001427-60009C10-C3F53122-64CFE348-92BB8BD0-8FC7A057-03D3FF45"));
+        assertFalse(blackList.isLicenseCanceled("71001427-60009C10-C3F53122-64CFE348-92BB8BD0-8FC7A057-03D3FF45"));
     }
 }
