@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.Framework.Data;
 
@@ -50,9 +51,39 @@ namespace Resto.Framework.Testing
             Assert.IsFalse(actualEnumerator.MoveNext(), ActualCollectionLongerThanExpectedMessage());
         }
 
+        public static void AreEquivalent<U, V>(IEnumerable<U> expected, IEnumerable<V> actual, Func<U, V, bool> predicate)
+        {
+            Assert.AreEqual(expected.Count(), actual.Count(), CollectionsHasDifferentLength(expected.Count(), actual.Count()));
+            foreach (var act in actual)
+            {
+                var finded = false;
+                foreach (var exp in expected)
+                {
+                    if (predicate(exp, act))
+                    {
+                        finded = true;
+                        break;
+                    }
+                }
+                if (!finded)
+                    Assert.Fail(ElementNotInActualCollectionMessage(act));
+            }
+        }
+
         private static string ActualCollectionShorterThanExpectedMessage()
         {
             return "Actual collection is shorter than expected one";
+        }
+
+        private static string CollectionsHasDifferentLength(int expectedLength, int actualLength)
+        {
+            return String.Format("Collections has different length. Expected collection length: {0}. Actual collection length: {1}.", 
+                expectedLength, actualLength);
+        }
+
+        private static string ElementNotInActualCollectionMessage(object u)
+        {
+            return String.Format("Element {0} isn't in expected collection.", u);
         }
 
         private static string ElementsNotEqualMessage(object u, object v, int position)
@@ -64,6 +95,5 @@ namespace Resto.Framework.Testing
         {
             return "Actual collection is longer than expected one";
         }
-
     }
 }
