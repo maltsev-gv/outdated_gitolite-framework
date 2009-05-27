@@ -8,5 +8,10 @@ namespace Resto.Framework.Common
         {
             return self.AddDays(1).AddMilliseconds(-1.0);
         }
+
+        public static bool MonthEquals(this DateTime a, DateTime b)
+        {
+            return a.Month == b.Month && a.Year == b.Year;
+        }
     }
 }
