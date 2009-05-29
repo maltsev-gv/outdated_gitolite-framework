@@ -29,6 +29,11 @@ namespace Resto.Framework.Testing
         {
             return Mock.Get(obj).Expect(func);
         }
+
+        public static IExpectGetter<TProperty> MoqExpectGet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func) where T : class
+        {
+            return Mock.Get(obj).ExpectGet(func);
+        }
         
         public static IExpect InOrder(this IExpect expect, CallOrder order, params int[] placesInOrder)
         {
