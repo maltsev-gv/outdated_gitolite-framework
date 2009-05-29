@@ -4,14 +4,26 @@ namespace Resto.Framework.Common
 {
     public static class DateTimeHelper
     {
-        public static DateTime EndOfDay(this DateTime self)
+        public static DateTime EndOfDay(this DateTime a)
         {
-            return self.AddDays(1).AddMilliseconds(-1.0);
+            return a.AddDays(1).AddMilliseconds(-1.0);
         }
 
         public static bool MonthEquals(this DateTime a, DateTime b)
         {
             return a.Month == b.Month && a.Year == b.Year;
+        }
+
+        public static DateTime RoundToMinutes(this DateTime a, bool down)
+        {
+            return down
+                ? new DateTime(a.Year, a.Month, a.Day, a.Hour, a.Minute, 0)
+                : new DateTime(a.Year, a.Month, a.Day, a.Hour, a.Minute, 0).AddMinutes(1);
+        }
+
+        public static DateTime NudgeDown(this DateTime a)
+        {
+            return a.AddMilliseconds(-1);
         }
     }
 }
