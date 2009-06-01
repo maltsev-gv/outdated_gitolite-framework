@@ -25,7 +25,7 @@ namespace Resto.Framework.UI.Common
         private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
         private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
         private readonly Dictionary<string, FocusTabHandler> focusHandlersMap = new Dictionary<string, FocusTabHandler>();
-        private XtraTabPage prevSelectedPage = null;
+        private Dictionary<XtraTabPage, XtraTabPage> prevSelectedPage = new Dictionary<XtraTabPage, XtraTabPage>();
 
         #endregion
 
@@ -107,7 +107,7 @@ namespace Resto.Framework.UI.Common
         void ContextMenuButtonClick(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
-            ToolStripMenuItem itemCloseAll =new ToolStripMenuItem("Закрыть все");
+            ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все");
             itemCloseAll.Click += new EventHandler(itemCloseAll_Click);
             ToolStripMenuItem itemCloseAllExceptCurrent = new ToolStripMenuItem("Закрыть все, кроме текущей");
             itemCloseAllExceptCurrent.Click += new EventHandler(itemCloseAllExceptCurrent_Click);
@@ -267,7 +267,8 @@ namespace Resto.Framework.UI.Common
             {
                 return controlMap[id];
             }
-            else return null;
+            else
+                return null;
         }
 
         /// <summary>
@@ -275,9 +276,9 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void AsyncUpdateTabPages()
         {
-            foreach(UserControl control in controlMap.Values)
+            foreach (UserControl control in controlMap.Values)
             {
-                if(control is ISupportAsyncUpdate)
+                if (control is ISupportAsyncUpdate)
                 {
                     ((ISupportAsyncUpdate)control).AsyncUpdateControl();
                 }
@@ -341,9 +342,10 @@ namespace Resto.Framework.UI.Common
         private void DeleteTabWithNoCheck(string id)
         {
             RestoTabPage tabPage = tabMap[id];
-            if (tabControl.SelectedTabPage == tabPage&&prevSelectedPage!=null&&tabControl.TabPages.Contains(prevSelectedPage))
+            if (tabControl.SelectedTabPage == tabPage && prevSelectedPage.ContainsKey(tabPage) && tabControl.TabPages.Contains(prevSelectedPage[tabPage]))
             {
-                tabControl.SelectedTabPage = prevSelectedPage;
+                tabControl.SelectedTabPage = prevSelectedPage[tabPage];
+                prevSelectedPage.Remove(tabPage);
             }
             else if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex < tabControl.TabPages.Count - 1)
             {
@@ -356,7 +358,7 @@ namespace Resto.Framework.UI.Common
             helpMap.Remove(id);
             focusHandlersMap.Remove(id);
             tabPage.Dispose();
-            //а соберем ка мы мусор
+            //а соберем-ка мы мусор
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
@@ -424,7 +426,8 @@ namespace Resto.Framework.UI.Common
         /// <param name="caption"></param>
         public void SetCurrentTabCaption(string caption)
         {
-            if (tabControl.SelectedTabPage == null) return;
+            if (tabControl.SelectedTabPage == null)
+                return;
             SetTabCaption(tabControl.SelectedTabPage.Tag.ToString(), caption);
         }
 
@@ -463,7 +466,8 @@ namespace Resto.Framework.UI.Common
                 }
             }
             UserControl control = page.CreateControl();
-            if (control == null) return;
+            if (control == null)
+                return;
 
             string name = page.GetTabPageName();
             id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
@@ -522,17 +526,19 @@ namespace Resto.Framework.UI.Common
         /// <param name="helpIndex"></param>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler, int? helpIndex)
         {
-            if (id == null) return;
+            if (id == null)
+                return;
             if (tabMap.ContainsKey(id))
             {
                 tabControl.SelectedTabPage = tabMap[id];
                 tabControl.SelectedTabPage.Visible = true;
                 return;
             }
-            if (userControl == null) return;
+            if (userControl == null)
+                return;
 
             tabControl.BeginUpdate();
-            RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);            
+            RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);
 
             tabMap.Add(id, tabPage);
             controlMap.Add(id, userControl);
@@ -605,7 +611,8 @@ namespace Resto.Framework.UI.Common
         /// <param name="id"></param>
         public void SelectPageById(String id)
         {
-            if (String.IsNullOrEmpty(id)) return;
+            if (String.IsNullOrEmpty(id))
+                return;
             if (tabMap.ContainsKey(id))
             {
                 tabControl.SelectedTabPage = tabMap[id];
@@ -626,9 +633,10 @@ namespace Resto.Framework.UI.Common
         {
             if (e.Page == null || e.Page == e.PrevPage)
                 return;
-            prevSelectedPage = e.PrevPage;
+            prevSelectedPage[e.Page] = e.PrevPage;
             UserControl control = GetControlById(e.Page.Tag as string);
-            if (control == null) return;
+            if (control == null)
+                return;
             SelectedPageChanged(control);
             if (focusHandlersMap.ContainsKey(e.Page.Tag as string) && focusHandlersMap[e.Page.Tag as string] != null)
             {
@@ -691,7 +699,14 @@ namespace Resto.Framework.UI.Common
         /// <param name="e"></param>
         private void tabControl_CloseButtonClick(object sender, EventArgs e)
         {
-            DeleteCurrentTab();
+            if (e is ClosePageButtonEventArgs)
+            {
+                DeleteTab(Convert.ToString(((XtraTabPage)((ClosePageButtonEventArgs)e).Page).Tag));
+            }
+            else
+            {
+                DeleteCurrentTab();
+            }
         }
 
         #endregion
