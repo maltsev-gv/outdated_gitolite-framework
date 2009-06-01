@@ -228,6 +228,10 @@ namespace Resto.Framework.UI.Common
             if (e.Button == MouseButtons.Left)
             {
                 DevExpress.XtraTreeList.TreeListHitInfo hInfo = treeList.CalcHitInfo(new Point(e.X, e.Y));
+                if (hInfo.HitInfoType == HitInfoType.Column)
+                {
+                    return;
+                }
                 if (hInfo == null || hInfo.Node == null)
                 {
                     popupContainerEdit.ClosePopup();
