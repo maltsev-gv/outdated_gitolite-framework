@@ -5,11 +5,32 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
+    /// <summary>
+    /// Тэг, задающий параметры выравнивания строк на ленте
+    /// </summary>
     public class TagAlign : TagBase
     {
+        /// <summary>
+        /// Задает выравнивание "по центру"
+        /// </summary>
+        /// <remarks>
+        /// Выравнивание "по центру" обеспечивается за счет вставки дополнительных пробелов в начало строки. Если разместить текст ровно по центру невозможно, он будет смещен влево (т.е. справа будет на один пробел больше)
+        /// </remarks>
         public readonly static TagAlign Center;
+        /// <summary>
+        /// Задает выравнивание "с растяжением"
+        /// </summary>
+        /// <remarks>
+        /// Выравнивание "с растяжением" обеспечивается за счет вставки дополнительных пробелов между словами. При этом, если невозможно вставить между всеми словами одинаковое количество пробелов, то более разреженным будет конец строки.
+        /// </remarks>
         public readonly static TagAlign Justify;
+        /// <summary>
+        /// Задает выравнивание "по левому краю"
+        /// </summary>
         public readonly static TagAlign Left;
+        /// <summary>
+        /// Задает выравнивание "по правому краю"
+        /// </summary>
         public readonly static TagAlign Right;
 
         private readonly IAlign Align;
@@ -27,6 +48,15 @@ namespace Resto.CashServer.Agent.Print.Tags
             Align = align;
         }
 
+        /// <summary>
+        /// Задает выравнивание текста, которое будет использовано при форматировании дочерних элементов <paramref name="node"/>
+        /// </summary>
+        /// <param name="tape">Виртуальная лента</param>
+        /// <param name="node">Обрабатываемое Xml-дерево, корнем которого могут быть элементы left, center, right и justify</param>
+        /// <param name="tags">Словарь всех тэгов, доступных для форматирования дочерних элементов <paramref name="node"/> (в качестве ключа используется имя тэга)</param>
+        /// <remarks>
+        /// Для выравнивания текста виртуальная лента использует один из объектов, реализующих интерфейс IAlign.
+        /// </remarks>
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
             var oldAlign = tape.Align;

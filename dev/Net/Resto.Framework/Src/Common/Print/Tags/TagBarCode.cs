@@ -6,8 +6,11 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 namespace Resto.CashServer.Agent.Print.Tags
 {
     /// <summary>
-    /// xml-тэг штрих-код
+    /// Тэг, обрабатывающий штрих-код
     /// </summary>
+    /// <remarks>
+    /// Xml-тэг barcode может содержать внутри себя только текст.
+    /// </remarks>
     public class TagBarCode : TagBase
     {
         public static readonly TagBarCode Instance;
@@ -19,6 +22,7 @@ namespace Resto.CashServer.Agent.Print.Tags
         }
 
         private TagBarCode() : base("barcode") { }
+
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
