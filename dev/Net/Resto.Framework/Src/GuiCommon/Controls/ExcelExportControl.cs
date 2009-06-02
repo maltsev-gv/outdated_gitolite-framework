@@ -197,6 +197,12 @@ namespace Resto.Framework.UI.Common
         [DefaultValue(false)]
         public bool UseCurrentFormat { get; set; }
 
+        /// <summary>
+        /// Признак использования только старого экспорта.
+        /// </summary>
+        [DefaultValue(false)]
+        public bool UseDefaultExport { get; set; }
+
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
         {
             if (!String.IsNullOrEmpty(Header))
@@ -479,7 +485,7 @@ namespace Resto.Framework.UI.Common
 
             // если нужно проэкпортировать GridView и не запрошено использование старого режима
             // (не нажато Ctrl + Shift + Pressed)..
-            if ((view != null) && (!CtrlShiftPressed()))
+            if ((view != null) && (!CtrlShiftPressed()) && !UseDefaultExport)
             {
                 PerformGridExport(view, path, additionalDataSources, showProgressForm);
             }
