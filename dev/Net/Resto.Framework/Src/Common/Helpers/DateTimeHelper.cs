@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Resto.Framework.Common
+namespace Resto.Framework.Common.Helpers
 {
     public static class DateTimeHelper
     {
@@ -19,6 +19,11 @@ namespace Resto.Framework.Common
             return down
                 ? new DateTime(a.Year, a.Month, a.Day, a.Hour, a.Minute, 0)
                 : new DateTime(a.Year, a.Month, a.Day, a.Hour, a.Minute, 0).AddMinutes(1);
+        }
+
+        public static DateTime? RoundToMinutes(this DateTime? dateTime, bool down)
+        {
+            return dateTime.HasValue ? (DateTime?)dateTime.Value.RoundToMinutes(down) : null;
         }
 
         public static DateTime NudgeDown(this DateTime a)
