@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Resto.Framework.Common;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common
 {
@@ -13,7 +14,7 @@ namespace Resto.UnitTests.Framework.Common
         [TestMethod]
         public void AddTest()
         {
-            CollectionAssert.AreEqual(new[] {1}, new int[0].Add(1).ToArray());
+            CollectionAssert.AreEqual(new[] { 1 }, new int[0].Add(1).ToArray());
             CollectionAssert.AreEqual(new[] { 1, 2, 3 }, new[] { 1, 2 }.Add(3).ToArray());
         }
 
@@ -76,7 +77,7 @@ namespace Resto.UnitTests.Framework.Common
             CollectionAssert.AreEqual(new[] { 1 }, 1.AsEnumerable().ToArray());
 
             const string nullString = null;
-            CollectionAssert.AreEqual(new[] {nullString}, nullString.AsEnumerable().ToArray());
+            CollectionAssert.AreEqual(new[] { nullString }, nullString.AsEnumerable().ToArray());
         }
 
         [TestMethod]
@@ -213,6 +214,45 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsTrue(new[] { 1, 2, 3 }.AtMost(3, predicate));
             Assert.IsTrue(new[] { 1, 2, 3 }.AtMost(4, predicate));
             Assert.IsTrue(new[] { 1, 2, 3 }.AtMost(5, predicate));
+        }
+
+        [TestMethod]
+        public void IndexOf1Test()
+        {
+            var arr = new[] { 2, 4, 6 };
+            Assert.AreEqual(1, arr.IndexOf(4));
+            Assert.AreEqual(-1, arr.IndexOf(1));
+
+            var arr2 = new[] { new IntAbs(2), new IntAbs(4), new IntAbs(6) };
+            Assert.AreEqual(2, arr2.IndexOf(new IntAbs(-6)));
+            Assert.AreEqual(-1, arr2.IndexOf(new IntAbs(2)));
+        }
+
+        [TestMethod]
+        public void IndexOf2Test()
+        {
+            var arr = new[] { 4, 5, 6, 7 };
+            Assert.AreEqual(3, arr.IndexOf(i => i > 6));
+            Assert.AreEqual(-1, arr.IndexOf(i => i < 0));
+        }
+
+        [TestMethod]
+        public void ForEachTest()
+        {
+            var arr = new[] { 4, 5, 6 };
+            var lst = new List<int>();
+            EnumerableAssert.AreEqual(arr, arr.ForEach(lst.Add));
+            EnumerableAssert.AreEqual(arr, lst);
+            EnumerableAssert.AreEqual(arr, arr.ForEach(i => lst.AddRange(new[] { 0, i })));
+            EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
+        }
+
+        private class IntAbs
+        {
+            private readonly int a;
+            public IntAbs(int a) { this.a = a; }
+            public override bool Equals(object obj) { return ((IntAbs)obj).a == -a; }
+            public override int GetHashCode() { return Math.Abs(a).GetHashCode(); }
         }
     }
 }

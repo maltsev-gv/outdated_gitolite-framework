@@ -103,7 +103,7 @@ namespace Resto.Framework.Common
                         counter++;
                     }
                 }
-                
+
                 yield return t;
             }
 
@@ -157,9 +157,9 @@ namespace Resto.Framework.Common
 
 
             using (var leftEn = left.GetEnumerator())
-                using (var rightEn = right.GetEnumerator())
-                    while (leftEn.MoveNext() && rightEn.MoveNext())
-                        yield return selector(leftEn.Current, rightEn.Current);
+            using (var rightEn = right.GetEnumerator())
+                while (leftEn.MoveNext() && rightEn.MoveNext())
+                    yield return selector(leftEn.Current, rightEn.Current);
         }
 
         /// <summary>
@@ -304,6 +304,90 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
 
             return sequence.Where(predicate).AtMost(count);
+        }
+
+        /// <summary>
+        /// Получает положение элемента <paramref name="element"/> в последовательности <paramref name="sequence"/>.
+        /// Равенство проверяется методом <see cref="TSource.Equals"/>. Если элемент встречается несколько раз,
+        /// возвращается положение первого из них.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, по которой производится поиск.</param>
+        /// <param name="element">Искомый элемент.</param>
+        /// <returns>Положение элемента в последовательности, если он найден; -1 в противном случае.</returns>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        public static int IndexOf<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource element)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+
+            int index = 0;
+            foreach (TSource item in sequence)
+            {
+                if (element.Equals(item))
+                    return index;
+                index++;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Получает положение элемента в последовательности <paramref name="sequence"/>, удовлетворяющего предикату
+        /// <paramref name="predicate"/>. Если предикату удовлетворяет несколько элементов, возвращается положение первого из них.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, по которой производится поиск.</param>
+        /// <param name="predicate">Предикат, определяющий искомый элемент.</param>
+        /// <returns>Положение элемента в последовательности, если он найден; -1 в противном случае.</returns>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="predicate"/><c> == null</c>.
+        /// </exception>
+        public static int IndexOf<TSource>([NotNull] this IEnumerable<TSource> sequence, [NotNull] Func<TSource, bool> predicate)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (predicate == null)
+                throw new ArgumentNullException("predicate");
+
+            int index = 0;
+            foreach (TSource item in sequence)
+            {
+                if (predicate(item))
+                    return index;
+                index++;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Применяет действие <paramref name="function"/> к элементам последовательности <paramref name="sequence"/>.
+        /// Возвращает исходную последовательность (когда возвращается элемент [i], обработанной является часть [0;i]).
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, к которой применяется действие.</param>
+        /// <param name="function">Применяемое действие.</param>
+        /// <returns>Исходная последовательность <paramref name="sequence"/>.</returns>
+        public static IEnumerable<TSource> ForEach<TSource>([NotNull] this IEnumerable<TSource> sequence,
+                                                            [NotNull] Action<TSource> function)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (function == null)
+                throw new ArgumentNullException("function");
+
+            using (var enumerable = sequence.GetEnumerator())
+            {
+                while (enumerable.MoveNext())
+                {
+                    function(enumerable.Current);
+                    yield return enumerable.Current;
+                }
+            }
         }
     }
 }
