@@ -269,6 +269,7 @@
     <Compile Include="Src\Common\Helpers\GenericHelper.cs" />
     <Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
+    <Compile Include="Src\Common\Helpers\ListHelper.cs" />
     <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
     <Compile Include="Src\Common\Helpers\NamedEventsHelper.cs" />
     <Compile Include="Src\Common\Helpers\RemotingHelper.cs" />
