@@ -14,6 +14,23 @@ namespace Resto.Framework.Common
 
         #region Methods
 
+
+        /// <summary>
+        /// Получить пользовательский аттрибут для сборки
+        /// </summary>
+        /// <typeparam name="T">Тип аттрибута</typeparam>
+        /// <param name="assembly">Сборка</param>
+        /// <returns>Аттрибут</returns>
+        public static T GetAssemblyCustomAttribute<T>(Assembly assembly) where T : Attribute
+        {
+            if (assembly == null)
+            {
+                throw new ArgumentNullException("Assembly");
+            }
+            object[] attr = assembly.GetCustomAttributes(typeof(T), false);
+            return (attr.Length > 0) ? (T)attr[0] : default(T);
+        }
+
         /// <summary>
         /// Получить версию сборки
         /// </summary>
@@ -22,17 +39,11 @@ namespace Resto.Framework.Common
         public static string GetAssemblyVersion(Assembly assembly)
         {
             if (assembly == null)
-                return String.Empty;
+                return string.Empty;
 
-            object[] attr = assembly.GetCustomAttributes(typeof(AssemblyFileVersionAttribute), false);
-            if (attr.Length > 0)
-            {
-                return ((AssemblyFileVersionAttribute)attr[0]).Version;
-            }
-            else
-            {
-                return String.Empty;
-            }
+            AssemblyFileVersionAttribute attr = GetAssemblyCustomAttribute<AssemblyFileVersionAttribute>(assembly);
+
+            return attr == null ? string.Empty : attr.Version;
         }
 
         /// <summary>
@@ -78,8 +89,11 @@ namespace Resto.Framework.Common
             if (separateDomain)
             {
                 // создаем домен приложения и загружаем в него сборку
-                AppDomainSetup setup = new AppDomainSetup();
-                setup.ApplicationBase = AppDomain.CurrentDomain.BaseDirectory;
+                AppDomainSetup setup = 
+                    new AppDomainSetup
+                        {
+                            ApplicationBase = AppDomain.CurrentDomain.BaseDirectory
+                        };
 
                 domain = AppDomain.CreateDomain(assemblyName, null, setup);
             }
@@ -88,7 +102,7 @@ namespace Resto.Framework.Common
                 domain = AppDomain.CurrentDomain;
             }
 
-            // получаем инстанс объкт
+            // получаем инстанс объекта
             object instance = domain.CreateInstanceFromAndUnwrap(
                 assemblyName,
                 typeName);
