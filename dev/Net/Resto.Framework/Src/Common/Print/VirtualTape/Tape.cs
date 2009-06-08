@@ -152,7 +152,24 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             } 
             catch (Exception e)
             {
-                throw new Exception("Cannot print xml: " + node.OuterXml, e);   
+                var exsb = new StringBuilder();
+                exsb.AppendFormat("Cannot print xml: {0}", node.OuterXml).AppendLine()
+                    .AppendLine("Font sizes: ")
+                    .AppendFormat("    Font0: {0}", Fonts.Font0).AppendLine()
+                    .AppendFormat("    Font1: {0}", Fonts.Font1).AppendLine()
+                    .AppendFormat("    Font2: {0}", Fonts.Font2).AppendLine()
+                    .AppendFormat("    BarCode: {0}", Fonts.BarCode).AppendLine();
+
+                exsb.AppendLine("Formatted lines: ");
+                foreach (var line in Lines)
+                {
+                    exsb.AppendLine(line);
+                }
+
+                exsb.AppendFormat("Current line: {0}", CurrentLine).AppendLine();
+
+                var newEx = new ArgumentOutOfRangeException(exsb.ToString(), e);
+                throw newEx;
             }
         }
 
