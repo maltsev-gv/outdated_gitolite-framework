@@ -38,7 +38,7 @@ public class License
     private static final String WHOLE_HEX_FORMAT = "%016x";
     private static final String HALF_HEX_FORMAT = "%08x";
     private static final long MILLIS_PER_DAY = TimeUnit.DAYS.toMillis(1);
-    private static final BigDecimal V = new BigDecimal(1.2).setScale(1, RoundingMode.HALF_UP);
+    private static final BigDecimal V = new BigDecimal(1.3).setScale(1, RoundingMode.HALF_UP);
     // TODO дата, до которой действуют старые лицензии, убрать по истечении срока
     public static final Date OLD_LICENSES_EXPIRATION_DATE;
 
