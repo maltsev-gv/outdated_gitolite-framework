@@ -20,5 +20,26 @@ namespace Resto.Framework.Common
             FieldInfo paramProp = param.GetType().GetFields().Single();
             obj = (TObj)paramProp.GetValue(param);
         }
+
+        public static Expression CloneAndReplaceParam(this Expression expr,
+            ParameterExpression paramWhat, Expression paramWith)
+        {
+            // Добавить типы выражений, если возникнет потребность (Call, Invoke, ArrayIndex...)
+            switch (expr.NodeType)
+            {
+                case ExpressionType.MemberAccess:
+                    return Expression.PropertyOrField(
+                        ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((MemberExpression)expr).Member.Name);
+                case ExpressionType.Parameter:
+                    return expr == paramWhat ? paramWith : expr;
+                case ExpressionType.Not:
+                    return Expression.Not(
+                        ((UnaryExpression)expr).Operand.CloneAndReplaceParam(paramWhat, paramWith));
+                default:
+                    throw new NotSupportedException(
+                        string.Format("Expression type {0} is not supported. Add support if necessary.", expr.NodeType));
+            }
+        }
     }
 }

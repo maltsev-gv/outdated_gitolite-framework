@@ -366,6 +366,12 @@
     <Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
+    <Compile Include="Src\Common\Search\Searcher.cs" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
+    <Compile Include="Src\Common\Search\SearcherNeedle.cs" />
+    <Compile Include="Src\Common\Search\SearcherMode.cs" />
+    <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
+    <Compile Include="Src\Common\Search\SearcherUtils.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\WINAPI.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />

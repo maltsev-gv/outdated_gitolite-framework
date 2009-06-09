@@ -92,7 +92,7 @@ namespace Resto.Framework.Testing
             const int MAX_VALUE_LOWER = (int)'z';
 
             RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
-            
+
             for (var i = 0; i < length; i++)
             {
                 RandomStringBuilder.Append(GetRandomBoolInternal()
@@ -100,6 +100,26 @@ namespace Resto.Framework.Testing
                     : GetRandomCharInternal(MIN_VALUE_LOWER, MAX_VALUE_LOWER));
             }
             return WriteLog("Random Latin1 string: ", RandomStringBuilder.ToString());
+        }
+
+        public static string GetRandomStringLatin1AlphaNum(int length)
+        {
+            // ReSharper disable CharImplicitlyConvertedToNumeric
+            var MIN_MAX_VALUES = new[] {
+                new int[] {'A', 'Z' },
+                new int[] {'a', 'z' },
+                new int[] {'0', '9' },
+            };
+            // ReSharper restore CharImplicitlyConvertedToNumeric
+
+            RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
+
+            for (var i = 0; i < length; i++)
+            {
+                int charType = GetRandomInt32Internal(0, 3);
+                RandomStringBuilder.Append(GetRandomCharInternal(MIN_MAX_VALUES[charType][0], MIN_MAX_VALUES[charType][1]));
+            }
+            return WriteLog("Random Latin1 alphanumeric string: ", RandomStringBuilder.ToString());
         }
 
         private static double GetRandomDoubleInternal(int maxIntSize, int maxFractSize)

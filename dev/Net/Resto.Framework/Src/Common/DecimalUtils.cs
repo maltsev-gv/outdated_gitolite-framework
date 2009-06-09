@@ -74,5 +74,16 @@ namespace Resto.Framework.Common
             results[1] = amount - results[0];
             return results;
         }
+
+        public static decimal Pow(this decimal value, int power)
+        {
+            if (power == 0)
+                return 1m;
+            int powera = Math.Abs(power);
+            decimal res = 1m;
+            for (int i = 1; i <= powera; ++i)
+                res *= value;
+            return power == powera ? res : 1m/res;
+        }
     }
 }

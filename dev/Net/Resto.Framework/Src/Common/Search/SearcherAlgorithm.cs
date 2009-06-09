@@ -1,0 +1,170 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
+
+namespace Resto.Framework.Common.Search
+{
+    public class SearcherAlgorithm<TObj>
+    {
+        private readonly List<SearcherPropertyOptions> properties = new List<SearcherPropertyOptions>();
+        private Func<TObj, SearcherNeedle<TObj>, bool> algorithm;
+        internal bool NeedParseDecimal { get; private set; }
+        internal bool NeedParseDigits { get; private set; }
+
+        private static readonly ParameterExpression paramObj = Expression.Parameter(typeof(TObj), "obj");
+        private static readonly ParameterExpression paramNeedle = Expression.Parameter(typeof(SearcherNeedle<TObj>), "needle");
+
+        private static readonly List<Type> StringTypes = new List<Type> {
+            typeof(string), typeof(char)
+        };
+        private static readonly List<Type> DecimalTypes = new List<Type> {
+            typeof(decimal), typeof(char), typeof(sbyte), typeof(byte), typeof(short), typeof(ushort),
+            typeof(int), typeof(uint), typeof(long), typeof(ulong), typeof(float), typeof(double)
+        };
+        private static readonly List<AlgorithmCompiler> algorithmCompilers = new List<AlgorithmCompiler> {
+            new AlgorithmCompiler { // string search
+                SearchMethods = new Dictionary<SearcherPropertyMode, MethodInfo> {
+                    { SearcherPropertyMode.StringInclude, GetStaticMethodInfo(() => SearchStringInclude(null, null)) },
+                    { SearcherPropertyMode.StringDigitsInclude, GetStaticMethodInfo(() => SearchStringDigitsInclude(null, null)) },
+                },
+                PropFilter = (mode, prop) => StringTypes.Contains(prop.Type),
+                IsActive = needle => !needle.IsDecimal,
+                ConvertedTypes = StringTypes.Except(typeof(string).AsEnumerable()).ToList(),
+            },
+            new AlgorithmCompiler { // decimal search
+                SearchMethods = new Dictionary<SearcherPropertyMode, MethodInfo> {
+                    { SearcherPropertyMode.DecimalEquals, GetStaticMethodInfo(() => SearchDecimalEquals(0m, null)) },
+                    { SearcherPropertyMode.DecimalStartsWith, GetStaticMethodInfo(() => SearchDecimalStartsWith(0m, null)) },
+                    { SearcherPropertyMode.StringInclude, GetStaticMethodInfo(() => SearchStringInclude(null, null)) },
+                    { SearcherPropertyMode.StringDigitsInclude, GetStaticMethodInfo(() => SearchStringDigitsInclude(null, null)) },
+                },
+                PropFilter = (mode, prop) => DecimalTypes.Contains(prop.Type) ||
+                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(prop.Type)),
+                IsActive = needle => needle.IsDecimal,
+                NativeType = typeof(decimal),
+                ConvertedTypes = DecimalTypes.Except(typeof(decimal).AsEnumerable()).ToList(),
+            }
+        };
+
+        public SearcherMode Mode { get; set; }
+
+        public SearcherAlgorithm()
+        {
+        }
+
+        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode)
+        {
+            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode });
+            return this;
+        }
+
+        public SearcherAlgorithm<TObj> Compile()
+        {
+            NeedParseDecimal = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.DecimalOptions));
+            NeedParseDigits = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.StringDigitsInclude));
+
+            algorithm = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, bool>>(ConstructAlgorithm(), paramObj, paramNeedle).Compile();
+
+            return this;
+        }
+
+        private Expression ConstructAlgorithm()
+        {
+            return algorithmCompilers
+                .Select(compiler => new { compiler.IsActive, Expression = compiler.Construct(this) })
+                .Aggregate(
+                (Expression)Expression.Constant(false),
+                (expr, compiler) => Expression.Condition(
+                    compiler.IsActive.Body.CloneAndReplaceParam(compiler.IsActive.Parameters.Single(), paramNeedle),
+                    compiler.Expression,
+                    expr
+                    )
+                );
+        }
+
+        internal bool Match(TObj obj, SearcherNeedle<TObj> needle)
+        {
+            return algorithm(obj, needle);
+        }
+
+        private static bool SearchStringInclude(string haystack, SearcherNeedle<TObj> needle)
+        {
+            return
+                needle.String.Length > 0 &&
+                haystack != null &&
+                haystack.IndexOf(needle.String, StringComparison.CurrentCultureIgnoreCase) != -1;
+        }
+
+        // TODO <ap> parse haystack only once depending on needle
+        private static bool SearchStringDigitsInclude(string haystack, SearcherNeedle<TObj> needle)
+        {
+            return
+                needle.StringOnlyDigits.Length > 0 &&
+                haystack != null &&
+                SearcherUtils.LeaveOnlyDigits(haystack).IndexOf(needle.StringOnlyDigits, StringComparison.Ordinal) != -1;
+        }
+
+        private static bool SearchDecimalEquals(decimal haystack, SearcherNeedle<TObj> needle)
+        {
+            return haystack == needle.Decimal;
+        }
+
+        // TODO <ap> parse haystack only once depending on needle
+        private static bool SearchDecimalStartsWith(decimal haystack, SearcherNeedle<TObj> needle)
+        {
+            return needle.DecimalAbsLower == needle.DecimalAbsUpper
+                ? haystack == needle.Decimal
+                : Math.Sign(haystack) == Math.Sign(needle.Decimal) &&
+                    needle.DecimalAbsLower <= Math.Abs(haystack) && Math.Abs(haystack) < needle.DecimalAbsUpper;
+        }
+
+        private static MethodInfo GetStaticMethodInfo(Expression<Func<bool>> expr)
+        {
+            return typeof(SearcherAlgorithm<TObj>).GetMethod(
+                ((MethodCallExpression)expr.Body).Method.Name, BindingFlags.NonPublic | BindingFlags.Static);
+        }
+
+        private class SearcherPropertyOptions
+        {
+            public LambdaExpression Expression { get; set; }
+            public SearcherPropertyMode Mode { get; set; }
+            public Type Type { get { return Expression.Body.Type; } }
+        }
+
+        private class AlgorithmCompiler
+        {
+            // ReSharper disable MemberCanBePrivate.Local
+            public Dictionary<SearcherPropertyMode, MethodInfo> SearchMethods { get; set; }
+            public Func<SearcherMode, SearcherPropertyOptions, bool> PropFilter { get; set; }
+            public Expression<Func<SearcherNeedle<TObj>, bool>> IsActive { get; set; }
+            public List<Type> ConvertedTypes { get; set; }
+            public Type NativeType { get; set; }
+            // ReSharper restore MemberCanBePrivate.Local
+
+            public Expression Construct(SearcherAlgorithm<TObj> alg)
+            {
+                Expression exprAlg = alg.properties
+                    .Where(prop => PropFilter(alg.Mode, prop))
+                    .Aggregate(
+                    (Expression)Expression.Constant(false),
+                    (expr, prop) => Expression.Or(
+                        expr,
+                        Expression.Call(
+                            SearchMethods[prop.Mode],
+                            ConvertedTypes.Contains(prop.Expression.Body.Type)
+                                ? Expression.Convert(
+                                    prop.Expression.Body.CloneAndReplaceParam(prop.Expression.Parameters.Single(), paramObj),
+                                    NativeType
+                                    )
+                                : prop.Expression.Body.CloneAndReplaceParam(prop.Expression.Parameters.Single(), paramObj),
+                            paramNeedle
+                            )
+                        )
+                    );
+                return exprAlg;
+            }
+        }
+    }
+}
