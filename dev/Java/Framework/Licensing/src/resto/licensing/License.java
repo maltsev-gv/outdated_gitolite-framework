@@ -38,20 +38,7 @@ public class License
     private static final String WHOLE_HEX_FORMAT = "%016x";
     private static final String HALF_HEX_FORMAT = "%08x";
     private static final long MILLIS_PER_DAY = TimeUnit.DAYS.toMillis(1);
-    private static final BigDecimal V = new BigDecimal(1.3).setScale(1, RoundingMode.HALF_UP);
-    // TODO дата, до которой действуют старые лицензии, убрать по истечении срока
-    public static final Date OLD_LICENSES_EXPIRATION_DATE;
-
-    static {
-        Calendar oldLicenseExpireCalendar = Calendar.getInstance();
-        oldLicenseExpireCalendar.set(Calendar.YEAR, 2009);
-        oldLicenseExpireCalendar.set(Calendar.MONTH, Calendar.JUNE);
-        oldLicenseExpireCalendar.set(Calendar.DATE, 1);
-        oldLicenseExpireCalendar.set(Calendar.HOUR_OF_DAY, 0);
-        oldLicenseExpireCalendar.set(Calendar.MINUTE, 0);
-        oldLicenseExpireCalendar.set(Calendar.SECOND, 0);
-        OLD_LICENSES_EXPIRATION_DATE = oldLicenseExpireCalendar.getTime();
-    }
+    private static final BigDecimal V = new BigDecimal(1.3).setScale(1, RoundingMode.HALF_UP);    
 
     public License(Date validTill, String companyName, short maxClients)
     {
@@ -96,20 +83,8 @@ public class License
                 return true;
             }
         }
-        return isValidOldLicense(installationInfos, new Date());
-    }
-
-    // TODO убрать поддержку старых лецензий после обновления всех старых лицензий на новые или после 1 марта 2009
-    public boolean isValidOldLicense(List<InstallationInfo> installationInfos, Date date)
-    {
-        for (InstallationInfo info : installationInfos) {
-            if (getOldHash(this, info).equals(hash)) {
-                return OLD_LICENSES_EXPIRATION_DATE.after(date);
-            }
-        }
         return false;
     }
-
 
     private static String sprintf(String fmt, Object... args)
     {

@@ -67,27 +67,4 @@ public class TestLicense extends TestCase
             assertEquals(part.length(), 8);
         }
     }
-
-    public void testOldLicense() {
-        Date date = new Date();
-        Calendar oldLicensesExpireCalendar = Calendar.getInstance();
-        oldLicensesExpireCalendar.setTime(License.OLD_LICENSES_EXPIRATION_DATE);
-        
-        InstallationInfo installationInfo = new InstallationInfo("default", HardwareIdHelper.hardwareIdFromMacAddress("11-16-17-5B-2C-DA"));
-        License license = new License(null, "RestoSoft", (short) 10);
-        license.setHash(License.getOldHash(license, installationInfo));
-        // проверяем поддержку старой лицензии
-        if (oldLicensesExpireCalendar.after(date)) {
-            assertTrue(license.isValidFor(Collections.singletonList(installationInfo)));
-        }
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE, -1);
-        assertTrue(license.isValidOldLicense(Collections.singletonList(installationInfo), calendar.getTime()));
-
-        assertFalse(license.isValidOldLicense(Collections.singletonList(installationInfo), License.OLD_LICENSES_EXPIRATION_DATE));
-
-        license.setHash(License.getHash(license, installationInfo));
-        assertFalse(license.isValidOldLicense(Collections.singletonList(installationInfo), License.OLD_LICENSES_EXPIRATION_DATE));
-        assertTrue(license.isValidFor(Collections.singletonList(installationInfo)));
-    }
 }
