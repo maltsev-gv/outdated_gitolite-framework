@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Resto.Framework.Common
 {
@@ -12,6 +13,16 @@ namespace Resto.Framework.Common
         public static decimal MoneyRound(this decimal sum)
         {
             return Math.Round(sum, 2, MidpointRounding.AwayFromZero);
+        }
+
+        /// <summary>
+        /// Округлить вес до третьего знака после запятой.
+        /// </summary>
+        /// <param name="amount">Вес</param>
+        /// <returns>Округленный вес</returns>
+        public static decimal WeightRound(this decimal amount)
+        {
+            return Math.Round(amount, 3, MidpointRounding.AwayFromZero);
         }
 
         public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum)
@@ -84,6 +95,34 @@ namespace Resto.Framework.Common
             for (int i = 1; i <= powera; ++i)
                 res *= value;
             return power == powera ? res : 1m/res;
+        }
+
+        public static decimal[] SplitWeight(this decimal value, int parts)
+        {
+            const decimal MIN_WEIGHT = 0.001m;
+
+            if (parts < 1)
+                throw new ArgumentOutOfRangeException("parts", parts, "Parts must be greater or equal than 1.");
+            if (value < 0)
+                throw new ArgumentOutOfRangeException("value", value, "Value must greater than zero.");
+            if (value < MIN_WEIGHT * parts)
+                throw new ArgumentOutOfRangeException("value", value, "Value is too small.");
+
+
+            var val = value.WeightRound();
+
+            if (parts == 1)
+                return new[] { val };
+
+            var part = (val / parts).WeightRound();
+            var rest = val - part * parts;
+            var count = (int)Math.Abs(rest / MIN_WEIGHT);
+
+            var result = Enumerable.Repeat(part, parts - count);
+            if (count > 0)
+                result = result.Concat(Enumerable.Repeat(part + rest / count, count));
+
+            return result.ToArray();
         }
     }
 }
