@@ -3,6 +3,10 @@ using System.Globalization;
 
 namespace Resto.Framework.Common.Search
 {
+    /// <summary>
+    /// "Иголка" — элемент строки поиска, подготовленный для проверки поддерживамемыми способами.
+    /// </summary>
+    /// <typeparam name="TObj">Класс объектов, по которым производится поиск.</typeparam>
     internal class SearcherNeedle<TObj>
     {
         public string String { get; private set; }

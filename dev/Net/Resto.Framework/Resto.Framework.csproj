@@ -264,6 +264,7 @@
     <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
     <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
     <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
+    <Compile Include="Src\Common\Helpers\DictionaryHelper.cs" />
     <Compile Include="Src\Common\Helpers\ExpressionHelper.cs" />
     <Compile Include="Src\Common\Helpers\FileHelper.cs" />
     <Compile Include="Src\Common\Helpers\GenericHelper.cs" />

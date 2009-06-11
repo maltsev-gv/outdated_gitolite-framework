@@ -4,8 +4,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 
+// TODO <ap> priotize exact needle matches
 namespace Resto.Framework.Common.Search
 {
+    /// <summary>
+    /// Алгоритм, определяющий критерии соответствия объектов класса <typeparamref name="TObj"/> поисковой строке.
+    /// </summary>
+    /// <typeparam name="TObj"></typeparam>
     public class SearcherAlgorithm<TObj>
     {
         private readonly List<SearcherPropertyOptions> properties = new List<SearcherPropertyOptions>();
@@ -48,18 +53,33 @@ namespace Resto.Framework.Common.Search
             }
         };
 
+        /// <summary>
+        /// Параметры поиска.
+        /// </summary>
         public SearcherMode Mode { get; set; }
 
         public SearcherAlgorithm()
         {
         }
 
+        /// <summary>
+        /// Добавить критерий поиска <paramref name="mode"/> для свойства <paramref name="propertyExpr"/>.
+        /// </summary>
+        /// <typeparam name="TProp">Тип свойства, для которого добавляется критерий.</typeparam>
+        /// <param name="propertyExpr">Лямбда-выражение, определяющее путь к свойству. Например, <c>o => o.Path.To.Property</c>.</param>
+        /// <param name="mode">Критерий для поиска.</param>
+        /// <returns><c>this</c></returns>
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode)
         {
             properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode });
             return this;
         }
 
+        /// <summary>
+        /// Скомпилировать алгоритм. Должен быть вызван после добавления критериев для
+        /// свойств (<see cref="AddProperty{TProp}"/>) или изменения параметров поиска (<see cref="Mode"/>).
+        /// </summary>
+        /// <returns><c>this</c></returns>
         public SearcherAlgorithm<TObj> Compile()
         {
             NeedParseDecimal = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.DecimalOptions));
@@ -86,9 +106,12 @@ namespace Resto.Framework.Common.Search
 
         internal bool Match(TObj obj, SearcherNeedle<TObj> needle)
         {
+            if (algorithm == null)
+                throw new InvalidOperationException("Call Compile method before using.");
             return algorithm(obj, needle);
         }
 
+        #region Search methods
         private static bool SearchStringInclude(string haystack, SearcherNeedle<TObj> needle)
         {
             return
@@ -97,7 +120,7 @@ namespace Resto.Framework.Common.Search
                 haystack.IndexOf(needle.String, StringComparison.CurrentCultureIgnoreCase) != -1;
         }
 
-        // TODO <ap> parse haystack only once depending on needle
+        // TODO <ap> parse haystack only once depending on needle (create preparsed new{propparsed=prop} object and pass its props?)
         private static bool SearchStringDigitsInclude(string haystack, SearcherNeedle<TObj> needle)
         {
             return
@@ -119,13 +142,20 @@ namespace Resto.Framework.Common.Search
                 : Math.Sign(haystack) == Math.Sign(needle.Decimal) &&
                     needle.DecimalAbsLower <= Math.Abs(haystack) && Math.Abs(haystack) < needle.DecimalAbsUpper;
         }
+        #endregion
 
+        #region Helper methods
         private static MethodInfo GetStaticMethodInfo(Expression<Func<bool>> expr)
         {
             return typeof(SearcherAlgorithm<TObj>).GetMethod(
                 ((MethodCallExpression)expr.Body).Method.Name, BindingFlags.NonPublic | BindingFlags.Static);
         }
+        #endregion
 
+        /// <summary>
+        /// Пара &lt;свойство <see cref="Expression"/> — критерий поиска <see cref="Mode"/>&gt;. Создаётся при
+        /// вызове <see cref="SearcherAlgorithm{TObj}.AddProperty{TProp}"/>.
+        /// </summary>
         private class SearcherPropertyOptions
         {
             public LambdaExpression Expression { get; set; }
@@ -133,6 +163,11 @@ namespace Resto.Framework.Common.Search
             public Type Type { get { return Expression.Body.Type; } }
         }
 
+        /// <summary>
+        /// Компилятор части алгоритма, соответствующей обработке частей запросов <see cref="SearcherNeedle{TObj}"/> определённого типа.
+        /// В текущей реализации в зависимости от значения <see cref="SearcherNeedle{TObj}.IsDecimal"/> используются строковая или
+        /// цифровая реализация.
+        /// </summary>
         private class AlgorithmCompiler
         {
             // ReSharper disable MemberCanBePrivate.Local

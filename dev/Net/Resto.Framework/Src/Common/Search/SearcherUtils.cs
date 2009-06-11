@@ -6,6 +6,11 @@ namespace Resto.Framework.Common.Search
     {
         private static readonly StringBuilder sb = new StringBuilder();
 
+        /// <summary>
+        /// Отфильтровать строку, оставив в ней только цифры.
+        /// </summary>
+        /// <param name="s">Исходная строка.</param>
+        /// <returns>Отфильтрованная строка.</returns>
         public static string LeaveOnlyDigits(string s)
         {
             sb.Length = 0;

@@ -5,7 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.Framework.Common.Search;
 using Resto.Framework.Testing;
 
-namespace Resto.UnitTests.Front.MVC.Search
+namespace Resto.UnitTests.Framework.Common.Search
 {
     [TestClass]
     public class SearcherTest : TestBase
@@ -271,6 +271,25 @@ namespace Resto.UnitTests.Front.MVC.Search
             alg.Mode = SearcherMode.IgnoreStringPropertiesOnDecimalSearch;
             alg.Compile();
             Assert.IsFalse(searcher.Match(obj, alg, "1234.5"));
+        }
+
+        [TestMethod]
+        public void Searcher_Match_NoProperties()
+        {
+            var obj = new Obj { Name = "123", Price = 123m };
+            var alg = new SearcherAlgorithm<Obj>().Compile();
+            var searcher = new Searcher<Obj>();
+            Assert.IsFalse(searcher.Match(obj, alg, "123"));
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(InvalidOperationException))]
+        public void Searcher_Match_NotCompiled()
+        {
+            var obj = new Obj();
+            var alg = new SearcherAlgorithm<Obj>();
+            var searcher = new Searcher<Obj>();
+            searcher.Match(obj, alg, "s");
         }
 
         [TestMethod]
