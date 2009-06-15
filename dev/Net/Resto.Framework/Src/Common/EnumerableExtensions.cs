@@ -22,7 +22,7 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
-        public static IEnumerable<TSource> Add<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
+        public static IEnumerable<TSource> SequenceAdd<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -45,7 +45,7 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
-        public static IEnumerable<TSource> AddFirst<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
+        public static IEnumerable<TSource> SequenceAddFirst<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -77,7 +77,7 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="index"/><c> &lt; 0</c>.
         /// </exception>
-        public static IEnumerable<TSource> Insert<TSource>([NotNull] this IEnumerable<TSource> sequence, int index,
+        public static IEnumerable<TSource> SequenceInsert<TSource>([NotNull] this IEnumerable<TSource> sequence, int index,
                                                            TSource item)
         {
             if (sequence == null)
@@ -367,12 +367,14 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Применяет действие <paramref name="function"/> к элементам последовательности <paramref name="sequence"/>.
         /// Возвращает исходную последовательность (когда возвращается элемент [i], обработанной является часть [0;i]).
+        /// ВНИМАНИЕ! По результирующей последовательности необходимо проитерироваться, иначе действие не будет выполнено.
+        /// Если вызов последний в цепочке, то используйте <see cref="ForEach{TSource}"/>.
         /// </summary>
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, к которой применяется действие.</param>
         /// <param name="function">Применяемое действие.</param>
         /// <returns>Исходная последовательность <paramref name="sequence"/>.</returns>
-        public static IEnumerable<TSource> ForEach<TSource>([NotNull] this IEnumerable<TSource> sequence,
+        public static IEnumerable<TSource> SequenceForEach<TSource>([NotNull] this IEnumerable<TSource> sequence,
                                                             [NotNull] Action<TSource> function)
         {
             if (sequence == null)
@@ -386,6 +388,29 @@ namespace Resto.Framework.Common
                 {
                     function(enumerable.Current);
                     yield return enumerable.Current;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Применяет действие <paramref name="function"/> к элементам последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, к которой применяется действие.</param>
+        /// <param name="function">Применяемое действие.</param>
+        public static void ForEach<TSource>([NotNull] this IEnumerable<TSource> sequence,
+                                            [NotNull] Action<TSource> function)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (function == null)
+                throw new ArgumentNullException("function");
+
+            using (var enumerable = sequence.GetEnumerator())
+            {
+                while (enumerable.MoveNext())
+                {
+                    function(enumerable.Current);
                 }
             }
         }

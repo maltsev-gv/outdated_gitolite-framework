@@ -12,67 +12,67 @@ namespace Resto.UnitTests.Framework.Common
     {
         // ReSharper disable AssignNullToNotNullAttribute
         [TestMethod]
-        public void AddTest()
+        public void EnumerableExtensions_SequenceAdd()
         {
-            CollectionAssert.AreEqual(new[] { 1 }, new int[0].Add(1).ToArray());
-            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, new[] { 1, 2 }.Add(3).ToArray());
+            CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAdd(1).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, new[] { 1, 2 }.SequenceAdd(3).ToArray());
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AddNullSequenceExceptionTest()
+        public void EnumerableExtensions_SequenceAdd_NullSequenceException()
         {
             int[] arr = null;
-            arr.Add(1).ToArray();
+            arr.SequenceAdd(1).ToArray();
         }
 
         [TestMethod]
-        public void AddFirstTest()
+        public void EnumerableExtensions_SequenceAddFirst()
         {
-            CollectionAssert.AreEqual(new[] { 1 }, new int[0].AddFirst(1).ToArray());
-            CollectionAssert.AreEqual(new[] { 0, 1, 2 }, new[] { 1, 2 }.AddFirst(0).ToArray());
+            CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAddFirst(1).ToArray());
+            CollectionAssert.AreEqual(new[] { 0, 1, 2 }, new[] { 1, 2 }.SequenceAddFirst(0).ToArray());
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AddFirstNullSequenceExceptionTest()
+        public void EnumerableExtensions_SequenceAddFirst_NullSequenceException()
         {
             int[] arr = null;
-            arr.AddFirst(1).ToArray();
+            arr.SequenceAddFirst(1).ToArray();
         }
 
         [TestMethod]
-        public void InsertTest()
+        public void EnumerableExtensions_SequenceInsert()
         {
             var emptySeq = new int[0];
-            CollectionAssert.AreEqual(new[] { 1 }, emptySeq.Insert(0, 1).ToArray());
-            CollectionAssert.AreEqual(new[] { 1 }, emptySeq.Insert(1, 1).ToArray());
+            CollectionAssert.AreEqual(new[] { 1 }, emptySeq.SequenceInsert(0, 1).ToArray());
+            CollectionAssert.AreEqual(new[] { 1 }, emptySeq.SequenceInsert(1, 1).ToArray());
 
             var seq = new[] { 1, 2 };
-            CollectionAssert.AreEqual(new[] { 3, 1, 2 }, seq.Insert(0, 3).ToArray());
-            CollectionAssert.AreEqual(new[] { 1, 3, 2 }, seq.Insert(1, 3).ToArray());
-            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, seq.Insert(2, 3).ToArray());
-            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, seq.Insert(3, 3).ToArray());
+            CollectionAssert.AreEqual(new[] { 3, 1, 2 }, seq.SequenceInsert(0, 3).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 3, 2 }, seq.SequenceInsert(1, 3).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, seq.SequenceInsert(2, 3).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, seq.SequenceInsert(3, 3).ToArray());
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void InsertNullSequenceExceptionTest()
+        public void EnumerableExtensions_SequenceInsert_NullSequenceException()
         {
             int[] arr = null;
-            arr.Insert(0, 1).ToArray();
+            arr.SequenceInsert(0, 1).ToArray();
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void InsertNegativeIndexExceptionTest()
+        public void EnumerableExtensions_SequenceInsert_NegativeIndexException()
         {
             var seq = new[] { 1, 2 };
-            CollectionAssert.AreEqual(new[] { 3, 1, 2 }, seq.Insert(-1, 3).ToArray());
+            CollectionAssert.AreEqual(new[] { 3, 1, 2 }, seq.SequenceInsert(-1, 3).ToArray());
         }
 
         [TestMethod]
-        public void AsEnumerableTest()
+        public void EnumerableExtensions_AsEnumerable()
         {
             CollectionAssert.AreEqual(new[] { 1 }, 1.AsEnumerable().ToArray());
 
@@ -81,7 +81,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        public void MergeTest()
+        public void EnumerableExtensions_Merge()
         {
             var list1 = new List<int> { 1, 2, 3, 4 };
             var list2 = new List<string> { "один", "два", "три" };
@@ -92,7 +92,7 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AtLeast1NullSequenceExceptionTest()
+        public void EnumerableExtensions_AtLeast1_NullSequenceException()
         {
             int[] arr = null;
 
@@ -101,7 +101,7 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AtLeast2NullSequenceExceptionTest()
+        public void EnumerableExtensions_AtLeast2_NullSequenceException()
         {
             int[] arr = null;
 
@@ -110,27 +110,27 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void AtLeast1NegativeIndexExceptionTest()
+        public void EnumerableExtensions_AtLeast1_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtLeast(-1);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void AtLeast2NegativeIndexExceptionTest()
+        public void EnumerableExtensions_AtLeast2_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtLeast(-1, i => true);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AtLeast2NullPredicateExceptionTest()
+        public void EnumerableExtensions_AtLeast2_NullPredicateException()
         {
             new[] { 1, 2, 3 }.AtLeast(-1, null);
         }
 
         [TestMethod]
-        public void AtLeast1Test()
+        public void EnumerableExtensions_AtLeast1()
         {
             Assert.IsTrue(new[] { 1, 2, 3 }.AtLeast(0));
             Assert.IsTrue(new[] { 1, 2, 3 }.AtLeast(1));
@@ -141,7 +141,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        public void AtLeast2Test()
+        public void EnumerableExtensions_AtLeast2()
         {
             Func<int, bool> predicate = i => i % 2 == 1;
 
@@ -155,7 +155,7 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AtMost1NullSequenceExceptionTest()
+        public void EnumerableExtensions_AtMost1_NullSequenceException()
         {
             int[] arr = null;
 
@@ -164,7 +164,7 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AtMost2NullSequenceExceptionTest()
+        public void EnumerableExtensions_AtMost2_NullSequenceException()
         {
             int[] arr = null;
 
@@ -173,27 +173,27 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void AtMost1NegativeIndexExceptionTest()
+        public void EnumerableExtensions_AtMost1_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtMost(-1);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void AtMost2NegativeIndexExceptionTest()
+        public void EnumerableExtensions_AtMost2_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtMost(-1, i => true);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void AtMost2NullPredicateExceptionTest()
+        public void EnumerableExtensions_AtMost2_NullPredicateException()
         {
             new[] { 1, 2, 3 }.AtMost(-1, null);
         }
 
         [TestMethod]
-        public void AtMost1Test()
+        public void EnumerableExtensions_AtMost1()
         {
             Assert.IsFalse(new[] { 1, 2, 3 }.AtMost(0));
             Assert.IsFalse(new[] { 1, 2, 3 }.AtMost(1));
@@ -204,7 +204,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        public void AtMost2Test()
+        public void EnumerableExtensions_AtMost2()
         {
             Func<int, bool> predicate = i => i % 2 == 1;
 
@@ -217,7 +217,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        public void IndexOf1Test()
+        public void EnumerableExtensions_IndexOf1()
         {
             var arr = new[] { 2, 4, 6 };
             Assert.AreEqual(1, arr.IndexOf(4));
@@ -229,7 +229,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        public void IndexOf2Test()
+        public void EnumerableExtensions_IndexOf2()
         {
             var arr = new[] { 4, 5, 6, 7 };
             Assert.AreEqual(3, arr.IndexOf(i => i > 6));
@@ -237,13 +237,26 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        public void ForEachTest()
+        public void EnumerableExtensions_SequenceForEach()
         {
             var arr = new[] { 4, 5, 6 };
             var lst = new List<int>();
-            EnumerableAssert.AreEqual(arr, arr.ForEach(lst.Add));
+            var seq = arr.SequenceForEach(lst.Add);
+            EnumerableAssert.AreEqual(new int[0], lst);
+            EnumerableAssert.AreEqual(arr, seq);
             EnumerableAssert.AreEqual(arr, lst);
-            EnumerableAssert.AreEqual(arr, arr.ForEach(i => lst.AddRange(new[] { 0, i })));
+            EnumerableAssert.AreEqual(arr, arr.SequenceForEach(i => lst.AddRange(new[] { 0, i })));
+            EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_ForEach()
+        {
+            var arr = new[] { 4, 5, 6 };
+            var lst = new List<int>();
+            arr.ForEach(lst.Add);
+            EnumerableAssert.AreEqual(arr, lst);
+            arr.ForEach(i => lst.AddRange(new[] { 0, i }));
             EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
         }
 

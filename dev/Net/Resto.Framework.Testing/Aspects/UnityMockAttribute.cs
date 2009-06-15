@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Microsoft.Practices.Unity;
 using Moq;
 using Resto.Framework.Common;
@@ -18,7 +15,6 @@ namespace Resto.Framework.Testing.Aspects
         {
             Type = type;
             DefaultValue = DefaultValue.Empty;
-
         }
 
         internal virtual IUnityContainer GetContainer()
