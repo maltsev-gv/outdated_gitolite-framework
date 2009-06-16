@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using log4net;
 
 // TODO <ap> priotize exact needle matches
 namespace Resto.Framework.Common.Search
@@ -13,6 +14,8 @@ namespace Resto.Framework.Common.Search
     /// <typeparam name="TObj"></typeparam>
     public class SearcherAlgorithm<TObj>
     {
+        private static ILog Log { get { return LogFactory.Instance.GetLogger(typeof(SearcherAlgorithm<TObj>)); } }
+
         private readonly List<SearcherPropertyOptions> properties = new List<SearcherPropertyOptions>();
         private Func<TObj, SearcherNeedle<TObj>, bool> algorithm;
         internal bool NeedParseDecimal { get; private set; }
@@ -85,7 +88,9 @@ namespace Resto.Framework.Common.Search
             NeedParseDecimal = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.DecimalOptions));
             NeedParseDigits = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.StringDigitsInclude));
 
-            algorithm = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, bool>>(ConstructAlgorithm(), paramObj, paramNeedle).Compile();
+            var exprAlg = ConstructAlgorithm();
+            algorithm = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, bool>>(exprAlg, paramObj, paramNeedle).Compile();
+            Log.DebugFormat("Compiled search algorithm: {0}", exprAlg);
 
             return this;
         }

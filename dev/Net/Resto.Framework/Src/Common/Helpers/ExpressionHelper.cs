@@ -21,25 +21,73 @@ namespace Resto.Framework.Common
             obj = (TObj)paramProp.GetValue(param);
         }
 
+        // ReSharper disable RedundantCast
         public static Expression CloneAndReplaceParam(this Expression expr,
             ParameterExpression paramWhat, Expression paramWith)
         {
-            // Добавить типы выражений, если возникнет потребность (Call, Invoke, ArrayIndex...)
+            // Добавить типы выражений, если возникнет потребность
             switch (expr.NodeType)
             {
+                case ExpressionType.Constant:
+                    return Expression.Constant(
+                        ((ConstantExpression)expr).Value
+                        );
                 case ExpressionType.MemberAccess:
-                    return Expression.PropertyOrField(
-                        ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
-                        ((MemberExpression)expr).Member.Name);
+                    return
+                        ((MemberExpression)expr).Member is PropertyInfo
+                            ? Expression.Property(
+                                ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
+                                ((MemberExpression)expr).Member as PropertyInfo
+                                )
+                        : ((MemberExpression)expr).Member is FieldInfo
+                            ? Expression.Field(
+                                ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
+                                ((MemberExpression)expr).Member as FieldInfo
+                                )
+                            : null;
                 case ExpressionType.Parameter:
                     return expr == paramWhat ? paramWith : expr;
                 case ExpressionType.Not:
                     return Expression.Not(
-                        ((UnaryExpression)expr).Operand.CloneAndReplaceParam(paramWhat, paramWith));
+                        ((UnaryExpression)expr).Operand.CloneAndReplaceParam(paramWhat, paramWith)
+                        );
+                case ExpressionType.Conditional:
+                    return Expression.Condition(
+                        ((ConditionalExpression)expr).Test.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((ConditionalExpression)expr).IfTrue.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((ConditionalExpression)expr).IfFalse.CloneAndReplaceParam(paramWhat, paramWith)
+                        );
+                case ExpressionType.NotEqual:
+                    return Expression.NotEqual(
+                        ((BinaryExpression)expr).Left.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((BinaryExpression)expr).Right.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((BinaryExpression)expr).IsLiftedToNull,
+                        ((BinaryExpression)expr).Method
+                        );
+                case ExpressionType.Convert:
+                    return Expression.ConvertChecked(
+                        ((UnaryExpression)expr).Operand.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((UnaryExpression)expr).Type,
+                        ((UnaryExpression)expr).Method
+                        );
+                case ExpressionType.Call:
+                    return Expression.Call(
+                        ((MethodCallExpression)expr).Object != null
+                            ? ((MethodCallExpression)expr).Object.CloneAndReplaceParam(paramWhat, paramWith)
+                            : null,
+                        ((MethodCallExpression)expr).Method,
+                        ((MethodCallExpression)expr).Arguments.Select(e => e.CloneAndReplaceParam(paramWhat, paramWith))
+                        );
+                case ExpressionType.Lambda:
+                    return Expression.Lambda(
+                        ((LambdaExpression)expr).Body.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((LambdaExpression)expr).Parameters.Select(e => (ParameterExpression)e.CloneAndReplaceParam(paramWhat, paramWith)).ToArray()
+                        );
                 default:
                     throw new NotSupportedException(
                         string.Format("Expression type {0} is not supported. Add support if necessary.", expr.NodeType));
             }
         }
+        // ReSharper restore RedundantCast
     }
 }
