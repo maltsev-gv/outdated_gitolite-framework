@@ -47,7 +47,7 @@ namespace Resto.Framework.Xml
         public static ITypeConverter GetConverter(Type type)
         {
             //Разворачиваем Nullable<T> в T, конвертер для них один и тот же
-            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof (Nullable<>))
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
             {
                 type = type.GetGenericArguments()[0];
             }
@@ -183,7 +183,11 @@ namespace Resto.Framework.Xml
             if (typeName != null && (!type.IsGenericType || !typeof(ByValue<>).IsAssignableFrom(type.GetGenericTypeDefinition())))
             {
                 actualType = EntitiesRegistryBase.GetType(typeName);
-                if (!type.IsAssignableFrom(actualType))
+                if (actualType.IsGenericTypeDefinition && type.IsInterface && type.IsGenericType)
+                {
+                    actualType = actualType.MakeGenericType(type.GetGenericArguments());
+                }
+                else if (!type.IsAssignableFrom(actualType))
                 {
                     throw new ConverterException("Type " + actualType + " is not a subtype of " + type);
                 }
@@ -246,11 +250,11 @@ namespace Resto.Framework.Xml
             {
                 return new ByValueConverter(type);
             }
-            if (typeof (Type).IsAssignableFrom(type))
+            if (typeof(Type).IsAssignableFrom(type))
             {
                 return new TypeByNameConverter();
             }
-            if (typeof (FieldInfo).IsAssignableFrom(type))
+            if (typeof(FieldInfo).IsAssignableFrom(type))
             {
                 return new FieldByNameConverter();
             }

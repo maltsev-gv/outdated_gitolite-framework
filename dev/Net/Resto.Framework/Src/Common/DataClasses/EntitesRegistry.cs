@@ -47,7 +47,8 @@ namespace Resto.Framework.Data
             }
             else
             {
-                return type.AssemblyQualifiedName;
+                string assemblyName = type.Assembly.FullName;
+                return type.FullName + (assemblyName != null ? ", " + assemblyName.Substring(0, assemblyName.IndexOf(",")) : string.Empty);
             }
         }
 
