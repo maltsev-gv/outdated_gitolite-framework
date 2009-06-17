@@ -263,6 +263,7 @@
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
     <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
+    <Compile Include="Src\Common\Helpers\DependencyPropertyHelper.cs" />
     <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
     <Compile Include="Src\Common\Helpers\DictionaryHelper.cs" />
     <Compile Include="Src\Common\Helpers\ExpressionHelper.cs" />
