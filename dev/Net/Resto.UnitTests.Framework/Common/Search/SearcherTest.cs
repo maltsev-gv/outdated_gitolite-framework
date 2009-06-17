@@ -2,14 +2,23 @@
 using System.Diagnostics;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Resto.Framework.Common;
 using Resto.Framework.Common.Search;
 using Resto.Framework.Testing;
+using Resto.Framework.Testing.Aspects;
+using Resto.Framework.Testing.MoqExtensions;
 
 namespace Resto.UnitTests.Framework.Common.Search
 {
     [TestClass]
+    [UnityFactoryMock(typeof(ILogFactory))]
     public class SearcherTest : TestBase
     {
+        protected override void TestInitialize()
+        {
+            LogFactory.Instance.MoqExpectGetLogger(typeof(SearcherAlgorithm<Obj>));
+        }
+
         [TestMethod]
         public void Searcher_Match_StringInclude()
         {
