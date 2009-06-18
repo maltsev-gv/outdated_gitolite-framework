@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 using System.Windows.Interop;
+using Microsoft.Win32.SafeHandles;
 
 namespace Resto.Front.Common
 {
@@ -89,5 +90,9 @@ namespace Resto.Front.Common
         [DllImport("user32.dll", EntryPoint = "SetKeyboardState")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool SetKeyboardState(byte[] state);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool FlushFileBuffers(SafeFileHandle hFile);
     }
 }
