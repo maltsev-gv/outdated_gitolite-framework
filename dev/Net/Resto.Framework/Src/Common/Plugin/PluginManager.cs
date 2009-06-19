@@ -150,6 +150,16 @@ namespace Resto.Framework.Plugin
                 return instance;
             }
         }
+
+        public bool IsPluginLoaded(string name)
+        {
+            foreach (var plugin in plugins)
+            {
+                if (plugin.GetType().FullName == name)
+                    return true;
+            }
+            return false;
+        }
         #endregion
     }
 }
