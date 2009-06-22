@@ -155,10 +155,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 var exsb = new StringBuilder();
                 exsb.AppendFormat("Cannot print xml: {0}", node.OuterXml).AppendLine()
                     .AppendLine("Font sizes: ")
-                    .AppendFormat("    Font0: {0}", Fonts.Font0).AppendLine()
-                    .AppendFormat("    Font1: {0}", Fonts.Font1).AppendLine()
-                    .AppendFormat("    Font2: {0}", Fonts.Font2).AppendLine()
-                    .AppendFormat("    BarCode: {0}", Fonts.BarCode).AppendLine();
+                    .AppendFormat("    Font0: {0}", Fonts.Font0.Width).AppendLine()
+                    .AppendFormat("    Font1: {0}", Fonts.Font1.Width).AppendLine()
+                    .AppendFormat("    Font2: {0}", Fonts.Font2.Width).AppendLine()
+                    .AppendFormat("    BarCode: {0}", Fonts.BarCode.IsSupported).AppendLine();
 
                 exsb.AppendLine("Formatted lines: ");
                 foreach (var line in Lines)
@@ -166,7 +166,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     exsb.AppendLine(line);
                 }
 
-                exsb.AppendFormat("Current line: {0}", CurrentLine).AppendLine();
+                exsb.AppendFormat("Current line: {0} //End of current line", CurrentLine).AppendLine();
 
                 var newEx = new ArgumentOutOfRangeException(exsb.ToString(), e);
                 throw newEx;
