@@ -50,4 +50,11 @@ namespace Resto.Framework.Data
         }
     }
 
+    public static class EntityExtensions
+    {
+        public static Guid IdOrDefault(this IEntity entity)
+        {
+            return entity != null ? entity.Id : Guid.Empty;
+        }
+    }
 }
