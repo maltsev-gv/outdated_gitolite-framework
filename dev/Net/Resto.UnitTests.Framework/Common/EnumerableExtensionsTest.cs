@@ -1,4 +1,4 @@
-Ôªøusing System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Resto.Framework.Common;
@@ -74,20 +74,20 @@ namespace Resto.UnitTests.Framework.Common
         [TestMethod]
         public void EnumerableExtensions_AsEnumerable()
         {
-            CollectionAssert.AreEqual(new[] { 1 }, 1.AsEnumerable().ToArray());
+            CollectionAssert.AreEqual(new[] { 1 }, 1.AsSequence().ToArray());
 
             const string nullString = null;
-            CollectionAssert.AreEqual(new[] { nullString }, nullString.AsEnumerable().ToArray());
+            CollectionAssert.AreEqual(new[] { nullString }, nullString.AsSequence().ToArray());
         }
 
         [TestMethod]
         public void EnumerableExtensions_Merge()
         {
             var list1 = new List<int> { 1, 2, 3, 4 };
-            var list2 = new List<string> { "–æ–¥–∏–Ω", "–¥–≤–∞", "—Ç—Ä–∏" };
+            var list2 = new List<string> { "Ó‰ËÌ", "‰‚‡", "ÚË" };
 
-            var result = list1.Merge(list2, (i, s) => i + " ‚Äî " + s).ToArray();
-            CollectionAssert.AreEqual(new[] { "1 ‚Äî –æ–¥–∏–Ω", "2 ‚Äî –¥–≤–∞", "3 ‚Äî —Ç—Ä–∏" }, result);
+            var result = list1.Merge(list2, (i, s) => i + " ó " + s).ToArray();
+            CollectionAssert.AreEqual(new[] { "1 ó Ó‰ËÌ", "2 ó ‰‚‡", "3 ó ÚË" }, result);
         }
 
         [TestMethod]

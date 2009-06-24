@@ -1,4 +1,4 @@
-п»їusing System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -9,7 +9,7 @@ using log4net;
 namespace Resto.Framework.Common.Search
 {
     /// <summary>
-    /// РђР»РіРѕСЂРёС‚Рј, РѕРїСЂРµРґРµР»СЏСЋС‰РёР№ РєСЂРёС‚РµСЂРёРё СЃРѕРѕС‚РІРµС‚СЃС‚РІРёСЏ РѕР±СЉРµРєС‚РѕРІ РєР»Р°СЃСЃР° <typeparamref name="TObj"/> РїРѕРёСЃРєРѕРІРѕР№ СЃС‚СЂРѕРєРµ.
+    /// Алгоритм, определяющий критерии соответствия объектов класса <typeparamref name="TObj"/> поисковой строке.
     /// </summary>
     /// <typeparam name="TObj"></typeparam>
     public class SearcherAlgorithm<TObj>
@@ -39,7 +39,7 @@ namespace Resto.Framework.Common.Search
                 },
                 PropFilter = (mode, prop) => StringTypes.Contains(prop.Type),
                 IsActive = needle => !needle.IsDecimal,
-                ConvertedTypes = StringTypes.Except(typeof(string).AsEnumerable()).ToList(),
+                ConvertedTypes = StringTypes.Except(typeof(string).AsSequence()).ToList(),
             },
             new AlgorithmCompiler { // decimal search
                 SearchMethods = new Dictionary<SearcherPropertyMode, MethodInfo> {
@@ -52,12 +52,12 @@ namespace Resto.Framework.Common.Search
                     (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(prop.Type)),
                 IsActive = needle => needle.IsDecimal,
                 NativeType = typeof(decimal),
-                ConvertedTypes = DecimalTypes.Except(typeof(decimal).AsEnumerable()).ToList(),
+                ConvertedTypes = DecimalTypes.Except(typeof(decimal).AsSequence()).ToList(),
             }
         };
 
         /// <summary>
-        /// РџР°СЂР°РјРµС‚СЂС‹ РїРѕРёСЃРєР°.
+        /// Параметры поиска.
         /// </summary>
         public SearcherMode Mode { get; set; }
 
@@ -66,11 +66,11 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// Р”РѕР±Р°РІРёС‚СЊ РєСЂРёС‚РµСЂРёР№ РїРѕРёСЃРєР° <paramref name="mode"/> РґР»СЏ СЃРІРѕР№СЃС‚РІР° <paramref name="propertyExpr"/>.
+        /// Добавить критерий поиска <paramref name="mode"/> для свойства <paramref name="propertyExpr"/>.
         /// </summary>
-        /// <typeparam name="TProp">РўРёРї СЃРІРѕР№СЃС‚РІР°, РґР»СЏ РєРѕС‚РѕСЂРѕРіРѕ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РєСЂРёС‚РµСЂРёР№.</typeparam>
-        /// <param name="propertyExpr">Р›СЏРјР±РґР°-РІС‹СЂР°Р¶РµРЅРёРµ, РѕРїСЂРµРґРµР»СЏСЋС‰РµРµ РїСѓС‚СЊ Рє СЃРІРѕР№СЃС‚РІСѓ. РќР°РїСЂРёРјРµСЂ, <c>o => o.Path.To.Property</c>.</param>
-        /// <param name="mode">РљСЂРёС‚РµСЂРёР№ РґР»СЏ РїРѕРёСЃРєР°.</param>
+        /// <typeparam name="TProp">Тип свойства, для которого добавляется критерий.</typeparam>
+        /// <param name="propertyExpr">Лямбда-выражение, определяющее путь к свойству. Например, <c>o => o.Path.To.Property</c>.</param>
+        /// <param name="mode">Критерий для поиска.</param>
         /// <returns><c>this</c></returns>
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode)
         {
@@ -79,8 +79,8 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// РЎРєРѕРјРїРёР»РёСЂРѕРІР°С‚СЊ Р°Р»РіРѕСЂРёС‚Рј. Р”РѕР»Р¶РµРЅ Р±С‹С‚СЊ РІС‹Р·РІР°РЅ РїРѕСЃР»Рµ РґРѕР±Р°РІР»РµРЅРёСЏ РєСЂРёС‚РµСЂРёРµРІ РґР»СЏ
-        /// СЃРІРѕР№СЃС‚РІ (<see cref="AddProperty{TProp}"/>) РёР»Рё РёР·РјРµРЅРµРЅРёСЏ РїР°СЂР°РјРµС‚СЂРѕРІ РїРѕРёСЃРєР° (<see cref="Mode"/>).
+        /// Скомпилировать алгоритм. Должен быть вызван после добавления критериев для
+        /// свойств (<see cref="AddProperty{TProp}"/>) или изменения параметров поиска (<see cref="Mode"/>).
         /// </summary>
         /// <returns><c>this</c></returns>
         public SearcherAlgorithm<TObj> Compile()
@@ -158,8 +158,8 @@ namespace Resto.Framework.Common.Search
         #endregion
 
         /// <summary>
-        /// РџР°СЂР° &lt;СЃРІРѕР№СЃС‚РІРѕ <see cref="Expression"/> вЂ” РєСЂРёС‚РµСЂРёР№ РїРѕРёСЃРєР° <see cref="Mode"/>&gt;. РЎРѕР·РґР°С‘С‚СЃСЏ РїСЂРё
-        /// РІС‹Р·РѕРІРµ <see cref="SearcherAlgorithm{TObj}.AddProperty{TProp}"/>.
+        /// Пара &lt;свойство <see cref="Expression"/> — критерий поиска <see cref="Mode"/>&gt;. Создаётся при
+        /// вызове <see cref="SearcherAlgorithm{TObj}.AddProperty{TProp}"/>.
         /// </summary>
         private class SearcherPropertyOptions
         {
@@ -169,9 +169,9 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// РљРѕРјРїРёР»СЏС‚РѕСЂ С‡Р°СЃС‚Рё Р°Р»РіРѕСЂРёС‚РјР°, СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РµР№ РѕР±СЂР°Р±РѕС‚РєРµ С‡Р°СЃС‚РµР№ Р·Р°РїСЂРѕСЃРѕРІ <see cref="SearcherNeedle{TObj}"/> РѕРїСЂРµРґРµР»С‘РЅРЅРѕРіРѕ С‚РёРїР°.
-        /// Р’ С‚РµРєСѓС‰РµР№ СЂРµР°Р»РёР·Р°С†РёРё РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ Р·РЅР°С‡РµРЅРёСЏ <see cref="SearcherNeedle{TObj}.IsDecimal"/> РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ СЃС‚СЂРѕРєРѕРІР°СЏ РёР»Рё
-        /// С†РёС„СЂРѕРІР°СЏ СЂРµР°Р»РёР·Р°С†РёСЏ.
+        /// Компилятор части алгоритма, соответствующей обработке частей запросов <see cref="SearcherNeedle{TObj}"/> определённого типа.
+        /// В текущей реализации в зависимости от значения <see cref="SearcherNeedle{TObj}.IsDecimal"/> используются строковая или
+        /// цифровая реализация.
         /// </summary>
         private class AlgorithmCompiler
         {
