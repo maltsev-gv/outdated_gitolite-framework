@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
 
 namespace Resto.Framework.Common
@@ -123,6 +124,32 @@ namespace Resto.Framework.Common
                 result = result.Concat(Enumerable.Repeat(part + rest / count, count));
 
             return result.ToArray();
+        }
+
+        public static string GetFormattedIntegerAmountPart(decimal amount)
+        {
+            var intAmount = (int)amount;
+            return intAmount.ToString();
+        }
+
+        public static string GetFormattedFractionalAmountPart(decimal amount)
+        {
+            var fract = amount - Math.Floor(amount);
+            if (fract > 0)
+            {
+                var fractPartLength = 0;
+                while (fract != Math.Floor(fract))
+                {
+                    fract *= 10;
+                    fractPartLength++;
+                }
+                var fractAmount = (int)fract;
+
+                // Создаем format-строку вида {0}{1:Dn}, где n - длина дробной части
+                var formatString = String.Format("{{0}}{{1:D{0}}}", fractPartLength);
+                return String.Format(formatString, CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator, fractAmount);
+            }
+            return String.Empty;
         }
     }
 }
