@@ -8,43 +8,58 @@
         /// <summary>
         /// Минимальное количество элемента в заказе.
         /// </summary>
-        public const decimal MINIMUM_ITEM_AMOUNT = 0.001m;
+        public const decimal MinimumItemAmount = 0.001m;
 
         /// <summary>
         /// Максимальное количество элемента в заказе.
         /// </summary>
-        public const decimal MAXIMUM_ITEM_AMOUNT = 999.999m;
+        public const decimal MaximumItemAmount = 999.999m;
 
         /// <summary>
         /// Номер ячейки официанта, передаваемый при создании заказа, чтобы заказ добавился в первую свободную ячейку.
         /// </summary>
-        public const int FIRST_FREE_WAITER_SLOT = -1;
+        public const int FirstFreeWaiterSlot = -1;
 
         /// <summary>
         /// Максимальное количество гостей в заказе. При достижении максимума добавление гостей становится невозможным.
         /// Можно получить больше гостей в заказе, если их объединять.
         /// </summary>
-        public const int MAX_GUEST_COUNT = 50;
+        public const int MaxGuestCount = 50;
 
         /// <summary>
         /// Максимальное количество гостей в заказе при создании. Если при добавлении заказа вводится большее число гостей,
         /// то запоминается введённое число (фактические гости), но в заказ добавляется только заданный максимум (гости для чека).
         /// </summary>
-        public const int MAX_INITIAL_REAL_GUEST_COUNT = 5;
+        public const int MaxInitialRealGuestCount = 5;
 
         /// <summary>
         /// Продолжительность резерва в минутах по умолчанию.
         /// </summary>
-        public const int DEFAULT_RESERVE_DURATION_MINUTES = 2 * 60;
+        public const int DefaultReserveDurationMinutes = 2 * 60;
 
         /// <summary>
         /// Продолжительность банкета в минутах по умолчанию.
         /// </summary>
-        public const int DEFAULT_BANQUET_DURATION_MINUTES = 3 * 60;
+        public const int DefaultBanquetDurationMinutes = 3 * 60;
 
         /// <summary>
         /// Количество гостей у резерва и банкета по умолчанию.
         /// </summary>
-        public const int DEFAULT_RESERVE_BANQUET_GUESTS_NUM = 2;
+        public const int DefaultReserveBanquetGuestsNum = 2;
+
+        /// <summary>
+        /// Время до начала резерва, за которое нужно начать предупреждать о резерве (в минутах)
+        /// </summary>
+        public const int ReserveWarningTimeInMinutes = 60;
+        
+        /// <summary>
+        /// Время до начала банкета, за которое нужно начать предупреждать о банкете (в минутах)
+        /// </summary>
+        public const int BanquetWarningTimeInMinutes = 60;
+        
+        /// <summary>
+        /// Количество резервов, после которого эффективнее обновлять резервы пачкой
+        /// </summary>
+        public const int ReservesRequiredForBatchUpdate = 4;
     }
 }
