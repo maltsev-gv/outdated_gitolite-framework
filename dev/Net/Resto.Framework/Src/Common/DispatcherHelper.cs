@@ -13,7 +13,7 @@ namespace Resto.Front.Common.Core
         private static Dispatcher mainDispatcher;
         private static readonly object SyncObject = new object();
 
-        private static Dispatcher MainDispatcher
+        public static Dispatcher MainDispatcher
         {
             get
             {
