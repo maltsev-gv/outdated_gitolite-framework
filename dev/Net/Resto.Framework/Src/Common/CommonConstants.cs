@@ -55,7 +55,7 @@
         /// <summary>
         /// Время до начала банкета, за которое нужно начать предупреждать о банкете (в минутах)
         /// </summary>
-        public const int BanquetWarningTimeInMinutes = 60;
+        public const int BanquetWarningTimeInMinutes = 360;
         
         /// <summary>
         /// Количество резервов, после которого эффективнее обновлять резервы пачкой
