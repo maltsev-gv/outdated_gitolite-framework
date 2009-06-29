@@ -270,7 +270,7 @@
     <Compile Include="Src\Common\Helpers\DictionaryHelper.cs" />
     <Compile Include="Src\Common\Helpers\ExpressionHelper.cs" />
     <Compile Include="Src\Common\Helpers\FileHelper.cs" />
-    <Compile Include="Src\Common\Helpers\GenericHelper.cs" />
+    <Compile Include="Src\Common\Helpers\TypeHelper.cs" />
     <Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
     <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
     <Compile Include="Src\Common\Helpers\ListHelper.cs" />

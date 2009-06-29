@@ -2,7 +2,7 @@
 
 namespace Resto.Framework.Common
 {
-    public static class GenericHelper
+    public static class TypeHelper
     {
         public static bool IsGenericSubclassOf(this Type type, Type generic)
         {
