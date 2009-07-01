@@ -1,4 +1,6 @@
-﻿namespace Resto.Framework.Common
+﻿using System;
+
+namespace Resto.Framework.Common
 {
     /// <summary>
     /// Магические константы.
@@ -51,15 +53,31 @@
         /// Время до начала резерва, за которое нужно начать предупреждать о резерве (в минутах)
         /// </summary>
         public const int ReserveWarningTimeInMinutes = 60;
-        
+
         /// <summary>
         /// Время до начала банкета, за которое нужно начать предупреждать о банкете (в минутах)
         /// </summary>
         public const int BanquetWarningTimeInMinutes = 360;
-        
+
         /// <summary>
         /// Количество резервов, после которого эффективнее обновлять резервы пачкой
         /// </summary>
         public const int ReservesRequiredForBatchUpdate = 4;
+
+        /// <summary>
+        /// Порог свободного места на диске при работе фронта, когда выдаётся предупреждение (в мибибайтах).
+        /// </summary>
+        public const long MinimumFreeSpaceWarningMB = 200;
+
+        /// <summary>
+        /// Порог свободного места на диске при работе фронта, когда выдаётся критическое предупреждение (в мибибайтах).
+        /// </summary>
+        public const long MinimumFreeSpaceErrorMB = 100000;
+
+        /// <summary>
+        /// Интервал времени, по прошествии которого снова повторяются диагностические сообщения (от Watchdog и во фронте),
+        /// которые уже были отображены (если ошибки и предупреждения всё ещё имеют место).
+        /// </summary>
+        public static readonly TimeSpan RepeatDiagnosticMessagesInterval = new TimeSpan(0, 5, 0); // 5 minutes
     }
 }
