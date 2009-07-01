@@ -72,7 +72,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Порог свободного места на диске при работе фронта, когда выдаётся критическое предупреждение (в мибибайтах).
         /// </summary>
-        public const long MinimumFreeSpaceErrorMB = 100000;
+        public const long MinimumFreeSpaceErrorMB = 10;
 
         /// <summary>
         /// Интервал времени, по прошествии которого снова повторяются диагностические сообщения (от Watchdog и во фронте),
