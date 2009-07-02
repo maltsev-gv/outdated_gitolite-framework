@@ -394,7 +394,6 @@ namespace Resto.Framework.Common
 
         /// <summary>
         /// Применяет действие <paramref name="function"/> к элементам последовательности <paramref name="sequence"/>.
-        /// !!! LASY !!!
         /// </summary>
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, к которой применяется действие.</param>
