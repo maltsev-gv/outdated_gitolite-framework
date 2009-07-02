@@ -79,6 +79,16 @@ namespace Resto.Front.Common.Core.CardProcessor
                 processor.Attach();
                 processor.Enabled = true;
             }
+            if(claimed)
+            {
+                ClaimProcessors();
+            }
+        }
+
+        protected void ClaimProcessors()
+        {
+            LOG.Debug("Clainming processors");
+            processors.ForEach(processor => processor.Claim());
         }
 
         ///<summary>
