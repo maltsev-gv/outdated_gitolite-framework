@@ -66,7 +66,13 @@ namespace Resto.Framework.Plugin
                             string interfaceFullName = typeof(T).FullName;
                             foreach (Type type in assembly.GetExportedTypes())
                             {
-                                if (type.GetInterface(interfaceFullName) != null)
+                                if (type.BaseType == typeof(T))
+                                {
+                                    objList.Add((T)Activator.CreateInstance(type));
+                                    if (!multyPluginLibs)
+                                        break;
+                                }
+                                else if (type.GetInterface(interfaceFullName) != null)
                                 {
                                     objList.Add((T)Activator.CreateInstance(type));
                                     if (!multyPluginLibs)

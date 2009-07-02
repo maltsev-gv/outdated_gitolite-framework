@@ -11,12 +11,13 @@ using Resto.Framework.Plugin;
 
 namespace Resto.Front.Common.Core.CardProcessor
 {
-    public abstract class CardProcessorBase: ICardProcessor
+    public abstract class CardProcessorBase : ICardProcessor
     {
         private static readonly ILog LOG = LogFactory.Instance.GetLogger(typeof(CardProcessorBase));
 
-        protected readonly List<IProcessor> processors = new List<IProcessor>();
-        protected bool claimed;
+        protected readonly List<Processor> processors = new List<Processor>();
+
+        private readonly List<string> claimedProcessors = new List<string>();
 
         private const string PROCESSORS_FOLDER = "Processors";
 
@@ -39,7 +40,7 @@ namespace Resto.Front.Common.Core.CardProcessor
                 return;
             }
 
-            foreach (IProcessor processor in processors)
+            foreach (Processor processor in processors)
             {
                 LOG.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
                 processor.OnCardRolledEvent -= ProcessorOnCardRolledEvent;
@@ -50,7 +51,7 @@ namespace Resto.Front.Common.Core.CardProcessor
 
             AddExternalCardProcessors(config);
 
-            foreach (IProcessor processor in processors)
+            foreach (Processor processor in processors)
             {
                 LOG.DebugFormat("Subscribing processor [{0}]", processor.GetType());
                 processor.Configurate(config);
@@ -73,22 +74,26 @@ namespace Resto.Front.Common.Core.CardProcessor
         {
             LOG.DebugFormat("Attach called. Enabled=[{0}]", Enabled);
             if (Enabled) return;
-            foreach (IProcessor processor in processors)
+            foreach (Processor processor in processors)
             {
                 LOG.DebugFormat("Attaching processor [{0}]", processor.GetType());
                 processor.Attach();
                 processor.Enabled = true;
             }
-            if(claimed)
-            {
-                ClaimProcessors();
-            }
+            ClaimProcessors(true);
         }
 
-        protected void ClaimProcessors()
+        protected void ClaimProcessors(bool byType)
         {
             LOG.Debug("Clainming processors");
-            processors.ForEach(processor => processor.Claim());
+            foreach (var processor in processors)
+            {
+                if (!processor.Claimed && (!byType || claimedProcessors.Contains(processor.GetType().Name)))
+                {
+                    processor.Claim();
+                }
+            }
+            claimedProcessors.Clear();
         }
 
         ///<summary>
@@ -98,8 +103,13 @@ namespace Resto.Front.Common.Core.CardProcessor
         {
             LOG.DebugFormat("Detach called. Enabled=[{0}]", Enabled);
             if (!Enabled) return;
-            foreach (IProcessor processor in processors)
+            claimedProcessors.Clear();
+            foreach (Processor processor in processors)
             {
+                if (processor.Claimed)
+                {
+                    claimedProcessors.Add(processor.GetType().Name);
+                }
                 LOG.DebugFormat("Detaching processor [{0}]", processor.GetType());
                 processor.Detach();
                 processor.Enabled = false;
@@ -110,7 +120,7 @@ namespace Resto.Front.Common.Core.CardProcessor
 
         protected void AddExternalCardProcessors(ICardReaderConfig config)
         {
-            var externalProcessors = new List<IProcessor>();
+            var externalProcessors = new List<Processor>();
             string pluginsDir = String.IsNullOrEmpty(Assembly.GetExecutingAssembly().Location)
                                     ? AppDomain.CurrentDomain.BaseDirectory
                                     : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);

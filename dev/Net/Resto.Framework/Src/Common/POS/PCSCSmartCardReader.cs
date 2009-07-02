@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
 using System.Runtime.InteropServices;
+using GemCard;
 using log4net;
 using Microsoft.PointOfService;
 using Microsoft.PointOfService.BaseServiceObjects;
-using GemCard;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.POS
@@ -13,30 +13,25 @@ namespace Resto.Framework.POS
     public class PCSCSmartCardReader : RFIDScannerBase
     {
         /// <summary>
-        /// Лог wrapper
-        /// </summary>
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(PCSCSmartCardReader));
-
-        /// <summary>
-        /// Лог
-        /// </summary>
-        private static ILog LOG { get { return logWrapper.Log; } }
-
-        /// <summary>
-        /// Идентификатор устройства в системе.
-        /// </summary>
-        private readonly string deviceName;
-
-        /// <summary>
         /// Команда APDU для вычисления длины UID (уникального идентификатора)
         /// </summary>
         private static readonly APDUCommand CommandAPDUGetUIDLength =
             new APDUCommand(0xFF, 0xCA, 0x00, 0x00, null, 1);
 
         /// <summary>
+        /// Лог wrapper
+        /// </summary>
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof (PCSCSmartCardReader));
+
+        /// <summary>
         /// Объект для работы с устройством, поддерживающим интерфейс PS/SC (из Smart Card Framework for .NET).
         /// </summary>
         private readonly CardNative card = new CardNative();
+
+        /// <summary>
+        /// Идентификатор устройства в системе.
+        /// </summary>
+        private readonly string deviceName;
 
         //private readonly List<RFIDTag> tags = new List<RFIDTag>();
         /// <summary>
@@ -44,14 +39,7 @@ namespace Resto.Framework.POS
         /// </summary>
         private RFIDTag currentTag = new RFIDTag();
 
-        /// <summary>
-        /// Команда APDU для получения UID (уникального идентификатора)
-        /// </summary>
-        /// <param name="length">Длина UID</param>
-        private static APDUCommand CommandAPDUGetUID(byte length)
-        {
-            return new APDUCommand(0xFF, 0xCA, 0x00, 0x00, null, length);
-        }
+        private bool dataEventEnabled;
 
         /// <summary>
         /// Создать сервис-объект POS для RFID-сканера
@@ -60,6 +48,71 @@ namespace Resto.Framework.POS
         {
             this.deviceName = deviceName;
             DevicePath = Properties.DeviceDescription = deviceName;
+        }
+
+        private bool deviceEnabled;
+
+        public override bool DeviceEnabled
+        {
+            get { return deviceEnabled; }
+            set { deviceEnabled = true; }
+        }
+
+        /// <summary>
+        /// Лог
+        /// </summary>
+        private static ILog LOG
+        {
+            get { return logWrapper.Log; }
+        }
+
+        /// <summary>
+        /// Включить получение событий
+        /// </summary>
+        public override bool DataEventEnabled
+        {
+            get { return dataEventEnabled; }
+            set
+            {
+                if (value)
+                    card.StartCardEvents(deviceName);
+                else
+                    card.StopCardEvents();
+                dataEventEnabled = value;
+            }
+        }
+
+        /// <summary>
+        /// Идентификатор вставленной карты в виде hex-строки (пустая строка при отсутствии карты)
+        /// </summary>
+        public string CurrentTagIdString
+        {
+            get { return currentTag.TagId.ToHexString(); }
+        }
+
+        /// <summary>
+        /// Идентификатор вставленной карты (null при отсутствии карты)
+        /// </summary>
+        public override byte[] CurrentTagId
+        {
+            get { return currentTag.TagId; }
+        }
+
+        /// <summary>
+        /// Пользовательские данные (null при отсутствии карты) (не реализовано)
+        /// </summary>
+        public override byte[] CurrentTagUserData
+        {
+            get { return currentTag.TagData; }
+        }
+
+        /// <summary>
+        /// Команда APDU для получения UID (уникального идентификатора)
+        /// </summary>
+        /// <param name="length">Длина UID</param>
+        private static APDUCommand CommandAPDUGetUID(byte length)
+        {
+            return new APDUCommand(0xFF, 0xCA, 0x00, 0x00, null, length);
         }
 
         /// <summary>
@@ -77,27 +130,17 @@ namespace Resto.Framework.POS
         /// </summary>
         public override void Close()
         {
-            //DataEventEnabled = false;
+            card.OnCardInserted -= CardInserted;
+            card.OnCardRemoved -= CardRemoved;
             base.Close();
         }
 
-        /// <summary>
-        /// Включить получение событий
-        /// </summary>
-        public override bool DataEventEnabled
+        public override void Claim(int timeout)
         {
-            get
-            {
-                return base.DataEventEnabled;
-            }
-            set
-            {
-                if (value)
-                    card.StartCardEvents(deviceName);
-                else
-                    card.StopCardEvents();
-                base.DataEventEnabled = value;
-            }
+        }
+
+        public override void Release()
+        {
         }
 
         /// <summary>
@@ -160,39 +203,6 @@ namespace Resto.Framework.POS
             currentTag = new RFIDTag();
         }
 
-        /// <summary>
-        /// Идентификатор вставленной карты в виде hex-строки (пустая строка при отсутствии карты)
-        /// </summary>
-        public string CurrentTagIdString
-        {
-            get
-            {
-                return currentTag.TagId.ToHexString();
-            }
-        }
-
-        /// <summary>
-        /// Идентификатор вставленной карты (null при отсутствии карты)
-        /// </summary>
-        public override byte[] CurrentTagId
-        {
-            get
-            {
-                return currentTag.TagId;
-            }
-        }
-
-        /// <summary>
-        /// Пользовательские данные (null при отсутствии карты) (не реализовано)
-        /// </summary>
-        public override byte[] CurrentTagUserData
-        {
-            get
-            {
-                return currentTag.TagData;
-            }
-        }
-
         public static bool IsAvailable(string device)
         {
             try
@@ -206,6 +216,9 @@ namespace Resto.Framework.POS
                 return false;
             }
         }
+
+        [DllImport("kernel32.dll")]
+        public static extern int GetLastError();
 
         #region Нереализованные методы RFIDScannerBase
 
@@ -223,7 +236,8 @@ namespace Resto.Framework.POS
             }
         }*/
 
-        public override void WriteTagDataImpl(byte[] tagId, byte[] userData, int start, int timeout, byte[] password, DateTime startTime)
+        public override void WriteTagDataImpl(byte[] tagId, byte[] userData, int start, int timeout, byte[] password,
+                                              DateTime startTime)
         {
             throw new NotImplementedException();
         }
@@ -250,8 +264,5 @@ namespace Resto.Framework.POS
         }
 
         #endregion
-
-        [DllImport("kernel32.dll")]
-        public static extern int GetLastError();
     }
 }
