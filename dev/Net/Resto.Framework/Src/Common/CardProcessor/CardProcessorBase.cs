@@ -77,8 +77,15 @@ namespace Resto.Front.Common.Core.CardProcessor
             foreach (Processor processor in processors)
             {
                 LOG.DebugFormat("Attaching processor [{0}]", processor.GetType());
-                processor.Attach();
-                processor.Enabled = true;
+                try
+                {
+                    processor.Attach();
+                    processor.Enabled = true;
+                }
+                catch (Exception ex)
+                {
+                    LOG.Error(string.Format("Error in attaching processor[{0}]", processor.GetType()), ex);
+                }
             }
             ClaimProcessors(true);
         }
@@ -90,7 +97,14 @@ namespace Resto.Front.Common.Core.CardProcessor
             {
                 if (!processor.Claimed && (!byType || claimedProcessors.Contains(processor.GetType().Name)))
                 {
-                    processor.Claim();
+                    try
+                    {
+                        processor.Claim();
+                    }
+                    catch (Exception ex)
+                    {
+                        LOG.Error(string.Format("Error in claiming processor[{0}]", processor.GetType()), ex);
+                    }
                 }
             }
             claimedProcessors.Clear();
@@ -111,8 +125,15 @@ namespace Resto.Front.Common.Core.CardProcessor
                     claimedProcessors.Add(processor.GetType().Name);
                 }
                 LOG.DebugFormat("Detaching processor [{0}]", processor.GetType());
-                processor.Detach();
-                processor.Enabled = false;
+                try
+                {
+                    processor.Detach();
+                    processor.Enabled = false;
+                }
+                catch (Exception ex)
+                {
+                    LOG.Error(string.Format("Error in detaching processor[{0}]", processor.GetType()), ex);
+                }
             }
         }
 
