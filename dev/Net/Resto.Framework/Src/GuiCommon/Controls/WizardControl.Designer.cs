@@ -47,7 +47,7 @@ namespace Resto.Framework.UI.Common
             // 
             this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonCancel.Location = new System.Drawing.Point(367, 505);
+            this.buttonCancel.Location = new System.Drawing.Point(367, 515);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(90, 23);
             this.buttonCancel.TabIndex = 2;
@@ -57,7 +57,7 @@ namespace Resto.Framework.UI.Common
             // buttonNext
             // 
             this.buttonNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonNext.Location = new System.Drawing.Point(271, 505);
+            this.buttonNext.Location = new System.Drawing.Point(271, 515);
             this.buttonNext.Name = "buttonNext";
             this.buttonNext.Size = new System.Drawing.Size(90, 23);
             this.buttonNext.TabIndex = 1;
@@ -67,7 +67,7 @@ namespace Resto.Framework.UI.Common
             // buttonBack
             // 
             this.buttonBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonBack.Location = new System.Drawing.Point(175, 505);
+            this.buttonBack.Location = new System.Drawing.Point(175, 515);
             this.buttonBack.Name = "buttonBack";
             this.buttonBack.Size = new System.Drawing.Size(90, 23);
             this.buttonBack.TabIndex = 0;
@@ -83,7 +83,7 @@ namespace Resto.Framework.UI.Common
             this.panelControl.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelControl.Location = new System.Drawing.Point(13, 79);
             this.panelControl.Name = "panelControl";
-            this.panelControl.Size = new System.Drawing.Size(444, 409);
+            this.panelControl.Size = new System.Drawing.Size(444, 419);
             this.panelControl.TabIndex = 4;
             // 
             // panelControl1
@@ -136,7 +136,7 @@ namespace Resto.Framework.UI.Common
             // 
             this.AcceptButton = this.buttonNext;
             this.CancelButton = this.buttonCancel;
-            this.ClientSize = new System.Drawing.Size(469, 540);
+            this.ClientSize = new System.Drawing.Size(469, 550);
             this.Controls.Add(this.panelControl1);
             this.Controls.Add(this.panelControl);
             this.Controls.Add(this.buttonNext);
