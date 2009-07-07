@@ -414,5 +414,26 @@ namespace Resto.Framework.Common
                 }
             }
         }
+        
+        /// <summary>
+        /// Группирует исходную последовательность <paramref name="sequenceSelector"/> по ключу, возвращаемому <paramref name="keySelector"/>,
+        /// и возвращает группы элементов, преобразованные <paramref name="sequenceSelector"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа, по которому производится группировка.</typeparam>
+        /// <typeparam name="TResult">Тип элементов в группах результирующей последовательности.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="keySelector">Ключ, по которому производится группировка.</param>
+        /// <param name="sequenceSelector">Преобразование последовательности.</param>
+        /// <returns>Последовательность групп.</returns>
+        public static IEnumerable<IGrouping<TKey, TResult>> GroupBySelect<TSource, TKey, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, TKey> keySelector,
+            [NotNull] Func<IEnumerable<TSource>, IEnumerable<TResult>> sequenceSelector)
+        {
+            return source
+                .GroupBy(keySelector)
+                .Select(group => new Grouping<TKey, TResult>(group.Key, sequenceSelector(group)).AsGrouping());
+        }
     }
 }
