@@ -308,7 +308,7 @@ namespace Resto.Framework.Common
 
         /// <summary>
         /// Получает положение элемента <paramref name="element"/> в последовательности <paramref name="sequence"/>.
-        /// Равенство проверяется методом <see cref="TSource.Equals"/>. Если элемент встречается несколько раз,
+        /// Равенство проверяется методом TSource.Equals. Если элемент встречается несколько раз,
         /// возвращается положение первого из них.
         /// </summary>
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
@@ -434,6 +434,55 @@ namespace Resto.Framework.Common
             return source
                 .GroupBy(keySelector)
                 .Select(group => new Grouping<TKey, TResult>(group.Key, sequenceSelector(group)).AsGrouping());
+        }
+
+        /// <summary>
+        /// Вернуть значение из первого элемента последовательности <paramref name="source"/>, удовлетворяющего
+        /// предикату <paramref name="predicate"/>, или <paramref name="defaultValue"/>, если ни один элемент предикату
+        /// не удовлетворяет.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов, по которым производится поиск.</typeparam>
+        /// <typeparam name="TResult">Тип результата.</typeparam>
+        /// <param name="source">Входная последовательность.</param>
+        /// <param name="predicate">Предикат, проверяющий входную последовательность.</param>
+        /// <param name="resultSelector">Функция для извлечения результата из найденного элемента.</param>
+        /// <param name="defaultValue">Значение, возвращаемое, если элемент не найден.</param>
+        /// <returns>
+        /// Результат, возвращённый <paramref name="resultSelector"/>, если элемент найден.
+        /// В противном случае <paramref name="defaultValue"/>.
+        /// </returns>
+        public static TResult FirstOrDefault<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, bool> predicate,
+            [NotNull] Func<TSource, TResult> resultSelector,
+            TResult defaultValue)
+        {
+            foreach (TSource item in source)
+                if (predicate(item))
+                    return resultSelector(item);
+            return defaultValue;
+        }
+
+        /// <summary>
+        /// Вернуть значение из первого элемента последовательности <paramref name="source"/>, удовлетворяющего
+        /// предикату <paramref name="predicate"/>, или значение по умолчанию для типа <typeparamref name="TResult"/>, если
+        /// ни один элемент предикату не удовлетворяет.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов, по которым производится поиск.</typeparam>
+        /// <typeparam name="TResult">Тип результата.</typeparam>
+        /// <param name="source">Входная последовательность.</param>
+        /// <param name="predicate">Предикат, проверяющий входную последовательность.</param>
+        /// <param name="resultSelector">Функция для извлечения результата из найденного элемента.</param>
+        /// <returns>
+        /// Результат, возвращённый <paramref name="resultSelector"/>, если элемент найден.
+        /// В противном случае значение по умолчанию для типа <typeparamref name="TResult"/>.
+        /// </returns>
+        public static TResult FirstOrDefault<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, bool> predicate,
+            [NotNull] Func<TSource, TResult> resultSelector)
+        {
+            return FirstOrDefault(source, predicate, resultSelector, default(TResult));
         }
     }
 }
