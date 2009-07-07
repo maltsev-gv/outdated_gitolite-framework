@@ -79,5 +79,35 @@ namespace Resto.Framework.Common
         /// которые уже были отображены (если ошибки и предупреждения всё ещё имеют место).
         /// </summary>
         public static readonly TimeSpan RepeatDiagnosticMessagesInterval = new TimeSpan(0, 5, 0); // 5 minutes
+
+        /// <summary>
+        /// Ширина ленты виртуального принтера.
+        /// </summary>
+        public const int VirtualPrinterTapeWidth = 40;
+
+        /// <summary>
+        /// Ширина ленты при печати в файл.
+        /// </summary>
+        public const int FilePrinterTapeWidth = 60;
+
+        /// <summary>
+        /// Ширина ленты при печати на экран.
+        /// </summary>
+        public const int ScreenPrinterTapeWidth = 50;
+
+        /// <summary>
+        /// Размер шрифта 0 при печати на экран.
+        /// </summary>
+        public const int ScreenPrinterFontSize0 = 12;
+
+        /// <summary>
+        /// Размер шрифта 1 при печати на экран.
+        /// </summary>
+        public const int ScreenPrinterFontSize1 = 16;
+
+        /// <summary>
+        /// Размер шрифта 2 при печати на экран.
+        /// </summary>
+        public const int ScreenPrinterFontSize2 = 20;
     }
 }
