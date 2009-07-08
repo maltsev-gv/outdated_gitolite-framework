@@ -1,5 +1,0 @@
-SCC = This is a Source Code Control file
-
-[DSPlugIn.dsp]
-SCC_Aux_Path = "\\Srv\vss\"
-SCC_Project_Name = "$/xUnit/CppUnit/SRC/msvc6/DSPlugIn", OXUAAAAA

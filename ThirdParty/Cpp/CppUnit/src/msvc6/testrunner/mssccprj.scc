@@ -1,5 +1,0 @@
-SCC = This is a Source Code Control file
-
-[TestRunner.dsp]
-SCC_Aux_Path = "\\Srv\vss\"
-SCC_Project_Name = "$/xUnit/CppUnit/SRC/msvc6/testrunner", GAVAAAAA
