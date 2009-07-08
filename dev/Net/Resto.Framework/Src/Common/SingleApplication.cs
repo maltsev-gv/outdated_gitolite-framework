@@ -13,31 +13,6 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class SingleApplication
     {
-        #region NativeMethods Class
-
-        private static class NativeMethods
-        {
-            [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
-            public static extern int GetLongPathName(
-                [MarshalAs(UnmanagedType.LPTStr)] string path,
-                [MarshalAs(UnmanagedType.LPTStr)] StringBuilder longPath,
-                int longPathLength);
-
-            [DllImport("user32.dll")]
-            public static extern int EnumWindows(EnumWinCallBack callBackFunc, int lParam);
-
-            [DllImport("user32.dll")]
-            public static extern void GetWindowText(int hWnd, StringBuilder str, int nMaxCount);
-
-            [DllImport("user32.dll", EntryPoint = "SetForegroundWindow")]
-            public static extern bool SetForegroundWindow(IntPtr hWnd);
-
-            [DllImport("user32.dll")]
-            public static extern Boolean ShowWindow(IntPtr hWnd, Int32 nCmdShow);
-        }
-
-        #endregion NativeMethods Class
-
         #region Constants
 
         private const int SW_RESTORE = 9;
@@ -53,8 +28,7 @@ namespace Resto.Framework.Common
         #endregion Data Members
 
         #region Implementation
-
-        private delegate bool EnumWinCallBack(int hwnd, int lParam);
+        
 
         private static bool EnumWindowCallBack(int hwnd, int lParam)
         {

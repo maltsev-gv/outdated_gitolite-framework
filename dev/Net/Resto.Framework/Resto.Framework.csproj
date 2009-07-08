@@ -297,6 +297,7 @@
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\Common\NamedValue.cs" />
+    <Compile Include="Src\Common\NativeMethods.cs" />
     <Compile Include="Src\Common\Plugin\INavBarPluginAdapter.cs" />
     <Compile Include="Src\Common\Plugin\IPlugin.cs" />
     <Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
