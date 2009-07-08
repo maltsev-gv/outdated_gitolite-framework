@@ -5,6 +5,9 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
+    /// <summary>
+    /// Методы для работы с <see cref="IEnumerable{T}"/>.
+    /// </summary>
     public static class EnumerableExtensions
     {
         /// <summary>
@@ -483,6 +486,33 @@ namespace Resto.Framework.Common
             [NotNull] Func<TSource, TResult> resultSelector)
         {
             return FirstOrDefault(source, predicate, resultSelector, default(TResult));
+        }
+
+        /// <summary>
+        /// Преобразовать последовательность <paramref name="source"/> с помощью <paramref name="selector"/> в набор последовательностей
+        /// и объединить последовательности в одну, разделяя их <paramref name="separator"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TResult">Тип элементов результирующей последовательности.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
+        /// <param name="separator">Разделитель между объединёнными последовательностями.</param>
+        /// <returns>Объединённая последовательность.</returns>
+        public static IEnumerable<TResult> SelectManyWithSeparator<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, IEnumerable<TResult>> selector,
+            [NotNull] IEnumerable<TResult> separator)
+        {
+            int i = 0;
+            int num = source.Count();
+            foreach (TSource sub in source)
+            {
+                if (++i == num)
+                    foreach (TResult item in separator)
+                        yield return item;
+                foreach (TResult item in selector(sub))
+                    yield return item;
+            }
         }
     }
 }
