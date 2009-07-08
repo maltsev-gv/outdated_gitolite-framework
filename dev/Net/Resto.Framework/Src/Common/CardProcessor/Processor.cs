@@ -22,9 +22,25 @@ namespace Resto.Framework.Common.CardProcessor
         ///<summary>
         ///
         ///</summary>
-        public abstract event EventHandler<EventArgs<IMagnetTrackData>> OnCardRolledEvent;
+        public event EventHandler<EventArgs<IMagnetTrackData>> OnCardRolledEvent;
 
-        public abstract event EventHandler<EventArgs<string>> OnErrorEvent;
+        public event EventHandler<EventArgs<string>> OnErrorEvent;
+
+        protected void CallOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e)
+        {
+            if (OnCardRolledEvent != null)
+            {
+                OnCardRolledEvent(sender, e);
+            }
+        }
+
+        protected void CallOnErrorEvent(object sender, EventArgs<string> e)
+        {
+            if (OnErrorEvent != null)
+            {
+                OnErrorEvent(sender, e);
+            }
+        }
 
         ///<summary>
         ///

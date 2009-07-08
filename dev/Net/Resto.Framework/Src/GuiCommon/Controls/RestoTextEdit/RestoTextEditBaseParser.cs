@@ -18,7 +18,7 @@ namespace Resto.Framework.UI.Common
         private bool allowNullForNumber = true;
         private decimal maxDecimalValue = 100000000;
         private decimal minDecimalValue = -100000000;
-        private DataType type;
+        //private DataType type;
 
         static RestoTextEditBaseParser()
         {

@@ -1,13 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Collections;
 using System.Reflection;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Linq;
 using Resto.Framework.Common;
-using DevExpress.Data;
-using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {

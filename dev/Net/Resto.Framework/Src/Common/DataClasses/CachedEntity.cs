@@ -3,12 +3,12 @@ using System;
 namespace Resto.Framework.Data
 {
     [DataClass("CachedEntity")]
-    public partial class CachedEntity : Entity
+    public class CachedEntity : Entity
     {
         [HasDefaultValue]
-        private int revision = 0;
+        private int revision;
         [HasDefaultValue]
-        private Guid? lastModifyNode = null;
+        private Guid? lastModifyNode;
 
         public CachedEntity() { }
 
@@ -21,6 +21,12 @@ namespace Resto.Framework.Data
         {
             get { return revision; }
             set { revision = value; }
+        }
+
+        public Guid? LastModifyNode
+        {
+            get { return lastModifyNode; }
+            set { lastModifyNode = value; }
         }
 
     }

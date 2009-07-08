@@ -62,10 +62,15 @@ namespace Resto.Front.Common.Core.CardProcessor
 
         protected abstract void ProcessorOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e);
         protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
+        
         public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, string type);
         public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler errorHandler, string type);
         public abstract void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent);
-        public abstract void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent);
+
+        public void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent)
+        {
+            ErrorHandlers += onErrorEvent;            
+        }
 
         ///<summary>
         ///
@@ -137,7 +142,15 @@ namespace Resto.Front.Common.Core.CardProcessor
             }
         }
 
-        protected virtual event EventHandler<EventArgs<string>> errorHandlers;
+        public event EventHandler<EventArgs<string>> ErrorHandlers;
+        protected void CallErrorHandlers(object sender, EventArgs<string> e)
+        {
+            if (ErrorHandlers != null)
+            {
+                ErrorHandlers(sender, e);
+            }
+        }
+            
 
         protected void AddExternalCardProcessors(ICardReaderConfig config)
         {
