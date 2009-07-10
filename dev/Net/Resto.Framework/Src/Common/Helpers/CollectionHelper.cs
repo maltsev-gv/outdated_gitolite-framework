@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Resto.Framework.Src.Common.Helpers
+namespace Resto.Framework.Common
 {
     public static class CollectionHelper
     {
