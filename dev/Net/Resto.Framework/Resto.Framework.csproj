@@ -2,7 +2,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
+    <ProductVersion>9.0.21022</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</ProjectGuid>
     <OutputType>Library</OutputType>
@@ -292,6 +292,7 @@
     <Compile Include="Src\Common\Helpers\Win32Helper.cs" />
     <Compile Include="Src\Common\ICustomCollections.cs" />
     <Compile Include="Src\Common\IDiscountTypeManager.cs" />
+    <Compile Include="Src\Common\Interval.cs" />
     <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />

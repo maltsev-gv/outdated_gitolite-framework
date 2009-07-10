@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Windows;
 using log4net;
+using Expression = System.Linq.Expressions.Expression;
 
+#pragma warning disable 1574
 // TODO <ap> priotize exact needle matches
 namespace Resto.Framework.Common.Search
 {
@@ -69,12 +72,29 @@ namespace Resto.Framework.Common.Search
         /// Добавить критерий поиска <paramref name="mode"/> для свойства <paramref name="propertyExpr"/>.
         /// </summary>
         /// <typeparam name="TProp">Тип свойства, для которого добавляется критерий.</typeparam>
-        /// <param name="propertyExpr">Лямбда-выражение, определяющее путь к свойству. Например, <c>o => o.Path.To.Property</c>.</param>
+        /// <param name="propertyExpr">Лямбда-выражение, определяющее путь к свойству. Например, <c>o => o.Path.To().Property</c>.
+        /// Если используются методы, то их вызовы не должны зависеть ни от чего, кроме значений свойств, иначе подписка
+        /// на dependency свойства не будет работать.</param>
         /// <param name="mode">Критерий для поиска.</param>
+        /// <param name="depPropChains">Цепочки dependency свойств, от которых зависит выражение.
+        /// Например, для <c>o => o.Path.ToProp.ToString() + o.Other.StringProp</c> класса <c>O</c>
+        /// это <c>new [ new [ O.PathProperty, O.ToPropProperty ] , new [ O.OtherProperty, O.StringPropProperty ] ]</c>.</param>
         /// <returns><c>this</c></returns>
+        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, params DependencyProperty[][] depPropChains)
+        {
+            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode, PropertyChains = depPropChains });
+            return this;
+        }
+
+        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, params DependencyProperty[] depProp)
+        {
+            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode, PropertyChains = new[] { depProp } });
+            return this;
+        }
+
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode)
         {
-            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode });
+            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode, PropertyChains = new DependencyProperty[0][] });
             return this;
         }
 
@@ -93,6 +113,11 @@ namespace Resto.Framework.Common.Search
             Log.DebugFormat("Compiled search algorithm: {0}", exprAlg);
 
             return this;
+        }
+
+        public IEnumerable<DependencyProperty[]> GetPropertyChains()
+        {
+            return properties.SelectMany(prop => prop.PropertyChains);
         }
 
         private Expression ConstructAlgorithm()
@@ -166,6 +191,7 @@ namespace Resto.Framework.Common.Search
             public LambdaExpression Expression { get; set; }
             public SearcherPropertyMode Mode { get; set; }
             public Type Type { get { return Expression.Body.Type; } }
+            public DependencyProperty[][] PropertyChains { get; set; }
         }
 
         /// <summary>

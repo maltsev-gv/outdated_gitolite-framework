@@ -21,7 +21,7 @@ namespace Resto.Framework.Common.Search
         /// <returns><c>true</c>, если объект соответствует поисковой строке; <c>false</c> в противном случае.</returns>
         public bool Match(TObj obj, SearcherAlgorithm<TObj> alg, string searchString)
         {
-            var needles = SplitSearchString(searchString).Select(search => new SearcherNeedle<TObj>(alg, search)).ToList();
+            var needles = SplitSearchStringToNeedles(searchString, alg);
             return needles.Any() ? needles.All(needle => alg.Match(obj, needle)) : false;
         }
 
@@ -35,15 +35,18 @@ namespace Resto.Framework.Common.Search
         /// <returns>Отфильтрованная последовательность.</returns>
         public IEnumerable<TObj> Filter(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg, string searchString)
         {
-            var needles = SplitSearchString(searchString).Select(search => new SearcherNeedle<TObj>(alg, search)).ToList();
+            var needles = SplitSearchStringToNeedles(searchString, alg);
             return needles.Any() ? source.Where(obj => needles.All(needle => alg.Match(obj, needle))) : Enumerable.Empty<TObj>();
         }
 
-        private static string[] SplitSearchString(string searchString)
+        private static List<SearcherNeedle<TObj>> SplitSearchStringToNeedles(string searchString, SearcherAlgorithm<TObj> alg)
         {
-            return !string.IsNullOrEmpty(searchString)
-                ? searchString.Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
-                : new string[0];
+            return
+                (!string.IsNullOrEmpty(searchString)
+                    ? searchString.Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                    : new string[0])
+                .Select(search => new SearcherNeedle<TObj>(alg, search))
+                .ToList();
         }
     }
 }

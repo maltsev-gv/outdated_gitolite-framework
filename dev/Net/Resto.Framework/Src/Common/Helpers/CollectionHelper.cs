@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Resto.Framework.Src.Common.Helpers
 {
@@ -14,6 +15,30 @@ namespace Resto.Framework.Src.Common.Helpers
         {
             list.Clear();
             list.AddRange(items);
+        }
+
+        public static void RemoveAndDispose<T>(this ICollection<T> list, T item)
+            where T : IDisposable
+        {
+            list.Remove(item);
+            item.Dispose();
+        }
+
+        public static void Remove<T>(this ICollection<T> list, IEnumerable<T> items)
+        {
+            foreach (T item in items)
+            {
+                list.Remove(item);
+            }
+        }
+
+        public static void RemoveAndDispose<T>(this ICollection<T> list, IEnumerable<T> items)
+            where T : IDisposable
+        {
+            foreach (T item in items)
+            {
+                list.RemoveAndDispose(item);
+            }
         }
     }
 }
