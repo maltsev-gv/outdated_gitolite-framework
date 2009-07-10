@@ -14,11 +14,20 @@ namespace Resto.Framework.Common
         {
         }
 
+        /// <summary>
+        /// Создание нового объекта
+        /// </summary>
+        /// <param name="val">В классе обязательно должен быть переопределен ToString()</param>
         public NamedValue(object val)
         {
             this.val = val;
         }
 
+        /// <summary>
+        /// Создание нового объекта
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="val">В классе обязательно должен быть переопределен ToString()</param>
         public NamedValue(string name, object val)
         {
             this.name = name;
