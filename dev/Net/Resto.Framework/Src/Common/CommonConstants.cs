@@ -7,6 +7,8 @@ namespace Resto.Framework.Common
     /// </summary>
     public class CommonConstants
     {
+        #region Order
+
         /// <summary>
         /// Минимальное количество элемента в заказе.
         /// </summary>
@@ -34,6 +36,10 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int MaxInitialRealGuestCount = 5;
 
+        #endregion
+
+        #region Banquet, Reserve, Delivery
+
         /// <summary>
         /// Продолжительность резерва в минутах по умолчанию.
         /// </summary>
@@ -43,6 +49,26 @@ namespace Resto.Framework.Common
         /// Продолжительность банкета в минутах по умолчанию.
         /// </summary>
         public const int DefaultBanquetDurationMinutes = 3 * 60;
+
+        /// <summary>
+        /// Минимальная продолжительность резерва.
+        /// </summary>
+        public static readonly TimeSpan MinReserveDuration = new TimeSpan(0, 15, 0); // 15 minutes
+
+        /// <summary>
+        /// Максимальная продолжительность резерва.
+        /// </summary>
+        public static readonly TimeSpan MaxReserveDuration = new TimeSpan(24, 0, 0); // 24 hours
+
+        /// <summary>
+        /// Минимальная продолжительность банкета.
+        /// </summary>
+        public static readonly TimeSpan MinBanquetDuration = new TimeSpan(0, 30, 0); // 30 minutes
+
+        /// <summary>
+        /// Максимальная продолжительность банкета.
+        /// </summary>
+        public static readonly TimeSpan MaxBanquetDuration = new TimeSpan(24, 0, 0); // 24 hours
 
         /// <summary>
         /// Количество гостей у резерва и банкета по умолчанию.
@@ -64,6 +90,10 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int ReservesRequiredForBatchUpdate = 4;
 
+        #endregion
+
+        #region Diagnostics
+
         /// <summary>
         /// Порог свободного места на диске при работе фронта, когда выдаётся предупреждение (в мибибайтах).
         /// </summary>
@@ -79,6 +109,10 @@ namespace Resto.Framework.Common
         /// которые уже были отображены (если ошибки и предупреждения всё ещё имеют место).
         /// </summary>
         public static readonly TimeSpan RepeatDiagnosticMessagesInterval = new TimeSpan(0, 5, 0); // 5 minutes
+
+        #endregion
+
+        #region Printing
 
         /// <summary>
         /// Ширина ленты виртуального принтера.
@@ -109,5 +143,7 @@ namespace Resto.Framework.Common
         /// Размер шрифта 2 при печати на экран.
         /// </summary>
         public const int ScreenPrinterFontSize2 = 20;
+
+        #endregion
     }
 }
