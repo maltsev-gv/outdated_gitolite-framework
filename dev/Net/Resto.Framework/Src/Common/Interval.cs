@@ -31,12 +31,22 @@ namespace Resto.Framework.Common
 
         public bool Intersects(Interval<T> interval)
         {
-            return !(Compare(Start, interval.End) >= 0 || Compare(End, interval.Start) <= 0);
+            return Intersects(interval.Start, interval.End);
+        }
+
+        public bool Intersects(T start, T end)
+        {
+            return Compare(Start, end) < 0 && Compare(End, start) > 0;
         }
 
         public bool Includes(Interval<T> interval)
         {
-            return !(Compare(Start, interval.Start) <= 0 || Compare(End, interval.End) >= 0);
+            return Includes(interval.Start, interval.End);
+        }
+
+        public bool Includes(T start, T end)
+        {
+            return Compare(Start, start) > 0 && Compare(End, end) < 0;
         }
     }
 }
