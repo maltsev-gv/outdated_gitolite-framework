@@ -2,14 +2,41 @@
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Windows;
+using System.Windows.Input;
+using Expression = System.Linq.Expressions.Expression;
 
 namespace Resto.Framework.Common
 {
     public static class ExpressionHelper
     {
+        private const string CommandSuffix = "Command";
+
+        private const string EventSuffix = "Event";
+
         public static string GetPropertyName<T, U>(Expression<Func<T, U>> expr)
         {
             return ((MemberExpression)expr.Body).Member.Name;
+        }
+
+        public static string GetPropertyName<U>(Expression<Func<U>> expr)
+        {
+            return ((MemberExpression)expr.Body).Member.Name;
+        }
+
+        public static string GetCommandName(Expression<Func<RoutedCommand>> expr)
+        {
+            return RemoveSuffix(GetPropertyName(expr), CommandSuffix);
+        }
+
+        public static string GetEventName(Expression<Func<RoutedEvent>> expr)
+        {
+            return RemoveSuffix(GetPropertyName(expr), EventSuffix);
+        }
+
+        private static string RemoveSuffix(string s, string suffix)
+        {
+            return s.EndsWith(suffix) ? s.Substring(0, s.Length - suffix.Length) : s;
         }
 
         public static void GetObjectAndPropertyName<TObj, TProp>(Expression<Func<TProp>> lambda, out TObj obj, out string propName)
