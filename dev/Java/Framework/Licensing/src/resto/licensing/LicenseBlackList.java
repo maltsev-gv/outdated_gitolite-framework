@@ -133,9 +133,9 @@ public class LicenseBlackList
 
             LicenseBlackList blackList = new LicenseBlackList();
             blackList.setVersion(version);
-            final ArrayList<String> keys = new ArrayList<String>();
+            final Collection<String> keys = new ArrayList<String>();
             for (int i = 0; i < valueNodes.getLength(); i++) {
-                keys.add(valueNodes.item(i).getNodeValue());
+                keys.add(valueNodes.item(i).getTextContent());
             }
             blackList.setCanceledLicenseKeys(keys);
 
