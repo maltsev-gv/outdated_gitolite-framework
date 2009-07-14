@@ -16,13 +16,14 @@ namespace Resto.Framework.Common.CardProcessor
         }
 
         #region IMagnetTrackData Members
+        private string track1;
+        public string Track1 { get { return track1; } set { track1 = value; } }
 
-        public string Track1 { get; set; }
+        private string track2;
+        public string Track2 { get { return track2; } set { track2 = value; } }
 
-        public string Track2 { get; set; }
-
-        public string Track3 { get; set; }
-
+        private string track3;
+        public string Track3 { get { return track3; } set { track3 = value; } }
         #endregion
 
         public override string ToString()
