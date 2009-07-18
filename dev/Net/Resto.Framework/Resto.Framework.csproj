@@ -2,7 +2,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.21022</ProductVersion>
+    <ProductVersion>9.0.30729</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</ProjectGuid>
     <OutputType>Library</OutputType>
@@ -388,6 +388,7 @@
     <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
     <Compile Include="Src\Common\Search\SearcherUtils.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
+    <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\WINAPI.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FlagConverter.cs" />
