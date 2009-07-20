@@ -5,18 +5,36 @@ namespace Resto.Framework.Common
 {
     public static class CollectionHelper
     {
+        /// <summary>
+        /// Добавить элементы к коллекции.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="items">Добавляемые элементы.</param>
         public static void AddRange<T>(this ICollection<T> list, IEnumerable<T> items)
         {
             foreach (var item in items)
                 list.Add(item);
         }
 
+        /// <summary>
+        /// Заменить содержимое коллекции перечислением элементов.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="items">Элементы.</param>
         public static void Set<T>(this ICollection<T> list, IEnumerable<T> items)
         {
             list.Clear();
             list.AddRange(items);
         }
 
+        /// <summary>
+        /// Удалить элемент из коллекции и вызвать у него Dispose.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="item">Удаляемый элемент.</param>
         public static void RemoveAndDispose<T>(this ICollection<T> list, T item)
             where T : IDisposable
         {
@@ -24,6 +42,12 @@ namespace Resto.Framework.Common
             item.Dispose();
         }
 
+        /// <summary>
+        /// Удалить перечисление элементов из коллекции.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="items">Удаляемые элементы.</param>
         public static void Remove<T>(this ICollection<T> list, IEnumerable<T> items)
         {
             foreach (T item in items)
@@ -32,6 +56,12 @@ namespace Resto.Framework.Common
             }
         }
 
+        /// <summary>
+        /// Удалить перечисление элементов из коллекции и вызвать у них Dispose.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="items">Удаляемые элементы.</param>
         public static void RemoveAndDispose<T>(this ICollection<T> list, IEnumerable<T> items)
             where T : IDisposable
         {
@@ -39,6 +69,40 @@ namespace Resto.Framework.Common
             {
                 list.RemoveAndDispose(item);
             }
+        }
+
+        /// <summary>
+        /// Вызвать у всех эллементов коллекции Dispose и очистить коллекцию.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        public static void DisposeItemsAndClear<T>(this ICollection<T> list)
+            where T : IDisposable
+        {
+            foreach (T item in list)
+            {
+                item.Dispose();
+            }
+            list.Clear();
+        }
+
+        /// <summary>
+        /// Вызвать у всех эллементов коллекции Dispose, затем вызывать Dispose у самой коллекции.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <remarks>
+        /// Если вынести тип коллекции как тип-параметр метода и задать на нём нужные ограничения,
+        /// то компилятор начинает требовать явного указания типов, что неудобно.
+        /// </remarks>
+        public static void DisposeItemsAndDispose<T>(this ICollection<T> list)
+            where T : IDisposable
+        {
+            foreach (T item in list)
+            {
+                item.Dispose();
+            }
+            ((IDisposable)list).Dispose();
         }
     }
 }
