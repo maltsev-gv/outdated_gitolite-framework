@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace Resto.Framework.Common.Helpers
 {
@@ -29,6 +30,16 @@ namespace Resto.Framework.Common.Helpers
         public static DateTime NudgeDown(this DateTime a)
         {
             return a.AddMilliseconds(-1);
+        }
+
+        public static DateTime MonthBegin(this DateTime dt)
+        {
+            return new DateTime(dt.Year, dt.Month, 1);
+        }
+
+        public static DateTime MonthBegin(this DateTime dt, Calendar calendar)
+        {
+            return new DateTime(dt.Year, dt.Month, 1, calendar);
         }
     }
 }
