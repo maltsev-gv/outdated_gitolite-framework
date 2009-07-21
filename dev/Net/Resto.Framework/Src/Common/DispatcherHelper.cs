@@ -5,13 +5,11 @@ using System.Windows.Threading;
 
 namespace Resto.Front.Common.Core
 {
-    /// <summary>
-    /// 
-    /// </summary>
     public static class DispatcherHelper
     {
         private static Dispatcher mainDispatcher;
         private static readonly object SyncObject = new object();
+        private const string ErrorExecutingInMainDispatcher = "Exception thrown in MainDispatcher. See InnerException for details.";
 
         public static Dispatcher MainDispatcher
         {
@@ -26,15 +24,11 @@ namespace Resto.Front.Common.Core
                             var evt = new AutoResetEvent(false);
                             Application.Current.Dispatcher.BeginInvoke(
                                 DispatcherPriority.Send,
-                                new Action(
-                                    ()
-                                    =>
-                                        {
-                                            mainDispatcher = Application.Current.MainWindow.Dispatcher;
-                                            evt.Set();
-                                        }
-                                    )
-                                );
+                                new Action(() =>
+                                    {
+                                        mainDispatcher = Application.Current.MainWindow.Dispatcher;
+                                        evt.Set();
+                                    }));
                             evt.WaitOne();
                         }
                         else
@@ -64,20 +58,20 @@ namespace Resto.Front.Common.Core
                 MainDispatcher.BeginInvoke(
                     DispatcherPriority.Send,
                     new Action(delegate
-                    {
-                        try
                         {
-                            result = func();
-                        }
-                        catch (Exception ex)
-                        {
-                            exToRecend = ex;
-                        }
-                        evt.Set();
-                    }));
+                            try
+                            {
+                                result = func();
+                            }
+                            catch (Exception ex)
+                            {
+                                exToRecend = ex;
+                            }
+                            evt.Set();
+                        }));
                 evt.WaitOne();
                 if (exToRecend != null)
-                    throw exToRecend;
+                    throw new MainDispatcherException(ErrorExecutingInMainDispatcher, exToRecend);
                 return result;
             }
             return func();
@@ -110,7 +104,7 @@ namespace Resto.Front.Common.Core
                         }));
                 evt.WaitOne();
                 if (exToRecend != null)
-                    throw exToRecend;
+                    throw new MainDispatcherException(ErrorExecutingInMainDispatcher, exToRecend);
             }
             else
             {
@@ -140,7 +134,7 @@ namespace Resto.Front.Common.Core
                     }));
                 evt.WaitOne();
                 if (exToRecend != null)
-                    throw exToRecend;
+                    throw new MainDispatcherException(ErrorExecutingInMainDispatcher, exToRecend);
             }
             else
             {
@@ -170,7 +164,7 @@ namespace Resto.Front.Common.Core
                     }));
                 evt.WaitOne();
                 if (exToRecend != null)
-                    throw exToRecend;
+                    throw new MainDispatcherException(ErrorExecutingInMainDispatcher, exToRecend);
             }
             else
             {
@@ -200,7 +194,7 @@ namespace Resto.Front.Common.Core
                     }));
                 evt.WaitOne();
                 if (exToRecend != null)
-                    throw exToRecend;
+                    throw new MainDispatcherException(ErrorExecutingInMainDispatcher, exToRecend);
             }
             else
             {
