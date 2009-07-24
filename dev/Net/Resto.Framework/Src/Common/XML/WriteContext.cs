@@ -18,6 +18,8 @@ namespace Resto.Framework.Xml
             get { return false; }
         }
 
+        public bool FancyFormat { get; set; }
+
         public virtual WriteContext CreateNew()
         {
             return new WriteContext();

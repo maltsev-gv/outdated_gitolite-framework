@@ -70,6 +70,10 @@ namespace Resto.Framework.Xml
         {
             StringWriter w = new StringWriter();
             XmlTextWriter writer = new XmlTextWriter(w);
+            if (context.FancyFormat)
+            {
+                writer.Formatting = Formatting.Indented;
+            }
             writer.WriteStartDocument();
             WriteObjectElement("r", value.GetType(), value, writer, true, context);
             writer.WriteEndDocument();
