@@ -15,28 +15,27 @@ namespace Resto.Framework.UI.Common
 
         #region IRestoClipboardDataLoader Members
 
-        public event RestoClipboardPasteRecordDelegate PasteRecord;
-
-        public List<int> LoadData(RestoClipboardData clipboardData,GridView gridView)
+        public List<object> LoadData(RestoClipboardData clipboardData,GridView gridView)
         {
             this.gridView = gridView;
             this.columns = RestoClipBoardGridColumn.CreateColumns(gridView.Columns);
             if (!(gridView.DataSource.GetType().IsGenericType))
                 throw new Exception("gridView dataSource isn't List<T>");
-            List<int> result = new List<int>();
+
+            List<object> result = new List<object>();
+
             Type[] genericArguments = gridView.DataSource.GetType().GetGenericArguments();
             if (genericArguments.Length < 1)
-                return new List<int>();
-            
+            {
+                return new List<object>();
+            }
+
             IList dataSource = (IList)gridView.DataSource;
-            IList pastedData = new List<object>();
-            int fRowIndex = gridView.FocusedRowHandle;
-            if (fRowIndex < 0)
-                fRowIndex = 0;
+            List<object> pastedData = new List<object>();
 
             foreach (Dictionary<string, object> record in clipboardData.DataSource)
             {
-                if(record.Count == 0)
+                if (record.Count == 0)
                 {
                     continue;
                 }
@@ -47,20 +46,8 @@ namespace Resto.Framework.UI.Common
                 }
                 object data = CreateObject(type, record);
                 pastedData.Add(data);
-                dataSource.Insert(fRowIndex, data);
-                fRowIndex++;
-                if (PasteRecord != null)
-                    PasteRecord(data);
             }
-
-            foreach (object data in pastedData)
-            {
-                int ind = dataSource.IndexOf(data);
-                if (ind > -1)
-                    result.Add(ind);
-            }
-            gridView.RefreshData();
-            return result;
+            return pastedData;
         }
 
         #endregion

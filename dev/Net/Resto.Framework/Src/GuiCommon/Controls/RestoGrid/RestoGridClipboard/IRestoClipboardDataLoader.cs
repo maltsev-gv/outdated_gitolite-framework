@@ -8,7 +8,6 @@ namespace Resto.Framework.UI.Common
 
     public interface IRestoClipboardDataLoader
     {
-        List<int> LoadData(RestoClipboardData data,GridView gridView);
-        event RestoClipboardPasteRecordDelegate PasteRecord;        
+        List<object> LoadData(RestoClipboardData data,GridView gridView);
     }
 }

@@ -58,17 +58,7 @@ namespace Resto.Framework.UI.Common
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;
         public event RestoClipboardDataOperationDelegate AfterPasteFromClipBoard;
         public event RestoClipboardPasteRecordDelegate AfterPasteRecord;
-
-        public RestoGridClipboard(GridView gridView, IRestoClipboard clipboardHandler,
-            IRestoClipboardDataFormer cilpboardDataFormer, IRestoClipboardDataLoader clipBoardDataLoader)
-        {
-            this.gridView = gridView;
-            this.ClipboardHandler = clipboardHandler;
-            this.CilpboardDataFormer = cilpboardDataFormer;
-            this.ClipboardDataLoader = clipBoardDataLoader;
-            this.ClipboardDataLoader.PasteRecord +=
-                new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
-        }
+        public event Action<object> BeforePasteRecord;
 
         public RestoGridClipboard(GridView gridView)
         {
@@ -76,13 +66,6 @@ namespace Resto.Framework.UI.Common
             this.ClipboardHandler = new RestoGridClipboardHandler();
             this.CilpboardDataFormer = new RestoGridClipboardDataFormer();
             this.ClipboardDataLoader = new RestoGridClipboardDataLoader();
-            this.ClipboardDataLoader.PasteRecord += new RestoClipboardPasteRecordDelegate(clipboardDataLoader_PasteRecord);
-        }
-
-        void clipboardDataLoader_PasteRecord(object pastedRecord)
-        {
-            if (AfterPasteRecord != null)
-                AfterPasteRecord(pastedRecord);
         }
 
         public void CopyToClipboard()
@@ -132,13 +115,43 @@ namespace Resto.Framework.UI.Common
             RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
             if (data == null)
                 return;
-            List<int> pasteDataIndexes = ClipboardDataLoader.LoadData(data, gridView);
+            List<object> pasteData = ClipboardDataLoader.LoadData(data, gridView);
+            List<int> pastedIndexes = PasteData(pasteData);
             if (AfterPasteFromClipBoard != null)
             {
                 RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
-                    RestoClipboardOperationType.Paste, pasteDataIndexes);
+                    RestoClipboardOperationType.Paste, pastedIndexes);
                 AfterPasteFromClipBoard(dataInfo);
             }
+        }
+
+        private List<int> PasteData(List<object> pastedRecords)
+        {
+            List<int> result = new List<int>();
+            int fRowIndex = gridView.FocusedRowHandle;
+            if (fRowIndex < 0)
+                fRowIndex = 0;
+            IList dataSource = gridView.DataSource as IList;
+            foreach (object data in pastedRecords)
+            {
+                if (BeforePasteRecord != null)
+                {
+                    BeforePasteRecord(data);
+                }
+                dataSource.Insert(fRowIndex, data);
+                fRowIndex++;
+                int ind = dataSource.IndexOf(data);
+                if (ind > -1)
+                {
+                    result.Add(ind);
+                }
+                if (AfterPasteRecord != null)
+                {
+                    AfterPasteRecord(data);
+                }
+            }
+            gridView.RefreshData();
+            return result;
         }
     }
 }

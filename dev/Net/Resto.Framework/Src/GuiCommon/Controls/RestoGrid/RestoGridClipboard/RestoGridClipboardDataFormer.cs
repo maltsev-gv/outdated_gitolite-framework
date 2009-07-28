@@ -5,6 +5,7 @@ using System.Reflection;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Linq;
 using Resto.Framework.Common;
+using DevExpress.Data;
 
 namespace Resto.Framework.UI.Common
 {
@@ -28,7 +29,15 @@ namespace Resto.Framework.UI.Common
                 {
                     continue;
                 }
-                object fieldValue = gridView.GetRowCellValue(index, column.Column);
+                object fieldValue;
+                if(column.Column.UnboundType == UnboundColumnType.Bound)
+                {
+                    fieldValue = FillElementField(obj, column.Column.FieldName);
+                }
+                else
+                {
+                    fieldValue = gridView.GetRowCellValue(index, column.Column);
+                }
                 if (fieldValue != null)
                 {
                     element[column.BoundedDataId] = fieldValue;
@@ -39,6 +48,17 @@ namespace Resto.Framework.UI.Common
                 result.Add(element);
             }
             return result;
+        }
+
+        private object FillElementField(object source, string FieldName)
+        {
+            Type sourceType = source.GetType();
+            PropertyInfo[] sourceProperties = sourceType.GetProperties();
+            PropertyInfo property = sourceProperties.Where(
+                prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
+            if (property != null)
+                return property.GetValue(source, null);
+            return null;
         }
 
         //TODO - пока пустота определяется по полю Product.
