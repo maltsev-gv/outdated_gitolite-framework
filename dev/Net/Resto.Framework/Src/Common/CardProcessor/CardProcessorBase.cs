@@ -35,10 +35,11 @@ namespace Resto.Front.Common.Core.CardProcessor
         public virtual void CreateKeyProcessor(ICardReaderConfig config)
         {
             LOG.DebugFormat("CreateKeyProcessor called. Configured=[{0}]", config.Configured);
-            if (!config.Configured)
+            // WORKAROUND - не работал сканер штрихкодов
+            /*if (!config.Configured)
             {
                 return;
-            }
+            }*/
 
             foreach (Processor processor in processors)
             {
