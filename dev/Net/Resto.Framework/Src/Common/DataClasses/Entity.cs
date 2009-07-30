@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
 
@@ -55,6 +56,27 @@ namespace Resto.Framework.Data
         public static Guid IdOrDefault(this IEntity entity)
         {
             return entity != null ? entity.Id : Guid.Empty;
+        }
+    }
+
+    public static class EntityEqualityComparer<T> where T : IEntity
+    {
+        public static readonly EqualityComparer<T> Default = new EntityEqualityComparerPrivate();
+
+        private class EntityEqualityComparerPrivate : EqualityComparer<T>
+        {
+            public override bool Equals(T x, T y)
+            {
+                if (object.Equals(x, default(T)))
+                    return object.Equals(y, default(T));
+
+                return !object.Equals(y, default(T)) && x.Id == y.Id;
+            }
+
+            public override int GetHashCode(T obj)
+            {
+                return object.Equals(obj, default(T)) ? 0 : obj.Id.GetHashCode();
+            }
         }
     }
 }
