@@ -159,6 +159,8 @@ namespace Resto.Front.Common.Core.CardProcessor
             string pluginsDir = String.IsNullOrEmpty(Assembly.GetExecutingAssembly().Location)
                                     ? AppDomain.CurrentDomain.BaseDirectory
                                     : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            LOG.InfoFormat("CardProcessor plugin dir {0}, others dir [{1}], [{2}]", pluginsDir,
+            !String.IsNullOrEmpty(Assembly.GetExecutingAssembly().Location) ? Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) : "", AppDomain.CurrentDomain.BaseDirectory);
             pluginsDir = Path.Combine(pluginsDir, PROCESSORS_FOLDER);
             PluginManager.LoadLibs(externalProcessors, pluginsDir, true);
             foreach (var processor in externalProcessors)
