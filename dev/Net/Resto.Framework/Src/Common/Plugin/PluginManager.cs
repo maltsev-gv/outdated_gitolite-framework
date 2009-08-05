@@ -63,7 +63,7 @@ namespace Resto.Framework.Plugin
                         Assembly assembly = Assembly.LoadFrom(pluginFile);
                         if (assembly != null)
                         {
-                            LOG.InfoFormat("Assembly {0}", assembly.FullName);
+                            LOG.InfoFormat("Assembly full name: {0}", assembly.FullName);
                             string interfaceFullName = typeof(T).FullName;
                             foreach (Type type in assembly.GetExportedTypes())
                             {
