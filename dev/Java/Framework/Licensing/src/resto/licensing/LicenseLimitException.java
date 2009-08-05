@@ -1,6 +1,6 @@
 package resto.licensing;
 
-public class LicenseLimitException extends Exception
+public class LicenseLimitException extends RuntimeException
 {
     public LicenseLimitException(String message)
     {
