@@ -53,32 +53,32 @@ namespace Resto.Framework.UI.Common
             switch (type)
             {
                 case ActiveButtonType.RefreshButton:
-                {
-                    ShortcutHelper.SubscribeControl(
-                        this,
-                        this,
-                        ActiveButton_ParentChanged,
-                        (Keys.Control | Keys.R));
+                    {
+                        ShortcutHelper.SubscribeControl(
+                            this,
+                            this,
+                            ActiveButton_ParentChanged,
+                            (Keys.Control | Keys.R));
 
-                    ShortcutHelper.SubscribeControl(
-                        this,
-                        this,
-                        ActiveButton_ParentChanged,
-                        Keys.F5);
+                        ShortcutHelper.SubscribeControl(
+                            this,
+                            this,
+                            ActiveButton_ParentChanged,
+                            Keys.F5);
 
-                    break;
-                }
+                        break;
+                    }
 
                 case ActiveButtonType.ApplyButton:
-                {
-                    ShortcutHelper.SubscribeControl(
-                        this,
-                        this,
-                        ActiveButton_ParentChanged,
-                        (Keys.Control | Keys.S));
+                    {
+                        ShortcutHelper.SubscribeControl(
+                            this,
+                            this,
+                            ActiveButton_ParentChanged,
+                            (Keys.Control | Keys.S));
 
-                    break;
-                }
+                        break;
+                    }
             }
         }
 
@@ -107,25 +107,41 @@ namespace Resto.Framework.UI.Common
                 {
                     if (unSubscribe)
                     {
-                        ((BaseEdit) control).EditValueChanging -= BaseEdit_EditValueChanging;
+                        ((BaseEdit)control).EditValueChanging -= BaseEdit_EditValueChanging;
                     }
                     else
                     {
-                        ((BaseEdit) control).EditValueChanging += BaseEdit_EditValueChanging;
+                        ((BaseEdit)control).EditValueChanging += BaseEdit_EditValueChanging;
+                    }
+                }
+                if (control is BaseCheckedListBoxControl)
+                {
+                    if (unSubscribe)
+                    {
+                        ((BaseCheckedListBoxControl)control).ItemCheck -= MakeChanged;
+                    }
+                    else
+                    {
+                        ((BaseCheckedListBoxControl)control).ItemCheck += MakeChanged;
                     }
                 }
                 else if (control is IChangeable)
                 {
                     if (unSubscribe)
                     {
-                        ((IChangeable) control).Changed -= IChangeable_Changed;
+                        ((IChangeable)control).Changed -= IChangeable_Changed;
                     }
                     else
                     {
-                        ((IChangeable) control).Changed += IChangeable_Changed;
+                        ((IChangeable)control).Changed += IChangeable_Changed;
                     }
                 }
             }
+        }
+
+        private void MakeChanged(object sender, EventArgs e)
+        {
+            Changed();
         }
 
         private void BaseEdit_EditValueChanging(object sender, ChangingEventArgs e)
@@ -272,10 +288,10 @@ namespace Resto.Framework.UI.Common
                 get { return subscribedControl; }
                 set
                 {
-                    if (!(value is BaseEdit || value is IChangeable))
+                    if (!(value is BaseEdit || value is IChangeable || value is BaseCheckedListBoxControl))
                     {
                         throw new RestoException(
-                            "Добавляемый контрол должен быть унаследован от BaseEdit из DevExpress.XtraEditors, " +
+                            "Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, " +
                             "либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common."
                             );
                     }
