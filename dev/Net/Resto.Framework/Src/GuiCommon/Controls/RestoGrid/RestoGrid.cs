@@ -698,14 +698,50 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список child элементов по номеру хэндла. 
+        /// Возвращает список записей Грида в том порядке, в котором они отображаются на экране.
+        /// </summary>
+        /// <returns></returns>
+        public ArrayList GetVisibleRows()
+        {
+            ArrayList rows = new ArrayList();
+            GridView view = (GridView) MainView;
+
+            if (view != null)
+            {
+                for (int i = 0; i < view.RowCount; i++)
+                {
+                    int rowHandle = view.GetVisibleRowHandle(i);
+
+                    if (view.IsValidRowHandle(rowHandle))
+                    {
+                        if (!view.IsGroupRow(rowHandle))
+                        {
+                            object r = view.GetRow(rowHandle);
+                            if (r != null)
+                            {
+                                rows.Add(r);
+                            }
+                        }
+                        else if (view.IsGroupRow(rowHandle) && !view.GetRowExpanded(rowHandle))
+                        {
+                            rows.AddRange(GetChildRows(view, rowHandle));
+                        }
+                    }
+                }
+            }
+            return rows;
+        }
+
+        /// <summary>
+        /// Возвращает список всех child элементов по номеру хэндла. 
         /// </summary>
         /// <param name="view"></param>
         /// <param name="rowHandle">номер хэндла</param>
-        /// <param name="childRows">список возвращаемых элементов</param>
-        public static void GetChildRows(GridView view, int rowHandle, IList childRows)
+        private static ArrayList GetChildRows(GridView view, int rowHandle)
         {
-            if (view.IsGroupRow(rowHandle))
+            ArrayList childRows = new ArrayList();
+
+            if (view != null && view.IsGroupRow(rowHandle))
             {
                 int childCount = view.GetChildRowCount(rowHandle);
                 for (int i = 0; i < childCount; i++)
@@ -714,7 +750,7 @@ namespace Resto.Framework.UI.Common
 
                     if (view.IsGroupRow(childHandle))
                     {
-                        GetChildRows(view, childHandle, childRows);
+                        childRows.AddRange(GetChildRows(view, childHandle));
                     }
                     else
                     {
@@ -726,6 +762,7 @@ namespace Resto.Framework.UI.Common
                     }
                 }
             }
+            return childRows;
         }
 
         #endregion Implementation
