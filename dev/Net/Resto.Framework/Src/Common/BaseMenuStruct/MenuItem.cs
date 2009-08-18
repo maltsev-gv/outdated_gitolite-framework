@@ -18,8 +18,8 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public enum ItemShowMode
         {
-            SHOW_IF_ALL = 1,
-            SHOW_IF_ONE = 2
+            SHOW_IF_ONE = 0,
+            SHOW_IF_ALL = 1
         };
 
         /// <summary>
@@ -43,8 +43,8 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="tabPage">Вкладка, отображаемая при нажатии</param>
         public MenuItem(BaseTabPage tabPage)
-            : this(tabPage, 0)
-        {   
+            : this(tabPage, ItemShowMode.SHOW_IF_ONE)
+        {
         }
 
         /// <summary>
@@ -65,8 +65,8 @@ namespace Resto.Framework.UI.Common
         /// <param name="itemName">Заголовок</param>
         /// <param name="action">Действие при нажатии</param>
         public MenuItem(string itemName, Delegate action)
-            : this(itemName, action, 0)
-        {   
+            : this(itemName, action, ItemShowMode.SHOW_IF_ONE)
+        {
         }
 
         /// <summary>
