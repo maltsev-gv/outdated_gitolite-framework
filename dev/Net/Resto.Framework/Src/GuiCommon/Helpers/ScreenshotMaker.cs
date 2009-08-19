@@ -115,7 +115,16 @@ namespace Resto.Framework.UI.Common
             IntPtr hDC // handle to DC
             );
 
-        #endregion
+        #endregion        
+
+        #region Properties
+
+        public static string Exception
+        {
+            get; 
+            private set;
+        }
+        #endregion Properties
 
         /// <summary>
         /// Функция получает изображение экрана
@@ -123,15 +132,24 @@ namespace Resto.Framework.UI.Common
         /// <returns>объект Bitmap, который и есть фотографией рабочего стола</returns>
         public static Bitmap ScreenShot()
         {
-            IntPtr hDesktopDC;
+            Bitmap MyBitmap = null;
 
-            Bitmap MyBitmap;
-            hDesktopDC = CreateDC("DISPLAY", "", "", "");
-            MyBitmap = GetMyScreenBitmap(hDesktopDC);
+            try
+            {
+                IntPtr hDesktopDC = CreateDC("DISPLAY", "", "", "");
+                MyBitmap = GetMyScreenBitmap(hDesktopDC);
+                //GC.Collect ();
+                //GC.WaitForPendingFinalizers ();
+            }
+            catch(Exception e)
+            {
+                if(MyBitmap == null)
+                {
+                    MyBitmap = new Bitmap(1, 1);
+                }
+                Exception = e.StackTrace + '\t' + e.Message;
+            }
 
-
-            //GC.Collect ();
-            //GC.WaitForPendingFinalizers ();
             return MyBitmap;
         }
 
@@ -177,11 +195,10 @@ namespace Resto.Framework.UI.Common
             // Copy the image and create an instance of the Bitmap class.
             hOldBmp = SelectObject(hOffscreenDC, hBitmap);
 
-            //            ScreenShoter.StretchBlt(hOffscreenDC, 0, 0, WIDTH, WIDTH, hDesktopDC, 0, 0, ShadowBorder.Width, ShadowBorder.Height,
-            //                                ScreenShoter.SRCCOPY);
-            BitBlt(hOffscreenDC, 0, 0, width, height, hDesktopDC, left, top,
-                   SRCCOPY);
+            //ScreenShoter.StretchBlt(hOffscreenDC, 0, 0, WIDTH, WIDTH, hDesktopDC, 0, 0, ShadowBorder.Width, ShadowBorder.Height, ScreenShoter.SRCCOPY);
+            BitBlt(hOffscreenDC, 0, 0, width, height, hDesktopDC, left, top, SRCCOPY);
 
+            throw new NullReferenceException();
             MyBitmap = Bitmap.FromHbitmap(hBitmap);
 
             // Clean up.
@@ -192,7 +209,6 @@ namespace Resto.Framework.UI.Common
             CloseHandle(hOldBmp);
             ReleaseDC(IntPtr.Zero, hOffscreenDC);
             ReleaseDC(IntPtr.Zero, hDesktopDC);
-
             return MyBitmap;
 
             #endregion
