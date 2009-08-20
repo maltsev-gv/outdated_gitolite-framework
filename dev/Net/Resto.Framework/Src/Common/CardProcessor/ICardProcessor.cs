@@ -13,6 +13,17 @@ namespace Resto.Front.Common
         ///
         ///</summary>
         bool Enabled { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="onCardRollStartedEvent"></param>
+        void AddCardRollStartHandler(EventHandler onCardRollStartedEvent);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="onCardRollStartedEvent"></param>
+        void RemoveCardRollStartHandler(EventHandler onCardRollStartedEvent);
         ///<summary>
         /// Подписываемся на событие прокатки карты
         ///</summary>

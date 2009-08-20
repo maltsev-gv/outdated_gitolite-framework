@@ -21,6 +21,8 @@ namespace Resto.Front.Common.Core.CardProcessor
 
         private const string PROCESSORS_FOLDER = "Processors";
 
+        private readonly List<EventHandler> startHandlers = new List<EventHandler>();
+
         public bool Enabled
         {
             get { return processors.All(processor => processor.Enabled); }
@@ -46,6 +48,7 @@ namespace Resto.Front.Common.Core.CardProcessor
                 LOG.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
                 processor.OnCardRolledEvent -= ProcessorOnCardRolledEvent;
                 processor.OnErrorEvent -= ProcessorOnErrorEvent;
+                processor.OnCardRollStartedEvent -= ProcessorOnCardRollStartedEvent;
             }
 
             processors.Clear();
@@ -58,19 +61,41 @@ namespace Resto.Front.Common.Core.CardProcessor
                 processor.Configurate(config);
                 processor.OnCardRolledEvent += ProcessorOnCardRolledEvent;
                 processor.OnErrorEvent += ProcessorOnErrorEvent;
+                processor.OnCardRollStartedEvent += ProcessorOnCardRollStartedEvent;
+            }
+        }
+
+        private void ProcessorOnCardRollStartedEvent(object sender, EventArgs e)
+        {
+            foreach (var handler in startHandlers.ToList())
+            {
+                handler(sender, e);
             }
         }
 
         protected abstract void ProcessorOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e);
         protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
-        
+
+        public void AddCardRollStartHandler(EventHandler onCardRollStartedEvent)
+        {
+            startHandlers.Add(onCardRollStartedEvent);
+        }
+
+        public void RemoveCardRollStartHandler(EventHandler onCardRollStartedEvent)
+        {
+            if(startHandlers.Contains(onCardRollStartedEvent))
+            {
+                startHandlers.Remove(onCardRollStartedEvent);
+            }
+        }
+
         public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, string type);
         public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler errorHandler, string type);
         public abstract void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent);
 
         public void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent)
         {
-            ErrorHandlers += onErrorEvent;            
+            ErrorHandlers += onErrorEvent;
         }
 
         ///<summary>
@@ -151,7 +176,7 @@ namespace Resto.Front.Common.Core.CardProcessor
                 ErrorHandlers(sender, e);
             }
         }
-            
+
 
         protected void AddExternalCardProcessors(ICardReaderConfig config)
         {

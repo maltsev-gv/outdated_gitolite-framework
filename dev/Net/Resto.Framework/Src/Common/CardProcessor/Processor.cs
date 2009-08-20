@@ -19,12 +19,22 @@ namespace Resto.Framework.Common.CardProcessor
         ///</summary>
         public abstract void Attach();
 
+
+        public event EventHandler OnCardRollStartedEvent;
         ///<summary>
         ///
         ///</summary>
         public event EventHandler<EventArgs<IMagnetTrackData>> OnCardRolledEvent;
 
         public event EventHandler<EventArgs<string>> OnErrorEvent;
+
+        protected void CallOnCardRollStartedEvent(object sender, EventArgs e)
+        {
+            if (OnCardRollStartedEvent != null)
+            {
+                OnCardRollStartedEvent(sender, e);
+            }
+        }
 
         protected void CallOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e)
         {
