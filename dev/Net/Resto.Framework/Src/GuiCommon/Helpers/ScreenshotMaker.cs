@@ -198,7 +198,6 @@ namespace Resto.Framework.UI.Common
             //ScreenShoter.StretchBlt(hOffscreenDC, 0, 0, WIDTH, WIDTH, hDesktopDC, 0, 0, ShadowBorder.Width, ShadowBorder.Height, ScreenShoter.SRCCOPY);
             BitBlt(hOffscreenDC, 0, 0, width, height, hDesktopDC, left, top, SRCCOPY);
 
-            throw new NullReferenceException();
             MyBitmap = Bitmap.FromHbitmap(hBitmap);
 
             // Clean up.
