@@ -260,6 +260,66 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
         }
 
+        [TestMethod]
+        public void EnumerableExtensions_SelectManyWithSeparator_SingleItem_SingleSeparator()
+        {
+            var arr = new[] { 2 };
+            var sep = new[] { 5 };
+            EnumerableAssert.AreEqual(new[] { 2 }, arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new[] { 3, 4 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_SelectManyWithSeparator_SingleItem_MultSeparator()
+        {
+            var arr = new[] { 2 };
+            var sep = new[] { 5, 6 };
+            EnumerableAssert.AreEqual(new[] { 2 }, arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new[] { 3, 4 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_SelectManyWithSeparator_MultItems_SingleSeparator()
+        {
+            var arr = new[] { 2, 4 };
+            var sep = new[] { 5 };
+            EnumerableAssert.AreEqual(new[] { 2, 5, 4 }, arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new[] { 3, 4, 5, 5, 6 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_SelectManyWithSeparator_MultItems_MultSeparator()
+        {
+            var arr = new[] { 2, 4 };
+            var sep = new[] { 5, 7 };
+            EnumerableAssert.AreEqual(new[] { 2, 5, 7, 4 }, arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new[] { 3, 4, 5, 7, 5, 6 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_SelectManyWithSeparator_NoItems()
+        {
+            var arr = new int[0];
+            var sep = new[] { 5 };
+            EnumerableAssert.AreEqual(new int[0], arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new int[0], arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+            sep = new[] { 5, 7 };
+            EnumerableAssert.AreEqual(new int[0], arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new int[0], arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_SelectManyWithSeparator_NoSeparator()
+        {
+            var arr = new[] { 2 };
+            var sep = new int[0];
+            EnumerableAssert.AreEqual(new[] { 2 }, arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new[] { 3, 4 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+            arr = new[] { 2, 4 };
+            EnumerableAssert.AreEqual(new[] { 2, 4 }, arr.SelectManyWithSeparator(i => new[] { i }, sep));
+            EnumerableAssert.AreEqual(new[] { 3, 4, 5, 6 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
+        }
+
         private class IntAbs
         {
             private readonly int a;

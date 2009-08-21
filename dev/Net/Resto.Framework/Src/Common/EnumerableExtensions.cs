@@ -504,10 +504,9 @@ namespace Resto.Framework.Common
             [NotNull] IEnumerable<TResult> separator)
         {
             int i = 0;
-            int num = source.Count();
             foreach (TSource sub in source)
             {
-                if (++i == num)
+                if (i++ > 0)
                     foreach (TResult item in separator)
                         yield return item;
                 foreach (TResult item in selector(sub))
