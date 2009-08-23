@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Windows;
+using System.Windows.Data;
 
 namespace Resto.Framework.Common
 {
@@ -19,14 +20,32 @@ namespace Resto.Framework.Common
         public HandleChangesPropertyMetadata(object defaultValue)
             : base(defaultValue) { }
 
+        public HandleChangesPropertyMetadata(object defaultValue, FrameworkPropertyMetadataOptions flags) 
+            : base(defaultValue, flags) { }
+
         public HandleChangesPropertyMetadata(object defaultValue, PropertyChangedCallback propertyChangedCallback)
             : base(defaultValue, propertyChangedCallback) { }
+
+        public HandleChangesPropertyMetadata(PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback)
+            : base(propertyChangedCallback, coerceValueCallback) { }
+
+        public HandleChangesPropertyMetadata(object defaultValue, FrameworkPropertyMetadataOptions flags, PropertyChangedCallback propertyChangedCallback)
+            : base(defaultValue, flags, propertyChangedCallback) { }
 
         public HandleChangesPropertyMetadata(CoerceValueCallback coerceValueCallback)
             : base(null, coerceValueCallback) { }
         
         public HandleChangesPropertyMetadata(object defaultValue, PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback)
             : base(defaultValue, propertyChangedCallback, coerceValueCallback) { }
+
+        public HandleChangesPropertyMetadata(object defaultValue, FrameworkPropertyMetadataOptions flags, PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback)
+            : base(defaultValue, flags, propertyChangedCallback, coerceValueCallback) { }
+
+        public HandleChangesPropertyMetadata(object defaultValue, FrameworkPropertyMetadataOptions flags, PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback, bool isAnimationProhibited)
+            : base(defaultValue, flags, propertyChangedCallback, coerceValueCallback, isAnimationProhibited) { }
+
+        public HandleChangesPropertyMetadata(object defaultValue, FrameworkPropertyMetadataOptions flags, PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback, bool isAnimationProhibited, UpdateSourceTrigger defaultUpdateSourceTrigger) 
+            : base(defaultValue, flags, propertyChangedCallback, coerceValueCallback, isAnimationProhibited, defaultUpdateSourceTrigger) { }
 
         protected override void OnApply(DependencyProperty dp, Type targetType)
         {
