@@ -11,7 +11,6 @@ namespace Resto.Framework.Common
     public static class ExpressionHelper
     {
         private const string CommandSuffix = "Command";
-
         private const string EventSuffix = "Event";
 
         public static string GetPropertyName<T, U>(Expression<Func<T, U>> expr)
@@ -19,14 +18,14 @@ namespace Resto.Framework.Common
             return ((MemberExpression)expr.Body).Member.Name;
         }
 
-        public static string GetPropertyName<U>(Expression<Func<U>> expr)
-        {
-            return ((MemberExpression)expr.Body).Member.Name;
-        }
-
         public static string GetCommandName(Expression<Func<RoutedCommand>> expr)
         {
             return RemoveSuffix(GetPropertyName(expr), CommandSuffix);
+        }
+
+        private static string GetPropertyName<U>(Expression<Func<U>> expr)
+        {
+            return ((MemberExpression)expr.Body).Member.Name;
         }
 
         public static string GetEventName(Expression<Func<RoutedEvent>> expr)
