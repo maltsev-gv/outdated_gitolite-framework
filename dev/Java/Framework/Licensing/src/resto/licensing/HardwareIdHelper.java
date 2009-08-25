@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import org.apache.log4j.Logger;
 
 import java.math.BigInteger;
+import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
 import java.security.MessageDigest;
@@ -63,34 +64,40 @@ public class HardwareIdHelper
             if (!macAddresses.isEmpty()) {
                 return macAddresses;
             }
-            try {
-                Enumeration<NetworkInterface> enumeration = NetworkInterface.getNetworkInterfaces();
-                while (enumeration.hasMoreElements()) {
-                    NetworkInterface networkInterface = enumeration.nextElement();
+        try {
+            Enumeration<NetworkInterface> enumeration = NetworkInterface.getNetworkInterfaces();
+            while (enumeration.hasMoreElements()) {
+                NetworkInterface networkInterface = enumeration.nextElement();
 
                     log("Acquiring address for '%s'", networkInterface.getDisplayName());
 
-                    byte[] val = networkInterface.getHardwareAddress();
-                    if (val != null && val.length > 0) {
-                        StringBuilder buf = new StringBuilder();
-                        for (byte b : val) {
-                            buf.append('-');
-                            buf.append(Integer.toHexString((b & 0xF0) >> 4).toUpperCase());
-                            buf.append(Integer.toHexString(b & 0x0F).toUpperCase());
-                        }
-                        String mac = buf.substring(1);
-                        macAddresses.add(mac);
+                byte[] val = networkInterface.getHardwareAddress();
+                if (val != null && val.length > 0) {
+                    String mac = formatMacAddress(val);
+                    macAddresses.add(mac);
 
                         log("Address '%s' obtained for '%s'", mac, networkInterface.getDisplayName());
-                    } else {
+                } else {
                         log("Address not available for '%s'", networkInterface.getDisplayName());
-                    }
                 }
+            }
                 return macAddresses.isEmpty() ? Collections.<String>emptyList() : macAddresses;
             } catch (SocketException e) {
                 throw new RuntimeException("Can't get mac-adress", e);
             }
         }
+    }
+
+    private static String formatMacAddress(byte[] val)
+    {
+        StringBuilder buf = new StringBuilder();
+        for (byte b : val) {
+            buf.append('-');
+            buf.append(Integer.toHexString((b & 0xF0) >> 4).toUpperCase());
+            buf.append(Integer.toHexString(b & 0x0F).toUpperCase());
+        }
+        String mac = buf.substring(1);
+        return mac;
     }
 
     @SuppressWarnings({"UseOfSystemOutOrSystemErr"})
@@ -109,6 +116,20 @@ public class HardwareIdHelper
     {
         BigInteger macInteger = new BigInteger(mac.replace("-", ""), 16);
         return new BigInteger(1, doHash(macInteger.toByteArray())).toString();
+    }
+
+    public static String getHardwareIdByIpAddress(InetAddress address) {
+        String mac = "00-00-00-00-00-00";
+        try {
+            NetworkInterface networkInterface = NetworkInterface.getByInetAddress(address);
+            byte[] val = networkInterface.getHardwareAddress();
+            if (val != null && val.length > 0) {
+                mac = formatMacAddress(val);
+            }
+        } catch (Throwable e) {
+            throw new RuntimeException("Can't get mac-address", e);
+        }
+        return hardwareIdFromMacAddress(mac);
     }
 
     private static synchronized byte[] doHash(byte[] bytes)
