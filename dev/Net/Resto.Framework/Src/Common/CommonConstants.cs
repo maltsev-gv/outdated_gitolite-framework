@@ -122,7 +122,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Ширина ленты при печати в файл.
         /// </summary>
-        public const int FilePrinterTapeWidth = 60;
+        public const int FilePrinterTapeWidth = 30;
 
         /// <summary>
         /// Ширина ленты при печати на экран.
@@ -144,6 +144,14 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int ScreenPrinterFontSize2 = 20;
 
+        #endregion
+
+        #region UI
+        /// <summary>
+        /// Время, в течение которого должен показываться тултип (например, при нажатии на блюдо в заказе)
+        /// </summary>
+        public static readonly TimeSpan TooltupVisibilityDuration = new TimeSpan(0, 0, 5); //5 секунд
+        
         #endregion
     }
 }
