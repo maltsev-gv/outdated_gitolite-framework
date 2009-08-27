@@ -23,7 +23,20 @@ namespace Resto.Framework.Testing
             }
             return !actualEnumerator.MoveNext();
         }
-        
+
+        public static bool Compare<T>(IEnumerable<T> expected, IEnumerable<T> actual)
+        {
+            var actualEnumerator = actual.GetEnumerator();
+            foreach (var exp in expected)
+            {
+                if (!actualEnumerator.MoveNext())
+                    return false;
+                if (!exp.Equals(actualEnumerator.Current))
+                    return false;
+            }
+            return !actualEnumerator.MoveNext();
+        }
+
         public static void AreEqualById<U, V>(IEnumerable<U> expected, IEnumerable<V> actual)
             where U : IEntity
             where V : IEntity
@@ -71,7 +84,7 @@ namespace Resto.Framework.Testing
 
         private static string CollectionsHasDifferentLength(int expectedLength, int actualLength)
         {
-            return String.Format("Collections has different length. Expected collection length: {0}. Actual collection length: {1}.", 
+            return String.Format("Collections has different length. Expected collection length: {0}. Actual collection length: {1}.",
                 expectedLength, actualLength);
         }
 
