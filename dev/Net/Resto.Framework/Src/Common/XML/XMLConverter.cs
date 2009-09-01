@@ -12,6 +12,26 @@ namespace Resto.Framework.Xml
 {
     public class XMLConverter
     {
+        #region Nested types
+
+        public class StringWriterWithEncoding : StringWriter
+        {
+            private readonly Encoding encoding;
+
+            public StringWriterWithEncoding(StringBuilder builder, Encoding encoding)
+                : base(builder)
+            {
+                this.encoding = encoding;
+            }
+
+            public override Encoding Encoding
+            {
+                get { return encoding; }
+            }
+        }
+
+        #endregion
+
         private static readonly Dictionary<Type, ITypeConverter> converters = new Dictionary<Type, ITypeConverter>();
         public static Dictionary<Type, ITypeConverter> Converters
         {
@@ -68,7 +88,8 @@ namespace Resto.Framework.Xml
 
         public static string GetXmlText(object value, WriteContext context)
         {
-            StringWriter w = new StringWriter();
+            StringBuilder sb = new StringBuilder();
+            StringWriter w = new StringWriterWithEncoding(sb, Encoding.UTF8);
             XmlTextWriter writer = new XmlTextWriter(w);
             if (context.FancyFormat)
             {
