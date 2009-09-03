@@ -41,5 +41,25 @@ namespace Resto.Framework.Common.Helpers
         {
             return new DateTime(dt.Year, dt.Month, 1, calendar);
         }
+
+        /// <summary>
+        /// Округление минут до заданной точности в минутах, например, 
+        /// если точность 15 минут, то 47 округляется до 45, а 53 до 60
+        /// </summary>
+        /// <param name="currentMinutes">Значение минут, которое требуется округлить</param>
+        /// <param name="roundValue">Точность до которой округляются минуты</param>
+        /// <returns>Значение, которое нужно прибавить к currentMinutes, чтобы получить округленное значение</returns>
+        public static int CalculateMinutesToAddForRound(int currentMinutes, int roundValue)
+        {
+            if (currentMinutes < 0)
+                throw new ArgumentException("currentValue cannot be less 0");
+
+            if (roundValue <= 0)
+                throw new ArgumentException("roundValue cannot be less 0");
+
+            int reminder = currentMinutes % roundValue;
+            int center = roundValue / 2;
+            return reminder <= center ? -reminder : roundValue - reminder;
+        }
     }
 }

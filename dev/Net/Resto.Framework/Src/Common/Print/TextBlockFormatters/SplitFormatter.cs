@@ -63,7 +63,6 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
         public void Format(ITextBlock textBlock, string text)
         {
-            //TODO: [ASh] Заплатка, нужно комплексное решение, лучше фабрика тэгов
             lock (syncRoot) 
             {
                 TextBlock = textBlock;
