@@ -48,6 +48,15 @@ namespace Resto.Framework.UI.Common
             get { return labelWait.Text; }
             set { labelWait.Text = value; }
         }
+        public bool SupportsCancellation
+        {
+            get { return backgroundWorker.WorkerSupportsCancellation; }
+            set
+            {
+                backgroundWorker.WorkerSupportsCancellation = value;
+                buttonCancel.Enabled = value;
+            }
+        }
         #endregion Properties
 
         #region Event Handlers
@@ -74,7 +83,8 @@ namespace Resto.Framework.UI.Common
 
             e.Cancel = true;
             buttonCancel.Enabled = false;
-            backgroundWorker.CancelAsync();
+            if (backgroundWorker.WorkerSupportsCancellation)
+                backgroundWorker.CancelAsync();
         }
         #endregion Event Handlers
     }
