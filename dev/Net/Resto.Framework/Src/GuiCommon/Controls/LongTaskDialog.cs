@@ -1,0 +1,76 @@
+using System.ComponentModel;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+
+namespace Resto.Framework.UI.Common
+{
+    public partial class LongTaskDialog : XtraForm
+    {
+        #region Constructors
+        public LongTaskDialog()
+        {
+            InitializeComponent();
+        }
+        #endregion Constructors
+
+        #region Events
+        public event DoWorkEventHandler DoWork;
+        public event RunWorkerCompletedEventHandler RunWorkerCompleted;
+        #endregion Events
+
+        #region Methods
+        public new DialogResult ShowDialog()
+        {
+            backgroundWorker.RunWorkerAsync();
+            return base.ShowDialog();
+        }
+
+        public DialogResult ShowDialog(object argument)
+        {
+            backgroundWorker.RunWorkerAsync(argument);
+            return base.ShowDialog();
+        }
+        #endregion Methods
+
+        #region Properties
+        public string Caption
+        {
+            get { return Text; }
+            set { Text = value; }
+        }
+        public string MessageText
+        {
+            get { return labelMessage.Text; }
+            set { labelMessage.Text = value; }
+        }
+        #endregion Properties
+
+        #region Event Handlers
+        private void OnDoWork(object sender, DoWorkEventArgs e)
+        {
+            var handler = DoWork;
+            if (handler != null)
+            {
+                handler(sender, e);
+            }
+        }
+        private void OnRunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            var handler = RunWorkerCompleted;
+            if (handler != null)
+            {
+                handler(sender, e);
+            }
+            DialogResult = !e.Cancelled ? DialogResult.OK : DialogResult.Cancel;
+        }
+        private void OnFormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!backgroundWorker.IsBusy) return;
+
+            e.Cancel = true;
+            buttonCancel.Enabled = false;
+            backgroundWorker.CancelAsync();
+        }
+        #endregion Event Handlers
+    }
+}
