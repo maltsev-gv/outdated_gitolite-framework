@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
@@ -29,6 +30,18 @@ namespace Resto.Framework.UI.Common
         {
             backgroundWorker.RunWorkerAsync(argument);
             return base.ShowDialog();
+        }
+
+        public static DialogResult ShowDialog(string caption, string message, bool supportsCancellation, Action action)
+        {
+            LongTaskDialog dialog = new LongTaskDialog
+                                        {
+                                            Caption = caption,
+                                            MessageText = message,
+                                            SupportsCancellation = supportsCancellation,
+                                        };
+            dialog.DoWork += (sender, e) => action();
+            return dialog.ShowDialog();
         }
         #endregion Methods
 
