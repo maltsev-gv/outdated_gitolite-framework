@@ -43,6 +43,11 @@ namespace Resto.Framework.UI.Common
             get { return labelMessage.Text; }
             set { labelMessage.Text = value; }
         }
+        public string WaitText
+        {
+            get { return labelWait.Text; }
+            set { labelWait.Text = value; }
+        }
         #endregion Properties
 
         #region Event Handlers
