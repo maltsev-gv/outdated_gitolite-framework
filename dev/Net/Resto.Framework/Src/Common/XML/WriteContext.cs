@@ -8,9 +8,14 @@ namespace Resto.Framework.Xml
     {
         private readonly Dictionary<Guid, Entity> childEntities = new Dictionary<Guid, Entity>();
 
-        public Dictionary<Guid, Entity> ChildEntities
+        public virtual bool ContainsChildEntity(Guid entityId)
         {
-            get { return childEntities; }
+            return childEntities.ContainsKey(entityId);
+        }
+
+        public virtual void SetChildEntity(Guid entityId, Entity entity)
+        {
+            childEntities[entityId] = entity;
         }
 
         public virtual bool SaveZeroChildEntities

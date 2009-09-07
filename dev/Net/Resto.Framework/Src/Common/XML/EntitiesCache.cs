@@ -14,9 +14,19 @@ namespace Resto.Framework.Xml
 
         public abstract void OnDeserialized(PersistedEntity entity);
 
-        public virtual Dictionary<Guid, Entity> ChildEntities
+        public virtual bool ContainsChildEntity(Guid entityId)
         {
-            get { return childEntities; }
+            return childEntities.ContainsKey(entityId);
+        }
+
+        public virtual Entity GetChildEntity(Guid entityId)
+        {
+            return childEntities[entityId];
+        }
+
+        public virtual void SetChildEntity(Guid entityId, Entity entity)
+        {
+            childEntities[entityId] = entity;
         }
 
         public virtual bool SaveZeroChildEntities

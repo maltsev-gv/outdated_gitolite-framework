@@ -175,15 +175,12 @@ namespace Resto.Framework.Xml
 
                     if (!isPersistedEntity && (id != Guid.Empty || !context.SaveZeroChildEntities))
                     {
-                        if (context.ChildEntities.ContainsKey(id))
+                        if (context.ContainsChildEntity(id))
                         {
                             //Do not save child entity content twice
                             return;
                         }
-                        else
-                        {
-                            context.ChildEntities[id] = entity;
-                        }
+                        context.SetChildEntity(id, entity);
                     }
                 }
                 WriteContext childContext = isPersistedEntity ? context.CreateNew() : context;
@@ -223,7 +220,7 @@ namespace Resto.Framework.Xml
                 }
                 else if (isEntity)
                 {
-                    if (context.ChildEntities.ContainsKey(id.Value))
+                    if (context.ContainsChildEntity(id.Value))
                     {
                         //Child entity was already parsed
                         //Skipping xml content to next close tag
@@ -241,7 +238,7 @@ namespace Resto.Framework.Xml
                                 }
                             }
                         }
-                        return context.ChildEntities[id.Value];
+                        return context.GetChildEntity(id.Value);
                     }
                     else
                     {
@@ -251,7 +248,7 @@ namespace Resto.Framework.Xml
                         idField.SetValue(e, id);
                         if (id.Value != Guid.Empty || !context.SaveZeroChildEntities)
                         {
-                            context.ChildEntities[id.Value] = e;
+                            context.SetChildEntity(id.Value, e);
                         }
                     }
                 }
