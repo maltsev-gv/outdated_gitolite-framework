@@ -36,17 +36,12 @@ namespace Resto.Front.Common
         /// <param name="onCardRolledEvent"></param>
         /// <param name="errorHandler"></param>
         /// <param name="type"></param>
-        void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler errorHandler, string type);
+        void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler<EventArgs<string>> errorHandler, string type);
         ///<summary>
         /// Отписываемся от события прокатки карты
         ///</summary>
         ///<param name="onCardRolledEvent"></param>
         void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent);
-        /// <summary>
-        /// Сообщение об ошибке от устройства
-        /// </summary>
-        /// <param name="onErrorEvent"></param>
-        void AddErrorHandler(EventHandler<EventArgs<string>> onErrorEvent);
         ///<summary>
         /// Подключает все доступные на данный момент процессоры
         ///</summary>
