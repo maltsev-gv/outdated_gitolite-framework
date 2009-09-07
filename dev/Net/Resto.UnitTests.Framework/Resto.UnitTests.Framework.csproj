@@ -52,7 +52,6 @@
   <ItemGroup>
     <Compile Include="Common\BarCode\BarCodeTest.cs" />
     <Compile Include="Common\EnumerableExtensionsTest.cs" />
-    <Compile Include="Common\Helpers\DateTimeHelper.CalculateMinutesToAddForRoundTest.cs" />
     <Compile Include="Common\Helpers\DateTimeHelperTest.cs" />
     <Compile Include="Common\Helpers\DictionaryHelperTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignCenterTest.cs" />

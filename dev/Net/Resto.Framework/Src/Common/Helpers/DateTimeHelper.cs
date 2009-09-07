@@ -52,14 +52,40 @@ namespace Resto.Framework.Common.Helpers
         public static int CalculateMinutesToAddForRound(int currentMinutes, int roundValue)
         {
             if (currentMinutes < 0)
-                throw new ArgumentException("currentValue cannot be less 0");
+                throw new ArgumentOutOfRangeException("currentMinutes");
 
             if (roundValue <= 0)
-                throw new ArgumentException("roundValue cannot be less 0");
+                throw new ArgumentOutOfRangeException("roundValue");
 
-            int reminder = currentMinutes % roundValue;
-            int center = roundValue / 2;
-            return reminder <= center ? -reminder : roundValue - reminder;
+            return (int)Math.Round((float)currentMinutes / roundValue, MidpointRounding.AwayFromZero) * roundValue - currentMinutes;
+        }
+
+        /// <summary>
+        /// Округление текущего времени до заданной точности в минутах, 
+        /// например, если точность 15 минут и текущее время 1:07, то в результате округления получим 1:00,
+        /// а если 1:08, то 1:15
+        /// </summary>
+        /// <param name="current">Время, которое нужно округлить</param>
+        /// <param name="minutesRoundValue">Точность в минутах</param>
+        /// <returns>Округленное значение</returns>
+        public static  DateTime RoundToMinutes(DateTime current, int minutesRoundValue)
+        {
+            int addMinutes = CalculateMinutesToAddForRound(current.Minute, minutesRoundValue);
+            return current.AddMinutes(addMinutes);
+        }
+
+        /// <summary>
+        /// Округление промежутка времени до заданной точности в минутах, 
+        /// например, если точность 15 минут и заданный промежуток 7 минут, то в результате округления получим 0 минут,
+        /// а если 8 минут, то получим 15 минут
+        /// </summary>
+        /// <param name="current">Промежуток времени, который нужно округлить</param>
+        /// <param name="minutesRoundValue">Точность в минутах</param>
+        /// <returns>Округленное значение</returns>
+        public static TimeSpan RoundToMinutes(TimeSpan current, int minutesRoundValue)
+        {
+            int addMinutes = CalculateMinutesToAddForRound((int)current.TotalMinutes, minutesRoundValue);
+            return current.Add(new TimeSpan(0, 0, addMinutes, 0));
         }
     }
 }

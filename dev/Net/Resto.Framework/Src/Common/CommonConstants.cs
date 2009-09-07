@@ -90,6 +90,12 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int ReservesRequiredForBatchUpdate = 4;
 
+        /// <summary>
+        /// Точность до которой нужно округлить стартовое время банкета, 
+        /// в случае если дефолтное время начала банкета прошло
+        /// </summary>
+        public const int ReservesStartTimeRoundValueAtMinutes = 15;
+
         #endregion
 
         #region Diagnostics
