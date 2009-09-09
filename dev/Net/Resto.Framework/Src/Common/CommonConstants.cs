@@ -36,6 +36,12 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int MaxInitialRealGuestCount = 5;
 
+        /// <summary>
+        /// Промежуток времени, по прохождении которого приготовленное блюдо становится "умирающим".
+        /// Используется в плагине штрих-кодов.
+        /// </summary>
+        public static readonly TimeSpan CookedProductDeadDuration = new TimeSpan(0, 2, 0); // 2 minutes
+        
         #endregion
 
         #region Banquet, Reserve, Delivery
@@ -128,7 +134,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Ширина ленты при печати в файл.
         /// </summary>
-        public const int FilePrinterTapeWidth = 30;
+        public const int FilePrinterTapeWidth = 60;
 
         /// <summary>
         /// Ширина ленты при печати на экран.

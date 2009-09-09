@@ -11,8 +11,8 @@ namespace Resto.Framework.Common.BarCode
         /// <returns></returns>
         public static bool IsInternalIIKOBarCode(BarCode barcode)
         {
-            return (barcode.IsValid && (barcode as EAN13BarCode != null))
-                       ? (barcode as EAN13BarCode).DataWithoutControlSum[0] == BarCodeInfo.InnerEAN13Prefix
+            return (barcode.IsValid && barcode is EAN13BarCode)
+                       ? ((EAN13BarCode)barcode).DataWithoutControlSum[0] == BarCodeInfo.InnerEAN13Prefix
                        : false;
         }
 
