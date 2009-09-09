@@ -1,8 +1,6 @@
 using System;
 using System.Security.Cryptography;
 using System.Text;
-using java.lang;
-using java.math;
 
 namespace Resto.Framework.Common
 {
@@ -24,7 +22,7 @@ namespace Resto.Framework.Common
         {
             if (text[0] == '\'')
             {
-                byte[] arr = new byte[16];
+                var arr = new byte[16];
                 if (text.Length > 17)
                 {
                     throw new RestoException("Too long custom uuid string: " + text);
@@ -40,10 +38,7 @@ namespace Resto.Framework.Common
                 }
                 return new Guid(arr);
             }
-            else
-            {
-                return new Guid(text);
-            }
+            return new Guid(text);
         }
 
         public static string FormatGuid(Guid id)

@@ -178,6 +178,41 @@ namespace Resto.Framework.Common
         /// <param name="defaultValue">
         /// Значения <see cref="DependencyProperty"/> по умолчанию. Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
         /// </param>
+        /// <param name="propertyChangedCallback">
+        /// Делегат, вызываемый при изменении значения <see cref="DependencyProperty"/>.
+        /// Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <param name="coerceValueCallback">
+        /// Делегат, вызываемый при вызове <see cref="DependencyObject.CoerceValue"/> для <see cref="DependencyProperty"/>.
+        /// Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <returns>
+        /// Зарегистрированное <see cref="DependencyProperty"/>.
+        /// </returns>
+        public static DependencyProperty Register<TProp>(
+            [NotNull] Expression<Func<TDepObj, TProp>> expression, TProp defaultValue, 
+            [NotNull] PropertyChangedCallback propertyChangedCallback,
+            [NotNull] CoerceValueCallback coerceValueCallback)
+        {
+            if (propertyChangedCallback == null)
+                throw new ArgumentNullException("propertyChangedCallback");
+
+            return Register(expression, new HandleChangesPropertyMetadata(defaultValue, propertyChangedCallback, coerceValueCallback));
+        }
+
+        /// <summary>
+        /// Регистрирует <see cref="DependencyProperty"/>.
+        /// </summary>
+        /// <param name="expression">
+        /// <typeparam name="TDepObj">Тип владельца регистрируемого <see cref="DependencyProperty"/>.</typeparam>
+        /// <typeparam name="TProp">Тип данных в регистрируемом <see cref="DependencyProperty"/>.</typeparam>
+        /// <see cref="MemberExpression"/>, обращающийся к свойству-обёртке над регистрируемым <see cref="DependencyProperty"/>.
+        /// Используется для получения имени <see cref="DependencyProperty"/> и вывода типов
+        /// <typeparamref name="TDepObj"/> и <typeparamref name="TProp"/>.
+        /// </param>
+        /// <param name="defaultValue">
+        /// Значения <see cref="DependencyProperty"/> по умолчанию. Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
         /// <returns>
         /// Зарегистрированное <see cref="DependencyProperty"/>.
         /// </returns>
