@@ -698,12 +698,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список записей Грида в том порядке, в котором они отображаются на экране.
+        /// Возвращает список записей грида в том порядке, в котором они отображаются на экране.
         /// </summary>
+        /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
         /// <returns></returns>
-        public ArrayList GetVisibleRows()
+        public IEnumerable<T> GetRows<T>(bool visibleOnly)
         {
-            ArrayList rows = new ArrayList();
             GridView view = (GridView) MainView;
 
             if (view != null)
@@ -719,17 +719,19 @@ namespace Resto.Framework.UI.Common
                             object r = view.GetRow(rowHandle);
                             if (r != null)
                             {
-                                rows.Add(r);
+                                yield return (T) r;
                             }
                         }
-                        else if (view.IsGroupRow(rowHandle) && !view.GetRowExpanded(rowHandle))
+                        else if (!visibleOnly && !view.GetRowExpanded(rowHandle))
                         {
-                            rows.AddRange(GetChildRows(view, rowHandle));
+                            foreach (var r in GetChildRows<T>(view, rowHandle))
+                            {
+                                yield return r;
+                            }
                         }
                     }
                 }
             }
-            return rows;
         }
 
         /// <summary>
@@ -737,11 +739,12 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="view"></param>
         /// <param name="rowHandle">номер хэндла</param>
-        private static ArrayList GetChildRows(GridView view, int rowHandle)
+        /// <remarks>
+        /// Учитываются скрытые и закрытые элементы.
+        /// </remarks>
+        private static IEnumerable<T> GetChildRows<T>(GridView view, int rowHandle)
         {
-            ArrayList childRows = new ArrayList();
-
-            if (view != null && view.IsGroupRow(rowHandle))
+            if (view != null)
             {
                 int childCount = view.GetChildRowCount(rowHandle);
                 for (int i = 0; i < childCount; i++)
@@ -750,19 +753,17 @@ namespace Resto.Framework.UI.Common
 
                     if (view.IsGroupRow(childHandle))
                     {
-                        childRows.AddRange(GetChildRows(view, childHandle));
+                        foreach (var r in GetChildRows<T>(view, childHandle))
+                        {
+                            yield return r;
+                        }
                     }
                     else
                     {
-                        object row = view.GetRow(childHandle);
-                        if (!childRows.Contains(row))
-                        {
-                            childRows.Add(row);
-                        }
+                        yield return (T) view.GetRow(childHandle);
                     }
                 }
             }
-            return childRows;
         }
 
         #endregion Implementation
