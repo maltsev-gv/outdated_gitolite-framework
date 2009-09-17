@@ -58,10 +58,17 @@ namespace Resto.Front.Common.Core.CardProcessor
             foreach (Processor processor in processors)
             {
                 LOG.DebugFormat("Subscribing processor [{0}]", processor.GetType());
-                processor.Configurate(config);
-                processor.OnCardRolledEvent += ProcessorOnCardRolledEvent;
-                processor.OnErrorEvent += ProcessorOnErrorEvent;
-                processor.OnCardRollStartedEvent += ProcessorOnCardRollStartedEvent;
+                try
+                {
+                    processor.Configurate(config);
+                    processor.OnCardRolledEvent += ProcessorOnCardRolledEvent;
+                    processor.OnErrorEvent += ProcessorOnErrorEvent;
+                    processor.OnCardRollStartedEvent += ProcessorOnCardRollStartedEvent;
+                }
+                catch (Exception ex)
+                {
+                    LOG.Error("Failed to configure processor", ex);
+                }
             }
         }
 
@@ -83,7 +90,7 @@ namespace Resto.Front.Common.Core.CardProcessor
 
         public void RemoveCardRollStartHandler(EventHandler onCardRollStartedEvent)
         {
-            if(startHandlers.Contains(onCardRollStartedEvent))
+            if (startHandlers.Contains(onCardRollStartedEvent))
             {
                 startHandlers.Remove(onCardRollStartedEvent);
             }
