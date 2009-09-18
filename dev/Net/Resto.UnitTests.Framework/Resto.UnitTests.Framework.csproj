@@ -36,6 +36,12 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\Moq\Moq.dll</HintPath>
     </Reference>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
@@ -51,6 +57,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\BarCode\BarCodeTest.cs" />
+    <Compile Include="Common\DependencyPropertyWrappers\DependencyPropertyWrapperTest.cs" />
+    <Compile Include="Common\DependencyTracking\DependencyTrackerTest.cs" />
+    <Compile Include="Common\DependencyTracking\ModelBase.cs" />
+    <Compile Include="Common\DependencyTracking\ModelBaseT.cs" />
+    <Compile Include="Common\DependencyTracking\TestModels.cs" />
     <Compile Include="Common\EnumerableExtensionsTest.cs" />
     <Compile Include="Common\Helpers\DateTimeHelperTest.cs" />
     <Compile Include="Common\Helpers\DictionaryHelperTest.cs" />

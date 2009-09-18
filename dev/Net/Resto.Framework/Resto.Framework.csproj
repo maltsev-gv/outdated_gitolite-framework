@@ -129,6 +129,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\..\ThirdParty\Net\Unity\Microsoft.Practices.Unity.Configuration.dll</HintPath>
     </Reference>
+    <Reference Include="PowerCollections, Version=1.0.2141.24679, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\PowerCollections\PowerCollections.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore">
       <RequiredTargetFramework>3.0</RequiredTargetFramework>
     </Reference>
@@ -204,6 +208,16 @@
     <Compile Include="Src\Common\DataClasses\IEntity.cs" />
     <Compile Include="Src\Common\DateTimeUtils.cs" />
     <Compile Include="Src\Common\DecimalUtils.cs" />
+    <Compile Include="Src\Common\DependencyPropertyWrappers\DependencyPropertyWrapper.cs" />
+    <Compile Include="Src\Common\DependencyPropertyWrappers\DependencyPropertyWrapperBase.cs" />
+    <Compile Include="Src\Common\DependencyPropertyWrappers\IDependencyPropertyWrapper.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
+    <Compile Include="Src\Common\DependencyTracking\Paths\BasePath.cs" />
+    <Compile Include="Src\Common\DependencyTracking\Paths\DependencyObjectToDependencyObjectPath.cs" />
+    <Compile Include="Src\Common\DependencyTracking\Paths\DependencyObjectToDependencyPropertyPath.cs" />
+    <Compile Include="Src\Common\DependencyTracking\Paths\DependencyObjectToINotifyCollectionChangedPath.cs" />
+    <Compile Include="Src\Common\DependencyTracking\Paths\Path.cs" />
     <Compile Include="Src\Common\DispatcherHelper.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
     <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
