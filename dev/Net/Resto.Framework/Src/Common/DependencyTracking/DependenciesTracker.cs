@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows;
 using Resto.Framework.Common.DependencyTracking.Paths;
 using JetBrains.Annotations;
@@ -22,7 +21,7 @@ namespace Resto.Framework.Common.DependencyTracking
             if (dependencyObject == null)
                 throw new ArgumentNullException("dependencyObject");
             if (registeredObjects.Contains(dependencyObject))
-                throw new ArgumentException("Object already registered.", "dependencyObject");
+                return;
 
 
             registeredObjects.Add(dependencyObject);
@@ -35,7 +34,7 @@ namespace Resto.Framework.Common.DependencyTracking
             if (dependencyObject == null)
                 throw new ArgumentNullException("dependencyObject");
             if (!registeredObjects.Contains(dependencyObject))
-                throw new ArgumentException("Object not registered.", "dependencyObject");
+                return;
 
 
             Unsubscribe(dependencyObject);
@@ -45,7 +44,7 @@ namespace Resto.Framework.Common.DependencyTracking
         public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
             [NotNull] Func<T, TProp> evaluator, [NotNull] Path.BasePath path)
         {
-            AddDependency(dependentProperty, evaluator, Enumerable.Repeat(path, 1));
+            AddDependency(dependentProperty, evaluator, path.AsSequence());
             return this;
         }
 
@@ -57,7 +56,7 @@ namespace Resto.Framework.Common.DependencyTracking
             if (paths.Length == 0)
                 throw new ArgumentException("Paths is empty.", "paths");
 
-            AddDependency(dependentProperty, evaluator, Enumerable.Repeat(path, 1).Concat(paths));
+            AddDependency(dependentProperty, evaluator, paths.SequenceAddFirst(path));
             return this;
         }
         #endregion
