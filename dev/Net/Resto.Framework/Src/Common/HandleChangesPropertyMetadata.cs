@@ -93,7 +93,7 @@ namespace Resto.Framework.Common
 
         private void RemovePropertyChanged(DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
         {
-            if (!type.IsSubclassOf(doType))
+            if (type != doType && !type.IsSubclassOf(doType))
                 throw new ArgumentException();
             handlers.RemoveHandler(type, handler);
         }
