@@ -1,0 +1,17 @@
+﻿namespace Resto.CashServer.Services.Data
+{
+    /// <summary>
+    /// Информация о гостевой карте, используемой для авторизации
+    /// </summary>
+    public interface IGuestAuthCardInfo
+    {
+        /// <summary>
+        /// Трек карты гостя
+        /// </summary>
+        string Track { get; }
+        /// <summary>
+        /// Имя гостя (владельца карты)
+        /// </summary>
+        string Owner { get; }
+    }
+}
