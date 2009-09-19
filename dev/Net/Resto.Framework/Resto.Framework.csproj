@@ -213,6 +213,7 @@
     <Compile Include="Src\Common\DependencyPropertyWrappers\IDependencyPropertyWrapper.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\DependencyTracking\Paths\BasePath.cs" />
     <Compile Include="Src\Common\DependencyTracking\Paths\DependencyObjectToDependencyObjectPath.cs" />
     <Compile Include="Src\Common\DependencyTracking\Paths\DependencyObjectToDependencyPropertyPath.cs" />
