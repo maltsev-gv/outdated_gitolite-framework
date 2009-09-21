@@ -5,9 +5,12 @@ using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags {
-    public partial class TagTable {
-        private class TableColumnTape : Tape {
+namespace Resto.CashServer.Agent.Print.Tags
+{
+    public partial class TagTable
+    {
+        private class TableColumnTape : Tape
+        {
             private const string ALIGN_ATTRIBUTE = "align";
             private const string FONT_ATTRIBUTE = "font";
             private const string FORMATTER_ATTRIBUTE = "formatter";
@@ -20,9 +23,10 @@ namespace Resto.CashServer.Agent.Print.Tags {
 
             private static readonly TableColumnTapeActions Actions;
 
-            private readonly IDictionary<int, TableColumnFont> LineFonts;
+            private IDictionary<int, TableColumnFont> LineFonts;
 
-            static TableColumnTape() {
+            static TableColumnTape()
+            {
                 Actions = new TableColumnTapeActions
                 {
                     {ALIGN_ATTRIBUTE, TagAlign.Center.Name, t => t.SetAlign(AlignCenter.Instance)},              
@@ -46,22 +50,25 @@ namespace Resto.CashServer.Agent.Print.Tags {
             public int Width { get; set; }
             public WidthType WidthType { get; private set; }
 
-            private TableColumnTape(FontPack fonts) : base(Copy(fonts))
+            private TableColumnTape(FontPack fonts)
+                : base(Copy(fonts))
             {
                 LineFonts = new SortedDictionary<int, TableColumnFont>();
             }
 
-            private static FontPack Copy(FontPack fonts) {
-                return new FontPack 
+            private static FontPack Copy(FontPack fonts)
+            {
+                return new FontPack
                 {
-                    Font0 = new TableColumnFont (fonts.Font0),
-                    Font1 = new TableColumnFont (fonts.Font1),
-                    Font2 = new TableColumnFont (fonts.Font2),
+                    Font0 = new TableColumnFont(fonts.Font0),
+                    Font1 = new TableColumnFont(fonts.Font1),
+                    Font2 = new TableColumnFont(fonts.Font2),
                     BarCode = fonts.BarCode
                 };
             }
 
-            public void FormatVAlign(List<string> lines, int maxLinesCount) {
+            public void FormatVAlign(List<string> lines, int maxLinesCount)
+            {
                 var lastFont = LineFonts[LineFonts.Count - 1];
                 for (var i = LineFonts.Count; i < lines.Count; i++)
                 {
@@ -80,7 +87,7 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 {
                     LineFonts[i] = lastFont;
                 }
-                LineFonts[StoredLinesCount] = (TableColumnFont) font;
+                LineFonts[StoredLinesCount] = (TableColumnFont)font;
             }
 
             public TableColumnFont GetLineFont(int line)
@@ -88,12 +95,14 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 return LineFonts[line];
             }
 
-            public static TableColumnTape GetInstance(XmlNode columnNode, ITape tape) {
+            public static TableColumnTape GetInstance(XmlNode columnNode, ITape tape)
+            {
                 var ci = new TableColumnTape(tape.Fonts);
 
                 InheritValues(ci, tape);
                 foreach (var attr in columnNode.Attributes.Cast<XmlAttribute>()
-                                                          .Where(a => a.Name != WIDTH_ATTRIBUTE)) {
+                                                          .Where(a => a.Name != WIDTH_ATTRIBUTE))
+                {
                     Actions[attr.Name, attr.Value](ci);
                 }
                 SetWidth(ci, columnNode, tape.CurrentFont.Width);
@@ -101,7 +110,14 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 return ci;
             }
 
-            private static Font GetFontByTapeCurrentFont(TableColumnTape ci, ITape tape) 
+            public static TableColumnTape GetCopy(TableColumnTape source, ITape tape)
+            {
+                var copy = new TableColumnTape(source.Fonts);
+                InheritValues(copy, tape);
+                return copy;
+            }
+
+            private static Font GetFontByTapeCurrentFont(TableColumnTape ci, ITape tape)
             {
                 return tape.CurrentFont == tape.Fonts.Font0
                            ? ci.Fonts.Font0
@@ -110,7 +126,8 @@ namespace Resto.CashServer.Agent.Print.Tags {
                                  : ci.Fonts.Font2;
             }
 
-            private static void InheritValues(TableColumnTape ci, ITape tape) {
+            private static void InheritValues(TableColumnTape ci, ITape tape)
+            {
                 ci.InitialFont = (TableColumnFont)GetFontByTapeCurrentFont(ci, tape);
                 ci.LineFonts[0] = ci.InitialFont;
 
@@ -122,17 +139,21 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 ci.WidthType = WidthType.Auto;
             }
 
-            private static void SetWidth(TableColumnTape ci, XmlNode node, int totalWidth) {
+            private static void SetWidth(TableColumnTape ci, XmlNode node, int totalWidth)
+            {
                 var widthAttr = node.Attributes[WIDTH_ATTRIBUTE];
 
                 if (widthAttr == null) { return; }
 
                 int width;
-                if (int.TryParse(widthAttr.Value, out width)) {
+                if (int.TryParse(widthAttr.Value, out width))
+                {
                     ci.Width = width;
                     ci.WidthType = WidthType.Exactly;
-                } else if (widthAttr.Value.EndsWith("%") &&
-                         int.TryParse(widthAttr.Value.Substring(0, widthAttr.Value.Length - 1), out width)) {
+                }
+                else if (widthAttr.Value.EndsWith("%") &&
+                         int.TryParse(widthAttr.Value.Substring(0, widthAttr.Value.Length - 1), out width))
+                {
                     ci.Width = (totalWidth * width) / 100;
                     ci.WidthType = WidthType.Percent;
                 }

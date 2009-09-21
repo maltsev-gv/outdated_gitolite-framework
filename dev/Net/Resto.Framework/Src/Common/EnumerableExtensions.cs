@@ -417,7 +417,7 @@ namespace Resto.Framework.Common
                 }
             }
         }
-        
+
         /// <summary>
         /// Группирует исходную последовательность <paramref name="sequenceSelector"/> по ключу, возвращаемому <paramref name="keySelector"/>,
         /// и возвращает группы элементов, преобразованные <paramref name="sequenceSelector"/>.
@@ -511,6 +511,32 @@ namespace Resto.Framework.Common
                         yield return item;
                 foreach (TResult item in selector(sub))
                     yield return item;
+            }
+        }
+
+        /// <summary>
+        /// Преобразовать последовательность <paramref name="source"/> с помощью <paramref name="selector"/>
+        /// и разделить элементы <paramref name="separator"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TResult">Тип элементов результирующей последовательности.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
+        /// <param name="separator">Функция, возвращающая разделитель между элементами. Параметры: элемент, предшествующий разделителю, и элемент, следующий за разделителем.</param>
+        /// <returns>Объединённая последовательность.</returns>
+        public static IEnumerable<TResult> SelectWithSeparator<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, TResult> selector,
+            [NotNull] Func<TSource, TSource, TResult> separator)
+        {
+            int i = 0;
+            TSource prevSub = default(TSource);
+            foreach (TSource sub in source)
+            {
+                if (i++ > 0)
+                    yield return separator(prevSub, sub);
+                yield return selector(sub);
+                prevSub = sub;
             }
         }
     }

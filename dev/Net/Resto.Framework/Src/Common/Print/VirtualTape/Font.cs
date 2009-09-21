@@ -26,7 +26,7 @@
         {
             unchecked
             {
-                return ((Esc != null ? Esc.GetHashCode() : 0)*3) ^ Width;
+                return ((Esc != null ? Esc.GetHashCode() : 0) * 3) ^ Width;
             }
         }
 
@@ -38,6 +38,11 @@
         public static bool operator !=(Font f1, Font f2)
         {
             return !(f1 == f2);
+        }
+
+        public override string ToString()
+        {
+            return string.Format("{{{0}: Esc: {1}, Width: {2}}}", GetType().Name, Esc, Width);
         }
     }
 }

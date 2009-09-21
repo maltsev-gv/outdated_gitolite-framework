@@ -1,7 +1,7 @@
 ﻿using System;
+using System.Linq;
 using System.Text;
 using System.Collections.Generic;
-using System.Linq;
 using System.Xml;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -27,14 +27,16 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         private Font parentTapeFont;
         private ITextBlockFormatter parentTapeFormatter;
 
-        protected override void  TestInitialize()
+        protected override void TestInitialize()
         {
             base.TestInitialize();
             doc = new XmlDocument();
             doc.LoadXml("<doc></doc>");
 
             table = doc.CreateElement("table");
+            // ReSharper disable PossibleNullReferenceException
             doc.DocumentElement.AppendChild(table);
+            // ReSharper restore PossibleNullReferenceException
 
             columns = doc.CreateElement("columns");
             table.AppendChild(columns);
@@ -49,7 +51,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                        };
 
             tapeMock = Mockery.Create<ITape>();
-            
+
             fonts = CreateFontPack(40, 30, 20);
             tapeMock.ExpectGet(t => t.Fonts).Returns(fonts);
 
@@ -59,7 +61,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_NoChildNodes() {
+        public void TagTable_Format_NoChildNodes()
+        {
             var mock = Mockery.Create<ITape>();
             TagTable.Instance.Format(mock.Object, doc.DocumentElement, tags);
             mock.VerifyAll();
@@ -96,14 +99,15 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var cell20Input = Randomizer.GetRandomStringLatin1(10);
             var cell21Input = Randomizer.GetRandomStringLatin1(6);
 
-            Action<ITape, string, StringBuilder> cellAction = 
-                (tape, input, sb) => {
-                                         Assert.AreEqual(parentTapeAlign, tape.Align);
-                                         Assert.AreEqual(string.Empty, tape.CurrentFont.Esc);
-                                         Assert.AreEqual(parentTapeFormatter, tape.TextBlockFormatter);
-                                         AppendTextBlock(input, tape, sb);
+            Action<ITape, string, StringBuilder> cellAction =
+                (tape, input, sb) =>
+                {
+                    Assert.AreEqual(parentTapeAlign, tape.Align);
+                    Assert.AreEqual(string.Empty, tape.CurrentFont.Esc);
+                    Assert.AreEqual(parentTapeFormatter, tape.TextBlockFormatter);
+                    AppendTextBlock(input, tape, sb);
                 };
-            var cell00 = AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 
+            var cell00 = AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
                                              (tape, node, tagsDict) => cellAction(tape, cell00Input, sb0));
             var cell01 = AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
                                              (tape, node, tagsDict) => cellAction(tape, cell01Input, sb0));
@@ -121,7 +125,10 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                              (tape, node, tagsDict) => cellAction(tape, cell21Input, sb2));
 
             TagTable.Instance.Format(tapeMock.Object, table, tags);
-            sb2.Append(new string(' ', 14));
+            // <ap> Видимых причин добавлять пробелы в конце строки нет, кроме того это случай исключительный, потому что
+            // количество ячеек должно быть кратно количеству колонок. В текущей реализации подобное требование неоправданно
+            // усложняет код. Если данное поведение потребуется восстановить, см. метод TagTable.AppendLines.
+            //sb2.Append(new string(' ', 14));
 
             Assert.AreEqual(parentTapeAlign, tapeMock.Object.Align);
             Assert.AreEqual(parentTapeFont, tapeMock.Object.CurrentFont);
@@ -140,9 +147,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             cell20.VerifyAll();
             cell21.VerifyAll();
         }
-        
+
         [TestMethod]
-        public void TagTable_Format_AlignCenter() 
+        public void TagTable_Format_AlignCenter()
         {
             parentTapeAlign = Randomizer.GetRandomObject<IAlign>(
                 AlignJustify.Instance, AlignLeft.Instance, AlignRight.Instance);
@@ -153,7 +160,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_AlignJustify() 
+        public void TagTable_Format_AlignJustify()
         {
             parentTapeAlign = Randomizer.GetRandomObject<IAlign>(
                 AlignCenter.Instance, AlignLeft.Instance, AlignRight.Instance);
@@ -166,7 +173,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_AlignLeft() 
+        public void TagTable_Format_AlignLeft()
         {
             parentTapeAlign = Randomizer.GetRandomObject<IAlign>(
                 AlignJustify.Instance, AlignCenter.Instance, AlignRight.Instance);
@@ -177,7 +184,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_AlignRight() 
+        public void TagTable_Format_AlignRight()
         {
             parentTapeAlign = Randomizer.GetRandomObject<IAlign>(
                 AlignJustify.Instance, AlignLeft.Instance, AlignCenter.Instance);
@@ -186,9 +193,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                 (t, n, d) => Assert.AreEqual(parentTapeAlign, t.Align),
                                 (t, n, d) => Assert.AreEqual(parentTapeAlign, t.Align));
         }
-        
+
         [TestMethod]
-        public void TagTable_Format_FontF0() 
+        public void TagTable_Format_FontF0()
         {
             parentTapeFont = Randomizer.GetRandomObject(fonts.Font1, fonts.Font2);
             TagTable_Format_Font(TagFont.F0, fonts.Font0);
@@ -231,33 +238,33 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
 
             var cell00 = AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
                                              (t, n, d) =>
-                                                 {
-                                                     sb0.Append(font.Esc);
-                                                     AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                     sb1.Append(font.Esc);
-                                                     AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 });
+                                             {
+                                                 sb0.Append(font.Esc);
+                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                                 sb1.Append(font.Esc);
+                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                             });
             var cell01 = AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
                                              (t, n, d) =>
-                                                 {
-                                                     sb0.Append(parentTapeFont.Esc);
-                                                     AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                     sb1.Append(parentTapeFont.Esc);
-                                                     AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 });
+                                             {
+                                                 sb0.Append(parentTapeFont.Esc);
+                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                                 sb1.Append(parentTapeFont.Esc);
+                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                             });
             var cell02 = AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
                                              (t, n, d) =>
-                                                 {
-                                                     AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                     AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 });
+                                             {
+                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                             });
 
             TagTable.Instance.Format(tapeMock.Object, table, tags);
 
             Assert.AreEqual(2, lines.Count);
             Assert.AreEqual(sb0.ToString(), lines[0]);
             Assert.AreEqual(sb1.ToString(), lines[1]);
-            
+
             tapeMock.VerifyAll();
             cell00.VerifyAll();
             cell01.VerifyAll();
@@ -265,7 +272,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_FormatterCut() {
+        public void TagTable_Format_FormatterCut()
+        {
             parentTapeFormatter = Randomizer.GetRandomObject<ITextBlockFormatter>(
                 SplitFormatter.Instance, WrapFormatter.Instance);
             FormatWithAttribute("formatter", TagFormatter.Cut.Name,
@@ -275,7 +283,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_FormatterSplit() {
+        public void TagTable_Format_FormatterSplit()
+        {
             parentTapeFormatter = Randomizer.GetRandomObject<ITextBlockFormatter>(
                 CutFormatter.Instance, WrapFormatter.Instance);
             FormatWithAttribute("formatter", TagFormatter.Split.Name,
@@ -285,18 +294,18 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_FormatterWrap() 
+        public void TagTable_Format_FormatterWrap()
         {
             parentTapeFormatter = Randomizer.GetRandomObject<ITextBlockFormatter>(
                 CutFormatter.Instance, SplitFormatter.Instance);
-            FormatWithAttribute("formatter", TagFormatter.Wrap.Name, 
+            FormatWithAttribute("formatter", TagFormatter.Wrap.Name,
                                 (t, n, d) => Assert.AreEqual(WrapFormatter.Instance, t.TextBlockFormatter),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter));
         }
 
         [TestMethod]
-        public void TagTable_Format_VAlignTop() 
+        public void TagTable_Format_VAlignTop()
         {
             parentTapeAlign = GetRandomAlign();
             parentTapeFont = GetRandomFont();
@@ -313,24 +322,27 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 .Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>()))
                 .Callback<string>(lines.Add);
 
-            FormatWithAttribute("valign", "top", 
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 sb2.Append(new string(' ', t.CurrentFont.Width));
-                                                 sb3.Append(new string(' ', t.CurrentFont.Width));
+            FormatWithAttribute("valign", "top",
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    sb2.Append(new string(' ', t.CurrentFont.Width));
+                                    sb3.Append(new string(' ', t.CurrentFont.Width));
                                 },
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 sb3.Append(new string(' ', t.CurrentFont.Width));
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    sb3.Append(new string(' ', t.CurrentFont.Width));
                                 },
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
                                 });
 
             Assert.AreEqual(4, lines.Count);
@@ -341,7 +353,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_VAlignCenter() {
+        public void TagTable_Format_VAlignCenter()
+        {
             parentTapeAlign = GetRandomAlign();
             parentTapeFont = GetRandomFont();
             parentTapeFormatter = GetRandomFormatter();
@@ -359,26 +372,29 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 .Callback<string>(lines.Add);
 
             FormatWithAttribute("valign", "center",
-                                (t, n, d) => {
-                                                 sb0.Append(new string(' ', t.CurrentFont.Width));
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 sb3.Append(new string(' ', t.CurrentFont.Width));
-                                                 sb4.Append(new string(' ', t.CurrentFont.Width));
+                                (t, n, d) =>
+                                {
+                                    sb0.Append(new string(' ', t.CurrentFont.Width));
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    sb3.Append(new string(' ', t.CurrentFont.Width));
+                                    sb4.Append(new string(' ', t.CurrentFont.Width));
                                 },
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 sb3.Append(new string(' ', t.CurrentFont.Width));
-                                                 sb4.Append(new string(' ', t.CurrentFont.Width));
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    sb3.Append(new string(' ', t.CurrentFont.Width));
+                                    sb4.Append(new string(' ', t.CurrentFont.Width));
                                 },
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb4);
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb4);
                                 });
 
             Assert.AreEqual(5, lines.Count);
@@ -390,7 +406,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [TestMethod]
-        public void TagTable_Format_VAlignBottom() {
+        public void TagTable_Format_VAlignBottom()
+        {
             parentTapeAlign = GetRandomAlign();
             parentTapeFont = GetRandomFont();
             parentTapeFormatter = GetRandomFormatter();
@@ -407,23 +424,26 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 .Callback<string>(lines.Add);
 
             FormatWithAttribute("valign", "bottom",
-                                (t, n, d) => {
-                                                 sb0.Append(new string(' ', t.CurrentFont.Width));
-                                                 sb1.Append(new string(' ', t.CurrentFont.Width));
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
+                                (t, n, d) =>
+                                {
+                                    sb0.Append(new string(' ', t.CurrentFont.Width));
+                                    sb1.Append(new string(' ', t.CurrentFont.Width));
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
                                 },
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 sb3.Append(new string(' ', t.CurrentFont.Width));
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    sb3.Append(new string(' ', t.CurrentFont.Width));
                                 },
-                                (t, n, d) => {
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
-                                                 AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
+                                (t, n, d) =>
+                                {
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2);
+                                    AppendTextBlock(Randomizer.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3);
                                 });
 
             Assert.AreEqual(4, lines.Count);
@@ -431,6 +451,68 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             Assert.AreEqual(sb1.ToString(), lines[1]);
             Assert.AreEqual(sb2.ToString(), lines[2]);
             Assert.AreEqual(sb3.ToString(), lines[3]);
+        }
+
+        [TestMethod]
+        public void TagTable_Format_ColSpan()
+        {
+            SetParentTapeGetters();
+
+            var sbs = Enumerable.Repeat(0, 6).Select(i => new StringBuilder(parentTapeFont.Width)).ToList();
+            var lines = new List<string>();
+            tapeMock.Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>())).Callback<string>(lines.Add);
+
+            for (int i = 0; i < 4; ++i)
+                AppendColumn("10");
+
+            var tagMocks = new[] {
+                // spans 1, 1, 1, 1
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[0])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[0])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[0])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[0])),
+                // spans 2, 1, 1
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 2,
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(20), t, sbs[1])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[1])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[1])),
+                // spans 1, 2, 1
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[2])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 2,
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(20), t, sbs[2])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[2])),
+                // spans 1, 1, 2
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[3])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10),
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(10), t, sbs[3])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 2,
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(20), t, sbs[3])),
+                // spans 2, 2
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 2,
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(20), t, sbs[4])),
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 2,
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(20), t, sbs[4])),
+                // spans 4
+                AppendCellWithChild(Randomizer.GetRandomStringLatin1(10), 4,
+                    (t, n, d) => AppendTextBlock(Randomizer.GetRandomStringLatin1(40), t, sbs[5])),
+            };
+
+            TagTable.Instance.Format(tapeMock.Object, table, tags);
+
+            foreach (var tagMock in tagMocks)
+                tagMock.VerifyAll();
+            Assert.AreEqual(sbs.Count, lines.Count);
+            for (int i = 0; i < sbs.Count; ++i)
+                Assert.AreEqual(sbs[i].ToString(), lines[i]);
         }
 
         private void FormatWithAttribute(string attrName, string attrValue,
@@ -447,7 +529,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                             () => AppendCellWithChild(names[2], callback2)
                                         };
 
-            var nums = new[] {0, 1, 2};
+            var nums = new[] { 0, 1, 2 };
             var reverse = new int[3];
 
             Randomizer.Shuffle(nums);
@@ -473,7 +555,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             tag2.VerifyAll();
         }
 
-        private XmlNode AppendColumn(string width) {
+        private XmlNode AppendColumn(string width)
+        {
             var column = AppendColumn();
             var attr = doc.CreateAttribute("width");
             attr.Value = width;
@@ -482,14 +565,15 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             return column;
         }
 
-        private XmlNode AppendColumn() {
+        private XmlNode AppendColumn()
+        {
             var column = doc.CreateElement("column");
             columns.AppendChild(column);
             return column;
         }
 
-        private Mock<ITag> AppendCellWithChild(string name, 
-                                               Action<ITape, XmlNode, Dictionary<string, ITag>> callback) 
+        private Mock<ITag> AppendCellWithChild(string name,
+                                               Action<ITape, XmlNode, Dictionary<string, ITag>> callback)
         {
             var cell = doc.CreateElement("c");
             var child = doc.CreateElement(name);
@@ -505,13 +589,34 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
 
-        private static void AppendTextBlock(string s, ITape t, StringBuilder sb) {
+        private Mock<ITag> AppendCellWithChild(string name, int colSpan,
+                                               Action<ITape, XmlNode, Dictionary<string, ITag>> callback)
+        {
+            var cell = doc.CreateElement("c");
+            var child = doc.CreateElement(name);
+            var colAttr = doc.CreateAttribute("colspan");
+
+            cells.AppendChild(cell);
+            cell.AppendChild(child);
+            colAttr.Value = colSpan.ToString();
+            cell.Attributes.Append(colAttr);
+
+            var mock = Mockery.Create<ITag>();
+            mock.Expect(t => t.Format(It.IsAny<ITape>(), child, tags)).Callback(callback);
+            tags.Add(name, mock.Object);
+
+            return mock;
+        }
+
+
+        private static void AppendTextBlock(string s, ITape t, StringBuilder sb)
+        {
             t.AppendTextBlock(s);
             t.NewParagraph();
             sb.Append(s);
         }
 
-        private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width) 
+        private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
         {
             var font0 = new Font { Esc = "<f0>", Width = font0Width };
             var font1 = new Font { Esc = "<f1>", Width = font1Width };
@@ -519,28 +624,29 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             return new FontPack { Font0 = font0, Font1 = font1, Font2 = font2 };
         }
 
-        private static IAlign GetRandomAlign() 
+        private static IAlign GetRandomAlign()
         {
             return Randomizer.GetRandomObject<IAlign>(
                 AlignCenter.Instance, AlignJustify.Instance, AlignLeft.Instance, AlignRight.Instance);
         }
 
-        private Font GetRandomFont() 
+        private Font GetRandomFont()
         {
             return Randomizer.GetRandomObject(fonts.Font0, fonts.Font1, fonts.Font2);
         }
 
-        private static ITextBlockFormatter GetRandomFormatter() {
+        private static ITextBlockFormatter GetRandomFormatter()
+        {
             return Randomizer.GetRandomObject<ITextBlockFormatter>(
                 CutFormatter.Instance, SplitFormatter.Instance, WrapFormatter.Instance);
         }
 
-        private void SetParentTapeGetters() 
+        private void SetParentTapeGetters()
         {
             if (parentTapeAlign == null) { parentTapeAlign = GetRandomAlign(); }
             if (parentTapeFont == null) { parentTapeFont = GetRandomFont(); }
             if (parentTapeFormatter == null) { parentTapeFormatter = GetRandomFormatter(); }
-            
+
             tapeMock.ExpectGet(t => t.Align).Returns(() => parentTapeAlign);
             tapeMock.ExpectGet(t => t.CurrentFont).Returns(() => parentTapeFont);
             tapeMock.ExpectGet(t => t.TextBlockFormatter).Returns(() => parentTapeFormatter);

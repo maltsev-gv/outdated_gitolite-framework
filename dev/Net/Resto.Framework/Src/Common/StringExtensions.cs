@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
-    public static class StringExtensions
+    public static class  StringExtensions
     {
         public static bool IsNullOrEmpty(this string str)
         {

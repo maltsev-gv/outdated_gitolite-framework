@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Linq;
 using System.Xml;
 using System.Xml.Linq;
 using Resto.CashServer.Agent.Print.Alignment;

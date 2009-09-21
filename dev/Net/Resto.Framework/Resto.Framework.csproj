@@ -357,6 +357,7 @@
     <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTapeActions.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.VAlign.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.RowSpanConfig.cs" />
     <Compile Include="Src\Common\Print\Tags\TagUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\BarCode.cs" />
@@ -367,6 +368,7 @@
     <Compile Include="Src\Common\Print\Tags\Xml\Center.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Column.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Columns.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\ColSpanAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Cut.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Doc.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\F0.cs" />
