@@ -80,6 +80,7 @@ namespace Resto.Framework.Common
         public static string GetAppHomeFolderPathForSidProfile(
             string sidProfilePath, string appHomeFolderName)
         {
+            if (string.IsNullOrEmpty(sidProfilePath)) return String.Empty;
             string[] dirs = Directory.GetDirectories(sidProfilePath, appHomeFolderName, SearchOption.AllDirectories);
             return dirs.Length == 0 ? String.Empty : dirs[0];
         }
@@ -97,6 +98,7 @@ namespace Resto.Framework.Common
             Dictionary<string, string> result = new Dictionary<string, string>();
             foreach (var sidProfile in sidsWithProfile)
             {
+                LOG.DebugFormat("Try get app folder for {0}:{1}", sidProfile.Key ?? "[NULL]", sidProfile.Value ?? "[NULL]");
                 string appHomeFolder = GetAppHomeFolderPathForSidProfile(sidProfile.Value, appHomeFolderName);
                 if (!String.IsNullOrEmpty(appHomeFolder))
                 {
@@ -146,12 +148,31 @@ namespace Resto.Framework.Common
 
         public static string GetAppHomeFolderForSid(string sid, string homeFolderName)
         {
+            const string DEFAULT_USER_PROFILE = "DefaultUserProfile";
+            const string PROFILES_DIRECTORY = "ProfilesDirectory";
+
+           // ищем профиль среди всех зарегистрированных
+            LOG.Debug("Search profile from in registered users..");
             var allSids = GetAllSidsWithLocalProfile();
             var sidsWithAppHomeFolder = GetAllSidsWithAppHomeFolder(allSids, homeFolderName);
-            return sidsWithAppHomeFolder
+            string result = sidsWithAppHomeFolder
                 .Where(kvp => kvp.Key.ToUpper() == sid.ToUpper())
                 .Select(kvp => kvp.Value)
                 .FirstOrDefault();
+            // ищем профиль у Default User
+            if (!string.IsNullOrEmpty(result)) return result;
+            LOG.Debug("Not found. Search in default user profile");
+            using (RegistryKey profilesKey = Registry.LocalMachine.OpenSubKey(ALL_PROFILES_PATH, false))
+            {
+                if (profilesKey != null)
+                {
+                    string profilesDirectory = (string) profilesKey.GetValue(PROFILES_DIRECTORY, string.Empty);
+                    string defaultUserProfile = (string) profilesKey.GetValue(DEFAULT_USER_PROFILE, string.Empty);
+                    result = Path.Combine(profilesDirectory, defaultUserProfile);
+                    result = GetAppHomeFolderPathForSidProfile(result, homeFolderName);
+                }
+            }
+            return result;
         }
 
         #endregion
