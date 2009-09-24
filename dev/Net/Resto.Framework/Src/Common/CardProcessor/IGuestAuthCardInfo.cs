@@ -3,7 +3,7 @@
     /// <summary>
     /// Информация о гостевой карте, используемой для авторизации
     /// </summary>
-    public interface IGuestAuthCardInfo
+    public interface IGuestAuthCardInfo : ICardInfo
     {
         /// <summary>
         /// Трек карты гостя
