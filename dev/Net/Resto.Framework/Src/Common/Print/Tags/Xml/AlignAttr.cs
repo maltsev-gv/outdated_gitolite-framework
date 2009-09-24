@@ -9,7 +9,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     public class AlignAttr : XAttribute
     {
         public AlignAttr(string value)
-            : base("align", value)
+            : base(TagTable.ALIGN_ATTRIBUTE, value)
         {
         }
     }

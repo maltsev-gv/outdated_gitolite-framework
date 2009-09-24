@@ -9,17 +9,18 @@ namespace Resto.CashServer.Agent.Print.Tags
 {
     public partial class TagTable
     {
+        internal const string ALIGN_ATTRIBUTE = "align";
+        internal const string FONT_ATTRIBUTE = "font";
+        internal const string FORMATTER_ATTRIBUTE = "formatter";
+        internal const string VALIGN_ATTRIBUTE = "valign";
+        internal const string WIDTH_ATTRIBUTE = "width";
+
+        internal const string VALIGN_TOP = "top";
+        internal const string VALIGN_CENTER = "center";
+        internal const string VALIGN_BOTTOM = "bottom";
+
         private class TableColumnTape : Tape
         {
-            private const string ALIGN_ATTRIBUTE = "align";
-            private const string FONT_ATTRIBUTE = "font";
-            private const string FORMATTER_ATTRIBUTE = "formatter";
-            private const string VALIGN_ATTRIBUTE = "valign";
-            private const string WIDTH_ATTRIBUTE = "width";
-
-            private const string VALIGN_TOP = "top";
-            private const string VALIGN_CENTER = "center";
-            private const string VALIGN_BOTTOM = "bottom";
 
             private static readonly TableColumnTapeActions Actions;
 

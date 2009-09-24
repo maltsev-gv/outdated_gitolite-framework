@@ -1,5 +1,4 @@
-﻿
-using System.Xml.Linq;
+﻿using System.Xml.Linq;
 
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
@@ -9,7 +8,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     public class VAlignAttr : XAttribute
     {
         public VAlignAttr(string value)
-            : base("valign", value)
+            : base(TagTable.VALIGN_ATTRIBUTE, value)
         {
         }
     }

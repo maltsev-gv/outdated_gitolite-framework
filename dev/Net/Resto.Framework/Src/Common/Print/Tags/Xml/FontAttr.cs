@@ -8,7 +8,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     public class FontAttr : XAttribute
     {
         public FontAttr(string value)
-            : base("font", value)
+            : base(TagTable.FONT_ATTRIBUTE, value)
         {
         }
     }

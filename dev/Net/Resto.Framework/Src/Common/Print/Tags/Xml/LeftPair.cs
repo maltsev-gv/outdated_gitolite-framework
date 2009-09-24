@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+﻿namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     public class LeftPair : Table
     {

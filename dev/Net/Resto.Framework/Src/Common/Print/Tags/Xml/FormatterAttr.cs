@@ -6,7 +6,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     public class FormatterAttr : XAttribute
     {
         public FormatterAttr(string value)
-            : base("formatter", value)
+            : base(TagTable.FORMATTER_ATTRIBUTE, value)
         {
         }
     }

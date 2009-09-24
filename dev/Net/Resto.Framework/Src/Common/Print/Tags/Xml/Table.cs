@@ -30,10 +30,10 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
             PreProcessFitToContentColumns(collumns, cells);
         }
 
-        internal void PreProcessInnerVerticlaBorder(Columns columns, Cells cells)
+        internal void PreProcessInnerVerticlaBorder(Columns columnsNode, Cells cellsNode)
         {
-            List<Column> columnNodes = columns.Nodes().OfType<Column>().ToList();
-            List<Cell> cellNodes = cells.Nodes().OfType<Cell>().ToList();
+            List<Column> columnNodes = columnsNode.Nodes().OfType<Column>().ToList();
+            List<Cell> cellNodes = cellsNode.Nodes().OfType<Cell>().ToList();
 
             var newColumns = columnNodes.SelectWithSeparator(n => n,
                 (n1, n2) => new Column(new WidthAttr("1")));
@@ -46,10 +46,8 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
                 newCells.AddRange(cellNodes.Skip(i).Take(lineLength).SelectWithSeparator<Cell, Cell>(ExpandCellSpan, CopyEmptyCell));
                 i += lineLength;
             }
-            columns.RemoveNodes();
-            cells.RemoveNodes();
-            columns.Add(newColumns);
-            cells.Add(newCells);
+            columnsNode.ReplaceNodes(newColumns);
+            cellsNode.ReplaceNodes(newCells);
         }
 
         private static int GetLineLength(List<Cell> cells, int startIndex, int columnsCount)
@@ -79,47 +77,45 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
                 : new Cell();
         }
 
-        internal void PreProcessFitToContentColumns(Columns columns, Cells cells)
+        internal void PreProcessFitToContentColumns(Columns columnsNode, Cells cellsNode)
         {
-            int columnIndex = 0;
-            var fitToContentColumns = new Dictionary<int, bool>();
-            foreach (Column column in columns.Nodes())
-            {
-                fitToContentColumns.Add(columnIndex, column is FitToContentColumn);
-                columnIndex++;
-            }
-            int columnsCount = columnIndex;
-            int cellIndex = 0;
-            var fitToContentColumnsWidth = new int[columnsCount];
-            foreach (var cell in cells.Nodes())
-            {
-                int colIndex = cellIndex % columnsCount;
-                if (fitToContentColumns[colIndex])
+            List<Column> columnNodes = columnsNode.Nodes().OfType<Column>().ToList();
+            List<Cell> cellNodes = cellsNode.Nodes().OfType<Cell>().ToList();
+
+            var columnInfos = columnNodes
+                .Select(column => new FitColumnInfo
                 {
-                    var textCell = cell as TextCell;
-                    if (textCell != null && textCell.Value != null)
-                        fitToContentColumnsWidth[colIndex] = Math.Max(
-                            fitToContentColumnsWidth[colIndex],
-                            textCell.Value.Length);
-                }
-                cellIndex++;
-            }
-            columnIndex = 0;
-            foreach (Column column in columns.Nodes())
+                    Node = column as FitToContentColumn,
+                    MaxCellWidth = 0,
+                })
+                .ToList();
+
+            int span = 0;
+            foreach (var cell in cellNodes)
             {
-                var fitCol = column as FitToContentColumn;
-                if (fitCol != null)
-                {
-                    int width = Math.Min(Math.Max(fitToContentColumnsWidth[columnIndex], fitCol.MinWidth),
-                                         fitCol.MaxWidth);
-                    var widthAttr = fitCol.Attributes().SingleOrDefault(attr => attr is WidthAttr) as WidthAttr;
-                    if (widthAttr != null)
-                        widthAttr.Value = width.ToString();
-                    else
-                        fitCol.Add(new WidthAttr(width.ToString()));
-                }
-                columnIndex++;
+                var columnInfo = columnInfos[span];
+                if (columnInfo.Node != null && cell is TextCell && cell.Value != null)
+                    columnInfo.MaxCellWidth = Math.Max(columnInfo.MaxCellWidth, cell.Value.Length);
+                span += GetCellSpan(cell);
+                if (span >= columnNodes.Count)
+                    span = 0;
             }
+
+            foreach (var column in columnInfos.Where(c => c.Node != null))
+            {
+                string widthValue = Math.Min(Math.Max(column.MaxCellWidth, column.Node.MinWidth), column.Node.MaxWidth).ToString();
+                var widthAttr = column.Node.Attribute(TagTable.WIDTH_ATTRIBUTE);
+                if (widthAttr != null)
+                    widthAttr.Value = widthValue;
+                else
+                    column.Node.Add(new WidthAttr(widthValue));
+            }
+        }
+
+        private class FitColumnInfo
+        {
+            public FitToContentColumn Node { get; set; }
+            public int MaxCellWidth { get; set; }
         }
     }
 }

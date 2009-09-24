@@ -10,7 +10,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
             : base(columns)
         {
             Add(new Cell(new Np()));
-            for(int i=1; i<columns; i++)
+            for (int i = 1; i < columns; i++)
                 Add(new Cell());
         }
 
@@ -19,7 +19,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
         {
             FillString = fillString;
             for (int i = 0; i < columns; i++)
-                Add(new Cell(new Line {Symbols = fillString}));
+                Add(new Cell(new Line { Symbols = fillString }));
         }
     }
 }
