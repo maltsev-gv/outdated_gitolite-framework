@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
@@ -21,6 +22,8 @@ namespace Resto.Framework.UI.Common
         public event Closed OnClosed;
         public event Updated OnUpdated;
 
+        private bool inheritChecking = true;
+
         public DropDownTreeControl()
         {
             InitializeComponent();
@@ -31,6 +34,14 @@ namespace Resto.Framework.UI.Common
 
             this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
             this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+        }
+
+        [DefaultValue(true)]
+        [Browsable(true)]
+        public bool InheritChecking
+        {
+            get { return inheritChecking; }
+            set { inheritChecking = value; }
         }
 
         public TreeList TreeList
@@ -169,6 +180,8 @@ namespace Resto.Framework.UI.Common
 
         private void SetCheckedChildNodes(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
         {
+            if (!inheritChecking)
+                return;
             for (int i = 0; i < node.Nodes.Count; i++)
             {
                 //if (!GetTreeNode(node.Nodes[i]).Visible)
@@ -181,6 +194,8 @@ namespace Resto.Framework.UI.Common
 
         private void SetCheckedParentNodes(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
         {
+            if(!inheritChecking)
+                return;
             if (node.ParentNode != null)
             {
                 bool b = false;
