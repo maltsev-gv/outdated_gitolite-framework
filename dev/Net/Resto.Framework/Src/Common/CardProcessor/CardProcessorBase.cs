@@ -4,12 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using log4net;
-using Resto.CashServer.Services.Data;
-using Resto.Framework.Common;
-using Resto.Framework.Common.CardProcessor;
 using Resto.Framework.Plugin;
 
-namespace Resto.Front.Common.Core.CardProcessor
+namespace Resto.Framework.Common.CardProcessor
 {
     public abstract class CardProcessorBase : ICardProcessor
     {
@@ -96,9 +93,9 @@ namespace Resto.Front.Common.Core.CardProcessor
             }
         }
 
-        public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, string type);
-        public abstract void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler<EventArgs<string>> errorHandler, string type);
-        public abstract void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, string type);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type);
+        public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
 
         ///<summary>
         ///

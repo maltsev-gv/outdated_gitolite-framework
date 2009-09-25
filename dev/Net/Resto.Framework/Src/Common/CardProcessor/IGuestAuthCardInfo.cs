@@ -1,4 +1,6 @@
-﻿namespace Resto.CashServer.Services.Data
+﻿using Resto.Framework.Common.CardProcessor;
+
+namespace Resto.CashServer.Services.Data
 {
     /// <summary>
     /// Информация о гостевой карте, используемой для авторизации

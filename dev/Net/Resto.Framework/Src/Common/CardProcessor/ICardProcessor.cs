@@ -1,8 +1,6 @@
 ﻿using System;
-using Resto.Framework.Common;
-using Resto.CashServer.Services.Data;
 
-namespace Resto.Front.Common
+namespace Resto.Framework.Common.CardProcessor
 {
     ///<summary>
     /// Интерфейс, описывающий непосредственный процессор распознавания карты
@@ -29,19 +27,19 @@ namespace Resto.Front.Common
         ///</summary>
         ///<param name="onCardRolledEvent"></param>
         ///<param name="type"></param>
-        void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, string type);
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, string type);
         /// <summary>
         /// Подписываемся на событие прокатки карты
         /// </summary>
         /// <param name="onCardRolledEvent"></param>
         /// <param name="errorHandler"></param>
         /// <param name="type"></param>
-        void AddCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent, EventHandler<EventArgs<string>> errorHandler, string type);
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type);
         ///<summary>
         /// Отписываемся от события прокатки карты
         ///</summary>
         ///<param name="onCardRolledEvent"></param>
-        void RemoveCardRolledHandler(EventHandler<EventArgs<ICardInfo>> onCardRolledEvent);
+        void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
         ///<summary>
         /// Подключает все доступные на данный момент процессоры
         ///</summary>
