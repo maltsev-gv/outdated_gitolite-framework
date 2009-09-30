@@ -249,7 +249,7 @@
         {
             lock (syncRoot)
             {
-                return clone = new CloneSafeSynchronizedDictionary<TKey, TValue> {
+                return new CloneSafeSynchronizedDictionary<TKey, TValue> {
                     dictionary = new Dictionary<TKey, TValue>(dictionary)
                 };
             }
