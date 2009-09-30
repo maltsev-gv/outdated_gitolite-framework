@@ -240,11 +240,18 @@
         #region ICloneable Members
         public object Clone()
         {
+            return CloneTyped();
+        }
+        #endregion
+
+        #region IClonebleDictionary<TKey,TValue> Members
+        public IClonebleDictionary<TKey, TValue> CloneTyped()
+        {
             lock (syncRoot)
             {
-                var clone = new CloneSafeSynchronizedDictionary<TKey, TValue>();
-                clone.dictionary = new Dictionary<TKey, TValue>(dictionary);
-                return clone;
+                return clone = new CloneSafeSynchronizedDictionary<TKey, TValue> {
+                    dictionary = new Dictionary<TKey, TValue>(dictionary)
+                };
             }
         }
         #endregion

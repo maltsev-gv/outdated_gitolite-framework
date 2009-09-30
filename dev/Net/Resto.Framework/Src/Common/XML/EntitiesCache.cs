@@ -7,10 +7,15 @@ namespace Resto.Framework.Xml
     public abstract class EntitiesCache
     {
         private readonly Dictionary<Guid, Entity> childEntities = new Dictionary<Guid, Entity>();
-
+        
         public abstract PersistedEntity CreatePersistedEntity(Guid id, Type type);
 
         public abstract PersistedEntity GetPersistedEntity(Guid id, Type type);
+
+        public T TryGetPersistedEntity<T>(Guid id) where T : PersistedEntity
+        {
+            return id != Guid.Empty ? (T)GetPersistedEntity(id, typeof(T)) : null;
+        }
 
         public abstract void OnDeserialized(PersistedEntity entity);
 
