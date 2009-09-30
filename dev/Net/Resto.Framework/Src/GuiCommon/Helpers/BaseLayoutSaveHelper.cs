@@ -18,10 +18,7 @@ namespace Resto.Framework.UI.Common
         /// Гарантирует создание уникального имени layout файла,
         /// используется в тех случаях, когда несколько контролов имеют Parent-а с одним и тем же именем.
         /// </summary>
-        string UniqueLayoutName
-        {
-            get; set;
-        }
+        string UniqueLayoutName { get; set; }
     }
 
     public abstract class BaseLayoutSaveHelper
@@ -30,7 +27,7 @@ namespace Resto.Framework.UI.Common
         protected GridControl gridControl;
         protected abstract string SaveDir { get; }
         protected string savePath;
-        protected bool ignoreEvent = false;
+        protected bool ignoreEvent;
 
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
         protected static ILog LOG
@@ -66,7 +63,7 @@ namespace Resto.Framework.UI.Common
         }
 
         protected virtual void CheckSavedLayouts()
-        {            
+        {
         }
 
         private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
@@ -138,12 +135,12 @@ namespace Resto.Framework.UI.Common
         {
             SaveLayout();
         }
-        
+
         private void ChangeStateHandler(object sender, EventArgs e)
         {
             SaveLayout();
         }
-       
+
     }
 
     public class ColumnInfo
@@ -156,6 +153,7 @@ namespace Resto.Framework.UI.Common
         private ColumnSortOrder sortingOrder = ColumnSortOrder.None;
         private int sortingIndex = -1;
         private int groupingIndex = -1;
+        private string caption;
 
         public ColumnInfo()
         {
@@ -172,6 +170,13 @@ namespace Resto.Framework.UI.Common
             this.sortingOrder = sortingOrder;
             this.sortingIndex = sortingIndex;
             this.groupingIndex = groupingIndex;
+        }
+
+        public ColumnInfo(int width, ColumnSortMode sortMode, bool visible, string name, int visibleIndex,
+                  ColumnSortOrder sortingOrder, int sortingIndex, int groupingIndex, string caption)
+            : this(width, sortMode, visible, name, visibleIndex, sortingOrder, sortingIndex, groupingIndex)
+        {
+            this.caption = caption;
         }
 
         public int Width
@@ -220,6 +225,12 @@ namespace Resto.Framework.UI.Common
         {
             get { return groupingIndex; }
             set { groupingIndex = value; }
+        }
+
+        public string Caption
+        {
+            get { return caption; }
+            set { caption = value; }
         }
     }
 

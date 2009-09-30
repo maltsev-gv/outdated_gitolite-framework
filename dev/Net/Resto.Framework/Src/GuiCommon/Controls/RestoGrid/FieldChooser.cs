@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using System.Linq;
 
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
@@ -11,7 +10,7 @@ using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
-using Resto.Framework.UI.Common;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -30,8 +29,8 @@ namespace Resto.Framework.UI.Common
         private readonly ToolStripItem defaultsMenuItem;
         private readonly ToolStripItem bestFitMenuItem;
         private BaseLayoutSaveHelper lsh;
-
-
+        private readonly ToolStripItem renameColumnItem;
+        private GridColumn lastMouseDownColumn;
         #endregion
 
         #region Constructors
@@ -102,25 +101,28 @@ namespace Resto.Framework.UI.Common
             defaultsMenuItem.Click += defaultsMenuItem_Click;
             bestFitMenuItem = new ToolStripMenuItem("ќптимальна€ ширина", null);
             bestFitMenuItem.Click += bestFitMenuItem_Click;
-            
+
             columns = new List<GridColumn>();
             if (!visibleOnly)
             {
                 columns.AddRange(savedData.Keys);
             }
             else
-            {                                        
+            {
                 foreach (GridColumn key in savedData.Keys)
                 {
                     /// добавл€ютс€ видимые колонки
                     if (key.Visible)
                     {
                         columns.Add(key);
-                    }                        
+                    }
                 }
             }
-            
-            grid.MouseDown += grid_MouseDown;            
+
+            grid.MouseDown += grid_MouseDown;
+
+            renameColumnItem = new ToolStripMenuItem("ѕереименовать...", null);
+            renameColumnItem.Click += RenameColumnItemClick;
         }
 
         public void UpdateColumns(List<GridColumn> newColumns)
@@ -159,7 +161,7 @@ namespace Resto.Framework.UI.Common
                 {
                     band.Visible = true;
                 }
-            }            
+            }
         }
 
         public bool IgnoreEvent
@@ -177,6 +179,10 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
+        #region Properties
+        public bool AllowColumnRename { get; set; }
+        #endregion
+
         void grid_MouseDown(object sender, MouseEventArgs e)
         {
             GridHitInfo hitInfo = ((GridView)savedGrid.MainView).CalcHitInfo(e.Location);
@@ -187,7 +193,7 @@ namespace Resto.Framework.UI.Common
                 /// провер€етс€ случай BandedGridView
                 if (hitInfo is BandedGridHitInfo)
                 {
-                    BandedGridHitInfo bandHitInfo = (BandedGridHitInfo) hitInfo;                    
+                    BandedGridHitInfo bandHitInfo = (BandedGridHitInfo)hitInfo;
                     if (bandHitInfo.InColumnPanel || bandHitInfo.InBandPanel)
                     {
                         show = true;
@@ -199,8 +205,9 @@ namespace Resto.Framework.UI.Common
                     show = true;
                 }
 
-                if(show)
+                if (show)
                 {
+                    lastMouseDownColumn = hitInfo.Column;
                     ShowDialog(e.X, e.Y, (GridView)savedGrid.MainView);
                 }
             }
@@ -219,14 +226,14 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void ShowDialog(int x, int y, GridView view)
         {
-            cMenu.Items.Clear();            
+            cMenu.Items.Clear();
 
-            if(bands != null && bands.Count > 0)
+            if (bands != null && bands.Count > 0)
             {
                 /// строитс€ меню в случае наличи€ band-ов
-                foreach(GridBand band in bands)
-                {                    
-                    ToolStripLabel item = new ToolStripLabel(band.Caption);    
+                foreach (GridBand band in bands)
+                {
+                    ToolStripLabel item = new ToolStripLabel(band.Caption);
                     Font f = new Font(item.Font, FontStyle.Bold);
                     item.Font = f;
                     cMenu.Items.Add(item);
@@ -249,10 +256,15 @@ namespace Resto.Framework.UI.Common
                     AddToolItemByColumn(view, column);
                 }
             }
-            ToolStripSeparator toolStripSeparator1 = new ToolStripSeparator();           
+            ToolStripSeparator toolStripSeparator1 = new ToolStripSeparator();
             cMenu.Items.Add(toolStripSeparator1);
             cMenu.Items.Add(defaultsMenuItem);
             cMenu.Items.Add(bestFitMenuItem);
+            if (AllowColumnRename)
+            {
+                cMenu.Items.Add(new ToolStripSeparator());
+                cMenu.Items.Add(renameColumnItem);
+            }
             ToolStripSeparator toolStripSeparator2 = new ToolStripSeparator();
             cMenu.Items.Add(toolStripSeparator2);
             cMenu.Items.Add(closeMenuItem);
@@ -296,7 +308,7 @@ namespace Resto.Framework.UI.Common
                 column.Visible = true;
                 if (item.Tag != null)
                 {
-                    column.VisibleIndex = ((GridColumn) item.Tag).VisibleIndex;
+                    column.VisibleIndex = ((GridColumn)item.Tag).VisibleIndex;
                 }
             }
 
@@ -336,6 +348,18 @@ namespace Resto.Framework.UI.Common
 
             if (ColumnCountChanged != null)
                 ColumnCountChanged(sender, e);
+        }
+
+        private void RenameColumnItemClick(object sender, EventArgs e)
+        {
+            if (lastMouseDownColumn == null)
+                return;
+
+            using (StringEditDialog dialog = new StringEditDialog("ѕереименовать...", "¬ведите новое им€ колонки:", lastMouseDownColumn.Caption))
+            {
+                if (dialog.ShowDialog(MainFormInstance.MainForm) == DialogResult.OK)
+                    lastMouseDownColumn.Caption = dialog.UserString;
+            }
         }
 
         #endregion
