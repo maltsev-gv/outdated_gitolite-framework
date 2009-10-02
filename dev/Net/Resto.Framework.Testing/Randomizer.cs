@@ -102,13 +102,24 @@ namespace Resto.Framework.Testing
             return WriteLog("Random Latin1 string: ", RandomStringBuilder.ToString());
         }
 
+        public static string GetRandomStringNumber(int length)
+        {
+            RandomStringBuilder.Length = 0;
+
+            for (var i = 0; i < length; i++)
+            {
+                RandomStringBuilder.Append(GetRandomCharInternal('0', '9'));
+            }
+            return WriteLog("Random Latin1 alphanumeric string: ", RandomStringBuilder.ToString());
+        }
+
         public static string GetRandomStringLatin1AlphaNum(int length)
         {
             // ReSharper disable CharImplicitlyConvertedToNumeric
             var MIN_MAX_VALUES = new[] {
                 new int[] {'A', 'Z' },
                 new int[] {'a', 'z' },
-                new int[] {'0', '9' },
+                new int[] {'0', '9' }
             };
             // ReSharper restore CharImplicitlyConvertedToNumeric
 
