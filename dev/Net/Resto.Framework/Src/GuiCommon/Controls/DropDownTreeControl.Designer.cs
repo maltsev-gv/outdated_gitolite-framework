@@ -35,8 +35,8 @@ namespace Resto.Framework.UI.Common
             this.treeList = new DevExpress.XtraTreeList.TreeList();
             this.listColumn = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.imageCheckMarks = new System.Windows.Forms.ImageList(this.components);
-            this.popupContainerEdit = new DevExpress.XtraEditors.PopupContainerEdit();
-            this.popupContainerControl = new DevExpress.XtraEditors.PopupContainerControl();
+            this.popupContainerEdit = new PopupContainerEdit();
+            this.popupContainerControl = new PopupContainerControl();
             ((System.ComponentModel.ISupportInitialize)(this.treeList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.popupContainerEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.popupContainerControl)).BeginInit();
@@ -87,20 +87,19 @@ namespace Resto.Framework.UI.Common
             // popupContainerEdit
             // 
             this.popupContainerEdit.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.popupContainerEdit.EditValue = "";
             this.popupContainerEdit.Location = new System.Drawing.Point(0, 0);
             this.popupContainerEdit.Margin = new System.Windows.Forms.Padding(0);
             this.popupContainerEdit.Name = "popupContainerEdit";
             this.popupContainerEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.popupContainerEdit.Properties.PopupControl = this.popupContainerControl;
+            this.popupContainerEdit.Properties.UsePopupControlMinSize = true;
             this.popupContainerEdit.Size = new System.Drawing.Size(290, 20);
             this.popupContainerEdit.TabIndex = 1;
             // 
             // popupContainerControl
             // 
-            this.popupContainerControl.AutoSize = true;
-            this.popupContainerControl.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowOnly;
+            this.popupContainerControl.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.popupContainerControl.Controls.Add(this.treeList);
             this.popupContainerControl.Location = new System.Drawing.Point(216, 86);
             this.popupContainerControl.Name = "popupContainerControl";
@@ -111,6 +110,7 @@ namespace Resto.Framework.UI.Common
             // 
             this.Appearance.BackColor = System.Drawing.Color.White;
             this.Appearance.Options.UseBackColor = true;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.Controls.Add(this.popupContainerEdit);
             this.Name = "DropDownTreeControl";
             this.Size = new System.Drawing.Size(290, 22);
@@ -128,7 +128,7 @@ namespace Resto.Framework.UI.Common
         private System.Windows.Forms.ImageList imageCheckMarks;
         private DevExpress.XtraTreeList.Columns.TreeListColumn listColumn;
 
-        private DevExpress.XtraEditors.PopupContainerEdit popupContainerEdit;
-        private DevExpress.XtraEditors.PopupContainerControl popupContainerControl;
+        private PopupContainerEdit popupContainerEdit;
+        private PopupContainerControl popupContainerControl;
     }
 }

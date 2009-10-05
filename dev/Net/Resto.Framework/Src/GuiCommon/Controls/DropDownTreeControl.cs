@@ -1,10 +1,12 @@
 using System;
 using System.ComponentModel;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraTreeList;
+using DevExpress.XtraTreeList.Nodes;
 
 namespace Resto.Framework.UI.Common
 {
@@ -72,6 +74,26 @@ namespace Resto.Framework.UI.Common
 
         #region TreeList
 
+        // TODO нужно что-то сделать с этим багом
+        public void InitFirst()
+        {
+            //Без этого шаманизма дерево нормально не инициализируется 
+            //см. http://www.devexpress.com/Support/Center/p/Q107848.aspx?searchtext=TreeList+DataSource+popup&tid=4b2d6f97-c4ae-48fc-87f6-8c5da6541e40&pid=-1
+            Size s1 = popupContainerEdit.Size;
+            this.popupContainerEdit.Properties.PopupControl = this.popupContainerControl;
+            Size s2 = popupContainerControl.Size;
+            popupContainerEdit.Size = new Size(0, 0);
+            popupContainerControl.Size = new Size(0, 0);
+            this.popupContainerEdit.Popup -= new System.EventHandler(this.popupContainerEditGroup_Popup);
+            this.popupContainerEdit.Closed -= new ClosedEventHandler(popupContainerEditGroup_Closed);
+            popupContainerEdit.ShowPopup();
+            popupContainerEdit.CancelPopup();
+            this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
+            this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+            popupContainerControl.Size = s2;
+            popupContainerEdit.Size = s1;
+        }
+
         public void UpdateTreeList(bool bFirstUpdate)
         {
             if(!bFirstUpdate)
@@ -89,7 +111,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void UpdateNode(DevExpress.XtraTreeList.Nodes.TreeListNode node, bool bFirstUpdate)
+        private void UpdateNode(TreeListNode node, bool bFirstUpdate)
         {
             TreeNode treeNode = node.Tag as TreeNode;
             if (!bFirstUpdate || treeNode == null)
@@ -138,7 +160,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private TreeNode GetTreeNode(DevExpress.XtraTreeList.Nodes.TreeListNode node)
+        private TreeNode GetTreeNode(TreeListNode node)
         {
             TreeNode treeNode = node.Tag as TreeNode; 
             if(treeNode != null)
@@ -149,17 +171,53 @@ namespace Resto.Framework.UI.Common
             return treeNode;
         }
 
-        private CheckState GetCheckState(DevExpress.XtraTreeList.Nodes.TreeListNode node)
+        private CheckState GetCheckState(TreeListNode node)
         {
             return GetTreeNode(node).InMenu;
         }
 
-        private void SetCheckState(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState state)
+        private void SetCheckState(TreeListNode node, CheckState state)
         {
             GetTreeNode(node).InMenu = state;
         }
 
-        public void SetCheckedNode(DevExpress.XtraTreeList.Nodes.TreeListNode node)
+        public void GetCheckedNodes(TreeListNode node, ref List<TreeNode> checkedNodes)
+        {
+            var treeNode = GetTreeNode(node);
+            
+            if (!treeNode.Visible)
+                return;
+
+            if (treeNode.IsGroupNode())
+            {
+                if (treeNode.InMenu == CheckState.Checked)
+                {
+                    checkedNodes.Add(treeNode);
+                    return;
+                }
+                else if (treeNode.InMenu == CheckState.Unchecked)
+                {
+                    return;
+                }
+                else
+                {
+                    foreach (TreeListNode n in node.Nodes)
+                    {
+                        GetCheckedNodes(n, ref checkedNodes);
+                    }
+                }
+            }
+            else
+            {
+                if (treeNode.InMenu == CheckState.Checked)
+                {
+                    checkedNodes.Add(treeNode);
+                    return;
+                }
+            }
+        }
+
+        public void SetCheckedNode(TreeListNode node)
         {
             CheckState check = GetCheckState(node);
             if (check == CheckState.Indeterminate || check == CheckState.Unchecked)
@@ -169,7 +227,7 @@ namespace Resto.Framework.UI.Common
             SetCheckedNode(node, check);
         }
 
-        public void SetCheckedNode(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
+        public void SetCheckedNode(TreeListNode node, CheckState check)
         {
             treeList.BeginUpdate();
             SetCheckState(node, check);
@@ -178,7 +236,7 @@ namespace Resto.Framework.UI.Common
             treeList.EndUpdate();
         }
 
-        private void SetCheckedChildNodes(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
+        private void SetCheckedChildNodes(TreeListNode node, CheckState check)
         {
             if (!inheritChecking)
                 return;
