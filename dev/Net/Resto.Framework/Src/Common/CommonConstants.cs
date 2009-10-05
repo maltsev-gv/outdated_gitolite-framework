@@ -97,6 +97,11 @@ namespace Resto.Framework.Common
         public const int ReservesRequiredForBatchUpdate = 4;
 
         /// <summary>
+        /// Количество доставок, после которого эффективнее обновлять доставки пачкой
+        /// </summary>
+        public const int DeliveriesRequiredForBatchUpdate = 4;
+
+        /// <summary>
         /// Точность до которой нужно округлить стартовое время банкета, 
         /// в случае если дефолтное время начала банкета прошло
         /// </summary>

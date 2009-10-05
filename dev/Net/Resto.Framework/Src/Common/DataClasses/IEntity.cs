@@ -2,8 +2,7 @@
 
 namespace Resto.Framework.Data
 {
-    public interface IEntity
+    public interface IEntity : IWithId<Guid>
     {
-        Guid Id { get; }
     }
 }
