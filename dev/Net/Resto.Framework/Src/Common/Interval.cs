@@ -46,7 +46,7 @@ namespace Resto.Framework.Common
 
         public bool Includes(T start, T end)
         {
-            return Compare(Start, start) > 0 && Compare(End, end) < 0;
+            return Compare(Start, start) <= 0 && Compare(end, End) < 0;
         }
 
         public bool Includes(T point)
