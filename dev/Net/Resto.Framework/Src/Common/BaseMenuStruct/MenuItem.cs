@@ -60,5 +60,31 @@ namespace Resto.Framework.UI.Common
             Tag = action;
             ShowMode = ItemShowMode.SHOW_IF_ONE;
         }
+
+        //ItemShowMode не является необходимым параметром для корректрого конструирования
+        //поскольку у потомков MenuItem и так очень много разнообразных конструкторов
+        //а ItemShowMode по сути нигде не задается отличным от зн-ия по умолчанию, то нужно удалить такие конструкторы
+
+        /// <summary>
+        /// Создать элемент меню для навигационной панели, заголовок определяется вкладкой
+        /// </summary>
+        /// <param name="tabPage">Вкладка, отображаемая при нажатии</param>
+        /// <param name="showMode">Режим проверки разрешений</param>
+        protected MenuItem(BaseTabPage tabPage, ItemShowMode showMode):this(tabPage)
+        {
+            ShowMode = showMode;
+        }
+
+        /// <summary>
+        /// Создать элемент меню для навигационной панели
+        /// </summary>
+        /// <param name="itemName">Заголовок</param>
+        /// <param name="action">Действие при нажатии</param>
+        /// <param name="showMode">Режим проверки разрешений</param>
+        protected MenuItem(string itemName, Delegate action, ItemShowMode showMode):this(itemName,action)
+        {
+            ShowMode = showMode;
+        }
+
     }
 }
