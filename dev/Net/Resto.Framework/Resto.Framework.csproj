@@ -236,6 +236,7 @@
     <Compile Include="Src\Common\BackgroundWorkerWrapper.cs" />
     <Compile Include="Src\Common\EntityManager\BaseEntityManager.cs" />
     <Compile Include="Src\Common\CommonReferences.cs" />
+    <Compile Include="Src\Common\Helpers\BooleanHelper.cs" />
     <Compile Include="Src\Common\Helpers\CollectionHelper.cs" />
     <Compile Include="Src\Common\Helpers\Crc32Helper.cs" />
     <Compile Include="Src\Common\Crypto\CryproContainerInfo.cs" />
