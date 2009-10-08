@@ -144,7 +144,7 @@ namespace JetBrains.Annotations
     /// When applied to target attribute, specifies a requirement for any type which is marked with 
     /// target attribute to implement or inherit specific type or types
     /// </summary>
-    /// <remarks>
+    /// <example>
     /// <code>
     /// [BaseTypeRequired(typeof(IComponent)] // Specify requirement
     /// public class ComponentAttribute : Attribute 
@@ -153,8 +153,10 @@ namespace JetBrains.Annotations
     /// [Component] // ComponentAttribute requires implementing IComponent interface
     /// public class MyComponent : IComponent
     /// {}
-    /// </code></remarks>
+    /// </code>
+    /// </example>
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
+    [BaseTypeRequired(typeof(Attribute))]
     public sealed class BaseTypeRequiredAttribute : Attribute
     {
         private readonly Type[] myBaseTypes;
@@ -175,5 +177,85 @@ namespace JetBrains.Annotations
         {
             get { return myBaseTypes; }
         }
+    }
+
+    /// <summary>
+    /// Indicates that the marked symbol is used implicitly (e.g. via reflection, in external library),
+    /// so this symbol will not be marked as unused (as well as by other usage inspections)
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = false)]
+    public class UsedImplicitlyAttribute : Attribute
+    {
+        /// <summary>
+        /// Gets value indicating what is meant to be used
+        /// </summary>
+        [UsedImplicitly]
+        public ImplicitUseFlags Flags { get; private set; }
+
+        /// <summary>
+        /// Initializes new instance of UsedImplicitlyAttribute
+        /// </summary>
+        public UsedImplicitlyAttribute()
+            : this(ImplicitUseFlags.Default)
+        {
+        }
+
+        /// <summary>
+        /// Initializes new instance of UsedImplicitlyAttribute with specified flags
+        /// </summary>
+        /// <param name="flags">Value of type <see cref="ImplicitUseFlags"/> indicating usage kind</param>
+        public UsedImplicitlyAttribute(ImplicitUseFlags flags)
+        {
+            Flags = flags;
+        }
+    }
+
+    /// <summary>
+    /// Should be used on attributes and causes ReSharper to not mark symbols marked with such attributes as unused (as well as by other usage inspections)
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
+    public class MeansImplicitUseAttribute : Attribute
+    {
+        /// <summary>
+        /// Gets value indicating what is meant to be used
+        /// </summary>
+        [UsedImplicitly]
+        public ImplicitUseFlags Flags { get; private set; }
+
+        /// <summary>
+        /// Initializes new instance of MeansImplicitUseAttribute
+        /// </summary>
+        [UsedImplicitly]
+        public MeansImplicitUseAttribute()
+            : this(ImplicitUseFlags.Default)
+        {
+        }
+
+        /// <summary>
+        /// Initializes new instance of MeansImplicitUseAttribute with specified flags
+        /// </summary>
+        /// <param name="flags">Value of type <see cref="ImplicitUseFlags"/> indicating usage kind</param>
+        [UsedImplicitly]
+        public MeansImplicitUseAttribute(ImplicitUseFlags flags)
+        {
+            Flags = flags;
+        }
+    }
+
+    /// <summary>
+    /// Specify what is considered used implicitly when marked with <see cref="MeansImplicitUseAttribute"/> or <see cref="UsedImplicitlyAttribute"/>
+    /// </summary>
+    [Flags]
+    public enum ImplicitUseFlags
+    {
+        /// <summary>
+        /// Only entity marked with attribute considered used
+        /// </summary>
+        Default = 0,
+
+        /// <summary>
+        /// Entity marked with attribute and all its members considered used
+        /// </summary>
+        IncludeMembers = 1
     }
 }
