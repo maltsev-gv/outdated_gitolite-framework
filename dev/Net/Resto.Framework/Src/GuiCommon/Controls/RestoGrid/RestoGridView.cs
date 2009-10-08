@@ -7,10 +7,12 @@ using DevExpress.XtraGrid.Views.Grid;
 using System.Linq;
 
 namespace Resto.Framework.UI.Common
-{
+{    
     [DesignTimeVisible(false), ToolboxItem(false)]
     public class RestoGridView : GridView
     {
+        public static string GROUP_PANEL_TEXT_DEFAULT = "Перетащите сюда заголовки столбцов, по которым необходимо сгруппировать данные";
+
         private readonly GridStateSaver stateSaver = new GridStateSaver();
         private bool allowCopy = false;
         private bool allowPaste = false;
