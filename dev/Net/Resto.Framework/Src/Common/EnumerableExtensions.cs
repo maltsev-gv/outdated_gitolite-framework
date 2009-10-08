@@ -539,5 +539,29 @@ namespace Resto.Framework.Common
                 prevSub = sub;
             }
         }
+
+        public static decimal AverageOrDefault([NotNull] this IEnumerable<decimal> source)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+
+            var sum = 0m;
+            var count = 0L;
+            foreach (var item in source)
+            {
+                sum += item;
+                count += 1L;
+            }
+            if (count <= 0L)
+            {
+                return decimal.Zero;
+            }
+            return (sum / count);
+        }
+
+        public static decimal AverageOrDefault<TSource>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, decimal> selector)
+        {
+            return source.Select(selector).AverageOrDefault();
+        }
     }
 }

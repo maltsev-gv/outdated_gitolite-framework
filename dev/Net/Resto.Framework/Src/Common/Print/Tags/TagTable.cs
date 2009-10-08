@@ -70,6 +70,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                 resultColumn.Fonts.Font1.Width = sourceColumns.Sum(c => c.Fonts.Font1.Width);
                 resultColumn.Fonts.Font2.Width = sourceColumns.Sum(c => c.Fonts.Font2.Width);
                 resultColumn.Width = sourceColumns.Sum(c => c.Width);
+                resultColumn.SetAlign(sourceColumns.First().Align);
                 config.Add(resultColumn);
             }
             return config;
