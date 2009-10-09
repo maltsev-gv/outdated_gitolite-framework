@@ -37,18 +37,30 @@ namespace Resto.Front.Common.Core
             MainDispatcher.VerifyAccess();
         }
 
-        #region ExecuteInGuiDispatcher
+        #region ExecuteInUiDispatcherAsync
 
-        public static TResult ExecuteInMainDispatcher<TResult>(this Func<TResult> func)
+        public static void ExecuteInMainDispatcherAsync(this Action action)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-            {
-                var result = default(TResult);
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => result = func()));
-                return result;
-            }
-            return func();
+            MainDispatcher.BeginInvoke(DispatcherPriority.Send, action);
         }
+        
+        public static void ExecuteInMainDispatcherAsync<T1>(this Action<T1> action, T1 arg1)
+        {
+            MainDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1);
+        }
+
+        public static void ExecuteInMainDispatcherAsync<TResult>(this Func<TResult> func, Action<TResult> callback)
+        {
+            using (MainDispatcher.DisableProcessing())
+            {
+                var operation = MainDispatcher.BeginInvoke(DispatcherPriority.Send, func);
+                operation.Completed += (o, e) => callback((TResult)operation.Result);
+            }
+        }
+
+        #endregion
+
+        #region ExecuteInUiDispatcher
 
         public static void ExecuteInMainDispatcher(this Action action)
         {
@@ -58,7 +70,7 @@ namespace Resto.Front.Common.Core
         public static void ExecuteInMainDispatcher(this Action action, DispatcherPriority priority)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(priority, new Action(action));
+                MainDispatcher.Invoke(priority, action);
             else
                 action();
         }
@@ -66,7 +78,7 @@ namespace Resto.Front.Common.Core
         public static void ExecuteInMainDispatcher<T1>(this Action<T1> action, T1 arg1)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => action(arg1)));
+                MainDispatcher.Invoke(DispatcherPriority.Send, action, arg1);
             else
                 action(arg1);
         }
@@ -74,7 +86,7 @@ namespace Resto.Front.Common.Core
         public static void ExecuteInMainDispatcher<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => action(arg1, arg2)));
+                MainDispatcher.Invoke(DispatcherPriority.Send, action, arg1, arg2);
             else
                 action(arg1, arg2);
         }
@@ -82,18 +94,23 @@ namespace Resto.Front.Common.Core
         public static void ExecuteInMainDispatcher<T1, T2, T3>(this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => action(arg1, arg2, arg3)));
+                MainDispatcher.Invoke(DispatcherPriority.Send, action, arg1, arg2, arg3);
             else
                 action(arg1, arg2, arg3);
+        }
+
+        public static TResult ExecuteInMainDispatcher<TResult>(this Func<TResult> func)
+        {
+            if (MainDispatcher != Dispatcher.CurrentDispatcher)
+                return (TResult) MainDispatcher.Invoke(DispatcherPriority.Send, func);
+            return func();
         }
 
         public static TResult ExecuteInMainDispatcher<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
             {
-                var result = default(TResult);
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => result = func(arg1)));
-                return result;
+                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1);
             }
             return func(arg1);
         }
@@ -102,9 +119,7 @@ namespace Resto.Front.Common.Core
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
             {
-                var result = default(TResult);
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => result = func(arg1, arg2)));
-                return result;
+                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1, arg2);
             }
             return func(arg1, arg2);
         }
@@ -112,22 +127,14 @@ namespace Resto.Front.Common.Core
         public static TResult ExecuteInMainDispatcher<T1, T2, T3, TResult>(this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-            {
-                var result = default(TResult);
-                MainDispatcher.Invoke(DispatcherPriority.Send, new Action(() => result = func(arg1, arg2, arg3)));
-                return result;
-            }
+                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1, arg2, arg3);
             return func(arg1, arg2, arg3);
         }
 
         public static TResult ExecuteInMainDispatcher<T1, T2, T3, T4, TResult>(this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-            {
-                var result = default(TResult);
-                MainDispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => result = func(arg1, arg2, arg3, arg4)));
-                return result;
-            }
+                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1, arg2, arg3, arg4);
             return func(arg1, arg2, arg3, arg4);
         }
 
