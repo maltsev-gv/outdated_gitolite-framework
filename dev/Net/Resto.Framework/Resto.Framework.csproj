@@ -408,10 +408,13 @@
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\Search\Searcher.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
+    <Compile Include="Src\Common\Search\SearcherPropertyInfo.cs" />
+    <Compile Include="Src\Common\Search\SearcherMatch.cs" />
     <Compile Include="Src\Common\Search\SearcherNeedle.cs" />
     <Compile Include="Src\Common\Search\SearcherMode.cs" />
     <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
     <Compile Include="Src\Common\Search\SearcherUtils.cs" />
+    <Compile Include="Src\Common\Search\SearcherMatchItem.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
@@ -766,6 +769,8 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Src\Common\Print\Doc.xsd" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />

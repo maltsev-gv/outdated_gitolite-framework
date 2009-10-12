@@ -14,7 +14,7 @@ namespace Resto.UnitTests.Framework.Common.Search
         {
             var obj = new Obj();
             var alg = new SearcherAlgorithm<Obj>();
-            alg.Match(obj, new SearcherNeedle<Obj>(alg, "s"));
+            alg.Check(obj, new SearcherNeedle<Obj>(alg, "s"));
         }
 
         private class Obj { }

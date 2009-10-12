@@ -47,6 +47,11 @@ namespace Resto.Framework.Common
             obj = (TObj)paramProp.GetValue(param);
         }
 
+        public static Expression CloneAndReplaceParam(this LambdaExpression expr, Expression paramWith)
+        {
+            return expr.Body.CloneAndReplaceParam(expr.Parameters.Single(), paramWith);
+        }
+
         // ReSharper disable RedundantCast
         public static Expression CloneAndReplaceParam(this Expression expr,
             ParameterExpression paramWhat, Expression paramWith)

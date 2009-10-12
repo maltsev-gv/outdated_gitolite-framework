@@ -11,6 +11,11 @@ namespace Resto.Framework.Common
     public static class EnumerableExtensions
     {
         /// <summary>
+        /// Индекс ненайденного значения.
+        /// </summary>
+        public const int NotFound = -1;
+
+        /// <summary>
         /// Возвращает последовательность, образованную добавлением <paramref name="item"/> в
         /// конец последовательности <paramref name="sequence"/>.
         /// </summary>
@@ -88,10 +93,8 @@ namespace Resto.Framework.Common
             if (index < 0)
                 throw new ArgumentOutOfRangeException("index", index, "Index cannot be less than zero.");
 
-
-            var counter = 0;
-            var inserted = false;
-
+            int counter = 0;
+            bool inserted = false;
             foreach (var t in sequence)
             {
                 if (!inserted)
@@ -106,10 +109,8 @@ namespace Resto.Framework.Common
                         counter++;
                     }
                 }
-
                 yield return t;
             }
-
             if (!inserted)
                 yield return item;
         }
@@ -158,7 +159,6 @@ namespace Resto.Framework.Common
             if (selector == null)
                 throw new ArgumentNullException("selector");
 
-
             using (var leftEn = left.GetEnumerator())
             using (var rightEn = right.GetEnumerator())
                 while (leftEn.MoveNext() && rightEn.MoveNext())
@@ -190,7 +190,6 @@ namespace Resto.Framework.Common
             if (count < 0)
                 throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
 
-
             int counter = 0;
             using (var enumerable = sequence.GetEnumerator())
             {
@@ -200,7 +199,6 @@ namespace Resto.Framework.Common
                         return true;
                 }
             }
-
             return false;
         }
 
@@ -262,7 +260,6 @@ namespace Resto.Framework.Common
             if (count < 0)
                 throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
 
-
             int counter = 0;
             using (var enumerable = sequence.GetEnumerator())
             {
@@ -272,7 +269,6 @@ namespace Resto.Framework.Common
                         return false;
                 }
             }
-
             return true;
         }
 
@@ -317,7 +313,7 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, по которой производится поиск.</param>
         /// <param name="element">Искомый элемент.</param>
-        /// <returns>Положение элемента в последовательности, если он найден; -1 в противном случае.</returns>
+        /// <returns>Положение элемента в последовательности, если он найден; <see cref="NotFound"/> (-1) в противном случае.</returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
@@ -333,7 +329,7 @@ namespace Resto.Framework.Common
                     return index;
                 index++;
             }
-            return -1;
+            return NotFound;
         }
 
         /// <summary>
@@ -343,7 +339,7 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, по которой производится поиск.</param>
         /// <param name="predicate">Предикат, определяющий искомый элемент.</param>
-        /// <returns>Положение элемента в последовательности, если он найден; -1 в противном случае.</returns>
+        /// <returns>Положение элемента в последовательности, если он найден; <see cref="NotFound"/> (-1) в противном случае.</returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
@@ -364,7 +360,7 @@ namespace Resto.Framework.Common
                     return index;
                 index++;
             }
-            return -1;
+            return NotFound;
         }
 
         /// <summary>

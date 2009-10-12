@@ -13,9 +13,12 @@ namespace Resto.Framework.Common.Search
         DecimalEquals = 1 << 2,
         /// <summary>Точное равенство целой части чисел, дробная проверяется со введённой точностью (например, сумма).</summary>
         DecimalStartsWith = 1 << 3,
+        /// <summary>Списковое поле (дополнительный флаг к поиску по строке или числу).</summary>
+        List = 1 << 4,
 
-        StringOptions = StringInclude | StringDigitsInclude,
-        DecimalOptions = DecimalEquals | DecimalStartsWith,
+        StringModes = StringInclude | StringDigitsInclude,
+        DecimalModes = DecimalEquals | DecimalStartsWith,
+        AllModes = StringModes | DecimalModes,
     }
 
     internal static class SearcherModePropertyExtensions

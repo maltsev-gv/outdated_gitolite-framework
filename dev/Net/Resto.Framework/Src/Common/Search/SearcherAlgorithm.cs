@@ -7,25 +7,29 @@ using System.Windows;
 using log4net;
 using Expression = System.Linq.Expressions.Expression;
 
-#pragma warning disable 1574
 // TODO <ap> priotize exact needle matches
+// ReSharper disable InvokeAsExtensionMethod
+// ReSharper disable AssignNullToNotNullAttribute
+#pragma warning disable 1574
 namespace Resto.Framework.Common.Search
 {
     /// <summary>
     /// Алгоритм, определяющий критерии соответствия объектов класса <typeparamref name="TObj"/> поисковой строке.
     /// </summary>
     /// <typeparam name="TObj"></typeparam>
-    public class SearcherAlgorithm<TObj>
+    public partial class SearcherAlgorithm<TObj>
     {
         private static ILog Log { get { return LogFactory.Instance.GetLogger(typeof(SearcherAlgorithm<TObj>)); } }
 
-        private readonly List<SearcherPropertyOptions> properties = new List<SearcherPropertyOptions>();
-        private Func<TObj, SearcherNeedle<TObj>, bool> algorithm;
+        private readonly List<SearcherPropertyInfo> properties = new List<SearcherPropertyInfo>();
+        private Func<TObj, SearcherNeedle<TObj>, bool> algorithmCheck;
+        private Func<TObj, SearcherNeedle<TObj>, SearcherMatch<TObj>, bool> algorithmMatch;
         internal bool NeedParseDecimal { get; private set; }
         internal bool NeedParseDigits { get; private set; }
 
         private static readonly ParameterExpression paramObj = Expression.Parameter(typeof(TObj), "obj");
         private static readonly ParameterExpression paramNeedle = Expression.Parameter(typeof(SearcherNeedle<TObj>), "needle");
+        private static readonly ParameterExpression paramMatch = Expression.Parameter(typeof(SearcherMatch<TObj>), "match");
 
         private static readonly List<Type> StringTypes = new List<Type> {
             typeof(string), typeof(char)
@@ -34,27 +38,26 @@ namespace Resto.Framework.Common.Search
             typeof(decimal), typeof(char), typeof(sbyte), typeof(byte), typeof(short), typeof(ushort),
             typeof(int), typeof(uint), typeof(long), typeof(ulong), typeof(float), typeof(double)
         };
-        private static readonly List<AlgorithmCompiler> algorithmCompilers = new List<AlgorithmCompiler> {
-            new AlgorithmCompiler { // string search
+        private static readonly List<IAlgorithmCompiler> algorithmCompilers = new List<IAlgorithmCompiler> {
+            new AlgorithmCompiler<string> {
                 SearchMethods = new Dictionary<SearcherPropertyMode, MethodInfo> {
                     { SearcherPropertyMode.StringInclude, GetStaticMethodInfo(() => SearchStringInclude(null, null)) },
                     { SearcherPropertyMode.StringDigitsInclude, GetStaticMethodInfo(() => SearchStringDigitsInclude(null, null)) },
                 },
-                PropFilter = (mode, prop) => StringTypes.Contains(prop.Type),
+                PropFilter = (mode, type) => StringTypes.Contains(type),
                 IsActive = needle => !needle.IsDecimal,
                 ConvertedTypes = StringTypes.Except(typeof(string).AsSequence()).ToList(),
             },
-            new AlgorithmCompiler { // decimal search
+            new AlgorithmCompiler<decimal> {
                 SearchMethods = new Dictionary<SearcherPropertyMode, MethodInfo> {
                     { SearcherPropertyMode.DecimalEquals, GetStaticMethodInfo(() => SearchDecimalEquals(0m, null)) },
                     { SearcherPropertyMode.DecimalStartsWith, GetStaticMethodInfo(() => SearchDecimalStartsWith(0m, null)) },
                     { SearcherPropertyMode.StringInclude, GetStaticMethodInfo(() => SearchStringInclude(null, null)) },
                     { SearcherPropertyMode.StringDigitsInclude, GetStaticMethodInfo(() => SearchStringDigitsInclude(null, null)) },
                 },
-                PropFilter = (mode, prop) => DecimalTypes.Contains(prop.Type) ||
-                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(prop.Type)),
+                PropFilter = (mode, type) => DecimalTypes.Contains(type) ||
+                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(type)),
                 IsActive = needle => needle.IsDecimal,
-                NativeType = typeof(decimal),
                 ConvertedTypes = DecimalTypes.Except(typeof(decimal).AsSequence()).ToList(),
             }
         };
@@ -76,25 +79,18 @@ namespace Resto.Framework.Common.Search
         /// Если используются методы, то их вызовы не должны зависеть ни от чего, кроме значений свойств, иначе подписка
         /// на dependency свойства не будет работать.</param>
         /// <param name="mode">Критерий для поиска.</param>
-        /// <param name="depPropChains">Цепочки dependency свойств, от которых зависит выражение.
-        /// Например, для <c>o => o.Path.ToProp.ToString() + o.Other.StringProp</c> класса <c>O</c>
-        /// это <c>new [ new [ O.PathProperty, O.ToPropProperty ] , new [ O.OtherProperty, O.StringPropProperty ] ]</c>.</param>
+        /// <param name="depProp">Dependency свойство, от которого зависит выражение.
+        /// Например, для <c>o => o.PathToProp.ToString()</c> класса <c>O</c> это <c>O.PathToPropProperty</c>.</param>
         /// <returns><c>this</c></returns>
-        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, params DependencyProperty[][] depPropChains)
-        {
-            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode, PropertyChains = depPropChains });
-            return this;
-        }
-
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, params DependencyProperty[] depProp)
         {
-            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode, PropertyChains = new[] { depProp } });
+            properties.Add(new SearcherPropertyInfo { Expression = propertyExpr, Mode = mode, PropertyChains = new[] { depProp } });
             return this;
         }
 
-        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode)
+        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
         {
-            properties.Add(new SearcherPropertyOptions { Expression = propertyExpr, Mode = mode, PropertyChains = new DependencyProperty[0][] });
+            properties.Add(new SearcherPropertyInfo { Expression = propertyExpr, Mode = mode, Format = format, PropertyChains = new[] { depProp } });
             return this;
         }
 
@@ -105,40 +101,70 @@ namespace Resto.Framework.Common.Search
         /// <returns><c>this</c></returns>
         public SearcherAlgorithm<TObj> Compile()
         {
-            NeedParseDecimal = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.DecimalOptions));
+            NeedParseDecimal = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.DecimalModes));
             NeedParseDigits = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.StringDigitsInclude));
 
-            var exprAlg = ConstructAlgorithm();
-            algorithm = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, bool>>(exprAlg, paramObj, paramNeedle).Compile();
-            Log.DebugFormat("Compiled search algorithm: {0}", exprAlg);
+            var exprAlgCheck = ConstructAlgorithmCheck();
+            algorithmCheck = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, bool>>(exprAlgCheck, paramObj, paramNeedle).Compile();
+            Log.DebugFormat("Compiled search check algorithm: {0}", exprAlgCheck);
+            var exprAlgMatch = ConstructAlgorithmMatch();
+            algorithmMatch = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, SearcherMatch<TObj>, bool>>(exprAlgMatch, paramObj, paramNeedle, paramMatch).Compile();
+            Log.DebugFormat("Compiled search match algorithm: {0}", exprAlgMatch);
 
             return this;
         }
 
         public IEnumerable<DependencyProperty[]> GetPropertyChains()
         {
-            return properties.SelectMany(prop => prop.PropertyChains);
+            return properties.Where(prop => prop.PropertyChains != null).SelectMany(prop => prop.PropertyChains);
         }
 
-        private Expression ConstructAlgorithm()
+        private Expression ConstructAlgorithmCheck()
         {
             return algorithmCompilers
-                .Select(compiler => new { compiler.IsActive, Expression = compiler.Construct(this) })
+                .Select(compiler => new { compiler.IsActive, Expression = compiler.ConstructCheck(this) })
                 .Aggregate(
                 (Expression)Expression.Constant(false),
                 (expr, compiler) => Expression.Condition(
-                    compiler.IsActive.Body.CloneAndReplaceParam(compiler.IsActive.Parameters.Single(), paramNeedle),
+                    compiler.IsActive.CloneAndReplaceParam(paramNeedle),
                     compiler.Expression,
                     expr
                     )
                 );
         }
 
-        internal bool Match(TObj obj, SearcherNeedle<TObj> needle)
+        private Expression ConstructAlgorithmMatch()
         {
-            if (algorithm == null)
+            // TODO Our dreams of C# 4.0 will one day come true...
+            return Expression.GreaterThan(
+                algorithmCompilers
+                    .Select(compiler => new { compiler.IsActive, Expression = compiler.ConstructMatch(this) })
+                    .Aggregate(
+                    (Expression)Expression.Constant(0),
+                    (expr, compiler) => Expression.Add(expr,
+                        Expression.Condition(
+                            compiler.IsActive.CloneAndReplaceParam(paramNeedle),
+                            compiler.Expression,
+                            Expression.Constant(0)
+                            )
+                        )
+                    ),
+                Expression.Constant(0)
+                );
+        }
+
+        internal bool Check(TObj obj, SearcherNeedle<TObj> needle)
+        {
+            if (algorithmCheck == null)
                 throw new InvalidOperationException("Call Compile method before using.");
-            return algorithm(obj, needle);
+            return algorithmCheck(obj, needle);
+        }
+
+        internal bool CheckWithMatch(TObj obj, SearcherNeedle<TObj> needle, SearcherMatch<TObj> match)
+        {
+            if (algorithmMatch == null)
+                throw new InvalidOperationException("Call Compile method before using.");
+            return algorithmMatch(obj, needle, match);
         }
 
         #region Search methods
@@ -175,62 +201,50 @@ namespace Resto.Framework.Common.Search
         #endregion
 
         #region Helper methods
-        private static MethodInfo GetStaticMethodInfo(Expression<Func<bool>> expr)
+        private static MethodInfo GetStaticMethodInfo<TResult>(Expression<Func<TResult>> expr)
         {
-            return typeof(SearcherAlgorithm<TObj>).GetMethod(
-                ((MethodCallExpression)expr.Body).Method.Name, BindingFlags.NonPublic | BindingFlags.Static);
+            return ((MethodCallExpression)expr.Body).Method;
+        }
+
+        private static Type GetIEnumerableType(Type type)
+        {
+            return type
+                .GetInterfaces()
+                .SequenceAddFirst(type)
+                .Where(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+                .First();
+        }
+
+        private static Type GetIEnumerableTypeArgument(SearcherPropertyInfo prop)
+        {
+            return GetIEnumerableType(prop.Type).GetGenericArguments().Single();
+        }
+
+        private static MethodBase GetGenericMethod(Type type, string name, Type[] typeArgs, Type[] argTypes, BindingFlags flags)
+        {
+            return Type.DefaultBinder == null ? null : Type.DefaultBinder.SelectMethod(flags, // "Type.DefaultBinder can be null" © stupid ReSharper
+                type.GetMethods()
+                    .Where(m => m.Name == name)
+                    .Where(m => m.GetGenericArguments().Length == typeArgs.Length)
+                    .Select(m => m.MakeGenericMethod(typeArgs))
+                    .ToArray(),
+                argTypes, null);
+        }
+
+        private static Expression CallEnumerableMethod<TResult>(Expression<Func<TResult>> expr, Expression collection, LambdaExpression predicate)
+        {
+            Type enumType = GetIEnumerableType(collection.Type);
+            Type elemType = enumType.GetGenericArguments()[0];
+            Type predType = typeof(Func<,>).MakeGenericType(predicate.Parameters[0].Type, predicate.Body.Type);
+
+            var method = (MethodInfo)GetGenericMethod(
+                ((MethodCallExpression)expr.Body).Method.DeclaringType,
+                ((MethodCallExpression)expr.Body).Method.Name,
+                new[] { elemType },
+                new[] { enumType, predType },
+                BindingFlags.Static);
+            return Expression.Call(method, Expression.Convert(collection, enumType), predicate);
         }
         #endregion
-
-        /// <summary>
-        /// Пара &lt;свойство <see cref="Expression"/> — критерий поиска <see cref="Mode"/>&gt;. Создаётся при
-        /// вызове <see cref="SearcherAlgorithm{TObj}.AddProperty{TProp}"/>.
-        /// </summary>
-        private class SearcherPropertyOptions
-        {
-            public LambdaExpression Expression { get; set; }
-            public SearcherPropertyMode Mode { get; set; }
-            public Type Type { get { return Expression.Body.Type; } }
-            public DependencyProperty[][] PropertyChains { get; set; }
-        }
-
-        /// <summary>
-        /// Компилятор части алгоритма, соответствующей обработке частей запросов <see cref="SearcherNeedle{TObj}"/> определённого типа.
-        /// В текущей реализации в зависимости от значения <see cref="SearcherNeedle{TObj}.IsDecimal"/> используются строковая или
-        /// цифровая реализация.
-        /// </summary>
-        private class AlgorithmCompiler
-        {
-            // ReSharper disable MemberCanBePrivate.Local
-            public Dictionary<SearcherPropertyMode, MethodInfo> SearchMethods { get; set; }
-            public Func<SearcherMode, SearcherPropertyOptions, bool> PropFilter { get; set; }
-            public Expression<Func<SearcherNeedle<TObj>, bool>> IsActive { get; set; }
-            public List<Type> ConvertedTypes { get; set; }
-            public Type NativeType { get; set; }
-            // ReSharper restore MemberCanBePrivate.Local
-
-            public Expression Construct(SearcherAlgorithm<TObj> alg)
-            {
-                Expression exprAlg = alg.properties
-                    .Where(prop => PropFilter(alg.Mode, prop))
-                    .Aggregate(
-                    (Expression)Expression.Constant(false),
-                    (expr, prop) => Expression.Or(
-                        expr,
-                        Expression.Call(
-                            SearchMethods[prop.Mode],
-                            ConvertedTypes.Contains(prop.Expression.Body.Type)
-                                ? Expression.Convert(
-                                    prop.Expression.Body.CloneAndReplaceParam(prop.Expression.Parameters.Single(), paramObj),
-                                    NativeType
-                                    )
-                                : prop.Expression.Body.CloneAndReplaceParam(prop.Expression.Parameters.Single(), paramObj),
-                            paramNeedle
-                            )
-                        )
-                    );
-                return exprAlg;
-            }
-        }
     }
 }

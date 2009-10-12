@@ -1,0 +1,37 @@
+using System;
+using System.Globalization;
+
+namespace Resto.Framework.Common.Search
+{
+    public class SearcherMatchItem : IEquatable<SearcherMatchItem>
+    {
+        private SearcherPropertyInfo Property { get; set; }
+        public object MatchedValue { get; set; }
+
+        internal SearcherMatchItem(SearcherPropertyInfo property, object matchedValue)
+        {
+            Property = property;
+            MatchedValue = matchedValue;
+        }
+
+        public string FormattedValue
+        {
+            get
+            {
+                return Property.Format != null
+                    ? string.Format(CultureInfo.CurrentUICulture, Property.Format, MatchedValue)
+                    : string.Format(CultureInfo.CurrentUICulture, "{0}", MatchedValue);
+            }
+        }
+
+        bool IEquatable<SearcherMatchItem>.Equals(SearcherMatchItem other)
+        {
+            return MatchedValue == other.MatchedValue;
+        }
+
+        public override int GetHashCode()
+        {
+            return MatchedValue.GetHashCode();
+        }
+    }
+}
