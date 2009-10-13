@@ -195,7 +195,7 @@ namespace Resto.Framework.Common.Search
         {
             return needle.DecimalAbsLower == needle.DecimalAbsUpper
                 ? haystack == needle.Decimal
-                : Math.Sign(haystack) == Math.Sign(needle.Decimal) &&
+                : (Math.Sign(haystack) == Math.Sign(needle.Decimal) || Math.Sign(haystack) == 0 || Math.Sign(needle.Decimal) == 0) &&
                     needle.DecimalAbsLower <= Math.Abs(haystack) && Math.Abs(haystack) < needle.DecimalAbsUpper;
         }
         #endregion

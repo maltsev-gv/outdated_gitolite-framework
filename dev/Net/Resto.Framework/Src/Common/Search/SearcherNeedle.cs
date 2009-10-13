@@ -20,15 +20,15 @@ namespace Resto.Framework.Common.Search
         {
             if (s == null)
             {
-                s = "";
+                s = string.Empty;
             }
             String = s;
             if (alg.NeedParseDecimal)
             {
                 try
                 {
-                    if (s.Length == 0 || s[0] == '0')
-                        throw new FormatException("Decimals beginning with '0' are treated as strings");
+                    if (s.Length == 0 || (s[0] == '0' && s.Length != 1 && (s[1] != '.' || s[1] != ',')))
+                        throw new FormatException("Decimals beginning with '0' are treated as strings (0.123 and 0 are decimal, but 0123 is not).");
                     string sd = s.Replace(',', '.');
                     Decimal = decimal.Parse(sd,
                         NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,

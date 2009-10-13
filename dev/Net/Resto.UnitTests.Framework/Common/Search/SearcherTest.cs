@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.Framework.Common;
@@ -113,7 +114,8 @@ namespace Resto.UnitTests.Framework.Common.Search
         [TestMethod]
         public void Searcher_CheckMatch_StringInclude_ListProperty()
         {
-            var obj = new Obj {
+            var obj = new Obj
+            {
                 NameList = new List<string> { "abc", "cde", "xyz" },
                 NameList1 = new List<string> { "fgh", "hija" },
                 NameList2 = new List<string> { "z" }
@@ -155,6 +157,61 @@ namespace Resto.UnitTests.Framework.Common.Search
             var m7 = searcher.CheckMatch(obj, alg, "a q");
             Assert.IsFalse(m7.Matched);
             Assert.AreEqual(obj, m7.Object);
+        }
+
+        [TestMethod]
+        public void Searcher_CheckMatch_DecimalEquals_Format()
+        {
+            var obj = new Obj
+            {
+                PriceList = new List<decimal> { 1.23m, 2.34m, 3.45m, 0.12m },
+            };
+            var alg = new SearcherAlgorithm<Obj>()
+                .AddProperty(o => o.PriceList, SearcherPropertyMode.DecimalEquals | SearcherPropertyMode.List, "1: {0:00.000}")
+                .Compile();
+            var searcher = new Searcher<Obj>();
+            var m1 = searcher.CheckMatch(obj, alg, "1.23");
+            Assert.IsTrue(m1.Matched);
+            Assert.AreEqual(obj, m1.Object);
+            EnumerableAssert.AreEqual(new[] { 1.23m }, m1.Matches.Select(m => (decimal)m.MatchedValue));
+            EnumerableAssert.AreEqual(new[] { FormatDecimal("1: {0:00.000}", 1.23m) }, m1.Matches.Select(m => m.FormattedValue));
+        }
+
+        private static string FormatDecimal(string format, decimal val)
+        {
+            return string.Format(CultureInfo.CurrentUICulture, format, val);
+        }
+
+        [TestMethod]
+        public void Searcher_CheckMatch_MultipleProperties()
+        {
+            var obj = new Obj
+            {
+                Name = "ab0cd",
+                Name1 = "cdef",
+                Name2 = "a0",
+                NameList = new List<string> { "abc", "cde", "xyz" },
+                NameList1 = new List<string> { "f000g00h0", "z0" },
+                NameList2 = new List<string> { "z0" },
+                PriceList = new List<decimal> { 1.23m, 2.34m, 3.45m, 0.12m },
+                Amount = 0,
+                Price = 0.123m
+            };
+            var alg = new SearcherAlgorithm<Obj>()
+                .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude, "1: {0}")
+                .AddProperty(o => o.Name1, SearcherPropertyMode.StringInclude, "2: {0}")
+                .AddProperty(o => o.Name2, SearcherPropertyMode.StringInclude)
+                .AddProperty(o => o.NameList, SearcherPropertyMode.StringInclude | SearcherPropertyMode.List, "3: {0}")
+                .AddProperty(o => o.NameList1, SearcherPropertyMode.StringDigitsInclude | SearcherPropertyMode.List, "4: {0}")
+                .AddProperty(o => o.NameList2, SearcherPropertyMode.StringInclude | SearcherPropertyMode.List, "4: {0}")
+                .AddProperty(o => o.PriceList, SearcherPropertyMode.DecimalStartsWith | SearcherPropertyMode.List, "5: {0}")
+                .AddProperty(o => o.Amount, SearcherPropertyMode.DecimalStartsWith, "6: {0}")
+                .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith, "7: {0}")
+                .Compile();
+            var searcher = new Searcher<Obj>();
+            var m1 = searcher.CheckMatch(obj, alg, "0");
+            EnumerableAssert.AreEqual(new object[] { "ab0cd", "a0", "f000g00h0", "z0", 0.12m, 0, 0.123m }.OrderBy(s => s.ToString()), m1.Matches.Select(m => m.MatchedValue).OrderBy(s => s.ToString()));
+            EnumerableAssert.AreEqual(new[] { "1: ab0cd", "a0", "4: f000g00h0", "4: z0", FormatDecimal("5: {0}", 0.12m), "6: 0", FormatDecimal("7: {0}", 0.123m) }.OrderBy(s => s.ToString()), m1.Matches.Select(m => m.FormattedValue).OrderBy(s => s));
         }
 
         [TestMethod]
@@ -458,6 +515,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             public List<string> NameList { get; set; }
             public List<string> NameList1 { get; set; }
             public List<string> NameList2 { get; set; }
+            public List<decimal> PriceList { get; set; }
         }
     }
 }
