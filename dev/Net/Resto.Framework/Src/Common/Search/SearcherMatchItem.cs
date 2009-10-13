@@ -18,9 +18,11 @@ namespace Resto.Framework.Common.Search
         {
             get
             {
-                return Property.Format != null
-                    ? string.Format(CultureInfo.CurrentUICulture, Property.Format, MatchedValue)
-                    : string.Format(CultureInfo.CurrentUICulture, "{0}", MatchedValue);
+                return Property == null
+                    ? string.Empty
+                    : Property.Format == null
+                        ? string.Format(CultureInfo.CurrentUICulture, "{0}", MatchedValue)
+                        : string.Format(CultureInfo.CurrentUICulture, Property.Format, MatchedValue);
             }
         }
 

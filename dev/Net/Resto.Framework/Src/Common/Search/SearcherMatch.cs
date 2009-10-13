@@ -13,6 +13,13 @@ namespace Resto.Framework.Common.Search
             Object = obj;
         }
 
+        public SearcherMatch(TObj obj, bool emptyMatch)
+        {
+            Object = obj;
+            if (emptyMatch)
+                Matches = emptyMatches;
+        }
+
         public void AddMatch(SearcherMatchItem match)
         {
             if (Matches == null)
@@ -36,5 +43,8 @@ namespace Resto.Framework.Common.Search
         {
             get { return Matches != null && Matches.Count > 0; }
         }
+
+        public static readonly List<SearcherMatchItem> emptyMatches =
+            new List<SearcherMatchItem> { new SearcherMatchItem(null, null) };
     }
 }
