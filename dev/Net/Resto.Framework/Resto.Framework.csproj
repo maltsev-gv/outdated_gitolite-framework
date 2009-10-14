@@ -769,6 +769,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Src\Common\Print\Doc.xsd" />
+    <Compile Include="Src\Common\Search\ISearchable.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
   </ItemGroup>

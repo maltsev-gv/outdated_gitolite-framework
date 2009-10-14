@@ -39,7 +39,7 @@ namespace Resto.Framework.Common.Search
             Matches.Set(Matches.Distinct().ToList());
         }
 
-        public bool Matched
+        public bool IsMatched
         {
             get { return Matches != null && Matches.Count > 0; }
         }

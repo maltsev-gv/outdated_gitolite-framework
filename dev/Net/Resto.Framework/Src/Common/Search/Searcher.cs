@@ -110,7 +110,7 @@ namespace Resto.Framework.Common.Search
 
         public IEnumerable<SearcherMatch<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return source.Select(obj => CheckMatch(obj, alg));
+            return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched);
         }
 
         private static List<SearcherNeedle<TObj>> SplitSearchStringToNeedles(string searchString, SearcherAlgorithm<TObj> alg)

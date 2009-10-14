@@ -33,7 +33,7 @@ namespace Resto.Framework.Common.Search
 
         public override int GetHashCode()
         {
-            return MatchedValue.GetHashCode();
+            return MatchedValue != null ? MatchedValue.GetHashCode() : 0;
         }
     }
 }
