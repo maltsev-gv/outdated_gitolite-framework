@@ -41,6 +41,11 @@ namespace Resto.Framework.Common
         /// Используется в плагине штрих-кодов.
         /// </summary>
         public static readonly TimeSpan CookedProductDeadDuration = new TimeSpan(0, 2, 0); // 2 minutes
+
+        /// <summary>
+        /// Точность, с которой задаётся время приготовления в бэке (1 минута)
+        /// </summary>
+        public static readonly TimeSpan CookingTimePrecision = new TimeSpan(0, 1, 0); // 1 минута
         
         #endregion
 
