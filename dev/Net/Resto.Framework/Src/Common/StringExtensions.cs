@@ -1,10 +1,11 @@
 ﻿using System;
+using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
-    public static class  StringExtensions
+    public static class StringExtensions
     {
         public static bool IsNullOrEmpty(this string str)
         {
@@ -44,5 +45,24 @@ namespace Resto.Framework.Common
             var result = str.ToLowerInvariant();
             return char.ToUpperInvariant(result[0]) + result.Substring(1);
         }
-    } 
+
+        public static string SetLength(this string number, int length)
+        {
+            return SetLength(number, length, ' ');
+        }
+
+        public static string SetLength(this string number, int length, char symbol)
+        {
+            StringBuilder sb = new StringBuilder(number);
+            if (sb.Length < length)
+            {
+                sb.Insert(0, new string(symbol, length - sb.Length));
+            }
+            else if (sb.Length > length)
+            {
+                sb.Remove(0, sb.Length - length);
+            }
+            return sb.ToString();
+        }
+    }
 }
