@@ -7,7 +7,7 @@ using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common.DependencyTracking.Paths
 {
-    internal delegate void PathDataChangedHandler(DependencyObject dependencyObject, Path.BasePath path);
+    public delegate void PathDataChangedHandler(DependencyObject dependencyObject, Path.BasePath path);
 
     public static partial class Path
     {
@@ -166,7 +166,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
             #endregion
 
             #region Events
-            internal event PathDataChangedHandler PathDataChanged
+            public event PathDataChangedHandler PathDataChanged
             {
                 add
                 {
