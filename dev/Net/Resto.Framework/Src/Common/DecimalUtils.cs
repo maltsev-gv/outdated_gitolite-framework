@@ -134,6 +134,7 @@ namespace Resto.Framework.Common
 
         public static string GetFormattedFractionalAmountPart(decimal amount)
         {
+            amount = amount.WeightRound();
             var fract = amount - Math.Floor(amount);
             if (fract > 0)
             {
