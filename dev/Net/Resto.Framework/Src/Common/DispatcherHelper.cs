@@ -37,13 +37,24 @@ namespace Resto.Front.Common.Core
             MainDispatcher.VerifyAccess();
         }
 
+        private static readonly Action DoNothing = () => { };
+        public static void WaitFor(DispatcherPriority priority)
+        {
+            MainDispatcher.Invoke(priority, DoNothing);
+        }
+
+        public static void WaitForIdle()
+        {
+            WaitFor(DispatcherPriority.ApplicationIdle);
+        }
+
         #region ExecuteInUiDispatcherAsync
 
         public static void ExecuteInMainDispatcherAsync(this Action action)
         {
             MainDispatcher.BeginInvoke(DispatcherPriority.Send, action);
         }
-        
+
         public static void ExecuteInMainDispatcherAsync<T1>(this Action<T1> action, T1 arg1)
         {
             MainDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1);
@@ -102,7 +113,7 @@ namespace Resto.Front.Common.Core
         public static TResult ExecuteInMainDispatcher<TResult>(this Func<TResult> func)
         {
             if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                return (TResult) MainDispatcher.Invoke(DispatcherPriority.Send, func);
+                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func);
             return func();
         }
 
