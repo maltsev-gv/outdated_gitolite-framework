@@ -414,13 +414,76 @@ namespace Resto.Framework.Common.DataAccess.BDE
                     Dbi.FreeBlob(
                         m_cursor.RawCursor,
                         record,
-                        (ushort) m_blobField);
+                        (ushort)m_blobField);
 
                     m_blobField = NO_FIELD;
                 }
 
                 throw;
             }
+        }
+
+        /// <summary>
+        /// Получить значение поля типа BLOB.
+        /// </summary>
+        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <returns>Данные полученные из BLOB или <c>null</c> в случае их отсутвия.</returns>
+        public byte[] GetBlob(int fieldIndex)
+        {
+            if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
+            {
+                throw new ArgumentOutOfRangeException("fieldIndex");
+            }
+
+            byte[] buffer;
+            try
+            {
+                Debug.Assert(m_blobField == NO_FIELD);
+
+                //
+                // Открываем поле
+                //
+                UInt16 uiRet = Dbi.OpenBlob(
+                    m_cursor.RawCursor,
+                    record,
+                    (ushort)fieldIndex,
+                    Dbi.OpenMode.dbiREADWRITE);
+
+                Dbi.CheckError(uiRet);
+
+                //
+                // Запоминаем открытое поле
+                //
+                m_blobField = fieldIndex;
+
+                uint size;
+                uiRet = Dbi.GetBlobSize(m_cursor.RawCursor, record, (ushort)fieldIndex, out size);
+                Dbi.CheckError(uiRet);
+
+                buffer = new byte[size];
+                uint readedBytes;
+                uiRet = Dbi.GetBlob(m_cursor.RawCursor, record, (ushort)fieldIndex, 0, size, buffer, out readedBytes);
+                Dbi.CheckError(uiRet);
+
+                FlushBlob();
+            }
+            catch (DbiException)
+            {
+                // Если ошибка и поле уже открыто, то закрываем его
+                //
+                if (m_blobField != NO_FIELD)
+                {
+                    Dbi.FreeBlob(
+                        m_cursor.RawCursor,
+                        record,
+                        (ushort)m_blobField);
+
+                    m_blobField = NO_FIELD;
+                }
+
+                throw;
+            }
+            return buffer;
         }
 
         /// <summary>
