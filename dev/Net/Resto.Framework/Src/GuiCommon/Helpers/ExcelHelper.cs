@@ -20,6 +20,7 @@ namespace Resto.Framework.UI.Common
         private static bool excelInstalledChecked;
 
         private const int SHEET_NAME_LENGTH = 28;
+        public const int MAX_XLS_COLUMNS_COUNT = 256;
 
         /// <summary>
         /// Инсталлирован ли Excel?

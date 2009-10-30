@@ -273,6 +273,14 @@ namespace Resto.Framework.UI.Common
             if (additionalViews == null)
                 throw new ArgumentNullException("additionalViews");
 
+            if (view.VisibleColumns.Count > ExcelHelper.MAX_XLS_COLUMNS_COUNT)
+            {
+                GuiUtil.ShowMessageBox(this,
+                                       "Невозможно выполнить экспорт. Превышено допустимое количество колонок - 256.",
+                                       "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;                
+            }
+
             string header = Header;
             if (String.IsNullOrEmpty(header))
             {
