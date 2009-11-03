@@ -62,6 +62,11 @@ namespace Resto.Front.Common.Core
 
         public static void ExecuteInMainDispatcherAsync<TResult>(this Func<TResult> func, Action<TResult> callback)
         {
+            ExecuteInMainDispatcher(DoExecuteInMainDispatcherAsync, func, callback);
+        }
+
+        private static void DoExecuteInMainDispatcherAsync<TResult>(Func<TResult> func, Action<TResult> callback)
+        {
             using (MainDispatcher.DisableProcessing())
             {
                 var operation = MainDispatcher.BeginInvoke(DispatcherPriority.Send, func);
