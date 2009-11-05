@@ -10,14 +10,13 @@ namespace Resto.Framework.Common.CardProcessor
 {
     public abstract class CardProcessorBase : ICardProcessor
     {
-        private static readonly ILog LOG = LogFactory.Instance.GetLogger(typeof(CardProcessorBase));
+        public const int BaseProirity = 100;
+        public const int PopupPriority = 10;
 
+        private static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(CardProcessorBase));
         protected readonly List<Processor> processors = new List<Processor>();
-
         private readonly List<string> claimedProcessors = new List<string>();
-
-        private const string PROCESSORS_FOLDER = "Processors";
-
+        private const string ProcessorsFolder = "Processors";
         private readonly List<EventHandler> startHandlers = new List<EventHandler>();
 
         public bool Enabled
@@ -33,7 +32,7 @@ namespace Resto.Framework.Common.CardProcessor
         ///<param name="config"></param>
         public virtual void CreateKeyProcessor(ICardReaderConfig config)
         {
-            LOG.DebugFormat("CreateKeyProcessor called. Configured=[{0}]", config.Configured);
+            Log.DebugFormat("CreateKeyProcessor called. Configured=[{0}]", config.Configured);
             // WORKAROUND - не работал сканер штрихкодов
             /*if (!config.Configured)
             {
@@ -42,7 +41,7 @@ namespace Resto.Framework.Common.CardProcessor
 
             foreach (Processor processor in processors)
             {
-                LOG.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
+                Log.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
                 processor.OnCardRolledEvent -= ProcessorOnCardRolledEvent;
                 processor.OnErrorEvent -= ProcessorOnErrorEvent;
                 processor.OnCardRollStartedEvent -= ProcessorOnCardRollStartedEvent;
@@ -54,7 +53,7 @@ namespace Resto.Framework.Common.CardProcessor
 
             foreach (Processor processor in processors)
             {
-                LOG.DebugFormat("Subscribing processor [{0}]", processor.GetType());
+                Log.DebugFormat("Subscribing processor [{0}]", processor.GetType());
                 try
                 {
                     processor.Configurate(config);
@@ -64,7 +63,7 @@ namespace Resto.Framework.Common.CardProcessor
                 }
                 catch (Exception ex)
                 {
-                    LOG.Error("Failed to configure processor", ex);
+                    Log.Error("Failed to configure processor", ex);
                 }
             }
         }
@@ -96,17 +95,18 @@ namespace Resto.Framework.Common.CardProcessor
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, string type);
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type);
         public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type, int priority);
 
         ///<summary>
         ///
         ///</summary>
         public void Attach()
         {
-            LOG.DebugFormat("Attach called. Enabled=[{0}]", Enabled);
+            Log.DebugFormat("Attach called. Enabled=[{0}]", Enabled);
             if (Enabled) return;
             foreach (Processor processor in processors)
             {
-                LOG.DebugFormat("Attaching processor [{0}]", processor.GetType());
+                Log.DebugFormat("Attaching processor [{0}]", processor.GetType());
                 try
                 {
                     processor.Attach();
@@ -114,7 +114,7 @@ namespace Resto.Framework.Common.CardProcessor
                 }
                 catch (Exception ex)
                 {
-                    LOG.Error(string.Format("Error in attaching processor[{0}]", processor.GetType()), ex);
+                    Log.Error(string.Format("Error in attaching processor[{0}]", processor.GetType()), ex);
                 }
             }
             ClaimProcessors(true);
@@ -122,7 +122,7 @@ namespace Resto.Framework.Common.CardProcessor
 
         protected void ClaimProcessors(bool byType)
         {
-            LOG.Debug("Clainming processors");
+            Log.Debug("Clainming processors");
             foreach (var processor in processors)
             {
                 if (!processor.Claimed && (!byType || claimedProcessors.Contains(processor.GetType().Name)))
@@ -133,7 +133,7 @@ namespace Resto.Framework.Common.CardProcessor
                     }
                     catch (Exception ex)
                     {
-                        LOG.Error(string.Format("Error in claiming processor[{0}]", processor.GetType()), ex);
+                        Log.Error(string.Format("Error in claiming processor[{0}]", processor.GetType()), ex);
                     }
                 }
             }
@@ -145,7 +145,7 @@ namespace Resto.Framework.Common.CardProcessor
         ///</summary>
         public void Detach()
         {
-            LOG.DebugFormat("Detach called. Enabled=[{0}]", Enabled);
+            Log.DebugFormat("Detach called. Enabled=[{0}]", Enabled);
             if (!Enabled) return;
             claimedProcessors.Clear();
             foreach (Processor processor in processors)
@@ -154,7 +154,7 @@ namespace Resto.Framework.Common.CardProcessor
                 {
                     claimedProcessors.Add(processor.GetType().Name);
                 }
-                LOG.DebugFormat("Detaching processor [{0}]", processor.GetType());
+                Log.DebugFormat("Detaching processor [{0}]", processor.GetType());
                 try
                 {
                     processor.Detach();
@@ -162,7 +162,7 @@ namespace Resto.Framework.Common.CardProcessor
                 }
                 catch (Exception ex)
                 {
-                    LOG.Error(string.Format("Error in detaching processor[{0}]", processor.GetType()), ex);
+                    Log.Error(string.Format("Error in detaching processor[{0}]", processor.GetType()), ex);
                 }
             }
         }
@@ -173,13 +173,13 @@ namespace Resto.Framework.Common.CardProcessor
             string pluginsDir = String.IsNullOrEmpty(Assembly.GetExecutingAssembly().Location)
                                     ? AppDomain.CurrentDomain.BaseDirectory
                                     : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            LOG.InfoFormat("CardProcessor plugin dir [{0}]", pluginsDir);
-            pluginsDir = Path.Combine(pluginsDir, PROCESSORS_FOLDER);
+            Log.InfoFormat("CardProcessor plugin dir [{0}]", pluginsDir);
+            pluginsDir = Path.Combine(pluginsDir, ProcessorsFolder);
             PluginManager.LoadLibs(externalProcessors, pluginsDir, true);
             foreach (var processor in externalProcessors)
             {
                 bool active = processor.IsActive(config);
-                LOG.DebugFormat("New processor [{0}] is active: [{1}]", processor.GetType(), active);
+                Log.DebugFormat("New processor [{0}] is active: [{1}]", processor.GetType(), active);
                 if (active)
                 {
                     processors.Add(processor);
