@@ -488,11 +488,10 @@ namespace Resto.Framework.Data
 
                 foreach (ParsedEntitiesUpdateItem item in update.Items)
                 {
-                    existingIds.Add(item.Entity.Id);
-                    if (Contains(item.Entity.Id))
+                    existingIds.Add(item.Id);
+                    if (Contains(item.Id))
                     {
-                        PersistedEntity oldValue = Get(item.Entity.Id);
-                        XMLConverter.ShallowCopy(item.Entity, oldValue);
+                        PersistedEntity oldValue = Get(item.Id);
                         if (item.Deleted)
                         {
                             Remove(oldValue);
@@ -501,6 +500,7 @@ namespace Resto.Framework.Data
                         }
                         else
                         {
+                            XMLConverter.ShallowCopy(item.Entity, oldValue);
                             entityEvents[oldValue] = EntityEventType.UPDATED;
                             updateCounter++;
                         }

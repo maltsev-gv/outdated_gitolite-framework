@@ -2,17 +2,16 @@ using System;
 
 namespace Resto.Framework.Data
 {
-    [DataClass("EntitiesUpdateItem")]
-    public partial class EntitiesUpdateItem
+    public class EntitiesUpdateItem
     {
-        private Guid? id;
+        private Guid id;
         private string type;
         private string xml;
         private bool deleted;
 
         public EntitiesUpdateItem() { }
 
-        public EntitiesUpdateItem(Guid? id, string type, string xml, bool deleted)
+        public EntitiesUpdateItem(Guid id, string type, string xml, bool deleted)
         {
             this.id = id;
             this.type = type;
@@ -21,12 +20,6 @@ namespace Resto.Framework.Data
         }
 
         public Guid Id
-        {
-            get { return id ?? new Guid(); }
-            set { id = value; }
-        }
-
-        public Guid? NullableId
         {
             get { return id; }
             set { id = value; }
@@ -49,7 +42,5 @@ namespace Resto.Framework.Data
             get { return deleted; }
             set { deleted = value; }
         }
-
     }
-
 }
