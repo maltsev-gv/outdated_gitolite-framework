@@ -275,9 +275,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             try
             {
-                if(ExportParams.IsBandedGridView)
+                if (ExportParams.IsBandedGridView)
                 {
-                    BandedGridView bandedGridView=new BandedGridView(gridExportDummy);
+                    BandedGridView bandedGridView = new BandedGridView(gridExportDummy);
                     gridExportDummy.ViewCollection.Add(bandedGridView);
                     gridExportDummy.MainView = bandedGridView;
                 }

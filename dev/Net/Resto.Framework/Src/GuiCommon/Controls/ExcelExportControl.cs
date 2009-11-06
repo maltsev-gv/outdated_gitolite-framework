@@ -173,6 +173,11 @@ namespace Resto.Framework.UI.Common
         }
 
         public string Header { get; set; }
+        /// <summary>
+        /// ‘ункци€, определ€юща€ фильтрацию выводимых данных
+        /// (фильтраци€ дополнительна€ к той что отображает грид)
+        /// </summary>
+        public Func<object, bool> Filter { get; set; }
 
         [DefaultValue(null)]
         [Browsable(false)]
@@ -375,11 +380,13 @@ namespace Resto.Framework.UI.Common
 
         private IList GetVisibleData(GridView view)
         {
-            IList dataSource = (IList)view.GridControl.DataSource;
-            if (dataSource == null)
+            if (view.DataSource == null || !(view.DataSource is IList))
+            {
                 return new List<object>();
+            }
+            IList dataSource = (IList)view.DataSource;
             return dataSource.Cast<object>().Where(
-                data => view.GetRowHandle(dataSource.IndexOf(data)) > -1).ToList();
+                data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data))).ToList();
         }
 
         private void PerformDefaultExport(string exportFilePath)
