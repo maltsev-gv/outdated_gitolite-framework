@@ -8,6 +8,8 @@ namespace Resto.Framework.Common.CardProcessor
         bool Configured { get; set; }
         void Save();
         string KodosPortName { get; set; }
+        string KodosPrefix { get; set; }
+        string KodosSuffix { get; set; }
         List<string> OPOSBarcodeScanerName { get; set; }
         List<string> ComBarcodeScanerPort { get; set; }
         bool UseKeyboardBarcodeScaner { get; set; }
