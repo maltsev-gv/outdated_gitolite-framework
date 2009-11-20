@@ -129,14 +129,10 @@ namespace Resto.Framework.UI.Common
         private void RemoveRowsFromDataSource(List<int> selectedIndexes)
         {
             IList dataSource = (IList)gridView.DataSource;
-            gridView.BeginUpdate();
-            List<object> removedObjects =
-                selectedIndexes.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
-            foreach (object removedObject in removedObjects)
+            foreach (object removedObject in selectedIndexes.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)))
             {
                 dataSource.Remove(removedObject);
             }
-            gridView.EndUpdate();
             //Защита от косячного кода )
             //который позволяет удалять последнюю "пустую" строку
             if (dataSource.Count == 0)
@@ -151,14 +147,10 @@ namespace Resto.Framework.UI.Common
                             null, Type.EmptyTypes, null);
                     if (constructor == null)
                         throw new RestoException("A class " + genericParametr.Name + " must have empty constructor");
-                    //object data = Activator.CreateInstance(genericParametr);
                     object data = constructor.Invoke(null);
                     dataSource.Add(data);
                 }
             }
-
-            gridView.RefreshData();
-            gridView.ClearSelection();
         }
 
         public RestoGridClipboardDataFormer()

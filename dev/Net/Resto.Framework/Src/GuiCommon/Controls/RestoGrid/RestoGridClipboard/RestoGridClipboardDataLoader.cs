@@ -10,12 +10,12 @@ namespace Resto.Framework.UI.Common
     public class RestoGridClipboardDataLoader : IRestoClipboardDataLoader
     {
         private GridView gridView = null;
-        private List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
+        private readonly List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
         private Type instanceType = null;
 
         #region IRestoClipboardDataLoader Members
 
-        public List<object> LoadData(RestoClipboardData clipboardData,GridView gridView)
+        public List<object> LoadData(RestoClipboardData clipboardData, GridView gridView)
         {
             this.gridView = gridView;
             this.columns = RestoClipBoardGridColumn.CreateColumns(gridView.Columns);
@@ -52,18 +52,22 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
-        private object CreateObject(Type gridDataSourceType,Dictionary<string,object> record)
+        private object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
         {
-            object result = Activator.CreateInstance(gridDataSourceType,true);
+            object result = Activator.CreateInstance(gridDataSourceType, true);
             foreach (KeyValuePair<string, object> element in record)
             {
                 RestoClipBoardGridColumn column = columns.Find(col => element.Key.Equals(
-                    col.BoundedDataId,StringComparison.CurrentCultureIgnoreCase));
+                    col.BoundedDataId, StringComparison.CurrentCultureIgnoreCase));
                 if (column == null)
+                {
                     continue;
+                }
                 string fieldName = column.Column.FieldName;
-                if(column.AllowPaste)
+                if (column.AllowPaste)
+                {
                     SetValueToObject(result, element.Value, fieldName);
+                }
             }
             return result;
         }
@@ -73,11 +77,13 @@ namespace Resto.Framework.UI.Common
             Type dataType = data.GetType();
             PropertyInfo[] dataProperties = dataType.GetProperties();
             foreach (PropertyInfo properties in dataProperties)
+            {
                 if (properties.Name == fieldName && properties.CanWrite)
                 {
                     properties.SetValue(data, value, null);
                     return;
                 }
+            }
         }
 
         public RestoGridClipboardDataLoader(GridView gridView, Type instanceType)

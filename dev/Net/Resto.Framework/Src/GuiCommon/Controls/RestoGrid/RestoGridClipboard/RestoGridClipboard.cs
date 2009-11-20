@@ -54,7 +54,6 @@ namespace Resto.Framework.UI.Common
 
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforeCopyToClipBoard;
-        //public event Action<RestoClipboardOperationInfo> BeforeCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;
         public event RestoClipboardDataOperationDelegate AfterPasteFromClipBoard;
         public event RestoClipboardPasteRecordDelegate AfterPasteRecord;
@@ -88,10 +87,16 @@ namespace Resto.Framework.UI.Common
                     operationType);
                 BeforeCopyToClipBoard(opInfo);
                 if (opInfo.Cancel)
+                {
                     return;
+                }
             }
+
+            gridView.BeginDataUpdate();
             RestoClipboardData data = CilpboardDataFormer.FormClipboardData(operationType,gridView);
             ClipboardHandler.CopyToClipboard(data);
+            gridView.EndDataUpdate();
+
             if (AfterCopyToClipBoard != null)
             {
                 RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
@@ -104,19 +109,25 @@ namespace Resto.Framework.UI.Common
         public void PasteFromClipBoard()
         {
             if (gridView.DataSource == null)
+            {
                 return;
+            }
             if (BeforePasteFromClipBoard != null)
             {
                 RestoClipboardOperationInfo opInfo = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
                 BeforePasteFromClipBoard(opInfo);
                 if (opInfo.Cancel)
+                {
                     return;
+                }
             }
+            gridView.BeginDataUpdate();
             RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
             if (data == null)
                 return;
             List<object> pasteData = ClipboardDataLoader.LoadData(data, gridView);
             List<int> pastedIndexes = PasteData(pasteData);
+            gridView.EndDataUpdate();
             if (AfterPasteFromClipBoard != null)
             {
                 RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
@@ -150,7 +161,6 @@ namespace Resto.Framework.UI.Common
                     AfterPasteRecord(data);
                 }
             }
-            gridView.RefreshData();
             return result;
         }
     }
