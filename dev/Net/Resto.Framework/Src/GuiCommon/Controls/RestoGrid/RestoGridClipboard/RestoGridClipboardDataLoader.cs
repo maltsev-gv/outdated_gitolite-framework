@@ -10,7 +10,7 @@ namespace Resto.Framework.UI.Common
     public class RestoGridClipboardDataLoader : IRestoClipboardDataLoader
     {
         private GridView gridView = null;
-        private readonly List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
+        private List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
         private Type instanceType = null;
 
         #region IRestoClipboardDataLoader Members
