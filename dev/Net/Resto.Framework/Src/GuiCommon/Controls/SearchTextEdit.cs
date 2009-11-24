@@ -209,7 +209,7 @@ namespace Resto.Framework.UI.Common
             //
             // если фильтр убит извне - восстановить
             //
-            if (null == filter[gridColumn] && !filter.IsEmpty)
+            if (null == filter[gridColumn] && (!filter.IsEmpty || filter.Count == 0))
             {
                 SetFilter(filter);
             }
