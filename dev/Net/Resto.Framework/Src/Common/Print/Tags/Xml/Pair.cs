@@ -3,9 +3,12 @@
     public class Pair : Table
     {
         public Pair(string leftContent, string rightContent)
-            : base(GetColumns(false), new Cells(new TextCell(leftContent), new TextCell(rightContent)), true)
-        {
-        }
+            : this(leftContent, rightContent, false)
+        { }
+
+        public Pair(string leftContent, string rightContent, bool fitLeft)
+            : base(GetColumns(fitLeft), new Cells(new TextCell(leftContent), new TextCell(rightContent)), true)
+        { }
 
         private static Columns GetColumns(bool fitLeft)
         {
