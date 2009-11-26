@@ -46,23 +46,35 @@ namespace Resto.Framework.Common
             return char.ToUpperInvariant(result[0]) + result.Substring(1);
         }
 
-        public static string SetLength(this string number, int length)
+        /// <summary>
+        /// Получить строку указанной длины из исходной с выравниванием по концу строки.
+        /// </summary>
+        /// <remarks>
+        /// Если базовая строка короче требуемой длины, то слева добавляются символы ' '. Если базовая строка длиннее,
+        /// то берется подстрока необходимой длинны справа.
+        /// </remarks>
+        /// <param name="str">Базовая строка.</param>
+        /// <param name="length">Желаемая длинна строки.</param>
+        /// <returns>Полученная строка.</returns>
+        public static string FitEnd(this string str, int length)
         {
-            return SetLength(number, length, ' ');
+            return FitEnd(str, length, ' ');
         }
 
-        public static string SetLength(this string number, int length, char symbol)
+        /// <summary>
+        /// Получить строку указанной длины из исходной с выравниванием по концу строки.
+        /// </summary>
+        /// <remarks>
+        /// Если базовая строка короче требуемой длины, то слева добавляются символы. Если базовая строка длиннее,
+        /// то берется подстрока необходимой длинны справа.
+        /// </remarks>
+        /// <param name="str">Базовая строка.</param>
+        /// <param name="length">Желаемая длинна строки.</param>
+        /// <param name="symbol">Символ для подстановки недостающих символов.</param>
+        /// <returns>Полученная строка.</returns>
+        public static string FitEnd(this string str, int length, char symbol)
         {
-            StringBuilder sb = new StringBuilder(number);
-            if (sb.Length < length)
-            {
-                sb.Insert(0, new string(symbol, length - sb.Length));
-            }
-            else if (sb.Length > length)
-            {
-                sb.Remove(0, sb.Length - length);
-            }
-            return sb.ToString();
+            return str.Length < length ? str.PadLeft(length, symbol) : str.Substring(str.Length - length, length);
         }
     }
 }
