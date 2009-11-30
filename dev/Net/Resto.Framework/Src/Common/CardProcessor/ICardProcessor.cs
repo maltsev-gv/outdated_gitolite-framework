@@ -7,38 +7,21 @@ namespace Resto.Framework.Common.CardProcessor
     ///</summary>
     public interface ICardProcessor
     {
-        ///<summary>
-        ///
-        ///</summary>
         bool Enabled { get; set; }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="onCardRollStartedEvent"></param>
-        void AddCardRollStartHandler(EventHandler onCardRollStartedEvent);
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="onCardRollStartedEvent"></param>
-        void RemoveCardRollStartHandler(EventHandler onCardRollStartedEvent);
+        void AddCardRollStartedHandler(EventHandler onCardRollStartedEvent);
+        void RemoveCardRollStartedHandler(EventHandler onCardRollStartedEvent);
         ///<summary>
         /// Подписываемся на событие прокатки карты
         ///</summary>
-        ///<param name="onCardRolledEvent"></param>
-        ///<param name="type"></param>
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, string type);
         /// <summary>
         /// Подписываемся на событие прокатки карты
         /// </summary>
-        /// <param name="onCardRolledEvent"></param>
-        /// <param name="errorHandler"></param>
-        /// <param name="type"></param>
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type);
         ///<summary>
         /// Отписываемся от события прокатки карты
         ///</summary>
-        ///<param name="onCardRolledEvent"></param>
         void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
         ///<summary>
         /// Подключает все доступные на данный момент процессоры
@@ -48,5 +31,13 @@ namespace Resto.Framework.Common.CardProcessor
         /// Отключает все доступные на данный момент процессоры
         ///</summary>
         void Detach();
+        /// <summary>
+        /// Подписка на событие о завершении прокатки карты. Обработчки вызваны или закончилось ошибкой.
+        /// </summary>
+        void AddCardRollCompletedHandler(EventHandler сardRollCompletedHandler);
+        /// <summary>
+        /// Отписка от события о завершении прокатки карты.
+        /// </summary>
+        void RemoveCardRollCompletedHandler(EventHandler сardRollCompletedHandler);
     }
 }

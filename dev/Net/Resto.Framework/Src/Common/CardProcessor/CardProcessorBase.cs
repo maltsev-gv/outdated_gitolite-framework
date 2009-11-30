@@ -18,6 +18,7 @@ namespace Resto.Framework.Common.CardProcessor
         private readonly List<string> claimedProcessors = new List<string>();
         private const string ProcessorsFolder = "Processors";
         private readonly List<EventHandler> startHandlers = new List<EventHandler>();
+        private readonly List<EventHandler> completedHandlers = new List<EventHandler>();
 
         public bool Enabled
         {
@@ -42,9 +43,10 @@ namespace Resto.Framework.Common.CardProcessor
             foreach (Processor processor in processors)
             {
                 Log.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
-                processor.OnCardRolledEvent -= ProcessorOnCardRolledEvent;
-                processor.OnErrorEvent -= ProcessorOnErrorEvent;
-                processor.OnCardRollStartedEvent -= ProcessorOnCardRollStartedEvent;
+                processor.CardRollSucceeded -= ProcessorOnCardRolledEvent;
+                processor.CardRollFailed -= ProcessorOnErrorEvent;
+                processor.CardRollStarted -= CardRollStartedHandler;
+                processor.CardRollCompleted -= CardRollCompletedHandler;
             }
 
             processors.Clear();
@@ -57,9 +59,10 @@ namespace Resto.Framework.Common.CardProcessor
                 try
                 {
                     processor.Configurate(config);
-                    processor.OnCardRolledEvent += ProcessorOnCardRolledEvent;
-                    processor.OnErrorEvent += ProcessorOnErrorEvent;
-                    processor.OnCardRollStartedEvent += ProcessorOnCardRollStartedEvent;
+                    processor.CardRollSucceeded += ProcessorOnCardRolledEvent;
+                    processor.CardRollFailed += ProcessorOnErrorEvent;
+                    processor.CardRollStarted += CardRollStartedHandler;
+                    processor.CardRollCompleted += CardRollCompletedHandler;
                 }
                 catch (Exception ex)
                 {
@@ -68,7 +71,18 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        private void ProcessorOnCardRollStartedEvent(object sender, EventArgs e)
+        protected abstract void ProcessorOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e);
+        protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
+
+        private void CardRollCompletedHandler(object sender, EventArgs e)
+        {
+            foreach (var handler in completedHandlers.ToList())
+            {
+                handler(sender, e);
+            }
+        }
+
+        private void CardRollStartedHandler(object sender, EventArgs e)
         {
             foreach (var handler in startHandlers.ToList())
             {
@@ -76,15 +90,25 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        protected abstract void ProcessorOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e);
-        protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
+        public void AddCardRollCompletedHandler(EventHandler ñardRollCompletedHandler)
+        {
+            completedHandlers.Add(ñardRollCompletedHandler);
+        }
 
-        public void AddCardRollStartHandler(EventHandler onCardRollStartedEvent)
+        public void RemoveCardRollCompletedHandler(EventHandler ñardRollCompletedHandler)
+        {
+            if (completedHandlers.Contains(ñardRollCompletedHandler))
+            {
+                completedHandlers.Remove(ñardRollCompletedHandler);
+            }
+        }
+
+        public void AddCardRollStartedHandler(EventHandler onCardRollStartedEvent)
         {
             startHandlers.Add(onCardRollStartedEvent);
         }
 
-        public void RemoveCardRollStartHandler(EventHandler onCardRollStartedEvent)
+        public void RemoveCardRollStartedHandler(EventHandler onCardRollStartedEvent)
         {
             if (startHandlers.Contains(onCardRollStartedEvent))
             {
@@ -97,9 +121,6 @@ namespace Resto.Framework.Common.CardProcessor
         public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type, int priority);
 
-        ///<summary>
-        ///
-        ///</summary>
         public void Attach()
         {
             Log.DebugFormat("Attach called. Enabled=[{0}]", Enabled);
@@ -178,7 +199,7 @@ namespace Resto.Framework.Common.CardProcessor
             PluginManager.LoadLibs(externalProcessors, pluginsDir, true);
             foreach (var processor in externalProcessors)
             {
-                bool active = processor.IsActive(config);
+                bool active = processor.CheckIsActive(config);
                 Log.DebugFormat("New processor [{0}] is active: [{1}]", processor.GetType(), active);
                 if (active)
                 {

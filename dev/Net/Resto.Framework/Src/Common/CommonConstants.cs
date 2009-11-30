@@ -136,6 +136,12 @@ namespace Resto.Framework.Common
 
         #region Printing
 
+
+        /// <summary>
+        /// Ширина ленты при печати полного отчета.
+        /// </summary>
+        public const int FullReportTapeWidth = 50;
+        
         /// <summary>
         /// Ширина ленты виртуального принтера.
         /// </summary>

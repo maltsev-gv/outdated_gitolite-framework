@@ -7,65 +7,54 @@ namespace Resto.Framework.Common.CardProcessor
     ///</summary>
     public abstract class Processor
     {
-        ///<summary>
-        ///
-        ///</summary>
         public virtual bool Enabled { get; set; }
-
         public bool Claimed { get; set; }
 
-        ///<summary>
-        ///
-        ///</summary>
         public abstract void Attach();
 
+        public event EventHandler CardRollStarted;
+        public event EventHandler CardRollCompleted;
+        public event EventHandler<EventArgs<IMagnetTrackData>> CardRollSucceeded;
+        public event EventHandler<EventArgs<string>> CardRollFailed;
 
-        public event EventHandler OnCardRollStartedEvent;
-        ///<summary>
-        ///
-        ///</summary>
-        public event EventHandler<EventArgs<IMagnetTrackData>> OnCardRolledEvent;
-
-        public event EventHandler<EventArgs<string>> OnErrorEvent;
-
-        protected void CallOnCardRollStartedEvent(object sender, EventArgs e)
+        protected void OnCardRollStarted(object sender, EventArgs e)
         {
-            if (OnCardRollStartedEvent != null)
+            if (CardRollStarted != null)
             {
-                OnCardRollStartedEvent(sender, e);
+                CardRollStarted(sender, e);
             }
         }
 
-        protected void CallOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e)
+        protected void OnCardRollCompleted(object sender, EventArgs e)
         {
-            if (OnCardRolledEvent != null)
+            if (CardRollCompleted != null)
             {
-                OnCardRolledEvent(sender, e);
+                CardRollCompleted(sender, e);
             }
         }
 
-        protected void CallOnErrorEvent(object sender, EventArgs<string> e)
+        protected void OnCardRollSucceeded(object sender, EventArgs<IMagnetTrackData> e)
         {
-            if (OnErrorEvent != null)
+            if (CardRollSucceeded != null)
             {
-                OnErrorEvent(sender, e);
+                CardRollSucceeded(sender, e);
             }
         }
 
-        ///<summary>
-        ///
-        ///</summary>
-        ///<param name="config"></param>
+        protected void OnCardRollFailed(object sender, EventArgs<string> e)
+        {
+            if (CardRollFailed != null)
+            {
+                CardRollFailed(sender, e);
+            }
+        }
+
         public virtual void Configurate(ICardReaderConfig config)
         {
-            
         }
 
-        public abstract bool IsActive(ICardReaderConfig config);
+        public abstract bool CheckIsActive(ICardReaderConfig config);
 
-        ///<summary>
-        ///
-        ///</summary>
         public abstract void Detach();
 
         public virtual void Claim()
