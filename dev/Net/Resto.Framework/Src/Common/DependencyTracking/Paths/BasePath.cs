@@ -111,7 +111,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                     throw new ArgumentNullException("dependencyObject");
 
                 if (HasChild)
-                    NotifyChildForStopTrackingtChanges(dependencyObject);
+                    NotifyChildForStopTrackingChanges(dependencyObject);
 
                 UnsubscribeFromChanges(dependencyObject);
 
@@ -121,7 +121,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
 
             protected abstract void NotifyChildForStartTrackingChanges([NotNull] DependencyObject dependencyObject);
 
-            protected abstract void NotifyChildForStopTrackingtChanges([NotNull] DependencyObject dependencyObject);
+            protected abstract void NotifyChildForStopTrackingChanges([NotNull] DependencyObject dependencyObject);
 
             protected abstract void SubscribeForChanges([NotNull] DependencyObject dependencyObject);
 

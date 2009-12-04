@@ -68,7 +68,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 StartChildTrackingChanges(dependencyObject, parentToChild[dependencyObject]);
             }
 
-            protected override void NotifyChildForStopTrackingtChanges(DependencyObject dependencyObject)
+            protected override void NotifyChildForStopTrackingChanges(DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
                 Debug.Assert(parentToChild.ContainsKey(dependencyObject));
