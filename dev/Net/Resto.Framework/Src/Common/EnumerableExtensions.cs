@@ -572,5 +572,13 @@ namespace Resto.Framework.Common
         {
             return ascending ? list.OrderBy(func) : list.OrderByDescending(func);
         }
+
+        public static TimeSpan Sum([NotNull] this IEnumerable<TimeSpan> seq)
+        {
+            if (seq == null)
+                throw new ArgumentNullException("seq");
+
+            return seq.Aggregate(TimeSpan.Zero, (subTotal, item) => subTotal + item);
+        }
     }
 }
