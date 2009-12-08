@@ -92,10 +92,16 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            gridView.BeginDataUpdate();
-            RestoClipboardData data = CilpboardDataFormer.FormClipboardData(operationType,gridView);
-            ClipboardHandler.CopyToClipboard(data);
-            gridView.EndDataUpdate();
+            try
+            {
+                gridView.BeginDataUpdate();
+                RestoClipboardData data = CilpboardDataFormer.FormClipboardData(operationType, gridView);
+                ClipboardHandler.CopyToClipboard(data);
+            }
+            finally
+            {
+                gridView.EndDataUpdate();
+            }
 
             if (AfterCopyToClipBoard != null)
             {
@@ -121,13 +127,19 @@ namespace Resto.Framework.UI.Common
                     return;
                 }
             }
-            gridView.BeginDataUpdate();
-            RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
-            if (data == null)
-                return;
-            List<object> pasteData = ClipboardDataLoader.LoadData(data, gridView);
-            List<int> pastedIndexes = PasteData(pasteData);
-            gridView.EndDataUpdate();
+            try
+            {
+                gridView.BeginDataUpdate();
+                RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
+                if (data == null)
+                    return;
+                List<object> pasteData = ClipboardDataLoader.LoadData(data, gridView);
+                List<int> pastedIndexes = PasteData(pasteData);
+            }
+            finally
+            {
+                gridView.EndDataUpdate();
+            }
             if (AfterPasteFromClipBoard != null)
             {
                 RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
