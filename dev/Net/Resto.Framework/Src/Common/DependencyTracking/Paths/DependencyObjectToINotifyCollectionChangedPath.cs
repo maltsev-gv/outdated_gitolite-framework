@@ -24,7 +24,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 #endregion
 
                 #region Ctor
-                public ObjectAndCollectionData([NotNull] DependencyObject dependencyObject,
+                internal ObjectAndCollectionData([NotNull] DependencyObject dependencyObject,
                     [NotNull] INotifyCollectionChanged collection)
                 {
                     this.dependencyObject = dependencyObject;
@@ -33,36 +33,36 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 #endregion
 
                 #region Props
-                public DependencyObject DependencyObject
+                internal DependencyObject DependencyObject
                 {
                     get { return dependencyObject; }
                 }
 
-                public INotifyCollectionChanged Collection
+                internal INotifyCollectionChanged Collection
                 {
                     get { return collection; }
                 }
 
-                public bool ContainsCollectionItems
+                internal bool IsCollectionEmpty
                 {
-                    get { return collectionItems.Count > 0; }
+                    get { return collectionItems.Count == 0; }
                 }
 
-                public IEnumerable<DependencyObject> CollectionItems
+                internal IEnumerable<DependencyObject> CollectionItems
                 {
                     get { return collectionItems; }
                 }
                 #endregion
 
                 #region Methods
-                public void AddCollectionItem([NotNull] DependencyObject item)
+                internal void AddCollectionItem([NotNull] DependencyObject item)
                 {
                     Debug.Assert(item != null);
 
                     collectionItems.Add(item);
                 }
 
-                public void RemoveCollectionItem([NotNull] DependencyObject item)
+                internal void RemoveCollectionItem([NotNull] DependencyObject item)
                 {
                     Debug.Assert(item != null);
 
@@ -191,7 +191,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 Debug.Assert(dependencyObject != null);
 
                 var data = trackingData[dependencyObject];
-                Debug.Assert(!data.ContainsCollectionItems);
+                Debug.Assert(data.IsCollectionEmpty);
 
                 foreach (var collectionElement in EnumerateCollectionOfObject(dependencyObject).Where(obj => obj != null))
                 {
@@ -214,7 +214,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                     StopChildTrackingChanges(dependencyObject, collectionElement);
                 }
 
-                Debug.Assert(!data.ContainsCollectionItems);
+                Debug.Assert(data.IsCollectionEmpty);
             }
 
             private IEnumerable<DependencyObject> EnumerateCollectionOfObject(
@@ -280,7 +280,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 if (args.OldItems != null)
                 {
                     // Приведение типа безопасно, так как тип значения уже проверялся при подписке
-                    foreach (var itemObject in args.OldItems.Cast<object>().Where(item => item != null).Cast<DependencyObject>())
+                    foreach (var itemObject in args.OldItems.Cast<DependencyObject>().Where(item => item != null))
                     {
                         data.RemoveCollectionItem(itemObject);
 
@@ -311,17 +311,14 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
             {
                 Debug.Assert(obj != null);
 
-                DependencyObject dependencyObject;
                 try
                 {
-                    dependencyObject = (DependencyObject)obj;
+                    return (DependencyObject)obj;
                 }
                 catch (InvalidCastException castException)
                 {
                     throw new Exception(COLLECTION_ELEMENT_IS_NOT_DEPENDENCY_OBJECT, castException);
                 }
-
-                return dependencyObject;
             }
             #endregion
         }
