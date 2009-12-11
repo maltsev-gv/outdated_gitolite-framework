@@ -43,7 +43,7 @@ namespace Resto.Framework.Common.CardProcessor
             foreach (Processor processor in processors)
             {
                 Log.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
-                processor.CardRollSucceeded -= ProcessorOnCardRolledEvent;
+                processor.CardRollSucceeded -= ProcessorOnCardRolledHandler;
                 processor.CardRollFailed -= ProcessorOnErrorEvent;
                 processor.CardRollStarted -= CardRollStartedHandler;
                 processor.CardRollCompleted -= CardRollCompletedHandler;
@@ -59,7 +59,7 @@ namespace Resto.Framework.Common.CardProcessor
                 try
                 {
                     processor.Configurate(config);
-                    processor.CardRollSucceeded += ProcessorOnCardRolledEvent;
+                    processor.CardRollSucceeded += ProcessorOnCardRolledHandler;
                     processor.CardRollFailed += ProcessorOnErrorEvent;
                     processor.CardRollStarted += CardRollStartedHandler;
                     processor.CardRollCompleted += CardRollCompletedHandler;
@@ -71,7 +71,7 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        protected abstract void ProcessorOnCardRolledEvent(object sender, EventArgs<IMagnetTrackData> e);
+        protected abstract void ProcessorOnCardRolledHandler(object sender, EventArgs<IMagnetTrackData> e);
         protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
 
         private void CardRollCompletedHandler(object sender, EventArgs e)
@@ -116,10 +116,13 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, string type);
-        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type);
-        public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
-        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type, int priority);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type);
+        public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, IEnumerable<SubCardHandlerInfo> types);
+        public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, EventHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
+        public abstract void RemoveMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> successHandler);
+        public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, int priority);
 
         public void Attach()
         {

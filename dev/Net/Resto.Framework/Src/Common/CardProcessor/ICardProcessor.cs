@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Resto.Framework.Common.CardProcessor
 {
@@ -9,35 +10,27 @@ namespace Resto.Framework.Common.CardProcessor
     {
         bool Enabled { get; set; }
 
-        void AddCardRollStartedHandler(EventHandler onCardRollStartedEvent);
-        void RemoveCardRollStartedHandler(EventHandler onCardRollStartedEvent);
-        ///<summary>
-        /// Подписываемся на событие прокатки карты
-        ///</summary>
-        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, string type);
-        /// <summary>
-        /// Подписываемся на событие прокатки карты
-        /// </summary>
-        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent, EventHandler errorHandler, string type);
-        ///<summary>
-        /// Отписываемся от события прокатки карты
-        ///</summary>
-        void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> onCardRolledEvent);
-        ///<summary>
-        /// Подключает все доступные на данный момент процессоры
-        ///</summary>
+        void AddCardRollStartedHandler(EventHandler onCardRollStartedHandler);
+        void RemoveCardRollStartedHandler(EventHandler onCardRollStartedHandler);
+        /// <summary>Подписыться на событие прокатки карты.</summary>
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type);
+        /// <summary>Подписаться на событие прокатки карты.</summary>
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type);
+        /// <summary>Отписаться от события прокатки карты.</summary>
+        void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler);
+        /// <summary>Подписаться на событие прокатки карты, приводящей к обработке несколькими парсерами.</summary>
+        void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, IEnumerable<SubCardHandlerInfo> types);
+        /// <summary>Подписаться на событие прокатки карты, приводящей к обработке несколькими парсерами.</summary>
+        void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, EventHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
+        /// <summary>Отписаться от события прокатки карты, приводящей к обработке несколькими парсерами.</summary>
+        void RemoveMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler);
+        /// <summary>Подключить все доступные на данный момент процессоры.</summary>
         void Attach();
-        ///<summary>
-        /// Отключает все доступные на данный момент процессоры
-        ///</summary>
+        /// <summary>Отключить все доступные на данный момент процессоры.</summary>
         void Detach();
-        /// <summary>
-        /// Подписка на событие о завершении прокатки карты. Обработчки вызваны или закончилось ошибкой.
-        /// </summary>
+        /// <summary>Подписаться на событие о завершении прокатки карты. Обработчки вызваны или закончилось ошибкой.</summary>
         void AddCardRollCompletedHandler(EventHandler сardRollCompletedHandler);
-        /// <summary>
-        /// Отписка от события о завершении прокатки карты.
-        /// </summary>
+        /// <summary>Отписаться от события о завершении прокатки карты.</summary>
         void RemoveCardRollCompletedHandler(EventHandler сardRollCompletedHandler);
     }
 }

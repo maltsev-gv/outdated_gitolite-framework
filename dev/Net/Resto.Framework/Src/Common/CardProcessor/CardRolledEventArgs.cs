@@ -14,10 +14,6 @@ namespace Resto.Framework.Common.CardProcessor
         /// </summary>
         public bool Handled { get; set; }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CardRolledEventArgs"/> class.
-        /// </summary>
-        /// <param name="cardInfo">The card track parsing result.</param>
         public CardRolledEventArgs(ICardInfo cardInfo)
         {
             CardInfo = cardInfo;
