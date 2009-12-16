@@ -31,17 +31,18 @@ namespace Resto.Framework.Xml
 
         public override PersistedEntity CreatePersistedEntity(Guid id, Type type)
         {
-            if (persistedEntities.ContainsKey(id))
+            PersistedEntity result;
+            if (persistedEntities.TryGetValue(id, out result))
             {
-                return persistedEntities[id];
+                return result;
             }
 
             var converter = (CompoundConverter) XMLConverter.GetConverter(type);
-            var entity = (PersistedEntity) converter.ConstructObject();
-            CompoundConverter.idField.SetValue(entity, id);
-            persistedEntities[id] = entity;
-            uninitializedEntities[id] = entity;
-            return entity;
+            result = (PersistedEntity) converter.ConstructObject();
+            CompoundConverter.idField.SetValue(result, id);
+            persistedEntities[id] = result;
+            uninitializedEntities[id] = result;
+            return result;
         }
 
         public override PersistedEntity GetPersistedEntity(Guid id, Type type)

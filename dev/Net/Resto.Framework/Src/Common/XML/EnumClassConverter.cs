@@ -10,7 +10,7 @@ namespace Resto.Framework.Xml
 
         public EnumClassConverter(Type enumClassType)
         {
-            methodParse = enumClassType.GetMethod("Parse", new Type[] { typeof(string) });
+            methodParse = enumClassType.GetMethod("Parse", new [] { typeof(string) });
             propertyValue = enumClassType.GetProperty("_Value", typeof(string));
             if (!methodParse.IsStatic)
             {

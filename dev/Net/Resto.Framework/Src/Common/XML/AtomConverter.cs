@@ -1,4 +1,3 @@
-using System.Text;
 using System.Xml;
 
 namespace Resto.Framework.Xml
@@ -23,20 +22,23 @@ namespace Resto.Framework.Xml
             {
                 return Parse("");
             }
-            StringBuilder sb = new StringBuilder();
-            while (reader.Read() && reader.NodeType != XmlNodeType.EndElement)
+            string value = null;
+            while (reader.Read())
             {
-                switch (reader.NodeType)
+                XmlNodeType nodeType = reader.NodeType;
+                if (nodeType == XmlNodeType.EndElement) break;
+
+                switch (nodeType)
                 {
                     case XmlNodeType.Text:
                     case XmlNodeType.CDATA:
-                        sb.Append(reader.Value);
+                        value += reader.Value;
                         break;
                     case XmlNodeType.Element:
                         throw new ConverterException("Unexpected element in atom field: " + reader.Name + ", value:" + reader.Value);
                 }
             }
-            return Parse(sb.ToString());
+            return Parse(value ?? string.Empty);
         }
 
         public virtual string ObjectToString(object value, int depth)

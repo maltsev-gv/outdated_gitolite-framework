@@ -2,7 +2,7 @@ using System;
 
 namespace Resto.Framework.Data
 {
-    public class ParsedEntitiesUpdateItem
+    public sealed class ParsedEntitiesUpdateItem
     {
         private Guid id;
         private string type;

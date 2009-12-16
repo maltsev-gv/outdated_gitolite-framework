@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using log4net;
 using Resto.Framework.Common;
@@ -117,6 +118,8 @@ namespace Resto.Framework.Data
         protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
 
+        private static readonly Dictionary<Type, Type> rootTypes = new Dictionary<Type, Type>();
+
         #endregion Data Members
 
         #region Properties
@@ -215,7 +218,12 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                return entities.ContainsKey(id) && entities[id] is T;
+                PersistedEntity entity;
+                if (!entities.TryGetValue(id, out entity))
+                {
+                    return false;
+                }
+                return entity is T;
             }
             finally
             {
@@ -228,7 +236,12 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                return entities.ContainsKey(entity.Id) && entities[entity.Id] == entity;
+                PersistedEntity existingEntity;
+                if (!entities.TryGetValue(entity.Id, out existingEntity))
+                {
+                    return false;
+                }
+                return existingEntity == entity;
             }
             finally
             {
@@ -241,11 +254,12 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                if (!entities.ContainsKey(id))
+                PersistedEntity entity;
+                if (!entities.TryGetValue(id, out entity))
                 {
                     throw new RestoException("Entity with given id was not found: " + id);
                 }
-                return entities[id];
+                return entity;
             }
             finally
             {
@@ -274,10 +288,19 @@ namespace Resto.Framework.Data
 
         protected static Type GetRootType(Type entityType)
         {
-            Type rootType = entityType;
+            Type rootType;
+            if (rootTypes.TryGetValue(entityType, out rootType))
+            {
+                return rootType;
+            }
+            rootType = entityType;
             while (rootType != null)
             {
-                if (rootType.GetCustomAttributes(typeof(RootEntity), false).Length > 0) return rootType;
+                if (rootType.GetCustomAttributes(typeof(RootEntity), false).Length > 0)
+                {
+                    rootTypes[entityType] = rootType;
+                    return rootType;                    
+                }
                 rootType = rootType.BaseType;
             }
             throw new RestoException("Class and its superclasses are not annotated with [RootEntity]: " + entityType);
@@ -296,14 +319,10 @@ namespace Resto.Framework.Data
                 Type type = GetRootType(entity.GetType());
 
                 EntityList<PersistedEntity> list;
-                if (entitiesByType.ContainsKey(type))
-                {
-                    list = entitiesByType[type];
-                }
-                else
+                if (!entitiesByType.TryGetValue(type, out list))
                 {
                     list = new EntityList<PersistedEntity>();
-                    entitiesByType[type] = list;
+                    entitiesByType[type] = list;                    
                 }
 
                 list.Add(entity);
@@ -475,12 +494,13 @@ namespace Resto.Framework.Data
             }
 
 
-            Dictionary<PersistedEntity, EntityEventType> entityEvents;
+            // помещать события об изменении объектов будем в список - добавление в него быстрей, чем в коллекцию
+            List<KeyValuePair<PersistedEntity, EntityEventType>> entityEvents;
+
             accessLock.EnterWriteLock();
             try
             {
-                entityEvents = new Dictionary<PersistedEntity, EntityEventType>();
-                Set<Guid> existingIds = new Set<Guid>();
+                entityEvents = new List<KeyValuePair<PersistedEntity, EntityEventType>>(update.Items.Count);
 
                 int updateCounter = 0;
                 int createCounter = 0;
@@ -488,42 +508,42 @@ namespace Resto.Framework.Data
 
                 foreach (ParsedEntitiesUpdateItem item in update.Items)
                 {
-                    existingIds.Add(item.Id);
                     if (Contains(item.Id))
                     {
                         PersistedEntity oldValue = Get(item.Id);
                         if (item.Deleted)
                         {
                             Remove(oldValue);
-                            entityEvents[oldValue] = EntityEventType.REMOVED;
+                            entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(oldValue, EntityEventType.REMOVED));
                             deleteCounter++;
                         }
                         else
                         {
                             XMLConverter.ShallowCopy(item.Entity, oldValue);
-                            entityEvents[oldValue] = EntityEventType.UPDATED;
+                            entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(oldValue, EntityEventType.UPDATED));
                             updateCounter++;
                         }
                     }
                     else if (!item.Deleted)
                     {
                         Add(item.Entity);
-                        entityEvents[item.Entity] = EntityEventType.CREATED;
+                        entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(item.Entity, EntityEventType.CREATED));
                         createCounter++;
                     }
                 }
 
                 if (update.FullUpdate)
                 {
-                    Set<Guid> containedIds = new Set<Guid>(entities.Keys);
-                    foreach (Guid id in containedIds.Difference(existingIds))
+                    // не создаем вспомогательных списков для вычисления разницы между сущесвующими и пришедшими объектами,
+                    // т.к. это чревато большим overhead'ом по памяти
+                    foreach (Guid id in entities.Keys.Except(update.Items.Select(entity => entity.Id)))
                     {
                         PersistedEntity entity = Get(id);
                         // удаляем только Entity, которые присылаются с сервера
                         if (IsServerSideEntity(entity))
                         {
                             Remove(entity);
-                            entityEvents[entity] = EntityEventType.REMOVED;
+                            entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(entity, EntityEventType.REMOVED));
                             deleteCounter++;
                         }
                     }
@@ -562,11 +582,9 @@ namespace Resto.Framework.Data
 
             LOG.Info("Processing listeners");
 
-            foreach (PersistedEntity entity in entityEvents.Keys)
+            foreach (KeyValuePair<PersistedEntity, EntityEventType> kvp in entityEvents)
             {
-                EntityEventType eventType = entityEvents[entity];
-
-                CallEntityEvent(entity, eventType);
+                CallEntityEvent(kvp.Key, kvp.Value);
             }
 
             return true;

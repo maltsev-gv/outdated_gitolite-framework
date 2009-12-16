@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Xml;
 using JetBrains.Annotations;
@@ -10,6 +11,8 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    public delegate object CreateInstanceDelegate(Type type);
+
     public class CompoundConverter : ITypeConverter
     {
         #region Оптимизация чтения/записи данных в объекты
@@ -29,7 +32,7 @@ namespace Resto.Framework.Xml
         /// отключает проверки видимости поля для вызывающего поля и консистентного состояния объекта, 
         /// что дает прирост скорости ~25..30%
         /// </summary>
-        internal class FieldInfoEx
+        public class FieldInfoEx
         {
             // Исходное MemberInfo 
             private readonly FieldInfo fieldInfo;
@@ -61,7 +64,7 @@ namespace Resto.Framework.Xml
             /// </summary>
             /// <param name="obj">Объект, содержащий поле</param>
             /// <returns>Значение поля</returns>
-            internal object GetValue(object obj)
+            public object GetValue(object obj)
             {
                 return getValue(obj, false, false);
             }
@@ -71,7 +74,7 @@ namespace Resto.Framework.Xml
             /// </summary>
             /// <param name="obj">Объект, содержащий поле</param>
             /// <param name="value">Значение поля</param>
-            internal void SetValue(object obj, object value)
+            public void SetValue(object obj, object value)
             {
                 setValue(obj, value, BindingFlags.Default, binder, null, false, false);
             }
@@ -87,63 +90,116 @@ namespace Resto.Framework.Xml
         }
         #endregion
 
+        #region consts
+
+        private static CreateInstanceDelegate defaultCreateInstance = type => Activator.CreateInstance(type, true);
+
+        public static readonly CreateInstanceDelegate CreateUninitializedInstance = FormatterServices.GetUninitializedObject;
+
+        #endregion
+
         private static readonly object notFoundValue = new object();
 
         private readonly Type type;
         private readonly XmlCompoundHelper helper;
         private readonly List<FieldInfoEx> fields;
         private readonly object[] valuesPrototype;
-        public static readonly FieldInfo idField = typeof(Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        private readonly ConstructorInfo cons;
         private readonly bool isEntity;
         private readonly bool isPersistedEntity;
+
+        private readonly CreateInstanceDelegate createInstance;
+
+        public static readonly FieldInfoEx idField;
+        private static readonly ITypeConverter stringConverter;
+
+        private static readonly Dictionary<Type, List<FieldInfo>> typesWithIgnoredFields = new Dictionary<Type, List<FieldInfo>>();
+        private static readonly Dictionary<Type, CreateInstanceDelegate> typesWithOverridedCreateInstance = new Dictionary<Type, CreateInstanceDelegate>();
+
+        static CompoundConverter()
+        {
+            stringConverter = XMLConverter.GetConverter(typeof (string));
+            idField = new FieldInfoEx(typeof (Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
+        }
+
+        /// <summary>
+        /// Указать поле, которое будет игнорироваться при сериализации/десериализации
+        /// </summary>
+        /// <param name="type">Тип</param>
+        /// <param name="field">Поле</param>
+        public static void RegisterIgnoredFieldForType(Type type, FieldInfo field)
+        {
+            if (!typesWithIgnoredFields.ContainsKey(type))
+            {
+                typesWithIgnoredFields[type] = new List<FieldInfo>();
+            }
+            typesWithIgnoredFields[type].Add(field);
+        }
+
+        /// <summary>
+        /// Установить метод для создания экземпляров всех типов
+        /// </summary>
+        /// <param name="createInstanceDelegate">Метод создания экземпляра</param>
+        public static void SetDefaultCreateInstanceDelegate(CreateInstanceDelegate createInstanceDelegate)
+        {
+            defaultCreateInstance = createInstanceDelegate;    
+        }
+
+        /// <summary>
+        /// Устновить метод, для создания экземпляров конкретного типа
+        /// </summary>
+        /// <param name="type">Тип</param>
+        /// <param name="createInstanceDelegate">Метод создания экземпляра</param>
+        public static void SetCreateInstanceDelegateForType(Type type, CreateInstanceDelegate createInstanceDelegate)
+        {
+            typesWithOverridedCreateInstance[type] = createInstanceDelegate;
+        }
 
         public CompoundConverter(Type type)
         {
             this.type = type;
 
-            cons = type.GetConstructor(
-                BindingFlags.Public |
-                BindingFlags.NonPublic |
-                BindingFlags.Instance,
-                null,
-                Type.EmptyTypes,
-                null);
-
-            if (cons == null)
-            {
-                cons = type.GetConstructor(Type.EmptyTypes);
-            }
-
-            if (cons == null) throw new ConverterException("Unable to find default constructor for " + type);
             fields = new List<FieldInfoEx>();
 
+            
+            // сразу определяем, какой метод будет использоваться для создания экземпляров
+            createInstance = typesWithOverridedCreateInstance.ContainsKey(type) 
+                ? typesWithOverridedCreateInstance[type] 
+                : defaultCreateInstance;
+
             helper = new XmlCompoundHelper(type.ToString());
+
+            List<FieldInfo> ignoredFields = typesWithIgnoredFields.ContainsKey(type)
+                                                ? typesWithIgnoredFields[type]
+                                                : null;
 
             for (Type baseType = type; baseType != typeof(object); baseType = baseType.BaseType)
             {
                 FieldInfo[] baseFields = baseType.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                 foreach (FieldInfo field in baseFields)
-                {                    
-                    if (field.GetCustomAttributes(typeof(Transient), false).Length == 0)
+                {
+                    if (field.IsStatic)
+                        continue;
+
+                    if (field.FieldType.IsSubclassOf(typeof(Delegate)))
+                        continue;
+                   
+                    if (field.GetCustomAttributes(typeof(Transient), false).Length > 0)
+                        continue;
+
+                    if ((ignoredFields != null) && (ignoredFields.Contains(field)))
+                        continue;
+
+                    fields.Add(new FieldInfoEx(field));
+
+                    if (field.GetCustomAttributes(typeof (HasDefaultValue), true).Length > 0)
                     {
-                        if (!field.IsStatic)
-                        {
-                            if (!field.FieldType.IsSubclassOf(typeof(Delegate)))
-                            {
-                                fields.Add(new FieldInfoEx(field));
-                                if (field.GetCustomAttributes(typeof(HasDefaultValue), true).Length > 0)
-                                {
-                                    helper.AddOptionalElement(field.Name);
-                                }
-                                if (field.GetCustomAttributes(typeof(NotNullAttribute), true).Length > 0)
-                                {
-                                    helper.AddNotNullElement(field.Name);
-                                }
-                                helper.AddElement(field.Name, field.FieldType);
-                            }
-                        }
+                        helper.AddOptionalElement(field.Name);
                     }
+                    if (field.GetCustomAttributes(typeof (NotNullAttribute), true).Length > 0)
+                    {
+                        helper.AddNotNullElement(field.Name);
+                    }
+                    helper.AddElement(field.Name, field.FieldType);
                 }
             }
 
@@ -155,6 +211,7 @@ namespace Resto.Framework.Xml
                 valuesPrototype[i] = notFoundValue;
 
         }
+
 
         public virtual void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
@@ -200,14 +257,14 @@ namespace Resto.Framework.Xml
         {
             if (!byValue && isPersistedEntity)
             {
-                string idStr = (string)XMLConverter.GetConverter(typeof(string)).ReadElementContent(reader, false, context);
+                string idStr = (string)stringConverter.ReadElementContent(reader, false, context);
                 Guid id = GuidGenerator.ParseGuid(idStr);
                 return context.GetPersistedEntity(id, type);
             }
             else
             {
                 object obj;
-                Guid? id = null;
+                Guid id = Guid.Empty;
                 if (isEntity)
                 {
                     string idStr = reader.GetAttribute("eid");
@@ -216,48 +273,49 @@ namespace Resto.Framework.Xml
                 }
                 if (isPersistedEntity)
                 {
-                    obj = context.CreatePersistedEntity(id.Value, type);
+                    obj = context.CreatePersistedEntity(id, type);
                 }
                 else if (isEntity)
                 {
-                    if (context.ContainsChildEntity(id.Value))
+                    if (context.ContainsChildEntity(id))
                     {
                         //Child entity was already parsed
                         //Skipping xml content to next close tag
                         if (!reader.IsEmptyElement)
                         {
-                            while (reader.Read() && reader.NodeType != XmlNodeType.EndElement)
+
+                            while (reader.Read())
                             {
-                                switch (reader.NodeType)
+                                XmlNodeType nodeType = reader.NodeType;
+                                if (nodeType == XmlNodeType.EndElement) break;
+                                switch (nodeType)
                                 {
                                     case XmlNodeType.Text:
                                     case XmlNodeType.CDATA:
-                                        throw new ConverterException("Unexpected content in reference field: " + reader.Name + " id: " + id);
+                                        throw new ConverterException("Unexpected content in reference field: " +
+                                                                     reader.Name + " id: " + id);
                                     case XmlNodeType.Element:
-                                        throw new ConverterException("Unexpected element in reference field: " + reader.Name + " id: " + id);
+                                        throw new ConverterException("Unexpected element in reference field: " +
+                                                                     reader.Name + " id: " + id);
                                 }
                             }
                         }
-                        return context.GetChildEntity(id.Value);
+                        return context.GetChildEntity(id);
                     }
-                    else
+                    //Creating child entity and saving it in context
+                    obj = ConstructObject();
+                    Entity e = (Entity) obj;
+                    idField.SetValue(e, id);
+                    if (id != Guid.Empty || !context.SaveZeroChildEntities)
                     {
-                        //Creating child entity and saving it in context
-                        obj = ConstructObject();
-                        Entity e = (Entity)obj;
-                        idField.SetValue(e, id);
-                        if (id.Value != Guid.Empty || !context.SaveZeroChildEntities)
-                        {
-                            context.SetChildEntity(id.Value, e);
-                        }
+                        context.SetChildEntity(id, e);
                     }
                 }
                 else
                 {
                     obj = ConstructObject();
                 }
-                EntitiesCache childContext = isPersistedEntity ? new AggregateEntitiesCache(context) : context;
-                ReadObject(childContext, obj, reader);
+                ReadObject(context, obj, reader);
                 if (isPersistedEntity)
                 {
                     PersistedEntity entity = (PersistedEntity)obj;
@@ -299,45 +357,39 @@ namespace Resto.Framework.Xml
             {
                 if (value is Entity)
                 {
-                    return GuidGenerator.FormatGuid(((Entity)value).Id);
+                    return GuidGenerator.FormatGuid(((Entity) value).Id);
+                }
+                return value.GetType().Name + "@" + value.GetHashCode();
+            }
+            StringBuilder builder = new StringBuilder();
+            builder.Append("{");
+
+            for (int i = 0; i < fields.Count; i++)
+            {
+                FieldInfoEx field = fields[i];
+                object fieldValue = field.GetValue(value);
+                if (i > 0) builder.Append(", ");
+                builder.Append(field.Name);
+                builder.Append(": ");
+                string fieldStr;
+                if (fieldValue is Entity)
+                {
+                    fieldStr = GuidGenerator.FormatGuid(((Entity) fieldValue).Id);
                 }
                 else
                 {
-                    return value.GetType().Name + "@" + value.GetHashCode();
+                    fieldStr = XMLConverter.ObjectToString(fieldValue, depth - 1);
                 }
+                builder.Append(fieldStr);
+                builder.Append("}");
             }
-            else
-            {
-                StringBuilder builder = new StringBuilder();
-                builder.Append("{");
 
-                for (int i = 0; i < fields.Count; i++)
-                {
-                    FieldInfoEx field = fields[i];
-                    object fieldValue = field.GetValue(value);
-                    if (i > 0) builder.Append(", ");
-                    builder.Append(field.Name);
-                    builder.Append(": ");
-                    string fieldStr;
-                    if (fieldValue is Entity)
-                    {
-                        fieldStr = GuidGenerator.FormatGuid(((Entity)fieldValue).Id);
-                    }
-                    else
-                    {
-                        fieldStr = XMLConverter.ObjectToString(fieldValue, depth - 1);
-                    }
-                    builder.Append(fieldStr);
-                    builder.Append("}");
-                }
-
-                return builder.ToString();
-            }
+            return builder.ToString();
         }
 
         public object ConstructObject()
         {
-            return cons.Invoke(new Object[0]);
+            return createInstance(type);
         }
     }
 

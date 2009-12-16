@@ -11,6 +11,8 @@ namespace Resto.Framework.Xml
     public class FlagConverter : AtomConverter
     {
         private const string separator = "|";
+        private static readonly string[] separatorSplitArg = new[] { separator };
+
         private readonly Dictionary<string, object> nameToValue = new Dictionary<string, object>();
         private readonly Dictionary<object, string> valueToName = new Dictionary<object, string>();
 
@@ -41,7 +43,7 @@ namespace Resto.Framework.Xml
         public override object Parse(string text)
         {
             object result = null;
-            foreach (string str in text.Split(new[] {separator}, StringSplitOptions.RemoveEmptyEntries))
+            foreach (string str in text.Split(separatorSplitArg, StringSplitOptions.RemoveEmptyEntries))
             {
                 if (result == null)
                     result = nameToValue[str];

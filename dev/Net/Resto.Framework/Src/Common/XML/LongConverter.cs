@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace Resto.Framework.Xml
 {
@@ -6,7 +7,7 @@ namespace Resto.Framework.Xml
     {
         public override object Parse(string text)
         {
-            return Int64.Parse(text);
+            return Int64.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
         }
     }
 

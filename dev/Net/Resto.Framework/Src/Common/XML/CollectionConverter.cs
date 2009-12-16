@@ -15,26 +15,26 @@ namespace Resto.Framework.Xml
 
         private const string itemTag = "i";
 
-        private readonly ConstructorInfo cons;
+        private readonly Type collectionType;
         protected readonly Type elementType;
         private readonly MethodInfo methodAdd;
         private readonly bool isByValueList;
         private readonly bool allowNulls;
 
-        public CollectionConverter(Type collectionType, bool isByValueList, bool allowNulls)
+        public CollectionConverter(Type colType, bool isByValueList, bool allowNulls)
         {
-            if (!IsCollection(collectionType))
+            if (!IsCollection(colType))
             {
-                throw new ArgumentException("Type is not collection: " + collectionType);
+                throw new ArgumentException("Type is not collection: " + colType);
             }
 
-            collectionType = Normalize(collectionType);
+            collectionType = Normalize(colType);
 
             elementType = GetElementType(collectionType);
             this.isByValueList = isByValueList;
             this.allowNulls = allowNulls;
 
-            cons = collectionType.GetConstructor(new Type[0]);
+            ConstructorInfo cons = collectionType.GetConstructor(new Type[0]);
             if (cons == null) throw new ArgumentException();
 
             methodAdd = collectionType.GetMethod("Add", new [] { elementType });
@@ -85,10 +85,12 @@ namespace Resto.Framework.Xml
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            object value = cons.Invoke(new object[0]);
-            ICollection coll = (ICollection)value;
+            object value = Activator.CreateInstance(collectionType, true);
+           
+            IList list = value as IList;
+            ICollection coll = list == null ? (ICollection)value : null;
 
-            if (reader.IsEmptyElement) return coll;
+            if (reader.IsEmptyElement) return list ?? coll;
 
             while (reader.Read())
             {
@@ -106,12 +108,20 @@ namespace Resto.Framework.Xml
                         }
                         else
                         {
-                            methodAdd.Invoke(coll, new [] { item });
+                            // если есть возможность - используем для добавления метод IList.Add, он быстрее, чем вызов через Reflection
+                            if (list != null)
+                            {
+                                list.Add(item);    
+                            }
+                            else
+                            {
+                                methodAdd.Invoke(coll, new [] {item});
+                            }
                         }
                         break;
 
                     case XmlNodeType.EndElement:
-                        return coll;
+                        return list ?? coll;
                 }
             }
 

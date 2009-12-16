@@ -3,7 +3,7 @@ using System;
 namespace Resto.Framework.Data
 {
     [DataClass("DataUpdate")]
-    public abstract partial class DataUpdate
+    public abstract class DataUpdate
     {
         private Guid? serverInstanceId;
         private int revision;

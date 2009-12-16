@@ -23,33 +23,35 @@ namespace Resto.Framework.Data
 
         public static Type GetType(string className)
         {
-            if (!classes.ContainsKey(className))
+            Type type;
+            if (classes.TryGetValue(className, out type))
             {
-                Type type = Type.GetType(className);
-                if (type == null)
-                {
-                    throw new ArgumentException("Undefined class name: " + className);
-                }
                 return type;
             }
-            return classes[className];
+
+            type = Type.GetType(className);
+            if (type == null)
+            {
+                throw new ArgumentException("Undefined class name: " + className);
+            }
+            return type;
         }
 
         public static string GetClassName(Type type)
         {
-            if (classNames.ContainsKey(type))
+            string className;
+            if (classNames.TryGetValue(type, out className))
             {
-                return classNames[type];
+                return className;
             }
-            else if (type.IsGenericType && classNames.ContainsKey(type.GetGenericTypeDefinition()))
+
+            if (type.IsGenericType && classNames.ContainsKey(type.GetGenericTypeDefinition()))
             {
                 return classNames[type.GetGenericTypeDefinition()];
             }
-            else
-            {
-                string assemblyName = type.Assembly.FullName;
-                return type.FullName + (assemblyName != null ? ", " + assemblyName.Substring(0, assemblyName.IndexOf(",")) : string.Empty);
-            }
+            
+            string assemblyName = type.Assembly.FullName;
+            return type.FullName + (assemblyName != null ? ", " + assemblyName.Substring(0, assemblyName.IndexOf(",")) : string.Empty);
         }
 
         private static string ComputeClassName(ICustomAttributeProvider type)

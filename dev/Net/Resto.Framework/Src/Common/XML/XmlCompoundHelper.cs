@@ -66,7 +66,7 @@ namespace Resto.Framework.Xml
 
         public void Read(XmlReader reader, EntitiesCache context, object[] values)
         {
-            bool[] valuesRead = new bool[Count];
+            //bool[] valuesRead = new bool[Count];
 
             if (reader.IsEmptyElement)
             {
@@ -91,20 +91,20 @@ namespace Resto.Framework.Xml
                             reader.Skip();
                             continue;
                         }
-                        int index = nameToIndex[reader.Name];
+                        int index = nameToIndex[elementName];
                         Type type = types[index];
 
                         object value = XMLConverter.ParseElement(type, reader, context, false);
-                        if (value != null || !notNullElements.Contains(reader.Name))
+                        if (value != null || !notNullElements.Contains(elementName))
                         {
                             values[index] = value;
                         }
-                        else if (!optionalElements.Contains(reader.Name))
+                        else if (!optionalElements.Contains(elementName))
                         {
                             //Should be exception here, but current DB has some incorrect data
                             logWrapper.Log.Warn("Null value in not-null field: " + reader.Name + ". " + description);
                         }
-                        valuesRead[index] = true;
+                        //valuesRead[index] = true;
                         reader.Read();
                         break;
 

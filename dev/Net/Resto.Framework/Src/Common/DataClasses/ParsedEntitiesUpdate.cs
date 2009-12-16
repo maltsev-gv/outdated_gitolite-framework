@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Resto.Framework.Data
 {
     [DataClass("ParsedEntitiesUpdate")]
-    public partial class ParsedEntitiesUpdate : DataUpdate
+    public class ParsedEntitiesUpdate : DataUpdate
     {
         private List<ParsedEntitiesUpdateItem> items;
         private bool fullUpdate;

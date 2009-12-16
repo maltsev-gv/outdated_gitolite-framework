@@ -2,6 +2,7 @@ using System;
 
 namespace Resto.Framework.Data
 {
+    [DataClass("EntitiesUpdateItem")]
     public class EntitiesUpdateItem
     {
         private Guid id;

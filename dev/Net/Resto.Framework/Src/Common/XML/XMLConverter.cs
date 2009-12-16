@@ -66,19 +66,29 @@ namespace Resto.Framework.Xml
 
         public static ITypeConverter GetConverter(Type type)
         {
-            //–азворачиваем Nullable<T> в T, конвертер дл€ них один и тот же
-            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+            ITypeConverter result;
+            // сначала ищем в кеше конвертер дл€ запрошенного типа
+            if (converters.TryGetValue(type, out result))
+            {
+                return result;
+            }
+
+            // если не находим - разворачиваем Nullable<T> в T (конвертер дл€ них один и тот же)
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof (Nullable<>))
             {
                 type = type.GetGenericArguments()[0];
             }
 
-            if (!converters.ContainsKey(type))
+            // снова ищем в кеша
+            if (converters.TryGetValue(type, out result))
             {
-                ITypeConverter converter = CreateConverter(type);
-                converters[type] = converter;
-                return converter;
+                return result;
             }
-            return converters[type];
+
+            // если не нашли до сих пор - создаем новый конвертер и помещаем в кеш
+            result = CreateConverter(type);
+            converters[type] = result;
+            return result;
         }
 
         public static string GetXmlText(object value)
@@ -90,14 +100,26 @@ namespace Resto.Framework.Xml
         {
             StringBuilder sb = new StringBuilder();
             StringWriter w = new StringWriterWithEncoding(sb, Encoding.UTF8);
-            XmlTextWriter writer = new XmlTextWriter(w);
-            if (context.FancyFormat)
+            XmlWriterSettings settings = new XmlWriterSettings
+                                             {
+                                                 CheckCharacters = false,
+                                                 Encoding = Encoding.UTF8,
+                                                 OmitXmlDeclaration = context.OmitXmlDeclaration,
+                                                 Indent = context.FancyFormat,
+                                                 CloseOutput = true
+                                             };
+
+            using (XmlWriter writer = XmlWriter.Create(w, settings))
             {
-                writer.Formatting = Formatting.Indented;
+                if (writer == null)
+                {
+                    throw new RestoException("Can not create XmlWriter for serializing object of type '" + value.GetType() + "'");
+                }
+                writer.WriteStartDocument();
+                WriteObjectElement("r", value.GetType(), value, writer, true, context);
+                writer.WriteEndDocument();
+                writer.Flush();
             }
-            writer.WriteStartDocument();
-            WriteObjectElement("r", value.GetType(), value, writer, true, context);
-            writer.WriteEndDocument();
             return w.ToString();
         }
 
@@ -191,11 +213,12 @@ namespace Resto.Framework.Xml
                 if (!reader.IsEmptyElement)
                     while (reader.Read())
                     {
-                        if (reader.NodeType == XmlNodeType.EndElement)
+                        XmlNodeType nodeType = reader.NodeType;
+                        if (nodeType == XmlNodeType.EndElement)
                         {
                             break;
                         }
-                        if (reader.NodeType == XmlNodeType.Element)
+                        if (nodeType == XmlNodeType.Element)
                         {
                             throw new ConverterException("Null values cannot have child elements");
                         }

@@ -25,6 +25,8 @@ namespace Resto.Framework.Xml
 
         public bool FancyFormat { get; set; }
 
+        public bool OmitXmlDeclaration { get; set; }
+
         public virtual WriteContext CreateNew()
         {
             return new WriteContext();

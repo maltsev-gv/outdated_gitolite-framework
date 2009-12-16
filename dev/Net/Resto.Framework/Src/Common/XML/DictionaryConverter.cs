@@ -17,8 +17,6 @@ namespace Resto.Framework.Xml
         private readonly Type dictionaryType;
         private readonly Type keysType;
         private readonly Type valuesType;
-        private readonly ConstructorInfo cons;
-
 
         public DictionaryConverter(Type dictionaryType)
         {
@@ -36,7 +34,7 @@ namespace Resto.Framework.Xml
             keysType = args[0];
             valuesType = args[1];
 
-            cons = dictionaryType.GetConstructor(new Type[0]);
+            ConstructorInfo cons = dictionaryType.GetConstructor(new Type[0]);
             if (cons == null) throw new ArgumentException();
         }
 
@@ -59,7 +57,7 @@ namespace Resto.Framework.Xml
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            object value = cons.Invoke(new object[0]);
+            object value = Activator.CreateInstance(dictionaryType, true);
             IDictionary dict = (IDictionary)value;
 
             if (reader.IsEmptyElement) return dict;
