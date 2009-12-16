@@ -30,8 +30,8 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.Register(string,System.Type,System.Type)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
         public static DependencyProperty Register<TProp>([NotNull] Expression<Func<TDepObj, TProp>> expression)
         {
             if (expression == null)
@@ -59,8 +59,8 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.Register(string,System.Type,System.Type,System.Windows.PropertyMetadata)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
         public static DependencyProperty Register<TProp>([NotNull] Expression<Func<TDepObj, TProp>> expression,
                                                                   [NotNull] PropertyMetadata metadata)
         {
@@ -92,8 +92,8 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.Register(string,System.Type,System.Type,System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.Register{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
         public static DependencyProperty Register<TProp>([NotNull] Expression<Func<TDepObj, TProp>> expression,
                                                                   [NotNull] PropertyMetadata metadata,
                                                                   [NotNull] ValidateValueCallback validateValueCallback)
@@ -242,7 +242,7 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.RegisterReadOnly(string,System.Type,System.Type,System.Windows.PropertyMetadata)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
         public static DependencyPropertyKey RegisterReadOnly<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyMetadata metadata)
@@ -275,7 +275,7 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.RegisterReadOnly(string,System.Type,System.Type,System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
         public static DependencyPropertyKey RegisterReadOnly<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyMetadata metadata,
@@ -383,8 +383,8 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.Register(string,System.Type,System.Type)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
         public static DependencyProperty RegisterAttached<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression)
         {
@@ -413,8 +413,8 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.Register(string,System.Type,System.Type,System.Windows.PropertyMetadata)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
         public static DependencyProperty RegisterAttached<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyMetadata metadata)
@@ -447,8 +447,8 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.Register(string,System.Type,System.Type,System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}})"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttached{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
         public static DependencyProperty RegisterAttached<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyMetadata metadata, [NotNull] ValidateValueCallback validateValueCallback)
@@ -485,7 +485,7 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.RegisterAttachedReadOnly(string,System.Type,System.Type,System.Windows.PropertyMetadata)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttachedReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttachedReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>
         public static DependencyPropertyKey RegisterAttachedReadOnly<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyMetadata metadata)
@@ -519,7 +519,7 @@ namespace Resto.Framework.Common
         /// <remarks>
         /// Для регистрации используется <see cref="DependencyProperty.RegisterAttachedReadOnly(string,System.Type,System.Type,System.Windows.PropertyMetadata,System.Windows.ValidateValueCallback)"/>.
         /// </remarks>
-        /// <seealso cref="DependencyPropertyHelper<TDepObj>.RegisterAttachedReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
+        /// <seealso cref="DependencyPropertyHelper{TDepObj}.RegisterAttachedReadOnly{TProp}(System.Linq.Expressions.Expression{System.Func{TDepObj,TProp}},System.Windows.PropertyMetadata)"/>
         public static DependencyPropertyKey RegisterAttachedReadOnly<TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyMetadata metadata, [NotNull] ValidateValueCallback validateValueCallback)

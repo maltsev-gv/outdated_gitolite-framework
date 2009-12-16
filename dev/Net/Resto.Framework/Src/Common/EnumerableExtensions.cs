@@ -134,7 +134,7 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource1">Тип элементов в последовательности <paramref name="left"/>.</typeparam>
         /// <typeparam name="TSource2">Тип элементов в последовательности <paramref name="right"/>.</typeparam>
         /// <typeparam name="TResult">Тип элементов в результирующей последовательности.</typeparam>
-        /// <param name="left">Первая полседовательность.</param>
+        /// <param name="left">Первая последовательность.</param>
         /// <param name="right">Вторая последовательность.</param>
         /// <param name="selector">
         /// Преобразование, выполняемое над элементами исходных последовательностей для получения результирующей последовательности.

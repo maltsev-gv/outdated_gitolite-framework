@@ -4,7 +4,7 @@ using System.Windows;
 using System.Linq.Expressions;
 using System.Linq;
 using Resto.Framework.Common.DependencyTracking;
-using Resto.Framework.Common.DependencyTracking.Paths;
+using Resto.Framework.Common.ObjectPaths;
 
 namespace Resto.UnitTests.Framework.Common.DependencyTracking
 {
@@ -40,7 +40,8 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         public TestModel()
         {
             Tracker = new DependenciesTracker<TestModel>();
-            Tracker.AddDependency(EndPropertyKey, m => m.Begin + m.Duration, Path.Create(BeginProperty), Path.Create(DurationProperty));
+            Tracker.AddDependency(EndPropertyKey, m => m.Begin + m.Duration,
+                BeginProperty.CreatePath(), DurationProperty.CreatePath());
         }
     }
 
@@ -76,7 +77,8 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         static TestModelWithStaticTracker()
         {
             Tracker = new DependenciesTracker<TestModelWithStaticTracker>();
-            Tracker.AddDependency(EndPropertyKey, m => m.Begin + m.Duration, Path.Create(BeginProperty), Path.Create(DurationProperty));
+            Tracker.AddDependency(EndPropertyKey, m => m.Begin + m.Duration,
+                BeginProperty.CreatePath(), DurationProperty.CreatePath());
         }
     }
 
@@ -93,7 +95,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
 
         public DerivedModelSameTracker()
         {
-            Tracker.AddDependency(BeginStringPropertyKey, m => m.Begin.ToString(), Path.Create(EndProperty));
+            Tracker.AddDependency(BeginStringPropertyKey, m => m.Begin.ToString(), ObjectPath.Create(EndProperty));
         }
 
         private static Expression<Func<DerivedModelSameTracker, T>> GetPropertyExpression<T>(Expression<Func<DerivedModelSameTracker, T>> propertyExpression)
@@ -118,7 +120,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         public DerivedModelOtherTracker()
         {
             MyTracker = new DependenciesTracker<DerivedModelOtherTracker>();
-            MyTracker.AddDependency(BeginStringPropertyKey, m => m.Begin.ToString(), Path.Create(EndProperty));
+            MyTracker.AddDependency(BeginStringPropertyKey, m => m.Begin.ToString(), ObjectPath.Create(EndProperty));
         }
 
         private static Expression<Func<DerivedModelOtherTracker, T>> GetPropertyExpression<T>(Expression<Func<DerivedModelOtherTracker, T>> propertyExpression)
@@ -139,15 +141,15 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         public void AddDependenciesDirectOrder()
         {
             Tracker
-                .AddDependency(SecondPropertyKey, m => m.First + 1, Path.Create(FirstProperty))
-                .AddDependency(ThirdPropertyKey, m => m.Second + 1, Path.Create(SecondProperty));
+                .AddDependency(SecondPropertyKey, m => m.First + 1, ObjectPath.Create(FirstProperty))
+                .AddDependency(ThirdPropertyKey, m => m.Second + 1, ObjectPath.Create(SecondProperty));
         }
 
         public void AddDependenciesReverseOrder()
         {
             Tracker
-                .AddDependency(ThirdPropertyKey, m => m.Second + 1, Path.Create(SecondProperty))
-                .AddDependency(SecondPropertyKey, m => m.First + 1, Path.Create(FirstProperty));
+                .AddDependency(ThirdPropertyKey, m => m.Second + 1, ObjectPath.Create(SecondProperty))
+                .AddDependency(SecondPropertyKey, m => m.First + 1, ObjectPath.Create(FirstProperty));
         }
 
         public static readonly DependencyProperty FirstProperty = Register(m => m.First);
@@ -184,7 +186,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         public TypeMismatchModel()
         {
             Tracker = new DependenciesTracker<TypeMismatchModel>();
-            Tracker.AddDependency(SecondPropertyKey, m => m.First, Path.Create(FirstProperty));
+            Tracker.AddDependency(SecondPropertyKey, m => m.First, ObjectPath.Create(FirstProperty));
         }
 
 
@@ -213,7 +215,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         public ImplicitTypeConversionModel()
         {
             Tracker = new DependenciesTracker<ImplicitTypeConversionModel>();
-            Tracker.AddDependency(SecondPropertyKey, m => m.First, Path.Create(FirstProperty));
+            Tracker.AddDependency(SecondPropertyKey, m => m.First, ObjectPath.Create(FirstProperty));
         }
 
 
@@ -247,7 +249,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Collection = new ObservableCollection<int>();
 
             Tracker = new DependenciesTracker<NotifyCollectionChangedModel>();
-            Tracker.AddDependency(CountPropertyKey, m => m.Collection.Count, Path.Create<NotifyCollectionChangedModel>(m => m.Collection));
+            Tracker.AddDependency(CountPropertyKey, m => m.Collection.Count, ObjectPath.Create<NotifyCollectionChangedModel>(m => m.Collection));
         }
 
         private static readonly DependencyPropertyKey CountPropertyKey = RegisterReadOnly(m => m.Count);
@@ -281,7 +283,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
 
             Tracker = new DependenciesTracker<CollectionOwnerModel>();
             Tracker.AddDependency(SumPropertyKey, m => m.Collection.Sum(i => i.Value), 
-                Path.Create<CollectionOwnerModel>(m => m.Collection).Combine(CollectionItemModel.ValueProperty));
+                ObjectPath.Create<CollectionOwnerModel>(m => m.Collection).Combine(CollectionItemModel.ValueProperty));
         }
     }
 
@@ -315,7 +317,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         {
             Tracker = new DependenciesTracker<ModelWithChild>();
             Tracker.AddDependency(SumPropertyKey, m => m.Child.Value + m.Child.Value,
-                Path.Create<ModelWithChild>(m => m.Child).Combine(CollectionItemModel.ValueProperty));
+                ObjectPath.Create<ModelWithChild>(m => m.Child).Combine(CollectionItemModel.ValueProperty));
         }
     }
 }

@@ -4,11 +4,11 @@ using System.Windows;
 using JetBrains.Annotations;
 using Resto.Framework.Common.DependencyPropertyWrappers;
 
-namespace Resto.Framework.Common.DependencyTracking.Paths
+namespace Resto.Framework.Common.ObjectPaths
 {
-    public static partial class Path
+    public static partial class ObjectPath
     {
-        private sealed class DependencyObjectToDependencyPropertyPath : BasePath
+        private sealed class DependencyObjectToDependencyPropertyPath : LinkPath
         {
             private const string VALUE_IS_NOT_DEPENDENCY_OBJECT =
                 "Value of dependency property is not dependency object. Path too long. Some of 'Combine()' method call was invalid.";
@@ -44,7 +44,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 dependencyPropertyWrapper.RemoveValueChanged(dependencyObject, PropertyChangedCallback);
             }
 
-            protected override void NotifyChildForStartTrackingChanges([NotNull] DependencyObject dependencyObject)
+            protected override void NotifyChildrenForStartTrackingChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
 
@@ -54,7 +54,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                     StartChildTrackingChanges(dependencyObject, propertyValue);
             }
 
-            protected override void NotifyChildForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
+            protected override void NotifyChildrenForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
 
@@ -85,7 +85,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
 
             private void PropertyChangedCallback(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs e)
             {
-                if (HasChild)
+                if (HasChildren)
                 {
                     if (e.OldValue != null)
                         StopChildTrackingChanges(dependencyObject, (DependencyObject)e.OldValue);

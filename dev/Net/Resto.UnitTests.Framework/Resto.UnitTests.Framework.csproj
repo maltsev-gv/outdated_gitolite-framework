@@ -36,6 +36,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\Moq\Moq.dll</HintPath>
     </Reference>
+    <Reference Include="PowerCollections, Version=1.0.2141.24679, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\PowerCollections\PowerCollections.dll</HintPath>
+    </Reference>
     <Reference Include="PresentationCore">
       <RequiredTargetFramework>3.0</RequiredTargetFramework>
     </Reference>
@@ -57,15 +61,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\BarCode\BarCodeTest.cs" />
+    <Compile Include="Common\CountingDictionariesTest.cs" />
+    <Compile Include="Common\CountingHashSetTest.cs" />
     <Compile Include="Common\DependencyPropertyWrappers\DependencyPropertyWrapperTest.cs" />
     <Compile Include="Common\DependencyTracking\DependencyTrackerTest.cs" />
     <Compile Include="Common\DependencyTracking\ModelBase.cs" />
     <Compile Include="Common\DependencyTracking\ModelBaseT.cs" />
+    <Compile Include="Common\DependencyTracking\OrderDependencyTrackerTest.cs" />
     <Compile Include="Common\DependencyTracking\TestModels.cs" />
     <Compile Include="Common\EnumerableExtensionsTest.cs" />
     <Compile Include="Common\Helpers\DateTimeHelperTest.cs" />
     <Compile Include="Common\Helpers\DictionaryHelperTest.cs" />
     <Compile Include="Common\LanguageUtilsTest.cs" />
+    <Compile Include="Common\ObjectPaths\ObjectPathsTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignCenterTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignJustifyTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignLeftTest.cs" />
@@ -88,6 +96,7 @@
     <Compile Include="Common\Search\SearcherAlgorithmTest.cs" />
     <Compile Include="Common\Search\SearcherNeedleTest.cs" />
     <Compile Include="Common\Search\SearcherTest.cs" />
+    <Compile Include="Common\TestDependencyObjectModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\VersionInfo.cs" />
   </ItemGroup>

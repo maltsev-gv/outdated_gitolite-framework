@@ -1,14 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
 using JetBrains.Annotations;
 
-namespace Resto.Framework.Common.DependencyTracking.Paths
+namespace Resto.Framework.Common.ObjectPaths
 {
-    public static partial class Path
+    public static partial class ObjectPath
     {
-        private sealed class DependencyObjectToDependencyObjectPath<T> : BasePath
+        private sealed class DependencyObjectToDependencyObjectPath<T> : LinkPath
         {
             private const string VALUE_IS_NOT_DEPENDENCY_OBJECT =
                 "Value returned by object accessor is not dependency object.";
@@ -16,8 +15,8 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
             #region Fields
             private readonly Func<T, object> objectAccessor;
 
-            private readonly Dictionary<DependencyObject, DependencyObject> parentToChild =
-                new Dictionary<DependencyObject, DependencyObject>();
+            private readonly CountingDictionary<DependencyObject, DependencyObject> parentToChild =
+                new CountingDictionary<DependencyObject, DependencyObject>();
             #endregion
 
             #region Ctor
@@ -35,13 +34,10 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
             {
                 Debug.Assert(dependencyObject != null);
 
-                if (!HasChild)
+                if (!HasChildren)
                     throw new InvalidOperationException("Path too short. This path must be combined with path to dependency property or collection that support INotifyCollectionChanged interface.");
-                if (parentToChild.ContainsKey(dependencyObject))
-                    throw new ArgumentException("Tracking changes for child of dependencyObject already started.",
-                        "dependencyObject");
 
-                parentToChild.Add(dependencyObject, GetChildObject(dependencyObject));
+                parentToChild.AddOne(dependencyObject, GetChildObject(dependencyObject));
             }
 
             protected override void UnsubscribeFromChanges([NotNull] DependencyObject dependencyObject)
@@ -49,31 +45,34 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 Debug.Assert(dependencyObject != null);
 
                 if (!parentToChild.ContainsKey(dependencyObject))
-                    throw new ArgumentException("Tracking changes for child of dependencyObject has not been started.",
-                        "dependencyObject");
+                    throw new ArgumentException("Tracking changes for child of dependencyObject has not been started.", "dependencyObject");
 
 
-                Debug.Assert(parentToChild[dependencyObject] == GetChildObject(dependencyObject),
+                Debug.Assert(ReferenceEquals(parentToChild.Get(dependencyObject), GetChildObject(dependencyObject)),
                     "Object accessor returned invalid object",
                     "Object accessor must return same object beetwen SubscribeForChanges and UnsubscribeFromChanges methods call.");
 
-                parentToChild.Remove(dependencyObject);
+                parentToChild.RemoveOne(dependencyObject);
             }
 
-            protected override void NotifyChildForStartTrackingChanges(DependencyObject dependencyObject)
+            protected override void NotifyChildrenForStartTrackingChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
                 Debug.Assert(parentToChild.ContainsKey(dependencyObject));
 
-                StartChildTrackingChanges(dependencyObject, parentToChild[dependencyObject]);
+                var valueWithCount = parentToChild[dependencyObject];
+                if (valueWithCount.Count == 1)                
+                    StartChildTrackingChanges(dependencyObject, valueWithCount.Value);
             }
 
-            protected override void NotifyChildForStopTrackingChanges(DependencyObject dependencyObject)
+            protected override void NotifyChildrenForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
                 Debug.Assert(parentToChild.ContainsKey(dependencyObject));
 
-                StopChildTrackingChanges(dependencyObject, parentToChild[dependencyObject]);
+                var valueWithCount = parentToChild[dependencyObject];
+                if (valueWithCount.Count == 1)
+                    StopChildTrackingChanges(dependencyObject, valueWithCount.Value);
             }
 
             private DependencyObject GetChildObject([NotNull] DependencyObject dependencyObject)
@@ -83,7 +82,7 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 T obj;
                 try
                 {
-                    obj = (T)((object)dependencyObject);
+                    obj = (T)(object)dependencyObject;
                 }
                 catch (InvalidCastException castException)
                 {
@@ -96,17 +95,17 @@ namespace Resto.Framework.Common.DependencyTracking.Paths
                 if (childObject == null)
                     throw new Exception("Object accessor return null.");
 
-                DependencyObject childDependencObject;
+                DependencyObject childDependencyObject;
                 try
                 {
-                    childDependencObject = (DependencyObject)childObject;
+                    childDependencyObject = (DependencyObject)childObject;
                 }
                 catch (InvalidCastException castException)
                 {
                     throw new Exception(VALUE_IS_NOT_DEPENDENCY_OBJECT, castException);
                 }
 
-                return childDependencObject;
+                return childDependencyObject;
             }
             #endregion
         }

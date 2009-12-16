@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Windows;
-using Resto.Framework.Common.DependencyTracking.Paths;
+using Resto.Framework.Common.ObjectPaths;
 using JetBrains.Annotations;
 using Wintellect.PowerCollections;
 
@@ -14,36 +14,32 @@ namespace Resto.Framework.Common.DependencyTracking
             #region Fields
             private readonly HashSet<DependencyPropertyKey> dependentProperties = new HashSet<DependencyPropertyKey>();
 
-            private readonly MultiDictionary<Path.BasePath, DependencyPropertyKey> pathToDependentProperties =
-                new MultiDictionary<Path.BasePath, DependencyPropertyKey>(false);
+            private readonly MultiDictionary<ObjectPath.Path, DependencyPropertyKey> pathToDependentProperties =
+                new MultiDictionary<ObjectPath.Path, DependencyPropertyKey>(false);
 
-            private readonly List<Path.BasePath> pathsList = new List<Path.BasePath>();
+            private readonly HashSet<ObjectPath.Path> paths = new HashSet<ObjectPath.Path>();
             #endregion
 
             #region Methods
-            internal bool Contains(DependencyPropertyKey dependentProperty)
+            internal bool ContainsProperty(DependencyPropertyKey dependentProperty)
             {
                 return dependentProperties.Contains(dependentProperty);
             }
 
             internal void Add([NotNull] DependencyPropertyKey dependentProperty,
-                             [NotNull] IEnumerable<Path.BasePath> paths)
+                              [NotNull] ObjectPath.Path path)
             {
+                Debug.Assert(!dependentProperties.Contains(dependentProperty));
+
                 dependentProperties.Add(dependentProperty);
-
-                foreach (var path in paths)
-                {
-                    if (pathToDependentProperties.Contains(path, dependentProperty))
-                        throw new Exception(string.Format("Dependence of property '{0}' from path '{1}' already registered.", dependentProperty, path));
-
-                    pathToDependentProperties.Add(path, dependentProperty);
-                    pathsList.Add(path);
-                }
+                
+                pathToDependentProperties.Add(path, dependentProperty);
+                paths.Add(path);
             }
             #endregion
 
             #region Props
-            internal ICollection<DependencyPropertyKey> this[[NotNull] Path.BasePath path]
+            internal IEnumerable<DependencyPropertyKey> this[[NotNull] ObjectPath.Path path]
             {
                 get { return pathToDependentProperties[path]; }
             }
@@ -53,9 +49,9 @@ namespace Resto.Framework.Common.DependencyTracking
                 get { return dependentProperties; }
             }
 
-            internal IEnumerable<Path.BasePath> Paths
+            internal IEnumerable<ObjectPath.Path> Paths
             {
-                get { return pathsList; }
+                get { return paths; }
             }
             #endregion
         }

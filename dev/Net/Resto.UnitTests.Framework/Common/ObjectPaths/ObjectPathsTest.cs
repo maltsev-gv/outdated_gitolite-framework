@@ -1,0 +1,480 @@
+﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using JetBrains.Annotations;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Resto.Framework.Common.ObjectPaths;
+using Wintellect.PowerCollections;
+
+namespace Resto.UnitTests.Framework.Common.ObjectPaths
+{
+    internal sealed class PathsEventTracer
+    {
+        #region Inner Types
+        internal sealed class PathEventData
+        {
+            #region Fields
+            private readonly ObjectPath.Path path;
+            private readonly DependencyObject dependencyObject;
+            #endregion
+
+            #region Ctor
+            public PathEventData([NotNull] ObjectPath.Path path, [NotNull] DependencyObject dependencyObject)
+            {
+                Assert.IsNotNull(path);
+                Assert.IsNotNull(dependencyObject);
+
+                this.path = path;
+                this.dependencyObject = dependencyObject;
+            }
+            #endregion
+
+            #region Props
+            public ObjectPath.Path Path
+            {
+                get { return path; }
+            }
+
+            public DependencyObject DependencyObject
+            {
+                get { return dependencyObject; }
+            }
+            #endregion
+
+            #region Methods
+            public bool Equals(PathEventData other)
+            {
+                if (ReferenceEquals(null, other))
+                    return false;
+                if (ReferenceEquals(this, other))
+                    return true;
+                return Equals(other.path, path) && Equals(other.dependencyObject, dependencyObject);
+            }
+
+            public override bool Equals(object obj)
+            {
+                if (ReferenceEquals(null, obj))
+                    return false;
+                if (ReferenceEquals(this, obj))
+                    return true;
+                if (obj.GetType() != typeof(PathEventData))
+                    return false;
+                return Equals((PathEventData)obj);
+            }
+
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    return ((path != null ? path.GetHashCode() : 0) * 397) ^ (dependencyObject != null ? dependencyObject.GetHashCode() : 0);
+                }
+            }
+            #endregion
+        }
+        #endregion
+
+        #region Fields
+        private readonly List<PathEventData> log = new List<PathEventData>();
+        private readonly MultiDictionary<ObjectPath.Path, DependencyObject> pathToObjects =
+            new MultiDictionary<ObjectPath.Path, DependencyObject>(true);
+        private readonly MultiDictionary<DependencyObject, ObjectPath.Path> objectToPaths =
+            new MultiDictionary<DependencyObject, ObjectPath.Path>(true);
+        #endregion
+
+        #region Props
+        public List<PathEventData> Log
+        {
+            get { return log; }
+        }
+
+        public MultiDictionary<ObjectPath.Path, DependencyObject> PathToObjects
+        {
+            get { return pathToObjects; }
+        }
+
+        public MultiDictionary<DependencyObject, ObjectPath.Path> ObjectToPaths
+        {
+            get { return objectToPaths; }
+        }
+        #endregion
+
+        #region Methods
+        public void Subscribe([NotNull] ObjectPath.Path path)
+        {
+            Assert.IsNotNull(path);
+
+            path.PathDataChanged += PathDataChanged;
+        }
+
+        public void UnSubscribe([NotNull] ObjectPath.Path path)
+        {
+            Assert.IsNotNull(path);
+
+            path.PathDataChanged -= PathDataChanged;
+        }
+
+        public void PathDataChanged(ObjectPath.Path path, DependencyObject dependencyObject)
+        {
+            log.Add(new PathEventData(path, dependencyObject));
+            pathToObjects.Add(path, dependencyObject);
+            objectToPaths.Add(dependencyObject, path);
+        }
+
+        public void Clear()
+        {
+            log.Clear();
+            pathToObjects.Clear();
+            objectToPaths.Clear();
+        }
+        #endregion
+    }
+
+    [TestClass]
+    public sealed class ObjectPathsTest
+    {
+        [TestMethod]
+        public void DOToDPPathTest()
+        {
+            var obj1 = new PropertyTestModel<int>();
+            var obj2 = new PropertyTestModel<int>();
+            var path = ObjectPath.Create(obj1.DP1);
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+
+            path.StartTrackingChanges(obj1);
+            path.StartTrackingChanges(obj2);
+
+            obj1.Property1 = 7;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj1, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            obj2.Property1 = 4;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj2, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            obj2.Property1 = 4;
+            Assert.AreEqual(0, tracer.Log.Count);
+
+            obj1.Property1 = 12;
+            obj2.Property1 = 0;
+            Assert.AreEqual(2, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj1, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(path, tracer.Log[1].Path);
+            Assert.AreEqual(obj2, tracer.Log[1].DependencyObject);
+
+            tracer.Clear();
+            path.StopTrackingChanges(obj1);
+            obj1.Property1 = 9;
+            Assert.AreEqual(0, tracer.Log.Count);
+        }
+
+        [TestMethod]
+        public void DOToDOPathTest()
+        {
+            var root = new ReferenceTestModel<PropertyTestModel<int>>();
+            var child = new PropertyTestModel<int>();
+            root.Reference1 = child;
+            var path = ObjectPath.Create<ReferenceTestModel<PropertyTestModel<int>>>(o => o.Reference1).Combine(child.DP1);
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+
+            path.StartTrackingChanges(root);
+
+            child.Property1 = 4;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            child.Property1 = 4;
+            Assert.AreEqual(0, tracer.Log.Count);
+
+            child.Property1 = 5;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            path.StopTrackingChanges(root);
+            child.Property1 = 9;
+            Assert.AreEqual(0, tracer.Log.Count);
+        }
+
+        [TestMethod]
+        public void DOToCollectionPath()
+        {
+            var obj = new CollectionTestModel<ObservableCollection<int>, int>
+                          {
+                              Collection1 = new ObservableCollection<int>()
+                          };
+            var path = ObjectPath.Create<CollectionTestModel<ObservableCollection<int>, int>>(o => o.Collection1);
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+
+            path.StartTrackingChanges(obj);
+
+            obj.Collection1.Add(1);
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            obj.Collection1.Clear();
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            obj.Collection1.Add(1);
+            obj.Collection1.Add(2);
+            obj.Collection1.Move(1, 0);
+
+            Assert.AreEqual(3, tracer.Log.Count);
+            Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
+        }
+
+        [TestMethod]
+        public void RecursiveRegistrationTest()
+        {
+            var obj = new PropertyTestModel<int>();
+            var path = ObjectPath.Create(obj.DP1);
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+
+            path.StartTrackingChanges(obj);
+            path.StartTrackingChanges(obj);
+
+            obj.Property1 = 7;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            obj.Property1 = 7;
+            Assert.AreEqual(0, tracer.Log.Count);
+
+            obj.Property1 = 12;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            path.StopTrackingChanges(obj);
+            obj.Property1 = 9;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.AreEqual(obj, tracer.Log[0].DependencyObject);
+
+            tracer.Clear();
+            path.StopTrackingChanges(obj);
+            obj.Property1 = 6;
+            Assert.AreEqual(0, tracer.Log.Count);
+        }
+
+        [TestMethod]
+        public void ChainPathTest()
+        {
+            var root = new CollectionTestModel<ObservableCollection<PropertyTestModel<int>>, PropertyTestModel<int>>
+                           {
+                               Collection1 = new ObservableCollection<PropertyTestModel<int>>()
+                           };
+            var child1 = new PropertyTestModel<int>();
+            var child2 = new PropertyTestModel<int>();
+
+            var path = ObjectPath
+                .Create<CollectionTestModel<ObservableCollection<PropertyTestModel<int>>, PropertyTestModel<int>>>(o => o.Collection1)
+                .Combine(child1.DP1);
+
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+            path.StartTrackingChanges(root);
+
+            root.Collection1.Add(child1);
+            root.Collection1.Add(child2);
+            Assert.AreEqual(2, tracer.Log.Count);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
+
+            tracer.Clear();
+            child1.Property1 = 1;
+            child1.Property1 = 2;
+            child2.Property1 = 2;
+            Assert.AreEqual(3, tracer.Log.Count);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(path, tracer.Log[0].Path);
+            Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
+        }
+
+        [TestMethod]
+        public void PathCompositionTest()
+        {
+            var obj = new PropertyTestModel<int>();
+            var path = ObjectPath.Create(obj.DP1).Merge(ObjectPath.Create(obj.DP2));
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+
+            path.StartTrackingChanges(obj);
+
+            obj.Property1 = 1;
+            obj.Property2 = 1;
+            Assert.AreEqual(2, tracer.Log.Count);
+            Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
+
+            tracer.Clear();
+            path.StopTrackingChanges(obj);
+            obj.Property1 = 2;
+            obj.Property2 = 2;
+            Assert.AreEqual(0, tracer.Log.Count);
+        }
+
+        [TestMethod]
+        public void ReferenceToSameObjectTest()
+        {
+            var root1 = new ReferenceTestModel<PropertyTestModel<int>>();
+            var root2 = new ReferenceTestModel<PropertyTestModel<int>>();
+            var child = new PropertyTestModel<int>();
+            root1.Reference1 = child;
+            root1.Reference2 = child;
+            root2.Reference1 = child;
+
+            var ref1PropPath = ObjectPath
+                .Create<ReferenceTestModel<PropertyTestModel<int>>>(o => o.Reference1)
+                .Combine(child.DP1);
+            var ref2PropPath = ObjectPath
+                .Create<ReferenceTestModel<PropertyTestModel<int>>>(o => o.Reference2)
+                .Combine(child.DP1);
+            var composedPath = ref1PropPath.Merge(ref2PropPath);
+
+            var ref1PropPathTracer = new PathsEventTracer();
+            var ref2PropPathTracer = new PathsEventTracer();
+            var composedPathTracer = new PathsEventTracer();
+
+            ref1PropPathTracer.Subscribe(ref1PropPath);
+            ref2PropPathTracer.Subscribe(ref2PropPath);
+            composedPathTracer.Subscribe(composedPath);
+
+            ref1PropPath.StartTrackingChanges(root1);
+            ref2PropPath.StartTrackingChanges(root1);
+            composedPath.StartTrackingChanges(root1);
+            ref1PropPath.StartTrackingChanges(root2);
+
+            child.Property1 = 1;
+
+            Assert.AreEqual(1, ref1PropPathTracer.ObjectToPaths[root1].Count);
+            Assert.AreEqual(1, ref1PropPathTracer.ObjectToPaths[root2].Count);
+            Assert.AreEqual(1, ref2PropPathTracer.ObjectToPaths[root1].Count);
+            Assert.AreEqual(2, composedPathTracer.ObjectToPaths[root1].Count);
+        }
+
+        [TestMethod]
+        public void TreePathTest()
+        {
+            var root = new PropertyTestModel<PropertyTestModel<int>>();
+            var child = new PropertyTestModel<int>();
+
+            var objToRefPath = ObjectPath.Create(root.DP1);
+            var treePath = objToRefPath.Combine(child.DP1).Merge(objToRefPath.Combine(child.DP2));
+
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(treePath);
+
+            treePath.StartTrackingChanges(root);
+
+
+            child.Property1 = 1;
+            Assert.AreEqual(0, tracer.Log.Count);
+
+            root.Property1 = child;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(treePath, tracer.Log[0].Path);
+            tracer.Clear();
+
+            child.Property2 = 4;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(treePath, tracer.Log[0].Path);
+            tracer.Clear();
+
+            child.Property1 = 9;
+            child.Property2 = 0;
+            Assert.AreEqual(2, tracer.Log.Count);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(treePath, tracer.Log[0].Path);
+            Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
+            tracer.Clear();
+
+            root.Property1 = null;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root, tracer.Log[0].DependencyObject);
+            Assert.AreEqual(treePath, tracer.Log[0].Path);
+            tracer.Clear();
+
+            child.Property1 = -8;
+            Assert.AreEqual(0, tracer.Log.Count);
+        }
+
+        [TestMethod]
+        public void DuplicatesInCollectionTest()
+        {
+            var collItem = new PropertyTestModel<int>();
+            var root1 = new CollectionTestModel<ObservableCollection<PropertyTestModel<int>>, PropertyTestModel<int>>();
+            var root2 = new CollectionTestModel<ObservableCollection<PropertyTestModel<int>>, PropertyTestModel<int>>();
+
+            root1.Collection1 = new ObservableCollection<PropertyTestModel<int>>();
+            root2.Collection1 = new ObservableCollection<PropertyTestModel<int>>();
+
+            var path = ObjectPath
+                .Create<CollectionTestModel<ObservableCollection<PropertyTestModel<int>>, PropertyTestModel<int>>>(o => o.Collection1)
+                .Combine(collItem.DP1);
+
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(path);
+
+            path.StartTrackingChanges(root1);
+            path.StartTrackingChanges(root2);
+
+
+            root1.Collection1.Add(collItem);
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root1, tracer.Log[0].DependencyObject);
+            tracer.Clear();
+
+            collItem.Property1++;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root1, tracer.Log[0].DependencyObject);
+            tracer.Clear();
+
+            root1.Collection1.Add(new PropertyTestModel<int>());
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root1, tracer.Log[0].DependencyObject);
+            tracer.Clear();
+
+            root1.Collection1.Add(collItem);
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root1, tracer.Log[0].DependencyObject);
+            tracer.Clear();
+
+            collItem.Property1++;
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root1, tracer.Log[0].DependencyObject);
+            tracer.Clear();
+
+            root2.Collection1.Add(collItem);
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(root2, tracer.Log[0].DependencyObject);
+            tracer.Clear();
+
+            collItem.Property1++;
+            Assert.AreEqual(2, tracer.Log.Count);
+            CollectionAssert.AreEquivalent(new [] {root1, root2}, tracer.PathToObjects[path].ToList());
+        }
+    }
+}

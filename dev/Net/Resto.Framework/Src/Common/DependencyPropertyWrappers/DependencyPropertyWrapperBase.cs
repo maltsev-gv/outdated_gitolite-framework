@@ -11,8 +11,8 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
         #region Fields
         private readonly DependencyProperty property;
 
-        private readonly Dictionary<DependencyObject, PropertyChangedCallback> objectToHandler =
-                new Dictionary<DependencyObject, PropertyChangedCallback>();
+        private readonly CountingMultiDictionary<DependencyObject, PropertyChangedCallback> objectToHandlers =
+                new CountingMultiDictionary<DependencyObject, PropertyChangedCallback>();
         private readonly ReaderWriterLockSlim mapLock = new ReaderWriterLockSlim();
         #endregion
 
@@ -40,10 +40,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
 
             mapLock.EnterWriteLock();
-            if (objectToHandler.ContainsKey(dependencyObject))
-                objectToHandler[dependencyObject] += propertyChangedCallback;
-            else
-                objectToHandler.Add(dependencyObject, propertyChangedCallback);
+            objectToHandlers.AddOne(dependencyObject, propertyChangedCallback);
             mapLock.ExitWriteLock();
         }
 
@@ -56,27 +53,23 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
 
             mapLock.EnterWriteLock();
-            objectToHandler[dependencyObject] -= propertyChangedCallback;
-            if (objectToHandler[dependencyObject] == null)
-                objectToHandler.Remove(dependencyObject);
+            objectToHandlers.RemoveOne(dependencyObject, propertyChangedCallback);
             mapLock.ExitWriteLock();
         }
 
-        protected PropertyChangedCallback GetHandlerFor(DependencyObject dependencyObject)
+        protected IList<PropertyChangedCallback> GetHandlersFor(DependencyObject dependencyObject)
         {
-            PropertyChangedCallback callback;
-
             mapLock.EnterReadLock();
-            objectToHandler.TryGetValue(dependencyObject, out callback);
+            var callbacks = objectToHandlers.Get(dependencyObject);
             mapLock.ExitReadLock();
 
-            return callback;
+            return callbacks;
         }
 
         protected bool HasSubscribers()
         {
             mapLock.EnterReadLock();
-            var hasSubscribers = objectToHandler.Count > 0;
+            var hasSubscribers = objectToHandlers.Count > 0;
             mapLock.ExitReadLock();
 
             return hasSubscribers;

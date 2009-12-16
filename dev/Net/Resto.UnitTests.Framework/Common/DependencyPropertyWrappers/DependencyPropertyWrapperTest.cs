@@ -40,49 +40,80 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
 
         private static void WrapperSubscribeTest(IDependencyPropertyWrapper wrapper, Action<Model, int> setPropValue)
         {
-            var indicator1 = false;
-            var indicator2 = false;
+            var counter1 = 0;
+            var counter2 = 0;
 
-            PropertyChangedCallback callback1 = (o, args) => indicator1 = true;
-            PropertyChangedCallback callback2 = (o, args) => indicator2 = true;
+// ReSharper disable AccessToModifiedClosure
+            PropertyChangedCallback callback1 = (o, args) => counter1++;
+            PropertyChangedCallback callback2 = (o, args) => counter2++;
+// ReSharper restore AccessToModifiedClosure
 
-            var model = new Model();
+            var model1 = new Model();
+            var model2 = new Model();
 
-            wrapper.AddValueChanged(model, callback1);
-            wrapper.AddValueChanged(model, callback2);
+            wrapper.AddValueChanged(model1, callback1);
+            wrapper.AddValueChanged(model1, callback2);
+            wrapper.AddValueChanged(model1, callback1);
+            wrapper.AddValueChanged(model2, callback2);
 
-            Assert.IsFalse(indicator1);
-            Assert.IsFalse(indicator2);
-
-
-            setPropValue(model, 1);
-            Assert.IsTrue(indicator1);
-            Assert.IsTrue(indicator2);
-
-            indicator1 = false;
-            indicator2 = false;
+            Assert.AreEqual(0, counter1);
+            Assert.AreEqual(0, counter2);
 
 
-            setPropValue(model, 3);
-            Assert.IsTrue(indicator1);
-            Assert.IsTrue(indicator2);
+            setPropValue(model1, 1);
+            setPropValue(model2, 1);
+            Assert.AreEqual(1, counter1);
+            Assert.AreEqual(2, counter2);
 
-            indicator1 = false;
-            indicator2 = false;
-
-
-            wrapper.RemoveValueChanged(model, callback1);
-            setPropValue(model, 5);
-            Assert.IsFalse(indicator1);
-            Assert.IsTrue(indicator2);
-
-            indicator2 = false;
+            counter1 = 0;
+            counter2 = 0;
 
 
-            wrapper.RemoveValueChanged(model, callback2);
-            setPropValue(model, 7);
-            Assert.IsFalse(indicator1);
-            Assert.IsFalse(indicator2);
+            setPropValue(model1, 2);
+            setPropValue(model1, 3);
+            setPropValue(model2, 3);
+            Assert.AreEqual(2, counter1);
+            Assert.AreEqual(3, counter2);
+
+            counter1 = 0;
+            counter2 = 0;
+
+
+            wrapper.RemoveValueChanged(model1, callback1);
+            setPropValue(model1, 5);
+            setPropValue(model2, 5);
+            Assert.AreEqual(1, counter1);
+            Assert.AreEqual(2, counter2);
+
+            counter1 = 0;
+            counter2 = 0;
+
+
+            wrapper.RemoveValueChanged(model1, callback1);
+            setPropValue(model1, 6);
+            setPropValue(model2, 6);
+            Assert.AreEqual(0, counter1);
+            Assert.AreEqual(2, counter2);
+
+            counter1 = 0;
+            counter2 = 0;
+
+
+            wrapper.RemoveValueChanged(model1, callback2);
+            setPropValue(model1, 7);
+            setPropValue(model2, 7);
+            Assert.AreEqual(0, counter1);
+            Assert.AreEqual(1, counter2);
+
+            counter1 = 0;
+            counter2 = 0;
+
+
+            wrapper.RemoveValueChanged(model2, callback2);
+            setPropValue(model1, 9);
+            setPropValue(model2, 9);
+            Assert.AreEqual(0, counter1);
+            Assert.AreEqual(0, counter2);
         }
     }
 

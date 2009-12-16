@@ -55,7 +55,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
         {
             #region Fields
             private readonly DependencyPropertyDescriptor descriptor;
-            private readonly Dictionary<DependencyObject, int> objectCounters = new Dictionary<DependencyObject, int>();
+            private readonly CountingHashSet<DependencyObject> objectCounters = new CountingHashSet<DependencyObject>();
             private readonly Dictionary<DependencyObject, object> propertyValues = new Dictionary<DependencyObject, object>(); 
             #endregion
 
@@ -73,17 +73,11 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
             {
                 base.AddValueChanged(dependencyObject, propertyChangedCallback);
 
-                if (objectCounters.ContainsKey(dependencyObject))
+                if (objectCounters.AddOne(dependencyObject) == 1)
                 {
-                    objectCounters[dependencyObject]++;
-                }
-                else
-                {
-                    objectCounters.Add(dependencyObject, 1);
                     propertyValues.Add(dependencyObject, dependencyObject.GetValue(Property));
+                    descriptor.AddValueChanged(dependencyObject, Handler);
                 }
-
-                descriptor.AddValueChanged(dependencyObject, Handler);
             }
 
             public override void RemoveValueChanged([NotNull] DependencyObject dependencyObject,
@@ -91,12 +85,9 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
             {
                 base.RemoveValueChanged(dependencyObject, propertyChangedCallback);
 
-                descriptor.RemoveValueChanged(dependencyObject, Handler);
-
-                objectCounters[dependencyObject]--;
-                if (objectCounters[dependencyObject] == 0)
+                if (objectCounters.RemoveOne(dependencyObject) == 0)
                 {
-                    objectCounters.Remove(dependencyObject);
+                    descriptor.RemoveValueChanged(dependencyObject, Handler);
                     propertyValues.Remove(dependencyObject);
                 }
             }
@@ -105,26 +96,27 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
             {
                 var dependencyObject = (DependencyObject)o;
 
-                var handler = GetHandlerFor(dependencyObject);
+                var handlers = GetHandlersFor(dependencyObject);
 
-                if (handler == null)
+                if (handlers.Count == 0)
                     return;
 
                 var oldValue = propertyValues[dependencyObject];
                 var newValue = dependencyObject.GetValue(Property);
                 propertyValues[dependencyObject] = newValue;
 
-                handler(dependencyObject, new DependencyPropertyChangedEventArgs(Property, oldValue, newValue));
+                var args = new DependencyPropertyChangedEventArgs(Property, oldValue, newValue);
+
+                foreach (var handler in handlers)
+                {
+                    handler(dependencyObject, args);
+                }
             }
             #endregion
         }
 
         private sealed class DependencyPropertyWrapperForPropertyWithHandleChangesPropertyMetadata : DependencyPropertyWrapperBase
         {
-            #region Fields
-            private bool subscribed;
-            #endregion
-
             #region Ctor
             internal DependencyPropertyWrapperForPropertyWithHandleChangesPropertyMetadata([NotNull] DependencyProperty dependencyProperty)
                 : base(dependencyProperty)
@@ -135,13 +127,12 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
             public override void AddValueChanged([NotNull] DependencyObject dependencyObject,
                                                  [NotNull] PropertyChangedCallback propertyChangedCallback)
             {
+                var firstSubscribe = !HasSubscribers();
+
                 base.AddValueChanged(dependencyObject, propertyChangedCallback);
 
-                if (subscribed)
-                    return;
-
-                subscribed = true;
-                HandleChangesPropertyMetadata.AddPropertyChanged(Property, dependencyObject.DependencyObjectType, Handler);
+                if (firstSubscribe)
+                    HandleChangesPropertyMetadata.AddPropertyChanged(Property, dependencyObject.DependencyObjectType, Handler);
             }
 
             public override void RemoveValueChanged([NotNull] DependencyObject dependencyObject,
@@ -149,21 +140,20 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
             {
                 base.RemoveValueChanged(dependencyObject, propertyChangedCallback);
 
-                if (!subscribed || HasSubscribers())
-                    return;
-
-                HandleChangesPropertyMetadata.RemovePropertyChanged(Property, dependencyObject.DependencyObjectType, Handler);
-                subscribed = false;
+                if (!HasSubscribers())
+                    HandleChangesPropertyMetadata.RemovePropertyChanged(Property, dependencyObject.DependencyObjectType, Handler);
             }
 
             private void Handler(object sender, DependencyPropertyChangedEventArgs args)
             {
                 var dependencyObject = (DependencyObject)sender;
 
-                var handler = GetHandlerFor(dependencyObject);
+                var handlers = GetHandlersFor(dependencyObject);
 
-                if (handler != null)
+                foreach (var handler in handlers)
+                {
                     handler(dependencyObject, args);
+                }
             }
             #endregion
         }
