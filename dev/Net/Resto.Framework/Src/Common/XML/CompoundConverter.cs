@@ -315,7 +315,8 @@ namespace Resto.Framework.Xml
                 {
                     obj = ConstructObject();
                 }
-                ReadObject(context, obj, reader);
+                EntitiesCache childContext = isPersistedEntity ? new AggregateEntitiesCache(context) : context;
+                ReadObject(childContext, obj, reader);
                 if (isPersistedEntity)
                 {
                     PersistedEntity entity = (PersistedEntity)obj;
