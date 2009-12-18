@@ -76,5 +76,10 @@ namespace Resto.Framework.Common
         {
             return str.Length < length ? str.PadLeft(length, symbol) : str.Substring(str.Length - length, length);
         }
+
+        public static string TrimSafe(this string str)
+        {
+            return str == null ? null : str.Trim();
+        }
     }
 }
