@@ -44,34 +44,22 @@ namespace Resto.Framework.UI.Common
         {
             List<RestoClipBoardGridColumn> result = new List<RestoClipBoardGridColumn>();
             foreach (GridColumn column in collection)
+            {
                 if (column is RestoGridColumn)
+                {
                     result.Add(new RestoClipBoardGridColumn(column as RestoGridColumn));
+                }
                 else if (column is RestoBandedGridColumn)
+                {
                     result.Add(new RestoClipBoardGridColumn(column as RestoBandedGridColumn));
+                }
                 else if (column is GridColumn)
+                {
                     result.Add(new RestoClipBoardGridColumn(column));
+                }
+            }
 
             return result;
         }
-
-        /*
-        public static List<RestoClipBoardGridColumn> CreateColumns(
-            RestoBandedGridColumnCollection collection)
-        {
-            List<RestoClipBoardGridColumn> result = new List<RestoClipBoardGridColumn>();
-            foreach (RestoBandedGridColumn column in collection)
-                result.Add(new RestoClipBoardGridColumn(column));
-            return result;
-        }
-
-        public static List<RestoClipBoardGridColumn> CreateColumns(
-            RestoGridColumnCollection collection)
-        {
-            List<RestoClipBoardGridColumn> result = new List<RestoClipBoardGridColumn>();
-            foreach (RestoGridColumn column in collection)
-                result.Add(new RestoClipBoardGridColumn(column));
-            return result;
-        }
-         */ 
     }
 }
