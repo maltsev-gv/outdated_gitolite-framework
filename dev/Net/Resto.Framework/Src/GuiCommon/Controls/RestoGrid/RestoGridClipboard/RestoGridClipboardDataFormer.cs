@@ -114,7 +114,9 @@ namespace Resto.Framework.UI.Common
         private void RemoveRowsFromDataSource(List<int> selectedIndexes)
         {
             IList dataSource = (IList)gridView.DataSource;
-            foreach (object removedObject in selectedIndexes.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)))
+            IList removedData =
+                selectedIndexes.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
+            foreach (object removedObject in removedData)
             {
                 dataSource.Remove(removedObject);
             }
