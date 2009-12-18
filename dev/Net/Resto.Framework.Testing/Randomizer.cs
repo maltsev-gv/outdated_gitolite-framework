@@ -181,5 +181,35 @@ namespace Resto.Framework.Testing
             }
         }
 
+        /// <summary>
+        /// Выполнить указанное действие несколько (1..10) раз
+        /// </summary>
+        /// <param name="action"></param>
+        public static void ExecuteSeveralTimes(Action action)
+        {
+            ExecuteSeveralTimes(action, 1, 10);
+        }
+
+        /// <summary>
+        /// Выполнить указанное действие несколько (<paramref name="minTimes"/>..<paramref name="maxTimes"/>) раз
+        /// </summary>
+        /// <param name="action"></param>
+        /// <param name="minTimes"></param>
+        /// <param name="maxTimes"></param>
+        public static void ExecuteSeveralTimes(Action action, int minTimes, int maxTimes)
+        {
+            ExecuteSeveralTimes(action, GetRandomInt32(minTimes, maxTimes));
+        }
+
+        /// <summary>
+        /// Выполнить указанное действие определённое число раз
+        /// </summary>
+        /// <param name="action"></param>
+        /// <param name="times"></param>
+        public static void ExecuteSeveralTimes(Action action, int times)
+        {
+            for (var i = 0; i < times; i++)
+                action();
+        }
     }
 }
