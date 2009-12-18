@@ -13,7 +13,7 @@ namespace Resto.Framework.UI.Common
     {
         protected GridView gridView = null;
 
-        protected virtual List<Dictionary<string, object>> GetRowData(int index, List<RestoClipBoardGridColumn> columns)
+        protected virtual List<Dictionary<string, object>> GetRowData(int index, List<IRestoGridClipboardColumn> columns)
         {
             List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
             object obj = gridView.GetRow(index);
@@ -22,7 +22,7 @@ namespace Resto.Framework.UI.Common
                 return result;
             }
             Dictionary<string, object> element = new Dictionary<string, object>();
-            foreach (RestoClipBoardGridColumn column in columns)
+            foreach (IRestoGridClipboardColumn column in columns)
             {
                 if (!column.AllowCopy || string.IsNullOrEmpty(column.Column.FieldName) ||
                     string.IsNullOrEmpty(column.BoundedDataId))
@@ -84,22 +84,7 @@ namespace Resto.Framework.UI.Common
             this.gridView = gridView;
             if (!(gridView.DataSource is IList))
                 throw new Exception("DataSource must implemetnt IList interface");
-            List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
-            if (gridView.Columns is RestoGridColumnCollection)
-            {
-                columns = RestoClipBoardGridColumn.CreateColumns((RestoGridColumnCollection)
-                                                                 gridView.Columns);
-            }
-            else if (gridView.Columns is RestoBandedGridColumnCollection)
-            {
-                columns = RestoClipBoardGridColumn.CreateColumns((RestoBandedGridColumnCollection)
-                                                                 gridView.Columns);
-            }
-            else
-            {
-                throw new Exception(
-                    @"Columns must inherits from RestoBandedGridColumnCollection or from RestoGridColumnCollection");
-            }
+            List<IRestoGridClipboardColumn> columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
             RestoClipboardData result = new RestoClipboardData();
             List<int> selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
             IList gridDataSource = (IList) gridView.DataSource;

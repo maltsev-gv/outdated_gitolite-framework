@@ -426,7 +426,7 @@ namespace Resto.Framework.UI.Common
             var view = MainView as GridView;
             if (view != null)
             {
-                for (int i = 0; i < view.DataRowCount; i++)
+                for (int i = 0; i < view.RowCount; i++)
                 {
                     double val;
                     if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
@@ -451,7 +451,7 @@ namespace Resto.Framework.UI.Common
             var view = MainView as GridView;
             if (view != null)
             {
-                for (int i = 0; i < view.DataRowCount; i++)
+                for (int i = 0; i < view.RowCount; i++)
                 {
                     if (notNullColumn == null || view.GetRowCellValue(view.GetRowHandle(i), notNullColumn) != null)
                     {

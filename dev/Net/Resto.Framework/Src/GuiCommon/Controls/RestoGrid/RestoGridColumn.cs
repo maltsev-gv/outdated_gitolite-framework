@@ -6,8 +6,8 @@ using System.ComponentModel;
 
 namespace Resto.Framework.UI.Common
 {
-    
-    public class RestoGridColumn:GridColumn
+
+    public class RestoGridColumn : GridColumn, IRestoGridClipboardColumn
     {
         private bool allowCopy = true;
         private bool allowPaste = true;
@@ -17,7 +17,8 @@ namespace Resto.Framework.UI.Common
 
         [DefaultValue(true)]
         [Category("Resto properties")]
-        public bool AllowCopy {
+        public bool AllowCopy
+        {
             get
             {
                 return allowCopy;
@@ -30,7 +31,7 @@ namespace Resto.Framework.UI.Common
 
         [DefaultValue(true)]
         [Category("Resto properties")]
-        public bool AllowPaste 
+        public bool AllowPaste
         {
             get
             {
@@ -41,6 +42,16 @@ namespace Resto.Framework.UI.Common
                 allowPaste = value;
             }
         }
+
+
+        public GridColumn Column
+        {
+            get
+            {
+                return this;
+            }
+        }
+
     }
 
     

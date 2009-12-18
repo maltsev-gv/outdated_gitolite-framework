@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Text;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using System.ComponentModel;
+using DevExpress.XtraGrid.Columns;
 
 namespace Resto.Framework.UI.Common
 {
-    public class RestoBandedGridColumn:BandedGridColumn
+    public class RestoBandedGridColumn : BandedGridColumn, IRestoGridClipboardColumn
     {
         private bool allowCopy = true;
         private bool allowPaste = true;
@@ -48,6 +49,14 @@ namespace Resto.Framework.UI.Common
         {
             get { return selectAllOnEnter; }
             set { selectAllOnEnter = value; }
+        }
+
+        public GridColumn Column
+        {
+            get
+            {
+                return this;
+            }
         }
     }
 }

@@ -4,23 +4,24 @@ using System.Text;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Collections;
 using System.Reflection;
+using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {
     public class RestoGridClipboardDataLoader : IRestoClipboardDataLoader
     {
         private GridView gridView = null;
-        private List<RestoClipBoardGridColumn> columns = new List<RestoClipBoardGridColumn>();
+        private List<IRestoGridClipboardColumn> columns = new List<IRestoGridClipboardColumn>();
         private Type instanceType = null;
 
         #region IRestoClipboardDataLoader Members
 
         public List<object> LoadData(RestoClipboardData clipboardData, GridView gridView)
         {
-            this.gridView = gridView;
-            this.columns = RestoClipBoardGridColumn.CreateColumns(gridView.Columns);
             if (!(gridView.DataSource.GetType().IsGenericType))
                 throw new Exception("gridView dataSource isn't List<T>");
+            this.gridView = gridView;
+            this.columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
 
             List<object> result = new List<object>();
 
@@ -57,7 +58,7 @@ namespace Resto.Framework.UI.Common
             object result = Activator.CreateInstance(gridDataSourceType, true);
             foreach (KeyValuePair<string, object> element in record)
             {
-                RestoClipBoardGridColumn column = columns.Find(col => element.Key.Equals(
+                IRestoGridClipboardColumn column = columns.Find(col => element.Key.Equals(
                     col.BoundedDataId, StringComparison.CurrentCultureIgnoreCase));
                 if (column == null)
                 {

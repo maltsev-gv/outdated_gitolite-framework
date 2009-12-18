@@ -469,7 +469,6 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardColumnAttribute.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardData.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardDataClass.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardGridColumn.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardOperationInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataFormer.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataLoader.cs" />
@@ -784,6 +783,7 @@
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
     <Compile Include="Src\Common\ThreadSafeCache.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
