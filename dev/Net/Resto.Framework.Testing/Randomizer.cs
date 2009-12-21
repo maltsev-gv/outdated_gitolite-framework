@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing
 {
@@ -55,7 +54,7 @@ namespace Resto.Framework.Testing
 
         public static decimal GetRandomPrice()
         {
-            return WriteLog("Random price: ", ((decimal)GetRandomDoubleInternal(5, 2)).MoneyRound());
+            return WriteLog("Random price: ", (decimal)GetRandomDoubleInternal(5, 2));
         }
 
         public static decimal GetRandomAmount()
