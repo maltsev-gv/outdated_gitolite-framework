@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing
 {
@@ -50,6 +51,16 @@ namespace Resto.Framework.Testing
         public static decimal GetRandomDecimal(int maxIntSize, int maxFractSize)
         {
             return WriteLog("Random decimal: ", (decimal)GetRandomDoubleInternal(maxIntSize, maxFractSize));
+        }
+
+        public static decimal GetRandomPrice()
+        {
+            return WriteLog("Random price: ", ((decimal)GetRandomDoubleInternal(5, 2)).MoneyRound());
+        }
+
+        public static decimal GetRandomAmount()
+        {
+            return WriteLog("Random amount: ", Math.Max((decimal)GetRandomDoubleInternal(3, 3), 0.001m));
         }
 
         public static double GetRandomDouble(int maxIntSize, int maxFractSize)
