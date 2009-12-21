@@ -1,7 +1,7 @@
 ﻿using System;
-using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
+using System.Linq;
 
 namespace Resto.Framework.Common
 {
@@ -80,6 +80,14 @@ namespace Resto.Framework.Common
         public static string TrimSafe(this string str)
         {
             return str == null ? null : str.Trim();
+        }
+
+        public static string CaptitalizeWords(this string str)
+        {
+            if (str == null)
+                return null;
+            string[] words = str.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            return string.Join(" ", words.Select(word => word.Capitalize()).ToArray());
         }
     }
 }
