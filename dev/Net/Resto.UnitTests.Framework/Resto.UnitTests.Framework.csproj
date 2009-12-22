@@ -64,6 +64,7 @@
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />
     <Compile Include="Common\DependencyPropertyWrappers\DependencyPropertyWrapperTest.cs" />
+    <Compile Include="Common\DependencyTracking\AttachedProps.cs" />
     <Compile Include="Common\DependencyTracking\DependencyTrackerTest.cs" />
     <Compile Include="Common\DependencyTracking\ModelBase.cs" />
     <Compile Include="Common\DependencyTracking\ModelBaseT.cs" />

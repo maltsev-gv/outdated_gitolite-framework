@@ -93,6 +93,7 @@ namespace Resto.Framework.Common.ObjectPaths
         /// Данный метод предназначен для объединения параллельных путей, начинающихся от одного и того же типа.<br/>
         /// Для построения последовательных путей используйте семейство методов <c>Path.Combine</c>.
         /// </remarks>
+        /// <seealso cref="Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
         /// <seealso cref="Path.Combine"/>
         /// <seealso cref="Path.Combine{T}(System.Func{T,System.Collections.Specialized.INotifyCollectionChanged})"/>
         /// <seealso cref="Path.Combine{T}(System.Func{T,object})"/>
@@ -104,7 +105,20 @@ namespace Resto.Framework.Common.ObjectPaths
             return new PathsComposition(path1.AsSequence().SequenceAdd(path2).Concat(paths));
         }
 
-        internal static Path Merge([NotNull] System.Collections.Generic.IEnumerable<Path> paths)
+        /// <summary>
+        /// Объединяет заданные пути, ведущие от одного и того же типа, в один составной путь.
+        /// </summary>
+        /// <param name="paths"></param>
+        /// <returns>Составной путь</returns>
+        /// <remarks>
+        /// Данный метод предназначен для объединения параллельных путей, начинающихся от одного и того же типа.<br/>
+        /// Для построения последовательных путей используйте семейство методов <c>Path.Combine</c>.
+        /// </remarks>
+        /// <seealso cref="Merge(Resto.Framework.Common.ObjectPaths.ObjectPath.Path,Resto.Framework.Common.ObjectPaths.ObjectPath.Path,Resto.Framework.Common.ObjectPaths.ObjectPath.Path[])"/>
+        /// <seealso cref="Path.Combine"/>
+        /// <seealso cref="Path.Combine{T}(System.Func{T,System.Collections.Specialized.INotifyCollectionChanged})"/>
+        /// <seealso cref="Path.Combine{T}(System.Func{T,object})"/>
+        public static Path Merge([NotNull] System.Collections.Generic.IEnumerable<Path> paths)
         {
             return new PathsComposition(paths);
         }

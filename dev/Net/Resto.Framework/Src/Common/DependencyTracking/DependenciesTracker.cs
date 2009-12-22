@@ -15,8 +15,8 @@ namespace Resto.Framework.Common.DependencyTracking
     {
         #region Fields
         private readonly PropertiesDependenciesMapping propertiesDependenciesMapping = new PropertiesDependenciesMapping();
-        private readonly Dictionary<DependencyPropertyKey, Func<T, object>> evaluators =
-            new Dictionary<DependencyPropertyKey, Func<T, object>>();
+        private readonly Dictionary<DependencyPropertyKey, DependentPropertyEvaluator> evaluators =
+            new Dictionary<DependencyPropertyKey, DependentPropertyEvaluator>();
         private readonly CountingHashSet<T> registeredObjects = new CountingHashSet<T>();
         #endregion
 
@@ -86,10 +86,12 @@ namespace Resto.Framework.Common.DependencyTracking
         /// </summary>
         /// <typeparam name="TProp">Тип зависимого свойства</typeparam>
         /// <param name="dependentProperty">Зависимое свойство</param>
-        /// <param name="evaluator">Функция, вычисляющая значение зависимого свойства</param>
+        /// <param name="evaluator">
+        /// Функция, вычисляющая значение зависимого свойства. Исключения, возникающие при выполнении функции, не перехватываются.
+        /// </param>
         /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
         /// <param name="paths">
-        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge"/>
+        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
         /// </param>
         /// <returns>
         /// <see cref="DependenciesTracker{T}"/> для fluent-синтаксиса
@@ -97,23 +99,85 @@ namespace Resto.Framework.Common.DependencyTracking
         public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
             [NotNull] Func<T, TProp> evaluator, [NotNull] ObjectPath.Path path, [NotNull] params ObjectPath.Path[] paths)
         {
+            return AddDependency(dependentProperty, evaluator, true, path, paths);
+        }
+
+        /// <summary>
+        /// Регистрирует зависимость свойства <paramref name="dependentProperty"/>
+        /// от пути <paramref name="path"/>.
+        /// </summary>
+        /// <typeparam name="TProp">Тип зависимого свойства</typeparam>
+        /// <param name="dependentProperty">Зависимое свойство</param>
+        /// <param name="evaluator">
+        /// Функция, вычисляющая значение зависимого свойства.
+        /// </param>
+        /// <param name="raiseException">
+        /// Определяет, нужно ли «проглатывать» исключения, возникающие при выполнении <paramref name="evaluator"/>:<br/>
+        /// <c>true</c> — исключения не проглатываются;<br/>
+        /// <c>false</c> — исключения проглатываются; значение <paramref name="dependentProperty"/> не изменяется.
+        /// </param>
+        /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
+        /// <param name="paths">
+        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
+        /// </param>
+        /// <returns>
+        /// <see cref="DependenciesTracker{T}"/> для fluent-синтаксиса
+        /// </returns>
+        public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
+            [NotNull] Func<T, TProp> evaluator, bool raiseException, [NotNull] ObjectPath.Path path, [NotNull] params ObjectPath.Path[] paths)
+        {
+            if (evaluator == null)
+                throw new ArgumentNullException("evaluator");
             if (path == null)
                 throw new ArgumentNullException("path");
             if (paths == null)
                 throw new ArgumentNullException("paths");
 
-            return AddDependency(dependentProperty, evaluator, paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)));
+            
+            AddDependency<TProp>(dependentProperty, new DependentPropertyEvaluator(obj => (object)evaluator(obj), raiseException), 
+                          paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)));
+            return this;
+        }
+
+        /// <summary>
+        /// Регистрирует зависимость свойства <paramref name="dependentProperty"/>
+        /// от пути <paramref name="path"/>.
+        /// </summary>
+        /// <typeparam name="TProp">Тип зависимого свойства</typeparam>
+        /// <param name="dependentProperty">Зависимое свойство</param>
+        /// <param name="evaluator">
+        /// Функция, вычисляющая значение зависимого свойства.
+        /// </param>
+        /// <param name="defaultValue">
+        /// Значение по умолчанию для <paramref name="dependentProperty"/>.
+        /// Используется, когда при выполнении <paramref name="evaluator"/> возникает исключение.
+        /// При этом исключение проглатывается, значение <paramref name="dependentProperty"/> устанавливается равным <paramref name="defaultValue"/>.
+        /// </param>
+        /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
+        /// <param name="paths">
+        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
+        /// </param>
+        /// <returns>
+        /// <see cref="DependenciesTracker{T}"/> для fluent-синтаксиса
+        /// </returns>
+        public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
+            [NotNull] Func<T, TProp> evaluator, TProp defaultValue, [NotNull] ObjectPath.Path path, [NotNull] params ObjectPath.Path[] paths)
+        {
+            if (evaluator == null)
+                throw new ArgumentNullException("evaluator");
+
+            AddDependency<TProp>(dependentProperty, new DependentPropertyEvaluator(obj => (object)evaluator(obj), defaultValue),
+                          paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)));
+            return this;
         }
         #endregion
 
         #region Private Methods
-        private DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
-            [NotNull] Func<T, TProp> evaluator, [NotNull] ObjectPath.Path path)
+        private void AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
+            [NotNull] DependentPropertyEvaluator evaluator, [NotNull] ObjectPath.Path path)
         {
             if (dependentProperty == null)
                 throw new ArgumentNullException("dependentProperty");
-            if (evaluator == null)
-                throw new ArgumentNullException("evaluator");
             if (path == null)
                 throw new ArgumentNullException("path");
 
@@ -130,9 +194,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 throw new InvalidOperationException("Cannot add dependency while at least one object already registered.");
 
             propertiesDependenciesMapping.Add(dependentProperty, path);
-            evaluators.Add(dependentProperty, dependencyObject => (object)evaluator(dependencyObject));
-
-            return this;
+            evaluators.Add(dependentProperty, evaluator);
         }
 
         private int UnRegisterAllRegistrations([NotNull] T dependencyObject)
@@ -179,18 +241,20 @@ namespace Resto.Framework.Common.DependencyTracking
         private void PathDataChanged(ObjectPath.Path path, DependencyObject dependencyObject)
         {
             var obj = (T)dependencyObject;
-
-            foreach (var dependentProperty in propertiesDependenciesMapping[path])
-            {
-                dependencyObject.SetValue(dependentProperty, evaluators[dependentProperty](obj));
-            }
+            RecalculateDependentPropertiesValues(propertiesDependenciesMapping[path], obj);
         }
 
         private void CalculateAndSetDependentPropertiesValuesFor(T dependencyObject)
         {
-            foreach (var dependentProperty in propertiesDependenciesMapping.DependentProperties)
+            RecalculateDependentPropertiesValues(propertiesDependenciesMapping.DependentProperties, dependencyObject);
+        }
+
+        private void RecalculateDependentPropertiesValues(IEnumerable<DependencyPropertyKey> dependentProperties,
+            T dependencyObject)
+        {
+            foreach (var dependentProperty in dependentProperties)
             {
-                dependencyObject.SetValue(dependentProperty, evaluators[dependentProperty](dependencyObject));
+                evaluators[dependentProperty].RecalculatePropertyValue(dependentProperty, dependencyObject);
             }
         }
         #endregion

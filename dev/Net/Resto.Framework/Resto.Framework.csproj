@@ -768,6 +768,7 @@
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.DependentPropertyEvaluators.cs" />
     <Compile Include="Src\Common\LanguageUtils.cs" />
     <Compile Include="Src\Common\ObjectPaths\ChainPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\ComplexPath.cs" />
@@ -782,7 +783,6 @@
     <Compile Include="Src\Common\Search\ISearchable.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
-    <Compile Include="Src\Common\ThreadSafeCache.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
   </ItemGroup>
   <ItemGroup>

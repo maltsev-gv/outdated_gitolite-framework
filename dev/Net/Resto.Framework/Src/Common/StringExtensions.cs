@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
 using System.Linq;
@@ -22,12 +24,20 @@ namespace Resto.Framework.Common
 
         public static bool Match([NotNull] this string str, [NotNull] string pattern)
         {
-            if (str == null)
-                throw new ArgumentNullException("str");
             if (pattern == null)
                 throw new ArgumentNullException("pattern");
 
-            var match = new Regex(pattern).Match(str);
+            return str.Match(new Regex(pattern));
+        }
+
+        public static bool Match([NotNull] this string str, [NotNull] Regex regex)
+        {
+            if (str == null)
+                throw new ArgumentNullException("str");
+            if (regex == null)
+                throw new ArgumentNullException("regex");
+
+            var match = regex.Match(str);
 
             return match.Success &&
                    match.Index == 0 &&
@@ -88,6 +98,43 @@ namespace Resto.Framework.Common
                 return null;
             string[] words = str.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             return string.Join(" ", words.Select(word => word.Capitalize()).ToArray());
+        }
+
+        public static string Join([NotNull] this IEnumerable<string> items, [NotNull] string separator)
+        {
+            if (items == null)
+                throw new ArgumentNullException("items");
+            if (separator == null)
+                throw new ArgumentNullException("separator");
+
+            var sb = new StringBuilder();
+
+            foreach (var item in items)
+            {
+                sb.Append(item).Append(separator);
+            }
+
+            return sb.ToString(0, sb.Length - separator.Length);
+        }
+
+        public static string Join<TInput>([NotNull] this IEnumerable<TInput> items, [NotNull] string separator,
+            [NotNull] Func<TInput, string> stringSelector)
+        {
+            if (items == null)
+                throw new ArgumentNullException("items");
+            if (separator == null)
+                throw new ArgumentNullException("separator");
+            if (stringSelector == null)
+                throw new ArgumentNullException("stringSelector");
+
+            var sb = new StringBuilder();
+
+            foreach (var item in items.Select(stringSelector))
+            {
+                sb.Append(item).Append(separator);
+            }
+
+            return sb.ToString(0, sb.Length - separator.Length);
         }
     }
 }

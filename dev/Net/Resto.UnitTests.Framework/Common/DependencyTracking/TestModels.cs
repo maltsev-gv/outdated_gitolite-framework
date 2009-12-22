@@ -320,4 +320,70 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
                 ObjectPath.Create<ModelWithChild>(m => m.Child).Combine(CollectionItemModel.ValueProperty));
         }
     }
+
+    public sealed class EvaluatorFaultBehaviourModel : ModelBase<EvaluatorFaultBehaviourModel>
+    {
+        public static int Value;
+        public static bool RaiseException;
+
+        private static int Evaluator(EvaluatorFaultBehaviourModel o)
+        {
+            if (RaiseException)
+                throw new InvalidOperationException("Exception");
+
+            return Value;
+        }
+
+        private static readonly DependencyPropertyKey Prop1PropertyKey =
+            RegisterReadOnly(m => m.Prop1);
+        public static readonly DependencyProperty Prop1Property = Prop1PropertyKey.DependencyProperty;
+
+        private static readonly DependencyPropertyKey Prop2PropertyKey =
+            RegisterReadOnly(m => m.Prop2);
+        public static readonly DependencyProperty Prop2Property = Prop2PropertyKey.DependencyProperty;
+
+        public int Prop1
+        {
+            get { return (int)GetValue(Prop1Property); }
+            private set { SetValue(Prop1PropertyKey, value); }
+        }
+
+        public int Prop2
+        {
+            get { return (int)GetValue(Prop2Property); }
+            private set { SetValue(Prop2PropertyKey, value); }
+        }
+
+
+        public static readonly DependencyProperty Prop1SourceProperty = Register(m => m.Prop1Source);
+        public static readonly DependencyProperty Prop2SourceProperty = Register(m => m.Prop2Source);
+
+        public int Prop1Source
+        {
+            get { return (int)GetValue(Prop1SourceProperty); }
+            set { SetValue(Prop1SourceProperty, value); }
+        }
+
+        public int Prop2Source
+        {
+            get { return (int)GetValue(Prop2SourceProperty); }
+            set { SetValue(Prop2SourceProperty, value); }
+        }
+
+
+        private static readonly DependenciesTracker<EvaluatorFaultBehaviourModel> tracker;
+
+        static EvaluatorFaultBehaviourModel()
+        {
+            tracker = new DependenciesTracker<EvaluatorFaultBehaviourModel>();
+
+            tracker.AddDependency<int>(Prop1PropertyKey, Evaluator, false, Prop1SourceProperty.CreatePath());
+            tracker.AddDependency(Prop2PropertyKey, Evaluator, 17, Prop2SourceProperty.CreatePath());
+        }
+
+        public EvaluatorFaultBehaviourModel()
+        {
+            tracker.Register(this);
+        }
+    }
 }
