@@ -59,5 +59,19 @@ namespace Resto.Framework.Common
             return 0;
         }
 
+        private static DateTime Min(this DateTime d1, DateTime d2)
+        {
+            return d1 < d2 ? d1 : d2;
+        }
+
+        private static DateTime Max(this DateTime d1, DateTime d2)
+        {
+            return d1 > d2 ? d1 : d2;
+        }
+
+        public static DateTime MinMax(this DateTime d, DateTime min, DateTime max)
+        {
+            return d.Min(max).Max(min);
+        }
     }
 }
