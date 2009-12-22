@@ -82,7 +82,7 @@ namespace Resto.Framework.Common
             return str == null ? null : str.Trim();
         }
 
-        public static string CaptitalizeWords(this string str)
+        public static string CapitalizeWords(this string str)
         {
             if (str == null)
                 return null;
