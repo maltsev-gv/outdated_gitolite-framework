@@ -95,7 +95,7 @@ namespace Resto.Framework.Common
             decimal res = 1m;
             for (int i = 1; i <= powera; ++i)
                 res *= value;
-            return power == powera ? res : 1m/res;
+            return power == powera ? res : 1m / res;
         }
 
         public static decimal[] SplitWeight(this decimal value, int parts)
@@ -151,6 +151,14 @@ namespace Resto.Framework.Common
                 return String.Format(formatString, CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator, fractAmount);
             }
             return String.Empty;
+        }
+
+        /// <summary>
+        /// Проверяет, является представленное число целым
+        /// </summary>
+        public static bool IsIntegral(this decimal value)
+        {
+            return value - Math.Truncate(value) == 0;
         }
     }
 }
