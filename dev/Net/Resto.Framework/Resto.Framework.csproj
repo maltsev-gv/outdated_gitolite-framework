@@ -769,6 +769,7 @@
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.DependentPropertyEvaluators.cs" />
+    <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
     <Compile Include="Src\Common\LanguageUtils.cs" />
     <Compile Include="Src\Common\ObjectPaths\ChainPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\ComplexPath.cs" />
