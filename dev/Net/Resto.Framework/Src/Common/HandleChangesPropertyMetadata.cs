@@ -10,9 +10,10 @@ namespace Resto.Framework.Common
 {
     public class HandleChangesPropertyMetadata : FrameworkPropertyMetadata
     {
+        private static readonly Dictionary<DependencyProperty, EventHandlerSet> Handlers = new Dictionary<DependencyProperty, EventHandlerSet>();
+        private DependencyObjectType ownerType;
+        private HandleChangesPropertyMetadata rootMetadata;
         private PropertyChangedCallback propertyChangedCallbackInternal;
-        private DependencyObjectType doType;
-        private readonly EventHandlerList handlers = new EventHandlerList();
 
         public HandleChangesPropertyMetadata()
             : base() { }
@@ -47,15 +48,41 @@ namespace Resto.Framework.Common
         public HandleChangesPropertyMetadata(object defaultValue, FrameworkPropertyMetadataOptions flags, PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback, bool isAnimationProhibited, UpdateSourceTrigger defaultUpdateSourceTrigger) 
             : base(defaultValue, flags, propertyChangedCallback, coerceValueCallback, isAnimationProhibited, defaultUpdateSourceTrigger) { }
 
+
         protected override void OnApply(DependencyProperty dp, Type targetType)
         {
-            if (targetType != null)
+            if (targetType == null)
+                return;
+            
+            if (!Handlers.ContainsKey(dp))
+                Handlers[dp] = new EventHandlerSet();
+
+            ownerType = DependencyObjectType.FromSystemType(targetType);
+            rootMetadata = GetRootMetadata(ownerType, dp);
+            if (rootMetadata == null)
             {
-                doType = DependencyObjectType.FromSystemType(targetType);
                 propertyChangedCallbackInternal = PropertyChangedCallback;
                 PropertyChangedCallback = OnPropertyChanged;
             }
             base.OnApply(dp, targetType);
+        }
+
+        private static HandleChangesPropertyMetadata GetRootMetadata(DependencyObjectType type, DependencyProperty property)
+        {
+            do
+            {
+                type = type.BaseType;
+
+                var pm = property.GetMetadata(type);
+                if (pm == null)
+                    return null;
+
+                var hcpm = pm as HandleChangesPropertyMetadata;
+                if (hcpm != null)
+                    return hcpm.rootMetadata ?? hcpm;
+
+            } while (type != null);
+            return null;
         }
 
         private void OnPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -63,39 +90,97 @@ namespace Resto.Framework.Common
             if (propertyChangedCallbackInternal != null)
                 propertyChangedCallbackInternal(d, e);
 
-            var handler = handlers[d.DependencyObjectType] as DependencyPropertyChangedEventHandler;
-            if (handler != null)
+            var handlers = Handlers[e.Property].GetHandlers(d.DependencyObjectType);
+            foreach (var handler in handlers)
                 handler(d, e);
+        }
+
+        public static void AddPropertyChanged(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
+        {
+            if (!Handlers.ContainsKey(dp))
+                throw new ArgumentException(string.Format("DependencyProperty {0} have no owner type with HandleChangesPropertyMetadata metadata type", dp.Name), "dp");
+            Handlers[dp].AddHandler(type, handler);
+        }
+
+        public static void RemovePropertyChanged(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
+        {
+            Handlers[dp].RemoveHandler(type, handler);
         }
 
         public static void AddPropertyChanged(DependencyProperty dp, DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
         {
-            var hcpm = dp.GetMetadata(type) as HandleChangesPropertyMetadata;
-            if (hcpm == null)
-                throw new ArgumentException();
-            hcpm.AddPropertyChanged(type, handler);
+            AddPropertyChanged(dp, type.SystemType, handler);
         }
 
         public static void RemovePropertyChanged(DependencyProperty dp, DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
         {
-            var hcpm = dp.GetMetadata(type) as HandleChangesPropertyMetadata;
-            if (hcpm == null)
-                throw new ArgumentException();
-            hcpm.RemovePropertyChanged(type, handler);
+            RemovePropertyChanged(dp, type.SystemType, handler);
         }
 
-        private void AddPropertyChanged(DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
+        private class EventHandlerSet
         {
-            if (type != doType && !type.IsSubclassOf(doType))
-                throw new ArgumentException();
-            handlers.AddHandler(type, handler);
+            private readonly Dictionary<Type, HandlerRef> Handlers = new Dictionary<Type, HandlerRef>();
+            private readonly Dictionary<DependencyObjectType, IList<HandlerRef>> InvocationLists = new Dictionary<DependencyObjectType, IList<HandlerRef>>();
+
+            public void AddHandler(Type type, DependencyPropertyChangedEventHandler handler)
+            {
+                if (Handlers.ContainsKey(type))
+                    Handlers[type].Handler += handler;
+                else
+                    Handlers[type] = new HandlerRef(handler);
+            }
+
+            public void RemoveHandler(Type type, DependencyPropertyChangedEventHandler handler)
+            {
+                var handlerRef = Handlers[type];
+                if (handlerRef != null)
+                    handlerRef.Handler -= handler;
+            }
+
+            public IEnumerable<DependencyPropertyChangedEventHandler> GetHandlers(DependencyObjectType type)
+            {
+                if (!InvocationLists.ContainsKey(type))
+                {
+                    InvocationLists[type] = CreateInvocationList(type).ToList();
+                }
+                return InvocationLists[type].Select(hr => hr.Handler).Where(h => h != null);
+            }
+
+            private IEnumerable<HandlerRef> CreateInvocationList(DependencyObjectType type)
+            {
+                foreach (var i in type.SystemType.GetInterfaces())
+                {
+                    yield return GetHandlerRef(i);
+                }
+                while (type != null)
+                {
+                    yield return GetHandlerRef(type.SystemType);
+                    type = type.BaseType;
+                }
+            }
+
+            private HandlerRef GetHandlerRef(Type type)
+            {
+                if (!Handlers.ContainsKey(type))
+                    Handlers.Add(type, new HandlerRef());
+                return Handlers[type];
+            }
+
+            private sealed class HandlerRef
+            {
+                public DependencyPropertyChangedEventHandler Handler { get; set; }
+
+                public HandlerRef()
+                    : this(null)
+                {
+                }
+
+                public HandlerRef(DependencyPropertyChangedEventHandler handler)
+                {
+                    Handler = handler;
+                }
+            }
         }
 
-        private void RemovePropertyChanged(DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
-        {
-            if (type != doType && !type.IsSubclassOf(doType))
-                throw new ArgumentException();
-            handlers.RemoveHandler(type, handler);
-        }
     }
 }

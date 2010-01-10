@@ -8,6 +8,7 @@ namespace Resto.Front.Common.Core
     {
         private static Dispatcher mainDispatcher;
         private static readonly object SyncObject = new object();
+        private static Exception Exception { get; set; }
 
         public static Dispatcher MainDispatcher
         {
@@ -26,9 +27,19 @@ namespace Resto.Front.Common.Core
                         {
                             mainDispatcher = Application.Current.MainWindow.Dispatcher;
                         }
+                        mainDispatcher.UnhandledException += HandleMainDispatcherException;
                     }
                     return mainDispatcher;
                 }
+            }
+        }
+
+        private static void HandleMainDispatcherException(object sender, DispatcherUnhandledExceptionEventArgs e)
+        {
+            lock (SyncObject)
+            {
+                Exception = e.Exception;
+                e.Handled = true;
             }
         }
 
@@ -38,6 +49,7 @@ namespace Resto.Front.Common.Core
         }
 
         private static readonly Action DoNothing = () => { };
+
         public static void WaitFor(DispatcherPriority priority)
         {
             MainDispatcher.Invoke(priority, DoNothing);
@@ -60,6 +72,11 @@ namespace Resto.Front.Common.Core
             MainDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1);
         }
 
+        public static void ExecuteInMainDispatcherAsync<T1>(this Action<T1> action, T1 arg1, T1 arg2)
+        {
+            MainDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2);
+        }
+
         public static void ExecuteInMainDispatcherAsync<TResult>(this Func<TResult> func, Action<TResult> callback)
         {
             ExecuteInMainDispatcher(DoExecuteInMainDispatcherAsync, func, callback);
@@ -80,79 +97,103 @@ namespace Resto.Front.Common.Core
 
         public static void ExecuteInMainDispatcher(this Action action)
         {
-            ExecuteInMainDispatcher(action, DispatcherPriority.Send);
+            InvokeAction(action);
         }
 
         public static void ExecuteInMainDispatcher(this Action action, DispatcherPriority priority)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(priority, action);
-            else
-                action();
+            InvokeAction(priority, action);
         }
 
         public static void ExecuteInMainDispatcher<T1>(this Action<T1> action, T1 arg1)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(DispatcherPriority.Send, action, arg1);
-            else
-                action(arg1);
+            InvokeAction(action, arg1);
         }
 
         public static void ExecuteInMainDispatcher<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(DispatcherPriority.Send, action, arg1, arg2);
-            else
-                action(arg1, arg2);
+            InvokeAction(action, arg1, arg2);
         }
 
         public static void ExecuteInMainDispatcher<T1, T2, T3>(this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                MainDispatcher.Invoke(DispatcherPriority.Send, action, arg1, arg2, arg3);
-            else
-                action(arg1, arg2, arg3);
+            InvokeAction(action, arg1, arg2, arg3);
         }
 
         public static TResult ExecuteInMainDispatcher<TResult>(this Func<TResult> func)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func);
-            return func();
+            return (TResult)InvokeFunc(func);
         }
 
         public static TResult ExecuteInMainDispatcher<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-            {
-                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1);
-            }
-            return func(arg1);
+            return (TResult)InvokeFunc(func, arg1);
         }
 
         public static TResult ExecuteInMainDispatcher<T1, T2, TResult>(this Func<T1, T2, TResult> func, T1 arg1, T2 arg2)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-            {
-                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1, arg2);
-            }
-            return func(arg1, arg2);
+            return (TResult)InvokeFunc(func, arg1, arg2);
         }
 
         public static TResult ExecuteInMainDispatcher<T1, T2, T3, TResult>(this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1, arg2, arg3);
-            return func(arg1, arg2, arg3);
+            return (TResult)InvokeFunc(func, arg1, arg2, arg3);
         }
 
         public static TResult ExecuteInMainDispatcher<T1, T2, T3, T4, TResult>(this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
-            if (MainDispatcher != Dispatcher.CurrentDispatcher)
-                return (TResult)MainDispatcher.Invoke(DispatcherPriority.Send, func, arg1, arg2, arg3, arg4);
-            return func(arg1, arg2, arg3, arg4);
+            return (TResult)InvokeFunc(func, arg1, arg2, arg3, arg4);
         }
+
+        private static void InvokeAction(Delegate action, params object[] args)
+        {
+            InvokeAction(DispatcherPriority.Send, action, args);
+        }
+
+        private static object InvokeFunc(Delegate func, params object[] args)
+        {
+            return InvokeFunc(DispatcherPriority.Send, func, args);
+        }
+
+        private static void InvokeAction(DispatcherPriority priority, Delegate action, params object[] args)
+        {
+            if (MainDispatcher != Dispatcher.CurrentDispatcher)
+                IvnokeActionInDispatcher(action, priority, args);
+            else
+                action.DynamicInvoke(args);
+        }
+
+        private static object InvokeFunc(DispatcherPriority priority, Delegate func, params object[] args)
+        {
+            return MainDispatcher != Dispatcher.CurrentDispatcher ? InvokeFuncInDispatcher(func, priority, args) : func.DynamicInvoke(args);
+        }
+
+        private static void IvnokeActionInDispatcher(Delegate action, DispatcherPriority priority, params object[] args)
+        {
+            MainDispatcher.Invoke(action, priority, args);
+            HandleException();
+        }
+
+        private static object InvokeFuncInDispatcher(Delegate func, DispatcherPriority priority, params object[] args)
+        {
+            var result = MainDispatcher.Invoke(func, priority, args);
+            HandleException();
+            return result;
+        }
+
+        private static void HandleException()
+        {
+            Exception ex;
+            lock (SyncObject)
+            {
+                ex = Exception;
+                Exception = null;
+            }
+            if (ex != null)
+                throw ex;
+        }
+
+
 
         #endregion
     }
