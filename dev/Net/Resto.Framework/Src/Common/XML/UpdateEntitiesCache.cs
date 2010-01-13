@@ -47,6 +47,8 @@ namespace Resto.Framework.Xml
 
         public override PersistedEntity GetPersistedEntity(Guid id, Type type)
         {
+            if (type.IsInterface)
+                throw new ArgumentException("Interfaces are not supported, use class type.");
             if ((em != null) && (em.Contains(id)))
             {
                 return em.Get(id);
