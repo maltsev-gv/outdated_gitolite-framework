@@ -1,6 +1,6 @@
 package resto.licensing;
 
-import com.google.common.base.Preconditions;
+import resto.utils.Exceptions;
 import org.apache.commons.lang.StringUtils;
 import org.w3c.dom.Attr;
 import org.w3c.dom.Document;
@@ -48,12 +48,12 @@ public class LicenseBlackList
         if (!StringUtils.isEmpty(version)) {
             try {
                 if (getSignature() == null) {
-                    throw new IllegalStateException("List is not signed.");
+                    throw Exceptions.illegalState("List is not signed.");
                 } else if (!getSignature().equals(calculateSignature())) {
-                    throw new IllegalStateException("List digest is incorrect.");
+                    throw Exceptions.illegalState("List digest is incorrect.");
                 }
             } catch (NoSuchAlgorithmException e) {
-                throw new IllegalStateException("Digest algorithm not supported by system.");
+                throw Exceptions.illegalState("Digest algorithm not supported by system.");
             }
         }
     }
@@ -120,7 +120,11 @@ public class LicenseBlackList
         if (COMMAND_SIGN.equalsIgnoreCase(command)
                 || COMMAND_SIGNATURE.equalsIgnoreCase(command)) {
             // подписываем чёрный список в spring-config-е
-            Preconditions.checkArgument(args.length == 3, "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)");
+            if (args.length != 3) {
+                throw Exceptions.illegalArgument(
+                        "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)"
+                );
+            }
             final File xmlFile = new File(args[1]);
             final String version = args[2];
             final DocumentBuilder documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -157,7 +161,7 @@ public class LicenseBlackList
                 System.out.println("signature: " + signature);
             }
         } else {
-            throw new IllegalArgumentException("Unknown command: " + args[0]);
+            throw Exceptions.illegalArgument("Unknown command: %s", args[0]);
         }
     }
 

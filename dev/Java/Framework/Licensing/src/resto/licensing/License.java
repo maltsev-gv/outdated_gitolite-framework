@@ -2,6 +2,7 @@ package resto.licensing;
 
 import org.joda.time.DateTimeZone;
 import org.joda.time.LocalDate;
+import resto.utils.Exceptions;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -59,14 +60,14 @@ public class License
     private boolean isSameDay(Date date1, Date date2)
     {
         if (date1 == null || date2 == null) {
-            throw new IllegalArgumentException("The date must not be null");
+            throw Exceptions.illegalArgument("The date must not be null");
         }
         Calendar cal1 = Calendar.getInstance();
         cal1.setTime(date1);
         Calendar cal2 = Calendar.getInstance();
         cal2.setTime(date2);
         if (cal1 == null || cal2 == null) {
-            throw new IllegalArgumentException("The date must not be null");
+            throw Exceptions.illegalArgument("The date must not be null");
         }
         return (cal1.get(Calendar.ERA) == cal2.get(Calendar.ERA) &&
                 cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR) &&
