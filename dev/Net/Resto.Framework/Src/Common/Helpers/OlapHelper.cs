@@ -8,6 +8,8 @@ namespace Resto.Framework.Common
         private static readonly Dictionary<string, bool?> StringToBoolDictionary = new Dictionary<string, bool?> {
             { "true", true },
             { "false", false },
+            { "Да", true }, // OLAP иногда в качестве булевских значений возвращает Да/Нет :(
+            { "Нет", false },
             { "null", null },
         };
 
