@@ -1018,12 +1018,7 @@ namespace Resto.Framework.UI.Common
                 }
 
                 menu.Items.Clear();
-                // ѕозвол€ем пользователю повли€ть на содержание контекстного меню.
-                var populateContextMenuHandle = OnPopulateContextMenu;
-                if (populateContextMenuHandle != null)
-                {
-                    populateContextMenuHandle(this, e, menu.Items);
-                }
+                RaisePopulateContextMenu(e);
 
                 GridHitInfo info = view.CalcHitInfo(e.Location);
                 #region Copy / Paste / Cut
@@ -1104,7 +1099,7 @@ namespace Resto.Framework.UI.Common
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
                     // ƒобавл€ем сепаратор.
-                    if (!showAddMenuItem &&
+                    if (!showAddMenuItem && 
                         menu.Items.Count > 0 &&
                         (showEditMenuItem || showDeleteMenuItem))
                     {
@@ -1157,6 +1152,15 @@ namespace Resto.Framework.UI.Common
                     showContextMenuHandle(this, e, menu.Items);
                 menu.Show(this, e.Location);
 
+            }
+        }
+
+        protected void RaisePopulateContextMenu(MouseEventArgs e)
+        {
+// ѕозвол€ем пользователю повли€ть на содержание контекстного меню.
+            if (OnPopulateContextMenu != null)
+            {
+                OnPopulateContextMenu(this, e, menu.Items);
             }
         }
 
