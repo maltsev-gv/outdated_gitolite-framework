@@ -10,6 +10,11 @@ namespace Resto.Framework.Common
         #region Order
 
         /// <summary>
+        /// Количество, устанавливаемое по умолчанию при добавлении нового элемента в заказ
+        /// </summary>
+        public const decimal InitialItemAmount = 1m;
+
+        /// <summary>
         /// Минимальное количество элемента в заказе.
         /// </summary>
         public const decimal MinimumItemAmount = 0.001m;
