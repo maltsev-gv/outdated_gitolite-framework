@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
@@ -97,7 +98,10 @@ namespace Resto.Framework.UI.Common
                 {
                     foreach (object o in value)
                     {
-                        _selectedData.Add(o);
+                        if (o != null)
+                        {
+                            _selectedData.Add(o);
+                        }
                     }
                     FillList();
                     if (OnSelectionChanged != null)
