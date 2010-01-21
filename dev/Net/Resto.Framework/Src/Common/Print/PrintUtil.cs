@@ -22,6 +22,10 @@ namespace Resto.CashServer
         private const int PercentDecimalsCount = 2;
         private readonly static string PercentFormatString = string.Format("{{0:f{0}}}%", PercentDecimalsCount);
 
+        public static Line NewUnderline()
+        {
+            return new Line { Symbols = "_" };
+        }
 
         public static FillRow NewLineRow(int colCount)
         {
