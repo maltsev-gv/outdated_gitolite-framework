@@ -781,6 +781,7 @@
     <Compile Include="Src\Common\ObjectPaths\ObjectPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\Path.cs" />
     <Compile Include="Src\Common\ObjectPaths\PathsComposition.cs" />
+    <Compile Include="Src\Common\ThreadSafeReentrancyMonitor.cs" />
     <Compile Include="Src\Common\Search\ISearchable.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
