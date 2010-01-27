@@ -66,11 +66,13 @@ namespace Resto.Framework.Data
         /// Получение не типизированного объекта из EM
         /// </summary>
         /// <param name="id"></param>
+        /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
         /// <returns></returns>
         PersistedEntity Get(Guid id);
         /// <summary>
         /// Получение объекта из EM по идентификатору и типу
         /// </summary>
+        /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
         /// <typeparam name="T">Тип PE</typeparam>
         /// <param name="id"></param>
         /// <returns></returns>
