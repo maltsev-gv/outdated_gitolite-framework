@@ -30,6 +30,16 @@ namespace Resto.Framework.Common
         public const int FirstFreeWaiterSlot = -1;
 
         /// <summary>
+        /// Минимальный номер ячейки официанта
+        /// </summary>
+        public const int MinWaiterSlot = 0;
+
+        /// <summary>
+        /// Максимальный номер ячейки официанта
+        /// </summary>
+        public const int MaxWaiterSlot = 15;
+
+        /// <summary>
         /// Максимальное количество гостей в заказе. При достижении максимума добавление гостей становится невозможным.
         /// Можно получить больше гостей в заказе, если их объединять.
         /// </summary>
