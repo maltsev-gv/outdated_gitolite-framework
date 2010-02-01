@@ -327,5 +327,12 @@ namespace Resto.UnitTests.Framework.Common
             public override bool Equals(object obj) { return ((IntAbs)obj).a == -a; }
             public override int GetHashCode() { return Math.Abs(a).GetHashCode(); }
         }
+
+        [TestMethod]
+        public void EnumerableExtensions_Distinct()
+        {
+            var arr = new[] { 2, 2, 3, 0, 99, 0 };
+            EnumerableAssert.AreEqual(new[] { 2, 3, 0, 99 }, arr.Distinct((x, y) => x == y));
+        }
     }
 }

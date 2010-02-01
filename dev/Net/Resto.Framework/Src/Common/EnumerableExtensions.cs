@@ -595,8 +595,14 @@ namespace Resto.Framework.Common
             return source.Where(t => t is TResult).Cast<TResult>();
         }
 
+        /// <summary>
+        /// Выбирает уникальные элементы.
+        /// </summary>
+        /// <param name="comparison">Функция сравнения</param>
         public static IEnumerable<TSource> Distinct<TSource>([NotNull] this IEnumerable<TSource> source, Func<TSource, TSource, bool> comparison)
         {
+            if (comparison == null)
+                throw new ArgumentNullException("comparison");
             return source.Distinct(new EqualityComparerFromFunc<TSource>(comparison));
         }
 
