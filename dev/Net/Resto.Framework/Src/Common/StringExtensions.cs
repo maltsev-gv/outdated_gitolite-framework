@@ -114,7 +114,7 @@ namespace Resto.Framework.Common
                 sb.Append(item).Append(separator);
             }
 
-            return sb.ToString(0, sb.Length - separator.Length);
+            return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
         }
 
         public static string Join<TInput>([NotNull] this IEnumerable<TInput> items, [NotNull] string separator,
@@ -134,7 +134,7 @@ namespace Resto.Framework.Common
                 sb.Append(item).Append(separator);
             }
 
-            return sb.ToString(0, sb.Length - separator.Length);
+            return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
         }
     }
 }
