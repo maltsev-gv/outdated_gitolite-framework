@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
+using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -593,5 +594,36 @@ namespace Resto.Framework.Common
         {
             return source.Where(t => t is TResult).Cast<TResult>();
         }
+
+        public static IEnumerable<TSource> Distinct<TSource>([NotNull] this IEnumerable<TSource> source, Func<TSource, TSource, bool> comparison)
+        {
+            return source.Distinct(new EqualityComparerFromFunc<TSource>(comparison));
+        }
+
+        #region helper classses
+
+        private class EqualityComparerFromFunc<T> : IEqualityComparer<T>
+        {
+            private readonly Func<T, T, bool> func;
+
+            public EqualityComparerFromFunc(Func<T, T, bool> func)
+            {
+                if (func == null)
+                    throw new ArgumentNullException("func");
+                this.func = func;
+            }
+
+            public bool Equals(T x, T y)
+            {
+                return func(x, y);
+            }
+
+            public int GetHashCode(T obj)
+            {
+                return obj == null ? 0 : obj.GetHashCode();
+            }
+        }
+
+        #endregion
     }
 }
