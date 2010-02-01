@@ -93,5 +93,57 @@ namespace Resto.UnitTests.Framework.Common
         {
             Assert.AreEqual("1, 2, 3", new[] { 1, 2, 3 }.Join(", ", i => i.ToString()));
         }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void StringExtensions_Capitalize_NullString()
+        {
+            string str = null;
+            str.Capitalize();
+        }
+
+        [TestMethod]
+        public void StringExtensions_Capitalize_EmptyString()
+        {
+            Assert.AreEqual("", "".Capitalize());
+        }
+
+        [TestMethod]
+        public void StringExtensions_Capitalize_OneWord()
+        {
+            Assert.AreEqual("One", "oNe".Capitalize());
+        }
+
+        [TestMethod]
+        public void StringExtensions_Capitalize_FewWords()
+        {
+            Assert.AreEqual("Hello, world!", "heLLo, WORLd!".Capitalize());
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void StringExtensions_CapitalizeWords_NullString()
+        {
+            string str = null;
+            str.CapitalizeWords();
+        }
+
+        [TestMethod]
+        public void StringExtensions_CapitalizeWords_EmptyString()
+        {
+            Assert.AreEqual("", "".CapitalizeWords());
+        }
+
+        [TestMethod]
+        public void StringExtensions_CapitalizeWords_OneWord()
+        {
+            Assert.AreEqual("One", "oNe".CapitalizeWords());
+        }
+
+        [TestMethod]
+        public void StringExtensions_CapitalizeWords_FewWords()
+        {
+            Assert.AreEqual("Hello, World!", "heLLo, WORLd!".CapitalizeWords());
+        }
     }
 }

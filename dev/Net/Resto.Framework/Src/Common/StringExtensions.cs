@@ -56,6 +56,14 @@ namespace Resto.Framework.Common
             return char.ToUpperInvariant(result[0]) + result.Substring(1);
         }
 
+        public static string CapitalizeWords(this string str)
+        {
+            if (str == null)
+                throw new ArgumentNullException("str");
+
+            return str.Split(new[] { ' ' }).Join(" ", word => word.Capitalize());
+        }
+
         /// <summary>
         /// Получить строку указанной длины из исходной с выравниванием по концу строки.
         /// </summary>
@@ -90,14 +98,6 @@ namespace Resto.Framework.Common
         public static string TrimSafe(this string str)
         {
             return str == null ? null : str.Trim();
-        }
-
-        public static string CapitalizeWords(this string str)
-        {
-            if (str == null)
-                return null;
-            string[] words = str.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            return string.Join(" ", words.Select(word => word.Capitalize()).ToArray());
         }
 
         public static string Join([NotNull] this IEnumerable<string> items, [NotNull] string separator)
