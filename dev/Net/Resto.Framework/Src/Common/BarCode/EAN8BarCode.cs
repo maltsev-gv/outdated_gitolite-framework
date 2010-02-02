@@ -4,7 +4,7 @@
     {
         public override string Type
         {
-            get { return "EAN-13"; }
+            get { return "EAN-8"; }
         }
 
         protected override int DataLength
