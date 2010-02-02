@@ -10,11 +10,33 @@ using Resto.Framework.Common;
 namespace Resto.Framework.Xml
 {
     /// <summary>
+    /// Состояние загрузки объекта
+    /// </summary>
+    public enum LoadState
+    {
+        /// <summary>
+        /// Объект восстановлен без ошибок из предыдущего состояния
+        /// </summary>
+        Normal,
+
+        /// <summary>
+        /// Предыдущее состояние отсутствует
+        /// </summary>
+        IsNew,
+
+        /// <summary>
+        /// Предыдущее состояние повреждено
+        /// </summary>
+        Corrupt
+    }
+
+    /// <summary>
     /// Класс для сохранения / восстановления объектов с помощью 
     /// стандартных механизмов сериализации
     /// </summary>
     public static class ObjectStateSaver
     {
+
         // логгер
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(ObjectStateSaver));
 
@@ -29,11 +51,13 @@ namespace Resto.Framework.Xml
         /// <returns></returns>
         private static XmlSerializer CheckType(Type serializedType)
         {
-            if (!serializers.ContainsKey(serializedType))
+            XmlSerializer result;
+            if (!serializers.TryGetValue(serializedType, out result))
             {
-                serializers.Add(serializedType, new XmlSerializer(serializedType));
+                result = new XmlSerializer(serializedType);
+                serializers[serializedType] = result;
             }
-            return serializers[serializedType];
+            return result;
         }
 
         #region Сохранение
@@ -114,16 +138,41 @@ namespace Resto.Framework.Xml
 
         #region Загрузка
 
+        #region Obsolete
+
+        [Obsolete("Use LoadObject method")]
+        public static bool LoadObjectState<T>(string fileName, out T restoredObject)
+        {
+            return LoadObject(fileName, typeof(T), out restoredObject) == LoadState.Normal;
+        }
+
+        [Obsolete("Use LoadObject method")]
+        public static bool LoadObjectState<T>(string fileName, Type restoredObjectType,
+            out T restoredObject)
+        {
+            return LoadObject(fileName, restoredObjectType, out restoredObject) == LoadState.Normal;
+        }
+
+        [Obsolete("Use LoadObject method")]
+        public static bool LoadObjectState<T>(XmlReader reader, Type restoredObjectType,
+            out T restoredObject)
+        {
+            return LoadObject(reader, restoredObjectType, out restoredObject) == LoadState.Normal;
+        }
+
+        #endregion
+
+
         /// <summary>
         /// Загрузить объект из файла
         /// </summary>
         /// <typeparam name="T">Тип объекта</typeparam>
         /// <param name="fileName">Название файла</param>
         /// <param name="restoredObject">Загруженный объект</param>
-        /// <returns>true - объект загружен успешно / false - при загрузке объекта произошла ошибка</returns>
-        public static bool LoadObjectState<T>(string fileName, out T restoredObject)
+        /// <returns>true - объект загружен успешно / false - при загрузке объекта произошла ошибка</returns>         
+        public static LoadState LoadObject<T>(string fileName, out T restoredObject)
         {
-            return LoadObjectState(fileName, typeof (T), out restoredObject);
+            return LoadObject(fileName, typeof (T), out restoredObject);
         }
         
         /// <summary>
@@ -133,13 +182,13 @@ namespace Resto.Framework.Xml
         /// <param name="fileName">Название файла</param>
         /// <param name="restoredObjectType">Тип объекта (для загрузки классов-наследников)</param>
         /// <param name="restoredObject">Загруженный объект</param>
-        /// <returns>true - объект загружен успешно / false - при загрузке объекта произошла ошибка</returns>
-        public static bool LoadObjectState<T>(string fileName, Type restoredObjectType, 
+        /// <returns>состояние загрузки объекта</returns>
+        public static LoadState LoadObject<T>(string fileName, Type restoredObjectType,
             out T restoredObject)
         {
             restoredObject = default(T);
             if (!File.Exists(fileName))
-                return false;
+                return LoadState.IsNew;
 
             FileStream fs = null;
             try
@@ -147,20 +196,20 @@ namespace Resto.Framework.Xml
                 XmlSerializer serializer = CheckType(restoredObjectType);
                 fs = new FileStream(fileName, FileMode.Open, FileAccess.Read);
                 restoredObject = (T)serializer.Deserialize(fs);
-                return true;
+                return LoadState.Normal;
             }
             catch (Exception e)
             {
                 logWrapper.Log.Error("Error on load object state: " + e);
-                return false;
+                return LoadState.Corrupt;
             }
             finally
             {
                 if (fs != null)
                     fs.Close();
-            }                        
+            }                                    
         }
-
+        
         /// <summary>
         /// Загрузить объект из XmlReader
         /// </summary>
@@ -168,8 +217,8 @@ namespace Resto.Framework.Xml
         /// <param name="reader">Экземпляр XmlReader</param>
         /// <param name="restoredObjectType">Тип объекта (для загрузки классов-наследников)</param>
         /// <param name="restoredObject">Загруженный объект</param>
-        /// <returns>true - объект загружен успешно / false - при загрузке объекта произошла ошибка</returns>
-        public static bool LoadObjectState<T>(XmlReader reader, Type restoredObjectType,
+        /// <returns>состояние загрузки объекта</returns>
+        public static LoadState LoadObject<T>(XmlReader reader, Type restoredObjectType,
             out T restoredObject)
         {
             restoredObject = default(T);
@@ -177,13 +226,13 @@ namespace Resto.Framework.Xml
             {
                 XmlSerializer serializer = CheckType(restoredObjectType);
                 restoredObject = (T)serializer.Deserialize(reader);
-                return true;
+                return LoadState.Normal;
             }
             catch (Exception e)
             {
                 logWrapper.Log.Error("Error on load object state: " + e);
-                return false;
-            }
+                return LoadState.Corrupt;
+            }            
         }
 
         #endregion
