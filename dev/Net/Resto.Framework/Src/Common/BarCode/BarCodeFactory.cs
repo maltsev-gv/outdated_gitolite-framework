@@ -25,7 +25,7 @@
             }
             else
             {
-                return null;
+                code = new EAN8BarCode();
             }
 
             code.SetData(data);

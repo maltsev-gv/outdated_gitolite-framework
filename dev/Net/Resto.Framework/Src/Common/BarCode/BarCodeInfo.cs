@@ -22,6 +22,14 @@
         }
 
         /// <summary>
+        /// Длина кода EAN-8
+        /// </summary>
+        public static int EAN8Length
+        {
+            get { return 8; }
+        }
+
+        /// <summary>
         /// 1-я цифра для штрих-кодов внутреннего использования (EAN13)
         /// </summary>
         public static char InnerEAN13Prefix
