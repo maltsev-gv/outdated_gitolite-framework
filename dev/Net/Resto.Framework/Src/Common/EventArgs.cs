@@ -54,4 +54,17 @@ namespace Resto.Framework.Common
         {
         }
     }
+
+    public class PropertyChangedEventArgs<T> : EventArgs<T>
+    {
+        public T OldValue { get; private set; }
+
+        public PropertyChangedEventArgs(T value, T oldValue) : base(value)
+        {
+            OldValue = oldValue;
+        }
+
+
+
+    }
 }
