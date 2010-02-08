@@ -772,6 +772,7 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.DependentPropertyEvaluators.cs" />
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
     <Compile Include="Src\Common\LanguageUtils.cs" />
+    <Compile Include="Src\Common\Log\ActionLog.cs" />
     <Compile Include="Src\Common\ObjectPaths\ChainPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\ComplexPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPath.cs" />
