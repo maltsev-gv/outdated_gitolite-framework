@@ -73,6 +73,7 @@
     <Compile Include="Common\EnumerableExtensionsTest.cs" />
     <Compile Include="Common\Helpers\DateTimeHelperTest.cs" />
     <Compile Include="Common\Helpers\DictionaryHelperTest.cs" />
+    <Compile Include="Common\IntervalTest.cs" />
     <Compile Include="Common\LanguageUtilsTest.cs" />
     <Compile Include="Common\ObjectPaths\ObjectPathsTest.cs" />
     <Compile Include="Common\Print\Alignment\AlignCenterTest.cs" />
