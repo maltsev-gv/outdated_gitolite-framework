@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using System.Security;
 using System.Windows.Interop;
 using Microsoft.Win32.SafeHandles;
 
@@ -91,6 +92,7 @@ namespace Resto.Front.Common
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool SetKeyboardState(byte[] state);
 
+        [SuppressUnmanagedCodeSecurity]
         [DllImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool FlushFileBuffers(SafeFileHandle hFile);

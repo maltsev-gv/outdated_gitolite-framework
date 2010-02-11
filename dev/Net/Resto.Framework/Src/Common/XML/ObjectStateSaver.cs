@@ -117,6 +117,29 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
+        /// Сохранить состояние объекта в TextWriter
+        /// </summary>
+        /// <typeparam name="T">Тип объекта</typeparam>
+        /// <param name="writer">экземпляр TextWriter</param>
+        /// <param name="savedObject">Объект для сохранения</param>
+        /// <returns>true - объект сохранен / false - объект не сохранен</returns>
+        public static bool SaveObjectState<T>(TextWriter writer, T savedObject)
+        {
+            try
+            {
+                XmlSerializer serializer = CheckType(savedObject.GetType());
+                serializer.Serialize(writer, savedObject);
+                return true;
+            }
+            catch (Exception e)
+            {
+                logWrapper.Log.Error("Error on save object state: " + e);
+                return false;
+            }
+        }
+
+
+        /// <summary>
         /// Сохранить состояние объекта в StringBuilder (для отладки)
         /// </summary>
         /// <param name="sb">StringBuilder</param>
