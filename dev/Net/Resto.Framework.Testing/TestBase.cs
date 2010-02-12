@@ -6,8 +6,8 @@ using System.Text;
 using System.Windows.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Resto.Framework.Common;
 using Resto.Framework.Testing.Aspects;
-using Resto.Front.Common.Core;
 
 namespace Resto.Framework.Testing
 {
