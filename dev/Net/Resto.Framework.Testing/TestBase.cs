@@ -34,7 +34,7 @@ namespace Resto.Framework.Testing
         static TestBase()
         {
             DispatcherHelperMainDispatcherField =
-                typeof(DispatcherHelper).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "mainDispatcher");
+                typeof(UiDispatcher).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "currentDispatcher");
         }
 
         [TestInitialize]

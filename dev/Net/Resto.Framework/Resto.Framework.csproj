@@ -216,7 +216,7 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
-    <Compile Include="Src\Common\DispatcherHelper.cs" />
+    <Compile Include="Src\Common\UiDispatcher.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
     <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
     <Compile Include="Src\Common\BaseMenuStruct\MenuGroup.cs" />
@@ -318,7 +318,6 @@
     <Compile Include="Src\Common\Log\LogWrapper.cs" />
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
-    <Compile Include="Src\Common\MainDispatcherException.cs" />
     <Compile Include="Src\Common\NamedValue.cs" />
     <Compile Include="Src\Common\NativeMethods.cs" />
     <Compile Include="Src\Common\Plugin\INavBarPluginAdapter.cs" />
