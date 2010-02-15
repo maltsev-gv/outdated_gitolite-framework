@@ -9,7 +9,7 @@ namespace Resto.CashServer
     /// </summary>
     public static class PrintUtil
     {
-        public const string PAPERCUT = 
+        public const string PAPERCUT =
             "-------------разрез принтера----------\n";
 
         // количество знаков после запятой для количества
@@ -111,6 +111,11 @@ namespace Resto.CashServer
         public static Cell NewAmountCell(decimal amount)
         {
             return new TextCell(FormatAmount(amount));
+        }
+
+        public static Cell NewAmountCell(decimal amount, string measuringUnitName)
+        {
+            return new TextCell(string.Format("{0} {1}", FormatAmount(amount), measuringUnitName));
         }
 
         public static Cell NewAverageCell(decimal amount)
