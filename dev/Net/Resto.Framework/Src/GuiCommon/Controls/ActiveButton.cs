@@ -274,6 +274,11 @@ namespace Resto.Framework.UI.Common
         {
             private Control subscribedControl;
 
+            public static implicit operator SubscribedControlWrap(Control control)
+            {
+                return new SubscribedControlWrap(control);
+            }
+
             public SubscribedControlWrap()
             {
             }
