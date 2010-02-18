@@ -117,6 +117,10 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
         private sealed class DependencyPropertyWrapperForPropertyWithHandleChangesPropertyMetadata : DependencyPropertyWrapperBase
         {
+            #region Fields
+            private readonly CountingHashSet<DependencyObjectType> typesCounter = new CountingHashSet<DependencyObjectType>();
+            #endregion
+
             #region Ctor
             internal DependencyPropertyWrapperForPropertyWithHandleChangesPropertyMetadata([NotNull] DependencyProperty dependencyProperty)
                 : base(dependencyProperty)
@@ -125,22 +129,20 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
             #region Methods
             public override void AddValueChanged([NotNull] DependencyObject dependencyObject,
-                                                 [NotNull] PropertyChangedCallback propertyChangedCallback)
+                [NotNull] PropertyChangedCallback propertyChangedCallback)
             {
-                var firstSubscribe = !HasSubscribers();
-
                 base.AddValueChanged(dependencyObject, propertyChangedCallback);
 
-                if (firstSubscribe)
+                if (typesCounter.AddOne(dependencyObject.DependencyObjectType) == 1)
                     HandleChangesPropertyMetadata.AddPropertyChanged(Property, dependencyObject.DependencyObjectType, Handler);
             }
 
             public override void RemoveValueChanged([NotNull] DependencyObject dependencyObject,
-                                                    [NotNull] PropertyChangedCallback propertyChangedCallback)
+                [NotNull] PropertyChangedCallback propertyChangedCallback)
             {
                 base.RemoveValueChanged(dependencyObject, propertyChangedCallback);
 
-                if (!HasSubscribers())
+                if (typesCounter.RemoveOne(dependencyObject.DependencyObjectType) == 0)
                     HandleChangesPropertyMetadata.RemovePropertyChanged(Property, dependencyObject.DependencyObjectType, Handler);
             }
 

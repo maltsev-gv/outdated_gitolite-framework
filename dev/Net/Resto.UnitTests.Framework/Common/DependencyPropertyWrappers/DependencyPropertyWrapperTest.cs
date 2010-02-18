@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq.Expressions;
 using System.Windows;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.Framework.Common;
@@ -36,6 +37,26 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
         {
             var wrapper = DependencyPropertyWrapper.GetWrapperFor(Model.ExtraPropProperty);
             WrapperSubscribeTest(wrapper, (model,i) => model.ExtraProp = i);
+        }
+
+        /// <summary>
+        /// Тест по мотивам бага RMS-15131
+        /// </summary>
+        [TestMethod]
+        public void WrapperOfBaseModelProperty()
+        {
+            var wrapper = DependencyPropertyWrapper.GetWrapperFor(AbstractBaseModel.DeletedProperty);
+
+            AbstractBaseModel first = new ChildModel();
+            AbstractBaseModel second = new GrandChildModel();
+
+            PropertyChangedCallback callbackTotal = (o, args) => { };
+
+            wrapper.AddValueChanged(first, callbackTotal);
+            wrapper.AddValueChanged(second, callbackTotal);
+
+            wrapper.RemoveValueChanged(first, callbackTotal);
+            wrapper.RemoveValueChanged(second, callbackTotal);
         }
 
         private static void WrapperSubscribeTest(IDependencyPropertyWrapper wrapper, Action<Model, int> setPropValue)
@@ -139,4 +160,31 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
             set { SetValue(ExtraPropProperty, value); }
         }
     }
+
+    abstract class AbstractBaseModel : DependencyObject
+    {
+        internal static readonly DependencyPropertyKey DeletedPropertyKey = RegisterReadOnly(o => o.Deleted, false);
+        public static readonly DependencyProperty DeletedProperty = DeletedPropertyKey.DependencyProperty;
+
+        public bool Deleted
+        {
+            get { return (bool)GetValue(DeletedProperty); }
+            private set { SetValue(DeletedPropertyKey, value); }
+        }
+
+        public void SwitchDeleted()
+        {
+            Deleted = !Deleted;
+        }
+
+        static DependencyPropertyKey RegisterReadOnly<TProp>(Expression<Func<AbstractBaseModel, TProp>> expression, TProp defaultValue)
+        {
+            var memberExpr = (MemberExpression)(expression.Body);
+            return DependencyProperty.RegisterReadOnly(memberExpr.Member.Name, typeof(TProp), typeof(AbstractBaseModel), new HandleChangesPropertyMetadata(defaultValue));
+        }
+    }
+
+    class ChildModel : AbstractBaseModel { }
+
+    class GrandChildModel : ChildModel { }
 }
