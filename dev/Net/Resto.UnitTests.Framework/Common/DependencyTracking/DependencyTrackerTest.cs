@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Resto.UnitTests.Framework.Common.DependencyTracking
 {
     [TestClass]
-    public sealed class DependencyTrackerTest
+    public sealed partial class DependencyTrackerTest
     {
         [TestMethod]
         public void BaseTest()

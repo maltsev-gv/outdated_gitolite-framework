@@ -66,6 +66,7 @@
     <Compile Include="Common\DependencyPropertyWrappers\DependencyPropertyWrapperTest.cs" />
     <Compile Include="Common\DependencyTracking\AttachedProps.cs" />
     <Compile Include="Common\DependencyTracking\DependencyTrackerTest.cs" />
+    <Compile Include="Common\DependencyTracking\DependencyTrackerTest.HeterogeneousCollection.cs" />
     <Compile Include="Common\DependencyTracking\ModelBase.cs" />
     <Compile Include="Common\DependencyTracking\ModelBaseT.cs" />
     <Compile Include="Common\DependencyTracking\OrderDependencyTrackerTest.cs" />
