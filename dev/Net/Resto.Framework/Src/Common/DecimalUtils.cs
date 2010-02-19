@@ -11,9 +11,15 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="sum">Сумма</param>
         /// <returns>Округленная сумма</returns>
+        [Obsolete("Для округления денежных сумм в зависимости от текущей валюты нужно использовать CurrencyHelper.CurrencySpecificMoneyRound")]
         public static decimal MoneyRound(this decimal sum)
         {
             return Math.Round(sum, 2, MidpointRounding.AwayFromZero);
+        }
+
+        public static decimal MoneyRound(this decimal sum, int decimals)
+        {
+            return Math.Round(sum, decimals, MidpointRounding.AwayFromZero);
         }
 
         /// <summary>
@@ -23,10 +29,21 @@ namespace Resto.Framework.Common
         /// <returns>Округленный вес</returns>
         public static decimal WeightRound(this decimal amount)
         {
-            return Math.Round(amount, 3, MidpointRounding.AwayFromZero);
+            return WeightRound(amount, 3);
         }
 
+        public static decimal WeightRound(this decimal amount, int decimals)
+        {
+            return Math.Round(amount, decimals, MidpointRounding.AwayFromZero);
+        }
+
+        [Obsolete("Для распределения денежных сумм в зависимости от текущей валюты нужно использовать CurrencyHelper.CurrencySpecificDistributeUniformly")]
         public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum)
+        {
+            return DistributeUniformly(sums, expectedSum, 2);
+        }
+
+        public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum, int decimals)
         {
             if (sums.Length == 0)
             {
@@ -48,11 +65,11 @@ namespace Resto.Framework.Common
             for (int i = 0; i < sums.Length - 1; i++)
             {
                 initialPartialSum += sums[i];
-                Decimal fixedPartialSum = Math.Round(initialPartialSum * rate, 2);
-                result[i] = Math.Round(fixedPartialSum - previousFixedPartialSum, 2);
+                Decimal fixedPartialSum = Math.Round(initialPartialSum * rate, decimals);
+                result[i] = Math.Round(fixedPartialSum - previousFixedPartialSum, decimals);
                 previousFixedPartialSum = fixedPartialSum;
             }
-            result[sums.Length - 1] = Math.Round(expectedSum - previousFixedPartialSum, 2);
+            result[sums.Length - 1] = Math.Round(expectedSum - previousFixedPartialSum, decimals);
             return result;
         }
 
@@ -77,14 +94,6 @@ namespace Resto.Framework.Common
         public static decimal GetPercentOfSum(this decimal sum, decimal percent)
         {
             return sum * percent / 100.0m;
-        }
-
-        public static decimal[] Split(decimal amount, decimal multiplicand, decimal divisor)
-        {
-            var results = new decimal[2];
-            results[0] = MoneyRound(amount * multiplicand / divisor);
-            results[1] = amount - results[0];
-            return results;
         }
 
         public static decimal Pow(this decimal value, int power)
@@ -124,6 +133,14 @@ namespace Resto.Framework.Common
                 result = result.Concat(Enumerable.Repeat(part + rest / count, count));
 
             return result.ToArray();
+        }
+
+        public static decimal[] SplitWeight(decimal amount, decimal multiplicand, decimal divisor)
+        {
+            var results = new decimal[2];
+            results[0] = WeightRound(amount * multiplicand / divisor);
+            results[1] = amount - results[0];
+            return results;
         }
 
         public static string GetFormattedIntegerAmountPart(decimal amount)
