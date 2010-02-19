@@ -70,6 +70,46 @@ namespace Resto.Framework.Common
             }
             return result;
         }
+       
+        /// <summary>
+        /// Найти первую подпапку с заданным именем
+        /// </summary>
+        /// <param name="rootFolder">Родительская папка</param>
+        /// <param name="subFolderName">Название искомой подпапки</param>
+        /// <returns>Полный путь к подпапке/String.Empty если не найдена</returns>
+        private static string FindSubFolder(DirectoryInfo rootFolder, string subFolderName)
+        {
+            string result = String.Empty;
+            // условие выхода из рекурсии - совпадение названия
+            if (string.Compare(rootFolder.Name, subFolderName, StringComparison.OrdinalIgnoreCase) == 0)
+            {
+                return rootFolder.FullName;
+            }
+            try
+            {
+                // ищем среди подпапок
+                foreach (var info in rootFolder.GetDirectories())
+                {
+                    result = FindSubFolder(info, subFolderName);
+                    // если нашли - сразу выходим
+                    if (!String.IsNullOrEmpty(result))
+                    {
+                        return result;
+                    }
+                }
+            }
+            // на некоторые папки может не быть доступа - пропускаем
+            catch (UnauthorizedAccessException uae)
+            {
+                LOG.DebugFormat("Access denied to directory '{0}': {1}", rootFolder.FullName, uae.Message);
+            }
+            // некоторые папки могут быть уже удалены - пропускаем
+            catch (DirectoryNotFoundException)
+            {
+                LOG.DebugFormat("Directory '{0}' not found", rootFolder.FullName);
+            }
+            return result;
+        }
 
         /// <summary>
         /// Получить путь к папке с данными приложения для профиля пользователя
@@ -80,9 +120,9 @@ namespace Resto.Framework.Common
         public static string GetAppHomeFolderPathForSidProfile(
             string sidProfilePath, string appHomeFolderName)
         {
-            if (string.IsNullOrEmpty(sidProfilePath)) return String.Empty;
-            string[] dirs = Directory.GetDirectories(sidProfilePath, appHomeFolderName, SearchOption.AllDirectories);
-            return dirs.Length == 0 ? String.Empty : dirs[0];
+            return string.IsNullOrEmpty(sidProfilePath)
+                ? String.Empty
+                : FindSubFolder(new DirectoryInfo(sidProfilePath), appHomeFolderName);
         }
 
         /// <summary>
