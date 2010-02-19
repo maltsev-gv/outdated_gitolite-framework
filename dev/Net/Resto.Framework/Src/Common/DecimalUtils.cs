@@ -135,6 +135,12 @@ namespace Resto.Framework.Common
             return result.ToArray();
         }
 
+        //Временный фикс для Петролеума
+        public static decimal[] Split(decimal amount, decimal multiplicand, decimal divisor)
+        {
+            return SplitWeight(amount, multiplicand, divisor);
+        }
+
         public static decimal[] SplitWeight(decimal amount, decimal multiplicand, decimal divisor)
         {
             var results = new decimal[2];
