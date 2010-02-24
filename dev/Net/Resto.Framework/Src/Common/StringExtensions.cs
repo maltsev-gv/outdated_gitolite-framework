@@ -107,12 +107,7 @@ namespace Resto.Framework.Common
             if (separator == null)
                 throw new ArgumentNullException("separator");
 
-            var sb = new StringBuilder();
-
-            foreach (var item in items)
-            {
-                sb.Append(item).Append(separator);
-            }
+            var sb = items.Aggregate(new StringBuilder(), (acc, item) => acc.Append(item).Append(separator));
 
             return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
         }
@@ -127,14 +122,7 @@ namespace Resto.Framework.Common
             if (stringSelector == null)
                 throw new ArgumentNullException("stringSelector");
 
-            var sb = new StringBuilder();
-
-            foreach (var item in items.Select(stringSelector))
-            {
-                sb.Append(item).Append(separator);
-            }
-
-            return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
+            return items.Select(stringSelector).Join(separator);
         }
     }
 }

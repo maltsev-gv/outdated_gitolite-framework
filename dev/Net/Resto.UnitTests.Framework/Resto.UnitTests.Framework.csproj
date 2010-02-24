@@ -63,6 +63,7 @@
     <Compile Include="Common\BarCode\BarCodeTest.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />
+    <Compile Include="Common\DecimalUtilsTest.cs" />
     <Compile Include="Common\DependencyPropertyWrappers\DependencyPropertyWrapperTest.cs" />
     <Compile Include="Common\DependencyTracking\AttachedProps.cs" />
     <Compile Include="Common\DependencyTracking\DependencyTrackerTest.cs" />

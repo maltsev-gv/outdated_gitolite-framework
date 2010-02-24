@@ -46,26 +46,20 @@ namespace Resto.Framework.Common
         public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum, int decimals)
         {
             if (sums.Length == 0)
-            {
                 return sums;
-            }
-            Decimal currentSum = Decimal.Zero;
-            foreach (Decimal value in sums)
-            {
-                currentSum += value;
-            }
-            if (Decimal.Zero == currentSum)
-            {
+
+            var currentSum = sums.Sum();
+            if (currentSum == Decimal.Zero)
                 return sums;
-            }
-            Decimal rate = expectedSum / currentSum;
+
+            var rate = expectedSum / currentSum;
             var result = new Decimal[sums.Length];
-            Decimal initialPartialSum = Decimal.Zero;
-            Decimal previousFixedPartialSum = Decimal.Zero;
+            var initialPartialSum = Decimal.Zero;
+            var previousFixedPartialSum = Decimal.Zero;
             for (int i = 0; i < sums.Length - 1; i++)
             {
                 initialPartialSum += sums[i];
-                Decimal fixedPartialSum = Math.Round(initialPartialSum * rate, decimals);
+                var fixedPartialSum = Math.Round(initialPartialSum * rate, decimals);
                 result[i] = Math.Round(fixedPartialSum - previousFixedPartialSum, decimals);
                 previousFixedPartialSum = fixedPartialSum;
             }
@@ -100,11 +94,11 @@ namespace Resto.Framework.Common
         {
             if (power == 0)
                 return 1m;
-            int powera = Math.Abs(power);
-            decimal res = 1m;
-            for (int i = 1; i <= powera; ++i)
+            var absPower = Math.Abs(power);
+            var res = 1m;
+            for (int i = 1; i <= absPower; ++i)
                 res *= value;
-            return power == powera ? res : 1m / res;
+            return power == absPower ? res : 1m / res;
         }
 
         public static decimal[] SplitWeight(this decimal value, int parts)
@@ -182,6 +176,67 @@ namespace Resto.Framework.Common
         public static bool IsIntegral(this decimal value)
         {
             return value - Math.Truncate(value) == 0;
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="value"/> в строку
+        /// с точностью <paramref name="fractionalPartLength"/> цифр в дробной части.
+        /// Преобразование выполняется с использованием региональных настроек ОС для денежных величин.
+        /// </summary>
+        /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
+        /// <param name="fractionalPartLength">Точность — количество цифр в дробной части строкового представления</param>
+        /// <returns>
+        /// Строковое представление денежной величины <paramref name="value"/>
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="fractionalPartLength"/><c> &lt; 0</c>
+        /// </exception>
+        public static string MoneyToString(this decimal value, int fractionalPartLength)
+        {
+            if (fractionalPartLength < 0)
+                throw new ArgumentOutOfRangeException("fractionalPartLength", fractionalPartLength, "Fractional part length must be nonnegative");
+
+            return value.MoneyRound(fractionalPartLength).ToString("n" + fractionalPartLength, CultureInfo.CurrentUICulture);
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="value"/> в строку
+        /// с точностью <paramref name="fractionalPartLength"/> цифр в дробной части и
+        /// использованием символа валюты <paramref name="currencyString"/>.
+        /// </summary>
+        /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
+        /// <param name="fractionalPartLength">Точность — количество цифр в дробной части строкового представления</param>
+        /// <param name="currencyString">Символьное обозначение валюты, непустая строка</param>
+        /// <param name="currencyStringAfterSum">
+        /// Где выводить символьное обозначение валюты <paramref name="currencyString"/>:
+        /// <c>true</c> — после суммы (например, рубли), <c>false</c> — до суммы (например, доллары США).
+        /// </param>
+        /// <returns>
+        /// Строковое представление денежной величины <paramref name="value"/>
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="currencyString"/><c> == null</c>
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="fractionalPartLength"/><c> &lt; 0</c> или<br/>
+        /// <paramref name="currencyString"/><c>.Trim().Length == 0</c>
+        /// </exception>
+        public static string MoneyToString(this decimal value, int fractionalPartLength, string currencyString, bool currencyStringAfterSum)
+        {
+            if (fractionalPartLength < 0)
+                throw new ArgumentOutOfRangeException("fractionalPartLength", fractionalPartLength, "Fractional part length must be nonnegative");
+            if (currencyString == null)
+                throw new ArgumentNullException("currencyString");
+            if (currencyString.Trim().Length == 0)
+                throw new ArgumentOutOfRangeException("currencyString", currencyString, "Currency string must be nonempty");
+
+            var formatString = currencyStringAfterSum
+                ? "{0:n" + fractionalPartLength + "}\u00A0{1}"
+                : "{1}\u00A0{0:n" + fractionalPartLength + "}";
+
+            return string.Format(CultureInfo.CurrentUICulture, formatString, value.MoneyRound(fractionalPartLength), currencyString.Trim());
+
+            // \u00A0 — неразрывный пробел
         }
     }
 }
