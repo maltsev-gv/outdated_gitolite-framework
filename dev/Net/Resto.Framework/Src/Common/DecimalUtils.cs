@@ -17,6 +17,12 @@ namespace Resto.Framework.Common
             return Math.Round(sum, 2, MidpointRounding.AwayFromZero);
         }
 
+        /// <summary>
+        /// Округлить денежную сумму до количества знаков после запятой равному параметру decimals.
+        /// </summary>
+        /// <param name="sum">Сумма</param>
+        /// <param name="decimals">Число знаков после запятой</param>
+        /// <returns>Округленная сумма</returns>
         public static decimal MoneyRound(this decimal sum, int decimals)
         {
             return Math.Round(sum, decimals, MidpointRounding.AwayFromZero);
@@ -32,6 +38,12 @@ namespace Resto.Framework.Common
             return WeightRound(amount, 3);
         }
 
+        /// <summary>
+        /// Округлить вес до количества знаков после запятой, равному параметру decimals.
+        /// </summary>
+        /// <param name="amount">Вес</param>
+        /// <param name="decimals">Число знаков после запятой</param>
+        /// <returns>Округленный вес</returns>
         public static decimal WeightRound(this decimal amount, int decimals)
         {
             return Math.Round(amount, decimals, MidpointRounding.AwayFromZero);
