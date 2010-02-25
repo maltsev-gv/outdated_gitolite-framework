@@ -120,17 +120,20 @@ namespace Resto.Framework.Common
 
         private class EventHandlerSet
         {
-            private readonly MultiDictionary<Type, DependencyPropertyChangedEventHandler> Handlers = new MultiDictionary<Type, DependencyPropertyChangedEventHandler>(true);
             private static readonly MultiDictionary<DependencyObjectType, Type> TypeHierarchyCache = new MultiDictionary<DependencyObjectType, Type>(false);
+
+            private readonly Dictionary<Type, Bag<DependencyPropertyChangedEventHandler>> Handlers = new Dictionary<Type, Bag<DependencyPropertyChangedEventHandler>>();
 
             public void AddHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                Handlers.Add(type, handler);
+                if (!Handlers.ContainsKey(type))
+                    Handlers[type] = new Bag<DependencyPropertyChangedEventHandler>();
+                Handlers[type].Add(handler);
             }
 
             public void RemoveHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                if (!Handlers.Remove(type, handler))
+                if (!Handlers.ContainsKey(type) && !Handlers[type].Remove(handler))
                     throw new InvalidOperationException("Cannot unsubscribe event handler that hadn't been subscribed");
             }
 
@@ -140,7 +143,7 @@ namespace Resto.Framework.Common
                 {
                     TypeHierarchyCache[type] = CreateInvocationList(type).ToList();
                 }
-                return TypeHierarchyCache[type].SelectMany(t => Handlers[t]).Where(h => h != null);
+                return TypeHierarchyCache[type].Where(t => Handlers.ContainsKey(t)).SelectMany(t => Handlers[t]).Where(h => h != null);
             }
 
             private static IEnumerable<Type> CreateInvocationList(DependencyObjectType type)
