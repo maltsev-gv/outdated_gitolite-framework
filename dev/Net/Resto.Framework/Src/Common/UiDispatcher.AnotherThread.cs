@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Threading.Tasks;
+using System.Threading;
 using System.Windows.Threading;
 
 namespace Resto.Framework.Common
@@ -8,85 +8,84 @@ namespace Resto.Framework.Common
     {
         public static TResult ExecuteInAnotherThread<TResult>(this Func<TResult> func)
         {
-            var state = new FuncContext<object, object, object, object, TResult>(func);
-            return ExecuteInAnotherThreadInternal<TResult>(state.Frame, state.Execute0, state.HandleResult);
+            var context = new FuncContext<object, object, object, object, TResult>(func);
+            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute0, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
         {
-            var state = new FuncContext<T1, object, object, object, TResult>(func, arg1);
-            return ExecuteInAnotherThreadInternal<TResult>(state.Frame, state.Execute1, state.HandleResult);
+            var context = new FuncContext<T1, object, object, object, TResult>(func, arg1);
+            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute1, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, T2, TResult>(this Func<T1, T2, TResult> func, T1 arg1, T2 arg2)
         {
-            var state = new FuncContext<T1, T2, object, object, TResult>(func, arg1, arg2);
-            return ExecuteInAnotherThreadInternal<TResult>(state.Frame, state.Execute2, state.HandleResult);
+            var context = new FuncContext<T1, T2, object, object, TResult>(func, arg1, arg2);
+            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute2, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, T2, T3, TResult>(this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
         {
-            var state = new FuncContext<T1, T2, T3, object, TResult>(func, arg1, arg2, arg3);
-            return ExecuteInAnotherThreadInternal<TResult>(state.Frame, state.Execute3, state.HandleResult);
+            var context = new FuncContext<T1, T2, T3, object, TResult>(func, arg1, arg2, arg3);
+            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute3, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, T2, T3, T4, TResult>(this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
-            var state = new FuncContext<T1, T2, T3, T4, TResult>(func, arg1, arg2, arg3, arg4);
-            return ExecuteInAnotherThreadInternal<TResult>(state.Frame, state.Execute4, state.HandleResult);
+            var context = new FuncContext<T1, T2, T3, T4, TResult>(func, arg1, arg2, arg3, arg4);
+            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute4, context);
         }
         
         public static void ExecuteInAnotherThread(this Action action)
         {
-            var state = new ActionContext<object, object, object, object>(action);
-            ExecuteInAnotherThreadInternal(state.Frame, state.Execute0, state.HandleResult);
+            var context = new ActionContext<object, object, object, object>(action);
+            ExecuteInAnotherThreadInternal(context.Frame, context.Execute0, context);
         }
 
         public static void ExecuteInAnotherThread<T1>(this Action<T1> action, T1 arg1)
         {
-            var state = new ActionContext<T1, object, object, object>(action, arg1);
-            ExecuteInAnotherThreadInternal(state.Frame, state.Execute1, state.HandleResult);
+            var context = new ActionContext<T1, object, object, object>(action, arg1);
+            ExecuteInAnotherThreadInternal(context.Frame, context.Execute1, context);
         }
 
         public static void ExecuteInAnotherThread<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
-            var state = new ActionContext<T1, T2, object, object>(action, arg1, arg2);
-            ExecuteInAnotherThreadInternal(state.Frame, state.Execute2, state.HandleResult);
+            var context = new ActionContext<T1, T2, object, object>(action, arg1, arg2);
+            ExecuteInAnotherThreadInternal(context.Frame, context.Execute2, context);
         }
 
         public static void ExecuteInAnotherThread<T1, T2, T3>(this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
         {
-            var state = new ActionContext<T1, T2, T3, object>(action, arg1, arg2, arg3);
-            ExecuteInAnotherThreadInternal(state.Frame, state.Execute3, state.HandleResult);
+            var context = new ActionContext<T1, T2, T3, object>(action, arg1, arg2, arg3);
+            ExecuteInAnotherThreadInternal(context.Frame, context.Execute3, context);
         }
 
         public static void ExecuteInAnotherThread<T1, T2, T3, T4>(this Action<T1, T2, T3, T4> action, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
-            var state = new ActionContext<T1, T2, T3, T4>(action, arg1, arg2, arg3, arg4);
-            ExecuteInAnotherThreadInternal(state.Frame, state.Execute4, state.HandleResult);
+            var context = new ActionContext<T1, T2, T3, T4>(action, arg1, arg2, arg3, arg4);
+            ExecuteInAnotherThreadInternal(context.Frame, context.Execute4, context);
         }
 
         #region Infrastructure
-        private static TResult ExecuteInAnotherThreadInternal<TResult>(DispatcherFrame frame, Func<TResult> execute, Action<Task<TResult>> handle)
+        //TODO: Вернуть использование Rx, когда решим проблему с совместимостью с Managed C++
+        private static TResult ExecuteInAnotherThreadInternal<TResult>(DispatcherFrame frame, Action execute, IFuncContext<TResult> context)
         {
             CurrentDispatcher.VerifyAccess();
-            var task = Task<TResult>.Factory.StartNew(execute);
-            task.ContinueWith(handle);
+            ThreadPool.QueueUserWorkItem(context.Handle, execute);
             Dispatcher.PushFrame(frame);
-            return task.Result;
+            return context.Result;
         }
 
-        private static void ExecuteInAnotherThreadInternal(DispatcherFrame frame, Action execute, Action<Task> handle)
+        private static void ExecuteInAnotherThreadInternal(DispatcherFrame frame, Action execute, IContext context)
         {
             CurrentDispatcher.VerifyAccess();
-            var task = Task.Factory.StartNew(execute);
-            task.ContinueWith(handle);
+            ThreadPool.QueueUserWorkItem(context.Handle, execute);
             Dispatcher.PushFrame(frame);
         }
 
-        private static void ReThrowException(AggregateException ex)
+        private static void ReThrowException(Exception ex)
         {
-            throw new AggregateException("Exception in task started async from UI dispatcher", ex);
+            throw new Exception("Exception in task started async from UI dispatcher", ex);
         }
 
         private static void StopFrame(DispatcherFrame frame)
@@ -94,7 +93,17 @@ namespace Resto.Framework.Common
             frame.Continue = false;
         }
 
-        private class Context<T1, T2, T3, T4>
+        private interface IContext
+        {
+            void Handle(object state);
+        }
+
+        private interface IFuncContext<TResult> : IContext
+        {
+            TResult Result { get; }
+        }
+
+        private class Context<T1, T2, T3, T4> : IContext
         {
             public readonly DispatcherFrame Frame;
             protected readonly Delegate D;
@@ -113,18 +122,22 @@ namespace Resto.Framework.Common
                 D = d;
             }
 
-            public void HandleResult(Task task)
+            public void Handle(object state)
             {
-                if (task.IsFaulted)
-                    ExecuteAsync(ReThrowException, task.Exception);
-                else if (task.IsCanceled)
-                    /*TODO добавить логику отмены, когда она понадобится*/;
-                else
+                var action = (Action)state;
+                try
+                {
+                    action();
                     ExecuteAsync(StopFrame, Frame);
+                }
+                catch (Exception ex)
+                {
+                    ExecuteAsync(ReThrowException, ex);
+                }
             }
         }
 
-        private class FuncContext<T1, T2, T3, T4, TResult> : Context<T1, T2, T3, T4>
+        private class FuncContext<T1, T2, T3, T4, TResult> : Context<T1, T2, T3, T4>, IFuncContext<TResult>
         {
             public FuncContext(Delegate func)
                 : this(func, default(T1), default(T2), default(T3), default(T4)) { }
@@ -137,25 +150,27 @@ namespace Resto.Framework.Common
             public FuncContext(Delegate func, T1 arg1, T2 arg2, T3 arg3, T4 arg4) 
                 : base(func, arg1, arg2, arg3, arg4) { }
 
-            public TResult Execute0()
+            public TResult Result { get; private set; }
+
+            public void Execute0()
             {
-                return ((Func<TResult>) D)();
+                Result = ((Func<TResult>)D)();
             }
-            public TResult Execute1()
+            public void Execute1()
             {
-                return ((Func<T1, TResult>)D)(Arg1);
+                Result = ((Func<T1, TResult>)D)(Arg1);
             }
-            public TResult Execute2()
+            public void Execute2()
             {
-                return ((Func<T1, T2, TResult>)D)(Arg1, Arg2);
+                Result = ((Func<T1, T2, TResult>)D)(Arg1, Arg2);
             }
-            public TResult Execute3()
+            public void Execute3()
             {
-                return ((Func<T1, T2, T3, TResult>)D)(Arg1, Arg2, Arg3);
+                Result = ((Func<T1, T2, T3, TResult>)D)(Arg1, Arg2, Arg3);
             }
-            public TResult Execute4()
+            public void Execute4()
             {
-                return ((Func<T1, T2, T3, T4, TResult>)D)(Arg1, Arg2, Arg3, Arg4);
+                Result = ((Func<T1, T2, T3, T4, TResult>)D)(Arg1, Arg2, Arg3, Arg4);
             }
         }
         
