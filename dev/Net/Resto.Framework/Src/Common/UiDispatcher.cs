@@ -5,7 +5,7 @@ using System.Windows.Threading;
 
 namespace Resto.Framework.Common
 {
-    public static class UiDispatcher
+    public static partial class UiDispatcher
     {
         private static Dispatcher currentDispatcher;
         private static readonly object SyncObject = new object();
@@ -229,9 +229,9 @@ namespace Resto.Framework.Common
             }
         }
 
-        private static void ThrowException(Exception ex, string arg2)
+        private static void ThrowException(Exception ex, string stackTrace)
         {
-            throw new DispatcherTaskException(ex, arg2);
+            throw new DispatcherTaskException(ex, stackTrace);
         }
 
         private class DispatcherTaskException : Exception

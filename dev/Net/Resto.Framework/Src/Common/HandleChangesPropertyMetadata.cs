@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Data;
+using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -90,7 +91,7 @@ namespace Resto.Framework.Common
             if (propertyChangedCallbackInternal != null)
                 propertyChangedCallbackInternal(d, e);
 
-            var handlers = Handlers[e.Property].GetHandlers(d.DependencyObjectType);
+            var handlers = Handlers[e.Property].GetHandlers(d.DependencyObjectType).ToList();
             foreach (var handler in handlers)
                 handler(d, e);
         }
@@ -119,68 +120,41 @@ namespace Resto.Framework.Common
 
         private class EventHandlerSet
         {
-            private readonly Dictionary<Type, HandlerRef> Handlers = new Dictionary<Type, HandlerRef>();
-            private readonly Dictionary<DependencyObjectType, IList<HandlerRef>> InvocationLists = new Dictionary<DependencyObjectType, IList<HandlerRef>>();
+            private readonly MultiDictionary<Type, DependencyPropertyChangedEventHandler> Handlers = new MultiDictionary<Type, DependencyPropertyChangedEventHandler>(true);
+            private static readonly MultiDictionary<DependencyObjectType, Type> TypeHierarchyCache = new MultiDictionary<DependencyObjectType, Type>(false);
 
             public void AddHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                if (Handlers.ContainsKey(type))
-                    Handlers[type].Handler += handler;
-                else
-                    Handlers[type] = new HandlerRef(handler);
+                Handlers.Add(type, handler);
             }
 
             public void RemoveHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                var handlerRef = Handlers[type];
-                if (handlerRef != null)
-                    handlerRef.Handler -= handler;
+                if (!Handlers.Remove(type, handler))
+                    throw new InvalidOperationException("Cannot unsubscribe event handler that hadn't been subscribed");
             }
 
             public IEnumerable<DependencyPropertyChangedEventHandler> GetHandlers(DependencyObjectType type)
             {
-                if (!InvocationLists.ContainsKey(type))
+                if (!TypeHierarchyCache.ContainsKey(type))
                 {
-                    InvocationLists[type] = CreateInvocationList(type).ToList();
+                    TypeHierarchyCache[type] = CreateInvocationList(type).ToList();
                 }
-                return InvocationLists[type].Select(hr => hr.Handler).Where(h => h != null);
+                return TypeHierarchyCache[type].SelectMany(t => Handlers[t]).Where(h => h != null);
             }
 
-            private IEnumerable<HandlerRef> CreateInvocationList(DependencyObjectType type)
+            private static IEnumerable<Type> CreateInvocationList(DependencyObjectType type)
             {
                 foreach (var i in type.SystemType.GetInterfaces())
                 {
-                    yield return GetHandlerRef(i);
+                    yield return i;
                 }
                 while (type != null)
                 {
-                    yield return GetHandlerRef(type.SystemType);
+                    yield return type.SystemType;
                     type = type.BaseType;
                 }
             }
-
-            private HandlerRef GetHandlerRef(Type type)
-            {
-                if (!Handlers.ContainsKey(type))
-                    Handlers.Add(type, new HandlerRef());
-                return Handlers[type];
-            }
-
-            private sealed class HandlerRef
-            {
-                public DependencyPropertyChangedEventHandler Handler { get; set; }
-
-                public HandlerRef()
-                    : this(null)
-                {
-                }
-
-                public HandlerRef(DependencyPropertyChangedEventHandler handler)
-                {
-                    Handler = handler;
-                }
-            }
         }
-
     }
 }

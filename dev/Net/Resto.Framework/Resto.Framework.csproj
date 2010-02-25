@@ -766,6 +766,7 @@
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
+    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.DependentPropertyEvaluators.cs" />
