@@ -133,7 +133,7 @@ namespace Resto.Framework.Common
 
             public void RemoveHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                if (!Handlers.ContainsKey(type) && !Handlers[type].Remove(handler))
+                if (!Handlers.ContainsKey(type) || !Handlers[type].Remove(handler))
                     throw new InvalidOperationException("Cannot unsubscribe event handler that hadn't been subscribed");
             }
 
