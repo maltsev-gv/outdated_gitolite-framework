@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Data;
 using Wintellect.PowerCollections;
@@ -122,19 +120,26 @@ namespace Resto.Framework.Common
         {
             private static readonly MultiDictionary<DependencyObjectType, Type> TypeHierarchyCache = new MultiDictionary<DependencyObjectType, Type>(false);
 
-            private readonly Dictionary<Type, Bag<DependencyPropertyChangedEventHandler>> Handlers = new Dictionary<Type, Bag<DependencyPropertyChangedEventHandler>>();
+            private readonly Dictionary<Type, List<DependencyPropertyChangedEventHandler>> Handlers = new Dictionary<Type, List<DependencyPropertyChangedEventHandler>>();
 
             public void AddHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                if (!Handlers.ContainsKey(type))
-                    Handlers[type] = new Bag<DependencyPropertyChangedEventHandler>();
-                Handlers[type].Add(handler);
+                List<DependencyPropertyChangedEventHandler> handlers;
+                if (!Handlers.TryGetValue(type, out handlers))
+                {
+                    handlers = new List<DependencyPropertyChangedEventHandler>();
+                    Handlers[type] = handlers;
+                }
+                handlers.Add(handler);
             }
 
             public void RemoveHandler(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                if (!Handlers.ContainsKey(type) || !Handlers[type].Remove(handler))
+                List<DependencyPropertyChangedEventHandler> handlers;
+                if (!Handlers.TryGetValue(type, out handlers) || !handlers.Remove(handler))
+                {
                     throw new InvalidOperationException("Cannot unsubscribe event handler that hadn't been subscribed");
+                }
             }
 
             public IEnumerable<DependencyPropertyChangedEventHandler> GetHandlers(DependencyObjectType type)
