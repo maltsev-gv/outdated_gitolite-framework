@@ -31,13 +31,13 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MoneyToString1_NegativeFractionalPartLength()
+        public void MoneyToString_WithoutCurrencySign_NegativeFractionalPartLength()
         {
             0m.MoneyToString(-1);
         }
 
         [TestMethod]
-        public void MoneyToString1()
+        public void MoneyToString_WithoutCurrencySign()
         {
             var sum = 0m;
             Assert.AreEqual("0,00", sum.MoneyToString(2));
@@ -54,27 +54,27 @@ namespace Resto.UnitTests.Framework.Common
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MoneyToString2_NegativeFractionalPartLength()
+        public void MoneyToString_WithCurrencySign_NegativeFractionalPartLength()
         {
             0m.MoneyToString(-1, "$", false);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentNullException))]
-        public void MoneyToString2_NullCurrencyString()
+        public void MoneyToString_WithCurrencySign_NullCurrencyString()
         {
             0m.MoneyToString(2, null, true);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MoneyToString2_EmptyCurrencyString()
+        public void MoneyToString_WithCurrencySign_EmptyCurrencyString()
         {
             0m.MoneyToString(2, " ", true);
         }
 
         [TestMethod]
-        public void MoneyToString2()
+        public void MoneyToString_WithCurrencySign()
         {
             var sum = 0m;
             var currency = "р.";
