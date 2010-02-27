@@ -84,7 +84,7 @@ namespace Resto.Framework.Common
             CurrentDispatcher.BeginInvoke(priority, action, arg1);
         }
 
-        public static void ExecuteAsync<T1>(this Action<T1> action, T1 arg1, T1 arg2)
+        public static void ExecuteAsync<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
             CurrentDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2);
         }

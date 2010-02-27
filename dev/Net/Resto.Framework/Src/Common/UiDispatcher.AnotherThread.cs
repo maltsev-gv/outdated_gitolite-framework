@@ -9,31 +9,31 @@ namespace Resto.Framework.Common
         public static TResult ExecuteInAnotherThread<TResult>(this Func<TResult> func)
         {
             var context = new FuncContext<object, object, object, object, TResult>(func);
-            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute0, context);
+            return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute0, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
         {
             var context = new FuncContext<T1, object, object, object, TResult>(func, arg1);
-            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute1, context);
+            return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute1, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, T2, TResult>(this Func<T1, T2, TResult> func, T1 arg1, T2 arg2)
         {
             var context = new FuncContext<T1, T2, object, object, TResult>(func, arg1, arg2);
-            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute2, context);
+            return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute2, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, T2, T3, TResult>(this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
         {
             var context = new FuncContext<T1, T2, T3, object, TResult>(func, arg1, arg2, arg3);
-            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute3, context);
+            return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute3, context);
         }
 
         public static TResult ExecuteInAnotherThread<T1, T2, T3, T4, TResult>(this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
             var context = new FuncContext<T1, T2, T3, T4, TResult>(func, arg1, arg2, arg3, arg4);
-            return ExecuteInAnotherThreadInternal(context.Frame, context.Execute4, context);
+            return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute4, context);
         }
         
         public static void ExecuteInAnotherThread(this Action action)
@@ -67,25 +67,20 @@ namespace Resto.Framework.Common
         }
 
         #region Infrastructure
-        //TODO: Вернуть использование Rx, когда решим проблему с совместимостью с Managed C++
-        private static TResult ExecuteInAnotherThreadInternal<TResult>(DispatcherFrame frame, Action execute, IFuncContext<TResult> context)
+        private static TResult ExecuteFuncInAnotherThreadInternal<TResult>(DispatcherFrame frame, Action execute, IFuncContext<TResult> context)
         {
-            CurrentDispatcher.VerifyAccess();
-            ThreadPool.QueueUserWorkItem(context.Handle, execute);
-            Dispatcher.PushFrame(frame);
+            ExecuteInAnotherThreadInternal(frame, execute, context);
             return context.Result;
         }
 
+        //TODO: Вернуть использование Rx, когда решим проблему с совместимостью с Managed C++
         private static void ExecuteInAnotherThreadInternal(DispatcherFrame frame, Action execute, IContext context)
         {
             CurrentDispatcher.VerifyAccess();
             ThreadPool.QueueUserWorkItem(context.Handle, execute);
             Dispatcher.PushFrame(frame);
-        }
-
-        private static void ReThrowException(Exception ex)
-        {
-            throw new Exception("Exception in task started async from UI dispatcher", ex);
+            if (context.Exception != null)
+                throw new Exception(context.Exception.Message, context.Exception);
         }
 
         private static void StopFrame(DispatcherFrame frame)
@@ -96,6 +91,7 @@ namespace Resto.Framework.Common
         private interface IContext
         {
             void Handle(object state);
+            Exception Exception { get; }
         }
 
         private interface IFuncContext<TResult> : IContext
@@ -111,6 +107,8 @@ namespace Resto.Framework.Common
             protected readonly T2 Arg2;
             protected readonly T3 Arg3;
             protected readonly T4 Arg4;
+
+            public Exception Exception { get; private set; }
 
             protected Context(Delegate d, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
             {
@@ -128,11 +126,14 @@ namespace Resto.Framework.Common
                 try
                 {
                     action();
-                    ExecuteAsync(StopFrame, Frame);
                 }
                 catch (Exception ex)
                 {
-                    ExecuteAsync(ReThrowException, ex);
+                    Exception = ex;
+                }
+                finally
+                {
+                    ExecuteAsync(StopFrame, Frame);
                 }
             }
         }
