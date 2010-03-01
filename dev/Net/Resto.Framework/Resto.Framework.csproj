@@ -338,7 +338,6 @@
     <Compile Include="Src\Common\Print\Alignment\AlignLeft.cs" />
     <Compile Include="Src\Common\Print\Alignment\AlignRight.cs" />
     <Compile Include="Src\Common\Print\Alignment\IAlign.cs" />
-    <Compile Include="Src\Common\Print\PrintUtil.cs" />
     <Compile Include="Src\Common\Print\Tags\ITag.cs" />
     <Compile Include="Src\Common\Print\Tags\TagAlign.cs" />
     <Compile Include="Src\Common\Print\Tags\TagBarCode.cs" />
