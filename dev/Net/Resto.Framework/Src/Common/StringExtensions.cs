@@ -61,7 +61,7 @@ namespace Resto.Framework.Common
             if (str == null)
                 throw new ArgumentNullException("str");
 
-            return str.Split(new[] { ' ' }).Join(" ", word => word.Capitalize());
+            return str.Split(new[] { ' ' }).Select(word => word.Capitalize()).Join(" ");
         }
 
         /// <summary>
@@ -114,7 +114,6 @@ namespace Resto.Framework.Common
         /// <paramref name="items"/><c> == null</c> или
         /// <paramref name="separator"/><c> == null</c>
         /// </exception>
-        /// <seealso cref="Join{TInput}"/>
         public static string Join([NotNull] this IEnumerable<string> items, [NotNull] string separator)
         {
             if (items == null)
@@ -125,39 +124,6 @@ namespace Resto.Framework.Common
             var sb = items.Aggregate(new StringBuilder(), (acc, item) => acc.Append(item).Append(separator));
 
             return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
-        }
-
-        /// <summary>
-        /// Преобразует элементы последовательности <paramref name="items"/> в строки с помощью
-        /// <paramref name="stringSelector"/> и соединяет полученные строки в одну строку,
-        /// вставляя между ними разделитель <paramref name="separator"/>.
-        /// </summary>
-        /// <typeparam name="TInput">Тип элементов во входной последовательности <paramref name="items"/>.</typeparam>
-        /// <param name="items">
-        /// Элементы, которые преобразуются в строки, которые затем объединяются.
-        /// </param>
-        /// <param name="separator">Разделитель, вставляемый между строками из <paramref name="items"/>.</param>
-        /// <param name="stringSelector">
-        /// Метод для преобразования элементов <paramref name="items"/> в строки.
-        /// </param>
-        /// <returns></returns>
-        /// <exception cref="ArgumentNullException">
-        /// <paramref name="items"/><c> == null</c>,
-        /// <paramref name="separator"/><c> == null</c> или
-        /// <paramref name="stringSelector"/><c> == null</c>
-        /// </exception>
-        /// <seealso cref="Join"/>
-        public static string Join<TInput>([NotNull] this IEnumerable<TInput> items, [NotNull] string separator,
-            [NotNull] Func<TInput, string> stringSelector)
-        {
-            if (items == null)
-                throw new ArgumentNullException("items");
-            if (separator == null)
-                throw new ArgumentNullException("separator");
-            if (stringSelector == null)
-                throw new ArgumentNullException("stringSelector");
-
-            return items.Select(stringSelector).Join(separator);
         }
     }
 }
