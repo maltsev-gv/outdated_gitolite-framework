@@ -139,8 +139,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             // Добавляем команду печати этикетки (1 копию)
             eplBuilder.AddRange(asciiEncoder.GetBytes("P1\n"));
 
-            // конвертим в кодировку понятную принтеру 866 - Cyrillic (DOS) 
-            return Encoding.GetEncoding(866).GetString(eplBuilder.ToArray());            
+            // конвертим в кодировку понятную принтеру 866 - Cyrillic (DOS)             
+            return Encoding.GetEncoding(866).GetString(eplBuilder.ToArray());
         }
         /// <summary>
         /// Вернуть высоту шрифта по его индексу
@@ -320,14 +320,17 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                                             vertMultiply
                                             );
                     eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
+                    
+                    // Удаляем пробельные символы в конце 
+                    string spanText = span.Data.TrimEnd(new char[] {' ', '\t'});
 
                     // меняем \ на \\ 
-                    string spanText = span.Data.Replace("\\", "\\\\");
+                    spanText = spanText.Replace("\\", "\\\\");                    
+
                     // меняем " на \"
                     spanText = spanText.Replace("\"", "\\\"");
-
+                    
                     eplBuilder.AddRange(win1251Encoder.GetBytes(spanText));
-
                     eplBuilder.AddRange(asciiEncoding.GetBytes("\"\n"));
                 }
 
