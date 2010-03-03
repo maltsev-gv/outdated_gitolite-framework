@@ -199,7 +199,7 @@ namespace Resto.Framework.Common.CardProcessor
                                     : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             Log.InfoFormat("CardProcessor plugin dir [{0}]", pluginsDir);
             pluginsDir = Path.Combine(pluginsDir, ProcessorsFolder);
-            PluginManager.LoadLibs(externalProcessors, pluginsDir, true);
+            PluginManager.LoadLibs(externalProcessors, pluginsDir);
             foreach (var processor in externalProcessors)
             {
                 bool active = processor.CheckIsActive(config);

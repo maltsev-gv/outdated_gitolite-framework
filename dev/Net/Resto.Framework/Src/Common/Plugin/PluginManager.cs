@@ -40,19 +40,14 @@ namespace Resto.Framework.Plugin
         #endregion
 
         #region Methods
-        public static void LoadLibs<T>(ICollection<T> objList, string path)
-        {
-            LoadLibs(objList, path, false);
-        }
 
         /// <summary>
         /// Загрузить библиотеки (с плагинами или адаптерами)
         /// </summary>
         /// <typeparam name="T">Тип загружаемых объектов</typeparam>
         /// <param name="objList">(in/out) Список загружаемых объектов</param>
-        /// <param name="multyPluginLibs">Может ли в библиотеки быть несколько плагинов</param>
         /// <param name="path">Директория с библиотеками</param>
-        public static void LoadLibs<T>(ICollection<T> objList, string path, bool multyPluginLibs)
+        public static void LoadLibs<T>(ICollection<T> objList, string path)
         {
             try
             {
@@ -67,17 +62,9 @@ namespace Resto.Framework.Plugin
                             string interfaceFullName = typeof(T).FullName;
                             foreach (Type type in assembly.GetExportedTypes())
                             {
-                                if (type.BaseType == typeof(T))
+                                if (type.BaseType == typeof(T) || type.GetInterface(interfaceFullName) != null)
                                 {
                                     objList.Add((T)Activator.CreateInstance(type));
-                                    if (!multyPluginLibs)
-                                        break;
-                                }
-                                else if (type.GetInterface(interfaceFullName) != null)
-                                {
-                                    objList.Add((T)Activator.CreateInstance(type));
-                                    if (!multyPluginLibs)
-                                        break;
                                 }
                             }
                         }
