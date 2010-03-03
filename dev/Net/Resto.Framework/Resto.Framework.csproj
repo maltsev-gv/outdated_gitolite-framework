@@ -591,25 +591,18 @@
     <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.designer.cs">
       <DependentUpon>SearchTextEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\TabManager.cs" />
-    <Compile Include="Src\GuiCommon\Controls\TabManagerAbstractFactory.cs">
-      <DependentUpon>TabManager.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\BaseTabManager.cs">
-      <DependentUpon>TabManager.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\BaseTabPage.cs">
-      <DependentUpon>TabManager.cs</DependentUpon>
-    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\TabManager\TabManager.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\TabManagerAbstractFactory.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabManager.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabPage.cs" />
     <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.designer.cs">
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoTabPage.cs">
+    <Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
       <SubType>Component</SubType>
-      <DependentUpon>TabManager.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
