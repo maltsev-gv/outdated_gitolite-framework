@@ -76,7 +76,7 @@ namespace Resto.Framework.Common
         //TODO: Вернуть использование Rx, когда решим проблему с совместимостью с Managed C++
         private static void ExecuteInAnotherThreadInternal(DispatcherFrame frame, Action execute, IContext context)
         {
-            CurrentDispatcher.VerifyAccess();
+            AppDispatcher.VerifyAccess();
             ThreadPool.QueueUserWorkItem(context.Handle, execute);
             Dispatcher.PushFrame(frame);
             if (context.Exception != null)
@@ -138,7 +138,7 @@ namespace Resto.Framework.Common
             }
         }
 
-        private class FuncContext<T1, T2, T3, T4, TResult> : Context<T1, T2, T3, T4>, IFuncContext<TResult>
+        private sealed class FuncContext<T1, T2, T3, T4, TResult> : Context<T1, T2, T3, T4>, IFuncContext<TResult>
         {
             public FuncContext(Delegate func)
                 : this(func, default(T1), default(T2), default(T3), default(T4)) { }
@@ -175,7 +175,7 @@ namespace Resto.Framework.Common
             }
         }
         
-        private class ActionContext<T1, T2, T3, T4> : Context<T1, T2, T3, T4>
+        private sealed class ActionContext<T1, T2, T3, T4> : Context<T1, T2, T3, T4>
         {
             public ActionContext(Delegate action)
                 : base(action, default(T1), default(T2), default(T3), default(T4)) { }

@@ -2,12 +2,10 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Linq;
-using System.Text;
 using System.Windows.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Resto.Framework.Common;
-using Resto.Framework.Testing.Aspects;
 
 namespace Resto.Framework.Testing
 {
@@ -34,7 +32,7 @@ namespace Resto.Framework.Testing
         static TestBase()
         {
             DispatcherHelperMainDispatcherField =
-                typeof(UiDispatcher).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "currentDispatcher");
+                typeof(UiDispatcher).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "appDispatcher");
         }
 
         [TestInitialize]
@@ -80,7 +78,7 @@ namespace Resto.Framework.Testing
         }
 
 
-        private Attribute[] GetTestAttributes()
+        private IEnumerable<Attribute> GetTestAttributes()
         {
             var testType = GetType();
             var attributes = new List<Attribute>();

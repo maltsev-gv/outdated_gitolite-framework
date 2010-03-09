@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -7,59 +8,53 @@ namespace Resto.Framework.Common
 {
     public static partial class UiDispatcher
     {
-        private static Dispatcher currentDispatcher;
+        private static Dispatcher appDispatcher;
         private static readonly object SyncObject = new object();
 
-        private static Dispatcher CurrentDispatcher
+        private static Dispatcher AppDispatcher
         {
             get
             {
+                if (appDispatcher != null)
+                    return appDispatcher;
+
                 lock (SyncObject)
                 {
-                    if (currentDispatcher == null)
+                    if (appDispatcher == null)
                     {
-                        if (Dispatcher.CurrentDispatcher != Application.Current.Dispatcher)
-                        {
-                            Application.Current.Dispatcher.Invoke(DispatcherPriority.Send,
-                                new Action(() => currentDispatcher = Application.Current.MainWindow.Dispatcher));
-                        }
-                        else
-                        {
-                            currentDispatcher = Application.Current.MainWindow.Dispatcher;
-                        }
-                        currentDispatcher.UnhandledException += HandleMainDispatcherException;
+                        Interlocked.Exchange(ref appDispatcher, Application.Current.Dispatcher);
+                        appDispatcher.UnhandledException += HandleUiDispatcherException;
                     }
-                    return currentDispatcher;
                 }
+                return appDispatcher;
             }
         }
 
-        private static void HandleMainDispatcherException(object sender, DispatcherUnhandledExceptionEventArgs e)
+        private static void HandleUiDispatcherException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             if (e.Handled)
                 return;
             lock (SyncObject)
             {
                 e.Handled = true;
-                //CallingThread = e.Exception;
             }
         }
 
-        public static void VerifyMainDispatcher()
+        public static void VerifyAccess()
         {
-            CurrentDispatcher.VerifyAccess();
+            AppDispatcher.VerifyAccess();
         }
-
+        
         public static bool CheckAccess()
         {
-            return CurrentDispatcher.CheckAccess();
-        } 
+            return AppDispatcher.CheckAccess();
+        }
 
         private static readonly Action DoNothing = () => { };
 
         public static void WaitFor(DispatcherPriority priority)
         {
-            CurrentDispatcher.Invoke(priority, DoNothing);
+            AppDispatcher.Invoke(priority, DoNothing);
         }
 
         public static void WaitForIdle()
@@ -71,22 +66,27 @@ namespace Resto.Framework.Common
 
         public static void ExecuteAsync(this Action action)
         {
-            CurrentDispatcher.BeginInvoke(DispatcherPriority.Send, action);
+            AppDispatcher.BeginInvoke(DispatcherPriority.Send, action);
+        }
+
+        public static void ExecuteAsync(this Action action, DispatcherPriority priority)
+        {
+            AppDispatcher.BeginInvoke(priority, action);
         }
 
         public static void ExecuteAsync<T1>(this Action<T1> action, T1 arg1)
         {
-            CurrentDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1);
+            AppDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1);
         }
 
         public static void ExecuteAsync<T1>(this Action<T1> action, T1 arg1, DispatcherPriority priority)
         {
-            CurrentDispatcher.BeginInvoke(priority, action, arg1);
+            AppDispatcher.BeginInvoke(priority, action, arg1);
         }
 
         public static void ExecuteAsync<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
-            CurrentDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2);
+            AppDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2);
         }
 
         public static void ExecuteAsync<TResult>(this Func<TResult> func, Action<TResult> callback)
@@ -96,9 +96,9 @@ namespace Resto.Framework.Common
 
         private static void ExecuteAsyncInternal<TResult>(Func<TResult> func, Action<TResult> callback)
         {
-            using (CurrentDispatcher.DisableProcessing())
+            using (AppDispatcher.DisableProcessing())
             {
-                var operation = CurrentDispatcher.BeginInvoke(DispatcherPriority.Send, func);
+                var operation = AppDispatcher.BeginInvoke(DispatcherPriority.Send, func);
                 operation.Completed += (o, e) => callback((TResult)operation.Result);
             }
         }
@@ -137,6 +137,11 @@ namespace Resto.Framework.Common
             return InvokeFunc<TResult>(func);
         }
 
+        public static TResult Execute<TResult>(this Func<TResult> func, DispatcherPriority priority)
+        {
+            return InvokeFunc<TResult>(priority, func);
+        }
+
         public static TResult Execute<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
         {
             return InvokeFunc<TResult>(func, arg1);
@@ -169,35 +174,35 @@ namespace Resto.Framework.Common
 
         private static void InvokeAction(DispatcherPriority priority, Delegate action, params object[] args)
         {
-            if (CurrentDispatcher != Dispatcher.CurrentDispatcher)
-                IvnokeActionInDispatcher(action, priority, args);
-            else
+            if (AppDispatcher.CheckAccess())
                 action.DynamicInvoke(args);
+            else
+                IvnokeActionInDispatcher(action, priority, args);
         }
 
         private static TResult InvokeFunc<TResult>(DispatcherPriority priority, Delegate func, params object[] args)
         {
-            return CurrentDispatcher != Dispatcher.CurrentDispatcher ? InvokeFuncInDispatcher<TResult>(func, priority, args) : (TResult)func.DynamicInvoke(args);
+            return AppDispatcher.CheckAccess() ? (TResult)func.DynamicInvoke(args) : InvokeFuncInDispatcher<TResult>(func, priority, args);
         }
 
         private static void IvnokeActionInDispatcher(Delegate action, DispatcherPriority priority, params object[] args)
         {
-            var result = CurrentDispatcher.Invoke(new Func<Delegate, object[], object>(ActionWrapper), priority, action, args);
+            var result = AppDispatcher.Invoke(new Func<Delegate, object[], object>(ActionWrapper), priority, action, args);
             var exception = result as DispatcherTaskException;
             if (exception != null)
             {
-                CurrentDispatcher.Invoke(new Action<Exception, string>(ThrowException), DispatcherPriority.Send,
+                AppDispatcher.Invoke(new Action<Exception, string>(ThrowException), DispatcherPriority.Send,
                     exception.InnerException, new StackTrace(true).ToString());
             }
         }
 
         private static TResult InvokeFuncInDispatcher<TResult>(Delegate func, DispatcherPriority priority, params object[] args)
         {
-            var result = CurrentDispatcher.Invoke(new Func<Delegate, object[], object>(FuncWrapper), priority, func, args);
+            var result = AppDispatcher.Invoke(new Func<Delegate, object[], object>(FuncWrapper), priority, func, args);
             var exception = result as DispatcherTaskException;
             if (exception != null)
             {
-                CurrentDispatcher.Invoke(new Action<Exception, string>(ThrowException), DispatcherPriority.Send,
+                AppDispatcher.Invoke(new Action<Exception, string>(ThrowException), DispatcherPriority.Send,
                     exception.InnerException, new StackTrace(true).ToString());
                 return default(TResult);
             }
@@ -234,18 +239,18 @@ namespace Resto.Framework.Common
             throw new DispatcherTaskException(ex, stackTrace);
         }
 
-        private class DispatcherTaskException : Exception
+        private sealed class DispatcherTaskException : Exception
         {
             private readonly string StackTraceString;
 
             public DispatcherTaskException(Exception innerException, string stackTraceString)
-                : base("Exception in main dispatcher task", innerException)
+                : base("Exception in UI AppDispatcher task", innerException)
             {
                 StackTraceString = stackTraceString;
             }
 
             public DispatcherTaskException(Exception innerException)
-                : base("Exception in main dispatcher task", innerException)
+                : base("Exception in UI AppDispatcher task", innerException)
             {
                 
             }
