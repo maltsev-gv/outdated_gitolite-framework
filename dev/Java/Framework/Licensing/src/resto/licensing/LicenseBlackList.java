@@ -1,5 +1,6 @@
 package resto.licensing;
 
+import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
 import org.apache.commons.lang.StringUtils;
 import org.w3c.dom.Attr;
@@ -89,7 +90,7 @@ public class LicenseBlackList
 
     public final String calculateSignature() throws NoSuchAlgorithmException
     {
-        final String digestInputString = version + '@' + StringUtils.join(getCanceledLicenseKeys(), ';');
+        final String digestInputString = version + '@' + Joiner.on(';').join(getCanceledLicenseKeys());
         return getDigest(digestInputString);
     }
 
