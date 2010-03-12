@@ -65,11 +65,8 @@ namespace Resto.Framework.Testing
 
         private void SetTestPrerequisites()
         {
-            foreach (var attr in GetTestAttributes())
-            {
-                if (attr is MockDispatcherHelperAttribute)
-                    MockDispatcherHelper();
-            }
+            if (GetTestAttributes().Any(attr => attr is MockDispatcherHelperAttribute))
+                MockDispatcherHelper();
         }
 
         private static void MockDispatcherHelper()
@@ -81,16 +78,16 @@ namespace Resto.Framework.Testing
         private IEnumerable<Attribute> GetTestAttributes()
         {
             var testType = GetType();
-            var attributes = new List<Attribute>();
 
-            attributes.AddRange(Attribute.GetCustomAttributes(testType));
+            foreach (var attribute in Attribute.GetCustomAttributes(testType))
+                yield return attribute;
 
             var testMethod = testType.GetMethod(TestContext.TestName, BindingFlags.Public | BindingFlags.Instance);
             if (testMethod != null && HasAttribute(testMethod, typeof(TestMethodAttribute)))
             {
-                attributes.AddRange(Attribute.GetCustomAttributes(testMethod));
+                foreach (var attribute in Attribute.GetCustomAttributes(testMethod))
+                    yield return attribute;
             }
-            return attributes.ToArray();
         }
 
         private static bool HasAttribute(MemberInfo element, Type attributeType)
