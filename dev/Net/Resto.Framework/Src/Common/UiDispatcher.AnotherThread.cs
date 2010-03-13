@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Threading;
 
 namespace Resto.Framework.Common
@@ -35,7 +36,7 @@ namespace Resto.Framework.Common
             var context = new FuncContext<T1, T2, T3, T4, TResult>(func, arg1, arg2, arg3, arg4);
             return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute4, context);
         }
-        
+
         public static void ExecuteInAnotherThread(this Action action)
         {
             var context = new ActionContext<object, object, object, object>(action);
@@ -73,11 +74,10 @@ namespace Resto.Framework.Common
             return context.Result;
         }
 
-        //TODO: Вернуть использование Rx, когда решим проблему с совместимостью с Managed C++
         private static void ExecuteInAnotherThreadInternal(DispatcherFrame frame, Action execute, IContext context)
         {
             AppDispatcher.VerifyAccess();
-            ThreadPool.QueueUserWorkItem(context.Handle, execute);
+            Task.Factory.StartNew(context.Handle, execute);
             Dispatcher.PushFrame(frame);
             if (context.Exception != null)
                 throw new Exception(context.Exception.Message, context.Exception);

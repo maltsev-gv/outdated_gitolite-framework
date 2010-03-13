@@ -200,6 +200,9 @@ namespace Resto.Framework.Common
         {
             var result = AppDispatcher.Invoke(new Func<Delegate, object[], object>(FuncWrapper), priority, func, args);
             var exception = result as DispatcherTaskException;
+            //TODO: Данная логика является некорректной, исключение должно просто пробрасываться в поток.
+            //Однако, из-за проблем с перехватом непредвиденных исключений не в UI-потоке, мы вынуждены обновлять стэк-трейс и возвращать исключение в UI-поток
+            //Исправить можно будет, когда все асинхронные вызовы будут корректно обрабатываться.
             if (exception != null)
             {
                 AppDispatcher.Invoke(new Action<Exception, string>(ThrowException), DispatcherPriority.Send,
