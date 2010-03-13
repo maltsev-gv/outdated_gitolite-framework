@@ -794,6 +794,7 @@
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
   </ItemGroup>
   <ItemGroup>

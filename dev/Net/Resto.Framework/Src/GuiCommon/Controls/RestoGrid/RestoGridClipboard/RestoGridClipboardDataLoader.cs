@@ -56,21 +56,36 @@ namespace Resto.Framework.UI.Common
         private object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
         {
             object result = Activator.CreateInstance(gridDataSourceType, true);
-            foreach (KeyValuePair<string, object> element in record)
+            try
             {
-                IRestoGridClipboardColumn column = columns.Find(col => element.Key.Equals(
-                    col.BoundedDataId, StringComparison.CurrentCultureIgnoreCase));
-                if (column == null)
+                if (result is IClipboardDataRecord)
                 {
-                    continue;
+                    (result as IClipboardDataRecord).ClipboardStartPasteRecord();
                 }
-                string fieldName = column.Column.FieldName;
-                if (column.AllowPaste)
+                foreach (KeyValuePair<string, object> element in record)
                 {
-                    SetValueToObject(result, element.Value, fieldName);
+                    IRestoGridClipboardColumn column = columns.Find(col => element.Key.Equals(
+                                                                               col.BoundedDataId,
+                                                                               StringComparison.CurrentCultureIgnoreCase));
+                    if (column == null)
+                    {
+                        continue;
+                    }
+                    string fieldName = column.Column.FieldName;
+                    if (column.AllowPaste)
+                    {
+                        SetValueToObject(result, element.Value, fieldName);
+                    }
+                }
+                return result;
+            }
+            finally 
+            {
+                if(result is IClipboardDataRecord)
+                {
+                    (result as IClipboardDataRecord).ClipboardEndPasteRecord();
                 }
             }
-            return result;
         }
 
         private void SetValueToObject(object data, object value, string fieldName)
