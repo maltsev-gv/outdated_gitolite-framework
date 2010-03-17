@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
@@ -7,60 +8,84 @@ namespace Resto.Framework.Common
 {
     public static partial class UiDispatcher
     {
+        public static TResult ExecuteOrPushFrame<TResult>(this Func<TResult> func)
+        {
+            if (CheckAccess())
+                return Task<TResult>.Factory.StartNew(func).WaitOrPushFrame();
+            return func();
+        }
+        
+        public static void ExecuteOrPushFrame(this Action action)
+        {
+            if (CheckAccess())
+                Task.Factory.StartNew(action).WaitOrPushFrame();
+            action();
+        }
+
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static TResult ExecuteInAnotherThread<TResult>(this Func<TResult> func)
         {
             var context = new FuncContext<object, object, object, object, TResult>(func);
             return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute0, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static TResult ExecuteInAnotherThread<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
         {
             var context = new FuncContext<T1, object, object, object, TResult>(func, arg1);
             return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute1, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static TResult ExecuteInAnotherThread<T1, T2, TResult>(this Func<T1, T2, TResult> func, T1 arg1, T2 arg2)
         {
             var context = new FuncContext<T1, T2, object, object, TResult>(func, arg1, arg2);
             return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute2, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static TResult ExecuteInAnotherThread<T1, T2, T3, TResult>(this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
         {
             var context = new FuncContext<T1, T2, T3, object, TResult>(func, arg1, arg2, arg3);
             return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute3, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static TResult ExecuteInAnotherThread<T1, T2, T3, T4, TResult>(this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
             var context = new FuncContext<T1, T2, T3, T4, TResult>(func, arg1, arg2, arg3, arg4);
             return ExecuteFuncInAnotherThreadInternal(context.Frame, context.Execute4, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static void ExecuteInAnotherThread(this Action action)
         {
             var context = new ActionContext<object, object, object, object>(action);
             ExecuteInAnotherThreadInternal(context.Frame, context.Execute0, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static void ExecuteInAnotherThread<T1>(this Action<T1> action, T1 arg1)
         {
             var context = new ActionContext<T1, object, object, object>(action, arg1);
             ExecuteInAnotherThreadInternal(context.Frame, context.Execute1, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static void ExecuteInAnotherThread<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
             var context = new ActionContext<T1, T2, object, object>(action, arg1, arg2);
             ExecuteInAnotherThreadInternal(context.Frame, context.Execute2, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static void ExecuteInAnotherThread<T1, T2, T3>(this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
         {
             var context = new ActionContext<T1, T2, T3, object>(action, arg1, arg2, arg3);
             ExecuteInAnotherThreadInternal(context.Frame, context.Execute3, context);
         }
 
+        [Obsolete("Use ExecuteOrPushFrame instead")]
         public static void ExecuteInAnotherThread<T1, T2, T3, T4>(this Action<T1, T2, T3, T4> action, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
             var context = new ActionContext<T1, T2, T3, T4>(action, arg1, arg2, arg3, arg4);
@@ -80,7 +105,7 @@ namespace Resto.Framework.Common
             Task.Factory.StartNew(context.Handle, execute);
             Dispatcher.PushFrame(frame);
             if (context.Exception != null)
-                throw new Exception(context.Exception.Message, context.Exception);
+                throw context.Exception.PrepareForRethrow();
         }
 
         private static void StopFrame(DispatcherFrame frame)

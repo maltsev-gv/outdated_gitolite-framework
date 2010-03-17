@@ -52,14 +52,14 @@ namespace Resto.Framework.Common
 
         private static readonly Action DoNothing = () => { };
 
-        public static void WaitFor(DispatcherPriority priority)
+        public static void WaitOrPushFrame(DispatcherPriority priority)
         {
             AppDispatcher.Invoke(priority, DoNothing);
         }
 
         public static void WaitForIdle()
         {
-            WaitFor(DispatcherPriority.ApplicationIdle);
+            WaitOrPushFrame(DispatcherPriority.ApplicationIdle);
         }
 
         #region ExecuteInUiDispatcherAsync
