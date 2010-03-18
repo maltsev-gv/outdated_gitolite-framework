@@ -16,7 +16,7 @@ namespace Resto.Framework.Common
                 task.ContinueWith(_ => frame.Continue = false);
                 Dispatcher.PushFrame(frame);
                 if (task.IsFaulted)
-                    throw task.Exception.PrepareForRethrow();
+                    throw task.Exception.InnerException.PrepareForRethrow();
             }
         }
 
@@ -29,7 +29,7 @@ namespace Resto.Framework.Common
             task.ContinueWith(_ => frame.Continue = false);
             Dispatcher.PushFrame(frame);
             if (task.IsFaulted)
-                throw task.Exception.PrepareForRethrow();
+                throw task.Exception.InnerException.PrepareForRethrow();
             return task.Result;
         }
     }
