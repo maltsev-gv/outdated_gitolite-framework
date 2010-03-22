@@ -8,29 +8,30 @@ namespace Resto.Framework.Common
     {
         public static void WaitOrPushFrame(this Task task)
         {
+            WaitOrPushFrameCore(task);
+        }
+
+        public static TResult WaitOrPushFrame<TResult>(this Task<TResult> task)
+        {
+            WaitOrPushFrameCore(task);
+            return task.Result;
+        }
+
+        private static void WaitOrPushFrameCore(Task task)
+        {
             if (!CheckAccess())
+            {
+                task.ContinueWith(_ => { }, TaskContinuationOptions.NotOnRanToCompletion);
                 task.Wait();
+            }
             else
             {
                 var frame = new DispatcherFrame();
                 task.ContinueWith(_ => frame.Continue = false);
                 Dispatcher.PushFrame(frame);
-                if (task.IsFaulted)
-                    throw task.Exception.InnerException.PrepareForRethrow();
             }
-        }
-
-        public static TResult WaitOrPushFrame<TResult>(this Task<TResult> task)
-        {
-            if (!CheckAccess())
-                return task.Result;
-
-            var frame = new DispatcherFrame();
-            task.ContinueWith(_ => frame.Continue = false);
-            Dispatcher.PushFrame(frame);
             if (task.IsFaulted)
                 throw task.Exception.InnerException.PrepareForRethrow();
-            return task.Result;
         }
     }
 }
