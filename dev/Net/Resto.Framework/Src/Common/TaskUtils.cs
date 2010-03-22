@@ -86,5 +86,64 @@ namespace Resto.Framework.Common
             tcs.Task.ContinueWith(_ => timer.Dispose());
             return tcs.Task;
         }
+
+        public static Task ContinueWith(this Task task, Func<AsyncCallback, object, IAsyncResult> beginMethod, Action<IAsyncResult> endMethod, object state)
+        {
+            if (beginMethod == null)
+                throw new ArgumentNullException("beginMethod");
+            if (endMethod == null)
+                throw new ArgumentNullException("endMethod");
+
+            var tcs = new TaskCompletionSource<object>(state);
+            AsyncCallback callback = iar => FromAsyncCoreLogic(iar, endMethod, tcs);
+            task.ContinueWith(_ => beginMethod(callback, state));
+            return tcs.Task;
+        }
+
+        public static Task ContinueWith<TArg1, TArg2>(this Task task, Func<TArg1, TArg2, AsyncCallback, object, IAsyncResult> beginMethod, Action<IAsyncResult> endMethod, TArg1 arg1, TArg2 arg2, object state)
+        {
+            if (beginMethod == null)
+                throw new ArgumentNullException("beginMethod");
+            if (endMethod == null)
+                throw new ArgumentNullException("endMethod");
+
+            var tcs = new TaskCompletionSource<object>(state);
+            AsyncCallback callback = iar => FromAsyncCoreLogic(iar, endMethod, tcs);
+            task.ContinueWith(_ => beginMethod(arg1, arg2, callback, state));
+            return tcs.Task;
+        }
+
+        private static void FromAsyncCoreLogic(IAsyncResult iar, Action<IAsyncResult> endMethod, TaskCompletionSource<object> tcs)
+        {
+            Exception exception = null;
+            OperationCanceledException canceledException = null;
+            try
+            {
+                endMethod(iar);
+            }
+            catch (OperationCanceledException oce)
+            {
+                canceledException = oce;
+            }
+            catch (Exception e)
+            {
+                exception = e;
+            }
+            finally
+            {
+                if (canceledException != null)
+                {
+                    tcs.TrySetCanceled();
+                }
+                else if (exception != null)
+                {
+                    tcs.TrySetException(exception);
+                }
+                else
+                {
+                    tcs.TrySetResult(null);
+                }
+            }
+        }
     }
 }
