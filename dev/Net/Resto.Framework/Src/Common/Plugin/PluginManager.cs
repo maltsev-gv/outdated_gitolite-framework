@@ -53,18 +53,28 @@ namespace Resto.Framework.Plugin
             {
                 foreach (var pluginFile in Directory.GetFiles(path, ASSEMBLY_SEARCH_MASK))
                 {
+
                     try
                     {
                         Assembly assembly = Assembly.LoadFrom(pluginFile);
                         if (assembly != null)
                         {
+
                             LOG.InfoFormat("Assembly full name: {0}", assembly.FullName);
                             string interfaceFullName = typeof(T).FullName;
                             foreach (Type type in assembly.GetExportedTypes())
                             {
-                                if (type.BaseType == typeof(T) || type.GetInterface(interfaceFullName) != null)
+                                try
                                 {
-                                    objList.Add((T)Activator.CreateInstance(type));
+                                    if (type.BaseType == typeof(T) || type.GetInterface(interfaceFullName) != null)
+                                    {
+                                        objList.Add((T)Activator.CreateInstance(type));
+                                    }
+
+                                }
+                                catch (Exception e)
+                                {
+                                    LOG.Error(e.Message);
                                 }
                             }
                         }
