@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Resto.Framework.Plugin
+﻿namespace Resto.Framework.Plugin
 {
     /// <summary>
     /// Интерфейс плагина. В конкретной системе используется при помощи адаптера, реализующего

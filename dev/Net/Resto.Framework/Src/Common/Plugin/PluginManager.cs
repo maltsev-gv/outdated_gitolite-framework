@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
-using Resto.Framework.Common;
+using JetBrains.Annotations;
 using log4net;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Plugin
 {
@@ -19,10 +21,17 @@ namespace Resto.Framework.Plugin
         #endregion
 
         #region Fields
-        private static PluginManager instance;
         private readonly List<IPlugin> plugins = new List<IPlugin>();
         private readonly List<IPluginAdapter> adapters = new List<IPluginAdapter>();
         private static readonly ILog LOG = LogFactory.Instance.GetLogger(typeof(PluginManager));
+        #endregion
+
+        #region Singleton
+        private readonly static PluginManager instance = new PluginManager();
+        public static PluginManager Instance
+        {
+            get { return instance; }
+        }
         #endregion
 
         #region Properties
@@ -130,6 +139,21 @@ namespace Resto.Framework.Plugin
                     }
                 }
             }
+            foreach (IPlugin plugin in plugins)
+            {
+                IActivatablePlugin activatablePlugin = plugin as IActivatablePlugin;
+                if (activatablePlugin != null)
+                {
+                    try
+                    {
+                        activatablePlugin.Activate();
+                    }
+                    catch (Exception exception)
+                    {
+                        LOG.Error(string.Format("Error activate plugin {0}", activatablePlugin.GetType().FullName), exception);
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -143,26 +167,41 @@ namespace Resto.Framework.Plugin
             }
         }
 
-        public static PluginManager INSTANCE
+        /// <summary>
+        /// Проверят загрузку плагина.
+        /// </summary>
+        /// <param name="name">Полное имя типа плагина.</param>
+        /// <returns><c>true</c> - загружен, <c>false</c> - не загружен.</returns>
+        public bool IsPluginLoaded(string name)
         {
-            get
+            return plugins.Any(plugin => plugin.GetType().FullName == name);
+        }
+
+        #endregion
+
+        #region Plugin Injection
+        /// <summary>
+        /// Инжектировать в объект поддерживаемые плагины.
+        /// </summary>
+        /// <param name="entity">Объект.</param>
+        public void InjectSupportedPlugins([NotNull]object entity)
+        {
+            if (entity is IControlSupportPlugins)
             {
-                if (instance == null)
-                {
-                    instance = new PluginManager();
-                }
-                return instance;
+                IControlSupportPlugins pluginContainer = (IControlSupportPlugins)entity;
+                pluginContainer.UsePlugins(GetSupportedPlugins(pluginContainer));
             }
         }
 
-        public bool IsPluginLoaded(string name)
+        /// <summary>
+        /// Получить набор плагинов, поддерживаемых контейнером.
+        /// </summary>
+        /// <param name="pluginContainer">Контейнер плагинов.</param>
+        /// <returns>Набор поддерживаемых плагинов.</returns>
+        [NotNull]
+        private IEnumerable<IPlugin> GetSupportedPlugins([NotNull]IControlSupportPlugins pluginContainer)
         {
-            foreach (var plugin in plugins)
-            {
-                if (plugin.GetType().FullName == name)
-                    return true;
-            }
-            return false;
+            return plugins.Where(pluginContainer.IsPluginSupported);
         }
         #endregion
     }

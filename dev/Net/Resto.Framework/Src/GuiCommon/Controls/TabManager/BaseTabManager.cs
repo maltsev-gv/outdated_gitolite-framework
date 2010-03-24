@@ -497,20 +497,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        [NotNull]
-        private IEnumerable<IPlugin> GetSupportedPlugins([NotNull]IControlSupportPlugins control)
-        {
-            Contract.Requires(control != null);
-
-            foreach (IPlugin plugin in PluginManager.INSTANCE.Plugins)
-            {
-                if (control.IsPluginSupported(plugin))
-                {
-                    yield return plugin;
-                }
-            }
-        }
-
         public virtual void AfterTabLoadDate(UserControl control)
         {
         }
@@ -555,12 +541,7 @@ namespace Resto.Framework.UI.Common
             if (userControl == null)
                 return;
 
-            if (userControl is IControlSupportPlugins)
-            {
-                IControlSupportPlugins pluginPlatform = (IControlSupportPlugins) userControl;
-                IList<IPlugin> supportedPlugins = GetSupportedPlugins(pluginPlatform).ToList();
-                pluginPlatform.UsePlugins(supportedPlugins);
-            }
+            PluginManager.Instance.InjectSupportedPlugins(userControl);
 
             tabControl.BeginUpdate();
             RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);
