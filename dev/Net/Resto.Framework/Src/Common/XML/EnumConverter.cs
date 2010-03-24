@@ -1,49 +1,45 @@
 using System;
-using System.Collections.Generic;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Xml
 {
     public class EnumConverter : AtomConverter
     {
-        private readonly Dictionary<string, object> nameToValue = new Dictionary<string, object>();
-        private readonly Dictionary<object, string> valueToName = new Dictionary<object, string>();
+        private const string oldSeparator = "|";
+        
         private readonly Type enumType;
 
-        public EnumConverter(Type enumType)
+        public EnumConverter([NotNull] Type enumType)
         {
+            if (enumType == null) 
+                throw new ArgumentNullException("enumType");
+
+            if (!typeof(Enum).IsAssignableFrom(enumType))
+                throw new ArgumentNullException("parameter enumType is not Enum Type");
+
             this.enumType = enumType;
-            Array values = Enum.GetValues(enumType);
-            for (int i = 0; i < values.Length; i++)
-            {
-                object value = values.GetValue(i);
-                string name = Enum.GetName(enumType, value);
-                nameToValue[name] = value;
-                valueToName[value] = name;
-            }
         }
 
-        public override string Format(object value)
+        public override string Format([NotNull] object value)
         {
-            try
-            {
-                return valueToName[value];
-            }
-            catch (KeyNotFoundException)
-            {
-                return Enum.Format(enumType, value, "G");
-            }
+            if (value == null)
+                throw new ArgumentNullException("value");
+
+            if (!value.GetType().Equals(enumType))
+                throw new ArgumentException("value is not enum", "value");
+
+            return Enum.Format(enumType, value, "f");
         }
 
-        public override object Parse(string text)
+        public override object Parse([NotNull] string text)
         {
-            try
-            {
-                return nameToValue[text];
-            }
-            catch (KeyNotFoundException)
-            {
-                return Enum.Parse(enumType, text);
-            }
+            if (text == null)
+                throw new ArgumentNullException("text");
+
+            //ƒл€ совместимости со старыми данными кеш-сервера, которые использовали | в качестве разделител€
+            text = text.Replace(oldSeparator, ",");
+
+            return Enum.Parse(enumType, text);
         }
     }
 

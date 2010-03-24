@@ -274,8 +274,6 @@ namespace Resto.Framework.Xml
             }
             if (type.IsEnum)
             {
-                if (IsFlag(type))
-                    return new FlagConverter(type);
                 return new EnumConverter(type);
             }
             if (IsEnumClass(type))
