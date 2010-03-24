@@ -14,14 +14,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             : base()
         {
 
-        }
-
+        }        
         /// <summary>
         /// Обработать ленту и вернуть форматированную понятную для соответствующего принтера строку 
         /// </summary>        
         /// <param name="tape">Обрабатываемая лента</param>
         /// <returns>Сформированная для отправки принтеру строка</returns>
-        public override string Process(ITape tape)
+        public override string Process(ITape tape)        
         {
             return GetFormattedText(tape);
         }
@@ -35,8 +34,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             var lines = tape.GetLines();
             var sb = new StringBuilder(GetFormattedTextLength(tape.TotalLength, lines));
 
-            sb.Append(base.StartEsc);
-            if (RingBell)
+            sb.Append(base.StartEsc);            
+            if (base.RingBell)
             {
                 sb.Append(base.BellEsc);
             }
@@ -112,13 +111,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
 
             return sb.ToString();
-        }
-
-        /// <summary>
-        /// Вернуть/установить флаг говорящий о том что необходимо
-        /// вставить esc-код звонка
-        /// </summary>
-        public bool RingBell { get; set; }
+        }      
     }
 
 }

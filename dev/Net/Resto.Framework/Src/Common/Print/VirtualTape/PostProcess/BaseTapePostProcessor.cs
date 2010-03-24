@@ -24,6 +24,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <param name="tape">Обрабатываемая лента</param>
         /// <returns>Сформированная для отправки принтеру строка</returns>
         public abstract string Process(ITape tape);
+        
+        /// <summary>
+        /// Установить/получить значение говорящее о том что необходимо 
+        /// добавить в результат команду звонка 
+        /// </summary>
+        //bool ITapePostProcessor.RingBell { get; set; }
+        public virtual bool RingBell { get; set; }
                 
         /// <summary>
         /// Вернуть/установить esc-код обрыва страницы

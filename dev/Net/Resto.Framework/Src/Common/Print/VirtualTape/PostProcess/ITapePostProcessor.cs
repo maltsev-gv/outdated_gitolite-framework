@@ -12,6 +12,12 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
     public interface ITapePostProcessor
     {
         /// <summary>
+        /// Установить/получить значение говорящее о том что необходимо 
+        /// добавить в результат команду звонка 
+        /// </summary>
+        bool RingBell { get; set; }
+
+        /// <summary>
         /// Обработать ленту и вернуть форматированную понятную для соответствующего принтера строку 
         /// </summary>        
         /// <param name="tape">Обрабатываемая лента</param>
