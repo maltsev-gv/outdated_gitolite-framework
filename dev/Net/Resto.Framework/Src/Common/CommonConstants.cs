@@ -61,7 +61,12 @@ namespace Resto.Framework.Common
         /// Точность, с которой задаётся время приготовления в бэке (1 минута)
         /// </summary>
         public static readonly TimeSpan CookingTimePrecision = new TimeSpan(0, 1, 0); // 1 минута
-        
+
+        /// <summary>
+        /// Максимальное количество флаеров в заказе
+        /// </summary>
+        public static readonly int MaxFlyersPerOrder = 100;
+
         #endregion
 
         #region Banquet, Reserve, Delivery
