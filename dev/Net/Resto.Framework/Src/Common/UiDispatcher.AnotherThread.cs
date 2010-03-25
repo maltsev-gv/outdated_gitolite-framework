@@ -19,7 +19,8 @@ namespace Resto.Framework.Common
         {
             if (CheckAccess())
                 Task.Factory.StartNew(action).WaitOrPushFrame();
-            action();
+            else 
+                action();
         }
 
         [Obsolete("Use ExecuteOrPushFrame instead")]
