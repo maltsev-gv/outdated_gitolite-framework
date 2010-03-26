@@ -14,7 +14,7 @@ namespace Resto.Framework.Xml
             if (enumType == null) 
                 throw new ArgumentNullException("enumType");
 
-            if (!typeof(Enum).IsAssignableFrom(enumType))
+            if (!enumType.IsEnum)
                 throw new ArgumentNullException("parameter enumType is not Enum Type");
 
             this.enumType = enumType;
