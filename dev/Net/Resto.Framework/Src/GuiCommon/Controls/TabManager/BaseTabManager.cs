@@ -541,7 +541,7 @@ namespace Resto.Framework.UI.Common
             if (userControl == null)
                 return;
 
-            PluginManager.Instance.InjectSupportedPlugins(userControl);
+            UserControlRegistrator.Instance.RegisterControl(userControl);
 
             tabControl.BeginUpdate();
             RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);

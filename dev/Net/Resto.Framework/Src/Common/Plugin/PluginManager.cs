@@ -184,13 +184,10 @@ namespace Resto.Framework.Plugin
         /// Инжектировать в объект поддерживаемые плагины.
         /// </summary>
         /// <param name="entity">Объект.</param>
-        public void InjectSupportedPlugins([NotNull]object entity)
+        public void InjectSupportedPlugins<T>([NotNull]T entity) where T : IControlSupportPlugins
         {
-            if (entity is IControlSupportPlugins)
-            {
-                IControlSupportPlugins pluginContainer = (IControlSupportPlugins)entity;
-                pluginContainer.UsePlugins(GetSupportedPlugins(pluginContainer));
-            }
+            IControlSupportPlugins pluginContainer = (IControlSupportPlugins) entity;
+            pluginContainer.UsePlugins(GetSupportedPlugins(pluginContainer));
         }
 
         /// <summary>
