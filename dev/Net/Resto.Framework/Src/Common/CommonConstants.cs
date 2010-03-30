@@ -201,5 +201,14 @@ namespace Resto.Framework.Common
         public static readonly TimeSpan TooltupVisibilityDuration = new TimeSpan(0, 0, 5); //5 секунд
         
         #endregion
+
+        #region Close cafe session
+
+        /// <summary>
+        /// Допустимая погрешность при контрольном пересчёте в рублях.
+        /// </summary>
+        public const decimal AllowedRecalculateTreshold = 0.1m; // 0 руб 10 коп
+
+        #endregion
     }
 }
