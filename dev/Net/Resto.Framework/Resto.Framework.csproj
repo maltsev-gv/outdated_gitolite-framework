@@ -842,7 +842,6 @@
     <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
-    <Compile Include="Src\GuiCommon\Controls\TabManager\UserControlRegistrator.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
