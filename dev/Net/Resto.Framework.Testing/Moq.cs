@@ -5,7 +5,6 @@ using System.Linq.Expressions;
 using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Moq.Language;
 using Moq.Language.Flow;
 
 namespace Resto.Framework.Testing
@@ -33,6 +32,11 @@ namespace Resto.Framework.Testing
         public static IExpectGetter<TProperty> MoqExpectGet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func) where T : class
         {
             return Mock.Get(obj).ExpectGet(func);
+        }
+        
+        public static IExpectSetter<TProperty> MoqExpectSet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func, TProperty value) where T : class
+        {
+            return Mock.Get(obj).ExpectSet(func, value);
         }
         
         public static IExpect InOrder(this IExpect expect, CallOrder order, params int[] placesInOrder)
