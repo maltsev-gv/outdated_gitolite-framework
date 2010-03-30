@@ -29,16 +29,16 @@ namespace Resto.Framework.UI.Common
         /// Регистрируемый контрол 
         /// </param>
         /// <remarks>
-        /// Если регистрируемый контрол поддерживает интерфейс <see cref="IControlSupportPlugins"/>
+        /// Если регистрируемый контрол поддерживает интерфейс <see cref="IExtendableControl"/>
         /// То регистратор производит инъектирование плагинов
         /// </remarks>
         public void RegisterControl([NotNull]object userControl)
         {
             Contract.Requires(userControl != null);
 
-            if (userControl is IControlSupportPlugins)
+            if (userControl is IExtendableControl)
             {
-                PluginManager.Instance.InjectSupportedPlugins((IControlSupportPlugins) userControl);
+                PluginManager.Instance.InjectSupportedPlugins((IExtendableControl) userControl);
             }
         }
     }

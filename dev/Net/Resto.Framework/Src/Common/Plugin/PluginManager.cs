@@ -6,6 +6,7 @@ using System.Reflection;
 using JetBrains.Annotations;
 using log4net;
 using Resto.Framework.Common;
+using System.Diagnostics.Contracts;
 
 namespace Resto.Framework.Plugin
 {
@@ -184,9 +185,11 @@ namespace Resto.Framework.Plugin
         /// Инжектировать в объект поддерживаемые плагины.
         /// </summary>
         /// <param name="entity">Объект.</param>
-        public void InjectSupportedPlugins<T>([NotNull]T entity) where T : IControlSupportPlugins
+        public void InjectSupportedPlugins([NotNull]IExtendableControl entity)
         {
-            IControlSupportPlugins pluginContainer = (IControlSupportPlugins) entity;
+            Contract.Requires(entity != null);
+
+            IExtendableControl pluginContainer = entity;
             pluginContainer.UsePlugins(GetSupportedPlugins(pluginContainer));
         }
 
@@ -196,7 +199,7 @@ namespace Resto.Framework.Plugin
         /// <param name="pluginContainer">Контейнер плагинов.</param>
         /// <returns>Набор поддерживаемых плагинов.</returns>
         [NotNull]
-        private IEnumerable<IPlugin> GetSupportedPlugins([NotNull]IControlSupportPlugins pluginContainer)
+        private IEnumerable<IPlugin> GetSupportedPlugins([NotNull]IExtendableControl pluginContainer)
         {
             return plugins.Where(pluginContainer.IsPluginSupported);
         }

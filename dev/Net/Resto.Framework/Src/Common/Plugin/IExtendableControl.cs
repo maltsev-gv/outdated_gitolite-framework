@@ -5,7 +5,7 @@ namespace Resto.Framework.Plugin
     /// <summary>
     /// »нтерфейс, описывающий контролы, которые позвол€ют расшир€ть себ€ плагинами
     /// </summary>
-    public interface IControlSupportPlugins
+    public interface IExtendableControl
     {
         /// <summary>
         /// ћетод производ€щий инъектирование плагинов в контрол
