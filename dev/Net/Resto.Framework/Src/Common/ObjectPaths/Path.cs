@@ -129,6 +129,13 @@ namespace Resto.Framework.Common.ObjectPaths
                 remove { UnSubscribe(value); }
             }
             #endregion
+
+            #region Operators
+            public static implicit operator Path(DependencyProperty dependencyProperty)
+            {
+                return Create(dependencyProperty);
+            }
+            #endregion
         }
     }
 }
