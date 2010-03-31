@@ -184,12 +184,11 @@ namespace Resto.Framework.Plugin
         /// <summary>
         /// Инжектировать в объект поддерживаемые плагины.
         /// </summary>
-        /// <param name="entity">Объект.</param>
-        public void InjectSupportedPlugins([NotNull]IExtendableControl entity)
+        /// <param name="pluginContainer">Расширяемый объект.</param>
+        public void InjectSupportedPlugins([NotNull]IExtendableControl pluginContainer)
         {
-            Contract.Requires(entity != null);
+            Contract.Requires(pluginContainer != null);
 
-            IExtendableControl pluginContainer = entity;
             pluginContainer.UsePlugins(GetSupportedPlugins(pluginContainer));
         }
 
