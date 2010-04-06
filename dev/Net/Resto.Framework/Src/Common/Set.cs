@@ -11,7 +11,6 @@
 
 #region Using directives
 
-using System.Data;
 using System.Linq;
 #endregion
 
@@ -20,32 +19,27 @@ namespace System.Collections.Generic
     [Serializable]
     public class Set<T> : ICollection<T>, ICollection
     {
-        private struct Dummy
-        {
-        }
-
-        private static readonly Dummy dummy = new Dummy();
-        private readonly Dictionary<T, Dummy> data;
+        private readonly ICollection<T> data;
 
         public Set()
         {
-            data = new Dictionary<T, Dummy>();
-        }
-
-        public Set(int capacity)
-        {
-            data = new Dictionary<T, Dummy>(capacity);
+            data = new Wintellect.PowerCollections.Set<T>();
         }
 
         public Set(Set<T> original)
         {
-            data = new Dictionary<T, Dummy>(original.data);
+            data = new Wintellect.PowerCollections.Set<T>(original.data);
         }
 
         public Set(IEnumerable<T> original)
         {
-            data = new Dictionary<T, Dummy>();
+            data = new Wintellect.PowerCollections.Set<T>();
             AddRange(original);
+        }
+
+        private Set(ICollection<T> original)
+        {
+            data = original;
         }
 
         public int Count
@@ -55,9 +49,7 @@ namespace System.Collections.Generic
 
         public void Add(T a)
         {
-           if (IsReadOnly)
-               throw new ReadOnlyException();
-            data[a] = dummy;
+            data.Add(a);
         }
 
         public void AddRange(IEnumerable<T> range)
@@ -68,7 +60,7 @@ namespace System.Collections.Generic
 
         public Set<U> ConvertAll<U>(Converter<T, U> converter)
         {
-            Set<U> result = new Set<U>(Count);
+            var result = new Set<U>();
             foreach (T element in this)
                 result.Add(converter(element));
             return result;
@@ -84,7 +76,7 @@ namespace System.Collections.Generic
 
         public Set<T> FindAll(Predicate<T> predicate)
         {
-            Set<T> result = new Set<T>();
+            var result = new Set<T>();
             foreach (T element in this)
                 if (predicate(element))
                     result.Add(element);
@@ -104,12 +96,12 @@ namespace System.Collections.Generic
 
         public bool Contains(T a)
         {
-            return data.ContainsKey(a);
+            return data.Contains(a);
         }
 
         public void CopyTo(T[] array, int index)
         {
-            data.Keys.CopyTo(array, index);
+            data.CopyTo(array, index);
         }
 
         public bool Remove(T a)
@@ -119,19 +111,17 @@ namespace System.Collections.Generic
 
         public IEnumerator<T> GetEnumerator()
         {
-            return data.Keys.GetEnumerator();
+            return data.GetEnumerator();
         }
 
-        private bool isReadOnly;
         public bool IsReadOnly
         {
-            get { return isReadOnly; }
+            get { return data.IsReadOnly; }
         }
 
         public Set<T> AsReadOnly()
         {
-            isReadOnly = true;
-            return this;
+            return new Set<T>(Wintellect.PowerCollections.Algorithms.ReadOnly(data));
         }
 
         public static Set<T> operator |(Set<T> a, Set<T> b)
@@ -193,7 +183,7 @@ namespace System.Collections.Generic
 
         public static Set<T> Empty
         {
-            get { return new Set<T>(0); }
+            get { return new Set<T>(); }
         }
 
         public static bool operator <=(Set<T> a, Set<T> b)
@@ -248,22 +238,22 @@ namespace System.Collections.Generic
 
         void ICollection.CopyTo(Array array, int index)
         {
-            ((ICollection)data.Keys).CopyTo(array, index);
+            ((ICollection)data).CopyTo(array, index);
         }
 
         object ICollection.SyncRoot
         {
-            get { return ((ICollection)data.Keys).SyncRoot; }
+            get { return ((ICollection)data).SyncRoot; }
         }
 
         bool ICollection.IsSynchronized
         {
-            get { return ((ICollection)data.Keys).IsSynchronized; }
+            get { return ((ICollection)data).IsSynchronized; }
         }
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return ((IEnumerable)data.Keys).GetEnumerator();
+            return ((IEnumerable)data).GetEnumerator();
         }
 
         public static Set<T> Singleton(T value)
@@ -297,7 +287,7 @@ namespace System.Collections.Generic
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return list.GetEnumerator();            
+            return list.GetEnumerator();
         }
 
         /*
@@ -311,7 +301,7 @@ namespace System.Collections.Generic
             return null;
         }
          */
-                
+
         public FixedList<T> FindAll(Predicate<T> match)
         {
             IList resList = new List<T>();
@@ -345,7 +335,7 @@ namespace System.Collections.Generic
 
             public void Dispose()
             {
-               
+
             }
 
             public bool MoveNext()
