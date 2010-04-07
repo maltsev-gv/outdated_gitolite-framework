@@ -10,7 +10,6 @@
 // THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #region Using directives
-
 using System.Linq;
 #endregion
 
@@ -19,27 +18,32 @@ namespace System.Collections.Generic
     [Serializable]
     public class Set<T> : ICollection<T>, ICollection
     {
-        private readonly ICollection<T> data;
+        private struct Dummy
+        {
+        }
+
+        private static readonly Dummy dummy = new Dummy();
+        private readonly Dictionary<T, Dummy> data;
 
         public Set()
         {
-            data = new Wintellect.PowerCollections.Set<T>();
+            data = new Dictionary<T, Dummy>();
+        }
+
+        public Set(int capacity)
+        {
+            data = new Dictionary<T, Dummy>(capacity);
         }
 
         public Set(Set<T> original)
         {
-            data = new Wintellect.PowerCollections.Set<T>(original.data);
+            data = new Dictionary<T, Dummy>(original.data);
         }
 
         public Set(IEnumerable<T> original)
         {
-            data = new Wintellect.PowerCollections.Set<T>();
+            data = new Dictionary<T, Dummy>();
             AddRange(original);
-        }
-
-        private Set(ICollection<T> original)
-        {
-            data = original;
         }
 
         public int Count
@@ -49,7 +53,7 @@ namespace System.Collections.Generic
 
         public void Add(T a)
         {
-            data.Add(a);
+            data[a] = dummy;
         }
 
         public void AddRange(IEnumerable<T> range)
@@ -60,7 +64,7 @@ namespace System.Collections.Generic
 
         public Set<U> ConvertAll<U>(Converter<T, U> converter)
         {
-            var result = new Set<U>();
+            Set<U> result = new Set<U>(Count);
             foreach (T element in this)
                 result.Add(converter(element));
             return result;
@@ -76,7 +80,7 @@ namespace System.Collections.Generic
 
         public Set<T> FindAll(Predicate<T> predicate)
         {
-            var result = new Set<T>();
+            Set<T> result = new Set<T>();
             foreach (T element in this)
                 if (predicate(element))
                     result.Add(element);
@@ -96,12 +100,12 @@ namespace System.Collections.Generic
 
         public bool Contains(T a)
         {
-            return data.Contains(a);
+            return data.ContainsKey(a);
         }
 
         public void CopyTo(T[] array, int index)
         {
-            data.CopyTo(array, index);
+            data.Keys.CopyTo(array, index);
         }
 
         public bool Remove(T a)
@@ -111,17 +115,12 @@ namespace System.Collections.Generic
 
         public IEnumerator<T> GetEnumerator()
         {
-            return data.GetEnumerator();
+            return data.Keys.GetEnumerator();
         }
 
         public bool IsReadOnly
         {
-            get { return data.IsReadOnly; }
-        }
-
-        public Set<T> AsReadOnly()
-        {
-            return new Set<T>(Wintellect.PowerCollections.Algorithms.ReadOnly(data));
+            get { return false; }
         }
 
         public static Set<T> operator |(Set<T> a, Set<T> b)
@@ -183,7 +182,7 @@ namespace System.Collections.Generic
 
         public static Set<T> Empty
         {
-            get { return new Set<T>(); }
+            get { return new Set<T>(0); }
         }
 
         public static bool operator <=(Set<T> a, Set<T> b)
@@ -238,22 +237,22 @@ namespace System.Collections.Generic
 
         void ICollection.CopyTo(Array array, int index)
         {
-            ((ICollection)data).CopyTo(array, index);
+            ((ICollection)data.Keys).CopyTo(array, index);
         }
 
         object ICollection.SyncRoot
         {
-            get { return ((ICollection)data).SyncRoot; }
+            get { return ((ICollection)data.Keys).SyncRoot; }
         }
 
         bool ICollection.IsSynchronized
         {
-            get { return ((ICollection)data).IsSynchronized; }
+            get { return ((ICollection)data.Keys).IsSynchronized; }
         }
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return ((IEnumerable)data).GetEnumerator();
+            return ((IEnumerable)data.Keys).GetEnumerator();
         }
 
         public static Set<T> Singleton(T value)
@@ -287,7 +286,7 @@ namespace System.Collections.Generic
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return list.GetEnumerator();
+            return list.GetEnumerator();            
         }
 
         /*
@@ -301,7 +300,7 @@ namespace System.Collections.Generic
             return null;
         }
          */
-
+                
         public FixedList<T> FindAll(Predicate<T> match)
         {
             IList resList = new List<T>();
@@ -335,7 +334,7 @@ namespace System.Collections.Generic
 
             public void Dispose()
             {
-
+               
             }
 
             public bool MoveNext()
