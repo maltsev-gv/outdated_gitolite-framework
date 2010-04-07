@@ -6,6 +6,7 @@ namespace Resto.Framework.Plugin
     /// Интерфейс адаптера к плагину, реализуещему интерфейс <see cref="IPlugin"/>. Используется
     /// для адаптации плагина к конкретной системе.
     /// </summary>
+    [Obsolete]
     public interface IPluginAdapter
     {
         /// <summary>
