@@ -8,7 +8,7 @@ namespace Resto.Framework.Common
     public static class Crc32Helper
     {
         #region CRC_TABLE
-        internal static readonly uint[] CRC_Table = new uint[]
+        internal static readonly uint[] CRC_Table = new []
 		{
 			0x00000000u,0x77073096u,0xee0e612cu,0x990951bau,0x076dc419u,0x706af48fu,0xe963a535u,0x9e6495a3u,
 			0x0edb8832u,0x79dcb8a4u,0xe0d5e91eu,0x97d2d988u,0x09b64c2bu,0x7eb17cbdu,0xe7b82d07u,0x90bf1d91u,
@@ -148,60 +148,5 @@ namespace Resto.Framework.Common
                 return ~x;
             }
         }
-
-        /// <summary>
-        /// Вычисление CRC32 для массива целых чисел
-        /// </summary>
-        /// <param name="values">массив целых чисел</param>
-        /// <param name="offset">смещение</param>
-        /// <param name="length">длина</param>
-        /// <returns>CRC32</returns>
-        public static uint CalcCrc32(int[] values, int offset, int length)
-        {
-            return CalcCrc32(values, offset, length, 0u);
-        }
-
-        /// <summary>
-        /// Вычисление CRC32 для массива целых чисел
-        /// </summary>
-        /// <param name="values">массив целых чисел</param>
-        /// <param name="offset">смещение</param>
-        /// <param name="length">длина</param>
-        /// <param name="baseCRC32">базовое значение</param>
-        /// <returns>CRC32</returns>
-        public static unsafe uint CalcCrc32(int[] values, int offset, int length, uint baseCRC32)
-        {
-            if (values == null || length == 0)
-                return baseCRC32;
-            fixed (int* pValues = &values[offset])
-            fixed (uint* pTable = &CRC_Table[0])
-            {
-                byte* p = (byte*)pValues;
-                uint* t = pTable;
-                length <<= 2;
-                uint x = ~baseCRC32;
-                while (length >= 8)
-                {
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[0]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[1]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[2]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[3]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[4]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[5]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[6]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[7]];
-                    length -= 8;
-                    p += 8;
-                }
-                if (length > 0)
-                {
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[0]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[1]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[2]];
-                    x = (x >> 8) ^ t[(x & 0xFF) ^ p[3]];
-                }
-                return ~x;
-            }
-        }
-    }
+   }
 }

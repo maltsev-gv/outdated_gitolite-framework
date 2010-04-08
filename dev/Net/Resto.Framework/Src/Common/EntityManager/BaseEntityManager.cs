@@ -362,41 +362,26 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                Type entityType = typeof(TEntity);
-                Type type = GetRootType(entityType);
-                if (!entitiesByType.ContainsKey(type)) return FixedList<TEntity>.Empty();
-                EntityList<PersistedEntity> list = entitiesByType[type];
+                Type entityType = typeof (TEntity);
+                Type rootType = GetRootType(entityType);
+                if (!entitiesByType.ContainsKey(rootType)) return FixedList<TEntity>.Empty();
+
+                var entitiesForSearch = (entityType == rootType)
+                                        ? entitiesByType[rootType]
+                                        : entitiesByType[rootType].Where(e => e is TEntity);
+
                 List<TEntity> result = new List<TEntity>();
 
-                if (entityType == type)
+                foreach (PersistedEntity e in entitiesForSearch)
                 {
-                    foreach (PersistedEntity e in list)
+                    if (notDeleted && e.Deleted) continue;
+                    if (filter == null || filter((TEntity) e))
                     {
-                        if (!notDeleted || !e.Deleted)
-                        {
-                            if (filter == null || filter((TEntity)e))
-                            {
-                                result.Add((TEntity)e);
-                            }
-                        }
-                    }
-                    return new FixedList<TEntity>(result);
-                }
-
-                foreach (PersistedEntity e in list)
-                {
-                    if (e is TEntity)
-                    {
-                        if (!notDeleted || !e.Deleted)
-                        {
-                            if (filter == null || filter((TEntity)e))
-                            {
-                                result.Add((TEntity)e);
-                            }
-                        }
+                        result.Add((TEntity) e);
                     }
                 }
                 return new FixedList<TEntity>(result);
+
             }
             finally
             {
