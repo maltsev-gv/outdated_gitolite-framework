@@ -39,6 +39,24 @@ namespace Resto.UnitTests.Framework.Common.Search
         }
 
         [TestMethod]
+        public void Searcher_Check_StringStartWith()
+        {
+            var obj = new Obj { Name = "abcde", Sub = new Obj { Name = "zxcvb" } };
+            var alg = new SearcherAlgorithm<Obj>()
+                .AddProperty(o => o.Name, SearcherPropertyMode.StringStartsWith)
+                .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringStartsWith)
+                .Compile();
+            var searcher = new Searcher<Obj>();
+            Assert.IsTrue(searcher.Check(obj, alg, "abc"));
+            Assert.IsTrue(searcher.Check(obj, alg, "abcde"));
+            Assert.IsFalse(searcher.Check(obj, alg, "dfe"));
+            Assert.IsFalse(searcher.Check(obj, alg, "cv"));
+            Assert.IsFalse(searcher.Check(obj, alg, "xz"));
+            Assert.IsFalse(searcher.Check(obj, alg, ""));
+            Assert.IsTrue(searcher.Check(obj, alg, "z"));
+        }
+
+        [TestMethod]
         public void Searcher_Check_StringInclude_MultNeedles()
         {
             var obj = new Obj { Name = "abcde", Sub = new Obj { Name = "zxcvb" } };

@@ -88,6 +88,13 @@ namespace Resto.Framework.Common
                         ((ConditionalExpression)expr).IfTrue.CloneAndReplaceParam(paramWhat, paramWith),
                         ((ConditionalExpression)expr).IfFalse.CloneAndReplaceParam(paramWhat, paramWith)
                         );
+                case ExpressionType.Equal:
+                    return Expression.Equal(
+                        ((BinaryExpression)expr).Left.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((BinaryExpression)expr).Right.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((BinaryExpression)expr).IsLiftedToNull,
+                        ((BinaryExpression)expr).Method
+                        );
                 case ExpressionType.NotEqual:
                     return Expression.NotEqual(
                         ((BinaryExpression)expr).Left.CloneAndReplaceParam(paramWhat, paramWith),

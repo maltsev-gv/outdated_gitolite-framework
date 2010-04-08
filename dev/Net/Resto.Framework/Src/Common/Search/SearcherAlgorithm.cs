@@ -42,6 +42,7 @@ namespace Resto.Framework.Common.Search
             new AlgorithmCompiler<string> {
                 SearchMethods = new Dictionary<SearcherPropertyMode, MethodInfo> {
                     { SearcherPropertyMode.StringInclude, GetStaticMethodInfo(() => SearchStringInclude(null, null)) },
+                    { SearcherPropertyMode.StringStartsWith, GetStaticMethodInfo(() => SearchStringStartsWith(null, null)) },
                     { SearcherPropertyMode.StringDigitsInclude, GetStaticMethodInfo(() => SearchStringDigitsInclude(null, null)) },
                 },
                 PropFilter = (mode, type) => StringTypes.Contains(type),
@@ -53,6 +54,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.DecimalEquals, GetStaticMethodInfo(() => SearchDecimalEquals(0m, null)) },
                     { SearcherPropertyMode.DecimalStartsWith, GetStaticMethodInfo(() => SearchDecimalStartsWith(0m, null)) },
                     { SearcherPropertyMode.StringInclude, GetStaticMethodInfo(() => SearchStringInclude(null, null)) },
+                    { SearcherPropertyMode.StringStartsWith, GetStaticMethodInfo(() => SearchStringStartsWith(null, null)) },
                     { SearcherPropertyMode.StringDigitsInclude, GetStaticMethodInfo(() => SearchStringDigitsInclude(null, null)) },
                 },
                 PropFilter = (mode, type) => DecimalTypes.Contains(type) ||
@@ -168,6 +170,14 @@ namespace Resto.Framework.Common.Search
         }
 
         #region Search methods
+        private static bool SearchStringStartsWith(string haystack, SearcherNeedle<TObj> needle)
+        {
+            return
+                needle.String.Length > 0 &&
+                haystack != null &&
+                haystack.StartsWith(needle.String, StringComparison.CurrentCultureIgnoreCase);
+        }
+
         private static bool SearchStringInclude(string haystack, SearcherNeedle<TObj> needle)
         {
             return

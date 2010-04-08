@@ -15,10 +15,12 @@ namespace Resto.Framework.Common.Search
         DecimalStartsWith = 1 << 3,
         /// <summary>Списковое поле (дополнительный флаг к поиску по строке или числу).</summary>
         List = 1 << 4,
+        /// <summary>Вхождение подстроки в строку вначале строки - префиксный поиск</summary>
+        StringStartsWith = 1 << 5,
 
         StringModes = StringInclude | StringDigitsInclude,
         DecimalModes = DecimalEquals | DecimalStartsWith,
-        AllModes = StringModes | DecimalModes,
+        AllModes = StringModes | DecimalModes | StringStartsWith
     }
 
     internal static class SearcherModePropertyExtensions
