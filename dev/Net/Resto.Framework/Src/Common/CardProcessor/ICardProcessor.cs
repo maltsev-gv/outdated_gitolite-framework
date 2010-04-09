@@ -8,8 +8,6 @@ namespace Resto.Framework.Common.CardProcessor
     ///</summary>
     public interface ICardProcessor
     {
-        bool Enabled { get; set; }
-
         void AddCardRollStartedHandler(EventHandler onCardRollStartedHandler);
         void RemoveCardRollStartedHandler(EventHandler onCardRollStartedHandler);
         /// <summary>Подписыться на событие прокатки карты.</summary>

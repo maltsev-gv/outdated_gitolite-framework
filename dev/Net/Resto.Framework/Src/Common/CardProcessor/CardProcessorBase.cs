@@ -20,12 +20,6 @@ namespace Resto.Framework.Common.CardProcessor
         private readonly List<EventHandler> startHandlers = new List<EventHandler>();
         private readonly List<EventHandler> completedHandlers = new List<EventHandler>();
 
-        public bool Enabled
-        {
-            get { return processors.All(processor => processor.Enabled); }
-            set { processors.ForEach(processor => processor.Enabled = value); }
-        }
-
         ///<summary>
         /// Загружает из плагина все доступные процессоры,
         /// проверяет включены ли они в конфигурации и если да - подключает
@@ -126,8 +120,6 @@ namespace Resto.Framework.Common.CardProcessor
 
         public void Attach()
         {
-            Log.DebugFormat("Attach called. Enabled=[{0}]", Enabled);
-            if (Enabled) return;
             foreach (Processor processor in processors)
             {
                 Log.DebugFormat("Attaching processor [{0}]", processor.GetType());
@@ -169,8 +161,6 @@ namespace Resto.Framework.Common.CardProcessor
         ///</summary>
         public void Detach()
         {
-            Log.DebugFormat("Detach called. Enabled=[{0}]", Enabled);
-            if (!Enabled) return;
             claimedProcessors.Clear();
             foreach (Processor processor in processors)
             {
