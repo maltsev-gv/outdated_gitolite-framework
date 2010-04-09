@@ -812,6 +812,7 @@
     <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
+    <Compile Include="Src\Common\Log\ILogExtensions.cs" />
     <Compile Include="Src\Common\TaskUtils.cs" />
     <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
     <Compile Include="Src\Common\CountingDictionaries.cs" />
