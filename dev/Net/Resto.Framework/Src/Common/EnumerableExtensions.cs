@@ -583,19 +583,6 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Выбирает из <paramref name="source"/> элементы, которые являются <typeparamref name="TResult"/> и 
-        /// возвращает <code>IEnumerable{<typeparamref name="TResult"/>}</code>
-        /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <typeparam name="TResult">Тип элементов результирующей последовательности.</typeparam>
-        /// <returns></returns>
-        public static IEnumerable<TResult> WhereTypeIs<TSource, TResult>([NotNull] this IEnumerable<TSource> source)
-        {
-            return source.Where(t => t is TResult).Cast<TResult>();
-        }
-
-        /// <summary>
         /// Выбирает уникальные элементы.
         /// </summary>
         /// <param name="comparison">Функция сравнения</param>
