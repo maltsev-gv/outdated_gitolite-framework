@@ -18,16 +18,37 @@ namespace Resto.UnitTests.Framework.Common
         [TestInitialize]
         public void SetUp()
         {
-            temp = Thread.CurrentThread.CurrentUICulture;
-            Thread.CurrentThread.CurrentUICulture = testCultureInfo;
+            temp = Thread.CurrentThread.CurrentCulture;
+            Thread.CurrentThread.CurrentCulture = testCultureInfo;
         }
 
         [TestCleanup]
         public void TearDown()
         {
-            Thread.CurrentThread.CurrentUICulture = temp;
+            Thread.CurrentThread.CurrentCulture = temp;
         }
         #endregion
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentOutOfRangeException))]
+        public void MoneyToStringForPrint_NegativeFractionalPartLength()
+        {
+            0m.MoneyToStringForPrint(-1);
+        }
+
+        [TestMethod]
+        public void MoneyToStringForPrint()
+        {
+            var sum = 0m;
+            Assert.AreEqual("0,00", sum.MoneyToStringForPrint(2));
+            Assert.AreEqual("0,0", sum.MoneyToStringForPrint(1));
+            Assert.AreEqual("0", sum.MoneyToStringForPrint(0));
+
+            sum = 1234.561m;
+            Assert.AreEqual("1234,56", sum.MoneyToStringForPrint(2));
+            Assert.AreEqual("1234,6", sum.MoneyToStringForPrint(1));
+            Assert.AreEqual("1235", sum.MoneyToStringForPrint(0));
+        }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]

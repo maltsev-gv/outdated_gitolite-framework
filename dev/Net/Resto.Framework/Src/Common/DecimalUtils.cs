@@ -6,6 +6,11 @@ namespace Resto.Framework.Common
 {
     public static class DecimalUtils
     {
+        private static CultureInfo FormatCulture
+        {
+            get { return CultureInfo.CurrentCulture; }
+        }
+
         /// <summary>
         /// Округлить денежную сумму до второго знака после запятой.
         /// </summary>
@@ -176,10 +181,10 @@ namespace Resto.Framework.Common
                 var fractAmount = (int)fract;
 
                 // Создаем format-строку вида {0}{1:Dn}, где n - длина дробной части
-                var formatString = String.Format("{{0}}{{1:D{0}}}", fractPartLength);
-                return String.Format(formatString, CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator, fractAmount);
+                var formatString = string.Format("{{0}}{{1:D{0}}}", fractPartLength);
+                return string.Format(formatString, FormatCulture.NumberFormat.NumberDecimalSeparator, fractAmount);
             }
-            return String.Empty;
+            return string.Empty;
         }
 
         /// <summary>
@@ -208,7 +213,7 @@ namespace Resto.Framework.Common
             if (fractionalPartLength < 0)
                 throw new ArgumentOutOfRangeException("fractionalPartLength", fractionalPartLength, "Fractional part length must be nonnegative");
 
-            return value.MoneyRound(fractionalPartLength).ToString("n" + fractionalPartLength, CultureInfo.CurrentUICulture);
+            return value.MoneyRound(fractionalPartLength).ToString("n" + fractionalPartLength, FormatCulture);
         }
 
         /// <summary>
@@ -246,9 +251,30 @@ namespace Resto.Framework.Common
                 ? "{0:n" + fractionalPartLength + "}\u00A0{1}"
                 : "{1}\u00A0{0:n" + fractionalPartLength + "}";
 
-            return string.Format(CultureInfo.CurrentUICulture, formatString, value.MoneyRound(fractionalPartLength), currencyString.Trim());
+            return string.Format(FormatCulture, formatString, value.MoneyRound(fractionalPartLength), currencyString.Trim());
 
             // \u00A0 — неразрывный пробел
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="value"/> в строку для печати (без разделителей групп символов)
+        /// с точностью <paramref name="fractionalPartLength"/> цифр в дробной части.
+        /// Преобразование выполняется с использованием региональных настроек ОС для денежных величин.
+        /// </summary>
+        /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
+        /// <param name="fractionalPartLength">Точность — количество цифр в дробной части строкового представления</param>
+        /// <returns>
+        /// Строковое представление денежной величины <paramref name="value"/> для печати (без разделителей групп символов)
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="fractionalPartLength"/><c> &lt; 0</c>
+        /// </exception>
+        public static string MoneyToStringForPrint(this decimal value, int fractionalPartLength)
+        {
+            if (fractionalPartLength < 0)
+                throw new ArgumentOutOfRangeException("fractionalPartLength", fractionalPartLength, "Fractional part length must be nonnegative");
+
+            return value.MoneyRound(fractionalPartLength).ToString("f" + fractionalPartLength, FormatCulture);
         }
     }
 }
