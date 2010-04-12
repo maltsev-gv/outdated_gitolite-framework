@@ -221,6 +221,30 @@ namespace Resto.Framework.Common
         {
             return Register(expression, new HandleChangesPropertyMetadata(defaultValue));
         }
+
+        /// <summary>
+        /// Регистрирует <see cref="DependencyProperty"/>.
+        /// </summary>
+        /// <param name="expression">
+        /// <typeparam name="TDepObj">Тип владельца регистрируемого <see cref="DependencyProperty"/>.</typeparam>
+        /// <typeparam name="TProp">Тип данных в регистрируемом <see cref="DependencyProperty"/>.</typeparam>
+        /// <see cref="MemberExpression"/>, обращающийся к свойству-обёртке над регистрируемым <see cref="DependencyProperty"/>.
+        /// Используется для получения имени <see cref="DependencyProperty"/> и вывода типов
+        /// <typeparamref name="TDepObj"/> и <typeparamref name="TProp"/>.
+        /// </param>
+        /// <param name="defaultValue">
+        /// Значения <see cref="DependencyProperty"/> по умолчанию. Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <param name="validateValueCallback">Делегат, используемый для валидации значения <see cref="DependencyProperty"/>.</param>
+        /// <returns>
+        /// Зарегистрированное <see cref="DependencyProperty"/>.
+        /// </returns>
+        public static DependencyProperty Register<TProp>(
+            [NotNull] Expression<Func<TDepObj, TProp>> expression, 
+            TProp defaultValue, [NotNull] ValidateValueCallback validateValueCallback)
+        {
+            return Register(expression, new HandleChangesPropertyMetadata(defaultValue), validateValueCallback);
+        }
         #endregion
 
         #region Register Read Only
