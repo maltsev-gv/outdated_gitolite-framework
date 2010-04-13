@@ -89,7 +89,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальная продолжительность резерва.
         /// </summary>
-        public static readonly TimeSpan MaxReserveDuration = new TimeSpan(23, 59, 59); // 23h 59m 59s (quick fix of RMS-14576)
+        public static readonly TimeSpan MaxReserveDuration = new TimeSpan(23, 59, 00); // 23h 59m 00s (quick fix of RMS-14576)
 
         /// <summary>
         /// Минимальная продолжительность банкета.
@@ -99,7 +99,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальная продолжительность банкета.
         /// </summary>
-        public static readonly TimeSpan MaxBanquetDuration = new TimeSpan(23, 59, 59); // 23h 59m 59s (quick fix of RMS-14576)
+        public static readonly TimeSpan MaxBanquetDuration = new TimeSpan(23, 59, 00); // 23h 59m 00s (quick fix of RMS-14576)
 
         /// <summary>
         /// Количество гостей у резерва и банкета по умолчанию.
