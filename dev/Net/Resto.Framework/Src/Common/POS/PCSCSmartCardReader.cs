@@ -207,8 +207,8 @@ namespace Resto.Framework.POS
         {
             try
             {
-                var c = new CardNative();
-                return c.ListReaders().Contains(device);
+                var readers = new CardNative().ListReaders();
+                return readers != null && readers.Contains(device);
             }
             catch (Exception e)
             {

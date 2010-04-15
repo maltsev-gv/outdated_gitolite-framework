@@ -82,7 +82,8 @@
     <WarningLevel>4</WarningLevel>
     <UseVSHostingProcess>false</UseVSHostingProcess>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <DocumentationFile>bin\Release\Resto.Framework.XML</DocumentationFile>
+    <DocumentationFile>bin\Release\Resto.Framework.xml</DocumentationFile>
+    <NoWarn>1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="DevExpress.Data, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
@@ -810,6 +811,7 @@
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
     <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
+    <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
@@ -821,6 +823,7 @@
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
     <Compile Include="Src\Common\LanguageUtils.cs" />
     <Compile Include="Src\Common\Log\ActionLog.cs" />
+    <Compile Include="Src\Common\Helpers\KeyboardHelper.cs" />
     <Compile Include="Src\Common\ObjectPaths\ChainPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\ComplexPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPath.cs" />

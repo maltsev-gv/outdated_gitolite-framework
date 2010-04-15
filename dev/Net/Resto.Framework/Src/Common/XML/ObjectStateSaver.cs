@@ -163,20 +163,17 @@ namespace Resto.Framework.Xml
 
         #region Obsolete
 
-        [Obsolete("Use LoadObject method")]
         public static bool LoadObjectState<T>(string fileName, out T restoredObject)
         {
             return LoadObject(fileName, typeof(T), out restoredObject) == LoadState.Normal;
         }
 
-        [Obsolete("Use LoadObject method")]
         public static bool LoadObjectState<T>(string fileName, Type restoredObjectType,
             out T restoredObject)
         {
             return LoadObject(fileName, restoredObjectType, out restoredObject) == LoadState.Normal;
         }
 
-        [Obsolete("Use LoadObject method")]
         public static bool LoadObjectState<T>(XmlReader reader, Type restoredObjectType,
             out T restoredObject)
         {
