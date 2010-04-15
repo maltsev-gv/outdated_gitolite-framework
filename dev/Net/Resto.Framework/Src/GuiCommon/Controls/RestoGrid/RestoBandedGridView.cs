@@ -1,12 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Registrator;
 using System.ComponentModel;
-using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraGrid.Columns;
 using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;

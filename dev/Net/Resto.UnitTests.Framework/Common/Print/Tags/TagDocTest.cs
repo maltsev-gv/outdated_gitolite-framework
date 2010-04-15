@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq.Expressions;
-using Moq;
+﻿using Moq;
 using Resto.CashServer.Agent.Print.Tags;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.CashServer.Agent.Print.Alignment;

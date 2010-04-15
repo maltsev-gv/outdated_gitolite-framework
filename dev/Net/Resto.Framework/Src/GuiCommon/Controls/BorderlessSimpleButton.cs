@@ -1,7 +1,4 @@
-﻿using System.Drawing;
-using System.Drawing.Drawing2D;
-
-using DevExpress.Utils.Drawing;
+﻿using DevExpress.Utils.Drawing;
 using DevExpress.XtraEditors;
 
 namespace Resto.Framework.UI.Common

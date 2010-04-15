@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Resto.Framework.UI.Common
+﻿namespace Resto.Framework.UI.Common
 {
     public delegate void Callback();
 

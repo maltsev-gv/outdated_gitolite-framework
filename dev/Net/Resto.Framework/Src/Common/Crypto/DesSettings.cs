@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Xml;
-using Resto.Framework.Common;
 using Resto.Framework.UI.Common;
 using Resto.Framework.Xml;
 

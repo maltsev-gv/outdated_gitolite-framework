@@ -1,15 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using System.Linq;
 using DevExpress.XtraEditors;
 using DevExpress.XtraTab;
 using DevExpress.XtraTab.ViewInfo;
 
 using Resto.Framework.Common;
 using Resto.Framework.Plugin;
-using System.Diagnostics.Contracts;
-using JetBrains.Annotations;
 
 namespace Resto.Framework.UI.Common
 {

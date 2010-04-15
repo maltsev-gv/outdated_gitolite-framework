@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Resto.Framework.UI.Common
+﻿namespace Resto.Framework.UI.Common
 {
     /// <summary>
     /// Разделитель в меню навигационной панели

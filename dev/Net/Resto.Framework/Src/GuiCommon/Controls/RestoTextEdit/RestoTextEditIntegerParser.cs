@@ -1,5 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 using DevExpress.XtraEditors.Mask;
 
 namespace Resto.Framework.UI.Common

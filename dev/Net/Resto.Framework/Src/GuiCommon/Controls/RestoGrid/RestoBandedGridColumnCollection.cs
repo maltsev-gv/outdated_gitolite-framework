@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using DevExpress.XtraGrid.Views.BandedGrid;
+﻿using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 

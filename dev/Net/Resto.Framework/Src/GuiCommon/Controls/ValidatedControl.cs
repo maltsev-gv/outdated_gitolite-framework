@@ -1,6 +1,4 @@
-using System;
 using DevExpress.XtraEditors;
-using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {

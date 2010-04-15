@@ -1,11 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Collections;
-using Resto.Framework.Xml;
-using System.Windows.Forms;
-using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {     

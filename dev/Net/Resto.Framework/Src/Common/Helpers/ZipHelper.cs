@@ -3,7 +3,6 @@ using System.Collections;
 using System.IO;
 using java.util;
 using java.util.zip;
-using log4net;
 
 namespace Resto.Framework.Common
 {

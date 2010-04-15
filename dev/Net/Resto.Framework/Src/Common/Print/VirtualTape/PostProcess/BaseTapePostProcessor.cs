@@ -1,6 +1,4 @@
-﻿using System;
-using System.Text;
-
+﻿using System.Text;
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
 {

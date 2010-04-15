@@ -1,5 +1,4 @@
 using System.Windows.Forms;
-using System;
 namespace Resto.Framework.UI.Common
 {
     public class KeyMessagesTrapper

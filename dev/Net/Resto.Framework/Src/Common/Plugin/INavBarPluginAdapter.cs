@@ -1,5 +1,4 @@
-﻿using System;
-using Resto.Framework.UI.Common;
+﻿using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.Plugin
 {

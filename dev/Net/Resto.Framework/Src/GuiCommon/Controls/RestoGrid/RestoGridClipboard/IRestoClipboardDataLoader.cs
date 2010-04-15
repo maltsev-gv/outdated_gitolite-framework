@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using DevExpress.XtraGrid.Views.Grid;
 
 namespace Resto.Framework.UI.Common

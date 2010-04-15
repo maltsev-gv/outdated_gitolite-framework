@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using Resto.Framework.Data;
 using Resto.Framework.Xml;
 using System.Windows.Forms;

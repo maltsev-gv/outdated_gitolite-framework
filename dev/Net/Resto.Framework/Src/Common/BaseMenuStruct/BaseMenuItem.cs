@@ -1,5 +1,4 @@
-﻿using System;
-using DevExpress.XtraNavBar;
+﻿using DevExpress.XtraNavBar;
 
 namespace Resto.Framework.UI.Common
 {

@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Text;
 
 namespace Resto.Framework.Common.DataAccess.BDE

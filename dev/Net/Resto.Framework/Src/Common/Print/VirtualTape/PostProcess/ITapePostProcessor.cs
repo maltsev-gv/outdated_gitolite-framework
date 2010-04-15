@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Resto.CashServer.Agent.Print.VirtualTape
+﻿namespace Resto.CashServer.Agent.Print.VirtualTape
 {  
     /// <summary>
     /// Базовый интерфейс для всех постобработчиков ленты печати.

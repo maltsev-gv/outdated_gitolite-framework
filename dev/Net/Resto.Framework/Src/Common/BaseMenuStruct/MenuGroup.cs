@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using DevExpress.XtraNavBar;
+﻿using DevExpress.XtraNavBar;
 
 namespace Resto.Framework.UI.Common
 {
