@@ -1,10 +1,11 @@
 using System;
-using JetBrains.Annotations;
 using System.Collections.Generic;
+using JetBrains.Annotations;
+
 namespace Resto.Framework.Common
 {
     /// <summary>
-    /// Класс-расширитель для <see cref="IList{T}"/>
+    /// Класс-расширитель для <see cref="IList{T}"/> и <see cref="List{T}"/>.
     /// </summary>
     public static class ListExtentions
     {
@@ -27,6 +28,42 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("index");
             for (int i = index; i >=0; i--)
                 yield return source[i];
+        }
+
+        /// <summary>
+        /// Сортирует список объектов по значению некоторого свойства (или выражения, полученного на основе объекта).
+        /// </summary>
+        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
+        /// <typeparam name="U">Тип свойства (или выражения), по которому сравниваются объекты списка.</typeparam>
+        /// <param name="list">Список сортируемых объектов.</param>
+        /// <param name="propertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
+        /// <remarks>
+        /// Работа метода напоминает <see cref="System.Linq.Enumerable.OrderBy"/> за исключением того, что сортируется непосредственно сам список.
+        /// Это удобно при использовании <c>readonly</c> списков.
+        /// Для сортировки значений используется <see cref="PropertyComparer{T, U}"/>.
+        /// </remarks>
+        public static void Sort<T, U>([NotNull]this List<T> list, [NotNull]Func<T, U> propertySelector)
+            where T : class
+            where U : IComparable<U>
+        {
+            list.Sort(new PropertyComparer<T, U>(propertySelector));
+        }
+
+        /// <summary>
+        /// Сортирует список объектов по значению некоторого строкового свойства (или выражения, полученного на основе объекта).
+        /// </summary>
+        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
+        /// <param name="list">Список сортируемых объектов.</param>
+        /// <param name="propertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
+        /// <remarks>
+        /// Работа метода напоминает <see cref="System.Linq.Enumerable.OrderBy"/> за исключением того, что сортируется непосредственно сам список.
+        /// Это удобно при использовании <c>readonly</c> списков.
+        /// Для сортировки значений используется <see cref="StringPropertyComparer{T}"/>.
+        /// </remarks>
+        public static void Sort<T>([NotNull]this List<T> list, [NotNull]Func<T, string> propertySelector)
+            where T : class
+        {
+            list.Sort(new StringPropertyComparer<T>(propertySelector));
         }
     }
 }
