@@ -11,7 +11,7 @@ namespace Resto.Framework.Common
     /// Реализация <see cref="ICollection{T}"/> представляет коллекцию элементов без дубликатов.
     /// </summary>
     /// <typeparam name="T">Тип элементов</typeparam>
-    public sealed class CountingHashSet<T> : ICollection<T>
+    public sealed class CountingHashSet<T> : IEnumerable<T>
     {
         #region Fields
         private readonly Dictionary<T, int> dict;
@@ -142,7 +142,7 @@ namespace Resto.Framework.Common
         }
         #endregion
 
-        #region ICollection Implementation
+        #region IEnumerable Implementation
         IEnumerator IEnumerable.GetEnumerator()
         {
             return GetEnumerator();
@@ -152,6 +152,7 @@ namespace Resto.Framework.Common
         {
             return dict.Keys.GetEnumerator();
         }
+        #endregion
 
         public void Add(T item)
         {
@@ -182,11 +183,5 @@ namespace Resto.Framework.Common
         {
             get { return dict.Count; }
         }
-
-        public bool IsReadOnly
-        {
-            get { return false; }
-        }
-        #endregion
     }
 }
