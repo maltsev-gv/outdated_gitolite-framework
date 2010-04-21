@@ -16,6 +16,7 @@ using System.Linq;
 namespace System.Collections.Generic
 {
     [Serializable]
+    [Obsolete("Используйте HashSet<T>")]
     public class Set<T> : ICollection<T>, ICollection
     {
         private struct Dummy
