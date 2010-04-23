@@ -56,9 +56,26 @@ namespace Resto.Framework.Common.BarCode
             result.Append(secondNum);
             result.Append(new string('0', 10 - data.Length));
             result.Append(data);
-            result.Append("0");     // Контрольная сумма
-
+            result.Append(RestoBarCodeGenerator.CalcEan13ControlSum(result.ToString()));     // Контрольная сумма
+            
             return result.ToString();
+        }
+
+        /// <summary>
+        /// Подсчитать контрольную сумму штрих кода EAN13
+        /// </summary>
+        /// <param name="data">Строка данных длиной 12 символов</param>
+        /// <returns>Контрольная сумма</returns>
+        private static int CalcEan13ControlSum(string data)
+        {
+            System.Diagnostics.Debug.Assert(data != null && data.Length == 12);
+            int checkSum = 0;
+            for (int index = 0; index < 12; index++)
+            {
+                System.Diagnostics.Debug.Assert(System.Char.IsDigit(data[index]));
+                checkSum += int.Parse(data[index].ToString()) * (((index + 1) % 2 == 0) ? 3 : 1);
+            }
+            return (checkSum / 10 + (checkSum % 10 != 0 ? 1 : 0)) * 10 - checkSum;
         }
     }
 }
