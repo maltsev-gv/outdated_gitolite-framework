@@ -125,5 +125,22 @@ namespace Resto.Framework.Common
 
             return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
         }
+
+        /// <summary>
+        /// Обнуляет внутренее содержимое строки, заполняя его символом: '\0'.
+        /// </summary>
+        /// <remarks>
+        /// Метод предназначен для очистки важных данных, таких как пароль, из памяти.
+        /// </remarks>
+        /// <param name="stringBuilder"></param>
+        public static void Clear(this StringBuilder stringBuilder)
+        {
+            const char zeroChar = '\0';
+            for (var i = 0; i < stringBuilder.Length; i++)
+            {
+                stringBuilder[i] = zeroChar;
+            }
+            stringBuilder.Remove(0, stringBuilder.Length);
+        }
     }
 }

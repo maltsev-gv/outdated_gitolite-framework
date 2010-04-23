@@ -812,6 +812,7 @@
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
     <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
     <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
+    <Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
@@ -845,8 +846,13 @@
     <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
+    <Compile Include="Src\Common\WinApi.Credentials.cs" />
+    <Compile Include="Src\Common\WinApi.General.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
+    <Compile Include="Src\GuiCommon\Controls\UserCredentialsDialog.cs">
+      <SubType>Component</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
