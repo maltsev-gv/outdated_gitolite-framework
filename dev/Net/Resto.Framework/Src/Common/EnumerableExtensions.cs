@@ -592,6 +592,45 @@ namespace Resto.Framework.Common
             return source.Distinct(new EqualityComparerFromFunc<TSource>(comparison));
         }
 
+        /// <summary>
+        /// ƒелит элементы исходного список по двум отдельным спискам по предикату.
+        /// </summary>        
+        /// <param name="source">»сходный список.</param>
+        /// <param name="filter">ѕредикат, определ€ющий, в какой список попадЄт элемент.</param>
+        /// <param name="matchingItems">Ёлементы, удовлетвор€ющие предикату.</param>
+        /// <param name="nonMatchingItems">Ёлементы, не удовлетвор€ющие предикату.</param>
+        public static void Split<T>([NotNull] this IEnumerable<T> source, Func<T, bool> filter, out List<T> matchingItems, out List<T> nonMatchingItems)
+        {
+            matchingItems = new List<T>();
+            nonMatchingItems = new List<T>();
+            foreach (var item in source)
+                if (filter(item))
+                    matchingItems.Add(item);
+                else
+                    nonMatchingItems.Add(item);
+        }
+
+        /// <summary>
+        /// ƒелит элементы исходного список по двум отдельным спискам по типу.
+        /// </summary>        
+        /// <typeparam name="T">“ип элементов исходного списка.</typeparam>
+        /// <typeparam name="U">“ип элементов, которые нужно выделить их исходного списка.</typeparam>
+        /// <param name="source">»сходный список.</param>        
+        /// <param name="matchingItems">Ёлементы, €вл€ющиес€ заданным типом <typeparamref name="U"/>.</param>
+        /// <param name="nonMatchingItems">Ёлементы, не €вл€ющиес€ заданным типом <typeparamref name="U"/>.</param>
+        public static void Split<T, U>([NotNull] this IEnumerable<T> source, out List<U> matchingItems, out List<T> nonMatchingItems)
+            where U : T
+        {
+            matchingItems = new List<U>();
+            nonMatchingItems = new List<T>();
+            foreach (var item in source)
+                if (item is U)
+                    matchingItems.Add((U)item);
+                else
+                    nonMatchingItems.Add(item);
+        }
+
+
         #region helper classses
 
         private class EqualityComparerFromFunc<T> : IEqualityComparer<T>
