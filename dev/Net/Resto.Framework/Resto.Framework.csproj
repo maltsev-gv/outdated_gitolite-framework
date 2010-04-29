@@ -811,6 +811,7 @@
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
     <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
+    <Compile Include="Src\Common\EnumExtensions.cs" />
     <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
     <Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
