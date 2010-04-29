@@ -220,7 +220,7 @@ namespace Resto.Framework.Xml
             }
             catch (Exception e)
             {
-                logWrapper.Log.Error("Error on load object state: " + e);
+                logWrapper.Log.ErrorFormat("Error on load object state ['{0}']: {1}", fileName, e);
                 return LoadState.Corrupt;
             }
             finally

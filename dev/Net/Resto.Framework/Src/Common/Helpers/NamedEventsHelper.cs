@@ -12,13 +12,8 @@ namespace Resto.Framework.Common
         {
             EventWaitHandleSecurity eventSecurity = new EventWaitHandleSecurity();
 
-            SecurityIdentifier sidOwner = new SecurityIdentifier(
-                WellKnownSidType.CreatorOwnerSid,
-                null);
-
-            SecurityIdentifier sidAuthUser = new SecurityIdentifier(
-                WellKnownSidType.AuthenticatedUserSid,
-                null);
+            SecurityIdentifier sidOwner = new SecurityIdentifier(WellKnownSidType.CreatorOwnerSid, null);
+            SecurityIdentifier sidAuthUser = new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null);
 
             EventWaitHandleAccessRule rule = new EventWaitHandleAccessRule(
                 sidOwner,
