@@ -44,7 +44,8 @@ namespace Resto.Framework.UI.Common
 
         public static void RegisterRestoTextEdit()
         {
-            EditorRegistrationInfo.Default.Editors.Add(new EditorClassInfo(RestoTextEditName, typeof(RestoTextEdit), typeof(RepositoryItemRestoTextEdit), typeof(TextEditViewInfo), new TextEditPainter(), true, EditImageIndexes.TextEdit));
+            EditorRegistrationInfo.Default.Editors.Add(new EditorClassInfo(RestoTextEditName, typeof(RestoTextEdit), typeof(RepositoryItemRestoTextEdit), typeof(TextEditViewInfo), new TextEditPainter(), true, EditImageIndexes.TextEdit
+                , typeof(DevExpress.Accessibility.TextEditAccessible)));
         }
 
         public override string EditorTypeName { get { return RestoTextEditName; } }
