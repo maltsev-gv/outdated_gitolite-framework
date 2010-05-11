@@ -62,7 +62,7 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
         public void Format(ITextBlock textBlock, string text)
         {
-            lock (syncRoot) 
+            lock (syncRoot)
             {
                 TextBlock = textBlock;
                 Text = text;
@@ -106,7 +106,8 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             }
             else
             {
-                TextBlock.Append(Text, LineStart, WhiteSpaceSequenceStart - LineStart);
+                if (WhiteSpaceSequenceStart > LineStart)
+                    TextBlock.Append(Text, LineStart, WhiteSpaceSequenceStart - LineStart);
             }
         }
 
@@ -122,7 +123,7 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
                 if (IsLastChar) { return; }
             }
-            
+
             if (IsWhiteSpace(CharIndex))
             {
                 UpdateWhiteSpaceSequence();
@@ -134,7 +135,7 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             }
         }
 
-        private int GetLineLengthBeforeLineBreak() 
+        private int GetLineLengthBeforeLineBreak()
         {
             return IsCurrentCharAfterSpaces ? WhiteSpaceSequenceStart - LineStart : CharIndex - LineStart;
         }
