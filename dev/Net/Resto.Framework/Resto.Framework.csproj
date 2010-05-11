@@ -811,6 +811,8 @@
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
     <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceTree.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceWrapper.cs" />
     <Compile Include="Src\Common\Helpers\MouseClickCountHelper.cs" />
     <Compile Include="Src\Common\ObjectExtensions.cs" />
     <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
@@ -823,7 +825,6 @@
     <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
-    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.DependentPropertyEvaluators.cs" />
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
     <Compile Include="Src\Common\LanguageUtils.cs" />
     <Compile Include="Src\Common\Log\ActionLog.cs" />

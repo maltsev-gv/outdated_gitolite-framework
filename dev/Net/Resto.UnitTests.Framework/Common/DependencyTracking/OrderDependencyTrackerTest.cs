@@ -236,7 +236,9 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         #region Methods
         public void Update([NotNull] IEnumerable<TestOrderItem> orderItems)
         {
-            using (tracker.WithoutTrackingOf(this, true))
+            var registered = tracker.IsRegistered(this);
+
+            using (tracker.WithoutTrackingOf(this))
             {
                 Items.Clear();
 
@@ -245,6 +247,9 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
                     Items.Add(orderItem);
                 }
             }
+
+            if (!registered)
+                tracker.Register(this);
         }
 
         public void DoubleItems()

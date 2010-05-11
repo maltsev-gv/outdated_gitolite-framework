@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Windows;
 using Resto.Framework.Common.ObjectPaths;
 using JetBrains.Annotations;
@@ -14,80 +15,93 @@ namespace Resto.Framework.Common.DependencyTracking
     public sealed partial class DependenciesTracker<T> where T : DependencyObject
     {
         #region Fields
-        private readonly PropertiesDependenciesMapping propertiesDependenciesMapping = new PropertiesDependenciesMapping();
-        private readonly Dictionary<DependencyPropertyKey, DependentPropertyEvaluator> evaluators =
-            new Dictionary<DependencyPropertyKey, DependentPropertyEvaluator>();
-        private readonly CountingHashSet<T> registeredObjects = new CountingHashSet<T>();
+        private readonly InheritanceTree tree = new InheritanceTree();
+        private readonly HashSet<T> completelyRegisteredObjects = new HashSet<T>();
+        private readonly CountingHashSet<T> pausedObjects = new CountingHashSet<T>();
         #endregion
 
         #region Public Methods
         /// <summary>
-        /// Зарегистрировать объект для автоматического пересчёта свойств.
+        /// Зарегистрировать объект <paramref name="dependencyObject"/> на уровне класса <typeparamref name="T"/>
         /// </summary>
-        /// <param name="dependencyObject">Регистрируемый объект</param>
-        /// <returns>
-        /// <c>true</c>, если объект регистрируется впервые,
-        /// <c>false</c> — если объект уже регистрировался и не был разрегистрирован
-        /// </returns>
-        /// <seealso cref="UnRegister"/>
-        public bool Register([NotNull] T dependencyObject)
+        public void Register([NotNull] T dependencyObject)
         {
             if (dependencyObject == null)
                 throw new ArgumentNullException("dependencyObject");
+            if (Node.RegisteredObjects.Contains(dependencyObject))
+                throw new InvalidOperationException("Object already registered");
 
-            if (registeredObjects.Count == 0)
-            {
-                foreach (var path in propertiesDependenciesMapping.Paths)
-                    path.PathDataChanged += PathDataChanged;
-            }
-
-            if (registeredObjects.AddOne(dependencyObject) > 1)
-                return false;
-
-            foreach (var path in propertiesDependenciesMapping.Paths)
-                path.StartTrackingChanges(dependencyObject);
-
-            CalculateAndSetDependentPropertiesValuesFor(dependencyObject);
-            return true;
+            Register<T>(dependencyObject);
         }
 
         /// <summary>
-        /// Разрегистрировать объект, прекратить для него пересчёт свойств
+        /// Разрегистрировать объект <paramref name="dependencyObject"/> на уровне класса <typeparamref name="T"/>
         /// </summary>
-        /// <param name="dependencyObject">Разрегистрируемый объект</param>
-        /// <returns>
-        /// <c>true</c>, если вызов был парным первому вызову <see cref="Register"/> для этого объекта,
-        /// <c>false</c> — в противном случае
-        /// </returns>
-        /// <seealso cref="Register"/>
-        public bool UnRegister([NotNull] T dependencyObject)
+        public void UnRegister([NotNull] T dependencyObject)
+        {
+            if (dependencyObject == null)
+                throw new ArgumentNullException("dependencyObject");
+            if (!Node.RegisteredObjects.Contains(dependencyObject))
+                throw new InvalidOperationException("Object not registered");
+
+            UnRegister<T>(dependencyObject);
+        }
+
+        /// <summary>
+        /// Проверяет, зарегистрирован ли объек <paramref name="dependencyObject"/>т на уровне класса <typeparamref name="T"/>
+        /// </summary>
+        public bool IsRegistered([NotNull] T dependencyObject)
         {
             if (dependencyObject == null)
                 throw new ArgumentNullException("dependencyObject");
 
-            if (registeredObjects.RemoveOne(dependencyObject) > 0)
-                return false;
+            return Node.RegisteredObjects.Contains(dependencyObject);
+        }
 
-            foreach (var path in propertiesDependenciesMapping.Paths)
-                path.StopTrackingChanges(dependencyObject);
+        /// <summary>
+        /// Проверяет, зарегистрирован ли объект <paramref name="dependencyObject"/> на всех уровнях иерархии
+        /// </summary>
+        public bool IsCompletelyRegistered([NotNull] T dependencyObject)
+        {
+            if (dependencyObject == null)
+                throw new ArgumentNullException("dependencyObject");
 
-            if (registeredObjects.Count == 0)
-            {
-                foreach (var path in propertiesDependenciesMapping.Paths)
-                    path.PathDataChanged -= PathDataChanged;
-            }
+            return completelyRegisteredObjects.Contains(dependencyObject);
+        }
 
-            return true;
+        /// <summary>
+        /// Проверяет, отслеживаются ли изменения свойств объекта <paramref name="dependencyObject"/>
+        /// </summary>
+        public bool IsTracking([NotNull] T dependencyObject)
+        {
+            if (dependencyObject == null)
+                throw new ArgumentNullException("dependencyObject");
+
+            return !pausedObjects.Contains(dependencyObject) && completelyRegisteredObjects.Contains(dependencyObject);
+        }
+
+        /// <summary>
+        /// Проверяет, приостановлено ли отслеживание изменений свойств объекта <paramref name="dependencyObject"/> 
+        /// </summary>
+        /// <remarks>
+        /// Приостановить отслеживание изменений свойств для объекта можно с помощью метода <see cref="WithoutTrackingOf"/>
+        /// </remarks>
+        public bool IsPaused([NotNull] T dependencyObject)
+        {
+            if (dependencyObject == null)
+                throw new ArgumentNullException("dependencyObject");
+
+            return pausedObjects.Contains(dependencyObject) && completelyRegisteredObjects.Contains(dependencyObject);
         }
 
         /// <summary>
         /// Регистрирует зависимость свойства <paramref name="dependentProperty"/>
-        /// от пути <paramref name="path"/>.
+        /// от путей <paramref name="path"/> и <paramref name="paths"/>.
         /// </summary>
         /// <typeparam name="TProp">Тип зависимого свойства</typeparam>
         /// <param name="dependentProperty">Зависимое свойство</param>
         /// <param name="evaluator">
-        /// Функция, вычисляющая значение зависимого свойства. Исключения, возникающие при выполнении функции, не перехватываются.
+        /// Функция, вычисляющая значение зависимого свойства
         /// </param>
         /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
         /// <param name="paths">
@@ -99,33 +113,22 @@ namespace Resto.Framework.Common.DependencyTracking
         public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
             [NotNull] Func<T, TProp> evaluator, [NotNull] ObjectPath.Path path, [NotNull] params ObjectPath.Path[] paths)
         {
-            return AddDependency(dependentProperty, evaluator, true, path, paths);
+            AddDependency<T, TProp>(dependentProperty, evaluator, path, paths);
+            return this;
+        }
+        #endregion
+
+        #region Private Methods And Props
+        private InheritanceTree.TypeNode Node
+        {
+            get { return tree.Root; }
         }
 
-        /// <summary>
-        /// Регистрирует зависимость свойства <paramref name="dependentProperty"/>
-        /// от пути <paramref name="path"/>.
-        /// </summary>
-        /// <typeparam name="TProp">Тип зависимого свойства</typeparam>
-        /// <param name="dependentProperty">Зависимое свойство</param>
-        /// <param name="evaluator">
-        /// Функция, вычисляющая значение зависимого свойства.
-        /// </param>
-        /// <param name="raiseException">
-        /// Определяет, нужно ли «проглатывать» исключения, возникающие при выполнении <paramref name="evaluator"/>:<br/>
-        /// <c>true</c> — исключения не проглатываются;<br/>
-        /// <c>false</c> — исключения проглатываются; значение <paramref name="dependentProperty"/> не изменяется.
-        /// </param>
-        /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
-        /// <param name="paths">
-        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
-        /// </param>
-        /// <returns>
-        /// <see cref="DependenciesTracker{T}"/> для fluent-синтаксиса
-        /// </returns>
-        public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
-            [NotNull] Func<T, TProp> evaluator, bool raiseException, [NotNull] ObjectPath.Path path, [NotNull] params ObjectPath.Path[] paths)
+        private void AddDependency<TObj, TProp>([NotNull] DependencyPropertyKey dependentProperty,
+            [NotNull] Func<TObj, TProp> evaluator, [NotNull] ObjectPath.Path path, [NotNull] ObjectPath.Path[] paths) where TObj : T
         {
+            if (dependentProperty == null)
+                throw new ArgumentNullException("dependentProperty");
             if (evaluator == null)
                 throw new ArgumentNullException("evaluator");
             if (path == null)
@@ -133,128 +136,163 @@ namespace Resto.Framework.Common.DependencyTracking
             if (paths == null)
                 throw new ArgumentNullException("paths");
 
-            
-            AddDependency<TProp>(dependentProperty, new DependentPropertyEvaluator(obj => (object)evaluator(obj), raiseException), 
-                          paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)));
-            return this;
-        }
-
-        /// <summary>
-        /// Регистрирует зависимость свойства <paramref name="dependentProperty"/>
-        /// от пути <paramref name="path"/>.
-        /// </summary>
-        /// <typeparam name="TProp">Тип зависимого свойства</typeparam>
-        /// <param name="dependentProperty">Зависимое свойство</param>
-        /// <param name="evaluator">
-        /// Функция, вычисляющая значение зависимого свойства.
-        /// </param>
-        /// <param name="defaultValue">
-        /// Значение по умолчанию для <paramref name="dependentProperty"/>.
-        /// Используется, когда при выполнении <paramref name="evaluator"/> возникает исключение.
-        /// При этом исключение проглатывается, значение <paramref name="dependentProperty"/> устанавливается равным <paramref name="defaultValue"/>.
-        /// </param>
-        /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
-        /// <param name="paths">
-        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
-        /// </param>
-        /// <returns>
-        /// <see cref="DependenciesTracker{T}"/> для fluent-синтаксиса
-        /// </returns>
-        public DependenciesTracker<T> AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
-            [NotNull] Func<T, TProp> evaluator, TProp defaultValue, [NotNull] ObjectPath.Path path, [NotNull] params ObjectPath.Path[] paths)
-        {
-            if (evaluator == null)
-                throw new ArgumentNullException("evaluator");
-
-            AddDependency<TProp>(dependentProperty, new DependentPropertyEvaluator(obj => (object)evaluator(obj), defaultValue),
-                          paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)));
-            return this;
-        }
-        #endregion
-
-        #region Private Methods
-        private void AddDependency<TProp>([NotNull] DependencyPropertyKey dependentProperty,
-            [NotNull] DependentPropertyEvaluator evaluator, [NotNull] ObjectPath.Path path)
-        {
-            if (dependentProperty == null)
-                throw new ArgumentNullException("dependentProperty");
-            if (path == null)
-                throw new ArgumentNullException("path");
-
             if (typeof(TProp) != dependentProperty.DependencyProperty.PropertyType)
             {
                 throw new ArgumentException(string.Format("Type of evaluator ('{0}') is not the same as the type of dependent property ('{1}').",
                                                           typeof(TProp), dependentProperty.DependencyProperty.PropertyType), "evaluator");
             }
 
-            if (propertiesDependenciesMapping.ContainsProperty(dependentProperty))
-                throw new ArgumentException(string.Format("Dependencies of property '{0}' already added.", dependentProperty), "dependentProperty");
+            tree.VerifyCanAddDependency<TObj>(dependentProperty);
 
-            if (registeredObjects.Count > 0)
-                throw new InvalidOperationException("Cannot add dependency while at least one object already registered.");
-
-            propertiesDependenciesMapping.Add(dependentProperty, path);
-            evaluators.Add(dependentProperty, evaluator);
+            tree.GetNodeFor<TObj>().PropsDepsMapping
+                .Add(dependentProperty, paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)),
+                     new DependentPropertyEvaluator(obj => evaluator((TObj)obj)));
         }
 
-        private int UnRegisterAllRegistrations([NotNull] T dependencyObject)
+        private void Register<TObj>([NotNull] TObj dependencyObject) where TObj : T
         {
             Debug.Assert(dependencyObject != null);
+            Debug.Assert(!completelyRegisteredObjects.Contains(dependencyObject));
 
-            var registrationCount = registeredObjects.CountOf(dependencyObject);
-            if (registrationCount == 0)
-                return 0;
+            var node = tree.GetNodeFor<TObj>();
+            Debug.Assert(node != null);
+            Debug.Assert(!node.RegisteredObjects.Contains(dependencyObject));
 
-            registeredObjects.Remove(dependencyObject);
+            tree.VerifyCanRegisterObjectFor<TObj>();
 
-            foreach (var path in propertiesDependenciesMapping.Paths)
-                path.StopTrackingChanges(dependencyObject);
+            node.RegisteredObjects.Add(dependencyObject);
 
-            if (registeredObjects.Count == 0)
+            if (node.RegisteredObjects.Count == 1)
             {
-                foreach (var path in propertiesDependenciesMapping.Paths)
-                    path.PathDataChanged -= PathDataChanged;
-            }
-
-            return registrationCount;
-        }
-
-        private void Register([NotNull] T dependencyObject, int registrationsCount)
-        {
-            Debug.Assert(dependencyObject != null);
-            Debug.Assert(registrationsCount > 0);
-
-            if (registeredObjects.Count == 0)
-            {
-                foreach (var path in propertiesDependenciesMapping.Paths)
+                foreach (var path in node.PropsDepsMapping.Paths)
+                {
                     path.PathDataChanged += PathDataChanged;
+                }
             }
 
-            registeredObjects.Add(dependencyObject, registrationsCount);
+            if (tree.IsObjectRegisteredOnAllLevelsOfHierarhy(dependencyObject))
+            {
+                completelyRegisteredObjects.Add(dependencyObject);
+                if (!pausedObjects.Contains(dependencyObject))
+                    StartTrackingOf(dependencyObject);
+            }
+        }
 
-            foreach (var path in propertiesDependenciesMapping.Paths)
+        private void UnRegister<TObj>([NotNull] TObj dependencyObject) where TObj : T
+        {
+            Debug.Assert(dependencyObject != null);
+
+            var node = tree.GetNodeFor<TObj>();
+            Debug.Assert(node != null);
+            Debug.Assert(node.RegisteredObjects.Contains(dependencyObject));
+
+            node.RegisteredObjects.Remove(dependencyObject);
+
+            if (node.RegisteredObjects.Count == 0)
+            {
+                foreach (var path in node.PropsDepsMapping.Paths)
+                {
+                    path.PathDataChanged -= PathDataChanged;
+                }
+            }
+
+            if (completelyRegisteredObjects.Remove(dependencyObject) && !pausedObjects.Contains(dependencyObject))
+                StopTrackingOf(dependencyObject);
+
+            Debug.Assert(!completelyRegisteredObjects.Contains(dependencyObject));
+        }
+
+        private void PauseTrackingOf<TObj>([NotNull] TObj dependencyObject) where TObj : T
+        {
+            Debug.Assert(dependencyObject != null);
+
+            if (pausedObjects.AddOne(dependencyObject) == 1 && completelyRegisteredObjects.Contains(dependencyObject))
+                StopTrackingOf(dependencyObject);
+        }
+
+        private void ResumeTrackingOf<TObj>([NotNull] TObj dependencyObject) where TObj : T
+        {
+            Debug.Assert(dependencyObject != null);
+            Debug.Assert(pausedObjects.CountOf(dependencyObject) > 0);
+
+            if (pausedObjects.RemoveOne(dependencyObject) == 0 && completelyRegisteredObjects.Contains(dependencyObject))
+                StartTrackingOf(dependencyObject);
+        }
+
+        private void StartTrackingOf([NotNull] T dependencyObject)
+        {
+            Debug.Assert(dependencyObject != null);
+            Debug.Assert(completelyRegisteredObjects.Contains(dependencyObject));
+            Debug.Assert(!pausedObjects.Contains(dependencyObject));
+
+
+            var node = tree.GetNearestNodeForObject(dependencyObject);
+
+            foreach (var path in node.WithAncestors.SelectMany(n => n.PropsDepsMapping.Paths))
+            {
                 path.StartTrackingChanges(dependencyObject);
+            }
 
-            CalculateAndSetDependentPropertiesValuesFor(dependencyObject);
+            RecalculateDependentPropertiesValues(dependencyObject, node, n => n.PropsDepsMapping.DependentProperties);
+        }
+
+        private void StopTrackingOf([NotNull] T dependencyObject)
+        {
+            Debug.Assert(dependencyObject != null);
+            Debug.Assert(pausedObjects.Contains(dependencyObject) || !completelyRegisteredObjects.Contains(dependencyObject));
+
+            var node = tree.GetNearestNodeForObject(dependencyObject);
+
+            foreach (var path in node.WithAncestors.SelectMany(n => n.PropsDepsMapping.Paths))
+            {
+                path.StopTrackingChanges(dependencyObject);
+            }
         }
 
         private void PathDataChanged(ObjectPath.Path path, DependencyObject dependencyObject)
         {
             var obj = (T)dependencyObject;
-            RecalculateDependentPropertiesValues(propertiesDependenciesMapping[path], obj);
+            RecalculateDependentPropertiesValues(obj, tree.GetNearestNodeForObject(obj),
+                n => n.PropsDepsMapping.ContainsPath(path) ? n.PropsDepsMapping[path] : Enumerable.Empty<DependencyPropertyKey>());
         }
 
-        private void CalculateAndSetDependentPropertiesValuesFor(T dependencyObject)
+        private static void RecalculateDependentPropertiesValues([NotNull] T dependencyObject, [NotNull] InheritanceTree.TypeNode node,
+            [NotNull] Func<InheritanceTree.TypeNode, IEnumerable<DependencyPropertyKey>> dependentPropertiesAccessor)
         {
-            RecalculateDependentPropertiesValues(propertiesDependenciesMapping.DependentProperties, dependencyObject);
+            Debug.Assert(dependencyObject != null);
+            Debug.Assert(node != null);
+            Debug.Assert(dependentPropertiesAccessor != null);
+
+            RecalculateDependentPropertiesValues(dependencyObject, node,
+                new HashSet<DependencyPropertyKey>(node.WithAncestors.SelectMany(dependentPropertiesAccessor)));
         }
 
-        private void RecalculateDependentPropertiesValues(IEnumerable<DependencyPropertyKey> dependentProperties,
-            T dependencyObject)
+        private static void RecalculateDependentPropertiesValues([NotNull] T dependencyObject, [NotNull] InheritanceTree.TypeNode node,
+            [NotNull] HashSet<DependencyPropertyKey> props)
         {
-            foreach (var dependentProperty in dependentProperties)
+            Debug.Assert(dependencyObject != null);
+            Debug.Assert(node != null);
+            Debug.Assert(props != null);
+            Debug.Assert(props.Count > 0);
+
+
+            var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).MemoizeAll();
+
+            foreach (var dependentProperty in propsToProcess)
             {
-                evaluators[dependentProperty].RecalculatePropertyValue(dependentProperty, dependencyObject);
+                var evaluator = node.PropsDepsMapping[dependentProperty];
+                if (evaluator.IsDeclaration)
+                    evaluator.RecalculatePropertyValue(dependentProperty, dependencyObject);
+                else
+                    evaluator.RecalculatePropertyValue(dependentProperty, dependencyObject, node);
+            }
+
+            props.ExceptWith(propsToProcess);
+
+            if (props.Count > 0)
+            {
+                Debug.Assert(!node.IsRoot);
+                RecalculateDependentPropertiesValues(dependencyObject, node.Parent, props);
             }
         }
         #endregion

@@ -43,6 +43,115 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         }
 
         [TestMethod]
+        public void WithoutTrackingOfTest1()
+        {
+            var model = new TestModel();
+
+            model.Tracker.Register(model);
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+            Assert.AreEqual(0, model.End);
+
+            using (model.Tracker.WithoutTrackingOf(model))
+            {
+                Assert.IsTrue(model.Tracker.IsRegistered(model));
+                Assert.IsFalse(model.Tracker.IsTracking(model));
+                model.Begin = 1;
+                model.Duration = 5;
+                Assert.AreEqual(0, model.End);
+            }
+
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+            Assert.AreEqual(6, model.End);
+
+            model.Tracker.UnRegister(model);
+        }
+
+        [TestMethod]
+        public void WithoutTrackingOfTest2()
+        {
+            var model = new TestModel();
+
+            model.Tracker.Register(model);
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+            Assert.AreEqual(0, model.End);
+
+            using (model.Tracker.WithoutTrackingOf(model))
+            {
+                Assert.IsTrue(model.Tracker.IsRegistered(model));
+                Assert.IsFalse(model.Tracker.IsTracking(model));
+                model.Begin = 1;
+                model.Duration = 5;
+                Assert.AreEqual(0, model.End);
+
+                using (model.Tracker.WithoutTrackingOf(model))
+                {
+                    Assert.IsTrue(model.Tracker.IsRegistered(model));
+                    Assert.IsFalse(model.Tracker.IsTracking(model));
+                    Assert.AreEqual(0, model.End); 
+                }
+
+                Assert.IsTrue(model.Tracker.IsRegistered(model));
+                Assert.IsFalse(model.Tracker.IsTracking(model));
+                Assert.AreEqual(0, model.End);
+            }
+
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+            Assert.AreEqual(6, model.End);
+
+            model.Tracker.UnRegister(model);
+        }
+
+        [TestMethod]
+        public void WithoutTrackingOfTest3()
+        {
+            var model = new TestModel();
+
+            model.Tracker.Register(model);
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+            Assert.AreEqual(0, model.End);
+
+            using (model.Tracker.WithoutTrackingOf(model))
+            {
+                Assert.IsTrue(model.Tracker.IsRegistered(model));
+                Assert.IsFalse(model.Tracker.IsTracking(model));
+
+                Assert.IsTrue(model.Tracker.IsRegistered(model));
+                Assert.IsFalse(model.Tracker.IsTracking(model));
+
+                model.Begin = 1;
+                model.Duration = 5;
+                Assert.AreEqual(0, model.End);
+            }
+
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+            Assert.AreEqual(6, model.End);
+
+            model.Tracker.UnRegister(model);
+        }
+
+        [TestMethod]
+        public void IsRegisteredAndIsTrackingTest()
+        {
+            var model = new TestModel();
+            Assert.IsFalse(model.Tracker.IsRegistered(model));
+            Assert.IsFalse(model.Tracker.IsTracking(model));
+
+            model.Tracker.Register(model);
+            Assert.IsTrue(model.Tracker.IsRegistered(model));
+            Assert.IsTrue(model.Tracker.IsTracking(model));
+
+            model.Tracker.UnRegister(model);
+            Assert.IsFalse(model.Tracker.IsRegistered(model));
+            Assert.IsFalse(model.Tracker.IsTracking(model));
+        }
+
+        [TestMethod]
         public void TwoModelsTest()
         {
             var model1 = new TestModelWithStaticTracker { Begin = 1, Duration = 2 };
@@ -241,40 +350,40 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.AreEqual(4, model.Sum);
         }
 
-        [TestMethod]
-        public void DefaultDependentPropertyValueTest()
-        {
-            EvaluatorFaultBehaviourModel.RaiseException = false;
-            var obj = new EvaluatorFaultBehaviourModel();
-
-            EvaluatorFaultBehaviourModel.Value = 4;
-            obj.Prop2Source++;
-            Assert.AreEqual(4, obj.Prop2);
-
-            EvaluatorFaultBehaviourModel.Value = 5;
-            EvaluatorFaultBehaviourModel.RaiseException = true;
-            obj.Prop2Source++;
-            Assert.AreEqual(17, obj.Prop2);
-        }
-
-        [TestMethod]
-        public void HideEvaluationExceptionTest()
-        {
-            EvaluatorFaultBehaviourModel.RaiseException = false;
-            var obj = new EvaluatorFaultBehaviourModel();
-
-            EvaluatorFaultBehaviourModel.Value = 4;
-            obj.Prop1Source++;
-            Assert.AreEqual(4, obj.Prop1);
-
-            EvaluatorFaultBehaviourModel.Value = 5;
-            EvaluatorFaultBehaviourModel.RaiseException = true;
-            obj.Prop1Source++;
-            Assert.AreEqual(4, obj.Prop1);
-
-            EvaluatorFaultBehaviourModel.RaiseException = false;
-            obj.Prop1Source++;
-            Assert.AreEqual(5, obj.Prop1);
-        }
+//        [TestMethod]
+//        public void DefaultDependentPropertyValueTest()
+//        {
+//            EvaluatorFaultBehaviourModel.RaiseException = false;
+//            var obj = new EvaluatorFaultBehaviourModel();
+//
+//            EvaluatorFaultBehaviourModel.Value = 4;
+//            obj.Prop2Source++;
+//            Assert.AreEqual(4, obj.Prop2);
+//
+//            EvaluatorFaultBehaviourModel.Value = 5;
+//            EvaluatorFaultBehaviourModel.RaiseException = true;
+//            obj.Prop2Source++;
+//            Assert.AreEqual(17, obj.Prop2);
+//        }
+//
+//        [TestMethod]
+//        public void HideEvaluationExceptionTest()
+//        {
+//            EvaluatorFaultBehaviourModel.RaiseException = false;
+//            var obj = new EvaluatorFaultBehaviourModel();
+//
+//            EvaluatorFaultBehaviourModel.Value = 4;
+//            obj.Prop1Source++;
+//            Assert.AreEqual(4, obj.Prop1);
+//
+//            EvaluatorFaultBehaviourModel.Value = 5;
+//            EvaluatorFaultBehaviourModel.RaiseException = true;
+//            obj.Prop1Source++;
+//            Assert.AreEqual(4, obj.Prop1);
+//
+//            EvaluatorFaultBehaviourModel.RaiseException = false;
+//            obj.Prop1Source++;
+//            Assert.AreEqual(5, obj.Prop1);
+//        }
     }
 }
