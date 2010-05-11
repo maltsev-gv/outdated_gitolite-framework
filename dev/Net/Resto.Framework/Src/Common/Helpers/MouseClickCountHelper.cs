@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Windows;
 using System.Windows.Input;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Src.Common.Helpers
 {
@@ -12,25 +13,22 @@ namespace Resto.Framework.Src.Common.Helpers
         private static Point lastDownPt;
         private static int clickCount;
 
-        public static int CalculateClickCount
+        public static int CalculateClickCount()
         {
-            get
+            var newPosition = UiDispatcher.Execute(() => Mouse.PrimaryDevice.GetPosition(null));
+            var timeStamp = Environment.TickCount;
+            var isTimeLessThenSystemClick = timeStamp - lastClickTime < GetDoubleClickTime();
+            if (isTimeLessThenSystemClick && IsSameSpot(newPosition))
             {
-                var newPosition = Mouse.PrimaryDevice.GetPosition(null);
-                var timeStamp = Environment.TickCount;
-                var isTimeLessThenSystemClick = timeStamp - lastClickTime < GetDoubleClickTime();
-                if (isTimeLessThenSystemClick && IsSameSpot(newPosition))
-                {
-                    clickCount++;
-                }
-                else
-                {
-                    lastDownPt = newPosition;
-                    lastClickTime = timeStamp;
-                    clickCount = 1;
-                }
-                return clickCount;
+                clickCount++;
             }
+            else
+            {
+                lastDownPt = newPosition;
+                lastClickTime = timeStamp;
+                clickCount = 1;
+            }
+            return clickCount;
         }
 
         private static bool IsSameSpot(Point newPosition)
