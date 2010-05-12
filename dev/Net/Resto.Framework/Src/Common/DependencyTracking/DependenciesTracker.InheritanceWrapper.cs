@@ -21,7 +21,7 @@ namespace Resto.Framework.Common.DependencyTracking
         void UnRegister([NotNull] TDerived dependencyObject);
 
         /// <summary>
-        /// Проверяет, зарегистрирован ли объек <paramref name="dependencyObject"/>т на уровне класса <typeparamref name="TDerived"/>
+        /// Проверяет, зарегистрирован ли объект <paramref name="dependencyObject"/> на уровне класса <typeparamref name="TDerived"/>
         /// </summary>
         bool IsRegistered([NotNull] TDerived dependencyObject);
 

@@ -115,7 +115,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 }
 
                 /// <summary>
-                /// Обёртка над трекером для типа, представялемого узлом. Только для некорневых узлов.
+                /// Обёртка над трекером для типа, представлемого узлом. Только для некорневых узлов.
                 /// </summary>
                 internal IDependenciesTrackerInheritanceWrapper<TDerived> GetWrapper<TDerived>() where TDerived : T
                 {
@@ -175,7 +175,8 @@ namespace Resto.Framework.Common.DependencyTracking
                     Debug.Assert(children.All(n => !childType.IsSameClassOrSubclassOf(n.type)));
 
                     var descendants = children.Where(n => n.type.IsSubclassOf(childType)).ToList();
-                    children.RemoveWhere(n => n.type.IsSubclassOf(childType));
+                    foreach (var descendant in descendants)
+                        children.Remove(descendant);
 
                     var child = new TypeNode(childType, this, childTypeWrapper);
                     children.Add(child);
@@ -193,6 +194,14 @@ namespace Resto.Framework.Common.DependencyTracking
 
             #region Fields
             private readonly TypeNode root = new TypeNode(typeof(T));
+            private readonly Cache<Type, TypeNode> nearestNodeCache;
+            #endregion
+
+            #region Ctor
+            public InheritanceTree()
+            {
+                nearestNodeCache = new Cache<Type, TypeNode>(type => GetNearestNodeForType(type, root));
+            }
             #endregion
 
             #region Props
@@ -214,7 +223,7 @@ namespace Resto.Framework.Common.DependencyTracking
             {
                 Debug.Assert(typeof(TDerived) != typeof(T));
 
-                return GetInheritorNodeFor<TDerived>(root.Children);
+                return root.Descendants.SingleOrDefault(n => n.Type == typeof(TDerived));
             }
 
             /// <summary>
@@ -226,13 +235,13 @@ namespace Resto.Framework.Common.DependencyTracking
             }
 
             /// <summary>
-            /// Возвращает узел для класса, ближайщего к классу объекта <paramref name="obj"/>
+            /// Возвращает узел для класса, ближайшего к классу объекта <paramref name="obj"/>
             /// </summary>
             internal TypeNode GetNearestNodeForObject([NotNull] T obj)
             {
                 Debug.Assert(obj != null);
 
-                return GetNearestNodeForObject(obj, root);
+                return nearestNodeCache[obj.GetType()];
             }
 
             /// <summary>
@@ -245,6 +254,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 Debug.Assert(typeof(TDerived) != typeof(T));
                 Debug.Assert(GetInheritorNodeFor<TDerived>() == null);
 
+                nearestNodeCache.Invalidate();
                 return AddNode(wrapper, root);
             }
 
@@ -277,8 +287,8 @@ namespace Resto.Framework.Common.DependencyTracking
                     node.WithAncestors
                         .FirstOrDefault(n => n.PropsDepsMapping.ContainsProperty(dependentProperty))
                     ?? node.Descendants
-                        .Where(n => n.PropsDepsMapping.ContainsProperty(dependentProperty))
-                        .FirstOrDefault(n => n.PropsDepsMapping[dependentProperty].IsDeclaration);
+                           .Where(n => n.PropsDepsMapping.ContainsProperty(dependentProperty))
+                           .FirstOrDefault(n => n.PropsDepsMapping[dependentProperty].IsDeclaration);
 
                 if (conflictNode != null)
                 {
@@ -289,7 +299,7 @@ namespace Resto.Framework.Common.DependencyTracking
                                                   : "Dependency for property {0} of class {1} has been overriden via wrapper for class {2}. Not allowed add dependency for property with dependency overriden on same or previous levels of hierarchy.";
 
                     throw new InvalidOperationException(string.Format(errorTemplate,
-                        dependentProperty.DependencyProperty.Name, dependentProperty.DependencyProperty.OwnerType, conflictNode.Type));
+                                                                      dependentProperty.DependencyProperty.Name, dependentProperty.DependencyProperty.OwnerType, conflictNode.Type));
                 }
 
                 VerifyRegisteredObjectsNotExists(node);
@@ -320,14 +330,14 @@ namespace Resto.Framework.Common.DependencyTracking
                                             : "Dependency for property {0} of class {1} has been already overriden via wrapper for class {2}. Not allowed override dependency for one property on the same level of hierarchy twice.";
 
                     throw new InvalidOperationException(string.Format(errorTemplate,
-                        dependentProperty.DependencyProperty.Name, dependentProperty.DependencyProperty.OwnerType, conflictNode.Type));
+                                                                      dependentProperty.DependencyProperty.Name, dependentProperty.DependencyProperty.OwnerType, conflictNode.Type));
                 }
 
                 VerifyRegisteredObjectsNotExists(node);
             }
 
             /// <summary>
-            /// Поверяет, существуют ли зарегистрированные объекты на уровне, представляемом узлом <paramref name="node"/> и ниже.
+            /// Поверяет, что на уровне, представляемом узлом <paramref name="node"/> и ниже, не существует зарегистрированных объектов.
             /// Если существуют — генерируется исключение.
             /// </summary>
             private static void VerifyRegisteredObjectsNotExists([NotNull] TypeNode node)
@@ -341,7 +351,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 if (conflictNode != null)
                 {
                     throw new InvalidOperationException(string.Format("At the level of class {0} {1} registered object(s) exist(s). Not allowed add or override dependency with existing registered objects on the same or next levels of hierarchy.",
-                        conflictNode.Type, conflictNode.RegisteredObjects.Count));
+                                                                      conflictNode.Type, conflictNode.RegisteredObjects.Count));
                 }
             }
 
@@ -360,10 +370,10 @@ namespace Resto.Framework.Common.DependencyTracking
                     .Select(obj => obj.GetType())
                     .Distinct();
 
-                if (!typesOfRegisteredObjects.Any(type => type.IsSameClassOrSubclassOf(typeof(TDerived))))
+                var registeredInstanceType = typesOfRegisteredObjects.FirstOrDefault(type => type.IsSameClassOrSubclassOf(typeof(TDerived)));
+                if (registeredInstanceType == null)
                     return;
                 
-                var registeredInstanceType = typesOfRegisteredObjects.First(type => type.IsSameClassOrSubclassOf(typeof(TDerived)));
                 var error = 
                     string.Format(
                         "Instance of class '{0}' has been registered. Instances of class '{1}' or its inheritors must be registered after requesting wrapper for class '{1}'.",
@@ -416,18 +426,6 @@ namespace Resto.Framework.Common.DependencyTracking
             #endregion
 
             #region Helpers
-            private static TypeNode GetInheritorNodeFor<TDerived>([NotNull] IEnumerable<TypeNode> nodes) where TDerived : T
-            {
-                Debug.Assert(nodes != null);
-
-                if (!nodes.Any())
-                    return null;
-
-                return
-                    nodes.FirstOrDefault(node => node.Type == typeof(TDerived)) ??
-                    GetInheritorNodeFor<TDerived>(nodes.SelectMany(node => node.Children));
-            }
-
             private static TypeNode AddNode<TDerived>([NotNull] IDependenciesTrackerInheritanceWrapper<TDerived> wrapper,
                 [NotNull] TypeNode node) where TDerived : T
             {
@@ -438,18 +436,16 @@ namespace Resto.Framework.Common.DependencyTracking
                 return ancestor != null ? AddNode(wrapper, ancestor) : node.AddChild(typeof(TDerived), wrapper);
             }
 
-            private static TypeNode GetNearestNodeForObject([NotNull] T obj, [NotNull] TypeNode node)
+            private static TypeNode GetNearestNodeForType([NotNull] Type type, [NotNull] TypeNode node)
             {
-                Debug.Assert(obj != null);
+                Debug.Assert(type != null);
                 Debug.Assert(node != null);
 
-                var objectType = obj.GetType();
-                
-                if (objectType == node.Type)
+                if (type == node.Type)
                     return node;
 
-                var childNode = node.Children.SingleOrDefault(n => objectType.IsSameClassOrSubclassOf(n.Type));
-                return childNode == null ? node : GetNearestNodeForObject(obj, childNode);
+                var childNode = node.Children.SingleOrDefault(n => type.IsSameClassOrSubclassOf(n.Type));
+                return childNode == null ? node : GetNearestNodeForType(type, childNode);
             }
             #endregion
             #endregion

@@ -41,6 +41,13 @@ namespace Resto.Framework.Common
             }
         }
         #endregion
+
+        #region Methods
+        public void Invalidate()
+        {
+            cache.Clear();
+        }
+        #endregion
     }
 
     public class ThreadSafeCache<TKey, TValue>
@@ -85,6 +92,15 @@ namespace Resto.Framework.Common
 
                 return val;
             }
+        }
+        #endregion
+
+        #region Methods
+        public void Invalidate()
+        {
+            cacheLock.EnterWriteLock();
+            cache.Clear();
+            cacheLock.ExitWriteLock();
         }
         #endregion
     }

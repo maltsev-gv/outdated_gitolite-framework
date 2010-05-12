@@ -158,7 +158,8 @@ namespace Resto.Framework.Common.DependencyTracking
             Debug.Assert(node != null);
             Debug.Assert(!node.RegisteredObjects.Contains(dependencyObject));
 
-            tree.VerifyCanRegisterObjectFor<TObj>();
+            if (node.RegisteredObjects.Count == 0)
+                tree.VerifyCanRegisterObjectFor<TObj>();
 
             node.RegisteredObjects.Add(dependencyObject);
 
@@ -273,8 +274,10 @@ namespace Resto.Framework.Common.DependencyTracking
             Debug.Assert(dependencyObject != null);
             Debug.Assert(node != null);
             Debug.Assert(props != null);
-            Debug.Assert(props.Count > 0);
 
+
+            if (props.Count == 0)
+                return;
 
             var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).MemoizeAll();
 
