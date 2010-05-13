@@ -185,6 +185,16 @@ namespace Resto.Framework.UI.Common
         public string[] HeaderDetails { get; set; }
 
         /// <summary>
+        /// Дополнительный заголовок для экспорта табеля учета рабочего времени для системы "Босс-Кадровик".
+        /// Может быть null, если этот заголовок не нужен.
+        /// </summary>
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public ExcelTimesheetHeader HeaderDetailsAdditional { get; set; }
+
+        /// <summary>
         /// Дополнительные гриды с данными.
         /// </summary>
         [Browsable(false)]
@@ -303,6 +313,7 @@ namespace Resto.Framework.UI.Common
                 exportFilePath,
                 header,
                 captionDetails,
+                HeaderDetailsAdditional,
                 exportModes,
                 showExcel,
                 MainFormInstance.MainForm,
@@ -327,6 +338,7 @@ namespace Resto.Framework.UI.Common
                     GetVisibleData(addView),
                     addViewFilePath,
                     "",
+                    null,
                     null,
                     ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale,
                     false,
@@ -435,6 +447,7 @@ namespace Resto.Framework.UI.Common
                             HeaderDetails = new[] { string.Empty };
                         ExcelHelper.InsertCaption(excelObj, sheet, Header, new List<string>(HeaderDetails));
                     }
+                    
                     OfficeHelper.SetObjectVisible(excelObj, true);
                 }
                 finally
@@ -520,4 +533,7 @@ namespace Resto.Framework.UI.Common
             get { return Button; }
         }
     }
+
+
+
 }

@@ -157,6 +157,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         public IList<IList<string>> ReportsCaptionDetails { get; private set; }
 
+        /// <summary>
+        /// Дополнительный заголовок для экспорта табеля учета рабочего времени для системы "Босс-Кадровик".
+        /// Может быть null, если этот заголовок не нужен. 
+        /// </summary>
+        public ExcelTimesheetHeader ReportsCaptionAdditionalDetails { get; private set; }
+
         public IList<string> ExportedFilesName { get; set; }
 
         /// <summary>
@@ -166,6 +172,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="gridData">Данные исходного GridView</param>
         /// <param name="reportsCaptions">Заголовки страниц отчета</param>
         /// <param name="reportsCaptionDetails">Шапки страниц отчета</param>
+        /// <param name="reportsCaptionAdditionalDetails">
+        /// Дополнительный заголовок для экспорта табеля учета рабочего времени для системы "Босс-Кадровик".
+        /// </param>
         /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
         /// <param name="onProgress">Делегат обрботки прогресса</param>
         /// <param name="exportFileName">Имя файла экспорта</param>
@@ -185,6 +194,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ICollection<IList> gridData,
             IList<string> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
+            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             LongOperationCompleteDelegate completeDelegate, 
             OnProgressDelegate onProgress,
             string exportFileName, 
@@ -203,6 +213,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IsBandedGridView = isBandedGridView;
             ReportsCaptions = reportsCaptions;
             ReportsCaptionDetails = reportsCaptionDetails;
+            ReportsCaptionAdditionalDetails =  reportsCaptionAdditionalDetails;
             GridData = gridData;
             CompleteDelegate = completeDelegate;
             ExportFileName = exportFileName;

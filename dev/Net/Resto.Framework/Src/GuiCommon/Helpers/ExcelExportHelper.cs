@@ -120,7 +120,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
-
         private static void GetFileIndex(ICollection<string> generatedFilesNames, string fileName, ref int? fileIndex)
         {
             string tmpName = fileIndex == null ? fileName : fileName + "_" + (int) fileIndex;
@@ -358,6 +357,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // показываем результаты
                 ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, mainView, ExportParams);
 
+                if (ExportParams.ReportsCaptionAdditionalDetails != null)
+                {
+                    ExcelFilesPostprocessor.ApplyCellNamesForBossKadrovikTimeSheets(
+                        generatedFilesNames[0], ExportParams.ReportsCaptionAdditionalDetails.EmployeeAmount);
+                    ExcelFilesPostprocessor.AddMacrosToWorkbook(generatedFilesNames[0]);
+                }
+
                 gridExportDummy.DataSource = null;
                 if (ExportParams.CustomSortDelegate != null)
                     mainView.CustomColumnSort -= ExportParams.CustomSortDelegate;
@@ -471,6 +477,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="filename">Имя файла экспорта</param>
         /// <param name="reportCaption">Заголовок отчета</param>
         /// <param name="reportCaptionDetails">Шапка отчета</param>
+        /// <param name="reportsCaptionAdditionalDetails"></param>
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="parentWnd">Родительское окно</param>
@@ -481,6 +488,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             String reportCaption,
             IList<string> reportCaptionDetails,
+            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             ExportModes modes,
             bool showExcel,
             IWin32Window parentWnd,
@@ -490,7 +498,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             lock (syncObj)
             {
                 return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
-                                             new[] {reportCaptionDetails}, showProgressForm, modes, showExcel, null,
+                                             new[] { reportCaptionDetails }, reportsCaptionAdditionalDetails, 
+                                             showProgressForm, modes, showExcel, null,
                                              parentWnd);
             }
         }
@@ -501,6 +510,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             IList<string> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
+            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             ExportModes modes,
             bool showExcel,
             IWin32Window parentWnd
@@ -509,7 +519,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             lock (syncObj)
             {
                 return InternalExportToExcel(view, dataSources, filename, reportsCaptions,
-                                             reportsCaptionDetails, true, modes, showExcel, null, parentWnd);
+                                             reportsCaptionDetails, reportsCaptionAdditionalDetails, 
+                                             true, modes, showExcel, null, parentWnd);
             }
         }
 
@@ -530,6 +541,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             String reportCaption,
             IList<String> reportCaptionDetails,
+            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             ExportModes modes,
             bool showExcel,
             LongOperationCompleteDelegate onComplete
@@ -538,7 +550,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             lock (syncObj)
             {
                 return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
-                                             new[] {reportCaptionDetails}, false,
+                                             new[] { reportCaptionDetails }, reportsCaptionAdditionalDetails, false,
                                              modes, showExcel, onComplete, null);
             }
         }
@@ -576,6 +588,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             IList<String> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
+            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             bool showProgressForm,
             ExportModes modes,
             bool showExcel,
@@ -624,6 +637,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     filename,
                     reportsCaptions,
                     reportsCaptionDetails,
+                    reportsCaptionAdditionalDetails,
                     showProgressForm,
                     selectedOnly ? modes : modes & ~ExportModes.SelectedOnly,
                     selectedRowInd, showExcel, onComplete,
@@ -646,6 +660,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             IList<String> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
+            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             bool showProgressForm,
             ExportModes modes,
             int selectedRowInd, 
@@ -688,6 +703,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     viewData,
                     reportsCaptions,
                     reportsCaptionDetails,
+                    reportsCaptionAdditionalDetails,
                     instance.InnerExportComplete,
                     onProgress,
                     filename,
@@ -818,5 +834,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         #endregion
 
     }
+
+
     #endregion
 }

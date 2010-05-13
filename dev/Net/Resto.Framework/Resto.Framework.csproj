@@ -856,6 +856,7 @@
     <Compile Include="Src\GuiCommon\Controls\UserCredentialsDialog.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExcelTimesheetHeader.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />

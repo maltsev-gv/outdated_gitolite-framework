@@ -1,4 +1,4 @@
-п»їusing System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -8,22 +8,39 @@ using System.Globalization;
 using System.Text;
 
 using Resto.Framework.Common;
+using Resto.Framework.UI.Common.ExcelExport;
 
 namespace Resto.Framework.UI.Common
 {
     /// <summary>
-    /// РљР»Р°СЃСЃ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ MS Excel
+    /// Класс для работы с MS Excel
     /// </summary>
     public class ExcelHelper : OfficeHelper
     {
         private static bool excelInstalled;
         private static bool excelInstalledChecked;
 
+        /// <summary>
+        /// Имя диапазона ячеек, используется при выгрузке табелей рабочего времения в "Босс-Кадровик",
+        /// обозначает конец списка сотрудников.
+        /// </summary>
+        private const string MarkerOfEndValue = "Конец";
+        
+        /// <summary>
+        /// Колонка в Excel-книге, в которую выводится маркер конца списка сотрудников при экпорте в "Босс-Кадровик".
+        /// </summary>
+        private const string MarkerColumn = "A";
+
+        /// <summary>
+        /// Номер строки в Excel-файле, содержащей заголовок табеля рабочего времени при экспорте в "Босс-Кадровик".
+        /// </summary>
+        private const int HeaderRow = 8;
+
         private const int SHEET_NAME_LENGTH = 28;
         public const int MAX_XLS_COLUMNS_COUNT = 256;
 
         /// <summary>
-        /// РРЅСЃС‚Р°Р»Р»РёСЂРѕРІР°РЅ Р»Рё Excel?
+        /// Инсталлирован ли Excel?
         /// </summary>
         /// <returns>true/false</returns>
         public static bool ExcelInstalled()
@@ -42,7 +59,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        // СЏРІРЅРѕРµ РѕР±РѕР·РЅР°С‡РµРЅРёРµ С„РѕСЂРјР°С‚Р° С„Р°Р№Р»Р° (XLS), Р°РєС‚СѓР°Р»СЊРЅРѕ РґСЏ Office 2007
+        // явное обозначение формата файла (XLS), актуально дя Office 2007
         private const int xlWorkbookNormal = -4143;
 
         public ExcelHelper()
@@ -66,19 +83,19 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р—Р°РєСЂС‹С‚РёРµ РѕР±СЉРµРєС‚Р° Excel
+        /// Закрытие объекта Excel
         /// </summary>
         /// <param name="obj"></param>
         public override void CloseOfficeObj(ref object obj)
         {
             if (obj == null)
                 return;
-            // РµСЃР»Рё Excel РµС‰Рµ РЅРµ Р·Р°РєСЂС‹С‚ - РїС‹С‚Р°РµРјСЃСЏ Р·Р°РєСЂС‹С‚СЊ
+            // если Excel еще не закрыт - пытаемся закрыть
             try
             {
-                // РѕС‚РєР»СЋС‡Р°РµРј РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёСЏ 
+                // отключаем предупреждения 
                 SetDisplayAlert(obj, false);
-                // РІС‹Р·С‹РІР°РµРј РјРµС‚РѕРґ Quit
+                // вызываем метод Quit
                 ReflectionHelper.CallMethod(obj, "Quit");
             }
             catch { }
@@ -86,58 +103,58 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РћС‚РєР»СЋС‡РµРЅРёРµ СЂР°Р·Р»РёС‡РЅС‹С… РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёР№
+        /// Отключение различных предупреждений
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Excel</param>
-        /// <param name="displayAlert">РІРєР»СЋС‡РёС‚СЊ/РІС‹РєР»СЋС‡РёС‚СЊ РїСЂРµРґСѓРїСЂРµР¶РµРЅРёСЏ</param>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="displayAlert">включить/выключить предупрежения</param>
         public override void SetDisplayAlert(object appObj, bool displayAlert)
         {
             ReflectionHelper.SetProperty(appObj, "DisplayAlerts", displayAlert);
         }
 
         /// <summary>
-        /// РћС‚РєР»СЋС‡РµРЅРёРµ СЂРµР°РєС†РёРё Excel РЅР° РґРµР№СЃС‚РІРёСЏ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ
+        /// Отключение реакции Excel на действия пользователя
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Excel</param>
-        /// <param name="userControl">РІРєР»СЋС‡РёС‚СЊ/РѕС‚РєР»СЋС‡РёС‚СЊ</param>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="userControl">включить/отключить</param>
         public static void SetUserControl(object appObj, bool userControl)
         {
             ReflectionHelper.SetProperty(appObj, "UserControl", userControl);
         }
 
         /// <summary>
-        /// Р Р°СЃС€РёСЂРµРЅРёРµ РґР»СЏ С„Р°Р№Р»РѕРІ Excel
+        /// Расширение для файлов Excel
         /// </summary>
-        /// <returns>СЂР°СЃС€РёСЂРµРЅРёРµ</returns>
+        /// <returns>расширение</returns>
         public override string GetFileExt()
         {
             return OfficeFileExt.ofExcelDocument;
         }
 
         /// <summary>
-        /// РїРѕР»СѓС‡РµРЅРёРµ РєРѕР»Р»РµРєС†РёРё Workbooks
+        /// получение коллекции Workbooks
         /// </summary>
-        /// <param name="applicationObject">РѕР±СЉРµРєС‚ Excel</param>
-        /// <returns>РєРѕР»Р»РµРєС†РёСЏ Workbooks</returns>
+        /// <param name="applicationObject">объект Excel</param>
+        /// <returns>коллекция Workbooks</returns>
         public static object GetWorkbooks(object applicationObject)
         {
             return ReflectionHelper.GetProperty(applicationObject, "Workbooks");
         }
 
         /// <summary>
-        /// Р—Р°РіСЂСѓР·РёС‚СЊ РґРѕРєСѓРјРµРЅС‚
+        /// Загрузить документ
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Excel</param>
-        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р° РґРѕРєСѓРјРµРЅС‚Р°</param>
-        /// <param name="openReadOnly">РѕС‚РєСЂС‹С‚СЊ С‚РѕР»СЊРєРѕ РґР»СЏ С‡С‚РµРЅРёСЏ</param>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="fileName">имя файла документа</param>
+        /// <param name="openReadOnly">открыть только для чтения</param>
         public override object LoadFile(object appObj, string fileName, bool openReadOnly)
         {
             object workbooksObj = null;
             try
             {
-                // РїРѕР»СѓС‡Р°РµРј РєРѕР»Р»РµРєС†РёСЋ Workbooks
+                // получаем коллекцию Workbooks
                 workbooksObj = GetWorkbooks(appObj);
-                // РџСЂРѕР±СѓРµРј РѕС‚РєСЂС‹С‚СЊ РєРЅРёРіСѓ
+                // Пробуем открыть книгу
                 return ReflectionHelper.CallMethod(workbooksObj, "Open",
                   fileName, Type.Missing, openReadOnly, Type.Missing, Type.Missing, Type.Missing,
                   Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing,
@@ -154,13 +171,13 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РЎРѕС…СЂР°РЅРёС‚СЊ С„Р°Р№Р»
+        /// Сохранить файл
         /// </summary>
-        /// <param name="workbook">РљРЅРёРіР° Excel</param>
-        /// <param name="fileName">РРјСЏ С„Р°Р№Р»Р°</param>
+        /// <param name="workbook">Книга Excel</param>
+        /// <param name="fileName">Имя файла</param>
         private static void InternalSaveChanges(object workbook, string fileName)
         {
-            // СЃРѕС…СЂР°РЅСЏРµРј РІ С„Р°Р№Р»
+            // сохраняем в файл
             try
             {
                 ReflectionHelper.CallMethod(workbook, "_SaveAs",
@@ -184,21 +201,21 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ РїРµСЂРІСѓСЋ РєРЅРёРіСѓ
+        /// Получить первую книгу
         /// </summary>
-        /// <param name="excelObj">РѕР±СЉРµРєС‚ Application</param>
-        /// <returns>РїРµСЂРІР°СЏ РєРЅРёРіР°</returns>
+        /// <param name="excelObj">объект Application</param>
+        /// <returns>первая книга</returns>
         public static object GetFirstWorkbook(object excelObj)
         {
             return GetWorkbook(excelObj, 1);
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ РєРЅРёРіСѓ
+        /// Получить книгу
         /// </summary>
-        /// <param name="excelObj">РѕР±СЉРµРєС‚ Application</param>
-        /// <param name="workbookInd">РёРЅРґРµРєСЃ РєРЅРёРіРё</param>
-        /// <returns>РєРЅРёРіР°</returns>
+        /// <param name="excelObj">объект Application</param>
+        /// <param name="workbookInd">индекс книги</param>
+        /// <returns>книга</returns>
         public static object GetWorkbook(object excelObj, int workbookInd)
         {
             object workbooks = null;
@@ -214,10 +231,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ РєРѕР»-РІРѕ РѕС‚РєСЂС‹С‚С‹С… РєРЅРёРі
+        /// Получить кол-во открытых книг
         /// </summary>
-        /// <param name="excelObj">РѕР±СЉРµРєС‚ Application</param>
-        /// <returns>РєРѕР»-РІРѕ РѕС‚РєСЂС‹С‚С‹С… РєРЅРёРі</returns>
+        /// <param name="excelObj">объект Application</param>
+        /// <returns>кол-во открытых книг</returns>
         public static int GetWorkbooksCount(object excelObj)
         {
             object workbooks = null;
@@ -233,11 +250,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РЎРѕС…СЂР°РЅРёС‚СЊ РёР·РјРµРЅРµРЅРёСЏ
+        /// Сохранить изменения
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Application</param>
-        /// <param name="docObj">РґРѕРєСѓРјРµРЅС‚</param>
-        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р°</param>
+        /// <param name="appObj">объект Application</param>
+        /// <param name="docObj">документ</param>
+        /// <param name="fileName">имя файла</param>
         public override void SaveChanges(object appObj, object docObj, string fileName)
         {
             object document = docObj;
@@ -256,9 +273,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р—Р°РєСЂС‹С‚СЊ РєРѕР»Р»РµРєС†РёСЋ РєРЅРёРі
+        /// Закрыть коллекцию книг
         /// </summary>
-        /// <param name="excelObj">РѕР±СЉРµРєС‚ Excel</param>
+        /// <param name="excelObj">объект Excel</param>
         public static void CloseWorkBooks(object excelObj)
         {
             object workbooks = null;
@@ -274,17 +291,17 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РЎРѕР·РґР°С‚СЊ РїСѓСЃС‚РѕР№ РґРѕРєСѓРјРµРЅС‚
+        /// Создать пустой документ
         /// </summary>
-        /// <param name="excelObject">РѕР±СЉРµРєС‚ Application</param>
-        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р°</param>
-        /// <returns>РЅРѕРІС‹Р№ РґРѕРєСѓРјРµРЅС‚ (workbook)</returns>
+        /// <param name="excelObject">объект Application</param>
+        /// <param name="fileName">имя файла</param>
+        /// <returns>новый документ (workbook)</returns>
         public override object CreateEmptyDocument(object excelObject, string fileName)
         {
             object workbooks = null;
             try
             {
-                // РґРѕР±Р°РІР»СЏРµРј РїСѓСЃС‚СѓСЋ РєРЅРёРіСѓ
+                // добавляем пустую книгу
                 workbooks = GetWorkbooks(excelObject);
                 object workbook = ReflectionHelper.CallMethod(workbooks, "Add");
                 InternalSaveChanges(workbook, fileName);
@@ -297,21 +314,21 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ С‚РµРєСѓС‰СѓСЋ РІС‹РґРµР»РµРЅРЅСѓСЋ РѕР±Р»Р°СЃС‚СЊ
+        /// Получить текущую выделенную область
         /// </summary>
-        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
-        /// <returns>Р’С‹РґРµР»РµРЅРЅР°СЏ РѕР±Р»Р°СЃС‚СЊ</returns>
+        /// <param name="appObj">Объект приложения</param>
+        /// <returns>Выделенная область</returns>
         private static object GetSelection(object appObj)
         {
             return ReflectionHelper.GetProperty(appObj, "Selection");
         }
 
         /// <summary>
-        /// Р’С‹РґРµР»РёС‚СЊ СЃРѕРґРµСЂР¶РёРјРѕРµ Р»РёСЃС‚Р°
+        /// Выделить содержимое листа
         /// </summary>
-        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
-        /// <param name="sheet">Р›РёСЃС‚</param>
-        /// <returns>Р’С‹РґРµР»РµРЅРЅР°СЏ РѕР±Р»Р°СЃС‚СЊ</returns>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <returns>Выделенная область</returns>
         private static object SelectAll(object appObj, object sheet)
         {
             object cells = null;
@@ -328,11 +345,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџСЂРѕРёР·РІРµСЃС‚Рё Р°РІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ
+        /// Произвести автовыравнивание
         /// </summary>
-        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
-        /// <param name="sheet">Р›РёСЃС‚</param>
-        /// <param name="propName">РќР°Р·РІР°РЅРёРµ СЃРІРѕР№СЃС‚РІР° РѕР±СЉРµРєС‚РЅРѕР№ РјРѕРґРµР»Рё РґР»СЏ РєРѕС‚РѕСЂРѕРіРѕ РЅСѓР¶РЅРѕ РІС‹Р·РІР°С‚СЊ РјРµС‚РѕРґ Р°РІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёСЏ</param>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="propName">Название свойства объектной модели для которого нужно вызвать метод автовыравнивания</param>
         private static void AutofitRangeProp(object appObj, object sheet, string propName)
         {
             object selection = SelectAll(appObj, sheet);
@@ -350,30 +367,30 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р’С‹РїРѕР»РЅРёС‚СЊ Р°РІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ РґР»СЏ СЃС‚РѕР»Р±С†РѕРІ
+        /// Выполнить автовыравнивание для столбцов
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Excel</param>
-        /// <param name="sheet">Р»РёСЃС‚</param>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="sheet">лист</param>
         public static void AutofitColumns(object appObj, object sheet)
         {
             AutofitRangeProp(appObj, sheet, "Columns");
         }
 
         /// <summary>
-        /// Р’С‹РїРѕР»РЅРёС‚СЊ Р°РІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ РґР»СЏ СЃС‚СЂРѕРє
+        /// Выполнить автовыравнивание для строк
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Excel</param>
-        /// <param name="sheet">Р»РёСЃС‚</param>
+        /// <param name="appObj">объект Excel</param>
+        /// <param name="sheet">лист</param>
         public static void AutofitRows(object appObj, object sheet)
         {
             AutofitRangeProp(appObj, sheet, "Rows");
         }
 
         /// <summary>
-        /// Р’С‹Р±СЂР°С‚СЊ РѕРїС‚РёРјР°Р»СЊРЅСѓСЋ РѕСЂРёРµРЅС‚Р°С†РёРё СЃС‚СЂР°РЅРёС†С‹
+        /// Выбрать оптимальную ориентации страницы
         /// </summary>
-        /// <param name="appObj">РїСЂРёР»РѕР¶РµРЅРёРµ Excel</param>
-        /// <param name="sheet">Р»РёСЃС‚</param>
+        /// <param name="appObj">приложение Excel</param>
+        /// <param name="sheet">лист</param>
         public static void PerformAutoScale(object appObj, object sheet)
         {
             object usedRange = null;
@@ -419,9 +436,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р’С‹Р±СЂР°С‚СЊ РѕРїС‚РёРјР°Р»СЊРЅСѓСЋ РѕСЂРёРµРЅС‚Р°С†РёСЋ СЃС‚СЂР°РЅРёС†Сѓ РґР»СЏ РІСЃРµС… Р»РёСЃС‚РѕРІ РІСЃРµРЅС… РѕС‚РєСЂС‹С‚С‹С… РєРЅРёРі
+        /// Выбрать оптимальную ориентацию страницу для всех листов всенх открытых книг
         /// </summary>
-        /// <param name="appObj">РџСЂРёР»РѕР¶РµРЅРёРµ Excel</param>
+        /// <param name="appObj">Приложение Excel</param>
         public static void PerformAutoScale(object appObj)
         {
             object workbooks = null;
@@ -449,14 +466,28 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р’СЃС‚Р°РІРёС‚СЊ РІ РЅР°С‡Р°Р»Рѕ Р»РёСЃС‚Р° СЃС‚СЂРѕРєСѓ С‚РµРєСЃС‚Р°
+        /// Добавляет в книгу маркер(ячейка с именем) конца списка сотрудников при экпорте 
+        /// табелей рабочего времении в "Босс-Кадровик".
         /// </summary>
-        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
-        /// <param name="sheet">Р›РёСЃС‚</param>
-        /// <param name="fontName">РќР°Р·РІР°РЅРёРµ С€СЂРёС„С‚Р°</param>
-        /// <param name="fontSize">Р Р°Р·РјРµСЂ С€СЂРёС„С‚Р°</param>
-        /// <param name="isBold">true - Р¶РёСЂРЅС‹Р№ / false - РѕР±С‹С‡РЅС‹Р№</param>
-        /// <param name="text">РЎРѕРґРµСЂР¶РёРјРѕРµ СЃС‚СЂРѕРєРё</param>
+        /// <param name="workbook">Книга для добавления маркера.</param>
+        /// <param name="employeeAmount">Количество сотрудников в табеле.</param>
+        public static void AddNamesToCells(object workbook, int employeeAmount)
+        {
+            object names = ReflectionHelper.GetProperty(workbook, "Names");
+            int endMarkerRow = HeaderRow + 1 + employeeAmount;
+            string markerOfEndCoordinates = "=$" + MarkerColumn + "$" + endMarkerRow;
+            ReflectionHelper.CallMethod(names, "Add", MarkerOfEndValue, markerOfEndCoordinates, true);
+        }
+
+        /// <summary>
+        /// Вставить в начало листа строку текста
+        /// </summary>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="fontName">Название шрифта</param>
+        /// <param name="fontSize">Размер шрифта</param>
+        /// <param name="isBold">true - жирный / false - обычный</param>
+        /// <param name="text">Содержимое строки</param>
         private static void InsertTopRow(object appObj, object sheet,
             string fontName, int fontSize, bool isBold, string text)
         {
@@ -488,38 +519,73 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р’СЃС‚Р°РІРёС‚СЊ Р·Р°РіРѕР»РѕРІРѕРє РѕС‚С‡РµС‚Р°
+        /// Вставить заголовок отчета
         /// </summary>
-        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
-        /// <param name="sheet">Р›РёСЃС‚</param>
-        /// <param name="caption">Р—Р°РіРѕР»РѕРІРѕРє</param>
-        /// <param name="captionDetails">РЁР°РїРєР°</param>
+        /// <param name="appObj">Объект приложения</param>
+        /// <param name="sheet">Лист</param>
+        /// <param name="caption">Заголовок</param>
+        /// <param name="captionDetails">Шапка</param>
         public static void InsertCaption(object appObj, object sheet,
             string caption, IList<string> captionDetails)
         {
-            // РµСЃР»Рё Р·Р°РґР°РЅС‹ СЃС‚СЂРѕРєРё С€Р°РїРєРё - РІСЃС‚Р°РІР»СЏРµРј РёС…, РЅР°С‡РёРЅР°СЏ СЃ РїРѕСЃР»РµРґРЅРµР№ (С‚Р°Рє СѓРґРѕР±РЅРµР№ РІ СЂРµР°Р»РёР·Р°С†РёРё)
+            // если заданы строки шапки - вставляем их, начиная с последней (так удобней в реализации)
             if ((captionDetails != null) && (captionDetails.Count > 0))
             {
-                // .. РїСѓСЃС‚Р°СЏ СЃС‚СЂРѕРєР°
+                // .. пустая строка
                 InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
-                // .. СЃС‚СЂРѕРєРё С€Р°РїРєРё
+                // .. строки шапки
                 for (int i = captionDetails.Count - 1; i >= 0; i--)
                 {
                     InsertTopRow(appObj, sheet, "Tahoma", 10, false, captionDetails[i]);
                 }
-                // .. РїСѓСЃС‚Р°СЏ СЃС‚СЂРѕРєР°
+                // .. пустая строка
                 InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
             }
-            // РІСЃС‚Р°РІР»СЏРµРј Р·Р°РіРѕР»РѕРІРѕРє
+            // вставляем заголовок
             InsertTopRow(appObj, sheet, "Tahoma", 14, true, caption);
         }
 
         /// <summary>
-        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ РјР°СЃРєСѓ РґР»СЏ СЏС‡РµРµРє РєРѕР»РѕРЅРєРё (СЂР°Р±РѕС‚Р°РµС‚ РЅРµРїРїСЂР°РІРёР»СЊРЅРѕ РµСЃР»Рё РІ Р»РёСЃС‚Рµ РїСЂРёСЃСѓС‚СЃС‚РІСѓСЋС‚ РѕР±СЉРµРґРёРЅРµРЅРЅС‹Рµ СЏС‡РµР№РєРё)
+        /// Добавляет в лист Excel дополнительные поля заголовка табеля.
+        /// Используется при экспорте табелей рабочего времения в "Босс-Кадровик".
         /// </summary>
-        /// <param name="sheet">Р»РёСЃС‚</param>
-        /// <param name="columnIndex">РёРЅРґРµРєСЃ РєРѕР»РѕРЅРєРё</param>
-        /// <param name="mask">РјР°СЃРєР°</param>
+        /// <param name="appObj"></param>
+        /// <param name="sheet">Лист Excel для добавления полей.</param>
+        /// <param name="header">Содержит значения полей заголовка.</param>
+        public static void InsertAdditionalCaption(object appObj, object sheet, ExcelTimesheetHeader header)
+        {
+            if ((appObj == null) || (sheet == null) || (header == null))
+            {
+                return;
+            }
+
+            SetCellValue(appObj, sheet, "C3", header.Department);
+            SetCellValue(appObj, sheet, "C4", header.Year.ToString());
+            SetCellValue(appObj, sheet, "C5", header.Month.ToString());
+            SetCellValue(appObj, sheet, "C6", header.EmployeeAmount.ToString());
+        }
+
+        private static void SetCellValue(object appObj, object sheet, string targetCell, string value)
+        {
+            object cellToEdit = null;
+            try
+            {
+                ActivateRange(sheet, targetCell);
+                cellToEdit = GetSelection(appObj);
+                ReflectionHelper.SetProperty(cellToEdit, "Value", value);
+            }
+            finally
+            {
+                ReleaseComReference(ref cellToEdit);
+            }
+        }
+
+        /// <summary>
+        /// Установить маску для ячеек колонки (работает непправильно если в листе присутствуют объединенные ячейки)
+        /// </summary>
+        /// <param name="sheet">лист</param>
+        /// <param name="columnIndex">индекс колонки</param>
+        /// <param name="mask">маска</param>
         public static void SetColumnMask(object sheet, int columnIndex, string mask)
         {
             object range = null;
@@ -535,10 +601,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ РєРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂРѕРє РЅР° Р»РёСЃС‚Рµ
+        /// Получить количество строк на листе
         /// </summary>
-        /// <param name="sheet">Р»РёСЃС‚</param>
-        /// <returns>РєРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂРѕРє</returns>
+        /// <param name="sheet">лист</param>
+        /// <returns>количество строк</returns>
         public static int GetSheetRowsCount(object sheet)
         {
             object range = null;
@@ -558,9 +624,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РђРєС‚РёРІРёСЂРѕРІР°С‚СЊ РїРµСЂРІСѓСЋ СЏС‡РµР№РєСѓ РЅР° Р»РёСЃС‚Рµ
+        /// Активировать первую ячейку на листе
         /// </summary>
-        /// <param name="sheet">Р»РёСЃС‚</param>
+        /// <param name="sheet">лист</param>
         public static void ActivateFirstCell(object sheet)
         {
             object range = null;
@@ -576,9 +642,28 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РђРєС‚РёРІРёСЂРѕРІР°С‚СЊ СЃРІРѕР±РѕРґРЅСѓСЋ СЏС‡РµР№РєСѓ РЅР° Р»РёСЃС‚Рµ РїРѕРґ Р·Р°РЅСЏС‚С‹РјРё.
+        /// Активирует данный диапазон ячеек на листе.
         /// </summary>
-        /// <param name="sheet">Р»РёСЃС‚</param>
+        /// <param name="sheet">Лист.</param>
+        /// <param name="rangeToActivate">Диапазон ячеек для активации.</param>
+        public static void ActivateRange(object sheet, string rangeToActivate)
+        {
+            object range = null;
+            try
+            {
+                range = ReflectionHelper.GetProperty(sheet, "Range", rangeToActivate);
+                ReflectionHelper.CallMethod(range, "Select");
+            }
+            finally
+            {
+                ReleaseComReference(ref range);
+            }
+        }
+
+        /// <summary>
+        /// Активировать свободную ячейку на листе под занятыми.
+        /// </summary>
+        /// <param name="sheet">лист</param>
         public static void ActivateFirstUnusedCell(object sheet)
         {
             object range = null;
@@ -605,9 +690,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РђРєС‚РёРІРёСЂРѕРІР°С‚СЊ РїРµСЂРІС‹Р№ Р»РёСЃС‚ РїРµСЂРѕРІР№ РєРЅРёРіРё
+        /// Активировать первый лист перовй книги
         /// </summary>
-        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
+        /// <param name="appObj">Объект приложения</param>
         public static void ActivateFirstSheet(object appObj)
         {
             object firstSheet = null;
@@ -627,11 +712,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ Р»РёСЃС‚
+        /// Получить лист
         /// </summary>
-        /// <param name="workbook">РљРЅРёРіР°</param>
-        /// <param name="sheetIndex">РРЅРґРµРєСЃ Р»РёСЃС‚Р°</param>
-        /// <returns>Р›РёСЃС‚</returns>
+        /// <param name="workbook">Книга</param>
+        /// <param name="sheetIndex">Индекс листа</param>
+        /// <returns>Лист</returns>
         public static object GetSheet(object workbook, int sheetIndex)
         {
             object sheets = null;
@@ -647,10 +732,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РџРѕР»СѓС‡РёС‚СЊ РєРѕР»-РІРѕ Р»РёСЃС‚РѕРІ РІ РєРЅРёРіРµ
+        /// Получить кол-во листов в книге
         /// </summary>
-        /// <param name="workbook">РљРЅРёРіР°</param>
-        /// <returns>РљРѕР»-РІРѕ Р»РёСЃС‚РѕРІ</returns>
+        /// <param name="workbook">Книга</param>
+        /// <returns>Кол-во листов</returns>
         public static int GetSheetsCount(object workbook)
         {
             object sheets = null;
@@ -680,9 +765,9 @@ namespace Resto.Framework.UI.Common
         }*/
 
         /// <summary>
-        /// Р—Р°РєСЂС‹С‚СЊ РІСЃРµ Р»РёСЃС‚С‹ РєРЅРёРіРё, Р·Р° РёСЃРєР»СЋС‡РµРЅРёРµРј РїРµСЂРІРѕРіРѕ
+        /// Закрыть все листы книги, за исключением первого
         /// </summary>
-        /// <param name="workbook">РљРЅРёРіР°</param>
+        /// <param name="workbook">Книга</param>
         public static void CloseAllSheetsExcludeFirst(object workbook)
         {
             int sheetsCount = GetSheetsCount(workbook);
@@ -693,19 +778,19 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р—Р°РєСЂС‹С‚СЊ РїРµСЂРІС‹Р№ Р»РёСЃС‚
+        /// Закрыть первый лист
         /// </summary>
-        /// <param name="workbook">РєРЅРёРіР°</param>
+        /// <param name="workbook">книга</param>
         public static void CloseFirstSheet(object workbook)
         {
             CloseSheet(workbook, 1);
         }
 
         /// <summary>
-        /// Р—Р°РєСЂС‹С‚СЊ Р»РёСЃС‚
+        /// Закрыть лист
         /// </summary>
-        /// <param name="workbook">РєРЅРёРіР°</param>
-        /// <param name="sheetIndex">РёРЅРґРµРєСЃ РєРЅРёРіРё</param>
+        /// <param name="workbook">книга</param>
+        /// <param name="sheetIndex">индекс книги</param>
         private static void CloseSheet(object workbook, int sheetIndex)
         {
             object sheet = null;
@@ -736,9 +821,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РІСЃРµ Р»РёСЃС‚С‹ РѕС‚РєСЂС‹С‚С‹С… РєРЅРёРі РІ РїРµСЂРІСѓСЋ РєРЅРёРіСѓ. РћСЃС‚Р°Р»СЊРЅС‹Рµ РєРЅРёРіРё Р·Р°РєСЂС‹С‚СЊ.
+        /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Application</param>
+        /// <param name="appObj">объект Application</param>
         public static void MergeWorkbooks(object appObj)
         {
             object workbooks = null;
@@ -767,30 +852,30 @@ namespace Resto.Framework.UI.Common
 
                     try
                     {
-                        // РїРѕР»СѓС‡Р°РµРј РїРµСЂРІС‹Р№ Р»РёСЃС‚ РІ С‚РµРєСѓС‰РµР№ РєРЅРёРіРµ
+                        // получаем первый лист в текущей книге
                         firstSheetOfCurrentBook = GetSheet(currentWorkbook, 1);
-                        // Р°РєС‚РёРІРёСЂСѓРµРј
+                        // активируем
                         ReflectionHelper.CallMethod(firstSheetOfCurrentBook, "Activate");
                         string sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
                         cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Cells");
-                        // РїРѕР»РЅРѕСЃС‚СЊСЋ РІС‹РґРµР»СЏРµРј РµРіРѕ Рё РєРѕРїРёСЂСѓРµРј РІ Р±СѓС„РµСЂ
+                        // полностью выделяем его и копируем в буфер
                         ReflectionHelper.CallMethod(cells, "Select");
                         selection = GetSelection(appObj);
                         ReflectionHelper.CallMethod(selection, "Copy");
 
-                        // РґРѕР±Р°РІР»СЏРµРј РЅРѕРІС‹Р№ Р»РёСЃС‚ РІ РїРµСЂРІСѓСЋ РєРЅРёРіСѓ Рё РІСЃС‚Р°РІР»СЏРµРј РІ РЅРµРіРѕ СЃРѕРґРµСЂР¶РёРјРѕРµ Р±СѓС„РµСЂР°
+                        // добавляем новый лист в первую книгу и вставляем в него содержимое буфера
                         newSheet = ReflectionHelper.CallMethod(firstWorkbookSheets, "Add");
                         ReflectionHelper.CallMethod(newSheet, "Paste");
-                        // РѕС‡РёС‰Р°РµРј Р±СѓС„РµСЂ РѕР±РјРµРЅР°
+                        // очищаем буфер обмена
                         ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
-                        // РїРµСЂРµРјРµС‰Р°РµРј Р»РёСЃС‚ РІ РєРѕРЅРµС† СЃРїРёСЃРєР° (СЃРѕР·РґР°РµС‚СЃСЏ РѕРЅ РїРµСЂРІС‹Рј)
+                        // перемещаем лист в конец списка (создается он первым)
                         ReflectionHelper.CallMethod(newSheet, "Move", Type.Missing, firstSheet);
-                        // СЃРЅРёРјР°РµРј РІС‹РґРµР»РµРЅРёРµ
+                        // снимаем выделение
                         ActivateFirstCell(newSheet);
-                        // РїС‹С‚Р°РµРјСЃСЏ РїРµСЂРµРёРјРµРЅРѕРІР°С‚СЊ
+                        // пытаемся переименовать
                         if (!SetSheetName(newSheet, sheetName))
                         {
-                            // TODO С‡С‚Рѕ-С‚Рѕ РЅСѓР¶РЅРѕ РґРµР»Р°С‚СЊ РїСЂРё СЃРѕРІРїР°РґРµРЅРёРё РёРјРµРЅ
+                            // TODO что-то нужно делать при совпадении имен
                         }
                     }
                     finally
@@ -800,7 +885,7 @@ namespace Resto.Framework.UI.Common
                         ReleaseComReference(ref cells);
                         ReleaseComReference(ref firstSheetOfCurrentBook);
                     }
-                    // Р·Р°РєСЂС‹РІР°РµРј С‚РµРєСѓС‰СѓСЋ РєРЅРёРіСѓ - РѕРЅР° СѓР¶Рµ СЃРєРѕРїРёСЂРѕРІР°РЅР°
+                    // закрываем текущую книгу - она уже скопирована
                     ReflectionHelper.CallMethod(currentWorkbook, "Close", false);
                     ReleaseComReference(ref currentWorkbook);
                 }
@@ -816,10 +901,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РІСЃРµ Р»РёСЃС‚С‹ РѕС‚РєСЂС‹С‚С‹С… РєРЅРёРі РІ РїРµСЂРІСѓСЋ РєРЅРёРіСѓ. РћСЃС‚Р°Р»СЊРЅС‹Рµ РєРЅРёРіРё Р·Р°РєСЂС‹С‚СЊ.
+        /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
         /// </summary>
-        /// <param name="appObj">РѕР±СЉРµРєС‚ Application</param>
-        /// <param name="sameSheet">РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ С‚РѕС‚ Р¶Рµ Р»РёСЃС‚, С‡С‚Рѕ Рё РІ РїРµСЂРІРѕР№ РєРЅРёРіРµ.</param>
+        /// <param name="appObj">объект Application</param>
+        /// <param name="sameSheet">Использовать тот же лист, что и в первой книге.</param>
         public static void MergeWorkbooks(object appObj, bool sameSheet)
         {
             object workbooks = null;
@@ -848,41 +933,41 @@ namespace Resto.Framework.UI.Common
 
                     try
                     {
-                        // РїРѕР»СѓС‡Р°РµРј РїРµСЂРІС‹Р№ Р»РёСЃС‚ РІ С‚РµРєСѓС‰РµР№ РєРЅРёРіРµ
+                        // получаем первый лист в текущей книге
                         firstSheetOfCurrentBook = GetSheet(currentWorkbook, 1);
-                        // Р°РєС‚РёРІРёСЂСѓРµРј
+                        // активируем
                         ReflectionHelper.CallMethod(firstSheetOfCurrentBook, "Activate");
                         string sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
                         //cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Cells");
                         cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
-                        // РїРѕР»РЅРѕСЃС‚СЊСЋ РІС‹РґРµР»СЏРµРј РµРіРѕ Рё РєРѕРїРёСЂСѓРµРј РІ Р±СѓС„РµСЂ
+                        // полностью выделяем его и копируем в буфер
                         ReflectionHelper.CallMethod(cells, "Select");
                         selection = GetSelection(appObj);
                         ReflectionHelper.CallMethod(selection, "Copy");
 
                         if (sameSheet)
                         {
-                            // РїРµСЂРµРЅРµСЃС‚Рё РєСѓСЂСЃРѕСЂ РІ РјРµСЃС‚Рѕ РґР»СЏ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
+                            // перенести курсор в место для копирования
                             ActivateFirstUnusedCell(firstSheet);
                             ReflectionHelper.CallMethod(firstSheet, "Paste");
-                            // РѕС‡РёС‰Р°РµРј Р±СѓС„РµСЂ РѕР±РјРµРЅР°
+                            // очищаем буфер обмена
                             ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
                         }
                         else
                         {
-                            // РґРѕР±Р°РІР»СЏРµРј РЅРѕРІС‹Р№ Р»РёСЃС‚ РІ РїРµСЂРІСѓСЋ РєРЅРёРіСѓ Рё РІСЃС‚Р°РІР»СЏРµРј РІ РЅРµРіРѕ СЃРѕРґРµСЂР¶РёРјРѕРµ Р±СѓС„РµСЂР°
+                            // добавляем новый лист в первую книгу и вставляем в него содержимое буфера
                             newSheet = ReflectionHelper.CallMethod(firstWorkbookSheets, "Add");
                             ReflectionHelper.CallMethod(newSheet, "Paste");
-                            // РѕС‡РёС‰Р°РµРј Р±СѓС„РµСЂ РѕР±РјРµРЅР°
+                            // очищаем буфер обмена
                             ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
-                            // РїРµСЂРµРјРµС‰Р°РµРј Р»РёСЃС‚ РІ РєРѕРЅРµС† СЃРїРёСЃРєР° (СЃРѕР·РґР°РµС‚СЃСЏ РѕРЅ РїРµСЂРІС‹Рј)
+                            // перемещаем лист в конец списка (создается он первым)
                             ReflectionHelper.CallMethod(newSheet, "Move", Type.Missing, firstSheet);
-                            // СЃРЅРёРјР°РµРј РІС‹РґРµР»РµРЅРёРµ
+                            // снимаем выделение
                             ActivateFirstCell(newSheet);
-                            // РїС‹С‚Р°РµРјСЃСЏ РїРµСЂРµРёРјРµРЅРѕРІР°С‚СЊ
+                            // пытаемся переименовать
                             if (!SetSheetName(newSheet, sheetName))
                             {
-                                // TODO С‡С‚Рѕ-С‚Рѕ РЅСѓР¶РЅРѕ РґРµР»Р°С‚СЊ РїСЂРё СЃРѕРІРїР°РґРµРЅРёРё РёРјРµРЅ
+                                // TODO что-то нужно делать при совпадении имен
                             }
                         }
                     }
@@ -894,7 +979,7 @@ namespace Resto.Framework.UI.Common
                         ReleaseComReference(ref cells);
                         ReleaseComReference(ref firstSheetOfCurrentBook);
                     }
-                    // Р·Р°РєСЂС‹РІР°РµРј С‚РµРєСѓС‰СѓСЋ РєРЅРёРіСѓ - РѕРЅР° СѓР¶Рµ СЃРєРѕРїРёСЂРѕРІР°РЅР°
+                    // закрываем текущую книгу - она уже скопирована
                     ReflectionHelper.CallMethod(currentWorkbook, "Close", false);
                     ReleaseComReference(ref currentWorkbook);
                 }
@@ -909,17 +994,17 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        #region РћС‚РєСЂС‹С‚РёРµ Html РѕС‚С‡РµС‚РѕРІ
+        #region Открытие Html отчетов
 
         private delegate void SheetProcessingDelegate(object appObj, object sheet);
 
         /// <summary>
-        /// РћС‚РєСЂС‹С‚СЊ Html-РѕС‚С‡РµС‚
+        /// Открыть Html-отчет
         /// </summary>
-        /// <param name="appObj">РїСЂРёР»РѕР¶РµРЅРёРµ Excel</param>
-        /// <param name="fileCaption">РЅР°Р·РІР°РЅРёРµ РѕС‚С‡РµС‚Р° (Р±СѓРґРµС‚ РёСЃРїРѕР»СЊР·РѕРІР°РµРЅРѕ РґР»СЏ Р·Р°РіРѕР»РѕРІРєР° Р»РёСЃС‚Р°)</param>
-        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р°</param>
-        /// <param name="additionalSheetProcesssing">РґРµР»РµРіР°С‚ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕР№ РѕР±СЂР°Р±РѕС‚РєРё Р»РёСЃС‚Р°</param>
+        /// <param name="appObj">приложение Excel</param>
+        /// <param name="fileCaption">название отчета (будет использоваено для заголовка листа)</param>
+        /// <param name="fileName">имя файла</param>
+        /// <param name="additionalSheetProcesssing">делегат дополнительной обработки листа</param>
         private void OpenHtmlReport(object appObj, string fileCaption, string fileName,
             SheetProcessingDelegate additionalSheetProcesssing)
         {
@@ -927,14 +1012,14 @@ namespace Resto.Framework.UI.Common
             object firstSheet = null;
             try
             {
-                // Р·Р°РіСЂСѓР¶Р°РµРј С„Р°Р№Р» РІ РЅРѕРІСѓСЋ РєРЅРёРіСѓ
+                // загружаем файл в новую книгу
                 workbook = LoadFile(appObj, fileName, false);
-                // Р·Р°РєСЂС‹РІР°РµРј РІСЃРµ Р»РёСЃС‚С‹ РєСЂРѕРјРµ РїРµСЂРІРѕРіРѕ
+                // закрываем все листы кроме первого
                 CloseAllSheetsExcludeFirst(workbook);
                 firstSheet = GetSheet(workbook, 1);
-                // РїРµСЂРµРёРјРµРЅРѕРІС‹РІР°РµРј РїРµСЂРІС‹Р№ Р»РёСЃС‚
+                // переименовываем первый лист
                 SetSheetName(firstSheet, fileCaption);
-                // РµСЃР»Рё РЅСѓР¶РЅРѕ - РІС‹Р·С‹РІР°РµРј РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Р№ РѕР±СЂР°Р±РѕС‚С‡РёРє
+                // если нужно - вызываем дополнительный обработчик
                 if (additionalSheetProcesssing != null)
                     additionalSheetProcesssing(appObj, firstSheet);
             }
@@ -946,10 +1031,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РЎС„РѕСЂРјРёСЂРѕРІР°С‚СЊ РїРѕР»РЅРѕРµ РёРјСЏ РґР»СЏ РІСЂРµРјРµРЅРЅРѕРіРѕ С„Р°Р№Р»Р° РѕС‚С‡РµС‚Р°
+        /// Сформировать полное имя для временного файла отчета
         /// </summary>
-        /// <param name="masterName">РѕР±СЏР·Р°С‚РµР»СЊРЅР°СЏ С‡Р°СЃС‚СЊ РЅР°Р·РІР°РЅРёСЏ С„Р°Р№Р»Р°</param>
-        /// <returns>РџРѕР»РЅРѕРµ РёРјСЏ РґР»СЏ РІСЂРµРјРµРЅРЅРѕРіРѕ С„Р°Р№Р»Р° РѕС‚С‡РµС‚Р°</returns>
+        /// <param name="masterName">обязательная часть названия файла</param>
+        /// <returns>Полное имя для временного файла отчета</returns>
         private static string GetReportName(string masterName)
         {
             masterName = Path.GetFileNameWithoutExtension(masterName);
@@ -977,13 +1062,13 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// РћС‚РєСЂС‹С‚СЊ Html-РѕС‚С‡РµС‚С‹ СЃ РїРѕРјРѕС‰СЊСЋ Excel
+        /// Открыть Html-отчеты с помощью Excel
         /// </summary>
-        /// <param name="compositeReportName">РЅР°Р·РІР°РЅРёРµ РіСЂСѓРїРїС‹ РѕС‚С‡РµС‚РѕРІ</param>
-        /// <param name="reports">СЃРїРёСЃРѕРє РѕС‚С‡РµС‚РѕРІ (РЅР°Р·РІР°РЅРёРµ РѕС‚С‡РµС‚Р° - РґР°РЅРЅС‹Рµ РѕС‚С‡РµС‚Р°)</param>
+        /// <param name="compositeReportName">название группы отчетов</param>
+        /// <param name="reports">список отчетов (название отчета - данные отчета)</param>
         public static void OpenHtmlReports(string compositeReportName, Dictionary<string, string> reports)
         {
-            // РµСЃР»Рё Excel РЅРµ РёРЅСЃС‚Р°Р»Р»РёСЂРѕРІР°РЅ - РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
+            // если Excel не инсталлирован - ничего не делаем
             if (!ExcelInstalled()) return;
 
             object excelObj = null;
@@ -993,9 +1078,9 @@ namespace Resto.Framework.UI.Common
             object emptyWorkbook = null;
             try
             {
-                // СЃРѕР·РґР°РµРј РѕР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ
+                // создаем объект приложения
                 excelObj = hlp.GetOfficeObject();
-                // РѕС‚РєР»СЋС‡Р°РµРј РІСЃРµ РїРµСЂРµСЂРёСЃРѕРІРєРё, РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёСЏ Рё РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРёРµ РѕР±СЂР°Р±РѕС‚С‡РёРєРё
+                // отключаем все перерисовки, предупреждения и пользовательские обработчики
                 SetObjectVisible(excelObj, false);
                 SetScreenUpdating(excelObj, false);
                 SetUserControl(excelObj, false);
@@ -1005,7 +1090,7 @@ namespace Resto.Framework.UI.Common
                 emptyWorkbook = PrepareEmptyWorkbook(excelObj);
 
                 List<string> generatedFiles = new List<string>();
-                // РѕС‚РєСЂС‹РІР°РµРј РєР°Р¶РґС‹Р№ РѕС‚С‡РµС‚ РІ СЃРІРѕРµР№ РєРЅРёРіРµ
+                // открываем каждый отчет в своей книге
                 foreach (KeyValuePair<string, string> report in reports)
                 {
                     string filePath = Path.GetTempFileName();
@@ -1013,18 +1098,18 @@ namespace Resto.Framework.UI.Common
                     File.WriteAllText(filePath, report.Value, Encoding.GetEncoding("Windows-1251"));
                     hlp.OpenHtmlReport(excelObj, report.Key, filePath, null);
                 }
-                // СЃР»РёРІР°РµРј РІСЃРµ РѕС‚С‡РµС‚С‹ РІ РѕРґРЅСѓ РєРЅРёРіСѓ
+                // сливаем все отчеты в одну книгу
                 MergeWorkbooks(excelObj);
-                // СѓРґР°Р»СЏРµРј С„РёРєС‚РёРІРЅС‹Р№ Р»РёСЃС‚
+                // удаляем фиктивный лист
                 CloseFirstSheet(emptyWorkbook);
-                // РЅР°СЃС‚СЂР°РёРІР°РµРј РѕСЂРёРµРЅС‚Р°С†РёСЋ СЃС‚СЂР°РЅРёС† РґР»СЏ РїРµС‡Р°С‚Рё
+                // настраиваем ориентацию страниц для печати
                 PerformAutoScale(excelObj);
-                // Р°РєС‚РёРІРёСЂСѓРµРј РїРµСЂРІС‹Р№ Р»РёСЃС‚
+                // активируем первый лист
                 ActivateFirstSheet(excelObj);
-                // РїРµСЂРµРёРјРµРЅРѕРІС‹РІР°РµРј РїРѕР»РЅРѕС†РµРЅРЅС‹Р№ С„Р°Р№Р» РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ РёРјРµРЅРµРј РіСЂСѓРїРїС‹ РѕС‚С‡РµС‚РѕРІ
+                // переименовываем полноценный файл в соответствии с именем группы отчетов
                 string repName = GetReportName(compositeReportName);
                 hlp.SaveChanges(excelObj, null, repName);
-                // СѓРґР°Р»СЏРµРј РІСЂРµРјРµРЅРЅС‹Рµ С„Р°Р№Р»С‹
+                // удаляем временные файлы
                 foreach (string generatedFile in generatedFiles)
                 {
                     try
@@ -1033,7 +1118,7 @@ namespace Resto.Framework.UI.Common
                     }
                     catch { }
                 }
-                // РїРѕРєР°Р·С‹РІР°РµРј Excel
+                // показываем Excel
                 hlp.SetDisplayAlert(excelObj, true);
                 SetUserControl(excelObj, true);
                 SetScreenUpdating(excelObj, true);
@@ -1054,10 +1139,10 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
-        #region Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Рµ РѕР±СЉРµРєС‚С‹ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РѕСЂРёРµРЅС‚Р°С†РёРµР№ СЃС‚СЂР°РЅРёС†С‹
+        #region Вспомогательные объекты для работы с ориентацией страницы
 
         /// <summary>
-        /// РћСЂРёРµРЅС‚Р°С†РёСЏ СЃС‚СЂР°РЅРёС†С‹
+        /// Ориентация страницы
         /// </summary>
         public enum XlPageOrientation
         {
@@ -1066,7 +1151,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р Р°Р·РјРµСЂ Р±СѓРјР°РіРё
+        /// Размер бумаги
         /// </summary>
         public enum XlPaperSize
         {
@@ -1115,20 +1200,20 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РєР»Р°СЃСЃ РґР»СЏ РїР°СЂСЃРёРЅРіР° СЂР°Р·РјРµСЂРѕРІ СЃС‚СЂР°РЅРёС†С‹
+        /// Вспомогательный класс для парсинга размеров страницы
         /// </summary>
         internal static class PageSizeHelper
         {
-            // РєРѕСЌС„С„РёС†РёРµРЅС‚ РїРµСЂРµРІРѕРґР° РјРёР»Р»РёРјРµС‚СЂРѕРІ РІ РґСЋР№РјС‹
+            // коэффициент перевода миллиметров в дюймы
             private const double MILLIMETER_TO_INCH_KOEFF = 0.0393700787;
 
-            // РјР°РїРїРёРЅРі "Р Р°Р·РјРµСЂ Р±СѓРјР°РіРё РёР· РїРµСЂРµС‡РёСЃР»РµРЅРёСЏ Excel" - "Р Р°Р·РјРµСЂ РІ РґСЋР№РјР°С…"
+            // маппинг "Размер бумаги из перечисления Excel" - "Размер в дюймах"
             private static readonly Dictionary<XlPaperSize, SizeF> papperSizeMapping =
                 new Dictionary<XlPaperSize, SizeF>();
 
             static PageSizeHelper()
             {
-                // Р·Р°РїРѕР»РЅСЏРµРј РјР°РїРёРЅРі СЂР°Р·РјРµСЂРѕРІ СЃС‚СЂР°РЅРёС†
+                // заполняем мапинг размеров страниц
 
                 // xlPaper10x14                10 in. x 14 in.
                 // xlPaper11x17                11 in. x 17 in.
@@ -1213,12 +1298,12 @@ namespace Resto.Framework.UI.Common
             }
 
             /// <summary>
-            /// РџСЂРµРѕР±СЂР°Р·РѕРІР°С‚СЊ СЂР°Р·РјРµСЂ Р±СѓРјР°РіРё РёР· РїРµСЂРµС‡РёСЃР»РµРЅРёСЏ Excel РІ РґСЋР№РјС‹
+            /// Преобразовать размер бумаги из перечисления Excel в дюймы
             /// </summary>
-            /// <param name="val">Р Р°Р·РјРµСЂ Р±СѓРјР°РіРё РёР· РїРµСЂРµС‡РёСЃР»РµРЅРёСЏ Excel</param>
-            /// <param name="size">Р Р°Р·РјРµСЂ РІ РјРёР»Р»РёРјРµС‚СЂР°С…</param>
-            /// <returns>true - СѓРґР°Р»РѕСЃСЊ РїРѕР»СѓС‡РёС‚СЊ СЂР°Р·РјРµСЂ Р±СѓРјР°РіРё  / false - РЅРµ СѓРґР°Р»РѕСЃС‚СЊ РїРѕР»СѓС‡РёС‚СЊ СЂР°Р·РјРµСЂ Р±СѓРјР°РіРё 
-            /// (Р·РЅР°С‡РµРЅРёРµ XlPaperSize РЅРµ СЃРѕРґРµСЂР¶РёС‚СЃСЏ РІРѕ РІРЅСѓС‚СЂРµРЅРЅРµРј РјР°РїРїРёРЅРіРµ)</returns>
+            /// <param name="val">Размер бумаги из перечисления Excel</param>
+            /// <param name="size">Размер в миллиметрах</param>
+            /// <returns>true - удалось получить размер бумаги  / false - не удалость получить размер бумаги 
+            /// (значение XlPaperSize не содержится во внутреннем маппинге)</returns>
             internal static bool TryParsePaperSize(XlPaperSize val, out SizeF? size)
             {
                 size = null;
@@ -1230,6 +1315,25 @@ namespace Resto.Framework.UI.Common
         }
 
         #endregion
+
+        /// <summary>
+        /// Добавляет в книгу Excel макрос.
+        /// </summary>
+        /// <param name="workbook">Книга Excel для добавления макроса.</param>
+        /// <param name="sCode">Код макроса.</param>
+        public static void AddMacrosToWorkBook(object workbook, string sCode)
+        {
+            // Нижеследующий reflection-code должен выполнять следующие действия:
+            //oModule = oBook.VBProject.VBComponents.Add(VBIDE.vbext_ComponentType.vbext_ct_StdModule);
+            //oModule.CodeModule.AddFromString(sCode);
+
+            const int vbext_ct_StdModule = 1;
+            object vbProject = ReflectionHelper.GetProperty(workbook, "VBProject");
+            object vbComponents = ReflectionHelper.GetProperty(vbProject, "VBComponents");
+            object newModule = ReflectionHelper.CallMethod(vbComponents, "Add", vbext_ct_StdModule);
+            object codeModule = ReflectionHelper.GetProperty(newModule, "CodeModule");
+            ReflectionHelper.CallMethod(codeModule, "AddFromString", sCode);
+        }
     }
 
 }
