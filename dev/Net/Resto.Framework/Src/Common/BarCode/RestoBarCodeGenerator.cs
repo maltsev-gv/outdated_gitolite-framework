@@ -3,17 +3,17 @@
 namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Создаем штрих-код для iiko
+    /// Создаем штрихкод для iiko
     /// </summary>
     public static class RestoBarCodeGenerator
     {
         /// <summary>
-        /// Генерим строку штрих-кода формата EAN-13
+        /// Генерим строку штрихкода формата EAN-13
         /// </summary>
         /// <param name="country">Код страны (должен быть = "2")</param>
         /// <param name="type">Тип iiko-кода</param>
-        /// <param name="data">Данные штрих-кода</param>
-        /// <returns>Строка, по которой можно получить штрих-код из фабрики штрих-кодов</returns>
+        /// <param name="data">Данные штрихкода</param>
+        /// <returns>Строка, по которой можно получить штрихкод из фабрики штрихкодов</returns>
         public static string Generate(string country, RestoBarCodeType type, string data)
         {
             return Generate(country, (short)type, data);
@@ -42,12 +42,12 @@ namespace Resto.Framework.Common.BarCode
         }
 
         /// <summary>
-        /// Генерим строку штрих-кода формата EAN-13
+        /// Генерим строку штрихкода формата EAN-13
         /// </summary>
         /// <param name="country">Код страны (должен быть = "2")</param>
         /// <param name="secondNum">Вторая цифра</param>
-        /// <param name="data">Данные штрих-кода</param>
-        /// <returns>Строка, по которой можно получить штрих-код из фабрики штрих-кодов</returns>
+        /// <param name="data">Данные штрихкода</param>
+        /// <returns>Строка, по которой можно получить штрихкод из фабрики штрихкодов</returns>
         public static string Generate(string country, int secondNum, string data)
         {
             var result = new StringBuilder(BarCodeInfo.EAN13Length);
@@ -62,7 +62,7 @@ namespace Resto.Framework.Common.BarCode
         }
 
         /// <summary>
-        /// Подсчитать контрольную сумму штрих кода EAN13
+        /// Подсчитать контрольную сумму штрихкода EAN13
         /// </summary>
         /// <param name="data">Строка данных длиной 12 символов</param>
         /// <returns>Контрольная сумма</returns>

@@ -6,7 +6,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 namespace Resto.CashServer.Agent.Print.Tags
 {
     /// <summary>
-    /// Тэг, обрабатывающий штрих-код
+    /// Тэг, обрабатывающий штрихкод
     /// </summary>
     /// <remarks>
     /// Xml-тэг barcode может содержать внутри себя только текст.

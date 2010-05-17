@@ -1,7 +1,7 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Известные данные о всевозможных штрих-кодах
+    /// Известные данные о всевозможных штрихкодах
     /// </summary>
     public static class BarCodeInfo
     {
@@ -30,7 +30,7 @@
         }
 
         /// <summary>
-        /// 1-я цифра для штрих-кодов внутреннего использования (EAN13)
+        /// 1-я цифра для штрихкодов внутреннего использования (EAN13)
         /// </summary>
         public static char InnerEAN13Prefix
         {

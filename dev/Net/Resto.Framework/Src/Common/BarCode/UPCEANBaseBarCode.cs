@@ -24,7 +24,7 @@
         }
 
         // <summary>
-        /// Регулярное выражение для проверки штрих-кода
+        /// Регулярное выражение для проверки штрихкода
         /// </summary>
         protected override string RegularExpression
         {

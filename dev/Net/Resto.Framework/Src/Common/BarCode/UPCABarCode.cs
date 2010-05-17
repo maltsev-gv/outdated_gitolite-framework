@@ -1,7 +1,7 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Штрих-код UPC-A
+    /// Штрихкод UPC-A
     /// </summary>
     public class UPCABarCode : UPCBarCode
     {
@@ -19,7 +19,7 @@
         #region Override
 
         /// <summary>
-        /// Строковая метка для типа штрих-кода
+        /// Строковая метка для типа штрихкода
         /// </summary>
         public override string Type
         {
@@ -27,7 +27,7 @@
         }
 
         /// <summary>
-        /// Длина штрих-кода
+        /// Длина штрихкода
         /// </summary>
         protected override int DataLength
         {

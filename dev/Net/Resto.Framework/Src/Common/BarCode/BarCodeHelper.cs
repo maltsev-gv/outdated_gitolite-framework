@@ -5,9 +5,9 @@ namespace Resto.Framework.Common.BarCode
     public static class BarCodeHelper
     {
         /// <summary>
-        /// Является ли штрих-код внутренним кодом iiko
+        /// Является ли штрихкод внутренним кодом iiko
         /// </summary>
-        /// <param name="barcode">Штрих-код</param>
+        /// <param name="barcode">Штрихкод</param>
         /// <returns></returns>
         public static bool IsInternalIIKOBarCode(BarCode barcode)
         {
@@ -44,7 +44,7 @@ namespace Resto.Framework.Common.BarCode
         }
 
         /// <summary>
-        /// Получаем хэш-код из штрих-кода
+        /// Получаем хэш-код из штрихкода
         /// </summary>
         /// <param name="barcode"></param>
         /// <returns></returns>

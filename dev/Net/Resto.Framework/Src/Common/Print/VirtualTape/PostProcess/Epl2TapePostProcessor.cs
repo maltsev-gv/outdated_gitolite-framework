@@ -14,12 +14,12 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
     public class Epl2TapePostProcessor : BaseTapePostProcessor
     {
         /// <summary>
-        /// Вернуть ширину закрашиваемой полосы штрих-кода в точках
+        /// Вернуть ширину закрашиваемой полосы штрихкода в точках
         /// </summary>
         // TODO: выбрать наилучшую ширину исходя их размеров этикетки (см CalcEan13BarWidth)
         public int NarrowBarWidth { get; set; }
         /// <summary>
-        /// Вернуть высоту штрих-кода в точках
+        /// Вернуть высоту штрихкода в точках
         /// </summary>
         public int BarCodeHeight { get; set; }
         /// <summary>
@@ -114,7 +114,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     LineInfo line = lineInfos[index];
 
                     // Увеличиваем пропорционально высоту каждой линии старарясь полностью
-                    // заполнить высоту этикетки. Пропускаем линии содержащие штрих-код
+                    // заполнить высоту этикетки. Пропускаем линии содержащие штрихкод
                     if (line.IsHasBarCode == false)
                         line.Height = (int) ((line.Height*(double) freeLabelHeight)/(double) commonTextHeight);
                 }
@@ -152,8 +152,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             return (fontIndex == 1 ? this.Font1Height :
                         (fontIndex == 2 ? this.Font2Height :
                                     // Так как в мы выводим штрихкод (EAN-13) вместе с текстом то 
-                                    // получается что высота штрих кода чуть выше заданной так как текст 
-                                    // рисуется утопленным в штрих код. и торчит его часть.                 
+                                    // получается что высота штрихкода чуть выше заданной так как текст 
+                                    // рисуется утопленным в штрихкод. и торчит его часть.                 
                                     // 7 - баров(narrow) на символ
                                     // *1.6 - среднее отношение ширины символа к высоте шрифтов Epl2
                                     // /2   - выпирает примерно половина символа                             
@@ -249,7 +249,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         }
         private int ProcessLine(LineInfo line, int linePos, List<byte> eplBuilder)
         {            
-            // Добавляем команды печати текста или штрих-кода
+            // Добавляем команды печати текста или штрихкода
             int leftPos = 1; // координата начала прорисовки текста
             int topPos = 0; // координата начала прорисовки текста           
             int maxSpanHeight = line.MaxSpanHeight;
@@ -286,17 +286,17 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 // Добавляем соответствующую команду печати                
                 if (span.IsBarCodeSpan)
                 {
-                    // Подсчитать ширину штрих кода и отцентрировать его 
+                    // Подсчитать ширину штрихкода и отцентрировать его 
                     int barCodeWidth = CalcEan13BarCodeWidth(span.Data, this.NarrowBarWidth);
                     leftPos = this.LabelWidth / 2 - barCodeWidth / 2;
 
-                    // Добавляем штрих код (EAN13)                    
+                    // Добавляем штрихкод (EAN13)                    
                     printCmd = String.Format(formatCulture,
                                     "B{0},{1},0,E30,{2},0,{3},B,\"{4}\"\n",
                                     leftPos, topPos, this.NarrowBarWidth,
                                     // Так как в мы выводим штрихкод (EAN-13) вместе с текстом то 
-                                    // получается что высота штрих кода чуть выше заданной так как текст 
-                                    // рисуется утопленным в штрих код. и торчит его часть.                 
+                                    // получается что высота штрихкода чуть выше заданной так как текст 
+                                    // рисуется утопленным в штрихкод. и торчит его часть.                 
                                     // 7 - баров(narrow) на символ
                                     // *1.6 - среднее отношение ширины символа к высоте шрифтов Epl2
                                     // /2   - выпирает примерно половина символа                             
@@ -348,7 +348,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         }               
                
         /// <summary>
-        /// Подсчитать ширину штрих кода в точках
+        /// Подсчитать ширину штрихкода в точках
         /// </summary>
         /// <param name="code"></param>
         /// <param name="narrowWidth">Ширина узкого бара</param>
@@ -417,7 +417,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
             readonly int spanType; // 0 - font0,1 - font1,2 - font2,3 - barCode
             readonly int spanHeight;
-            readonly string spanData; // строка для текста или штрих-код
+            readonly string spanData; // строка для текста или штрихкод
         }
 
         /// <summary>
@@ -477,7 +477,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
 
             /// <summary>
-            /// Вернуть значение говорящее о том что содержит ли линия штрих код или нет
+            /// Вернуть значение говорящее о том что содержит ли линия штрихкод или нет
             /// </summary>
             public bool IsHasBarCode
             {

@@ -1,15 +1,15 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Фабрика штрих-кодов
+    /// Фабрика штрихкодов
     /// </summary>
     public static class BarCodeFactory
     {
         /// <summary>
-        /// Создаем линейный штрих-код
+        /// Создаем линейный штрихкод
         /// </summary>
         /// <param name="data">Строка, содержащая данные кода</param>
-        /// <returns>Штрих-код определенного вида или null,
+        /// <returns>Штрихкод определенного вида или null,
         /// если он не удовлетворяет никакому формату</returns>
         public static LinearBarCode CreateLinearBarCode(string data)
         {

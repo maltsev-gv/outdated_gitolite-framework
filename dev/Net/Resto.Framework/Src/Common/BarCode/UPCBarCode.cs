@@ -1,7 +1,7 @@
 namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Семейство штрих-кодов UPC
+    /// Семейство штрихкодов UPC
     /// </summary>
     public abstract class UPCBarCode : UPCEANBaseBarCode
     {
@@ -19,7 +19,7 @@ namespace Resto.Framework.Common.BarCode
         #region Override
 
         /// <summary>
-        /// Описание штрих-кода
+        /// Описание штрихкода
         /// </summary>
         public override string Description
         {

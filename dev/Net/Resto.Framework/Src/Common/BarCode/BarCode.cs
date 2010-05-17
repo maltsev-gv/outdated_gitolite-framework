@@ -1,14 +1,14 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Штрих-код
+    /// Штрихкод
     /// </summary>
     public abstract class BarCode
     {
         #region Members
 
         /// <summary>
-        /// Является ли штрих-код валидным
+        /// Является ли штрихкод валидным
         /// </summary>
         protected bool isValid = false;
 
@@ -25,7 +25,7 @@
         #region Properties
 
         /// <summary>
-        /// Является ли штрих-код валидным
+        /// Является ли штрихкод валидным
         /// </summary>
         public bool IsValid
         {
@@ -33,12 +33,12 @@
         }
 
         /// <summary>
-        /// Строковая метка для типа штрих-кода
+        /// Строковая метка для типа штрихкода
         /// </summary>
         public abstract string Type { get; }
 
         /// <summary>
-        /// Описание штрих-кода
+        /// Описание штрихкода
         /// </summary>
         public abstract string Description { get; }
 
@@ -47,7 +47,7 @@
         #region Utils
 
         /// <summary>
-        /// Является ли штрих-код внутренним кодом iiko
+        /// Является ли штрихкод внутренним кодом iiko
         /// </summary>
         public bool IsInternalIIKOBarCode
         {

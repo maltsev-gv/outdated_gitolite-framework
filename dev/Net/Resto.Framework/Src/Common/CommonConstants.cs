@@ -53,7 +53,7 @@ namespace Resto.Framework.Common
 
         /// <summary>
         /// Промежуток времени, по прохождении которого приготовленное блюдо становится "умирающим".
-        /// Используется в плагине штрих-кодов.
+        /// Используется в плагине штрихкодов.
         /// </summary>
         public static readonly TimeSpan CookedProductDeadDuration = new TimeSpan(0, 2, 0); // 2 minutes
 

@@ -3,7 +3,7 @@
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     /// <summary>
-    /// xml-элемент Штрих-код
+    /// xml-элемент Штрихкод
     /// </summary>
     public class BarCode : XElement
     {

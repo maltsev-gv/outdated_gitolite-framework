@@ -1,7 +1,7 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Двухмерный штрих-код
+    /// Двухмерный штрихкод
     /// </summary>
     public abstract class TwoDimensionalBarCode : BarCode
     {

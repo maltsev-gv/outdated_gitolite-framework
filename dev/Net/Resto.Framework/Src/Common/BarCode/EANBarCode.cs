@@ -1,7 +1,7 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Семейство штрих-кодов EAN
+    /// Семейство штрихкодов EAN
     /// </summary>
     public abstract class EANBarCode : UPCEANBaseBarCode
     {
@@ -19,7 +19,7 @@
         #region Override
 
         /// <summary>
-        /// Описание штрих-кода
+        /// Описание штрихкода
         /// </summary>
         public override string Description
         {

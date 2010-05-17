@@ -3,34 +3,34 @@
 namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Линейный штрих-код
+    /// Линейный штрихкод
     /// </summary>
     public abstract class LinearBarCode : BarCode
     {
         #region Members
 
         /// <summary>
-        /// ШТРИХ-КОД
+        /// Штрихкод
         /// </summary>
         private string data;
 
         /// <summary>
-        /// Высота штрих-кода
+        /// Высота штрихкода
         /// </summary>
         public int Height { get; set; }
 
         /// <summary>
-        /// Ширина штрих-кода
+        /// Ширина штрихкода
         /// </summary>
         public int Width { get; set; }
 
         /// <summary>
-        /// Выравнивание штрих-кода
+        /// Выравнивание штрихкода
         /// </summary>
         public int Alingnment { get; set; }
 
         /// <summary>
-        /// Позиция штрих-кода
+        /// Позиция штрихкода
         /// </summary>
         public int TextPosition { get; set; }
 
@@ -57,12 +57,12 @@ namespace Resto.Framework.Common.BarCode
         public abstract string DataWithoutControlSum { get; }
 
         /// <summary>
-        /// Длина штрих-кода
+        /// Длина штрихкода
         /// </summary>
         protected abstract int DataLength { get; }
 
         /// <summary>
-        /// Регулярное выражение для проверки штрих-кода
+        /// Регулярное выражение для проверки штрихкода
         /// </summary>
         protected virtual string RegularExpression
         {
@@ -86,7 +86,7 @@ namespace Resto.Framework.Common.BarCode
         }
 
         /// <summary>
-        /// Проверяем данные штрих-кода
+        /// Проверяем данные штрихкода
         /// </summary>
         private bool ValidateData(string dataToValid)
         {

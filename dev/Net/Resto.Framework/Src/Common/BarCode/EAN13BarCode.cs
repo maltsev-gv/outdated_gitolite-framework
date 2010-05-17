@@ -1,7 +1,7 @@
 ﻿namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Штрих-код EAN-13
+    /// Штрихкод EAN-13
     /// </summary>
     public class EAN13BarCode : EANBarCode
     {
@@ -19,7 +19,7 @@
         #region Override
 
         /// <summary>
-        /// Строковая метка для типа штрих-кода
+        /// Строковая метка для типа штрихкода
         /// </summary>
         public override string Type
         {
@@ -27,7 +27,7 @@
         }
 
         /// <summary>
-        /// Длина штрих-кода
+        /// Длина штрихкода
         /// </summary>
         protected override int DataLength
         {
