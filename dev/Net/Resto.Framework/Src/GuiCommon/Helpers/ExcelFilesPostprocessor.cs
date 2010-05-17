@@ -1,10 +1,12 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Threading;
 using DevExpress.XtraGrid.Views.Grid;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
@@ -212,9 +214,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 ExcelHelper.InsertCaption(appObj, sheet, 
                     exportParams.ReportsCaptions[fileIndex], 
-                    exportParams.ReportsCaptionDetails[fileIndex]);
-
-                ExcelHelper.InsertAdditionalCaption(appObj, sheet, exportParams.ReportsCaptionAdditionalDetails);
+                    exportParams.ReportsCaptionDetails[fileIndex]);                
 
                 if (!ExcelHelper.SetSheetName(sheet, exportParams.ReportsCaptions[fileIndex]))
                 {
@@ -236,6 +236,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 // обрабатываем файл
                 ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams, fileIndex);
+                ApplyAdditionalProcessors(appObj, workbook, exportParams);
             }
             finally
             {
@@ -244,20 +245,15 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
 
-        private static void ProcessFilesWithCellsNamesInternal(string fileName, OfficeHelper hlp, 
-            object appObj, int employeeAmount)
+        /// <summary>
+        /// Применяет дополнительные пост-обработчики к книге Excel.
+        /// </summary>
+        private static void ApplyAdditionalProcessors(object appObj, object workbook, ExportParams exportParams)
         {
-            // загружаем результат экспорта
-            object workbook = hlp.LoadFile(appObj, fileName, false);
-            object sheet = ExcelHelper.GetSheet(workbook, 1);
-            try
+            if (exportParams.AdditionalProcessors != null)
             {
-                ExcelHelper.AddNamesToCells(workbook, employeeAmount);
-            }
-            finally
-            {
-                OfficeHelper.ReleaseComReference(ref sheet);
-                OfficeHelper.ReleaseComReference(ref workbook);
+                exportParams.AdditionalProcessors.ForEach(processor 
+                                                          => processor.ProcessSheet(appObj, workbook));
             }
         }
 
@@ -348,98 +344,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 hlp.Dispose();
                 Thread.CurrentThread.CurrentCulture = oldCulture;
             }
-        }
-
-        /// <summary>
-        /// Добавляет к книге имена для ячеек, необходимые для экспорта в "Босс-Кадровик".
-        /// </summary>
-        /// <param name="fileName">Имя файла для обработки.</param>
-        /// <param name="employeeAmount">Количество сотрудников в табеле.</param>
-        public static void ApplyCellNamesForBossKadrovikTimeSheets(string fileName, int employeeAmount)
-        {
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
-            Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
-            ExcelHelper hlp = new ExcelHelper(false);
-            object appObj = null;
-            try
-            {
-                // создаем объект Excel
-                appObj = hlp.GetOfficeObject();
-                OfficeHelper.SetScreenUpdating(appObj, false);
-                ExcelHelper.SetUserControl(appObj, false);
-                ProcessFilesWithCellsNamesInternal(fileName, hlp, appObj, employeeAmount);
-                hlp.SaveChanges(appObj, null, fileName);
-                ExcelHelper.SetUserControl(appObj, true);
-                OfficeHelper.SetScreenUpdating(appObj, true);
-                hlp.CloseOfficeObj(ref appObj);
-            }
-            catch (ThreadAbortException)
-            {
-                hlp.CloseOfficeObj(ref appObj);
-            }
-            finally
-            {
-                hlp.Dispose();
-                Thread.CurrentThread.CurrentCulture = oldCulture;
-            }
-        }
-
-        /// <summary>
-        /// Добавляет к книге Excel макрос, необходимый для экспорта табелей рабочего времени в 
-        /// "Босс-Кадровик."
-        /// </summary>
-        /// <param name="fileName">Имя файла для добавления макроса.</param>
-        public static void AddMacrosToWorkbook(string fileName)
-        {
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
-            Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
-            ExcelHelper hlp = new ExcelHelper(false);
-            object appObj = null;
-            try
-            {
-                // создаем объект Excel
-                appObj = hlp.GetOfficeObject();
-                OfficeHelper.SetScreenUpdating(appObj, false);
-                ExcelHelper.SetUserControl(appObj, false);
-
-                AddMacrosToWorkbookInternal(fileName, hlp, appObj);
-
-                hlp.SaveChanges(appObj, null, fileName);
-                ExcelHelper.SetUserControl(appObj, true);
-                OfficeHelper.SetScreenUpdating(appObj, true);
-                hlp.CloseOfficeObj(ref appObj);
-            }
-            catch (ThreadAbortException)
-            {
-                hlp.CloseOfficeObj(ref appObj);
-            }
-            finally
-            {
-                hlp.Dispose();
-                Thread.CurrentThread.CurrentCulture = oldCulture;
-            }
-        }
-
-        private static void AddMacrosToWorkbookInternal(string fileName, ExcelHelper hlp, object appObj)
-        {
-            // для импорта в "Босс-Кадровик" нужен пустой макрос Testing
-            string sCode =
-                "sub Testing()\r\n" +
-                "end sub";
-
-            // загружаем результат экспорта
-            object workbook = hlp.LoadFile(appObj, fileName, false);
-            object sheet = ExcelHelper.GetSheet(workbook, 1);
-            try
-            {
-                ExcelHelper.AddMacrosToWorkBook(workbook, sCode);
-            }
-            finally
-            {
-                OfficeHelper.ReleaseComReference(ref sheet);
-                OfficeHelper.ReleaseComReference(ref workbook);
-            }
-
         }
     }
 }

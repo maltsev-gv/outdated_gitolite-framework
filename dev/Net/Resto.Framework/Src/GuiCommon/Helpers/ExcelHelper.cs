@@ -20,22 +20,6 @@ namespace Resto.Framework.UI.Common
         private static bool excelInstalled;
         private static bool excelInstalledChecked;
 
-        /// <summary>
-        /// Имя диапазона ячеек, используется при выгрузке табелей рабочего времения в "Босс-Кадровик",
-        /// обозначает конец списка сотрудников.
-        /// </summary>
-        private const string MarkerOfEndValue = "Конец";
-        
-        /// <summary>
-        /// Колонка в Excel-книге, в которую выводится маркер конца списка сотрудников при экпорте в "Босс-Кадровик".
-        /// </summary>
-        private const string MarkerColumn = "A";
-
-        /// <summary>
-        /// Номер строки в Excel-файле, содержащей заголовок табеля рабочего времени при экспорте в "Босс-Кадровик".
-        /// </summary>
-        private const int HeaderRow = 8;
-
         private const int SHEET_NAME_LENGTH = 28;
         public const int MAX_XLS_COLUMNS_COUNT = 256;
 
@@ -466,20 +450,6 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Добавляет в книгу маркер(ячейка с именем) конца списка сотрудников при экпорте 
-        /// табелей рабочего времении в "Босс-Кадровик".
-        /// </summary>
-        /// <param name="workbook">Книга для добавления маркера.</param>
-        /// <param name="employeeAmount">Количество сотрудников в табеле.</param>
-        public static void AddNamesToCells(object workbook, int employeeAmount)
-        {
-            object names = ReflectionHelper.GetProperty(workbook, "Names");
-            int endMarkerRow = HeaderRow + 1 + employeeAmount;
-            string markerOfEndCoordinates = "=$" + MarkerColumn + "$" + endMarkerRow;
-            ReflectionHelper.CallMethod(names, "Add", MarkerOfEndValue, markerOfEndCoordinates, true);
-        }
-
-        /// <summary>
         /// Вставить в начало листа строку текста
         /// </summary>
         /// <param name="appObj">Объект приложения</param>
@@ -546,26 +516,13 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Добавляет в лист Excel дополнительные поля заголовка табеля.
-        /// Используется при экспорте табелей рабочего времения в "Босс-Кадровик".
+        /// Устанавливает значение ячейки листа Excel.
         /// </summary>
-        /// <param name="appObj"></param>
-        /// <param name="sheet">Лист Excel для добавления полей.</param>
-        /// <param name="header">Содержит значения полей заголовка.</param>
-        public static void InsertAdditionalCaption(object appObj, object sheet, ExcelTimesheetHeader header)
-        {
-            if ((appObj == null) || (sheet == null) || (header == null))
-            {
-                return;
-            }
-
-            SetCellValue(appObj, sheet, "C3", header.Department);
-            SetCellValue(appObj, sheet, "C4", header.Year.ToString());
-            SetCellValue(appObj, sheet, "C5", header.Month.ToString());
-            SetCellValue(appObj, sheet, "C6", header.EmployeeAmount.ToString());
-        }
-
-        private static void SetCellValue(object appObj, object sheet, string targetCell, string value)
+        /// <param name="appObj">Объект приложения.</param>
+        /// <param name="sheet">Лист с ячейкой для установки значения.</param>
+        /// <param name="targetCell">Ячейка для установки значения.</param>
+        /// <param name="value">Значение для применения к ячейке.</param>
+        public static void SetCellValue(object appObj, object sheet, string targetCell, string value)
         {
             object cellToEdit = null;
             try
@@ -690,7 +647,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Активировать первый лист перовй книги
+        /// Активировать первый лист первой книги.
         /// </summary>
         /// <param name="appObj">Объект приложения</param>
         public static void ActivateFirstSheet(object appObj)
@@ -708,6 +665,26 @@ namespace Resto.Framework.UI.Common
             {
                 ReleaseComReference(ref firstSheet);
                 ReleaseComReference(ref firstWorkbook);
+            }
+        }
+
+        /// <summary>
+        /// Активировать первый лист данной книги.
+        /// </summary>
+        /// <param name="appObj">Объект приложения.</param>
+        /// <param name="workbook">Книга для активации первого листа.</param>
+        public static void ActivateFirstSheet(object appObj, object workbook)
+        {
+            object firstSheet = null;
+            try
+            {
+                firstSheet = GetSheet(workbook, 1);
+                ReflectionHelper.CallMethod(firstSheet, "Activate");
+                ActivateFirstCell(firstSheet);
+            }
+            finally
+            {
+                ReleaseComReference(ref firstSheet);
             }
         }
 

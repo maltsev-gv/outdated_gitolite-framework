@@ -11,7 +11,7 @@ using Resto.Framework.Common;
 namespace Resto.Framework.UI.Common.ExcelExport
 {
     /// <summary>
-    /// Класс-описатель параметров экспорта в Excel
+    /// Класс-описатель параметров экспорта в Excel.
     /// </summary>
     internal sealed class ExportParams : DisposableObject
     {
@@ -158,10 +158,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
         public IList<IList<string>> ReportsCaptionDetails { get; private set; }
 
         /// <summary>
-        /// Дополнительный заголовок для экспорта табеля учета рабочего времени для системы "Босс-Кадровик".
-        /// Может быть null, если этот заголовок не нужен. 
+        /// Коллекция дополнительных обработчиков книг Excel.
+        /// Если коллекция непустая, входящие в нее обработчики будут применены к полученному
+        /// файлу книги Excel.
         /// </summary>
-        public ExcelTimesheetHeader ReportsCaptionAdditionalDetails { get; private set; }
+        public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; private set; }
 
         public IList<string> ExportedFilesName { get; set; }
 
@@ -169,12 +170,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// Конструктор класса
         /// </summary>
         /// <param name="layoutSettings">Поток с настройками исходного GridView</param>
+        /// <param name="isBandedGridView"></param>
         /// <param name="gridData">Данные исходного GridView</param>
         /// <param name="reportsCaptions">Заголовки страниц отчета</param>
         /// <param name="reportsCaptionDetails">Шапки страниц отчета</param>
-        /// <param name="reportsCaptionAdditionalDetails">
-        /// Дополнительный заголовок для экспорта табеля учета рабочего времени для системы "Босс-Кадровик".
-        /// </param>
         /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
         /// <param name="onProgress">Делегат обрботки прогресса</param>
         /// <param name="exportFileName">Имя файла экспорта</param>
@@ -188,13 +187,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="cellCustomDrawDelegate">Обработчик пользовательской отрисовки ячеек</param>
         /// <param name="customColumnDisplayTextDelegate">Обработчик пользовательского переопределения текста ячеек</param>
         /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
+        /// <param name="additionalProcessors">Дополнительные обработчики.</param>
         public ExportParams(
             Stream layoutSettings, 
             bool isBandedGridView,
             ICollection<IList> gridData,
             IList<string> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
-            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             LongOperationCompleteDelegate completeDelegate, 
             OnProgressDelegate onProgress,
             string exportFileName, 
@@ -207,13 +206,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CustomSummaryEventHandler customSummaryDelegate,
             RowCellCustomDrawEventHandler cellCustomDrawDelegate,
             CustomColumnDisplayTextEventHandler customColumnDisplayTextDelegate,
-            Dictionary<string, object> columnsTags)
+            Dictionary<string, object> columnsTags,
+            IEnumerable<IWorkbookPostProcessor> additionalProcessors)
         {
             LayoutSettings = layoutSettings;
             IsBandedGridView = isBandedGridView;
             ReportsCaptions = reportsCaptions;
             ReportsCaptionDetails = reportsCaptionDetails;
-            ReportsCaptionAdditionalDetails =  reportsCaptionAdditionalDetails;
             GridData = gridData;
             CompleteDelegate = completeDelegate;
             ExportFileName = exportFileName;
@@ -228,6 +227,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             CustomSummaryDelegate = customSummaryDelegate;
             CellCustomDrawDelegate = cellCustomDrawDelegate;
             CustomColumnDisplayTextDelegate = customColumnDisplayTextDelegate;
+            AdditionalProcessors = additionalProcessors;
         }
     }
 }

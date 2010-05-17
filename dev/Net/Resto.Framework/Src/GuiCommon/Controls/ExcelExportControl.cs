@@ -19,10 +19,23 @@ using System.Linq;
 namespace Resto.Framework.UI.Common
 {
     public delegate void ExcelExportCallback(string filename);
-
     public delegate void BeforeExport();
     public delegate void AfterExport();
 
+    /// <summary>
+    /// Позволяет экспортировать данные в файл Microsoft Excel.
+    /// 
+    /// <para>
+    /// Для экспорта в книгу Excel необходимо установить экземпляру класса data source 
+    /// и вызвать один из public методов экспорта.
+    /// </para>
+    /// 
+    /// <para>
+    /// Для применения дополнительных пост-обработчиков к полученным книгам Excel 
+    /// используйте свойство <see cref="AdditionalProcessors"/>.
+    /// </para>
+    /// 
+    /// </summary>
     public partial class ExcelExportControl : XtraUserControl
     {
         private GridControl _grid;
@@ -61,6 +74,7 @@ namespace Resto.Framework.UI.Common
             set { Button.Text = value; }
         }
 
+        #region Constructor(s)
 
         [Obsolete("Use ExcelExportControl(IPrintable dataSource, string header) constructor")]
         public ExcelExportControl(GridControl grid, string header)
@@ -82,7 +96,9 @@ namespace Resto.Framework.UI.Common
         {
             DataSource = dataSource;
             Header = header;
-        }
+        } 
+
+        #endregion
 
         #region events
 
@@ -171,6 +187,16 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Задает набор пост-обработчиков книг Excel, которые будут выполнены после экспорта.
+        /// Может быть null, если дополнительная обработка не нужна.
+        /// </summary>
+        [DefaultValue(null)]
+        [Browsable(false)]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; set; }
+
         public string Header { get; set; }
         /// <summary>
         /// Функция, определяющая фильтрацию выводимых данных
@@ -183,16 +209,6 @@ namespace Resto.Framework.UI.Common
         [EditorBrowsable(EditorBrowsableState.Never)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string[] HeaderDetails { get; set; }
-
-        /// <summary>
-        /// Дополнительный заголовок для экспорта табеля учета рабочего времени для системы "Босс-Кадровик".
-        /// Может быть null, если этот заголовок не нужен.
-        /// </summary>
-        [DefaultValue(null)]
-        [Browsable(false)]
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ExcelTimesheetHeader HeaderDetailsAdditional { get; set; }
 
         /// <summary>
         /// Дополнительные гриды с данными.
@@ -313,11 +329,12 @@ namespace Resto.Framework.UI.Common
                 exportFilePath,
                 header,
                 captionDetails,
-                HeaderDetailsAdditional,
                 exportModes,
                 showExcel,
                 MainFormInstance.MainForm,
-                showProgressForm);
+                showProgressForm,
+                AdditionalProcessors
+                );
 
             if (exportedFiles == null)
                 return; // нет информации о сгенерированых файлах - выходим без добавления
@@ -339,11 +356,11 @@ namespace Resto.Framework.UI.Common
                     addViewFilePath,
                     "",
                     null,
-                    null,
                     ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale,
                     false,
                     MainFormInstance.MainForm,
-                    showProgressForm);
+                    showProgressForm,
+                    AdditionalProcessors);
                 addViewFiles.AddRange(exportedFiles);
             }
 
@@ -533,7 +550,5 @@ namespace Resto.Framework.UI.Common
             get { return Button; }
         }
     }
-
-
 
 }

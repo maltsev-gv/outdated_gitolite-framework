@@ -357,13 +357,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // показываем результаты
                 ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, mainView, ExportParams);
 
-                if (ExportParams.ReportsCaptionAdditionalDetails != null)
-                {
-                    ExcelFilesPostprocessor.ApplyCellNamesForBossKadrovikTimeSheets(
-                        generatedFilesNames[0], ExportParams.ReportsCaptionAdditionalDetails.EmployeeAmount);
-                    ExcelFilesPostprocessor.AddMacrosToWorkbook(generatedFilesNames[0]);
-                }
-
                 gridExportDummy.DataSource = null;
                 if (ExportParams.CustomSortDelegate != null)
                     mainView.CustomColumnSort -= ExportParams.CustomSortDelegate;
@@ -412,6 +405,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
     #endregion
 
     #region ExcelExportHelper
+
     /// <summary>
     /// Класс для экспорта данных из xtraGrid в Excel
     /// </summary>
@@ -477,30 +471,29 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="filename">Имя файла экспорта</param>
         /// <param name="reportCaption">Заголовок отчета</param>
         /// <param name="reportCaptionDetails">Шапка отчета</param>
-        /// <param name="reportsCaptionAdditionalDetails"></param>
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="parentWnd">Родительское окно</param>
-        /// <param name="showProgressForm">Показывать ли прогресс бар при экспорте файла</param>        
+        /// <param name="showProgressForm">Показывать ли прогресс бар при экспорте файла</param>
+        /// <param name="additionalProcessors">Дополнительные обработчики файла, или Null, если они не нужны.</param>        
         public static IList<string> ExportToExcel(
             GridView view,
             IList viewData,
             String filename,
             String reportCaption,
             IList<string> reportCaptionDetails,
-            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             ExportModes modes,
             bool showExcel,
             IWin32Window parentWnd,
-            bool showProgressForm
-            )
+            bool showProgressForm,
+            IEnumerable<IWorkbookPostProcessor> additionalProcessors)
         {
             lock (syncObj)
             {
                 return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
-                                             new[] { reportCaptionDetails }, reportsCaptionAdditionalDetails, 
+                                             new[] {reportCaptionDetails},
                                              showProgressForm, modes, showExcel, null,
-                                             parentWnd);
+                                             parentWnd, additionalProcessors);
             }
         }
 
@@ -510,17 +503,17 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             IList<string> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
-            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             ExportModes modes,
             bool showExcel,
-            IWin32Window parentWnd
+            IWin32Window parentWnd,
+            IEnumerable <IWorkbookPostProcessor> additionalProcessors
             )
         {
             lock (syncObj)
             {
                 return InternalExportToExcel(view, dataSources, filename, reportsCaptions,
-                                             reportsCaptionDetails, reportsCaptionAdditionalDetails, 
-                                             true, modes, showExcel, null, parentWnd);
+                                             reportsCaptionDetails,
+                                             true, modes, showExcel, null, parentWnd, additionalProcessors);
             }
         }
 
@@ -535,23 +528,24 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
         /// <param name="onComplete">Делегат завершения операции эскпорта</param>
+        /// <param name="additionalProcessors">Дополнительные обработчики файла, или Null, если они не нужны.</param>
         public static IList<string> ExportToExcelAsync(
             GridView view,
             IList viewData,
             String filename,
             String reportCaption,
             IList<String> reportCaptionDetails,
-            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             ExportModes modes,
             bool showExcel,
-            LongOperationCompleteDelegate onComplete
+            LongOperationCompleteDelegate onComplete,
+            IEnumerable<IWorkbookPostProcessor> additionalProcessors
             )
         {
             lock (syncObj)
             {
                 return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
-                                             new[] { reportCaptionDetails }, reportsCaptionAdditionalDetails, false,
-                                             modes, showExcel, onComplete, null);
+                                             new[] { reportCaptionDetails }, false,
+                                             modes, showExcel, onComplete, null, additionalProcessors);
             }
         }
 
@@ -588,12 +582,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             IList<String> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
-            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             bool showProgressForm,
             ExportModes modes,
             bool showExcel,
             LongOperationCompleteDelegate onComplete,
-            IWin32Window parentWnd
+            IWin32Window parentWnd,
+            IEnumerable<IWorkbookPostProcessor> additionalProcessors
             )
         {
             lock (syncObj)
@@ -637,7 +631,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     filename,
                     reportsCaptions,
                     reportsCaptionDetails,
-                    reportsCaptionAdditionalDetails,
                     showProgressForm,
                     selectedOnly ? modes : modes & ~ExportModes.SelectedOnly,
                     selectedRowInd, showExcel, onComplete,
@@ -649,7 +642,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     null,
                     GetEventDelegate(view, "customColumnDisplayText") as CustomColumnDisplayTextEventHandler,
                     columnsTags,
-                    parentWnd);
+                    parentWnd,
+                    additionalProcessors);
             }
         }
 
@@ -660,7 +654,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             String filename,
             IList<String> reportsCaptions,
             IList<IList<string>> reportsCaptionDetails,
-            ExcelTimesheetHeader reportsCaptionAdditionalDetails,
             bool showProgressForm,
             ExportModes modes,
             int selectedRowInd, 
@@ -673,7 +666,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             RowCellCustomDrawEventHandler cellCustomDrawDelegate,
             CustomColumnDisplayTextEventHandler сustomColumnDisplayTextDelegate,
             Dictionary<string, object> columnsTags,
-            IWin32Window parentWnd
+            IWin32Window parentWnd,
+            IEnumerable <IWorkbookPostProcessor> additionalProcessors
             )
         {
             lock (syncObj)
@@ -702,8 +696,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     isBandedGridView,
                     viewData,
                     reportsCaptions,
-                    reportsCaptionDetails,
-                    reportsCaptionAdditionalDetails,
+                    reportsCaptionDetails,                    
                     instance.InnerExportComplete,
                     onProgress,
                     filename,
@@ -716,8 +709,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     customSummaryDelegate,
                     cellCustomDrawDelegate,
                     сustomColumnDisplayTextDelegate,
-                    columnsTags
-                    );
+                    columnsTags,
+                    additionalProcessors);
                 prms.IsWaitFinishedExport = !showProgressForm && !showExcel;
 
                 // запускаем нить экспорта с низким приоритетом
@@ -808,7 +801,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
             if (onExportComplete != null)
                 onExportComplete(msg, generatedFiles);
         }
-
 
         private excelExportHelperDummyForm DummyForm { get; set;}
 
