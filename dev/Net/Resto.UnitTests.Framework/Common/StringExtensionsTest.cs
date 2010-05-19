@@ -65,13 +65,13 @@ namespace Resto.UnitTests.Framework.Common
         [TestMethod]
         public void StringExtensions_Capitalize_OneWord()
         {
-            Assert.AreEqual("One", "oNe".Capitalize());
+            Assert.AreEqual("ONe", "oNe".Capitalize());
         }
 
         [TestMethod]
         public void StringExtensions_Capitalize_FewWords()
         {
-            Assert.AreEqual("Hello, world!", "heLLo, WORLd!".Capitalize());
+            Assert.AreEqual("HeLLo, WORLd!", "heLLo, WORLd!".Capitalize());
         }
 
         [TestMethod]
@@ -91,13 +91,13 @@ namespace Resto.UnitTests.Framework.Common
         [TestMethod]
         public void StringExtensions_CapitalizeWords_OneWord()
         {
-            Assert.AreEqual("One", "oNe".CapitalizeWords());
+            Assert.AreEqual("ONe", "oNe".CapitalizeWords());
         }
 
         [TestMethod]
         public void StringExtensions_CapitalizeWords_FewWords()
         {
-            Assert.AreEqual("Hello, World!", "heLLo, WORLd!".CapitalizeWords());
+            Assert.AreEqual("HeLLo, WORLd!", "heLLo, WORLd!".CapitalizeWords());
         }
     }
 }
