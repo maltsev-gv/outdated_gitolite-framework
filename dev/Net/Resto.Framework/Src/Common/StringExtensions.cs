@@ -48,12 +48,10 @@ namespace Resto.Framework.Common
         {
             if (str == null)
                 throw new ArgumentNullException("str");
-
             if (str.Length == 0)
                 return string.Empty;
 
-            var result = str.ToLowerInvariant();
-            return char.ToUpperInvariant(result[0]) + result.Substring(1);
+            return char.ToUpper(str[0]) + str.Substring(1);
         }
 
         public static string CapitalizeWords(this string str)
