@@ -8,6 +8,7 @@ using System.Xml;
 using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Data;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Xml
 {
@@ -15,6 +16,16 @@ namespace Resto.Framework.Xml
 
     public class CompoundConverter : ITypeConverter
     {
+        #region Делегаты для проверки PersistedEntity.
+
+        // Делегат по умолчанию для проверки PersistedEntity.
+        private static readonly Action<PersistedEntity> defaultPersistedEntityCheck = entity => { };
+
+        // Перегруженный делегат для проверки PersistedEntity.
+        private static Action<PersistedEntity> overridedPersistedEntityCheck;
+
+        #endregion Делегаты для проверки PersistedEntity.
+
         #region Оптимизация чтения/записи данных в объекты
 
         // Делегат для доступа к RtFieldInfo.GetValue
@@ -122,6 +133,23 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
+        /// Инициализация делегата для проверки PersistedEntity.
+        /// </summary>
+        /// <param name="check"></param>
+        public static void OverridePersistedEntityCheck(Action<PersistedEntity> check)
+        {
+            overridedPersistedEntityCheck = check;
+        }
+
+        /// <summary>
+        /// Делегат для проверки PersistedEntity.
+        /// </summary>
+        private static Action<PersistedEntity> PersistedEntityCheck
+        {
+            get { return overridedPersistedEntityCheck ?? defaultPersistedEntityCheck; }
+        }        
+
+        /// <summary>
         /// Указать поле, которое будет игнорироваться при сериализации/десериализации
         /// </summary>
         /// <param name="type">Тип</param>
@@ -218,6 +246,8 @@ namespace Resto.Framework.Xml
             if (isPersistedEntity && !byValue)
             {
                 PersistedEntity entity = (PersistedEntity)value;
+                // проверяется, содержится ли объект в кэше
+                PersistedEntityCheck(entity);
                 String idStr = GuidGenerator.FormatGuid(entity.Id);
                 writer.WriteString(idStr);
             }

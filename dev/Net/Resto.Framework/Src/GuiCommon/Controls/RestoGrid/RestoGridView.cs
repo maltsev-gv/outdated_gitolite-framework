@@ -142,6 +142,17 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        protected override void RaiseCustomDrawCell(DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        {
+            if(e.CellValue != null && !string.IsNullOrEmpty(e.CellValue.ToString()) && string.IsNullOrEmpty(e.DisplayText))
+            {
+                // временное решение в рамках RMS-16564
+                // причина - если комплишен не содержит объект, Грид не выводит информацию о нём, даже если объект есть в DataSource.
+                e.DisplayText = e.CellValue.ToString();
+            }
+            base.RaiseCustomDrawCell(e);
+        }
+
         internal new void SetGridControl(DevExpress.XtraGrid.GridControl grid)
         {
             base.SetGridControl(grid);

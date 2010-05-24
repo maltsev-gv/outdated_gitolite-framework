@@ -851,6 +851,7 @@
     <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
     <Compile Include="Src\Common\WinApi.Credentials.cs" />
     <Compile Include="Src\Common\WinApi.General.cs" />
+    <Compile Include="Src\Common\XML\NotInCacheException.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
     <Compile Include="Src\GuiCommon\Controls\UserCredentialsDialog.cs">
