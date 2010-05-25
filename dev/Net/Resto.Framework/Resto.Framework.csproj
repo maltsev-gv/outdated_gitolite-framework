@@ -822,6 +822,8 @@
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
     <Compile Include="Src\Common\PropertyComparer.cs" />
     <Compile Include="Src\Common\TaskUtils.cs" />
+    <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
+    <Compile Include="Src\Common\Text\EncodingsManager.cs" />
     <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
