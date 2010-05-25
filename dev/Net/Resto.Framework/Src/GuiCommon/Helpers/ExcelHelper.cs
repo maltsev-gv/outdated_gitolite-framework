@@ -527,7 +527,7 @@ namespace Resto.Framework.UI.Common
             object cellToEdit = null;
             try
             {
-                ActivateRange(sheet, targetCell);
+                SelectRange(sheet, targetCell);
                 cellToEdit = GetSelection(appObj);
                 ReflectionHelper.SetProperty(cellToEdit, "Value", value);
             }
@@ -599,11 +599,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// јктивирует данный диапазон €чеек на листе.
+        /// ¬ыдел€ет данный диапазон €чеек на листе.
         /// </summary>
         /// <param name="sheet">Ћист.</param>
-        /// <param name="rangeToActivate">ƒиапазон €чеек дл€ активации.</param>
-        public static void ActivateRange(object sheet, string rangeToActivate)
+        /// <param name="rangeToActivate">ƒиапазон €чеек дл€ выделени€.</param>
+        public static void SelectRange(object sheet, string rangeToActivate)
         {
             object range = null;
             try
@@ -652,18 +652,14 @@ namespace Resto.Framework.UI.Common
         /// <param name="appObj">ќбъект приложени€</param>
         public static void ActivateFirstSheet(object appObj)
         {
-            object firstSheet = null;
             object firstWorkbook = null;
             try
             {
                 firstWorkbook = GetFirstWorkbook(appObj);
-                firstSheet = GetSheet(firstWorkbook, 1);
-                ReflectionHelper.CallMethod(firstSheet, "Activate");
-                ActivateFirstCell(firstSheet);
+                ActivateFirstSheet(appObj, firstWorkbook);
             }
             finally
             {
-                ReleaseComReference(ref firstSheet);
                 ReleaseComReference(ref firstWorkbook);
             }
         }
@@ -1305,11 +1301,26 @@ namespace Resto.Framework.UI.Common
             //oModule.CodeModule.AddFromString(sCode);
 
             const int vbext_ct_StdModule = 1;
-            object vbProject = ReflectionHelper.GetProperty(workbook, "VBProject");
-            object vbComponents = ReflectionHelper.GetProperty(vbProject, "VBComponents");
-            object newModule = ReflectionHelper.CallMethod(vbComponents, "Add", vbext_ct_StdModule);
-            object codeModule = ReflectionHelper.GetProperty(newModule, "CodeModule");
-            ReflectionHelper.CallMethod(codeModule, "AddFromString", sCode);
+            object vbProject = null;
+            object vbComponents = null;
+            object newModule = null;
+            object codeModule = null;
+            try
+            {
+                vbProject = ReflectionHelper.GetProperty(workbook, "VBProject");
+                vbComponents = ReflectionHelper.GetProperty(vbProject, "VBComponents");
+                newModule = ReflectionHelper.CallMethod(vbComponents, "Add", vbext_ct_StdModule);
+                codeModule = ReflectionHelper.GetProperty(newModule, "CodeModule");
+                ReflectionHelper.CallMethod(codeModule, "AddFromString", sCode);
+            }
+            finally
+            {
+                ReleaseComReference(ref vbProject);
+                ReleaseComReference(ref vbComponents);
+                ReleaseComReference(ref newModule);
+                ReleaseComReference(ref codeModule);
+            }
+            
         }
     }
 
