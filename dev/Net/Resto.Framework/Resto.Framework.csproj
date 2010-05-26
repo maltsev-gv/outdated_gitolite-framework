@@ -358,7 +358,7 @@
     <Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
     <Compile Include="Src\Common\Helpers\UnityHelper.cs" />
     <Compile Include="Src\Common\Helpers\UserProfilesHelper.cs" />
-    <Compile Include="Src\Common\Helpers\Win32Helper.cs" />
+    <Compile Include="Src\Common\Helpers\Win32KernelObjectsHelper.cs" />
     <Compile Include="Src\Common\ICustomCollections.cs" />
     <Compile Include="Src\Common\IDiscountTypeManager.cs" />
     <Compile Include="Src\Common\Interval.cs" />
@@ -821,6 +821,7 @@
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
     <Compile Include="Src\Common\PropertyComparer.cs" />
+    <Compile Include="Src\Common\SingleInstance.cs" />
     <Compile Include="Src\Common\TaskUtils.cs" />
     <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
     <Compile Include="Src\Common\Text\EncodingsManager.cs" />

@@ -10,6 +10,7 @@ namespace Resto.Framework.Common
     /// <summary>
     /// Приложение, которое может быть запущенно только в одном экземпляре
     /// </summary>
+    [Obsolete("Класс некорректен, будет удален в ближайших версиях. Следует использовать SingleInstance")]
     public static class SingleApplication
     {
         #region Constants

@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.Remoting;
 using System.Runtime.Remoting.Channels;
 using System.Runtime.Remoting.Channels.Ipc;
-using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Threading;
 
@@ -133,19 +132,9 @@ namespace Resto.Framework.Common
                 SERVER_CHANNEL_NAME,
                 WellKnownObjectMode.Singleton);
 
-            MutexSecurity mutexSecurity = new MutexSecurity();
-
-            SecurityIdentifier sidOwner = new SecurityIdentifier(WellKnownSidType.CreatorOwnerSid, null);
-            SecurityIdentifier sidAuthUser = new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null);
-
-            MutexAccessRule rule = new MutexAccessRule(sidOwner, MutexRights.FullControl, AccessControlType.Allow);
-            mutexSecurity.AddAccessRule(rule);
-
-            rule = new MutexAccessRule(sidAuthUser, MutexRights.FullControl, AccessControlType.Allow);
-            mutexSecurity.AddAccessRule(rule);
-
             bool isNew;
-            Mutex mutex = new Mutex(false, Win32Helper.NormalizeKernelObjectName(channelName), out isNew, mutexSecurity);
+            Mutex mutex = new Mutex(false, Win32KernelObjectsHelper.EnsureIsGlobalNamespace(channelName), out isNew, 
+                Win32KernelObjectsHelper.CreateFullAccessMutexSecurity());
 
             createdMutexes.Add(channelName, mutex);
 
@@ -231,7 +220,7 @@ namespace Resto.Framework.Common
             {
                 string mutexName = GetChannelName(objectInterfaceName, i);
 
-                if (Win32Helper.MutexExists(mutexName))
+                if (Win32KernelObjectsHelper.MutexExists(mutexName))
                 {
                     result.Add(mutexName);
                 }
