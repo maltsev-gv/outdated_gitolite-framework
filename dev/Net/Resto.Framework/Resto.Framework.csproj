@@ -813,7 +813,6 @@
     <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceTree.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceWrapper.cs" />
-    <Compile Include="Src\Common\Helpers\MouseClickCountHelper.cs" />
     <Compile Include="Src\Common\ObjectExtensions.cs" />
     <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
     <Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
