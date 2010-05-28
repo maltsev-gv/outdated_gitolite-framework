@@ -6,6 +6,8 @@ namespace Resto.Framework.Common
 {
     public static class DecimalUtils
     {
+        private const decimal MIN_WEIGHT = 0.001m;
+
         private static CultureInfo FormatCulture
         {
             get { return CultureInfo.CurrentCulture; }
@@ -52,6 +54,12 @@ namespace Resto.Framework.Common
         public static decimal WeightRound(this decimal amount, int decimals)
         {
             return Math.Round(amount, decimals, MidpointRounding.AwayFromZero);
+        }
+
+        public static decimal WeightCeiling(this decimal amount)
+        {
+            decimal rounded = WeightRound(amount);
+            return rounded >= amount ? rounded : rounded + MIN_WEIGHT;
         }
 
         [Obsolete("Для распределения денежных сумм в зависимости от текущей валюты нужно использовать CurrencyHelper.CurrencySpecificDistributeUniformly")]
@@ -120,8 +128,6 @@ namespace Resto.Framework.Common
 
         public static decimal[] SplitWeight(this decimal value, int parts)
         {
-            const decimal MIN_WEIGHT = 0.001m;
-
             if (parts < 1)
                 throw new ArgumentOutOfRangeException("parts", parts, "Parts must be greater or equal than 1.");
             if (value < 0)
