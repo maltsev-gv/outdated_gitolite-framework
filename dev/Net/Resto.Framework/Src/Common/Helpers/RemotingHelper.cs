@@ -133,7 +133,7 @@ namespace Resto.Framework.Common
                 WellKnownObjectMode.Singleton);
 
             bool isNew;
-            Mutex mutex = new Mutex(false, Win32KernelObjectsHelper.EnsureIsGlobalNamespace(channelName), out isNew, 
+            Mutex mutex = new Mutex(false, Win32KernelObjectsHelper.GetKernelObjectName(channelName, true), out isNew, 
                 Win32KernelObjectsHelper.CreateFullAccessMutexSecurity());
 
             createdMutexes.Add(channelName, mutex);

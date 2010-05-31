@@ -37,7 +37,7 @@ namespace Resto.Framework.Common
             try
             {
                 EventWaitHandle result = EventWaitHandle.OpenExisting(
-                    Win32KernelObjectsHelper.EnsureIsGlobalNamespace(name), 
+                    Win32KernelObjectsHelper.GetKernelObjectName(name, true),
                     EventWaitHandleRights.FullControl);
                 if (reset)
                 {
@@ -58,7 +58,7 @@ namespace Resto.Framework.Common
                 EventWaitHandle result = new EventWaitHandle(
                     false, 
                     EventResetMode.AutoReset, 
-                    Win32KernelObjectsHelper.EnsureIsGlobalNamespace(name));
+                    Win32KernelObjectsHelper.GetKernelObjectName(name, true));
                 SetFullAccessRights(result);
                 return result;
             }

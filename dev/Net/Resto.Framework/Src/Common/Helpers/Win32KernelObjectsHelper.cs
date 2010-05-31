@@ -10,10 +10,17 @@ namespace Resto.Framework.Common
     {
         private const string GlobalNamespacePrefix = "Global\\";
 
-        public static string EnsureIsGlobalNamespace(string name)
+        public static string GetKernelObjectName(string name, bool visibleForAllTerminalSessions)
         {
-            if (name.StartsWith(GlobalNamespacePrefix)) return name;
-            return GlobalNamespacePrefix + name;
+            if (!visibleForAllTerminalSessions && name.StartsWith(GlobalNamespacePrefix))
+            {
+                return "_" + name;
+            }
+            if (visibleForAllTerminalSessions)
+            {
+                return (name.StartsWith(GlobalNamespacePrefix)) ? name : GlobalNamespacePrefix + name;
+            }
+            return name;
         }
 
         [DllImport("kernel32.dll")]
@@ -25,7 +32,7 @@ namespace Resto.Framework.Common
             using (SafeHandle mutexHandle = OpenMutex(
                 (uint)MutexRights.Synchronize,
                 false,
-                findInAllSessions ? EnsureIsGlobalNamespace(mutexName) : mutexName))
+                GetKernelObjectName(mutexName, findInAllSessions)))
             {
                 return !mutexHandle.IsInvalid;
             }
