@@ -34,7 +34,7 @@ namespace Resto.Framework.Common
             {
                 // если метод вызыван для другого имени мьютекса или с другой областью видимости, 
                 // что противоречит логике использования данного класса - падаем с исключением
-                if (!string.IsNullOrEmpty(mutexName) && string.Compare(mutexName, newMutexName, true) != 0)
+                if (!string.IsNullOrEmpty(mutexName) && string.Compare(mutexName, newMutexName, false) != 0)
                 {
                     throw new ArgumentException("Must be unique for application", "uniqueInstanceName");
                 }

@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System;
+using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.AccessControl;
 using System.Security.Principal;
@@ -12,15 +13,11 @@ namespace Resto.Framework.Common
 
         public static string GetKernelObjectName(string name, bool visibleForAllTerminalSessions)
         {
-            if (!visibleForAllTerminalSessions && name.StartsWith(GlobalNamespacePrefix))
+            if (name.Contains("\\"))
             {
-                return "_" + name;
+                throw new ArgumentException("name");
             }
-            if (visibleForAllTerminalSessions)
-            {
-                return (name.StartsWith(GlobalNamespacePrefix)) ? name : GlobalNamespacePrefix + name;
-            }
-            return name;
+            return visibleForAllTerminalSessions ? GlobalNamespacePrefix + name : name;
         }
 
         [DllImport("kernel32.dll")]
