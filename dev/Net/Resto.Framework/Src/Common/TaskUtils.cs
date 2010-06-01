@@ -145,5 +145,20 @@ namespace Resto.Framework.Common
                 }
             }
         }
+
+        /// <summary>
+        /// Если задача завершается исключением, пробрасывает это исключение в главный поток.
+        /// </summary>        
+        public static void RethrowExceptionToMainThread([NotNull] this Task task)
+        {
+            task.ContinueWith(r => ThrowExceptionInMainThread(r.Exception), TaskContinuationOptions.OnlyOnFaulted);
+        }
+
+        private static void ThrowExceptionInMainThread(Exception exception)
+        {
+            if (exception == null)
+                return;
+            UiDispatcher.Execute(() => { throw exception; });
+        }
     }
 }
