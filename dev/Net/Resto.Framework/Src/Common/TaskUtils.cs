@@ -148,13 +148,16 @@ namespace Resto.Framework.Common
 
         /// <summary>
         /// Если задача завершается исключением, пробрасывает это исключение в главный поток.
-        /// </summary>        
-        public static void RethrowExceptionToMainThread([NotNull] this Task task)
+        /// </summary>    
+        /// <returns>Возвращает исходную задачу (fluent-интерфейс).</returns>
+        [NotNull]
+        public static Task RethrowExceptionToUiThread([NotNull] this Task task)
         {
-            task.ContinueWith(r => ThrowExceptionInMainThread(r.Exception), TaskContinuationOptions.OnlyOnFaulted);
+            task.ContinueWith(r => ThrowExceptionInUiThread(r.Exception), TaskContinuationOptions.OnlyOnFaulted);
+            return task;
         }
 
-        private static void ThrowExceptionInMainThread(Exception exception)
+        private static void ThrowExceptionInUiThread(Exception exception)
         {
             if (exception == null)
                 return;
