@@ -146,8 +146,7 @@ namespace Resto.Framework.UI.Common
         {
             if(e.CellValue != null && !string.IsNullOrEmpty(e.CellValue.ToString()) && string.IsNullOrEmpty(e.DisplayText))
             {
-                // временное решение в рамках RMS-16564
-                // причина - если комплишен не содержит объект, Грид не выводит информацию о нём, даже если объект есть в DataSource.
+                //TODO: RMS-17852 (временное решение в рамках RMS-16564)
                 e.DisplayText = e.CellValue.ToString();
             }
             base.RaiseCustomDrawCell(e);
