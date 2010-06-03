@@ -30,6 +30,14 @@
         }
 
         /// <summary>
+        /// Длина кода Code 11
+        /// </summary>
+        public static int Code11Length
+        {
+            get { return 11; }
+        }
+
+        /// <summary>
         /// 1-я цифра для штрихкодов внутреннего использования (EAN13)
         /// </summary>
         public static char InnerEAN13Prefix

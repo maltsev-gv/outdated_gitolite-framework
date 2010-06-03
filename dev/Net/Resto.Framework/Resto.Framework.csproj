@@ -806,6 +806,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Src\Common\Print\Doc.xsd" />
+    <Compile Include="Src\Common\BarCode\Code11Barcode.cs" />
     <Compile Include="Src\Common\BarCode\EAN8BarCode.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />

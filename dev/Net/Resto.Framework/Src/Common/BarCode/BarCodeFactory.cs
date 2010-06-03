@@ -23,6 +23,10 @@
             {
                 code = new EAN13BarCode();
             }
+            else if (data.Length == BarCodeInfo.Code11Length)
+            {
+                code = new Code11BarCode();
+            }
             else
             {
                 code = new EAN8BarCode();
