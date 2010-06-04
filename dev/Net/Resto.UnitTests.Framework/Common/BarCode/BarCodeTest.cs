@@ -19,9 +19,9 @@ namespace Resto.UnitTests.Framework.Common.BarCode
             BarCodeBase barCode_EAN_13 = BarCodeFactory.CreateLinearBarCode("1234567890123");
             Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
 
-            // Создаем заведомо неверный код длиной 11
-            BarCodeBase barCode_Bad11 = BarCodeFactory.CreateLinearBarCode("12345678901");
-            Assert.IsNull(barCode_Bad11);
+            // Создаем код Code11
+            BarCodeBase barCode_Code11 = BarCodeFactory.CreateLinearBarCode("12345678901");
+            Assert.IsTrue(barCode_Code11 as Code11BarCode != null);
 
             // Создаем заведомо неверный код длиной 14
             BarCodeBase barCode_Bad14 = BarCodeFactory.CreateLinearBarCode("12345678901234");
@@ -45,7 +45,7 @@ namespace Resto.UnitTests.Framework.Common.BarCode
             const string data2 = "777";
 
             // генерим код EAN-13
-            BarCodeBase barCode_EAN_13 = 
+            BarCodeBase barCode_EAN_13 =
                 BarCodeFactory.CreateLinearBarCode(RestoBarCodeGenerator.Generate(country, type, data1));
             Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
             Assert.AreEqual(barCode_EAN_13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
