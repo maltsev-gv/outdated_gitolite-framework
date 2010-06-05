@@ -351,13 +351,9 @@ namespace Resto.Framework.UI.Common
             view.GroupPanelText = text + view.GroupPanelText;
         }
 
-        public void CreateFieldChooser(Control control)
+        public void CreateFieldChooser()
         {
-            string layoutName = string.Empty;
-            if(control != null)
-            {
-                layoutName = control.Parent != null ? control.Parent.Name : string.Empty;
-            }
+            string layoutName = Parent != null ? Parent.Name : string.Empty;
             CreateFieldChooser(layoutName);
         }
 
