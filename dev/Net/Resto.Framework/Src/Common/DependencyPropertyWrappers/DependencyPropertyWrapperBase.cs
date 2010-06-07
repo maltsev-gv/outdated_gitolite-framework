@@ -65,6 +65,15 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
             return callbacks;
         }
+
+        protected bool HasSubscribers()
+        {
+            mapLock.EnterReadLock();
+            var hasSubscribers = objectToHandlers.Count > 0;
+            mapLock.ExitReadLock();
+
+            return hasSubscribers;
+        }
         #endregion
 
         #region Methods Override

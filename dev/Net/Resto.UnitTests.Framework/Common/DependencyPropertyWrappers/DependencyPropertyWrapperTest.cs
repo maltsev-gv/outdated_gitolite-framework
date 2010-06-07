@@ -43,7 +43,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
         /// Тест по мотивам бага RMS-15131
         /// </summary>
         [TestMethod]
-        public void WrapperOfBaseModelProperty()
+        public void WrapperOfBaseModelProperty1()
         {
             var wrapper = DependencyPropertyWrapper.GetWrapperFor(AbstractBaseModel.DeletedProperty);
 
@@ -57,6 +57,35 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
 
             wrapper.RemoveValueChanged(first, callbackTotal);
             wrapper.RemoveValueChanged(second, callbackTotal);
+        }
+
+        /// <summary>
+        /// Тест по мотивам бага RMS-17981
+        /// </summary>
+        [TestMethod]
+        public void WrapperOfBaseModelProperty2()
+        {
+            var b = new Base();
+            var d = new Derived();
+
+            var metadata = DependencyPropertyWrapper.GetWrapperFor(Base.FooProperty);
+
+            var baseClassCallbackCounter = 0;
+            var derivedClassCallbackCounter = 0;
+
+            PropertyChangedCallback baseClassCallback = (_1, _2) => baseClassCallbackCounter++;
+            PropertyChangedCallback derivedClassCallback = (_1, _2) => derivedClassCallbackCounter++;
+
+            metadata.AddValueChanged(b, baseClassCallback);
+            metadata.AddValueChanged(d, derivedClassCallback);
+
+            d.Foo = 1;
+
+            metadata.RemoveValueChanged(b, baseClassCallback);
+            metadata.RemoveValueChanged(d, derivedClassCallback);
+
+            Assert.AreEqual(0, baseClassCallbackCounter);
+            Assert.AreEqual(1, derivedClassCallbackCounter);
         }
 
         private static void WrapperSubscribeTest(IDependencyPropertyWrapper wrapper, Action<Model, int> setPropValue)
@@ -136,6 +165,8 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
             Assert.AreEqual(0, counter1);
             Assert.AreEqual(0, counter2);
         }
+
+
     }
 
     public sealed class Model : DependencyObject
@@ -187,4 +218,18 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
     class ChildModel : AbstractBaseModel { }
 
     class GrandChildModel : ChildModel { }
+
+    public class Base : ModelBase<Base>
+    {
+        public static readonly DependencyProperty FooProperty = Register(m => m.Foo, new HandleChangesPropertyMetadata(0));
+
+        public int Foo
+        {
+            get { return (int)GetValue(FooProperty); }
+            set { SetValue(FooProperty, value); }
+        }   
+    }
+
+    public sealed class Derived : Base
+    {}
 }
