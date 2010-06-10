@@ -3,9 +3,15 @@ using System.Linq;
 
 namespace Resto.Framework.Common.Search
 {
-    public class SearcherMatch<TObj>
+    public abstract class SearcherMatch
+    {
+        public abstract object ObjectUntyped { get; }
+    }
+
+    public class SearcherMatch<TObj> : SearcherMatch
     {
         public TObj Object { get; private set; }
+        public override object ObjectUntyped { get { return Object; } }
         public List<SearcherMatchItem> Matches { get; private set; }
 
         public SearcherMatch(TObj obj)
