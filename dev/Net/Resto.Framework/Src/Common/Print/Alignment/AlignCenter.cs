@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Resto.Framework.Common.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Alignment
 {
@@ -12,16 +13,18 @@ namespace Resto.CashServer.Agent.Print.Alignment
         {
             Instance = new AlignCenter();
         }
-        
-        public override void Format(StringBuilder line, int width, string fillSymbols)
-        {
-            var leftLength = (width - line.Length)/2;
-            var rigthLength = width - line.Length - leftLength;
-            var leftStart = 0;
-            var rightStart = leftLength + line.Length;
 
-            Fill(line, leftStart, leftLength, fillSymbols);
-            Fill(line, rightStart, rigthLength, fillSymbols);
+        public override void Format(StringBuilder line, int tapeCurrentWidth, string fillSymbols, ICharWidthProvider charWidthProvider)
+        {
+            var lineLengthOnTape = GetCharsWidth(line, charWidthProvider);
+
+            var leftLength = (tapeCurrentWidth - lineLengthOnTape) / 2;
+            var leftStart = 0;
+            Fill(line, leftStart, leftLength, fillSymbols, charWidthProvider);
+
+            var rigthLength = tapeCurrentWidth - lineLengthOnTape - leftLength;
+            var rightStart = line.Length;
+            Fill(line, rightStart, rigthLength, fillSymbols, charWidthProvider);
         }
     }
 }

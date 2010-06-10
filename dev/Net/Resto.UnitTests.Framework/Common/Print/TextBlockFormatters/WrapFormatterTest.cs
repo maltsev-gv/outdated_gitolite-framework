@@ -19,8 +19,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             lineLength = 20;
             position = 10;
 
-            textBlock.ExpectGet(tb => tb.LineLength).Returns(() => lineLength);
-            textBlock.ExpectGet(tb => tb.Position).Returns(() => position);
+            textBlock.Expect(tb => tb.GetCharWidth(It.IsAny<char>())).Returns(1);
         }
         
         [TestMethod]
@@ -28,7 +27,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         {
             var str = Randomizer.GetRandomString(5);
             textBlock.Expect(tb => tb.Append(str, 0, 5)).Callback(() => position = 15);
-            WrapFormatter.Instance.Format(textBlock.Object, str);
+            new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(15, position);
             textBlock.VerifyAll();
         }
@@ -45,7 +44,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
                                                                                       Assert.AreEqual(lineLength, position);
                                                                                       position = 0;
             });
-            WrapFormatter.Instance.Format(textBlock.Object, str);
+            new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(5, position);
             textBlock.VerifyAll();
         }
@@ -64,7 +63,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
                                                                                        Assert.AreEqual(lineLength, position);
                                                                                        position = 0;
                                                                                    });
-            WrapFormatter.Instance.Format(textBlock.Object, str);
+            new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(8, position);
             textBlock.VerifyAll();
         }
@@ -83,7 +82,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
                                                                                        Assert.AreEqual(lineLength, position);
                                                                                        position = 0;
                                                                                    });
-            WrapFormatter.Instance.Format(textBlock.Object, str);
+            new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(6, position);
             textBlock.VerifyAll();
         }
@@ -102,7 +101,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
                                                                                     Assert.AreEqual(lineLength, position);
                                                                                     position = 0;
                                                                                 });
-            WrapFormatter.Instance.Format(textBlock.Object, str);
+            new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(20, position);
             textBlock.VerifyAll();
         }
@@ -122,7 +121,7 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
                                                                                        Assert.AreEqual(lineLength, position);
                                                                                        position = 0;
                                                                                    });
-            WrapFormatter.Instance.Format(textBlock.Object, str);
+            new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(10, position);
             textBlock.VerifyAll();
         }

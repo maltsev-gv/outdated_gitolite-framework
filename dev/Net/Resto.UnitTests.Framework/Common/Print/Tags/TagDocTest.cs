@@ -105,7 +105,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         {
             tapeMock
                 .ExpectSet(t => t.TextBlockFormatter)
-                .Callback(f => Assert.AreEqual(CutFormatter.Instance, f));
+                .Callback(f => Assert.AreEqual(typeof(CutFormatter), f.GetType()));
             TagDoc_Format("formatter", TagFormatter.Cut.Name);
         }
 
@@ -114,7 +114,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         {
             tapeMock
                 .ExpectSet(t => t.TextBlockFormatter)
-                .Callback(f => Assert.AreEqual(SplitFormatter.Instance, f));
+                .Callback(f => Assert.AreEqual(typeof(SplitFormatter), f.GetType()));
             TagDoc_Format("formatter", TagFormatter.Split.Name);
         }
 
@@ -123,7 +123,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         {
             tapeMock
                 .ExpectSet(t => t.TextBlockFormatter)
-                .Callback(f => Assert.AreEqual(WrapFormatter.Instance, f));
+                .Callback(f => Assert.AreEqual(typeof(WrapFormatter), f.GetType()));
             TagDoc_Format("formatter", TagFormatter.Wrap.Name);
         }
 

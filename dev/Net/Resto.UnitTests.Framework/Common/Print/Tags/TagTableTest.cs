@@ -9,6 +9,7 @@ using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.Tags;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
@@ -23,6 +24,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         private Mock<ITape> tapeMock;
         private Dictionary<string, ITag> tags;
         private FontPack fonts;
+        private ICharWidthProvider charWidthProvider;
         private IAlign parentTapeAlign;
         private Font parentTapeFont;
         private ITextBlockFormatter parentTapeFormatter;
@@ -45,15 +47,19 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             table.AppendChild(cells);
 
             tags = new Dictionary<string, ITag> 
-                       {
-                           {doc.DocumentElement.Name, TagDoc.Instance},
-                           {table.Name, TagTable.Instance}
-                       };
+            {
+                {doc.DocumentElement.Name, TagDoc.Instance},
+                {table.Name, TagTable.Instance}
+            };
 
             tapeMock = Mockery.Create<ITape>();
 
             fonts = CreateFontPack(40, 30, 20);
             tapeMock.ExpectGet(t => t.Fonts).Returns(fonts);
+
+            charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
+            charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
+            tapeMock.ExpectGet(t => t.CharWidthProvider).Returns(charWidthProvider);
 
             parentTapeAlign = null;
             parentTapeFont = null;
@@ -73,7 +79,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         {
             parentTapeFont = fonts.Font1;
             parentTapeAlign = AlignRight.Instance;
-            parentTapeFormatter = CutFormatter.Instance;
+            parentTapeFormatter = new CutFormatter();
             SetParentTapeGetters();
 
             AppendColumn("10");
@@ -275,9 +281,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         public void TagTable_Format_FormatterCut()
         {
             parentTapeFormatter = Randomizer.GetRandomObject<ITextBlockFormatter>(
-                SplitFormatter.Instance, WrapFormatter.Instance);
+                new SplitFormatter(), new WrapFormatter());
             FormatWithAttribute("formatter", TagFormatter.Cut.Name,
-                                (t, n, d) => Assert.AreEqual(CutFormatter.Instance, t.TextBlockFormatter),
+                                (t, n, d) => Assert.AreEqual(typeof(CutFormatter), t.TextBlockFormatter.GetType()),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter));
         }
@@ -286,9 +292,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         public void TagTable_Format_FormatterSplit()
         {
             parentTapeFormatter = Randomizer.GetRandomObject<ITextBlockFormatter>(
-                CutFormatter.Instance, WrapFormatter.Instance);
+                new CutFormatter(), new WrapFormatter());
             FormatWithAttribute("formatter", TagFormatter.Split.Name,
-                                (t, n, d) => Assert.AreEqual(SplitFormatter.Instance, t.TextBlockFormatter),
+                                (t, n, d) => Assert.AreEqual(typeof(SplitFormatter), t.TextBlockFormatter.GetType()),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter));
         }
@@ -297,9 +303,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         public void TagTable_Format_FormatterWrap()
         {
             parentTapeFormatter = Randomizer.GetRandomObject<ITextBlockFormatter>(
-                CutFormatter.Instance, SplitFormatter.Instance);
+                new CutFormatter(), new SplitFormatter());
             FormatWithAttribute("formatter", TagFormatter.Wrap.Name,
-                                (t, n, d) => Assert.AreEqual(WrapFormatter.Instance, t.TextBlockFormatter),
+                                (t, n, d) => Assert.AreEqual(typeof(WrapFormatter), t.TextBlockFormatter.GetType()),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter),
                                 (t, n, d) => Assert.AreEqual(parentTapeFormatter, t.TextBlockFormatter));
         }
@@ -638,7 +644,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         private static ITextBlockFormatter GetRandomFormatter()
         {
             return Randomizer.GetRandomObject<ITextBlockFormatter>(
-                CutFormatter.Instance, SplitFormatter.Instance, WrapFormatter.Instance);
+                new CutFormatter(), new SplitFormatter(), new WrapFormatter());
         }
 
         private void SetParentTapeGetters()

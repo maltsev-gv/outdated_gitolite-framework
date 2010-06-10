@@ -5,28 +5,28 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 {
     public class SplitFormatter : ITextBlockFormatter
     {
-        private const int LINE_START_DEFAULT = 0;
-        private const int WHITE_SPACE_DEFAULT_INDEX = -1;
+        private const int LineStartDefault = 0;
+        private const int WhiteSpaceDefaultIndex = -1;
 
         private static readonly char[] NoBreakSpace;
-        public static readonly SplitFormatter Instance;
 
         private int CharIndex { get; set; }
-        private int LineLength { get; set; }
+        private int TapeLineLength { get; set; }
         private int LineStart { get; set; }
         private ITextBlock TextBlock { get; set; }
         private string Text { get; set; }
         private int WhiteSpaceSequenceStart { get; set; }
         private int WhiteSpaceSequenceEnd { get; set; }
+        private int Position { get; set; }
 
         private bool IsRemainLengthExceeded
         {
-            get { return CharIndex - LineStart >= RemainLength; }
+            get { return CharIndex - LineStart >= RemainTextLength; }
         }
 
-        private bool IsWordExceededLineLength
+        private bool IsWordExceededTextLineLength
         {
-            get { return CharIndex - WhiteSpaceSequenceStart > LineLength; }
+            get { return CharIndex - WhiteSpaceSequenceStart > TextLineLength; }
         }
 
         private bool IsLastChar
@@ -44,44 +44,45 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             get { return WhiteSpaceSequenceEnd == CharIndex - 1; }
         }
 
-
-        private int RemainLength
+        private int TextLineLength
         {
-            get { return LineLength - TextBlock.Position; }
+            get; set;
+        }
+
+        private int RemainTextLength
+        {
+            get { return TextLineLength - Position; }
         }
 
         static SplitFormatter()
         {
             NoBreakSpace = new[] { '\u00A0', '\u202F', '\u2060', '\uFEFF' };
-            Instance = new SplitFormatter();
         }
 
-        private SplitFormatter() { }
-
-        private readonly object syncRoot = new object();
-
-        public void Format(ITextBlock textBlock, string text)
+        public void Format(ITextBlock textBlock, string text, int startPosition, int lineLength)
         {
-            lock (syncRoot)
+            TapeLineLength = lineLength;
+            TextBlock = textBlock;
+            Text = text;
+            LineStart = LineStartDefault;
+            WhiteSpaceSequenceStart = WhiteSpaceDefaultIndex;
+            WhiteSpaceSequenceEnd = WhiteSpaceDefaultIndex;
+
+            TextLineLength = CalculateTextLineLength();
+            Position = startPosition;
+
+            for (CharIndex = 0; CharIndex < Text.Length; CharIndex++)
             {
-                TextBlock = textBlock;
-                Text = text;
-
-                Reset();
-
-                for (CharIndex = 0; CharIndex < Text.Length; CharIndex++)
-                {
-                    HandleChar();
-                }
-                EnsureLastLineAppended();
+                HandleChar();
             }
+            EnsureLastLineAppended();
         }
 
         private void BreakLine()
         {
-            if (IsWordExceededLineLength)
+            if (IsWordExceededTextLineLength)
             {
-                TextBlock.Append(Text, LineStart, LineLength);
+                TextBlock.Append(Text, LineStart, TextLineLength);
                 HandleRN();
                 LineStart = CharIndex;
             }
@@ -93,7 +94,14 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
                 }
                 LineStart = WhiteSpaceSequenceEnd + 1;
             }
+            NewLine();
+        }
+
+        private void NewLine()
+        {
             TextBlock.NewLine();
+            Position = 0;
+            TextLineLength = CalculateTextLineLength();
         }
 
         private void EnsureLastLineAppended()
@@ -115,15 +123,14 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
         {
             if (IsLineSeparator(CharIndex))
             {
-                var lineLength = GetLineLengthBeforeLineBreak();
-                if (!IsLineOfSpacesBeforeCurrentChar) { TextBlock.Append(Text, LineStart, lineLength); }
+                var lineLengthBeforeLineBreak = GetLineLengthBeforeLineBreak();
+                if (!IsLineOfSpacesBeforeCurrentChar) { TextBlock.Append(Text, LineStart, lineLengthBeforeLineBreak); }
                 HandleRN();
                 LineStart = CharIndex + 1;
-                TextBlock.NewLine();
+                NewLine();
 
                 if (IsLastChar) { return; }
             }
-
             if (IsWhiteSpace(CharIndex))
             {
                 UpdateWhiteSpaceSequence();
@@ -154,18 +161,27 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
             return char.GetUnicodeCategory(c) == UnicodeCategory.LineSeparator || c == '\r' || c == '\n';
         }
 
+        private int CalculateTextLineLength()
+        {
+            var lengthOfText = 0;
+            var remainTapeLineLength = TapeLineLength - Position;
+            for (var i = LineStart; i < Text.Length; i++)
+            {
+                var c = Text[i];
+                var charWidth = TextBlock.GetCharWidth(c);
+                if (charWidth > remainTapeLineLength)
+                    return lengthOfText;
+
+                remainTapeLineLength -= charWidth;
+                lengthOfText++;
+            }
+            return lengthOfText + remainTapeLineLength;
+        }
+
         private bool IsWhiteSpace(int index)
         {
             var c = Text[index];
             return char.GetUnicodeCategory(c) == UnicodeCategory.SpaceSeparator && !NoBreakSpace.Contains(c);
-        }
-
-        private void Reset()
-        {
-            LineStart = LINE_START_DEFAULT;
-            WhiteSpaceSequenceStart = WHITE_SPACE_DEFAULT_INDEX;
-            WhiteSpaceSequenceEnd = WHITE_SPACE_DEFAULT_INDEX;
-            LineLength = TextBlock.LineLength;
         }
 
         private void UpdateWhiteSpaceSequence()

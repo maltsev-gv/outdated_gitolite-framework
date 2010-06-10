@@ -36,19 +36,19 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         [TestMethod]
         public void TagFormatter_CutFormat()
         {
-            TagFormatter_Format(CutFormatter.Instance, TagFormatter.Cut);
+            TagFormatter_Format(new CutFormatter(), TagFormatter.Cut);
         }
 
         [TestMethod]
         public void TagFormatter_SplitFormat()
         {
-            TagFormatter_Format(SplitFormatter.Instance, TagFormatter.Split);
+            TagFormatter_Format(new SplitFormatter(), TagFormatter.Split);
         }
 
         [TestMethod]
         public void TagFormatter_WrapFormat()
         {
-            TagFormatter_Format(WrapFormatter.Instance, TagFormatter.Wrap);
+            TagFormatter_Format(new WrapFormatter(), TagFormatter.Wrap);
         }
 
         private void TagFormatter_Format(ITextBlockFormatter formatter, ITag tag)
@@ -58,7 +58,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             tapeMock.ExpectSet(t => t.TextBlockFormatter).Callback(f => currentFormatter = f);
 
             childNodeTagMock.Expect(t => t.Format(tapeMock.Object, childNode, tags)).Callback(
-                () => Assert.AreSame(currentFormatter, formatter));
+                () => Assert.AreSame(currentFormatter.GetType(), formatter.GetType()));
 
             var node = doc.DocumentElement.AppendChild(doc.CreateElement(tag.Name));
             node.AppendChild(childNode);

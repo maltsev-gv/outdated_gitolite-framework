@@ -19,16 +19,15 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             lineLength = 20;
             position = 10;
 
-            textBlock.ExpectGet(tb => tb.LineLength).Returns(() => lineLength);
-            textBlock.ExpectGet(tb => tb.Position).Returns(() => position);
+            textBlock.Expect(tb => tb.GetCharWidth(It.IsAny<char>())).Returns(1);
         }
 
         [TestMethod]
         public void CutFormatter_Format_LineOf5Symbols()
         {
             var str = Randomizer.GetRandomString(5);
-            textBlock.Expect(tb => tb.Append(str)).Callback(() => position = 15);
-            CutFormatter.Instance.Format(textBlock.Object, str);
+            textBlock.Expect(tb => tb.Append(str, 0, 5)).Callback(() => position = 15);
+            new CutFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(15, position);
             textBlock.VerifyAll();
         }
@@ -37,8 +36,8 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         public void CutFormatter_Format_LineOf15Symbols()
         {
             var str = Randomizer.GetRandomString(15);
-            textBlock.Expect(tb => tb.Append(str.Substring(0, 10))).Callback(() => position = 20);
-            CutFormatter.Instance.Format(textBlock.Object, str);
+            textBlock.Expect(tb => tb.Append(str, 0, 10)).Callback(() => position = 20);
+            new CutFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(20, position);
             textBlock.VerifyAll();
         }
@@ -48,8 +47,8 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         {
             var str = Randomizer.GetRandomString(38);
 
-            textBlock.Expect(tb => tb.Append(str.Substring(0, 10))).Callback(() => position = 20);
-            CutFormatter.Instance.Format(textBlock.Object, str);
+            textBlock.Expect(tb => tb.Append(str, 0, 10)).Callback(() => position = 20);
+            new CutFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(20, position);
             textBlock.VerifyAll();
         }
@@ -61,13 +60,13 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             var str = Randomizer.GetRandomString(26);
             var order = new CallOrder();
 
-            textBlock.Expect(tb => tb.Append(str.Substring(0, 20))).InOrder(order, 1).Callback(() => position = 20);
+            textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 1).Callback(() => position = 20);
             textBlock.Expect(tb => tb.NewLine()).InOrder(order, 0).Callback(() =>
                                                                                 {
                                                                                     Assert.AreEqual(lineLength, position);
                                                                                     position = 0;
                                                                                 });
-            CutFormatter.Instance.Format(textBlock.Object, str);
+            new CutFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(20, position);
             textBlock.VerifyAll();
         }
@@ -78,8 +77,8 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             position = 0;
             var str = Randomizer.GetRandomString(40);
 
-            textBlock.Expect(tb => tb.Append(str.Substring(0, 20))).Callback(() => position = 20);
-            CutFormatter.Instance.Format(textBlock.Object, str);
+            textBlock.Expect(tb => tb.Append(str, 0, 20)).Callback(() => position = 20);
+            new CutFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(20, position);
             textBlock.VerifyAll();
         }
@@ -90,8 +89,8 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             var str = string.Format("{0} {1} {2} {3}", Randomizer.GetRandomString(7),
                                     Randomizer.GetRandomString(11), Randomizer.GetRandomString(9), Randomizer.GetRandomString(10));
 
-            textBlock.Expect(tb => tb.Append(str.Substring(0, 10))).Callback(() => position = 20);
-            CutFormatter.Instance.Format(textBlock.Object, str);
+            textBlock.Expect(tb => tb.Append(str, 0, 10)).Callback(() => position = 20);
+            new CutFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(20, position);
             textBlock.VerifyAll();
         }

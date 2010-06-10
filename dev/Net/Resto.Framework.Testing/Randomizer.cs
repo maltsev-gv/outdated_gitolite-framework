@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 
 namespace Resto.Framework.Testing
@@ -90,6 +91,19 @@ namespace Resto.Framework.Testing
             for (var i = 0; i < length; i++)
             {
                 RandomStringBuilder.Append(GetRandomCharInternal());
+            }
+            return WriteLog("Random string: ", RandomStringBuilder.ToString());
+        }
+
+        public static string GetRandomStringWithoutSpaces(int length)
+        {
+            RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
+            for (var i = 0; i < length; i++)
+            {
+                var c = GetRandomCharInternal();
+                while (char.GetUnicodeCategory(c) == UnicodeCategory.SpaceSeparator)
+                    c++;
+                RandomStringBuilder.Append(c);
             }
             return WriteLog("Random string: ", RandomStringBuilder.ToString());
         }

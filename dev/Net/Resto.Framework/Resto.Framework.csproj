@@ -820,6 +820,8 @@
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\CharWidthProviderFactory.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\ICharWidthProvider.cs" />
     <Compile Include="Src\Common\PropertyComparer.cs" />
     <Compile Include="Src\Common\SingleInstance.cs" />
     <Compile Include="Src\Common\TaskUtils.cs" />

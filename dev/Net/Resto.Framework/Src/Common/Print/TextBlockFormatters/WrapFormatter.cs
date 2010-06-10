@@ -4,27 +4,38 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 {
     public class WrapFormatter : ITextBlockFormatter
     {
-        public static readonly WrapFormatter Instance;
-        static WrapFormatter()
-        {
-            Instance = new WrapFormatter();
-        }
-
-        private WrapFormatter() { }
-        
-        public void Format(ITextBlock textBlock, string text)
+        public void Format(ITextBlock textBlock, string text, int position, int lineLength)
         {
             var start = 0;
-            var length = Math.Min(textBlock.LineLength - textBlock.Position, text.Length);
+            var tapeLength = 0;
+            var textLength = 0;
+            for (var i = 0; i < text.Length; i++)
+            {
+                var charWidth = textBlock.GetCharWidth(text[i]);
+                if (tapeLength + charWidth > lineLength - position)
+                    break;
+                tapeLength += charWidth;
+                textLength++;
+            }
+
             while (start < text.Length)
             {
-                if (start > 0 || length == 0)
+                if (start > 0 || tapeLength == 0)
                 {
                     textBlock.NewLine();
-                    length = Math.Min(textBlock.LineLength, text.Length - start);
+                    tapeLength = 0;
+                    textLength = 0;
+                    for (var i = start; i < text.Length && tapeLength < lineLength; i++)
+                    {
+                        var charWidth = textBlock.GetCharWidth(text[i]);
+                        if (tapeLength + charWidth > lineLength)
+                            break;
+                        tapeLength += charWidth;
+                        textLength++;
+                    }
                 }
-                textBlock.Append(text, start, length);
-                start += length;
+                textBlock.Append(text, start, textLength);
+                start += textLength;
             }
         }
     }

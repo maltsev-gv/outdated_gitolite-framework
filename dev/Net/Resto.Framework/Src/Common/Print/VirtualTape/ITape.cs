@@ -4,6 +4,7 @@ using System.Xml.Linq;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.Tags;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
+using Resto.Framework.Common.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
 {
@@ -13,6 +14,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         Font CurrentFont { get; }
         string FillSymbols { get; set; }
         FontPack Fonts { get; }
+        ICharWidthProvider CharWidthProvider { get; }
         ITextBlockFormatter TextBlockFormatter { get; set; }
         int TotalLength { get; }
 

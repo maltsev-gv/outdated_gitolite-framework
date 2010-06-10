@@ -1,9 +1,11 @@
-﻿using Resto.CashServer.Agent.Print.Tags;
+﻿using Moq;
+using Resto.CashServer.Agent.Print.Tags;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
 using System.Collections.Generic;
+using Resto.Framework.Common.Print.VirtualTape;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
@@ -14,10 +16,13 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         [TestMethod]
         public void TagNobr_Format()
         {
-            var tape = new Tape(CreateFontPack(20, 20, 20))
-                           {
-                               TextBlockFormatter = SplitFormatter.Instance
-                           };
+            var charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
+            charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
+
+            var tape = new Tape(CreateFontPack(20, 20, 20), charWidthProvider)
+            {
+                TextBlockFormatter = new SplitFormatter()
+            };
 
             var doc = new XmlDocument();
             doc.LoadXml("<doc></doc>");
@@ -39,8 +44,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             Assert.AreEqual(2, lines.Count);
             Assert.AreEqual(tape.CurrentFont.Esc + line1 + "\u00A0" + line2.Substring(0, 4), lines[0]);
             Assert.AreEqual(line2.Substring(4) + new string(' ', 10), lines[1]);
-        }
-
+        } 
+ 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
         {
             var font0 = new Font { Esc = "<f0>", Width = font0Width };

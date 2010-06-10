@@ -29,9 +29,9 @@ namespace Resto.CashServer.Agent.Print.Tags
                 {FONT_ATTRIBUTE, TagFont.F0.Name, tape => tape.SetFont(tape.Fonts.Font0)},
                 {FONT_ATTRIBUTE, TagFont.F1.Name, tape => tape.SetFont(tape.Fonts.Font1)},
                 {FONT_ATTRIBUTE, TagFont.F2.Name, tape => tape.SetFont(tape.Fonts.Font2)},
-                {FORMATTER_ATTRIBUTE, TagFormatter.Cut.Name, tape => tape.TextBlockFormatter = CutFormatter.Instance},
-                {FORMATTER_ATTRIBUTE, TagFormatter.Split.Name, tape => tape.TextBlockFormatter = SplitFormatter.Instance},
-                {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, tape => tape.TextBlockFormatter = WrapFormatter.Instance},
+                {FORMATTER_ATTRIBUTE, TagFormatter.Cut.Name, tape => tape.TextBlockFormatter = new CutFormatter() },
+                {FORMATTER_ATTRIBUTE, TagFormatter.Split.Name, tape => tape.TextBlockFormatter = new SplitFormatter() },
+                {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, tape => tape.TextBlockFormatter = new WrapFormatter() },
                 {BELL_ATTRIBUTE, string.Empty, tape => {}}
             };
         }

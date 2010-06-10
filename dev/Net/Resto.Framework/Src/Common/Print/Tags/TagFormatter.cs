@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Xml;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
@@ -10,25 +11,25 @@ namespace Resto.CashServer.Agent.Print.Tags
         public readonly static TagFormatter Cut;
         public readonly static TagFormatter Split;
         public readonly static TagFormatter Wrap;
-
-        private readonly ITextBlockFormatter Formatter;
+        private readonly Type FormatterType;
 
         static TagFormatter ()
         {
-            Cut = new TagFormatter("cut", CutFormatter.Instance);
-            Split = new TagFormatter("split", SplitFormatter.Instance);
-            Wrap = new TagFormatter("wrap", WrapFormatter.Instance);
+            Cut = new TagFormatter("cut", typeof(CutFormatter));
+            Split = new TagFormatter("split", typeof(SplitFormatter));
+            Wrap = new TagFormatter("wrap", typeof(WrapFormatter));
         }
 
-        private TagFormatter(string name, ITextBlockFormatter formatter) : base(name)
+        private TagFormatter(string name, Type formatterType) : base(name)
         {
-            Formatter = formatter;
+            FormatterType = formatterType;
         }
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
             var oldFormatter = tape.TextBlockFormatter;
-            tape.TextBlockFormatter = Formatter;
+            var formatter = (ITextBlockFormatter)Activator.CreateInstance(FormatterType);
+            tape.TextBlockFormatter = formatter;
             base.Format(tape, node, tags);
             tape.TextBlockFormatter = oldFormatter;
         }

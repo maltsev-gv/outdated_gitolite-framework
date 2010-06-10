@@ -9,6 +9,7 @@ using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.Tags;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape;
 using Resto.Framework.Testing;
 using Resto.Framework.Testing.PropertyTesting;
 
@@ -20,6 +21,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         private FontPack defaultFontPack;
         private Mock<IAlign> defaultAlignMock;
         private Mock<ITextBlockFormatter> defaultFormatterMock;
+        private ICharWidthProvider defaultCharWidthProvider;
         private string defaultFillSymbols;
         private Font defaultFont;
         private Tape defaultTape;
@@ -31,8 +33,12 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             defaultAlignMock = Mockery.Create<IAlign>();
             defaultFillSymbols = Randomizer.GetRandomStringLatin1(3);
             defaultFormatterMock = Mockery.Create<ITextBlockFormatter>();
-            
-            defaultTape = new Tape(defaultFontPack)
+
+
+            defaultCharWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
+            defaultCharWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
+
+            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider)
                               {
                                   FillSymbols = defaultFillSymbols,
                                   TextBlockFormatter = defaultFormatterMock.Object
@@ -43,33 +49,19 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [TestMethod]
         public void Tape_Instance()
         {
-            var tape = new Tape(defaultFontPack);
+            var tape = new Tape(defaultFontPack, defaultCharWidthProvider);
             var textBlock = (ITextBlock) tape;
-
-//            var doc = @"<doc formatter=""split""><left>****************************************
-//ДЕМОБАЗА                  ЗАО ""ДЕМОБАЗА""
-//ИНН ДЕМОБАЗА
-//****************************************
-//РЕСТОРАН                        ДЕМОБАЗА
-//</left><left>КАССА:  127.0.0.1</left><left>КАССИР: Администратор</left><f1><table><columns><column align=""left"" /><column align=""right"" width=""10"" /></columns><cells><c>15:05:59</c><c>30/10/2008</c></cells></table></f1><f1><center>ОПЛАТА</center></f1><table><columns><column /><column align=""right"" /></columns><cells><c>СУММА:</c><c>150,00</c><c>БАЛАНС</c><c>150,00</c></cells></table><left>НОМЕР ОПЕРАЦИИ:</left><right>365198c3-ce8b-4681-b947-5f89e75f435d</right><left>КОНТРОЛЬНЫЙ КОД:</left><right>ba7f2a82-4d37-475a-8db1-3d680cf5347b</right><left>ДАТА ХОСТА: 03:05:59 30.10.2008</left><f1><center>ОПЕРАЦИЯ ВЫПОЛНЕНА</center></f1><left>СПАСИБО! ЖДЕМ ВАС СНОВА!
-//Москва, Б. Спасская 12, стр.5
-//Тел +7 (495) 720-1397        www.iiko.ru</left><np /><np /><fill symbols=""-""><np /></fill><center>ПОДПИСЬ</center></doc>";
-//            var docXML = new XmlDocument();
-//            docXML.LoadXml(doc);
-//            tape.Print(docXML.DocumentElement, TagSets.Full);
 
             Assert.AreEqual(" ", tape.FillSymbols);
             Assert.AreEqual(defaultFontPack.Font0, tape.CurrentFont);
             Assert.AreEqual(defaultFontPack, tape.Fonts);
             Assert.AreEqual(0, tape.TotalLength);
-            Assert.AreEqual(defaultFont.Width, textBlock.LineLength);
-            Assert.AreEqual(0, textBlock.Position);
-            Assert.AreEqual(WrapFormatter.Instance, tape.TextBlockFormatter);
+            Assert.AreEqual(typeof(WrapFormatter), tape.TextBlockFormatter.GetType());
             Assert.AreEqual(AlignLeft.Instance, tape.Align);
 
             var input = Randomizer.GetRandomStringLatin1(10);
-            textBlock.Append(input);
-            Assert.AreEqual(10, textBlock.Position);
+            textBlock.Append(input, 0, input.Length);
+            Assert.AreEqual(10, tape.TotalLength);
             Assert.AreEqual(tape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
                             tape.GetLines()[0]);
         }
@@ -91,8 +83,6 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                                                             () => tape.CurrentFont, 
                                                             () => tape.Fonts, 
                                                             () => tape.TotalLength, 
-                                                            () => textBlock.LineLength,
-                                                            () => textBlock.Position
                                                         });
         }
 
@@ -119,12 +109,11 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var expected = input;
 
             defaultAlignMock
-                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols))
-                .Callback((StringBuilder sb, int w, string f) => Assert.AreEqual(expected, sb.ToString()));
-            textBlock.Append(input);
+                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols, defaultCharWidthProvider))
+                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) => Assert.AreEqual(expected, sb.ToString()));
+            textBlock.Append(input, 0, input.Length);
             
             Assert.AreEqual(length, defaultTape.TotalLength);
-            Assert.AreEqual(length, textBlock.Position);
             
             var line = defaultTape.GetLines()[0];
             expected = defaultTape.CurrentFont.Esc + input;
@@ -135,7 +124,6 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             textBlock.Append(input, 2, 5);
 
             Assert.AreEqual(length, defaultTape.TotalLength);
-            Assert.AreEqual(length, textBlock.Position);
 
             line = defaultTape.GetLines()[0];
             expected = defaultTape.CurrentFont.Esc + input + input.Substring(2, 5);
@@ -150,55 +138,57 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var textBlock = (ITextBlock)defaultTape;
 
             defaultAlignMock
-                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols))
-                .Callback((StringBuilder sb, int w, string f) =>
+                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols, defaultCharWidthProvider))
+                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) =>
                               {
                                   Assert.AreEqual(input, sb.ToString());
                                   sb.Append(new string(' ', w - inputStringLength));
                               });
-            
+
             defaultFormatterMock
-                .Expect(f => f.Format(defaultTape, It.IsAny<string>()))
-                .Callback((ITextBlock tb, string s) =>
+                .Expect(f => f.Format(defaultTape, It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>()))
+                .Callback((ITextBlock tb, string s, int p, int l) =>
                               {
                                   Assert.AreEqual(input, s);
-                                  ((ITextBlock)defaultTape).Append(input);
+                                  Assert.AreEqual(defaultTape.CurrentFont.Width, l);
+                                  Assert.IsTrue(l > p);
+                                  ((ITextBlock)defaultTape).Append(input, 0, input.Length);
                               });
 
-            textBlock.Append(input);
-            Assert.AreEqual(inputStringLength, textBlock.Position);
+            textBlock.Append(input, 0, input.Length);
+            Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             textBlock.NewLine();
             Assert.AreEqual(defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             textBlock.NewLine();
             Assert.AreEqual(defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             inputStringLength = 12;
             input = Randomizer.GetRandomStringLatin1(inputStringLength);
-            textBlock.Append(input);
-            Assert.AreEqual(inputStringLength, textBlock.Position);
+            textBlock.Append(input, 0, input.Length);
+            Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             textBlock.NewLine();
             Assert.AreEqual(2 * defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             defaultTape.SetAlign(AlignJustify.Instance);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
             input = Randomizer.GetRandomStringLatin1(inputStringLength) + "  " + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line = new StringBuilder(input);
-            AlignJustify.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
+            AlignJustify.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols, defaultCharWidthProvider);
             var justifyFormatted = line.ToString();
 
             defaultTape.AppendTextBlock(input);
             textBlock.NewLine();
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(3, defaultTape.GetLines().Count);
             Assert.AreEqual(justifyFormatted, defaultTape.GetLines()[2]);
         }
@@ -208,16 +198,25 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         {
             var length = 10;
             var input = Randomizer.GetRandomStringLatin1(length);
+            var position = 0;
+
             defaultFormatterMock
-                .Expect(f => f.Format(defaultTape, input))
-                .Callback(() => ((ITextBlock)defaultTape).Append(input));
+                .Expect(f => f.Format(defaultTape, input, It.IsAny<int>(), It.IsAny<int>()))
+                .Callback((ITextBlock tb, string s, int p, int l) => 
+                {
+                    Assert.AreEqual(input, s);
+                    Assert.AreEqual(defaultTape.CurrentFont.Width, l);
+                    Assert.IsTrue(l > p);
+                    ((ITextBlock)defaultTape).Append(s, 0, s.Length);
+                    position = p + s.Length;
+                });
             defaultTape.AppendTextBlock(input);
             Assert.AreEqual(length, defaultTape.TotalLength);
-            Assert.AreEqual(length, ((ITextBlock)defaultTape).Position);
+            Assert.AreEqual(length, position);
 
             defaultTape.AppendTextBlock(input);
             Assert.AreEqual(2 * length, defaultTape.TotalLength);
-            Assert.AreEqual(2 * length, ((ITextBlock)defaultTape).Position); 
+            Assert.AreEqual(2 * length, position); 
         }
 
         [TestMethod]
@@ -226,7 +225,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var formatString = Randomizer.GetRandomStringLatin1(10) + "{0}" + Randomizer.GetRandomStringLatin1(10);
             var param = Randomizer.GetRandomStringLatin1(13);
             var extectedString = formatString.Replace("{0}", param);
-            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack);
+            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider);
             tapeMock.Expect(f => f.AppendTextBlock(extectedString));
             tapeMock.Object.AppendTextBlock(formatString, param);
             tapeMock.VerifyAll();
@@ -240,7 +239,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var param1 = Randomizer.GetRandomStringLatin1(13);
             var param2 = Randomizer.GetRandomStringLatin1(14);
             var extectedString = formatString.Replace("{0}", param1).Replace("{1}", param2);
-            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack);
+            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider);
             tapeMock.Expect(f => f.AppendTextBlock(extectedString));
             tapeMock.Object.AppendTextBlock(formatString, param1, param2);
             tapeMock.VerifyAll();
@@ -260,7 +259,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                 formatStringBuilder.AppendFormat("{0}{{{1}}}", salt, i);
                 expectedStringBuilder.AppendFormat("{0}{1}", salt, parameters[i]);
             }
-            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack);
+            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider);
             tapeMock.Expect(f => f.AppendTextBlock(expectedStringBuilder.ToString()));
             tapeMock.Object.AppendTextBlock(formatStringBuilder.ToString(), parameters);
             tapeMock.VerifyAll();
@@ -271,33 +270,34 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         {
             var textBlock = (ITextBlock)defaultTape;
             var newAlign = Mockery.Create<IAlign>();
-            newAlign.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultFillSymbols));
-            defaultAlignMock.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols));
+            newAlign.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultFillSymbols, defaultCharWidthProvider));
+            defaultAlignMock.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols, defaultCharWidthProvider));
 
-            textBlock.Append(Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
+            var anotherInput = Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1));
+            textBlock.Append(anotherInput, 0, anotherInput.Length);
             defaultTape.SetFont(defaultFontPack.Font2);
-            textBlock.Append(Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
+            anotherInput = Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1));
+            textBlock.Append(anotherInput, 0, anotherInput.Length);
             defaultTape.SetAlign(newAlign.Object);
-            textBlock.Append(Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1)));
+            anotherInput = Randomizer.GetRandomStringLatin1(Randomizer.GetRandomInt32(1, defaultTape.CurrentFont.Width - 1));
+            textBlock.Append(anotherInput, 0, anotherInput.Length);
 
             Assert.IsTrue(defaultTape.TotalLength > 0);
-            Assert.IsTrue(textBlock.Position > 0);
+            Assert.IsTrue(GetRealLastLineLength() > 0);
             Assert.AreEqual(3, defaultTape.GetLines().Count);
 
             defaultTape.Reset();
-            Assert.AreEqual(0, textBlock.Position);
             Assert.AreEqual(0, defaultTape.TotalLength);
             Assert.AreEqual(0, defaultTape.GetLines().Count);
             Assert.AreEqual(" ", defaultTape.FillSymbols);
             Assert.AreEqual(defaultFont, defaultTape.CurrentFont);
             Assert.AreEqual(defaultFontPack, defaultTape.Fonts);
-            Assert.AreEqual(defaultFont.Width, textBlock.LineLength);
-            Assert.AreEqual(WrapFormatter.Instance, defaultTape.TextBlockFormatter);
+            Assert.AreEqual(typeof(WrapFormatter), defaultTape.TextBlockFormatter.GetType());
             Assert.AreEqual(AlignLeft.Instance, defaultTape.Align);
 
             var input = Randomizer.GetRandomStringLatin1(10);
-            textBlock.Append(input);
-            Assert.AreEqual(10, textBlock.Position);
+            textBlock.Append(input, 0, input.Length);
+            Assert.AreEqual(10, defaultTape.TotalLength);
             Assert.AreEqual(defaultTape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
                             defaultTape.GetLines()[0]);
         }
@@ -312,73 +312,79 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                                                                   new string(' ', defaultTape.CurrentFont.Width - s.Length));
 
             defaultAlignMock
-                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols))
-                .Callback((StringBuilder sb, int w, string f) => 
+                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols, defaultCharWidthProvider))
+                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) => 
                           sb.Append(new string(' ', w - sb.Length)));
 
             defaultAlignMock
-                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font1.Width, defaultFillSymbols))
-                .Callback((StringBuilder sb, int w, string f) =>
+                .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font1.Width, defaultFillSymbols, defaultCharWidthProvider))
+                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) =>
                           sb.Append(new string(' ', w - sb.Length)));
 
             defaultFormatterMock
-                .Expect(f => f.Format(defaultTape, It.IsAny<string>()))
-                .Callback((ITextBlock tb, string s) =>
-                              {
-                                  Assert.AreEqual(input, s);
-                                  ((ITextBlock)defaultTape).Append(input);
-                              });
+                .Expect(f => f.Format(defaultTape, It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>()))
+                .Callback((ITextBlock tb, string s, int p, int l) =>
+                {
+                    Assert.AreEqual(input, s);
+                    Assert.AreEqual(defaultTape.CurrentFont.Width, l);
+                    Assert.IsTrue(l > p);
+                    ((ITextBlock)defaultTape).Append(s, 0, s.Length);
+                });
 
             Assert.AreEqual(0, defaultTape.GetLines().Count);
 
-            textBlock.Append(input);
-            Assert.AreEqual(inputStringLength, textBlock.Position);
+            textBlock.Append(input, 0, input.Length);
+            Assert.AreEqual(inputStringLength, defaultTape.TotalLength);
             Assert.AreEqual(1, defaultTape.GetLines().Count);
             Assert.AreEqual(getExpected(input), defaultTape.GetLines()[0]);
 
             var newInput = input + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line0Expected = getExpected(input + newInput);
 
-            textBlock.Append(newInput);
-            Assert.AreEqual(3 * inputStringLength, textBlock.Position);
+            textBlock.Append(newInput, 0, newInput.Length);
+            Assert.AreEqual(3 * inputStringLength, defaultTape.TotalLength);
             Assert.AreEqual(1, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             defaultTape.SetFont(defaultFontPack.Font1);
-            Assert.AreEqual(0, textBlock.Position);
-            Assert.AreEqual(1, defaultTape.GetLines().Count);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             inputStringLength = 8;
             var anotherInput = Randomizer.GetRandomStringLatin1(inputStringLength);
             var line1Expected = getExpected(anotherInput);
 
-            textBlock.Append(anotherInput);
-            Assert.AreEqual(inputStringLength, textBlock.Position);
+            textBlock.Append(anotherInput, 0, anotherInput.Length);
+            Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             textBlock.NewLine();
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
 
             defaultTape.SetAlign(AlignJustify.Instance);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
             input = Randomizer.GetRandomStringLatin1(inputStringLength) + "  " + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line = new StringBuilder(input);
-            AlignLeft.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
+            AlignLeft.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols, defaultCharWidthProvider);
             var leftFormatted = line.ToString();
 
             defaultTape.AppendTextBlock(input);
-            Assert.AreEqual(input.Length, textBlock.Position);
+            Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(3, defaultTape.GetLines().Count);
             Assert.AreEqual(leftFormatted, defaultTape.GetLines()[2]);
+        }
+
+        private int GetRealLastLineLength()
+        {
+            return defaultTape.GetLines().Last().Length - defaultTape.GetLines().Sum(s => s.Length) + defaultTape.TotalLength;
         }
 
         [TestMethod]
@@ -386,59 +392,60 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         {
             var inputStringLength = 10;
             var input = Randomizer.GetRandomStringLatin1(inputStringLength);
-            var textBlock = (ITextBlock)defaultTape;
 
             defaultAlignMock
-                .Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols))
-                .Callback((StringBuilder sb, int w, string f) =>
+                .Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols, defaultCharWidthProvider))
+                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) =>
                               {
                                   Assert.AreEqual(input, sb.ToString());
                                   sb.Append(new string(' ', w - input.Length));
                               });
 
             defaultFormatterMock
-                .Expect(f => f.Format(defaultTape, It.IsAny<string>()))
-                .Callback((ITextBlock tb, string s) =>
-                              {
-                                  Assert.AreEqual(input, s);
-                                  ((ITextBlock) defaultTape).Append(input);
-                              });
+                .Expect(f => f.Format(defaultTape, It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>()))
+                .Callback((ITextBlock tb, string s, int p, int l) =>
+                {
+                    Assert.AreEqual(input, s);
+                    Assert.AreEqual(defaultTape.CurrentFont.Width, l);
+                    Assert.IsTrue(l > p);
+                    ((ITextBlock)defaultTape).Append(input, 0, input.Length);
+                });
 
             defaultTape.AppendTextBlock(input);
-            Assert.AreEqual(inputStringLength, textBlock.Position);
+            Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             defaultTape.NewParagraph();
             Assert.AreEqual(defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             input = string.Empty;
             defaultTape.NewParagraph();
             Assert.AreEqual(2 * defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 12;
             input = Randomizer.GetRandomStringLatin1(inputStringLength);
             defaultTape.AppendTextBlock(input);
-            Assert.AreEqual(inputStringLength, textBlock.Position);
+            Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             defaultTape.NewParagraph();
             Assert.AreEqual(3 * defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(3, defaultTape.GetLines().Count);
 
             defaultTape.SetAlign(AlignJustify.Instance);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(3, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
             input = Randomizer.GetRandomStringLatin1(inputStringLength) + "  " + Randomizer.GetRandomStringLatin1(inputStringLength);
             var line = new StringBuilder(input);
-            AlignLeft.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
+            AlignLeft.Instance.Format(line, defaultTape.CurrentFont.Width, defaultTape.FillSymbols, defaultCharWidthProvider);
             var leftFormatted = line.ToString();
 
             defaultTape.AppendTextBlock(input);
             defaultTape.NewParagraph();
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
             Assert.AreEqual(4, defaultTape.GetLines().Count);
             Assert.AreEqual(leftFormatted, defaultTape.GetLines()[3]);
         }
@@ -550,37 +557,37 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                                                            {
                                                                sb.Remove(0, sb.Length);
                                                                sb.Append(s);
-                                                               align.Format(sb, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
+                                                               align.Format(sb, defaultTape.CurrentFont.Width, defaultTape.FillSymbols, defaultCharWidthProvider);
                                                                return sb.ToString();
                                                            };
 
             defaultTape.SetAlign(AlignJustify.Instance);
             Assert.AreEqual(AlignJustify.Instance, defaultTape.Align);
 
-            textBlock.Append(input);
+            textBlock.Append(input, 0, input.Length);
             textBlock.NewLine();
-            textBlock.Append(input);
+            textBlock.Append(input, 0, input.Length);
             var line0Expected = defaultFont.Esc + getExpected(AlignJustify.Instance, input);
             var line1Expected = getExpected(AlignLeft.Instance, input);
 
-            Assert.AreEqual(input.Length, textBlock.Position);
+            Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(2, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
 
             defaultTape.SetAlign(defaultAlignMock.Object);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.GetLines().Sum(s => s.Length) - defaultTape.TotalLength);
             Assert.AreEqual(2, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
             Assert.AreEqual(defaultAlignMock.Object, defaultTape.Align);
 
-            defaultAlignMock.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols));
+            defaultAlignMock.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols, defaultCharWidthProvider));
 
-            textBlock.Append(input);
+            textBlock.Append(input, 0, input.Length);
             var line2Expected = getExpected(defaultAlignMock.Object, input);
 
-            Assert.AreEqual(input.Length, textBlock.Position);
+            Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(3, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
@@ -600,32 +607,32 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                                                            {
                                                                sb.Remove(0, sb.Length);
                                                                sb.Append(s);
-                                                               align.Format(sb, defaultTape.CurrentFont.Width, defaultTape.FillSymbols);
+                                                               align.Format(sb, defaultTape.CurrentFont.Width, defaultTape.FillSymbols, defaultCharWidthProvider);
                                                                return sb.ToString();
                                                            };
 
-            textBlock.Append(input);
+            textBlock.Append(input, 0, input.Length);
             textBlock.NewLine();
-            textBlock.Append(input);
+            textBlock.Append(input, 0, input.Length);
             var line0Expected = defaultFont.Esc + getExpected(AlignJustify.Instance, input);
             var line1Expected = getExpected(AlignLeft.Instance, input);
 
-            Assert.AreEqual(input.Length, textBlock.Position);
+            Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(2, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
 
             defaultTape.SetFont(defaultFontPack.Font1);
-            Assert.AreEqual(0, textBlock.Position);
+            Assert.AreEqual(0, defaultTape.GetLines().Sum(s => s.Length) - defaultTape.TotalLength);
             Assert.AreEqual(2, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
             Assert.AreEqual(defaultFontPack.Font1, defaultTape.CurrentFont);
 
-            textBlock.Append(input);
+            textBlock.Append(input, 0, input.Length);
             var line2Expected = defaultFontPack.Font1.Esc + getExpected(AlignLeft.Instance, input);
 
-            Assert.AreEqual(input.Length, textBlock.Position);
+            Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(3, defaultTape.GetLines().Count);
             Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
             Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
