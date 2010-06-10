@@ -8,34 +8,22 @@
         /// <summary>
         /// Длина кода UPC-A
         /// </summary>
-        public static int UPCALength
-        {
-            get { return 12; }
-        }
+        public const int UPCALength = 12;
 
         /// <summary>
         /// Длина кода EAN-13
         /// </summary>
-        public static int EAN13Length
-        {
-            get { return 13; }
-        }
+        public const int EAN13Length = 13;
 
         /// <summary>
         /// Длина кода EAN-8
         /// </summary>
-        public static int EAN8Length
-        {
-            get { return 8; }
-        }
+        public const int EAN8Length = 8;
 
         /// <summary>
         /// Длина кода Code 11
         /// </summary>
-        public static int Code11Length
-        {
-            get { return 11; }
-        }
+        public const int Code11Length = 11;
 
         /// <summary>
         /// 1-я цифра для штрихкодов внутреннего использования (EAN13)

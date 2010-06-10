@@ -15,21 +15,22 @@
         {
             LinearBarCode code;
 
-            if (data.Length == BarCodeInfo.UPCALength)
+            switch (data.Length)
             {
-                code = new UPCABarCode();
-            }
-            else if (data.Length == BarCodeInfo.EAN13Length)
-            {
-                code = new EAN13BarCode();
-            }
-            else if (data.Length == BarCodeInfo.Code11Length)
-            {
-                code = new Code11BarCode();
-            }
-            else
-            {
-                code = new EAN8BarCode();
+                case BarCodeInfo.UPCALength:
+                    code = new UPCABarCode();
+                    break;
+                case BarCodeInfo.EAN13Length:
+                    code = new EAN13BarCode();
+                    break;
+                case BarCodeInfo.Code11Length:
+                    code = new Code11BarCode();
+                    break;
+                case BarCodeInfo.EAN8Length:
+                    code = new EAN8BarCode();
+                    break;
+                default:
+                    return null;
             }
 
             code.SetData(data);

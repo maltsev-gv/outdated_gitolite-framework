@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Resto.Framework.Common.BarCode
+﻿namespace Resto.Framework.Common.BarCode
 {
     public class Code11BarCode : LinearBarCode
     {
@@ -14,7 +9,7 @@ namespace Resto.Framework.Common.BarCode
 
         public override string Description
         {
-            get { return "Code11"; }
+            get { return "Штрихкод, используемый для телефоной техники"; }
         }
 
         public override string DataWithoutControlSum
