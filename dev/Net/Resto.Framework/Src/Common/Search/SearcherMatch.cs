@@ -50,6 +50,16 @@ namespace Resto.Framework.Common.Search
             get { return Matches != null && Matches.Count > 0; }
         }
 
+        public override bool Equals(object obj)
+        {
+            return obj is SearcherMatch<TObj> && ReferenceEquals(((SearcherMatch<TObj>)obj).Object, Object);
+        }
+
+        public override int GetHashCode()
+        {
+            return ReferenceEquals(Object, null) ? 0 : Object.GetHashCode();
+        }
+
         public static readonly List<SearcherMatchItem> emptyMatches =
             new List<SearcherMatchItem> { new SearcherMatchItem(null, null) };
     }
