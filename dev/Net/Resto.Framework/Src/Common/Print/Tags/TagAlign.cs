@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Alignment;
+using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
@@ -37,13 +38,14 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         static TagAlign()
         {
-            Center = new TagAlign("center", AlignCenter.Instance);
-            Justify = new TagAlign("justify", AlignJustify.Instance);
-            Left = new TagAlign("left", AlignLeft.Instance);
-            Right = new TagAlign("right", AlignRight.Instance);
+            Center = new TagAlign(AlignAttrValue.Center.GetName(), AlignCenter.Instance);
+            Justify = new TagAlign(AlignAttrValue.Justify.GetName(), AlignJustify.Instance);
+            Left = new TagAlign(AlignAttrValue.Left.GetName(), AlignLeft.Instance);
+            Right = new TagAlign(AlignAttrValue.Right.GetName(), AlignRight.Instance);
         }
 
-        private TagAlign(string name, IAlign align) : base(name)
+        private TagAlign(string name, IAlign align)
+            : base(name)
         {
             Align = align;
         }

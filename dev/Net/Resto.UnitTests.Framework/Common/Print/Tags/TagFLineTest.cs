@@ -1,4 +1,4 @@
-﻿using Resto.CashServer.Agent.Print.Tags;
+using Resto.CashServer.Agent.Print.Tags;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
@@ -31,7 +31,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                { TagBr.Instance.Name, TagBr.Instance },
                            };
 
-            var node = doc.DocumentElement.AppendChild(doc.CreateElement(TagFill.Instance.Name));
+            var node = doc.DocumentElement.AppendChild(doc.CreateElement(TagFill.Fill.Name));
 
             var attr = doc.CreateAttribute("symbols");
             attr.Value = newFillSymbols;

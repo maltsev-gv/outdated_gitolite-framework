@@ -2,11 +2,9 @@
 
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
+    /// <summary>Ширина столбца таблицы.</summary>
     public class WidthAttr : XAttribute
     {
-        public WidthAttr(string value)
-            : base(TagTable.WIDTH_ATTRIBUTE, value)
-        {
-        }
+        public WidthAttr(string value) : base(TagTable.WIDTH_ATTRIBUTE, value) { }
     }
 }

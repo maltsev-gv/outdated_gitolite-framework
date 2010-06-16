@@ -1,4 +1,4 @@
-﻿namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     public class Pair : Table
     {
@@ -7,14 +7,14 @@
         { }
 
         public Pair(string leftContent, string rightContent, bool fitLeft)
-            : base(GetColumns(fitLeft), new Cells(new TextCell(leftContent), new TextCell(rightContent)), true)
+            : base(GetColumns(fitLeft), new Cells(new TextCell(leftContent), new TextCell(rightContent)))
         { }
 
         private static Columns GetColumns(bool fitLeft)
         {
             return fitLeft
-                ? new Columns(new FitToContentColumn(new AlignAttr("left")), new Column(new AlignAttr("right")))
-                : new Columns(new Column(new AlignAttr("left")), new FitToContentColumn(new AlignAttr("right")));
+                ? new Columns(new Column(AlignAttr.Left, new AutoWidthAttr()), new Column(AlignAttr.Right))
+                : new Columns(new Column(AlignAttr.Left), new Column(AlignAttr.Right, new AutoWidthAttr()));
         }
     }
 }

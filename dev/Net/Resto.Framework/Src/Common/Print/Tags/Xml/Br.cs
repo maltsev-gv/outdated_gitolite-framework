@@ -2,14 +2,9 @@
 
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
-    /// <summary>
-    /// New line
-    /// </summary>
+    /// <summary>Перенос на новую строку.</summary>
     public class Br : XElement
     {
-        public Br() 
-            : base(TagBr.Instance.Name)
-        {
-        }
+        public Br() : base(TagBr.Instance.Name) { }
     }
 }

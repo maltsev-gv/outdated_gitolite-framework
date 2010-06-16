@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
-using System.Text;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
@@ -13,7 +13,13 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string CELLS_TAG = "cells";
         internal const string COLUMN_TAG = "column";
         internal const string CELL_TAG = "c";
-        internal const string COLSPAN_ATTRIBUTE = "colspan";
+        internal const string TEXTCELL_TAG = "ct";
+
+        internal const string COLSPAN_ATTR = "colspan";
+        internal const string CELLSPACING_ATTR = "cellspacing";
+        internal const string MINWIDTH_ATTR = "minwidth";
+        internal const string MAXWIDTH_ATTR = "maxwidth";
+        internal const string AUTOWIDTH_ATTR = "autowidth";
 
         public static readonly TagTable Instance;
 
@@ -26,25 +32,33 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
-            var columnsNode = (XmlElement)((XmlElement)node).GetElementsByTagName(COLUMNS_TAG)[0];
-            var cellsNode = (XmlElement)((XmlElement)node).GetElementsByTagName(CELLS_TAG)[0];
+            var columns = ((XmlElement)node).GetElementsByTagName(COLUMNS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
+            var cells = ((XmlElement)node).GetElementsByTagName(CELLS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
 
-            if (!cellsNode.HasChildNodes) { return; }
+            if (cells.Count == 0)
+                return;
 
-            var columns = GetColumns(columnsNode, tape);
-            CalculateAllWidths(columns, tape);
+            // Preprocess tags
+            PreProcessZeroColSpans(node.OwnerDocument, columns, cells);
+            int cellSpacing = GetIntAttr(node, CELLSPACING_ATTR, 1);
+            if (cellSpacing != 0)
+                PreProcessCellSpacing(node.OwnerDocument, columns, cells, cellSpacing);
+            PreProcessAutoWidthColumns(node.OwnerDocument, columns, cells);
+
+            // Prepare formatting
+            List<TableColumnTape> columnTapes = GetColumns(columns, tape);
+            CalculateAllWidths(columnTapes, tape);
             var rowSpanConfigs = new Dictionary<List<int>, List<TableColumnTape>>(new IntArrayComparer()) {
-                { columns.Select(c => 1).ToList(), columns }
+                { columnTapes.Select(c => 1).ToList(), columnTapes }
             };
 
-            var cells = cellsNode.ChildNodes.OfType<XmlNode>().ToList();
-
+            // Format table
             for (var i = 0; i < cells.Count; )
             {
-                List<int> currentRowSpanConfig = GetRowSpanConfig(cells, i, columns.Count);
+                List<int> currentRowSpanConfig = GetRowSpanConfig(cells, i, columnTapes.Count);
                 if (!rowSpanConfigs.ContainsKey(currentRowSpanConfig))
                 {
-                    rowSpanConfigs.Add(currentRowSpanConfig, CreateColumnsForRowSpanConfig(columns, currentRowSpanConfig, tape));
+                    rowSpanConfigs.Add(currentRowSpanConfig, CreateColumnsForRowSpanConfig(columnTapes, currentRowSpanConfig, tape));
                 }
                 var currentColumns = rowSpanConfigs[currentRowSpanConfig];
                 int cellsInRow = currentRowSpanConfig.Count;
@@ -56,6 +70,11 @@ namespace Resto.CashServer.Agent.Print.Tags
                 FillLines(tape, currentColumns, cellsInRow);
                 i += cellsInRow;
             }
+        }
+
+        private static int GetIntAttr(XmlNode node, string attrName, int defaultValue)
+        {
+            return node.Attributes[attrName] != null ? int.Parse(node.Attributes[attrName].Value) : defaultValue;
         }
 
         private static List<TableColumnTape> CreateColumnsForRowSpanConfig(List<TableColumnTape> columns, List<int> rowSpanConfig, ITape tape)
@@ -76,7 +95,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             return config;
         }
 
-        private static List<int> GetRowSpanConfig(List<XmlNode> cellsNode, int startIndex, int count)
+        private static List<int> GetRowSpanConfig(IEnumerable<XmlNode> cellsNode, int startIndex, int count)
         {
             int spanSum = 0;
             return cellsNode
@@ -88,7 +107,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         private static int GetColSpanAttr(XmlNode node)
         {
-            return node.Attributes[COLSPAN_ATTRIBUTE] != null ? int.Parse(node.Attributes[COLSPAN_ATTRIBUTE].Value) : 1;
+            return node.Attributes[COLSPAN_ATTR] != null ? int.Parse(node.Attributes[COLSPAN_ATTR].Value) : 1;
         }
 
         private static void CalculateAllWidths(List<TableColumnTape> columns, ITape tape)
@@ -238,14 +257,9 @@ namespace Resto.CashServer.Agent.Print.Tags
             return currentFontEsc;
         }
 
-        private static List<TableColumnTape> GetColumns(XmlNode columnsNode, ITape tape)
+        private static List<TableColumnTape> GetColumns(IEnumerable<XmlNode> columns, ITape tape)
         {
-            var columns = new List<TableColumnTape>();
-            foreach (XmlNode columnNode in columnsNode.ChildNodes)
-            {
-                columns.Add(TableColumnTape.GetInstance(columnNode, tape));
-            }
-            return columns;
+            return columns.Select(columnNode => TableColumnTape.GetInstance(columnNode, tape)).ToList();
         }
 
         private static void UpdateFontWidth(List<TableColumnTape> columns,
@@ -254,8 +268,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             int totalFontWidth = fontSelector(tape.Fonts).Width;
             int totalWidth = tape.CurrentFont.Width;
 
-            columns.ForEach(c =>
-                fontSelector(c.Fonts).Width = (c.Width * totalFontWidth) / totalWidth);
+            columns.ForEach(c => fontSelector(c.Fonts).Width = (c.Width * totalFontWidth) / totalWidth);
 
             int rest = totalFontWidth - columns.Sum(c => fontSelector(c.Fonts).Width);
             for (int i = columns.Count - rest; i < columns.Count; i++)

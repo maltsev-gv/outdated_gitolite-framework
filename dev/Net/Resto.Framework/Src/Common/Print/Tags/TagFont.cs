@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Xml;
+using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
@@ -15,13 +16,13 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         static TagFont()
         {
-            F0 = new TagFont("f0", tape => tape.Fonts.Font0);
-            F1 = new TagFont("f1", tape => tape.Fonts.Font1);
-            F2 = new TagFont("f2", tape => tape.Fonts.Font2);
+            F0 = new TagFont(FontAttrValue.F0, tape => tape.Fonts.Font0);
+            F1 = new TagFont(FontAttrValue.F1, tape => tape.Fonts.Font1);
+            F2 = new TagFont(FontAttrValue.F2, tape => tape.Fonts.Font2);
         }
 
-        private TagFont(string name, Func<ITape, Font> getFontMethod)
-            : base(name)
+        private TagFont(FontAttrValue value, Func<ITape, Font> getFontMethod)
+            : base(value.GetName())
         {
             GetFontMethod = getFontMethod;
         }

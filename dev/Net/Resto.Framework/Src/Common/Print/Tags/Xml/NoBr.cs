@@ -2,14 +2,9 @@
 
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
-    /// <summary>
-    /// Non breaking space
-    /// </summary>
+    /// <summary>Символ неразрывного пробела.</summary>
     public class NoBr : XElement
     {
-        public NoBr() 
-            : base(TagNobr.Instance.Name)
-        {
-        }
+        public NoBr() : base(TagNobr.Instance.Name) { }
     }
 }

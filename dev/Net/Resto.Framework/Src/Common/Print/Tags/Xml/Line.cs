@@ -1,14 +1,8 @@
 ﻿namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
-    /// <summary>
-    /// solid line
-    /// </summary>
+    /// <summary>Заполнение строки символами (по умолчанию '-').</summary>
     public class Line : Fill
     {
-        public Line()
-            : base(new Np())
-        {
-            Symbols = "-";
-        }
+        public Line() : base(TagDoc.LINE_TAG, "-") { }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Resto.CashServer.Agent.Print.Tags;
+using Resto.CashServer.Agent.Print.Tags;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
@@ -36,12 +36,12 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 .Expect(t => t.Format(tapeMock.Object, childNode, tags))
                 .Callback(() => Assert.AreSame(currentSymbols, newFillSymbols));
 
-            var node = doc.DocumentElement.AppendChild(doc.CreateElement(TagFill.Instance.Name));
+            var node = doc.DocumentElement.AppendChild(doc.CreateElement(TagFill.Fill.Name));
             var attr = doc.CreateAttribute("symbols");
             attr.Value = newFillSymbols;
             node.Attributes.Append(attr);
 
-            TagFill.Instance.Format(tapeMock.Object, node, tags);
+            TagFill.Fill.Format(tapeMock.Object, node, tags);
 
             Assert.AreSame(currentSymbols, oldFillSymbols);
             tapeMock.VerifyAll();

@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Alignment;
+using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using Resto.Framework.Common.Print.VirtualTape;
@@ -16,16 +17,18 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string VALIGN_ATTRIBUTE = "valign";
         internal const string WIDTH_ATTRIBUTE = "width";
 
-        internal const string VALIGN_TOP = "top";
-        internal const string VALIGN_CENTER = "center";
-        internal const string VALIGN_BOTTOM = "bottom";
+        internal static readonly string VALIGN_TOP = VAlignAttrValue.Top.GetName();
+        internal static readonly string VALIGN_CENTER = VAlignAttrValue.Center.GetName();
+        internal static readonly string VALIGN_BOTTOM = VAlignAttrValue.Bottom.GetName();
+
+        private static readonly Dictionary<string, string> ManualAttributes =
+            new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR, CELLSPACING_ATTR }.ToDictionary(i => i);
 
         private class TableColumnTape : Tape
         {
-
             private static readonly TableColumnTapeActions Actions;
 
-            private IDictionary<int, TableColumnFont> LineFonts;
+            private readonly IDictionary<int, TableColumnFont> LineFonts;
 
             static TableColumnTape()
             {
@@ -60,8 +63,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             private static FontPack Copy(FontPack fonts)
             {
-                return new FontPack
-                {
+                return new FontPack {
                     Font0 = new TableColumnFont(fonts.Font0),
                     Font1 = new TableColumnFont(fonts.Font1),
                     Font2 = new TableColumnFont(fonts.Font2),
@@ -103,7 +105,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
                 InheritValues(ci, tape);
                 foreach (var attr in columnNode.Attributes.Cast<XmlAttribute>()
-                                                          .Where(a => a.Name != WIDTH_ATTRIBUTE))
+                    .Where(a => !ManualAttributes.ContainsKey(a.Name)))
                 {
                     Actions[attr.Name, attr.Value](ci);
                 }

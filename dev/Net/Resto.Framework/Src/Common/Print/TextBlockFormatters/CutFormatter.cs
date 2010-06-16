@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Resto.CashServer.Agent.Print.TextBlockFormatters
+﻿namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 {
     public class CutFormatter : ITextBlockFormatter
     {

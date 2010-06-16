@@ -15,7 +15,8 @@ namespace Resto.CashServer.Agent.Print.Tags
              TagAlign.Right,
              TagBr.Instance,
              TagDoc.Instance,
-             TagFill.Instance,
+             TagFill.Fill,
+             TagFill.Line,
              TagNp.Instance,
              TagFont.F0,
              TagFont.F1,
@@ -29,14 +30,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         public static Dictionary<string, ITag> Full
         {
-            get
-            {
-                if (tagsDictionary == null)
-                {
-                    tagsDictionary = fullSet.ToDictionary(tag => tag.Name);
-                }
-                return tagsDictionary;
-            }
+            get { return tagsDictionary ?? (tagsDictionary = fullSet.ToDictionary(tag => tag.Name)); }
         }
     }
 }

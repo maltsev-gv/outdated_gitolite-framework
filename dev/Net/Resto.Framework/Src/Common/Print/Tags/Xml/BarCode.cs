@@ -2,14 +2,9 @@
 
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
-    /// <summary>
-    /// xml-элемент Штрихкод
-    /// </summary>
+    /// <summary>Шрифт: штрих-код.</summary>
     public class BarCode : XElement
     {
-        public BarCode(string content)
-            : base(TagBarCode.Instance.Name, content)
-        {
-        }
+        public BarCode(string content) : base(TagBarCode.Instance.Name, content) { }
     }
 }

@@ -424,8 +424,6 @@
     <Compile Include="Src\Common\Print\Tags\Xml\F1.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\F2.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Fill.cs" />
-    <Compile Include="Src\Common\Print\Tags\Xml\FillRow.cs" />
-    <Compile Include="Src\Common\Print\Tags\Xml\FitToContentColumn.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\FontAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\FormatterAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Justify.cs" />
@@ -820,6 +818,15 @@
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\AutoWidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\VAlignAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FormatterAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FontAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\MaxWidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\MinWidthAttr.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\CharWidthProviderFactory.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ICharWidthProvider.cs" />
     <Compile Include="Src\Common\PropertyComparer.cs" />
