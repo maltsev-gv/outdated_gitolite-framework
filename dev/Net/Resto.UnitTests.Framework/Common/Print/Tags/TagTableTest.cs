@@ -21,6 +21,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         private XmlNode table;
         private XmlNode columns;
         private XmlNode cells;
+        private XmlAttribute cellSpacingAttr;
         private Mock<ITape> tapeMock;
         private Dictionary<string, ITag> tags;
         private FontPack fonts;
@@ -45,6 +46,10 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
 
             cells = doc.CreateElement("cells");
             table.AppendChild(cells);
+
+            cellSpacingAttr = doc.CreateAttribute("cellspacing");
+            cellSpacingAttr.Value = "0";
+            table.Attributes.Append(cellSpacingAttr);
 
             tags = new Dictionary<string, ITag> 
             {

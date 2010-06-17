@@ -482,7 +482,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var tagsDict = tags.ToDictionary(t => t.Name);
 
             var order = new CallOrder();
-            tag1.Expect(t => t.Format(defaultTape, node1, It.IsAny<Dictionary<string, ITag>>()))
+            tag1.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node1.Name), It.IsAny<Dictionary<string, ITag>>()))
                 .InOrder(order, 0)
                 .Callback(() => 
                               {
@@ -492,10 +492,10 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                                   }
                                   tagsDict[node2.Name].Format(defaultTape, node2, tagsDict);
                               });
-            tag2.Expect(t => t.Format(defaultTape, node2, It.IsAny<Dictionary<string, ITag>>()))
+            tag2.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node2.Name), It.IsAny<Dictionary<string, ITag>>()))
                 .InOrder(order, 1)
                 .Callback(() => tagsDict[node3.Name].Format(defaultTape, node3, tagsDict));
-            tag3.Expect(t => t.Format(defaultTape, node3, It.IsAny<Dictionary<string, ITag>>()))
+            tag3.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node3.Name), It.IsAny<Dictionary<string, ITag>>()))
                 .InOrder(order, 2);
 
             defaultTape.Print(doc.DocumentElement, tags.ToDictionary(t=>t.Name));
@@ -530,13 +530,13 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                            };
 
             var order = new CallOrder();
-            tag1.Expect(t => t.Format(defaultTape, node1, tags))
+            tag1.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node1.Name), tags))
                 .InOrder(order, 0)
                 .Callback(() => tags[node2.Name].Format(defaultTape, node2, tags));
-            tag2.Expect(t => t.Format(defaultTape, node2, tags))
+            tag2.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node2.Name), tags))
                 .InOrder(order, 1)
                 .Callback(() => tags[node3.Name].Format(defaultTape, node3, tags));
-            tag3.Expect(t => t.Format(defaultTape, node3, tags))
+            tag3.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node3.Name), tags))
                 .InOrder(order, 2);
 
             defaultTape.Print(doc.DocumentElement, tags);
