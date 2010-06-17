@@ -224,11 +224,6 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\VersionInfo.cs" />
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
@@ -804,6 +799,11 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Src\Common\Print\Doc.xsd" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\BarCode\Code11Barcode.cs" />
     <Compile Include="Src\Common\BarCode\EAN8BarCode.cs" />
     <Compile Include="Src\Common\Cache.cs" />
@@ -822,6 +822,7 @@
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AutoWidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\LineCell.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\VAlignAttrValue.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\FormatterAttrValue.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\FontAttrValue.cs" />
@@ -872,6 +873,7 @@
     <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Src\Common\Print\VirtualTape\DocPreprocess.xslt" />
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

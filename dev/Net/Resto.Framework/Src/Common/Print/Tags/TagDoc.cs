@@ -4,7 +4,6 @@ using System.Xml;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
-using System.Linq;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
@@ -42,7 +41,6 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
-            PreProcessConvertLinesToFills(node);
             foreach (XmlAttribute attr in node.Attributes)
             {
                 Actions[attr.Name, attr.Value](tape);
@@ -65,14 +63,6 @@ namespace Resto.CashServer.Agent.Print.Tags
             {
                 get { return this[name][value]; }
             }
-        }
-
-        private static void PreProcessConvertLinesToFills(XmlNode sourceNoce)
-        {
-            foreach (XmlNode line in sourceNoce.ChildNodes.OfType<XmlNode>().Where(node => node.Name == LINE_TAG))
-                line.AppendChild(sourceNoce.OwnerDocument.CreateElement(TagNp.Instance.Name));
-            foreach (XmlNode node in sourceNoce.ChildNodes.OfType<XmlNode>())
-                PreProcessConvertLinesToFills(node);
         }
     }
 }

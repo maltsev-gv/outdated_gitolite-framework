@@ -9,7 +9,6 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string SYMBOLS_ATTRIBUTE = "symbols";
 
         public static readonly TagFill Fill = new TagFill("fill");
-        public static readonly TagFill Line = new TagFill("line");
 
         private TagFill(string name) : base(name) { }
 

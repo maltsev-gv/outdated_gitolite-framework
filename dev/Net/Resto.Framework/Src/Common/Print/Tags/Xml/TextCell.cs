@@ -6,7 +6,5 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     public class TextCell : Cell
     {
         public TextCell(string text, params XAttribute[] attributes) : base(TagTable.TEXTCELL_TAG, text, attributes) { }
-
-        public TextCell(string text, int colSpan) : base(TagTable.TEXTCELL_TAG, text, new ColSpanAttr(colSpan)) { }
     }
 }

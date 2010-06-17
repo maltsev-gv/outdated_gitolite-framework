@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns="http://iiko.ru/Doc.xsd" xmlns:mstns="http://iiko.ru/Doc.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://iiko.ru/Doc.xsd" elementFormDefault="qualified" id="Doc">
   <xs:element name="doc">
-    <xs:annotation>
-      <xs:documentation>Comment describing your root element</xs:documentation>
-    </xs:annotation>
     <xs:complexType>
       <xs:complexContent>
         <xs:extension base="anyInput">

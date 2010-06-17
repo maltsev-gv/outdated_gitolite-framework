@@ -5,8 +5,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     /// <summary>Заполнение пустого пространства символами (по умолчанию '-').</summary>
     public class Fill : XElement
     {
-        private XAttribute symbolsAttribute;
-        private const string defaultSymbols = ".";
+        protected XAttribute symbolsAttribute;
 
         protected Fill(string name, string symbol)
             : base(name)
@@ -14,34 +13,10 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
             addSymbolAttribute(symbol);
         }
 
-        public string Symbols
-        {
-            get { return symbolsAttribute.Value; }
-            set { symbolsAttribute.Value = value; }
-        }
-
-        public Fill()
-            : base(TagFill.Fill.Name)
-        {
-            addSymbolAttribute(defaultSymbols);
-        }
-
         public Fill(string symbol)
             : base(TagFill.Fill.Name)
         {
             addSymbolAttribute(symbol);
-        }
-
-        public Fill(object content)
-            : base(TagFill.Fill.Name, content)
-        {
-            addSymbolAttribute(defaultSymbols);
-        }
-
-        public Fill(params object[] content)
-            : base(TagFill.Fill.Name, content)
-        {
-            addSymbolAttribute(defaultSymbols);
         }
 
         public Fill(string symbol, object content)
@@ -58,8 +33,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
 
         private void addSymbolAttribute(string value)
         {
-            symbolsAttribute = new XAttribute(TagFill.SYMBOLS_ATTRIBUTE, value);
-            Add(symbolsAttribute);
+            Add(symbolsAttribute = new XAttribute(TagFill.SYMBOLS_ATTRIBUTE, value));
         }
     }
 }

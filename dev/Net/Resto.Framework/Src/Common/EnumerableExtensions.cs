@@ -607,17 +607,6 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Выбирает уникальные элементы.
-        /// </summary>
-        /// <param name="comparison">Функция сравнения</param>
-        public static IEnumerable<TSource> Distinct<TSource>([NotNull] this IEnumerable<TSource> source, Func<TSource, TSource, bool> comparison)
-        {
-            if (comparison == null)
-                throw new ArgumentNullException("comparison");
-            return source.Distinct(new EqualityComparerFromFunc<TSource>(comparison));
-        }
-
-        /// <summary>
         /// Делит элементы исходного список по двум отдельным спискам по предикату.
         /// </summary>        
         /// <param name="source">Исходный список.</param>
@@ -654,32 +643,5 @@ namespace Resto.Framework.Common
                 else
                     nonMatchingItems.Add(item);
         }
-
-
-        #region helper classses
-
-        private class EqualityComparerFromFunc<T> : IEqualityComparer<T>
-        {
-            private readonly Func<T, T, bool> func;
-
-            public EqualityComparerFromFunc(Func<T, T, bool> func)
-            {
-                if (func == null)
-                    throw new ArgumentNullException("func");
-                this.func = func;
-            }
-
-            public bool Equals(T x, T y)
-            {
-                return func(x, y);
-            }
-
-            public int GetHashCode(T obj)
-            {
-                return obj == null ? 0 : obj.GetHashCode();
-            }
-        }
-
-        #endregion
     }
 }

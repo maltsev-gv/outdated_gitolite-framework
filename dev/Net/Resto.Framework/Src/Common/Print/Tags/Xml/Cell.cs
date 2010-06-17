@@ -1,8 +1,8 @@
-п»їusing System.Xml.Linq;
+using System.Xml.Linq;
 
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
-    /// <summary>РЇС‡РµР№РєР° С‚Р°Р±Р»РёС†С‹.</summary>
+    /// <summary>Ячейка таблицы.</summary>
     public class Cell : XElement
     {
         protected Cell(string name, params object[] content) : base(name, content) { }

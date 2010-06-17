@@ -1,13 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Xsl;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.Tags;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Properties;
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
 {
@@ -17,10 +20,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private const string FontOutOfRange = "Font doesn't exist in current FontPack";
         private const string NullFillSymbols = "Fill symbols cannot be null";
         private const string Space = " ";
-        
+
         private readonly StringBuilder CurrentLine;
         private readonly List<string> Lines;
         private string fillSymbols;
+        private XslCompiledTransform docPreProcess;
 
         public IAlign Align { get; private set; }
         public string FillSymbols
@@ -128,14 +132,15 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             ClearCurrentLine();
             Lines.Clear();
         }
-        
+
         public void Print(XmlNode node, Dictionary<string, ITag> tags)
         {
             Reset();
             try
             {
+                node = PreProcessDocument(node);
                 tags[node.Name].Format(this, node, tags);
-            } 
+            }
             catch (Exception e)
             {
                 var exsb = new StringBuilder();
@@ -157,6 +162,19 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 var newEx = new ArgumentOutOfRangeException(exsb.ToString(), e);
                 throw newEx;
             }
+        }
+
+        private XmlNode PreProcessDocument(XmlNode node)
+        {
+            if (docPreProcess == null)
+            {
+                docPreProcess = new XslCompiledTransform();
+                docPreProcess.Load(XmlReader.Create(new StringReader(Resources.DocPreProcess)));
+            }
+            var doc = new XmlDocument();
+            using (var writer = doc.CreateNavigator().AppendChild())
+                docPreProcess.Transform(node, null, writer);
+            return doc.FirstChild;
         }
 
         public void Print(XNode node, Dictionary<string, ITag> tags)
@@ -186,7 +204,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         {
             return CharWidthProvider.GetCharWidth(c);
         }
-        
+
         public int GetCharsWidth(string s, int start, int width)
         {
             return s.Skip(start).Take(width).Sum(c => GetCharWidth(c));

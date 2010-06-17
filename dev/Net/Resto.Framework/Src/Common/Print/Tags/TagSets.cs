@@ -16,7 +16,6 @@ namespace Resto.CashServer.Agent.Print.Tags
              TagBr.Instance,
              TagDoc.Instance,
              TagFill.Fill,
-             TagFill.Line,
              TagNp.Instance,
              TagFont.F0,
              TagFont.F1,
