@@ -25,14 +25,16 @@
   <x:template match="pair">
     <table>
       <columns>
-        <x:if test="@fit='left'">
-          <column align="left" autowidth="" />
-          <column align="right" />
-        </x:if>
-        <x:if test="@fit='right'">
-          <column align="left" />
-          <column align="right" autowidth="" />
-        </x:if>
+        <x:choose>
+          <x:when test="@fit='left'">
+            <column align="left" autowidth="" />
+            <column align="right" />
+          </x:when>
+          <x:otherwise>
+            <column align="left" />
+            <column align="right" autowidth="" />
+          </x:otherwise>
+        </x:choose>
       </columns>
       <cells>
         <ct>
