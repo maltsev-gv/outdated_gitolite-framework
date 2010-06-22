@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 
+#pragma warning disable 642
 namespace Resto.Framework.Common.Helpers
 {
     public static class VisualExtensions
@@ -16,6 +17,14 @@ namespace Resto.Framework.Common.Helpers
         public static DependencyObject GetParent(this Visual visual)
         {
             return VisualTreeHelper.GetParent(visual);
+        }
+
+        public static TParent GetParent<TParent>(this Visual visual)
+            where TParent : class
+        {
+            DependencyObject ctl;
+            for (ctl = visual; !(ctl is TParent); ctl = VisualTreeHelper.GetParent(ctl)) ;
+            return ctl as TParent;
         }
 
         public static Visual GetRootParent(this Visual visual)
