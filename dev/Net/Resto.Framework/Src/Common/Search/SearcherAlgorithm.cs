@@ -108,10 +108,10 @@ namespace Resto.Framework.Common.Search
 
             var exprAlgCheck = ConstructAlgorithmCheck();
             algorithmCheck = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, bool>>(exprAlgCheck, paramObj, paramNeedle).Compile();
-            Log.DebugFormat("Compiled search check algorithm: {0}", exprAlgCheck);
+            Log.DebugFormat("Compiled search algorithm for {0} (check): {1}", typeof(TObj).Name, exprAlgCheck);
             var exprAlgMatch = ConstructAlgorithmMatch();
             algorithmMatch = Expression.Lambda<Func<TObj, SearcherNeedle<TObj>, SearcherMatch<TObj>, bool>>(exprAlgMatch, paramObj, paramNeedle, paramMatch).Compile();
-            Log.DebugFormat("Compiled search match algorithm: {0}", exprAlgMatch);
+            Log.DebugFormat("Compiled search algorithm for {0} (match): {1}", typeof(TObj).Name, exprAlgMatch);
 
             return this;
         }
