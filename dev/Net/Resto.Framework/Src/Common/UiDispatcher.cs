@@ -177,7 +177,7 @@ namespace Resto.Framework.Common
             if (AppDispatcher.CheckAccess())
                 action.DynamicInvoke(args);
             else
-                IvnokeActionInDispatcher(action, priority, args);
+                InvokeActionInDispatcher(action, priority, args);
         }
 
         private static TResult InvokeFunc<TResult>(DispatcherPriority priority, Delegate func, params object[] args)
@@ -185,7 +185,7 @@ namespace Resto.Framework.Common
             return AppDispatcher.CheckAccess() ? (TResult)func.DynamicInvoke(args) : InvokeFuncInDispatcher<TResult>(func, priority, args);
         }
 
-        private static void IvnokeActionInDispatcher(Delegate action, DispatcherPriority priority, params object[] args)
+        private static void InvokeActionInDispatcher(Delegate action, DispatcherPriority priority, params object[] args)
         {
             var result = AppDispatcher.Invoke(new Func<Delegate, object[], object>(ActionWrapper), priority, action, args);
             var exception = result as DispatcherTaskException;

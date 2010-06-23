@@ -367,7 +367,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("count", count, "Count must be greater than zero");
 
             var values = dict[key];
-            var valueWithCount = values.SingleOrDefault(v => v.Value.Equals(value));
+            var valueWithCount = values.Where(v => v.Value.Equals(value)).SingleOrDefault();
             if (valueWithCount == null)
             {
                 values.Add(new ValueWithCount<TValue>(value, count));
@@ -426,11 +426,12 @@ namespace Resto.Framework.Common
             if (count < 1)
                 throw new ArgumentOutOfRangeException("count", count, "Count must be greater than zero");
 
-            if (!dict.ContainsKey(key))
-                throw new ArgumentException("Counting multi dictionary not contains kee 'key'", "key");
-
             var values = dict[key];
-            var valueWithCount = values.SingleOrDefault(v => v.Value.Equals(value));
+
+            if (!values.Any())
+             throw new ArgumentException("Counting multi dictionary not contains kee 'key'", "key");
+
+            var valueWithCount = values.Where(v => v.Value.Equals(value)).SingleOrDefault();
             if (valueWithCount == null || valueWithCount.Count < count)
                 throw new ArgumentOutOfRangeException("count", count, "Count must be less or equal than actual values count");
 
