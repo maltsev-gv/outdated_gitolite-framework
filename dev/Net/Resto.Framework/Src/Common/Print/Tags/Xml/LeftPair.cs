@@ -6,7 +6,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
     {
         public LeftPair(string leftContent, string rightContent)
             : base("pair",
-            new XAttribute("left", leftContent),
-            new XAttribute("right", rightContent)) { }
+            new XAttribute("left", leftContent ?? string.Empty),
+            new XAttribute("right", rightContent ?? string.Empty)) { }
     }
 }
