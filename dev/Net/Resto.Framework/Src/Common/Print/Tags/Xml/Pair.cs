@@ -8,8 +8,8 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
 
         public Pair(string leftContent, string rightContent, bool fitLeft)
             : base("pair",
-            new XAttribute("left", leftContent),
-            new XAttribute("right", rightContent),
+            new XAttribute("left", leftContent ?? string.Empty),
+            new XAttribute("right", rightContent ?? string.Empty),
             new XAttribute("fit", fitLeft ? "left" : "right")) { }
     }
 }
