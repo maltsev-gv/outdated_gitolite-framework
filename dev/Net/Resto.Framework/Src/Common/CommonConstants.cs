@@ -150,6 +150,11 @@ namespace Resto.Framework.Common
         /// </summary>
         public static readonly TimeSpan RepeatDiagnosticMessagesInterval = new TimeSpan(0, 5, 0); // 5 minutes
 
+        /// <summary>
+        /// Интервал времени, по прошествии которого будет закрыто предупреждение.
+        /// </summary>
+        public static readonly TimeSpan RemoveWarningMessagesInterval = new TimeSpan(0, 0, 3); // 3 seconds
+
         #endregion
 
         #region Printing
