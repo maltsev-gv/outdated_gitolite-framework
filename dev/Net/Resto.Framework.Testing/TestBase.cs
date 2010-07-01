@@ -10,7 +10,7 @@ using Resto.Framework.Common;
 namespace Resto.Framework.Testing
 {
     [TestClass]
-    [TestContext]
+    [Aspects.MsTest.TestContext]
     public abstract class TestBase : ContextBoundObject
     {
         protected MockFactory Mockery;

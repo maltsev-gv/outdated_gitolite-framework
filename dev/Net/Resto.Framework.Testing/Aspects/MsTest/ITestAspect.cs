@@ -1,6 +1,6 @@
 ﻿using System.Runtime.Remoting.Messaging;
 
-namespace Resto.Framework.Testing.Aspects
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
     public interface ITestAspect
     {

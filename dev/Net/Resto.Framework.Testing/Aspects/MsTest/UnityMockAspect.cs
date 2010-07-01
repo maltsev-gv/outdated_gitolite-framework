@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Runtime.Remoting.Messaging;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using TestContext = Microsoft.VisualStudio.TestTools.UnitTesting.TestContext;
 
-namespace Resto.Framework.Testing.Aspects
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
-    internal class UnityMockAspect : TestAspect<UnityMockAttribute>
+    internal sealed class UnityMockAspect : TestAspect<UnityMockAttribute>
     {
         private MockFactory Mockery { get; set; }
         
@@ -28,6 +28,11 @@ namespace Resto.Framework.Testing.Aspects
                 return HandleTestMethod(methodMessage);
 
             return NextSink.SyncProcessMessage(message);
+        }
+
+        public override IMessageCtrl AsyncProcessMessage(IMessage msg, IMessageSink replySink)
+        {
+            throw new NotSupportedException();
         }
 
         private IMessage HandleSetContext(IMethodMessage message)
@@ -94,11 +99,6 @@ namespace Resto.Framework.Testing.Aspects
                 var mockObject = container.Resolve(attribute.Type);
                 container.Teardown(mockObject);
             }
-        }
-
-        public override IMessageCtrl AsyncProcessMessage(IMessage msg, IMessageSink replySink)
-        {
-            throw new NotSupportedException();
         }
     }
 }

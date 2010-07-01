@@ -53,6 +53,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\..\ThirdParty\Net\Moq\Moq.dll</HintPath>
     </Reference>
+    <Reference Include="nunit.framework, Version=2.5.3.9345, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\ThirdParty\Net\NUnit\framework\nunit.framework.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
@@ -70,18 +74,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Aspects\ActivatorWrapper.cs" />
-    <Compile Include="Aspects\ITestAspect.cs" />
-    <Compile Include="Aspects\RandomDataLoggingAspect.cs" />
+    <Compile Include="Aspects\MsTest\ActivatorWrapper.cs" />
+    <Compile Include="Aspects\MsTest\ITestAspect.cs" />
+    <Compile Include="Aspects\MsTest\RandomDataLoggingAspect.cs" />
     <Compile Include="Aspects\RandomDataLoggingAttribute.cs" />
-    <Compile Include="Aspects\TestAspect.cs" />
-    <Compile Include="Aspects\TestProperty.cs" />
-    <Compile Include="Aspects\UnityMockAspect.cs" />
+    <Compile Include="Aspects\MsTest\TestAspect.cs" />
+    <Compile Include="Aspects\MsTest\TestProperty.cs" />
+    <Compile Include="Aspects\MsTest\UnityMockAspect.cs" />
     <Compile Include="Aspects\UnityMockAttribute.cs" />
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />
-    <Compile Include="ExtendedTestAttribute.cs" />
-    <Compile Include="MockDispatcherHelperAttribute.cs" />
+    <Compile Include="Aspects\MockDispatcherHelperAttribute.cs" />
     <Compile Include="Moq.cs" />
     <Compile Include="Moq.OrderedExpect.cs" />
     <Compile Include="Moq.OrderedExpectSetter.cs" />
@@ -97,7 +100,7 @@
     <Compile Include="PropertyTesting\ReadOnlyPropertyList.cs" />
     <Compile Include="Randomizer.cs" />
     <Compile Include="TestBase.cs" />
-    <Compile Include="TestContextAttribute.cs" />
+    <Compile Include="Aspects\MsTest\TestContextAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Resto.Framework\Resto.Framework.csproj">

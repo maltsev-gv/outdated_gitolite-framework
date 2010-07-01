@@ -2,9 +2,8 @@
 using System.Runtime.Remoting.Activation;
 using System.Runtime.Remoting.Contexts;
 using System.Security.Permissions;
-using Resto.Framework.Testing.Aspects;
 
-namespace Resto.Framework.Testing
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
     internal class TestContextAttribute : ContextAttribute
     {

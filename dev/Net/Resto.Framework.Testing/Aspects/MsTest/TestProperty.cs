@@ -3,7 +3,7 @@ using System.Runtime.Remoting.Contexts;
 using System.Runtime.Remoting.Messaging;
 using System.Security.Permissions;
 
-namespace Resto.Framework.Testing.Aspects
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
     public class TestProperty<T> : IContextProperty, IContributeObjectSink where T : IMessageSink, ITestAspect, new()
     {
@@ -31,7 +31,7 @@ namespace Resto.Framework.Testing.Aspects
         {
             var testAspect = new T();
             testAspect.AddMessageSink(nextSink);
-            testAspect.AddTestInstance(obj as TestBase);
+            //testAspect.AddTestInstance(obj as TestBase);
             return testAspect;
         }
     }

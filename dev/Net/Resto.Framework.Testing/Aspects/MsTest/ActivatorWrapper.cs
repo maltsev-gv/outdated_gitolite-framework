@@ -1,7 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using System.Runtime.Remoting.Activation;
 
-namespace Resto.Framework.Testing.Aspects
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
     internal class ActivatorWrapper : IActivator
     {

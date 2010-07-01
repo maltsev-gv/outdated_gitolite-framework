@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Runtime.Remoting.Messaging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Resto.Framework.Testing.Aspects
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
     public class RandomDataLoggingAspect : TestAspect<RandomDataLoggingAttribute>
     {

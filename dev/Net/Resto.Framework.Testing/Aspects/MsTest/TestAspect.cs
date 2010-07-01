@@ -5,7 +5,7 @@ using System.Runtime.Remoting.Messaging;
 using System.Security.Permissions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Resto.Framework.Testing.Aspects
+namespace Resto.Framework.Testing.Aspects.MsTest
 {
     public abstract class TestAspect<TAttribute> : ITestAspect, IMessageSink
         where TAttribute : Attribute
