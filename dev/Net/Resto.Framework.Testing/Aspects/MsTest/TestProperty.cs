@@ -31,7 +31,7 @@ namespace Resto.Framework.Testing.Aspects.MsTest
         {
             var testAspect = new T();
             testAspect.AddMessageSink(nextSink);
-            //testAspect.AddTestInstance(obj as TestBase);
+            testAspect.AddTestInstance(obj as TestBase);
             return testAspect;
         }
     }
