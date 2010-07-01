@@ -13,7 +13,7 @@ namespace Resto.Framework.Testing
     [Aspects.MsTest.TestContext]
     public abstract class TestBase : ContextBoundObject
     {
-        protected MockFactory Mockery;
+        internal MockFactory Mockery;
         public const string MockeryTestContextKey = "$$Mockery";
         public static readonly FieldInfo DispatcherHelperMainDispatcherField;
 
