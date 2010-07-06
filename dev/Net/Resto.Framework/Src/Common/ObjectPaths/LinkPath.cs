@@ -105,13 +105,13 @@ namespace Resto.Framework.Common.ObjectPaths
             protected abstract void UnsubscribeFromChanges([NotNull] DependencyObject dependencyObject);
 
             protected void StartChildTrackingChanges([NotNull] DependencyObject dependencyObject,
-                                                     [NotNull] DependencyObject childObject)
+                                                     [NotNull] DependencyObject childObject, int childToParentRelationsCount)
             {
                 Debug.Assert(dependencyObject != null);
                 Debug.Assert(childObject != null);
+                Debug.Assert(childToParentRelationsCount > 0);
 
-
-                if (childToParentObjects.AddOne(childObject, dependencyObject) == 1)
+                if (childToParentObjects.Add(childObject, dependencyObject, childToParentRelationsCount) == childToParentRelationsCount)
                 {
                     foreach (var linkPath in children)
                     {
@@ -120,20 +120,33 @@ namespace Resto.Framework.Common.ObjectPaths
                 }
             }
 
-            protected void StopChildTrackingChanges([NotNull] DependencyObject dependencyObject,
-                                                    [NotNull] DependencyObject childObject)
+            protected int StopChildTrackingChanges([NotNull] DependencyObject dependencyObject,
+                                                   [NotNull] DependencyObject childObject, bool removeAllChildToParentRelations)
             {
                 Debug.Assert(dependencyObject != null);
                 Debug.Assert(childObject != null);
 
+                int relationsCount;
+                if (removeAllChildToParentRelations)
+                {
+                    relationsCount = childToParentObjects.ValuesCount(childObject, dependencyObject);
+                    if (relationsCount == 0)
+                        throw new InvalidOperationException();
+                }
+                else
+                {
+                    relationsCount = 1;
+                }
 
-                if (childToParentObjects.RemoveOne(childObject, dependencyObject) == 0)
+                if (childToParentObjects.Remove(childObject, dependencyObject, relationsCount) == 0)
                 {
                     foreach (var linkPath in children)
                     {
                         linkPath.StopTrackingChanges(childObject);
                     }
                 }
+
+                return relationsCount;
             }
 
             protected sealed override void OnPathDataChanged([NotNull] DependencyObject dependencyObject)
@@ -146,7 +159,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 }
             }
 
-            private IEnumerable<DependencyObject> GetRootObjectsFor([NotNull] IEnumerable<DependencyObject> dependencyObjects)
+            protected IEnumerable<DependencyObject> GetRootObjectsFor([NotNull] IEnumerable<DependencyObject> dependencyObjects)
             {
                 Debug.Assert(dependencyObjects != null);
 

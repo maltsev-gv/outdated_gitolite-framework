@@ -186,7 +186,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 foreach (var item in collectionItems)
                 {
-                    StartChildTrackingChanges(dependencyObject, item);
+                    StartChildTrackingChanges(dependencyObject, item, 1);
                 }
             }
 
@@ -202,7 +202,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 foreach (var item in collectionItems)
                 {
-                    StopChildTrackingChanges(dependencyObject, item);
+                    StopChildTrackingChanges(dependencyObject, item, false);
                 }
 
                 if (trackingData.GetCountOfReferencesTo(collection) == 1)
@@ -259,7 +259,7 @@ namespace Resto.Framework.Common.ObjectPaths
                     {
                         foreach (var dependencyObject in referencingObjects)
                         {
-                            StopChildTrackingChanges(dependencyObject, collectionItem);
+                            StopChildTrackingChanges(dependencyObject, collectionItem, false);
                         }
                     }
 
@@ -270,7 +270,7 @@ namespace Resto.Framework.Common.ObjectPaths
                         collectionItems.Add(collectionItem);
                         foreach (var dependencyObject in referencingObjects)
                         {
-                            StartChildTrackingChanges(dependencyObject, collectionItem);
+                            StartChildTrackingChanges(dependencyObject, collectionItem, 1);
                         }
                     }
 
@@ -285,7 +285,7 @@ namespace Resto.Framework.Common.ObjectPaths
                         collectionItems.Remove(itemObject);
                         foreach (var dependencyObject in referencingObjects)
                         {
-                            StopChildTrackingChanges(dependencyObject, itemObject);
+                            StopChildTrackingChanges(dependencyObject, itemObject, false);
                         }
                     }
                 }
@@ -297,7 +297,7 @@ namespace Resto.Framework.Common.ObjectPaths
                         collectionItems.Add(itemObject);
                         foreach (var dependencyObject in referencingObjects)
                         {
-                            StartChildTrackingChanges(dependencyObject, itemObject);
+                            StartChildTrackingChanges(dependencyObject, itemObject, 1);
                         }
                     }
                 }

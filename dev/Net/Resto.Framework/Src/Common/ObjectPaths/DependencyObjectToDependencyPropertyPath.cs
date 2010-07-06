@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Windows;
 using JetBrains.Annotations;
 using Resto.Framework.Common.DependencyPropertyWrappers;
@@ -51,7 +52,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 var propertyValue = GetPropertyValue(dependencyObject);
 
                 if (propertyValue != null)
-                    StartChildTrackingChanges(dependencyObject, propertyValue);
+                    StartChildTrackingChanges(dependencyObject, propertyValue, 1);
             }
 
             protected override void NotifyChildrenForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
@@ -61,7 +62,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 var propertyValue = GetPropertyValue(dependencyObject);
 
                 if (propertyValue != null)
-                    StopChildTrackingChanges(dependencyObject, propertyValue);
+                    StopChildTrackingChanges(dependencyObject, propertyValue, false);
             }
 
             private DependencyObject GetPropertyValue([NotNull] DependencyObject dependencyObject)
@@ -87,15 +88,20 @@ namespace Resto.Framework.Common.ObjectPaths
             {
                 if (HasChildren)
                 {
+                    var childToParentRelations = 0;
+
                     if (e.OldValue != null)
-                        StopChildTrackingChanges(dependencyObject, (DependencyObject)e.OldValue);
+                        childToParentRelations = StopChildTrackingChanges(dependencyObject, (DependencyObject)e.OldValue, true);
                             // Приведение типа безопасно, так как тип значения уже проверялся при подписке
+
+                    if (childToParentRelations == 0)
+                        childToParentRelations = GetRootObjectsFor(dependencyObject.AsSequence()).Count();
 
                     if (e.NewValue != null)
                     {
                         try
                         {
-                            StartChildTrackingChanges(dependencyObject, (DependencyObject)e.NewValue);
+                            StartChildTrackingChanges(dependencyObject, (DependencyObject)e.NewValue, childToParentRelations);
                         }
                         catch (InvalidCastException castException)
                         {

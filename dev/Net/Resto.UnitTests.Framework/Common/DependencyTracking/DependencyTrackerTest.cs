@@ -349,41 +349,5 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Child.Value = 1;
             Assert.AreEqual(4, model.Sum);
         }
-
-//        [TestMethod]
-//        public void DefaultDependentPropertyValueTest()
-//        {
-//            EvaluatorFaultBehaviourModel.RaiseException = false;
-//            var obj = new EvaluatorFaultBehaviourModel();
-//
-//            EvaluatorFaultBehaviourModel.Value = 4;
-//            obj.Prop2Source++;
-//            Assert.AreEqual(4, obj.Prop2);
-//
-//            EvaluatorFaultBehaviourModel.Value = 5;
-//            EvaluatorFaultBehaviourModel.RaiseException = true;
-//            obj.Prop2Source++;
-//            Assert.AreEqual(17, obj.Prop2);
-//        }
-//
-//        [TestMethod]
-//        public void HideEvaluationExceptionTest()
-//        {
-//            EvaluatorFaultBehaviourModel.RaiseException = false;
-//            var obj = new EvaluatorFaultBehaviourModel();
-//
-//            EvaluatorFaultBehaviourModel.Value = 4;
-//            obj.Prop1Source++;
-//            Assert.AreEqual(4, obj.Prop1);
-//
-//            EvaluatorFaultBehaviourModel.Value = 5;
-//            EvaluatorFaultBehaviourModel.RaiseException = true;
-//            obj.Prop1Source++;
-//            Assert.AreEqual(4, obj.Prop1);
-//
-//            EvaluatorFaultBehaviourModel.RaiseException = false;
-//            obj.Prop1Source++;
-//            Assert.AreEqual(5, obj.Prop1);
-//        }
     }
 }

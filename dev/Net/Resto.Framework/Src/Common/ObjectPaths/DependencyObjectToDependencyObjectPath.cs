@@ -62,7 +62,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 var valueWithCount = parentToChild[dependencyObject];
                 if (valueWithCount.Count == 1)                
-                    StartChildTrackingChanges(dependencyObject, valueWithCount.Value);
+                    StartChildTrackingChanges(dependencyObject, valueWithCount.Value, 1);
             }
 
             protected override void NotifyChildrenForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
@@ -72,7 +72,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 var valueWithCount = parentToChild[dependencyObject];
                 if (valueWithCount.Count == 1)
-                    StopChildTrackingChanges(dependencyObject, valueWithCount.Value);
+                    StopChildTrackingChanges(dependencyObject, valueWithCount.Value, false);
             }
 
             private DependencyObject GetChildObject([NotNull] DependencyObject dependencyObject)

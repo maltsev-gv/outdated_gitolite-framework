@@ -284,7 +284,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
+        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveOneKeyNotExistsExceptionTest()
         {
             new CountingMultiDictionary<string, int>().RemoveOne("", 4);
@@ -310,7 +310,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
+        [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyKeyNotExistsExceptionTest()
         {
             new CountingMultiDictionary<string, string>().Remove("", "", 2);

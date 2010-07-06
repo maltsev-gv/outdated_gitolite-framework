@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using JetBrains.Annotations;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Resto.Framework.Common;
 using Resto.Framework.Common.ObjectPaths;
 using Wintellect.PowerCollections;
 
@@ -476,5 +477,227 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(2, tracer.Log.Count);
             CollectionAssert.AreEquivalent(new [] {root1, root2}, tracer.PathToObjects[path].ToList());
         }
+
+        #region Bugs RMS-17024, RMS-18402
+        [TestMethod]
+        public void ReverseTreeObjectGraphTest1()
+        {
+            var path = Item.OrderProperty.CreatePath().Combine(Order.TableProperty).Combine(Table.NumberProperty);
+            var objects = new CountingHashSet<DependencyObject>();
+            PathDataChangedHandler handler = (path1, dependencyObject) => objects.AddOne(dependencyObject);
+            path.PathDataChanged += handler;
+
+            var item1 = new Item { Name = "item 1" };
+            var item2 = new Item { Name = "item 2" };
+            var order1 = new Order { Name = "order 1" };
+            var order2 = new Order { Name = "order 2" };
+            var table1 = new Table { Name = "table 1" };
+            var table2 = new Table { Name = "table 2" };
+            var table3 = new Table { Name = "table 3" };
+
+            path.StartTrackingChanges(item1);
+            path.StartTrackingChanges(item2);
+
+            order1.Table = table1;
+            item1.Order = order1;
+            item2.Order = order1;
+            Assert.AreEqual(1, objects.CountOf(item1));
+            Assert.AreEqual(1, objects.CountOf(item2));
+
+            order1.Table = table2;
+            Assert.AreEqual(2, objects.CountOf(item1));
+            Assert.AreEqual(2, objects.CountOf(item2));
+
+            order2.Table = table3;
+            item2.Order = order2;
+            Assert.AreEqual(2, objects.CountOf(item1));
+            Assert.AreEqual(3, objects.CountOf(item2));
+
+            path.StopTrackingChanges(item1);
+            path.StopTrackingChanges(item2);
+
+            path.PathDataChanged -= handler;
+        }
+
+        [TestMethod]
+        public void ReverseTreeObjectGraphTest2()
+        {
+            var path = Item.OrderProperty.CreatePath().Combine(Order.TableProperty).Combine(Table.NumberProperty);
+            var objects = new CountingHashSet<DependencyObject>();
+            PathDataChangedHandler handler = (path1, dependencyObject) => objects.AddOne(dependencyObject);
+            path.PathDataChanged += handler;
+
+            var item1 = new Item { Name = "item 1" };
+            var item2 = new Item { Name = "item 2" };
+            var order1 = new Order { Name = "order 1" };
+            var order2 = new Order { Name = "order 2" };
+            var table1 = new Table { Name = "table 1" };
+            var table2 = new Table { Name = "table 2" };
+            var table3 = new Table { Name = "table 3" };
+
+            path.StartTrackingChanges(item1);
+            path.StartTrackingChanges(item2);
+
+            order1.Table = table1;
+            item1.Order = order1;
+            item2.Order = order1;
+            Assert.AreEqual(1, objects.CountOf(item1));
+            Assert.AreEqual(1, objects.CountOf(item2));
+
+            order1.Table = null;
+            order1.Table = table2;
+            Assert.AreEqual(3, objects.CountOf(item1));
+            Assert.AreEqual(3, objects.CountOf(item2));
+
+            order2.Table = table3;
+            item2.Order = order2;
+            Assert.AreEqual(3, objects.CountOf(item1));
+            Assert.AreEqual(4, objects.CountOf(item2));
+
+            path.StopTrackingChanges(item1);
+            path.StopTrackingChanges(item2);
+
+            path.PathDataChanged -= handler;
+        }
+
+        [TestMethod]
+        public void ReverseTreeObjectGraphTest3()
+        {
+            var path = Item.OrderProperty.CreatePath().Combine((Order sec) => sec.Tables).Combine(Table.NumberProperty);
+            var objects = new CountingHashSet<DependencyObject>();
+            PathDataChangedHandler handler = (path1, dependencyObject) => objects.AddOne(dependencyObject);
+            path.PathDataChanged += handler;
+
+            var item1 = new Item { Name = "item 1" };
+            var item2 = new Item { Name = "item 2" };
+            var order1 = new Order { Name = "order 1" };
+            var order2 = new Order { Name = "order 2" };
+            var table1 = new Table { Name = "table 1" };
+            var table2 = new Table { Name = "table 2" };
+            var table3 = new Table { Name = "table 3" };
+
+            path.StartTrackingChanges(item1);
+            path.StartTrackingChanges(item2);
+
+            order1.Tables.Add(table1);
+            item1.Order = order1;
+            item2.Order = order1;
+            Assert.AreEqual(1, objects.CountOf(item1));
+            Assert.AreEqual(1, objects.CountOf(item2));
+
+            order1.Tables[0] = table2;
+            Assert.AreEqual(2, objects.CountOf(item1));
+            Assert.AreEqual(2, objects.CountOf(item2));
+
+            order2.Tables.Add(table3);
+            item2.Order = order2;
+            Assert.AreEqual(2, objects.CountOf(item1));
+            Assert.AreEqual(3, objects.CountOf(item2));
+
+            path.StopTrackingChanges(item1);
+            path.StopTrackingChanges(item2);
+
+            path.PathDataChanged -= handler;
+        }
+
+        [TestMethod]
+        public void ReverseTreeObjectGraphTest4()
+        {
+            var path = Item.OrderProperty.CreatePath().Combine((Order sec) => sec.Tables).Combine(Table.NumberProperty);
+            var objects = new CountingHashSet<DependencyObject>();
+            PathDataChangedHandler handler = (path1, dependencyObject) => objects.AddOne(dependencyObject);
+            path.PathDataChanged += handler;
+
+            var item1 = new Item { Name = "item 1" };
+            var item2 = new Item { Name = "item 2" };
+            var order1 = new Order { Name = "order 1" };
+            var order2 = new Order { Name = "order 2" };
+            var table1 = new Table { Name = "table 1" };
+            var table2 = new Table { Name = "table 2" };
+            var table3 = new Table { Name = "table 3" };
+
+            path.StartTrackingChanges(item1);
+            path.StartTrackingChanges(item2);
+
+            order1.Tables.Add(table1);
+            item1.Order = order1;
+            item2.Order = order1;
+            Assert.AreEqual(1, objects.CountOf(item1));
+            Assert.AreEqual(1, objects.CountOf(item2));
+
+            order1.Tables.Clear();
+            order1.Tables.Add(table2);
+            Assert.AreEqual(3, objects.CountOf(item1));
+            Assert.AreEqual(3, objects.CountOf(item2));
+
+            order2.Tables.Add(table3);
+            item2.Order = order2;
+            Assert.AreEqual(3, objects.CountOf(item1));
+            Assert.AreEqual(4, objects.CountOf(item2));
+
+            path.StopTrackingChanges(item1);
+            path.StopTrackingChanges(item2);
+
+            path.PathDataChanged -= handler;
+        }
+        #endregion
     }
+
+    #region Bugs RMS-17024, RMS-18402
+    public sealed class Item : ModelBase<Item>
+    {
+        public static readonly DependencyProperty OrderProperty = Register(m => m.Order);
+
+        public Order Order
+        {
+            get { return (Order)GetValue(OrderProperty); }
+            set { SetValue(OrderProperty, value); }
+        }
+
+        public string Name;
+
+        public override string ToString()
+        {
+            return Name;
+        }
+    }
+
+    public sealed class Order : ModelBase<Order>
+    {
+        public static readonly DependencyProperty TableProperty = Register(m => m.Table);
+
+        public Table Table
+        {
+            get { return (Table)GetValue(TableProperty); }
+            set { SetValue(TableProperty, value); }
+        }
+
+        public readonly ObservableCollection<Table> Tables = new ObservableCollection<Table>();
+
+        public string Name;
+
+        public override string ToString()
+        {
+            return Name;
+        }
+    }
+
+    public sealed class Table : ModelBase<Table>
+    {
+        public static readonly DependencyProperty NumberProperty = Register(m => m.Number);
+
+        public int Number
+        {
+            get { return (int)GetValue(NumberProperty); }
+            set { SetValue(NumberProperty, value); }
+        }
+
+        public string Name;
+
+        public override string ToString()
+        {
+            return Name;
+        }
+    }
+    #endregion
 }

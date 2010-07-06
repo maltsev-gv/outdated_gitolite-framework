@@ -428,8 +428,8 @@ namespace Resto.Framework.Common
 
             var values = dict[key];
 
-            if (!values.Any())
-             throw new ArgumentException("Counting multi dictionary not contains kee 'key'", "key");
+            if (values.Count == 0)
+                throw new ArgumentOutOfRangeException("key", key, "Counting multi dictionary not contains kee 'key'");
 
             var valueWithCount = values.Where(v => v.Value.Equals(value)).SingleOrDefault();
             if (valueWithCount == null || valueWithCount.Count < count)
