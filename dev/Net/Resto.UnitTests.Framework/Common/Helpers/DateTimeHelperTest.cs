@@ -1,5 +1,5 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common.Helpers;
 using Resto.Framework.Testing;
 
@@ -8,31 +8,31 @@ namespace Resto.UnitTests.Framework.Common.Helpers
     /// <summary>
     /// Summary description for DateTimeHelperTest
     /// </summary>
-    [TestClass]
+    [TestFixture]
     public class DateTimeHelperTest
     {
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void DateTimeHelper_CalculateMinutesToAddForRound_ThrowsArgumentExceptionСurrentMinutesLess0()
         {
             DateTimeHelper.CalculateMinutesToAddForRound(-1, 10);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void DateTimeHelper_CalculateMinutesToAddForRound_ThrowsArgumentExceptionRoundValueLess0()
         {
             DateTimeHelper.CalculateMinutesToAddForRound(12, -2);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void DateTimeHelper_CalculateMinutesToAddForRound_ThrowsArgumentExceptionRoundValueEquals0()
         {
             DateTimeHelper.CalculateMinutesToAddForRound(14, 0);
         }
 
-        [TestMethod]
+        [Test]
         public void DateTimeHelper_CalculateMinutesToAddForRound_ForRoundValue15()
         {
             const int roundValue = 15;
@@ -83,7 +83,7 @@ namespace Resto.UnitTests.Framework.Common.Helpers
             Assert.AreEqual(value, 5);
         }
 
-        [TestMethod]
+        [Test]
         public void DateTimeHelper_CalculateMinutesToAddForRound_ForRoundValue7()
         {
             const int roundValue = 7;
@@ -116,7 +116,7 @@ namespace Resto.UnitTests.Framework.Common.Helpers
             Assert.AreEqual(value, 1);
         }
 
-        [TestMethod]
+        [Test]
         public void DateTimeHelper_CalculateMinutesToAddForRound_ForRoundValue16()
         {
             const int roundValue = 16;
@@ -139,39 +139,39 @@ namespace Resto.UnitTests.Framework.Common.Helpers
             Assert.AreEqual(value, 0);
         }
 
-        [TestMethod]
+        [Test]
         public void DateTimeHelper_RoundToMinutes_ForDateTime()
         {
             const int roundValue = 15;
 
-            DateTime source = Randomizer.GetRandomDateTime();
+            DateTime source = Rand.GetRandomDateTime();
             DateTime dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, 1, 32);
             dateTime = DateTimeHelper.RoundToMinutes(dateTime, roundValue);
             Assert.AreEqual(0, dateTime.Minute);
 
-            source = Randomizer.GetRandomDateTime();
+            source = Rand.GetRandomDateTime();
             dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, 8, 16);
             dateTime = DateTimeHelper.RoundToMinutes(dateTime, roundValue);
             Assert.AreEqual(roundValue, dateTime.Minute);
 
-            source = Randomizer.GetRandomDateTime();
+            source = Rand.GetRandomDateTime();
             dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, roundValue, 0);
             dateTime = DateTimeHelper.RoundToMinutes(dateTime, roundValue);
             Assert.AreEqual(roundValue, dateTime.Minute);
 
-            source = Randomizer.GetRandomDateTime();
+            source = Rand.GetRandomDateTime();
             dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, roundValue + 7, 30);
             dateTime = DateTimeHelper.RoundToMinutes(dateTime, roundValue);
             Assert.AreEqual(roundValue, dateTime.Minute);
 
-            source = Randomizer.GetRandomDateTime();
+            source = Rand.GetRandomDateTime();
             dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, 58, 29);
             dateTime = DateTimeHelper.RoundToMinutes(dateTime, roundValue);
             Assert.AreEqual(dateTime.Hour, source.Hour + 1);
             Assert.AreEqual(0, dateTime.Minute);
         }
 
-        [TestMethod]
+        [Test]
         public void DateTimeHelper_RoundToMinutes_ForTimeSpan()
         {
             const int roundValue = 15;

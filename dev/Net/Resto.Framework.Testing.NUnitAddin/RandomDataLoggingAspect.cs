@@ -20,13 +20,13 @@ namespace Resto.Framework.Testing.NUnitAddin
         {
             if (tr.IsError || tr.IsFailure)
             {
-                var randomizerLog = Randomizer.GetLog();
+                var randomizerLog = Rand.GetLog();
                 if (!string.IsNullOrEmpty(randomizerLog))
                 {
                     tr.SetResult(tr.ResultState, tr.Message + Environment.NewLine + randomizerLog, tr.StackTrace, tr.FailureSite);
                 }
             }
-            Randomizer.ClearLog();
+            Rand.ClearLog();
         }
     }
 }

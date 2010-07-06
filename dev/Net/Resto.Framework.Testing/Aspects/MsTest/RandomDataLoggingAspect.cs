@@ -31,13 +31,13 @@ namespace Resto.Framework.Testing.Aspects.MsTest
             if (returnMessage != null)
             {
                 var exception = returnMessage.Exception;
-                var randomizerLog = Randomizer.GetLog();
+                var randomizerLog = Rand.GetLog();
                 if (!string.IsNullOrEmpty(randomizerLog))
                 {
                     SetExceptionMessageWithReflection(exception, randomizerLog);
                 }
             }
-            Randomizer.ClearLog();
+            Rand.ClearLog();
             return returnMethod;
         }
 

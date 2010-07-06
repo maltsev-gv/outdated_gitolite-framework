@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public class DecimalUtilsTest
     {
         #region Fields
@@ -15,28 +15,28 @@ namespace Resto.UnitTests.Framework.Common
         #endregion
 
         #region Init/Clean
-        [TestInitialize]
+        [SetUp]
         public void SetUp()
         {
             temp = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = testCultureInfo;
         }
 
-        [TestCleanup]
+        [TearDown]
         public void TearDown()
         {
             Thread.CurrentThread.CurrentCulture = temp;
         }
         #endregion
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MoneyToStringForPrint_NegativeFractionalPartLength()
         {
             0m.MoneyToStringForPrint(-1);
         }
 
-        [TestMethod]
+        [Test]
         public void MoneyToStringForPrint()
         {
             var sum = 0m;
@@ -50,14 +50,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual("1235", sum.MoneyToStringForPrint(0));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MoneyToString_WithoutCurrencySign_NegativeFractionalPartLength()
         {
             0m.MoneyToString(-1);
         }
 
-        [TestMethod]
+        [Test]
         public void MoneyToString_WithoutCurrencySign()
         {
             var sum = 0m;
@@ -73,28 +73,28 @@ namespace Resto.UnitTests.Framework.Common
             // \u00A0 — неразрывный пробел
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MoneyToString_WithCurrencySign_NegativeFractionalPartLength()
         {
             0m.MoneyToString(-1, "$", false);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void MoneyToString_WithCurrencySign_NullCurrencyString()
         {
             0m.MoneyToString(2, null, true);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void MoneyToString_WithCurrencySign_EmptyCurrencyString()
         {
             0m.MoneyToString(2, " ", true);
         }
 
-        [TestMethod]
+        [Test]
         public void MoneyToString_WithCurrencySign()
         {
             var sum = 0m;

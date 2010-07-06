@@ -84,7 +84,7 @@
     <Compile Include="Aspects\UnityMockAttribute.cs" />
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />
-    <Compile Include="Aspects\MockDispatcherHelperAttribute.cs" />
+    <Compile Include="Aspects\UiDispatcherMockAttribute.cs" />
     <Compile Include="Moq.cs" />
     <Compile Include="Moq.OrderedExpect.cs" />
     <Compile Include="Moq.OrderedExpectSetter.cs" />
@@ -98,9 +98,10 @@
     <Compile Include="PropertyTesting\PropertyTester.cs" />
     <Compile Include="PropertyTesting\ReadOnlyProperty.cs" />
     <Compile Include="PropertyTesting\ReadOnlyPropertyList.cs" />
-    <Compile Include="Randomizer.cs" />
+    <Compile Include="Rand.cs" />
     <Compile Include="TestBase.cs" />
     <Compile Include="Aspects\MsTest\TestContextAttribute.cs" />
+    <Compile Include="TestFixtureBase.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Resto.Framework\Resto.Framework.csproj">

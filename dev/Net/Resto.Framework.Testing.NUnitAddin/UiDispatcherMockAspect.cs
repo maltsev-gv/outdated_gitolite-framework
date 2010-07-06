@@ -8,17 +8,17 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
-    internal sealed class MockDispatcherHelperAspect : TestDecoratorAspectBase<MockDispatcherHelperAttribute>
+    internal sealed class UiDispatcherMockAspect : TestDecoratorAspectBase<UiDispatcherMockAttribute>
     {
         public static readonly FieldInfo DispatcherHelperUiDispatcherField;
 
-        static MockDispatcherHelperAspect()
+        static UiDispatcherMockAspect()
         {
             DispatcherHelperUiDispatcherField = 
                 typeof(UiDispatcher).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "appDispatcher");
         }
         
-        public override void Decorate(NUnitTestDecorator test, MockDispatcherHelperAttribute[] attributes)
+        public override void Decorate(NUnitTestDecorator test, UiDispatcherMockAttribute[] attributes)
         {
             var ctx = new Context();
             test.AddBeforeSetUpAfterTearDown(ctx.BeforeSetup, ctx.AfterTeardown);

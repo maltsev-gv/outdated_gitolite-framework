@@ -1,20 +1,20 @@
 ﻿using Moq;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
 {
-    [TestClass]
-    public class WrapFormatterTest : TestBase
+    [TestFixture]
+    public class WrapFormatterTest : TestFixtureBase
     {
         private Mock<ITextBlock> textBlock;
         private int lineLength;
         private int position;
 
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
-            base.TestInitialize();
+            base.SetUp();
             textBlock = Mockery.Create<ITextBlock>();
             lineLength = 20;
             position = 10;
@@ -22,20 +22,20 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             textBlock.Expect(tb => tb.GetCharWidth(It.IsAny<char>())).Returns(1);
         }
         
-        [TestMethod]
+        [Test]
         public void WrapFormatter_Format_LineOf5Symbols()
         {
-            var str = Randomizer.GetRandomString(5);
+            var str = Rand.GetRandomString(5);
             textBlock.Expect(tb => tb.Append(str, 0, 5)).Callback(() => position = 15);
             new WrapFormatter().Format(textBlock.Object, str, position, lineLength);
             Assert.AreEqual(15, position);
             textBlock.VerifyAll();
         }
 
-        [TestMethod]
+        [Test]
         public void WrapFormatter_Format_LineOf15Symbols()
         {
-            var str = Randomizer.GetRandomString(15);
+            var str = Rand.GetRandomString(15);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 10)).InOrder(order, 0).Callback(() => position = 20);
@@ -49,10 +49,10 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             textBlock.VerifyAll();
         }
 
-        [TestMethod]
+        [Test]
         public void WrapFormatter_Format_LineOf38Symbols()
         {
-            var str = Randomizer.GetRandomString(38);
+            var str = Rand.GetRandomString(38);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 10)).InOrder(order, 0).Callback(() => position = 20);
@@ -68,11 +68,11 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             textBlock.VerifyAll();
         }
 
-        [TestMethod]
+        [Test]
         public void WrapFormatter_Format_LineOf26SymbolsFullLine()
         {
             position = lineLength;
-            var str = Randomizer.GetRandomString(26);
+            var str = Rand.GetRandomString(26);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 1).Callback(() => position = 20);
@@ -87,11 +87,11 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             textBlock.VerifyAll();
         }
 
-        [TestMethod]
+        [Test]
         public void WrapFormatter_Format_LineOf40SymbolsEmptyLine()
         {
             position = 0;
-            var str = Randomizer.GetRandomString(40);
+            var str = Rand.GetRandomString(40);
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 20)).InOrder(order, 0).Callback(() => position = 20);
@@ -106,11 +106,11 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
             textBlock.VerifyAll();
         }
 
-        [TestMethod]
+        [Test]
         public void WrapFormatter_Format_LineOf40SymbolsWithSpaces()
         {
-            var str = string.Format("{0} {1} {2} {3}", Randomizer.GetRandomString(7),
-                                    Randomizer.GetRandomString(11), Randomizer.GetRandomString(8), Randomizer.GetRandomString(11));
+            var str = string.Format("{0} {1} {2} {3}", Rand.GetRandomString(7),
+                                    Rand.GetRandomString(11), Rand.GetRandomString(8), Rand.GetRandomString(11));
             var order = new CallOrder();
 
             textBlock.Expect(tb => tb.Append(str, 0, 10)).InOrder(order, 0).Callback(() => position = 20);

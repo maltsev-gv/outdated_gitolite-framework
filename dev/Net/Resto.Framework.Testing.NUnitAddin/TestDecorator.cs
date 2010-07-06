@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using NUnit.Core;
@@ -37,9 +38,10 @@ namespace Resto.Framework.Testing.NUnitAddin
             var decorators = host.GetExtensionPoint("TestDecorators");
             if (decorators == null) return false;
 
+            TestDecorators.Add(new MockeryAspect());
             TestDecorators.Add(new RandomDataLoggingAspect());
             TestDecorators.Add(new UnityMockAspect());
-            TestDecorators.Add(new MockDispatcherHelperAspect());
+            TestDecorators.Add(new UiDispatcherMockAspect());
             decorators.Install(this);
             return true;
         }

@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using JetBrains.Annotations;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 using Resto.Framework.Common.ObjectPaths;
 using Wintellect.PowerCollections;
@@ -131,10 +131,10 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
         #endregion
     }
 
-    [TestClass]
+    [TestFixture]
     public sealed class ObjectPathsTest
     {
-        [TestMethod]
+        [Test]
         public void DOToDPPathTest()
         {
             var obj1 = new PropertyTestModel<int>();
@@ -175,7 +175,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(0, tracer.Log.Count);
         }
 
-        [TestMethod]
+        [Test]
         public void DOToDOPathTest()
         {
             var root = new ReferenceTestModel<PropertyTestModel<int>>();
@@ -207,7 +207,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(0, tracer.Log.Count);
         }
 
-        [TestMethod]
+        [Test]
         public void DOToCollectionPath()
         {
             var obj = new CollectionTestModel<ObservableCollection<int>, int>
@@ -240,7 +240,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
         }
 
-        [TestMethod]
+        [Test]
         public void RecursiveRegistrationTest()
         {
             var obj = new PropertyTestModel<int>();
@@ -278,7 +278,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(0, tracer.Log.Count);
         }
 
-        [TestMethod]
+        [Test]
         public void ChainPathTest()
         {
             var root = new CollectionTestModel<ObservableCollection<PropertyTestModel<int>>, PropertyTestModel<int>>
@@ -313,7 +313,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.IsTrue(tracer.Log.Distinct().Count() == 1);
         }
 
-        [TestMethod]
+        [Test]
         public void PathCompositionTest()
         {
             var obj = new PropertyTestModel<int>();
@@ -335,7 +335,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(0, tracer.Log.Count);
         }
 
-        [TestMethod]
+        [Test]
         public void ReferenceToSameObjectTest()
         {
             var root1 = new ReferenceTestModel<PropertyTestModel<int>>();
@@ -374,7 +374,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(2, composedPathTracer.ObjectToPaths[root1].Count);
         }
 
-        [TestMethod]
+        [Test]
         public void TreePathTest()
         {
             var root = new PropertyTestModel<PropertyTestModel<int>>();
@@ -422,7 +422,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             Assert.AreEqual(0, tracer.Log.Count);
         }
 
-        [TestMethod]
+        [Test]
         public void DuplicatesInCollectionTest()
         {
             var collItem = new PropertyTestModel<int>();
@@ -479,7 +479,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
         }
 
         #region Bugs RMS-17024, RMS-18402
-        [TestMethod]
+        [Test]
         public void ReverseTreeObjectGraphTest1()
         {
             var path = Item.OrderProperty.CreatePath().Combine(Order.TableProperty).Combine(Table.NumberProperty);
@@ -519,7 +519,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             path.PathDataChanged -= handler;
         }
 
-        [TestMethod]
+        [Test]
         public void ReverseTreeObjectGraphTest2()
         {
             var path = Item.OrderProperty.CreatePath().Combine(Order.TableProperty).Combine(Table.NumberProperty);
@@ -560,7 +560,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             path.PathDataChanged -= handler;
         }
 
-        [TestMethod]
+        [Test]
         public void ReverseTreeObjectGraphTest3()
         {
             var path = Item.OrderProperty.CreatePath().Combine((Order sec) => sec.Tables).Combine(Table.NumberProperty);
@@ -600,7 +600,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             path.PathDataChanged -= handler;
         }
 
-        [TestMethod]
+        [Test]
         public void ReverseTreeObjectGraphTest4()
         {
             var path = Item.OrderProperty.CreatePath().Combine((Order sec) => sec.Tables).Combine(Table.NumberProperty);

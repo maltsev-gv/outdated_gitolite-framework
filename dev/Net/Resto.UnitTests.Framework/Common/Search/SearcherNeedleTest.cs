@@ -1,5 +1,5 @@
 ﻿using JetBrains.Annotations;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 using Resto.Framework.Common.Search;
 using Resto.Framework.Testing;
@@ -8,16 +8,16 @@ using Resto.Framework.Testing.MoqExtensions;
 
 namespace Resto.UnitTests.Framework.Common.Search
 {
-    [TestClass]
+    [TestFixture]
     [UnityFactoryMock(typeof(ILogFactory))]
-    public class SearcherNeedleTest : TestBase
+    public class SearcherNeedleTest : TestFixtureBase
     {
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
             LogFactory.Instance.MoqExpectGetLogger(typeof(SearcherAlgorithm<Obj>));
         }
 
-        [TestMethod]
+        [Test]
         public void SearcherNeedle_IsDecimal()
         {
             var alg = MockSearcherAlgorithm();

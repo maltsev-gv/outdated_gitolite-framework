@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Text;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Moq;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.Framework.Common.Print.VirtualTape;
@@ -9,19 +9,19 @@ using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Alignment
 {
-    [TestClass]
-    public class AlignCenterTest : TestBase
+    [TestFixture]
+    public class AlignCenterTest : TestFixtureBase
     {
         private ICharWidthProvider charWidthProvider;
 
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
-            base.TestInitialize();
+            base.SetUp();
             charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
         }
         
-        [TestMethod]
+        [Test]
         public void AlignCenter_Instance()
         {
             var i1 = AlignCenter.Instance;
@@ -29,13 +29,13 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreSame(i1, i2);
         }
         
-        [TestMethod]
+        [Test]
         public void AlignCenter_Format()
         {
             var line = new StringBuilder(15, 15);
-            var fillSymbols = Randomizer.GetRandomString(3);
+            var fillSymbols = Rand.GetRandomString(3);
             var width = 13;
-            var initialString = Randomizer.GetRandomString(4);
+            var initialString = Rand.GetRandomString(4);
             var expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1),
                                          initialString, fillSymbols, fillSymbols.Substring(0, 2));
 
@@ -45,11 +45,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }
 
-        [TestMethod]
+        [Test]
         public void AlignCenter_Format_EmptyString()
         {
             var line = new StringBuilder(10, 10);
-            var fillSymbols = Randomizer.GetRandomString(3);
+            var fillSymbols = Rand.GetRandomString(3);
             var width = 9;
             var expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1),
                                          fillSymbols, fillSymbols.Substring(0, 2));
@@ -59,12 +59,12 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }
 
-        [TestMethod]
+        [Test]
         public void AlignCenter_Format_VariableCharLength()
         {
             var getCharWidth = new Func<char, int>(c => c > 127 ? 2 : 1);
-            var fillSymbols = new string(new[] { Randomizer.GetRandomChar(128, 30000), Randomizer.GetRandomChar(128, 30000), Randomizer.GetRandomChar(128, 30000) });
-            var initialString = Randomizer.GetRandomString(4);
+            var fillSymbols = new string(new[] { Rand.GetRandomChar(128, 30000), Rand.GetRandomChar(128, 30000), Rand.GetRandomChar(128, 30000) });
+            var initialString = Rand.GetRandomString(4);
             var initialStringLength = initialString.Sum(getCharWidth);
 
             var expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1),
@@ -77,7 +77,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             AlignCenter.Instance.Format(line, width, fillSymbols, charWidthProvider);
             Assert.AreEqual(expected, line.ToString());
 
-            fillSymbols = new string(new[] { Randomizer.GetRandomChar(128, 30000), Randomizer.GetRandomChar(1, 127), Randomizer.GetRandomChar(128, 30000) });
+            fillSymbols = new string(new[] { Rand.GetRandomChar(128, 30000), Rand.GetRandomChar(1, 127), Rand.GetRandomChar(128, 30000) });
             expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1), initialString, fillSymbols, fillSymbols.Substring(0, 2));
             width = initialStringLength + 15;
             line = new StringBuilder(width + 1, width + 1);
@@ -89,12 +89,12 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
 
         }
 
-        [TestMethod]
+        [Test]
         public void AlignCenter_Format_EmptyString_VariableCharLength()
         {
             var line = new StringBuilder(10, 10);
             var getCharWidth = new Func<char, int>(c => c > 127 ? 2 : 1);
-            var fillSymbols = new string(new[] { Randomizer.GetRandomChar(128, 30000), Randomizer.GetRandomChar(128, 30000), Randomizer.GetRandomChar(128, 30000) });
+            var fillSymbols = new string(new[] { Rand.GetRandomChar(128, 30000), Rand.GetRandomChar(128, 30000), Rand.GetRandomChar(128, 30000) });
 
             var width = 19;
             var expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1), fillSymbols, fillSymbols.Substring(0, 2));
@@ -103,7 +103,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             AlignCenter.Instance.Format(line, width, fillSymbols, charWidthProvider);
             Assert.AreEqual(expected, line.ToString());
 
-            fillSymbols = new string(new[] { Randomizer.GetRandomChar(128, 30000), Randomizer.GetRandomChar(1, 127), Randomizer.GetRandomChar(128, 30000) });
+            fillSymbols = new string(new[] { Rand.GetRandomChar(128, 30000), Rand.GetRandomChar(1, 127), Rand.GetRandomChar(128, 30000) });
             expected = string.Concat(fillSymbols, fillSymbols.Substring(0, 1), fillSymbols, fillSymbols.Substring(0, 2));
             width = 15;
             line = new StringBuilder(width + 1, width + 1);

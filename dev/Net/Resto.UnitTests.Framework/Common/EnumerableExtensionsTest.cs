@@ -2,23 +2,23 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Resto.Framework.Common;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public class EnumerableExtensionsTest
     {
         // ReSharper disable AssignNullToNotNullAttribute
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SequenceAdd()
         {
             CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAdd(1).ToArray());
             CollectionAssert.AreEqual(new[] { 1, 2, 3 }, new[] { 1, 2 }.SequenceAdd(3).ToArray());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_SequenceAdd_NullSequenceException()
         {
@@ -26,14 +26,14 @@ namespace Resto.UnitTests.Framework.Common
             arr.SequenceAdd(1).ToArray();
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SequenceAddFirst()
         {
             CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAddFirst(1).ToArray());
             CollectionAssert.AreEqual(new[] { 0, 1, 2 }, new[] { 1, 2 }.SequenceAddFirst(0).ToArray());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_SequenceAddFirst_NullSequenceException()
         {
@@ -41,7 +41,7 @@ namespace Resto.UnitTests.Framework.Common
             arr.SequenceAddFirst(1).ToArray();
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SequenceInsert()
         {
             var emptySeq = new int[0];
@@ -55,7 +55,7 @@ namespace Resto.UnitTests.Framework.Common
             CollectionAssert.AreEqual(new[] { 1, 2, 3 }, seq.SequenceInsert(3, 3).ToArray());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_SequenceInsert_NullSequenceException()
         {
@@ -63,7 +63,7 @@ namespace Resto.UnitTests.Framework.Common
             arr.SequenceInsert(0, 1).ToArray();
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void EnumerableExtensions_SequenceInsert_NegativeIndexException()
         {
@@ -71,7 +71,7 @@ namespace Resto.UnitTests.Framework.Common
             CollectionAssert.AreEqual(new[] { 3, 1, 2 }, seq.SequenceInsert(-1, 3).ToArray());
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_AsEnumerable()
         {
             CollectionAssert.AreEqual(new[] { 1 }, 1.AsSequence().ToArray());
@@ -80,7 +80,7 @@ namespace Resto.UnitTests.Framework.Common
             CollectionAssert.AreEqual(new[] { nullString }, nullString.AsSequence().ToArray());
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_Merge()
         {
             var list1 = new List<int> { 1, 2, 3, 4 };
@@ -90,7 +90,7 @@ namespace Resto.UnitTests.Framework.Common
             CollectionAssert.AreEqual(new[] { "1 Ч один", "2 Ч два", "3 Ч три" }, result);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_AtLeast1_NullSequenceException()
         {
@@ -99,7 +99,7 @@ namespace Resto.UnitTests.Framework.Common
             arr.AtLeast(1);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_AtLeast2_NullSequenceException()
         {
@@ -108,28 +108,28 @@ namespace Resto.UnitTests.Framework.Common
             arr.AtLeast(1, i => true);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void EnumerableExtensions_AtLeast1_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtLeast(-1);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void EnumerableExtensions_AtLeast2_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtLeast(-1, i => true);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_AtLeast2_NullPredicateException()
         {
             new[] { 1, 2, 3 }.AtLeast(-1, null);
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_AtLeast1()
         {
             Assert.IsTrue(new[] { 1, 2, 3 }.AtLeast(0));
@@ -140,7 +140,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsFalse(new[] { 1, 2, 3 }.AtLeast(5));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_AtLeast2()
         {
             Func<int, bool> predicate = i => i % 2 == 1;
@@ -153,7 +153,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsFalse(new[] { 1, 2, 3 }.AtLeast(5, predicate));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_AtMost1_NullSequenceException()
         {
@@ -162,7 +162,7 @@ namespace Resto.UnitTests.Framework.Common
             arr.AtMost(1);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_AtMost2_NullSequenceException()
         {
@@ -171,28 +171,28 @@ namespace Resto.UnitTests.Framework.Common
             arr.AtMost(1, i => true);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void EnumerableExtensions_AtMost1_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtMost(-1);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void EnumerableExtensions_AtMost2_NegativeIndexException()
         {
             new[] { 1, 2, 3 }.AtMost(-1, i => true);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_AtMost2_NullPredicateException()
         {
             new[] { 1, 2, 3 }.AtMost(-1, null);
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_AtMost1()
         {
             Assert.IsFalse(new[] { 1, 2, 3 }.AtMost(0));
@@ -203,7 +203,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsTrue(new[] { 1, 2, 3 }.AtMost(5));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_AtMost2()
         {
             Func<int, bool> predicate = i => i % 2 == 1;
@@ -216,7 +216,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsTrue(new[] { 1, 2, 3 }.AtMost(5, predicate));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_IndexOf1()
         {
             var arr = new[] { 2, 4, 6 };
@@ -228,7 +228,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(-1, arr2.IndexOf(new IntAbs(2)));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_IndexOf2()
         {
             var arr = new[] { 4, 5, 6, 7 };
@@ -236,7 +236,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(-1, arr.IndexOf(i => i < 0));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SequenceForEach()
         {
             var arr = new[] { 4, 5, 6 };
@@ -249,7 +249,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_ForEach()
         {
             var arr = new[] { 4, 5, 6 };
@@ -260,7 +260,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_SingleItem_SingleSeparator()
         {
             var arr = new[] { 2 };
@@ -269,7 +269,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 3, 4 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_SingleItem_MultSeparator()
         {
             var arr = new[] { 2 };
@@ -278,7 +278,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 3, 4 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_MultItems_SingleSeparator()
         {
             var arr = new[] { 2, 4 };
@@ -287,7 +287,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 3, 4, 5, 5, 6 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_MultItems_MultSeparator()
         {
             var arr = new[] { 2, 4 };
@@ -296,7 +296,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 3, 4, 5, 7, 5, 6 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_NoItems()
         {
             var arr = new int[0];
@@ -308,7 +308,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new int[0], arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
         }
 
-        [TestMethod]
+        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_NoSeparator()
         {
             var arr = new[] { 2 };

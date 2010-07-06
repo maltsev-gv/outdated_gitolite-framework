@@ -1,14 +1,14 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common.Search;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Search
 {
-    [TestClass]
-    public class SearcherAlgorithmTest : TestBase
+    [TestFixture]
+    public class SearcherAlgorithmTest : TestFixtureBase
     {
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void SearcherAlgorithm_Match_NotCompiled()
         {

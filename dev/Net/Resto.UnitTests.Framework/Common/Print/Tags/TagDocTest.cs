@@ -1,6 +1,6 @@
 ﻿using Moq;
 using Resto.CashServer.Agent.Print.Tags;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
@@ -10,8 +10,8 @@ using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
 {
-    [TestClass]
-    public class TagDocTest : TestBase
+    [TestFixture]
+    public class TagDocTest : TestFixtureBase
     {
         private Dictionary<string, ITag> tags;
         private Mock<ITag> childNodeTagMock;
@@ -19,9 +19,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         private XmlElement childNode;
         private XmlDocument doc;
 
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
-            base.TestInitialize();
+            base.SetUp();
             tapeMock = Mockery.Create<ITape>();
 
             doc = new XmlDocument();
@@ -32,48 +32,48 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             tags = new Dictionary<string, ITag> {{childNode.Name, childNodeTagMock.Object}};
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_Simple()
         {
             TagDoc_Format();
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_NoChildNodes()
         {
             TagDoc.Instance.Format(tapeMock.Object, doc.DocumentElement, tags);
             tapeMock.VerifyAll();
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_AlignCenter()
         {
             tapeMock.Expect( t => t.SetAlign(AlignCenter.Instance));
             TagDoc_Format("align", TagAlign.Center.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_AlignJustify()
         {
             tapeMock.Expect(t => t.SetAlign(AlignJustify.Instance));
             TagDoc_Format("align", TagAlign.Justify.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_AlignLeft()
         {
             tapeMock.Expect(t => t.SetAlign(AlignLeft.Instance));
             TagDoc_Format("align", TagAlign.Left.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_AlignRight()
         {
             tapeMock.Expect(t => t.SetAlign(AlignRight.Instance));
             TagDoc_Format("align", TagAlign.Right.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_FontF0()
         {
             var fonts = CreateFontPack(20, 30, 40);
@@ -82,7 +82,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             TagDoc_Format("font", TagFont.F0.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_FontF1()
         {
             var fonts = CreateFontPack(20, 30, 40);
@@ -91,7 +91,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             TagDoc_Format("font", TagFont.F1.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_FontF2()
         {
             var fonts = CreateFontPack(20, 30, 40);
@@ -100,7 +100,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             TagDoc_Format("font", TagFont.F2.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_FormatterCut()
         {
             tapeMock
@@ -109,7 +109,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             TagDoc_Format("formatter", TagFormatter.Cut.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_FormatterSplit()
         {
             tapeMock
@@ -118,7 +118,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             TagDoc_Format("formatter", TagFormatter.Split.Name);
         }
 
-        [TestMethod]
+        [Test]
         public void TagDoc_Format_FormatterWrap()
         {
             tapeMock

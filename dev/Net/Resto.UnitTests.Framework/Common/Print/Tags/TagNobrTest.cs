@@ -1,6 +1,6 @@
 ﻿using Moq;
 using Resto.CashServer.Agent.Print.Tags;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
@@ -10,10 +10,10 @@ using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
 {
-    [TestClass]
-    public class TagNobrTest : TestBase
+    [TestFixture]
+    public class TagNobrTest : TestFixtureBase
     {
-        [TestMethod]
+        [Test]
         public void TagNobr_Format()
         {
             var charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
@@ -27,8 +27,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var doc = new XmlDocument();
             doc.LoadXml("<doc></doc>");
 
-            var line1 = Randomizer.GetRandomStringLatin1(15);
-            var line2 = Randomizer.GetRandomStringLatin1(14);
+            var line1 = Rand.GetRandomStringLatin1(15);
+            var line2 = Rand.GetRandomStringLatin1(14);
 
             doc.DocumentElement.AppendChild(doc.CreateTextNode(line1));
             doc.DocumentElement.AppendChild(doc.CreateElement(TagNobr.Instance.Name));

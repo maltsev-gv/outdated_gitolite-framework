@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Linq.Expressions;
 using System.Windows;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 using Resto.Framework.Common.DependencyPropertyWrappers;
 
 namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
 {
-    [TestClass]
+    [TestFixture]
     public sealed class DependencyPropertyWrapperTest
     {
-        [TestMethod]
+        [Test]
         public void WrappersCacheTest()
         {
             var wrapper1 = DependencyPropertyWrapper.GetWrapperFor(Model.RegularPropProperty);
@@ -25,14 +25,14 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
             Assert.AreSame(wrapper1, wrapper2);
         }
 
-        [TestMethod]
+        [Test]
         public void WrapperOfPropertyWithRegularMetadataTest()
         {
             var wrapper = DependencyPropertyWrapper.GetWrapperFor(Model.RegularPropProperty);
             WrapperSubscribeTest(wrapper, (model, i) => model.RegularProp = i);
         }
 
-        [TestMethod]
+        [Test]
         public void WrapperOfPropertyWithHandleChangesMetadataTest()
         {
             var wrapper = DependencyPropertyWrapper.GetWrapperFor(Model.ExtraPropProperty);
@@ -42,7 +42,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
         /// <summary>
         /// Тест по мотивам бага RMS-15131
         /// </summary>
-        [TestMethod]
+        [Test]
         public void WrapperOfBaseModelProperty1()
         {
             var wrapper = DependencyPropertyWrapper.GetWrapperFor(AbstractBaseModel.DeletedProperty);
@@ -62,7 +62,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
         /// <summary>
         /// Тест по мотивам бага RMS-17981
         /// </summary>
-        [TestMethod]
+        [Test]
         public void WrapperOfBaseModelProperty2()
         {
             var b = new Base();

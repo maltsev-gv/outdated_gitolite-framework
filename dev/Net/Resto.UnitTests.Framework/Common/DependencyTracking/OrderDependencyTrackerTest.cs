@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
 using JetBrains.Annotations;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common.DependencyTracking;
 using System.Linq;
 using Resto.Framework.Common.ObjectPaths;
@@ -265,10 +265,10 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         #endregion
     }
 
-    [TestClass]
+    [TestFixture]
     public sealed class OrderDependencyTrackerTest
     {
-        [TestMethod]
+        [Test]
         public void OrderItemTest()
         {
             var item = new TestOrderItem("Coffee", 50m, 1m);
@@ -288,7 +288,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.IsTrue(item.Expensive);
         }
 
-        [TestMethod]
+        [Test]
         public void OrderTest()
         {
             var coffee = new TestOrderItem("Coffee", 50m, 1m);

@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Resto.Framework.Testing
 {
-    public static class Randomizer
+    public static class Rand
     {
         private static readonly StringBuilder RandomStringBuilder = new StringBuilder();
         private static readonly Random RandomNumbers = new Random();

@@ -3,7 +3,7 @@
 namespace Resto.Framework.Testing
 {
     [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)]
-    public class MockDispatcherHelperAttribute : Attribute
+    public class UiDispatcherMockAttribute : Attribute
     {
     }
 }

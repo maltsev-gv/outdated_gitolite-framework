@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Text;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Moq;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.Framework.Common.Print.VirtualTape;
@@ -9,19 +9,19 @@ using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Alignment
 {
-    [TestClass]
-    public class AlignJustifyTest : TestBase
+    [TestFixture]
+    public class AlignJustifyTest : TestFixtureBase
     {
         private ICharWidthProvider charWidthProvider;
 
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
-            base.TestInitialize();
+            base.SetUp();
             charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
         }
         
-        [TestMethod]
+        [Test]
         public void AlignJustify_Instance()
         {
             var i1 = AlignJustify.Instance;
@@ -29,18 +29,18 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreSame(i1, i2);
         }
         
-        [TestMethod]
+        [Test]
         public void AlignJustify_Format()
         {
-            var fillSymbols = Randomizer.GetRandomStringLatin1(3);
-            var word0 = Randomizer.GetRandomStringLatin1(5);
+            var fillSymbols = Rand.GetRandomStringLatin1(3);
+            var word0 = Rand.GetRandomStringLatin1(5);
             var word0Space = new string(' ', 2);
-            var word1 = Randomizer.GetRandomStringLatin1(3);
+            var word1 = Rand.GetRandomStringLatin1(3);
             var word1NoBreakSpace = "\u00A0";
             var word1Space = new string(' ', 1);
-            var word2 = Randomizer.GetRandomStringLatin1(4);
+            var word2 = Rand.GetRandomStringLatin1(4);
             var word2Space = new string(' ', 3);
-            var word3 = Randomizer.GetRandomStringLatin1(4);
+            var word3 = Rand.GetRandomStringLatin1(4);
             var initialString = string.Concat(word0, word0Space, word1, word1Space, word1NoBreakSpace,
                                               word2, word2Space, word3);
             var width = initialString.Length + 16;
@@ -57,11 +57,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }
 
-        [TestMethod]
+        [Test]
         public void AlignJustify_Format_NoSpaces()
         {
-            var fillSymbols = Randomizer.GetRandomStringLatin1(3);
-            var initialString = Randomizer.GetRandomStringLatin1(5);
+            var fillSymbols = Rand.GetRandomStringLatin1(3);
+            var initialString = Rand.GetRandomStringLatin1(5);
             var width = initialString.Length + 5;
             var line = new StringBuilder(width + 2, width + 2);
 
@@ -72,11 +72,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }
 
-        [TestMethod]
+        [Test]
         public void AlignJustify_Format_EmptyString()
         {
             var line = new StringBuilder(10, 10);
-            var fillSymbols = Randomizer.GetRandomString(3);
+            var fillSymbols = Rand.GetRandomString(3);
             var width = 8;
             var expected = string.Concat(fillSymbols, fillSymbols, fillSymbols.Substring(0, 2));
 
@@ -85,20 +85,20 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }  
       
-        [TestMethod]
+        [Test]
         public void AlignJustify_Format_VariableCharLength()
         {
             var getCharWidth = new Func<char, int>(c => c > 127 ? 2 : 1);
 
-            var fillSymbols = Randomizer.GetRandomStringWithoutSpaces(3);
-            var word0 = Randomizer.GetRandomStringWithoutSpaces(5);
+            var fillSymbols = Rand.GetRandomStringWithoutSpaces(3);
+            var word0 = Rand.GetRandomStringWithoutSpaces(5);
             var word0Space = new string(' ', 2);
-            var word1 = Randomizer.GetRandomStringWithoutSpaces(3);
+            var word1 = Rand.GetRandomStringWithoutSpaces(3);
             var word1NoBreakSpace = "\u00A0";
             var word1Space = new string(' ', 1);
-            var word2 = Randomizer.GetRandomStringWithoutSpaces(4);
+            var word2 = Rand.GetRandomStringWithoutSpaces(4);
             var word2Space = new string(' ', 3);
-            var word3 = Randomizer.GetRandomStringWithoutSpaces(4);
+            var word3 = Rand.GetRandomStringWithoutSpaces(4);
             var initialString = string.Concat(word0, word0Space, word1, word1Space, word1NoBreakSpace,
                                               word2, word2Space, word3);
             var width = initialString.Sum(getCharWidth) + 16;
@@ -116,14 +116,14 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }
 
-        [TestMethod]
+        [Test]
         public void AlignJustify_Format_NoSpaces_VariableCharLength()
         {
             var getCharWidth = new Func<char, int>(c => c > 127 ? 2 : 1);
-            var fillSymbols = Randomizer.GetRandomString(3);
+            var fillSymbols = Rand.GetRandomString(3);
             var fillSymbolsLength = fillSymbols.Sum(getCharWidth);
             var fillSymbolsPartLength = fillSymbols.Substring(0, 2).Sum(getCharWidth);
-            var initialString = Randomizer.GetRandomStringWithoutSpaces(5);
+            var initialString = Rand.GetRandomStringWithoutSpaces(5);
             var initialStringLength = initialString.Sum(getCharWidth);
 
             var expected = string.Concat(initialString, fillSymbols, fillSymbols.Substring(0, 2));
@@ -136,12 +136,12 @@ namespace Resto.UnitTests.Framework.Common.Print.Alignment
             Assert.AreEqual(expected, line.ToString());
         }
 
-        [TestMethod]
+        [Test]
         public void AlignJustify_Format_EmptyString_VariableCharLength()
         {
             var line = new StringBuilder(10, 10);
             var getCharWidth = new Func<char, int>(c => c > 127 ? 2 : 1);
-            var fillSymbols = Randomizer.GetRandomString(3);
+            var fillSymbols = Rand.GetRandomString(3);
             var fillSymbolsLength = fillSymbols.Sum(getCharWidth);
             var fillSymbolsPartLength = fillSymbols.Substring(0, 2).Sum(getCharWidth);
 

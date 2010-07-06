@@ -13,7 +13,7 @@ namespace Resto.Framework.Testing
     [Aspects.MsTest.TestContext]
     public abstract class TestBase : ContextBoundObject
     {
-        protected internal MockFactory Mockery; 
+        protected MockFactory Mockery; 
         public const string MockeryTestContextKey = "$$Mockery";
         public static readonly FieldInfo DispatcherHelperMainDispatcherField;
 
@@ -65,7 +65,7 @@ namespace Resto.Framework.Testing
 
         private void SetTestPrerequisites()
         {
-            if (GetTestAttributes().Any(attr => attr is MockDispatcherHelperAttribute))
+            if (GetTestAttributes().Any(attr => attr is UiDispatcherMockAttribute))
                 MockDispatcherHelper();
         }
 

@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public sealed class ValueWithCountTest
     {
-        [TestMethod]
+        [Test]
         public void ConstructorsTest()
         {
             var val = new ValueWithCount<string>("foo");
@@ -20,14 +20,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(7, val.Count);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void ConstructorExceptionTest()
         {
             new ValueWithCount<string>("foo", 0);
         }
 
-        [TestMethod]
+        [Test]
         public void IncreaseDecreaseTest()
         {
             var val = new ValueWithCount<string>("foo");
@@ -39,7 +39,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(2, val.Count);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void DecreaseExceptionTest()
         {
@@ -47,7 +47,7 @@ namespace Resto.UnitTests.Framework.Common
             val.Decrease(1);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void IncreaseExceptionTest()
         {
@@ -56,10 +56,10 @@ namespace Resto.UnitTests.Framework.Common
         }
     }
 
-    [TestClass]
+    [TestFixture]
     public sealed class CountingDictionaryTest
     {
-        [TestMethod]
+        [Test]
         public void AddOneTest()
         {
             var dict = new CountingDictionary<string, string>();
@@ -75,7 +75,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(2, val.Count);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void AddOneKeyExistsException()
         {
@@ -84,7 +84,7 @@ namespace Resto.UnitTests.Framework.Common
             dict.AddOne("five", "FOUR");
         }
 
-        [TestMethod]
+        [Test]
         public void AddManyTest()
         {
             var dict = new CountingDictionary<string, string>();
@@ -100,21 +100,21 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(12, val.Count);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void AddManyKeyExistsException()
         {
             new CountingDictionary<string, string> {{"five", "FIVE", 1}, {"five", "FOUR", 2}};
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void AddManyInvalidCountExceptionTest()
         {
              new CountingDictionary<string, int>().Add("", 1, 0);
         }
 
-        [TestMethod]
+        [Test]
         public void ValuesCountTest()
         {
             var dict = new CountingDictionary<string, int> {{"foo", 1, 1}};
@@ -125,7 +125,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, dict.ValuesCount("bar"));
         }
 
-        [TestMethod]
+        [Test]
         public void RemoveOneTest()
         {
             var dict = new CountingDictionary<string, string> {{"five", "FIVE", 2}};
@@ -137,14 +137,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, dict.ValuesCount("five"));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void RemoveOneKeyNotExistsExceptionTest()
         {
             new CountingDictionary<string, int>().RemoveOne("");
         }
 
-        [TestMethod]
+        [Test]
         public void RemoveManyTest()
         {
             var dict = new CountingDictionary<string, string> {{"five", "FIVE", 7}};
@@ -156,14 +156,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, dict.ValuesCount("five"));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void RemoveManyKeyNotExistsExceptionTest()
         {
             new CountingDictionary<string, int>().Remove("", 2);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyZeroCountExceptionTest()
         {
@@ -172,7 +172,7 @@ namespace Resto.UnitTests.Framework.Common
             dict.Remove("five", 0);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyInvalidCountExceptionTest()
         {
@@ -181,7 +181,7 @@ namespace Resto.UnitTests.Framework.Common
             dict.Remove("five", 9);
         }
 
-        [TestMethod]
+        [Test]
         public void GetTest()
         {
             var dict = new CountingDictionary<string, string> {{"five", "FIVE", 2}};
@@ -189,7 +189,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual("FIVE", dict.Get("five"));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void GetKeyNotExistsExceptionTest()
         {
@@ -197,10 +197,10 @@ namespace Resto.UnitTests.Framework.Common
         }
     }
 
-    [TestClass]
+    [TestFixture]
     public sealed class CountingMultiDictionaryTest
     {
-        [TestMethod]
+        [Test]
         public void AddOneTest()
         {
             var dict = new CountingMultiDictionary<string, string>();
@@ -225,7 +225,7 @@ namespace Resto.UnitTests.Framework.Common
                 val.ToList());
         }
 
-        [TestMethod]
+        [Test]
         public void AddManyTest()
         {
             var dict = new CountingMultiDictionary<string, string>();
@@ -250,14 +250,14 @@ namespace Resto.UnitTests.Framework.Common
                 val.ToList());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void AddManyInvalidCountExceptionTest()
         {
             new CountingMultiDictionary<string, int>().Add("", 1, 0);
         }
 
-        [TestMethod]
+        [Test]
         public void ValuesCountTest()
         {
             var dict = new CountingMultiDictionary<string, string> {{"foo", "FOO", 1}};
@@ -271,7 +271,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, dict.ValuesCount("bar", "BAR"));
         }
 
-        [TestMethod]
+        [Test]
         public void RemoveOneTest()
         {
             var dict = new CountingMultiDictionary<string, string> {{"five", "FIVE", 2}};
@@ -283,21 +283,21 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, dict.ValuesCount("five", "FIVE"));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveOneKeyNotExistsExceptionTest()
         {
             new CountingMultiDictionary<string, int>().RemoveOne("", 4);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveOneKeyExistsValueNotPresentExceptionTest()
         {
             new CountingMultiDictionary<string, string> {{"five", "FIVE", 1}}.RemoveOne("five", "пять");
         }
 
-        [TestMethod]
+        [Test]
         public void RemoveManyTest()
         {
             var dict = new CountingMultiDictionary<string, string> {{"five", "FIVE", 7}};
@@ -309,35 +309,35 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, dict.ValuesCount("five", "FIVE"));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyKeyNotExistsExceptionTest()
         {
             new CountingMultiDictionary<string, string>().Remove("", "", 2);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyKeyExistsValueNotPresentExceptionTest()
         {
             new CountingMultiDictionary<string, string> {{"five", "FIVE", 1}}.Remove("five", "пять", 2);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyZeroCountExceptionTest()
         {
             new CountingMultiDictionary<string, string> {{"five", "FIVE", 7}}.Remove("five", "FIVE", 0);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveManyInvalidCountExceptionTest()
         {
             new CountingMultiDictionary<string, string> {{"five", "FIVE", 2}}.Remove("five", "FIVE", 9);
         }
 
-        [TestMethod]
+        [Test]
         public void GetTest()
         {
             var dict = new CountingMultiDictionary<string, string> {{"five", "FIVE", 2}};
@@ -347,7 +347,7 @@ namespace Resto.UnitTests.Framework.Common
             CollectionAssert.AreEquivalent(new []{"FIVE", "пять"}, dict.Get("five").ToList());
         }
 
-        [TestMethod]
+        [Test]
         public void GetKeyNotExistsTest()
         {
             var dict = new CountingMultiDictionary<string, int>();

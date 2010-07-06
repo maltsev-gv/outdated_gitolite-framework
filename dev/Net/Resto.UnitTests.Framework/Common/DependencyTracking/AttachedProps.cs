@@ -1,5 +1,5 @@
 ﻿using System.Windows;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common.DependencyTracking;
 using Resto.Framework.Common.ObjectPaths;
 
@@ -55,10 +55,10 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         }
     }
 
-    [TestClass]
+    [TestFixture]
     public sealed class AttachedProps
     {
-        [TestMethod]
+        [Test]
         public void DependencyFromAttachedPropertiesTest()
         {
             var obj = new AttachedPropsHolder(true);
@@ -72,7 +72,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.AreEqual("BAR", obj.UpperString);
         }
 
-        [TestMethod]
+        [Test]
         public void DependencyFromAttachedProperty_DelayedRegistrationTest()
         {
             var obj = new AttachedPropsHolder(false);

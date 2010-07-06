@@ -1,41 +1,41 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public class LanguageUtilsTest
     {
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void LanguageUtils_SelectWordFormAccordingToCount_NegativeCount()
         {
             LanguageUtils.SelectWordFormAccordingToCount(-1, "", "", "");
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void LanguageUtils_SelectWordFormAccordingToCount_FirstWordIsNull()
         {
             LanguageUtils.SelectWordFormAccordingToCount(0, null, "", "");
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void LanguageUtils_SelectWordFormAccordingToCount_SecondWordIsNull()
         {
             LanguageUtils.SelectWordFormAccordingToCount(0, "", null, "");
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void LanguageUtils_SelectWordFormAccordingToCount_ThirdWordIsNull()
         {
             LanguageUtils.SelectWordFormAccordingToCount(0, "", "", null);
         }
 
-        [TestMethod]
+        [Test]
         public void LanguageUtils_SelectWordFormAccordingToCount()
         {
             const string wordWithEndFor1 = "сотрудник";

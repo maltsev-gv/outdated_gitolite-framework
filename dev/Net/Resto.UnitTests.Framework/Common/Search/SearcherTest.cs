@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 using Resto.Framework.Common.Search;
 using Resto.Framework.Testing;
@@ -12,16 +12,16 @@ using Resto.Framework.Testing.MoqExtensions;
 
 namespace Resto.UnitTests.Framework.Common.Search
 {
-    [TestClass]
+    [TestFixture]
     [UnityFactoryMock(typeof(ILogFactory))]
-    public class SearcherTest : TestBase
+    public class SearcherTest : TestFixtureBase
     {
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
             LogFactory.Instance.MoqExpectGetLogger(typeof(SearcherAlgorithm<Obj>));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringInclude()
         {
             var obj = new Obj { Name = "abcde", Sub = new Obj { Name = "zxcvb" } };
@@ -38,7 +38,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, ""));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringStartWith()
         {
             var obj = new Obj { Name = "abcde", Sub = new Obj { Name = "zxcvb" } };
@@ -56,7 +56,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsTrue(searcher.Check(obj, alg, "z"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringInclude_MultNeedles()
         {
             var obj = new Obj { Name = "abcde", Sub = new Obj { Name = "zxcvb" } };
@@ -71,7 +71,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, ""));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringInclude_ListProperty()
         {
             var obj = new Obj { NameList = new List<string> { "abc", "def", "ghi", "cb", "fg" } };
@@ -86,7 +86,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "fg z"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_CheckMatch_StringInclude_SingleProperty()
         {
             var obj = new Obj { Name = "abc", Name1 = "cde", Name2 = "xyz" };
@@ -129,7 +129,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.AreEqual(obj, m7.Object);
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_CheckMatch_StringInclude_ListProperty()
         {
             var obj = new Obj
@@ -177,7 +177,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.AreEqual(obj, m7.Object);
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_CheckMatch_DecimalEquals_Format()
         {
             var obj = new Obj
@@ -200,7 +200,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             return string.Format(CultureInfo.CurrentUICulture, format, val);
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_CheckMatch_MultipleProperties()
         {
             var obj = new Obj
@@ -232,7 +232,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             EnumerableAssert.AreEqual(new[] { "1: ab0cd", "a0", "4: f000g00h0", "4: z0", FormatDecimal("5: {0}", 0.12m), "6: 0", FormatDecimal("7: {0}", 0.123m) }.OrderBy(s => s.ToString()), m1.Matches.Select(m => m.FormattedValue).OrderBy(s => s));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringDigitsInclude()
         {
             var obj = new Obj { Name = "a12b3c456de7", Sub = new Obj { Name = "zxcvb" } };
@@ -250,7 +250,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, ""));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringDigitsInclude_MultNeedles()
         {
             var obj = new Obj { Name = "a12b3c456de7", Sub = new Obj { Name = "zxcvb" } };
@@ -265,7 +265,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, ""));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalEquals()
         {
             var obj = new Obj { Name = "abcd", Price = 1234.567m, Amount = 987 };
@@ -284,7 +284,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "0"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalEquals_FailedParse()
         {
             var obj = new Obj { Name = "1", Price = 1m, Amount = 1 };
@@ -298,7 +298,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "1e0"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalEquals_DotOrComma()
         {
             var obj = new Obj { Name = "abcd", Price = 1234.567m, Amount = 987 };
@@ -311,7 +311,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsTrue(searcher.Check(obj, alg, "1234,567"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalEquals_Integer()
         {
             var obj = new Obj { Name = "abcd", Amount = 987 };
@@ -323,7 +323,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsTrue(searcher.Check(obj, alg, "987"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalStartsWith_WithFractPart()
         {
             var obj = new Obj { Name = "abcd", Price = 1234.567m };
@@ -345,7 +345,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "1235.5671"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalStartsWith_WithoutFractPart()
         {
             var obj = new Obj { Name = "abcd", Price = 1234m };
@@ -360,7 +360,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "1237"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalStartsWith_NegativeWithFractPart()
         {
             var obj = new Obj { Name = "abcd", Price = -1234.567m };
@@ -385,7 +385,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "-1235.5671"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalStartsWith_NegativeWithoutFractPart()
         {
             var obj = new Obj { Name = "abcd", Price = -1234m };
@@ -404,7 +404,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "1237"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringInclude_EmptySearch()
         {
             var obj = new Obj { Name = "1" };
@@ -419,7 +419,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, null));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringInclude_EmptyProperty()
         {
             var alg = new SearcherAlgorithm<Obj>()
@@ -431,7 +431,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(new Obj { Name = "" }, alg, "2"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_StringInclude_EmptySearchAndProperty()
         {
             var obj = new Obj { Name = null };
@@ -446,7 +446,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, null));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_DecimalStartsWith_IgnoreStringPropertiesOnDecimalSearch()
         {
             var obj = new Obj { Name = "abcd 1234.567 xyz", Price = 1234.56m };
@@ -463,7 +463,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "1234.5"));
         }
 
-        [TestMethod]
+        [Test]
         public void Searcher_Check_NoProperties()
         {
             var obj = new Obj { Name = "123", Price = 123m };
@@ -472,7 +472,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             Assert.IsFalse(searcher.Check(obj, alg, "123"));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void Searcher_Check_NotCompiled()
         {
@@ -482,19 +482,19 @@ namespace Resto.UnitTests.Framework.Common.Search
             searcher.Check(obj, alg, "s");
         }
 
-        [TestMethod]
+        [Test]
         [Ignore]
         public void Searcher_Benchmark()
         {
             var w = new Stopwatch();
             var objs = Enumerable.Repeat(0, 100000).Select(i => new Obj
             {
-                Name = Randomizer.GetRandomStringLatin1AlphaNum(40),
-                Name1 = Randomizer.GetRandomStringLatin1AlphaNum(10),
-                Name2 = Randomizer.GetRandomStringLatin1AlphaNum(15),
-                Name3 = Randomizer.GetRandomStringLatin1AlphaNum(20),
-                Name4 = Randomizer.GetRandomStringLatin1AlphaNum(25),
-                Name5 = Randomizer.GetRandomStringLatin1AlphaNum(30),
+                Name = Rand.GetRandomStringLatin1AlphaNum(40),
+                Name1 = Rand.GetRandomStringLatin1AlphaNum(10),
+                Name2 = Rand.GetRandomStringLatin1AlphaNum(15),
+                Name3 = Rand.GetRandomStringLatin1AlphaNum(20),
+                Name4 = Rand.GetRandomStringLatin1AlphaNum(25),
+                Name5 = Rand.GetRandomStringLatin1AlphaNum(30),
             }).ToList();
             const SearcherPropertyMode mode = SearcherPropertyMode.StringDigitsInclude;
             var alg = new SearcherAlgorithm<Obj>()
@@ -508,9 +508,9 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .Compile();
             var searcher = new Searcher<Obj>();
             string str = string.Format("{0} {1} {2} {3} {4}",
-                Randomizer.GetRandomStringLatin1AlphaNum(10), Randomizer.GetRandomStringLatin1AlphaNum(12),
-                Randomizer.GetRandomStringLatin1AlphaNum(6), "1",
-                Randomizer.GetRandomStringLatin1AlphaNum(18)
+                Rand.GetRandomStringLatin1AlphaNum(10), Rand.GetRandomStringLatin1AlphaNum(12),
+                Rand.GetRandomStringLatin1AlphaNum(6), "1",
+                Rand.GetRandomStringLatin1AlphaNum(18)
                 );
             searcher.Filter(objs, alg, str).Take(1000).ToList(); // warm up
             w.Start();

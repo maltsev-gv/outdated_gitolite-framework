@@ -1,44 +1,44 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public sealed class TimeSpanExtensionsTest
     {
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_TruncateToDays()
         {
             Assert.AreEqual(new TimeSpan(1, 0, 0, 0), new TimeSpan(1, 19, 45, 50, 700).TruncateToDays());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_TruncateToHours()
         {
             Assert.AreEqual(new TimeSpan(1, 19, 0, 0), new TimeSpan(1, 19, 45, 50, 700).TruncateToHours());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_TruncateToMinutes()
         {
             Assert.AreEqual(new TimeSpan(1, 19, 45, 0), new TimeSpan(1, 19, 45, 50, 700).TruncateToMinutes());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_TruncateToSeconds()
         {
             Assert.AreEqual(new TimeSpan(1, 19, 45, 50), new TimeSpan(1, 19, 45, 50, 700).TruncateToSeconds());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_RoundToDays()
         {
             Assert.AreEqual(new TimeSpan(2, 0, 0, 0), new TimeSpan(2, 11, 59, 59, 999).RoundToDays());
             Assert.AreEqual(new TimeSpan(3, 0, 0, 0), new TimeSpan(2, 12, 0, 0, 0).RoundToDays());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_RoundToHours()
         {
             Assert.AreEqual(new TimeSpan(2, 11, 0, 0), new TimeSpan(2, 11, 29, 59, 999).RoundToHours());
@@ -46,7 +46,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(new TimeSpan(3, 0, 0, 0), new TimeSpan(2, 23, 30, 0, 0).RoundToHours());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_RoundToMinutes()
         {
             Assert.AreEqual(new TimeSpan(2, 11, 45, 0), new TimeSpan(2, 11, 45, 29, 999).RoundToMinutes());
@@ -54,7 +54,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(new TimeSpan(2, 12, 0, 0), new TimeSpan(2, 11, 59, 30, 0).RoundToMinutes());
         }
 
-        [TestMethod]
+        [Test]
         public void TimeSpanExtensions_RoundToSeconds()
         {
             Assert.AreEqual(new TimeSpan(2, 11, 45, 20), new TimeSpan(2, 11, 45, 20, 499).RoundToSeconds());

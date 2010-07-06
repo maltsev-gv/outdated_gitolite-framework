@@ -25,7 +25,7 @@ namespace Resto.Framework.Testing.NUnitAddin
 
             public void BeforeSetup()
             {
-                Mockery = ((TestBase)Test.Fixture).Mockery;
+                Mockery = ((TestFixtureBase)Test.Fixture).Mockery;
                 foreach (var attribute in Attributes)
                 {
                     var mock = Mockery.Create(attribute.Type);

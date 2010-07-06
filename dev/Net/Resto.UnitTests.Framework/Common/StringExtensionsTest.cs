@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public class StringExtensionsTest
     {
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void StringExtensions_Join_NullSequence()
         {
@@ -17,38 +17,38 @@ namespace Resto.UnitTests.Framework.Common
             seq.Join(", ");
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void StringExtensions_Join_NullSeparator()
         {
             new[] { "" }.Join(null);
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Join_EmptySequence()
         {
             Assert.AreEqual("", Enumerable.Empty<string>().Join(", "));
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Join_EmptySeparator()
         {
             Assert.AreEqual("OneTwo", new[]{"One", "Two"}.Join(""));
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Join_SequenceWithSingleElement()
         {
             Assert.AreEqual("One", new []{"One"}.Join(", "));
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Join()
         {
             Assert.AreEqual("One, Two, Three", new[]{"One", "Two", "Three"}.Join(", "));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void StringExtensions_Capitalize_NullString()
         {
@@ -56,25 +56,25 @@ namespace Resto.UnitTests.Framework.Common
             str.Capitalize();
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Capitalize_EmptyString()
         {
             Assert.AreEqual("", "".Capitalize());
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Capitalize_OneWord()
         {
             Assert.AreEqual("ONe", "oNe".Capitalize());
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_Capitalize_FewWords()
         {
             Assert.AreEqual("HeLLo, WORLd!", "heLLo, WORLd!".Capitalize());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void StringExtensions_CapitalizeWords_NullString()
         {
@@ -82,19 +82,19 @@ namespace Resto.UnitTests.Framework.Common
             str.CapitalizeWords();
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_CapitalizeWords_EmptyString()
         {
             Assert.AreEqual("", "".CapitalizeWords());
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_CapitalizeWords_OneWord()
         {
             Assert.AreEqual("ONe", "oNe".CapitalizeWords());
         }
 
-        [TestMethod]
+        [Test]
         public void StringExtensions_CapitalizeWords_FewWords()
         {
             Assert.AreEqual("HeLLo, WORLd!", "heLLo, WORLd!".CapitalizeWords());

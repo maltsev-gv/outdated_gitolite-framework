@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common
 {
-    [TestClass]
+    [TestFixture]
     public sealed class CountingHashSetTest
     {
-        [TestMethod]
+        [Test]
         public void CtorTest()
         {
             var set = new CountingHashSet<int>(new [] {1, 6, 4, 4, 1, 4});
@@ -19,14 +19,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(1, set.CountOf(6));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void CtorExceptionTest()
         {
             new CountingHashSet<int>(null);
         }
 
-        [TestMethod]
+        [Test]
         public void AddOneTest()
         {
             var set = new CountingHashSet<int>();
@@ -41,7 +41,7 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsTrue(set.Contains(4));
         }
 
-        [TestMethod]
+        [Test]
         public void AddTest()
         {
             var set = new CountingHashSet<int>();
@@ -56,14 +56,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.IsTrue(set.Contains(4));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void AddExceptionTest()
         {
             new CountingHashSet<int>().Add(4, 0);
         }
 
-        [TestMethod]
+        [Test]
         public void RemoveOneTest()
         {
             var set = new CountingHashSet<int>(new [] {3, 3, 3});
@@ -73,14 +73,14 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, set.RemoveOne(3));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void RemoveOneExceptionTest()
         {
             new CountingHashSet<int>().RemoveOne(1);
         }
 
-        [TestMethod]
+        [Test]
         public void RemoveTest()
         {
             var set = new CountingHashSet<int>(new[] { 3, 3, 3 });
@@ -89,28 +89,28 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(0, set.Remove(3, 1));
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void RemoveInvalidItemExceptionTest()
         {
             new CountingHashSet<int>(new[] { 3, 3, 3 }).Remove(1, 4);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveInvalidCountExceptionTest()
         {
             new CountingHashSet<int>(new[] { 3, 3, 3 }).Remove(3, 0);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void RemoveTooBigCountExceptionTest()
         {
             new CountingHashSet<int>(new[] { 3, 3, 3 }).Remove(3, 10);
         }
 
-        [TestMethod]
+        [Test]
         public void CountOfTest()
         {
             var set = new CountingHashSet<int>();

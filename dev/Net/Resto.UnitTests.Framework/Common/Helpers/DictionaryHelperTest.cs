@@ -1,21 +1,21 @@
 ﻿using System.Collections.Generic;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Helpers
 {
-    [TestClass]
+    [TestFixture]
     public class DictionaryHelperTest
     {
-        [TestMethod]
+        [Test]
         public void DictionaryHelper_Invert()
         {
             var dic = new Dictionary<int, int> { { 1, 2 }, { 2, 3 }, { 4, 5 }, { 6, 7 } };
             EnumerableAssert.AreEqual(new Dictionary<int, int> { { 2, 1 }, { 3, 2 }, { 5, 4 }, { 7, 6 } }, dic.Invert());
         }
 
-        [TestMethod]
+        [Test]
         public void DictionaryHelper_AddRange()
         {
             var dic = new Dictionary<int, int>();
@@ -25,7 +25,7 @@ namespace Resto.UnitTests.Framework.Common.Helpers
             EnumerableAssert.AreEqual(new Dictionary<int, int> { { 1, 1 }, { 2, 3 }, { 0, 0 } }, dic);
         }
 
-        [TestMethod]
+        [Test]
         public void DictionaryHelper_Remove()
         {
             var dic = new Dictionary<int, int> { { 0, 0 }, { 1, 2 }, { 3, 5 }, { 8, 6 }, { 9, 0 } };

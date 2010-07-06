@@ -1,14 +1,14 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using NUnit.Framework;
 using Resto.Framework.Common.BarCode;
 using Resto.Framework.Testing;
 using BarCodeBase = Resto.Framework.Common.BarCode.BarCode;
 
 namespace Resto.UnitTests.Framework.Common.BarCode
 {
-    [TestClass]
-    public class BarCodeTest : TestBase
+    [TestFixture]
+    public class BarCodeTest : TestFixtureBase
     {
-        [TestMethod]
+        [Test]
         public void TestBarCodeFactory()
         {
             // Создаем код UPC-A
@@ -36,7 +36,7 @@ namespace Resto.UnitTests.Framework.Common.BarCode
             Assert.IsNull(barCode_Bad_EAN_13);
         }
 
-        [TestMethod]
+        [Test]
         public void TestBarCodeGenerator()
         {
             const string country = "2";

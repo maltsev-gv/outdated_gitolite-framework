@@ -1,5 +1,5 @@
 ﻿using Resto.CashServer.Agent.Print.Tags;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
 using System.Collections.Generic;
@@ -7,10 +7,10 @@ using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
 {
-    [TestClass]
-    public class TagNpTest : TestBase
+    [TestFixture]
+    public class TagNpTest : TestFixtureBase
     {
-        [TestMethod]
+        [Test]
         public void TagNp_Format()
         {
             var tapeMock = Mockery.Create<ITape>();

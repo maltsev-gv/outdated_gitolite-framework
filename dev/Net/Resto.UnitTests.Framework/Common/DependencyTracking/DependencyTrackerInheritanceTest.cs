@@ -1,35 +1,35 @@
 ﻿using System;
 using System.Windows;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.Framework.Common.DependencyTracking;
 
 namespace Resto.UnitTests.Framework.Common.DependencyTracking
 {
-    [TestClass]
+    [TestFixture]
     public sealed class DependencyTrackerInheritanceTest
     {
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void GetWrapperFor_Test1()
         {
             new DependenciesTracker<Parent>().GetWrapperFor<Parent>();
         }
 
-        [TestMethod]
+        [Test]
         public void GetWrapperFor_Test2()
         {
             var tracker = new DependenciesTracker<Parent>();
             Assert.AreSame(tracker.GetWrapperFor<Child>(), tracker.GetWrapperFor<Child>());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void UnregisterWithoutRegister_Test1()
         {
             Child.ChildWrapper.UnRegister(new Child());
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void UnregisterWithoutRegister_Test2()
         {
@@ -40,7 +40,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Child.ChildWrapper.UnRegister(grandchild);
         }
 
-        [TestMethod]
+        [Test]
         public void Register_Test1()
         {
             var child = new Child();              // 0
@@ -90,7 +90,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Child.ChildWrapper.UnRegister(child);
         }
 
-        [TestMethod]
+        [Test]
         public void Register_Test2()
         {
             var grandchild = new Grandchild();                   // 0
@@ -142,7 +142,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.IsFalse(Parent.Tracker.IsCompletelyRegistered(grandchild));
         }
 
-        [TestMethod]
+        [Test]
         public void OverrideDependency_Test()
         {
             var parent = new Parent();
@@ -213,7 +213,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Grandchild.GrandchildWrapper.UnRegister(grandchild2);
         }
 
-        [TestMethod]
+        [Test]
         public void WithoutTrackingOf_Test1()
         {
             var child = new Child();
@@ -256,7 +256,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Parent.Tracker.UnRegister(child);
         }
 
-        [TestMethod]
+        [Test]
         public void WithoutTrackingOf_Test2()
         {
             var child = new Child();
@@ -312,7 +312,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Parent.Tracker.UnRegister(child);
         }
 
-        [TestMethod]
+        [Test]
         public void WithoutTrackingOf_Test3()
         {
             var child = new Child();
@@ -342,7 +342,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Parent.Tracker.UnRegister(child);
         }
 
-        [TestMethod]
+        [Test]
         public void InheritanceTreeTest()
         {
             var child1 = new Child();

@@ -1,6 +1,6 @@
 ﻿using Moq;
 using Resto.CashServer.Agent.Print.Tags;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
@@ -9,8 +9,8 @@ using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
 {
-    [TestClass]
-    public class TagFormatterTest : TestBase
+    [TestFixture]
+    public class TagFormatterTest : TestFixtureBase
     {
         private Dictionary<string, ITag> tags;
         private Mock<ITextBlockFormatter> defaultFormatterMock;
@@ -19,9 +19,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         private XmlElement childNode;
         private XmlDocument doc;
 
-        protected override void TestInitialize()
+        protected override void SetUp()
         {
-            base.TestInitialize();
+            base.SetUp();
             tapeMock = Mockery.Create<ITape>();
             defaultFormatterMock = Mockery.Create<ITextBlockFormatter>();
 
@@ -33,19 +33,19 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             tags = new Dictionary<string, ITag> { { childNode.Name, childNodeTagMock.Object } };
         }
 
-        [TestMethod]
+        [Test]
         public void TagFormatter_CutFormat()
         {
             TagFormatter_Format(new CutFormatter(), TagFormatter.Cut);
         }
 
-        [TestMethod]
+        [Test]
         public void TagFormatter_SplitFormat()
         {
             TagFormatter_Format(new SplitFormatter(), TagFormatter.Split);
         }
 
-        [TestMethod]
+        [Test]
         public void TagFormatter_WrapFormat()
         {
             TagFormatter_Format(new WrapFormatter(), TagFormatter.Wrap);

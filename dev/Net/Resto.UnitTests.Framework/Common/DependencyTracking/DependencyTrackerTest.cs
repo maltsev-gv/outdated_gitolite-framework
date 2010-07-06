@@ -1,12 +1,12 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 
 namespace Resto.UnitTests.Framework.Common.DependencyTracking
 {
-    [TestClass]
+    [TestFixture]
     public sealed class DependencyTrackerTest
     {
-        [TestMethod]
+        [Test]
         public void BaseTest()
         {
             var model = new TestModel {Begin = 1, Duration = 5};
@@ -42,7 +42,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         public void WithoutTrackingOfTest1()
         {
             var model = new TestModel();
@@ -68,7 +68,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         public void WithoutTrackingOfTest2()
         {
             var model = new TestModel();
@@ -105,7 +105,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         public void WithoutTrackingOfTest3()
         {
             var model = new TestModel();
@@ -135,7 +135,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         public void IsRegisteredAndIsTrackingTest()
         {
             var model = new TestModel();
@@ -151,7 +151,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.IsFalse(model.Tracker.IsTracking(model));
         }
 
-        [TestMethod]
+        [Test]
         public void TwoModelsTest()
         {
             var model1 = new TestModelWithStaticTracker { Begin = 1, Duration = 2 };
@@ -172,7 +172,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             TestModelWithStaticTracker.Tracker.UnRegister(model2);
         }
 
-        [TestMethod]
+        [Test]
         public void InheritanceWithSameTracker()
         {
             var model = new DerivedModelSameTracker { Begin = 1 };
@@ -188,7 +188,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         public void InheritanceWithOtherTracker()
         {
             var model = new DerivedModelOtherTracker { Begin = 1 };
@@ -206,7 +206,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         public void CascadeDependenciesTest()
         {
             var model = new CascadeDependenciesModel {First = 1};
@@ -239,21 +239,21 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             model.Tracker.UnRegister(model);
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void PropertyTypeMismatchTest()
         {
             new TypeMismatchModel();
         }
 
-        [TestMethod]
+        [Test]
         [ExpectedException(typeof(ArgumentException))]
         public void PropertyImplicitTypeConversionTest()
         {
             new ImplicitTypeConversionModel();
         }
 
-        [TestMethod]
+        [Test]
         public void NotifyCollectionChangedTest()
         {
             var model = new NotifyCollectionChangedModel();
@@ -278,7 +278,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.AreEqual(0, model.Count);
         }
 
-        [TestMethod]
+        [Test]
         public void NotifyCollectionElementChangedTest()
         {
             var model = new CollectionOwnerModel();
@@ -333,7 +333,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Assert.AreEqual(9, model.Sum);
         }
 
-        [TestMethod]
+        [Test]
         public void ChildObjectPropertyChangedTest()
         {
             var model = new ModelWithChild();
