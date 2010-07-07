@@ -4,12 +4,14 @@ using DevExpress.XtraGrid.Views.Grid;
 using System.Collections;
 using System.Reflection;
 using System.Linq;
+using System.Windows.Forms;
+using Resto.Framework.Common;
+using System.Diagnostics.Contracts;
 
 namespace Resto.Framework.UI.Common
 {
     public class RestoGridClipboardDataLoader : IRestoClipboardDataLoader
     {
-        private GridView gridView = null;
         private List<IRestoGridClipboardColumn> columns = new List<IRestoGridClipboardColumn>();
         private Type instanceType = null;
 
@@ -17,20 +19,23 @@ namespace Resto.Framework.UI.Common
 
         public List<object> LoadData(RestoClipboardData clipboardData, GridView gridView)
         {
-            if (!(gridView.DataSource.GetType().IsGenericType))
-                throw new Exception("gridView dataSource isn't List<T>");
-            this.gridView = gridView;
+            Contract.Requires(gridView != null);
+
             this.columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
 
-            List<object> result = new List<object>();
+            IList dataSource = GetDataSource(gridView) as IList;
+            if (dataSource == null || !(dataSource.GetType().IsGenericType))
+            {
+                throw new Exception("gridView dataSource isn't List<T>");
+            }
 
-            Type[] genericArguments = gridView.DataSource.GetType().GetGenericArguments();
+            List<object> result = new List<object>();
+            Type[] genericArguments = dataSource.GetType().GetGenericArguments();
             if (genericArguments.Length < 1)
             {
                 return new List<object>();
             }
 
-            IList dataSource = (IList)gridView.DataSource;
             List<object> pastedData = new List<object>();
 
             foreach (Dictionary<string, object> record in clipboardData.DataSource)
@@ -51,6 +56,19 @@ namespace Resto.Framework.UI.Common
         }
 
         #endregion
+
+        private object GetDataSource(GridView gridView)
+        {
+            object dataSource = gridView.DataSource;
+            if(dataSource is BindingSource)
+            {
+                return (dataSource as BindingSource).DataSource;
+            }
+            else
+            {
+                return dataSource;
+            }
+        }
 
         private object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
         {
@@ -109,7 +127,6 @@ namespace Resto.Framework.UI.Common
 
         public RestoGridClipboardDataLoader()
         {
-            //this.gridView = gridView;
         }
     }
 }
