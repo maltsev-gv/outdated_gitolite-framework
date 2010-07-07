@@ -644,7 +644,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
     }
 
     #region Bugs RMS-17024, RMS-18402
-    public sealed class Item : ModelBase<Item>
+    internal sealed class Item : ModelBase<Item>
     {
         public static readonly DependencyProperty OrderProperty = Register(m => m.Order);
 
@@ -662,7 +662,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
         }
     }
 
-    public sealed class Order : ModelBase<Order>
+    internal sealed class Order : ModelBase<Order>
     {
         public static readonly DependencyProperty TableProperty = Register(m => m.Table);
 
@@ -682,7 +682,7 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
         }
     }
 
-    public sealed class Table : ModelBase<Table>
+    internal sealed class Table : ModelBase<Table>
     {
         public static readonly DependencyProperty NumberProperty = Register(m => m.Number);
 
