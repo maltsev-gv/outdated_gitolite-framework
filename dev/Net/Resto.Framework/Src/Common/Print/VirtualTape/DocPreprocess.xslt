@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<x:stylesheet version="1.0" xmlns:x="http://www.w3.org/1999/XSL/Transform" xmlns="http://iiko.ru/Doc.xsd">
+<x:stylesheet version="1.0" xmlns:x="http://www.w3.org/1999/XSL/Transform">
   <x:output method="xml" indent="yes"/>
 
   <x:template match="@*|node()">
@@ -9,16 +9,34 @@
   </x:template>
 
   <x:template match="line">
-    <fill symbols="{@symbols}">
-      <np />
-    </fill>
+    <x:choose>
+      <x:when test="@symbols">
+        <fill symbols="{@symbols}">
+          <np />
+        </fill>
+      </x:when>
+      <x:otherwise>
+        <fill symbols="-">
+          <np />
+        </fill>
+      </x:otherwise>
+    </x:choose>
   </x:template>
 
   <x:template match="linecell">
     <c colspan="0">
-      <fill symbols="{@symbols}">
-        <np />
-      </fill>
+      <x:choose>
+        <x:when test="@symbols">
+          <fill symbols="{@symbols}">
+            <np />
+          </fill>
+        </x:when>
+        <x:otherwise>
+          <fill symbols="-">
+            <np />
+          </fill>
+        </x:otherwise>
+      </x:choose>
     </c>
   </x:template>
 
