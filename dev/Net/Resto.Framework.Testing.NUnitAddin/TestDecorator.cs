@@ -20,17 +20,12 @@ namespace Resto.Framework.Testing.NUnitAddin
             if (nUnitTestMethod == null)
                 return test;
 
-            var result = new NUnitTestDecorator(nUnitTestMethod);
-
-            var attributes = Reflect.GetAttributes(member, true)
-                .Union(Reflect.GetAttributes(nUnitTestMethod.FixtureType, true), ReferenceEqualityComparer<Attribute>.Instance);
-
+            var nUnitTestDecorator = new NUnitTestDecorator(nUnitTestMethod);
             foreach (var decorator in TestDecorators)
             {
-                var attributeTypes = decorator.AttributeTypes;
-                decorator.Decorate(result, attributes.Where(a => attributeTypes.Any(at => at.IsInstanceOfType(a))));
+                decorator.Decorate(nUnitTestDecorator);
             }
-            return result;
+            return nUnitTestDecorator;
         }
 
         public bool Install(IExtensionHost host)

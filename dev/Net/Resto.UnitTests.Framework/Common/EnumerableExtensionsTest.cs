@@ -56,6 +56,36 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [Test]
+        public void EnumerableExtensions_HasDuplicates()
+        {
+            var seq = new[] { 1, 2, 3 };
+            Rand.Shuffle(seq);
+            Assert.False(seq.HasDuplicates());
+            
+            seq = new[] { 1, 2, 3, 2 };
+            Rand.Shuffle(seq);
+            Assert.True(seq.HasDuplicates());
+
+            seq = new int[0];
+            Assert.False(seq.HasDuplicates());
+        }
+
+        [Test]
+        public void EnumerableExtensions_FirstDuplicateOrDefault()
+        {
+            var seq = new[] { 1, 2, 3 };
+            Rand.Shuffle(seq);
+            Assert.AreEqual(default(int), seq.FirstDuplicateOrDefault());
+            
+            seq = new[] { 1, 2, 3, 2 };
+            Rand.Shuffle(seq);
+            Assert.AreEqual(2, seq.FirstDuplicateOrDefault());
+
+            seq = new int[0];
+            Assert.AreEqual(default(int), seq.FirstDuplicateOrDefault());
+        }
+
+        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void EnumerableExtensions_SequenceInsert_NullSequenceException()
         {

@@ -17,8 +17,8 @@ namespace Resto.Framework.Testing.NUnitAddin
             DispatcherHelperUiDispatcherField = 
                 typeof(UiDispatcher).GetFields(BindingFlags.Static | BindingFlags.NonPublic).Single(fi => fi.Name == "appDispatcher");
         }
-        
-        public override void Decorate(NUnitTestDecorator test, UiDispatcherMockAttribute[] attributes)
+
+        public override void Decorate(NUnitTestDecorator test, UiDispatcherMockAttribute[] methodAttributes, UiDispatcherMockAttribute[] classAttributes)
         {
             var ctx = new Context();
             test.AddBeforeSetUpAfterTearDown(ctx.BeforeSetup, ctx.AfterTeardown);

@@ -1,50 +1,93 @@
-﻿using Moq;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using JetBrains.Annotations;
+using Microsoft.Practices.Unity;
+using Moq;
+using Resto.Framework.Common;
 using Resto.Framework.Testing.Aspects;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
     internal sealed class UnityMockAspect : TestDecoratorAspectBase<UnityMockAttribute>
     {
-        public override void Decorate(NUnitTestDecorator test, UnityMockAttribute[] attributes)
+        public override void Decorate(NUnitTestDecorator test, UnityMockAttribute[] methodAttributes, UnityMockAttribute[] classAttributes)
         {
-            var ctx = new UnityMockAspectContext(test, attributes);
+            var ctx = new UnityMockAspectContext(test, methodAttributes, classAttributes);
             test.AddBeforeSetUpAfterTearDown(ctx.BeforeSetup, ctx.AfterTeardown);
         }
 
         private class UnityMockAspectContext
         {
-            private readonly UnityMockAttribute[] Attributes;
+            private MockInfo[] mockInfos;
+            private readonly UnityMockAttribute[] MethodAttributes;
+            private readonly UnityMockAttribute[] ClassAttributes;
             private readonly NUnitTestDecorator Test;
-            private MockFactory Mockery;
 
-            public UnityMockAspectContext(NUnitTestDecorator test, UnityMockAttribute[] attributes)
+            public UnityMockAspectContext(NUnitTestDecorator test, UnityMockAttribute[] methodAttributes, UnityMockAttribute[] classAttributes)
             {
                 Test = test;
-                Attributes = attributes;
+                MethodAttributes = methodAttributes;
+                ClassAttributes = classAttributes;
+            }
+
+            private MockInfo[] GetMockInfos()
+            {
+                ValidateAttributes(MethodAttributes, "method", Test.Method.Name);
+                ValidateAttributes(ClassAttributes, "class", Test.FixtureType.Name);
+
+                return MethodAttributes
+                    .Union(ClassAttributes.Where(uma => !MethodAttributes.Select(a => a.Type).Contains(uma.Type)), ReferenceEqualityComparer<UnityMockAttribute>.Instance)
+                    .Select(uma => new MockInfo
+                    {
+                        Container = uma.GetContainer(),
+                        DefaultValue = uma.DefaultValue,
+                        Type = uma.Type
+                    })
+                    .ToArray();
+            }
+
+            private static void ValidateAttributes(IEnumerable<UnityMockAttribute> attributes, string usageName, string name)
+            {
+                Type duplicateType;
+                if ((duplicateType = attributes.Select(a => a.Type).FirstDuplicateOrDefault()) != null)
+                    throw new InvalidOperationException(string.Format("UnityMockAttribute for type {0} already exist on the {1} {2}",
+                        duplicateType, usageName, name));
             }
 
             public void BeforeSetup()
             {
-                Mockery = ((TestFixtureBase)Test.Fixture).Mockery;
-                foreach (var attribute in Attributes)
+                if (!(Test.Fixture is TestFixtureBase))
+                    throw new InvalidOperationException("UnityMockAttribute can be used only with tests which TestFixture is inherited from TestFixtureBase");
+
+                mockInfos = GetMockInfos();
+                var mockery = ((TestFixtureBase)Test.Fixture).Mockery;
+                foreach (var attribute in mockInfos)
                 {
-                    var mock = Mockery.Create(attribute.Type);
+                    var mock = mockery.Create(attribute.Type);
                     mock.DefaultValue = attribute.DefaultValue;
 
-                    var container = attribute.GetContainer();
+                    var container = attribute.Container;
                     container.RegisterInstance(attribute.Type, mock.Object);
+                    attribute.MockObject = mock.Object;
                 }
             }
 
             public void AfterTeardown()
             {
-                foreach (var attribute in Attributes)
+                foreach (var attribute in mockInfos)
                 {
-                    var container = attribute.GetContainer();
-                    var mockObject = container.Resolve(attribute.Type);
-                    container.Teardown(mockObject);
+                    attribute.Container.Teardown(attribute.MockObject);
                 }
             }
+        }
+
+        private class MockInfo
+        {
+            public object MockObject;
+            public Type Type;
+            public DefaultValue DefaultValue;
+            public IUnityContainer Container;
         }
     }
 }

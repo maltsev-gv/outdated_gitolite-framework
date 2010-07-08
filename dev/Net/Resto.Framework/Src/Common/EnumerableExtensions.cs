@@ -306,6 +306,30 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Ищет первый дубликат в последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в которой ищется дубликат.</param>
+        /// <returns>Первый найденный дубликат, или default(<typeparamref name="TSource"/>), если дубликатов нет.</returns>
+        public static TSource FirstDuplicateOrDefault<TSource>([NotNull] this IEnumerable<TSource> sequence)
+        {
+            var hashSet = new HashSet<TSource>();
+            return sequence.FirstOrDefault(e => !hashSet.Add(e));
+        }
+
+        /// <summary>
+        /// Ищет дубликаты в последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в которой ищутся дубликаты.</param>
+        /// <returns>true, если дубликаты есть, иначе false.</returns>
+        public static bool HasDuplicates<TSource>([NotNull] this IEnumerable<TSource> sequence)
+        {
+            var hashSet = new HashSet<TSource>();
+            return sequence.Any(e => !hashSet.Add(e));
+        }
+
+        /// <summary>
         /// Получает положение элемента <paramref name="element"/> в последовательности <paramref name="sequence"/>.
         /// Равенство проверяется методом TSource.Equals. Если элемент встречается несколько раз,
         /// возвращается положение первого из них.

@@ -10,17 +10,12 @@ namespace Resto.Framework.Testing.NUnitAddin
     {
         private static readonly Type TestFixtureBaseType = typeof (TestFixtureBase);
         
-        public void Decorate(NUnitTestDecorator test, IEnumerable<Attribute> attributes)
+        public void Decorate(NUnitTestDecorator test)
         {
             if (!test.FixtureType.IsSubclassOf(TestFixtureBaseType))
                 return;
             var ctx = new Context(test);
             test.AddBeforeSetUpAfterTearDown(ctx.BeforeSetUp, ctx.AfterTearDown);
-        }
-
-        public Type[] AttributeTypes
-        {
-            get { return new Type[] { }; }
         }
 
         private class Context

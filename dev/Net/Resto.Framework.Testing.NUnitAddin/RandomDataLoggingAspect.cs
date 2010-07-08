@@ -6,14 +6,10 @@ namespace Resto.Framework.Testing.NUnitAddin
 {
     internal sealed class RandomDataLoggingAspect : ITestDecoratorAspect
     {
-        public void Decorate(NUnitTestDecorator test, IEnumerable<Attribute> attributes)
+        public void Decorate(NUnitTestDecorator test)
         {
             test.AddOnException(OnException);
-        }
-
-        public Type[] AttributeTypes
-        {
-            get { return new Type[]{}; }
+            test.AddBeforeSetUpAfterTearDown(Rand.ClearLog, () => {});
         }
 
         public void OnException(TestResult tr)
