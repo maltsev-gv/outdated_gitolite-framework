@@ -62,22 +62,22 @@ namespace Resto.Framework.Testing.NUnitAddin
 
                 mockInfos = GetMockInfos();
                 var mockery = ((TestFixtureBase)Test.Fixture).Mockery;
-                foreach (var attribute in mockInfos)
+                foreach (var mockInfo in mockInfos)
                 {
-                    var mock = mockery.Create(attribute.Type);
-                    mock.DefaultValue = attribute.DefaultValue;
+                    var mock = mockery.Create(mockInfo.Type);
+                    mock.DefaultValue = mockInfo.DefaultValue;
 
-                    var container = attribute.Container;
-                    container.RegisterInstance(attribute.Type, mock.Object);
-                    attribute.MockObject = mock.Object;
+                    var container = mockInfo.Container;
+                    container.RegisterInstance(mockInfo.Type, mock.Object);
+                    mockInfo.MockObject = mock.Object;
                 }
             }
 
             public void AfterTeardown()
             {
-                foreach (var attribute in mockInfos)
+                foreach (var mockInfo in mockInfos)
                 {
-                    attribute.Container.Teardown(attribute.MockObject);
+                    mockInfo.Container.Teardown(mockInfo.MockObject);
                 }
             }
         }

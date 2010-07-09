@@ -313,6 +313,9 @@ namespace Resto.Framework.Common
         /// <returns>Первый найденный дубликат, или default(<typeparamref name="TSource"/>), если дубликатов нет.</returns>
         public static TSource FirstDuplicateOrDefault<TSource>([NotNull] this IEnumerable<TSource> sequence)
         {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            
             var hashSet = new HashSet<TSource>();
             return sequence.FirstOrDefault(e => !hashSet.Add(e));
         }
@@ -325,6 +328,9 @@ namespace Resto.Framework.Common
         /// <returns>true, если дубликаты есть, иначе false.</returns>
         public static bool HasDuplicates<TSource>([NotNull] this IEnumerable<TSource> sequence)
         {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            
             var hashSet = new HashSet<TSource>();
             return sequence.Any(e => !hashSet.Add(e));
         }
