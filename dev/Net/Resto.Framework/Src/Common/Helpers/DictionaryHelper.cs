@@ -40,5 +40,28 @@ namespace Resto.Framework.Common
             dic.TryGetValue(key, out value);
             return value;
         }
+
+        /// <summary>
+        /// Объединить несколько словарей в один.
+        /// </summary>
+        /// <remarks>При дублировании ключей будет браться одно из значений. Результат помещается в новый словарь.</remarks>
+        /// <typeparam name="TKey">Тип ключа.</typeparam>
+        /// <typeparam name="TValue">Тип значения.</typeparam>
+        /// <param name="original">Начальный словарь.</param>
+        /// <param name="dictionaries">Объединяемые словари.</param>
+        /// <returns>Объединенный словарь.</returns>
+        public static IDictionary<TKey, TValue> Merge<TKey, TValue>(
+            this IDictionary<TKey, TValue> original, params IDictionary<TKey, TValue>[] dictionaries)
+        {
+            IDictionary<TKey, TValue> merged = new Dictionary<TKey, TValue>(original);
+            foreach (KeyValuePair<TKey, TValue> value in dictionaries.SelectMany(dictionary => dictionary))
+            {
+                merged[value.Key] = value.Value;
+            }
+            return merged;
+        }
+
+
+
     }
 }
