@@ -70,6 +70,15 @@ namespace Resto.UnitTests.Framework.Common
             Assert.False(seq.HasDuplicates());
         }
 
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void EnumerableExtensions_HasDuplicates_NullSequenceException()
+        {
+            int[] arr = null;
+            arr.HasDuplicates();
+        }
+
         [Test]
         public void EnumerableExtensions_FirstDuplicateOrDefault()
         {
@@ -83,6 +92,14 @@ namespace Resto.UnitTests.Framework.Common
 
             seq = new int[0];
             Assert.AreEqual(default(int), seq.FirstDuplicateOrDefault());
+        }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void EnumerableExtensions_FirstDuplicateOrDefault_NullSequenceException()
+        {
+            int[] arr = null;
+            arr.FirstDuplicateOrDefault();
         }
 
         [Test]
