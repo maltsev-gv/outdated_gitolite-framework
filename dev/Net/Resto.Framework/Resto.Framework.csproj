@@ -823,6 +823,7 @@
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
+    <Compile Include="Src\Common\Print\CustomMarkup\IChequeMarkupItem.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />
