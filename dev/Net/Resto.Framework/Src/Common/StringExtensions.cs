@@ -106,7 +106,7 @@ namespace Resto.Framework.Common
         /// <param name="separator">Разделитель, вставляемый между строками из <paramref name="items"/>.</param>
         /// <returns>
         /// Строка, полученная соединением строк из последовательности <paramref name="items"/> с
-        /// испорльзованием разделителя <paramref name="separator"/>.
+        /// использованием разделителя <paramref name="separator"/>.
         /// </returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="items"/><c> == null</c> или

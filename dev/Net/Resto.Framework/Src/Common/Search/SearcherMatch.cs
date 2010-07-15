@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Resto.Framework.Common.Search
@@ -13,6 +14,19 @@ namespace Resto.Framework.Common.Search
         public TObj Object { get; private set; }
         public override object ObjectUntyped { get { return Object; } }
         public List<SearcherMatchItem> Matches { get; private set; }
+
+        private string formattedMatchesStringView;
+        public string FormattedMatchesStringView
+        {
+            get { return formattedMatchesStringView ?? (formattedMatchesStringView = Matches == null ? string.Empty :
+                                                                                                        Matches.Select(m => m.FormattedValue).Join(", ")); }
+        }
+        
+        private void InvalidateFormattedMatchesStringView()
+        {
+            formattedMatchesStringView = null;
+        }
+
 
         public SearcherMatch(TObj obj)
         {
@@ -31,18 +45,25 @@ namespace Resto.Framework.Common.Search
             if (Matches == null)
                 Matches = new List<SearcherMatchItem>();
             Matches.Add(match);
+
+            InvalidateFormattedMatchesStringView();
         }
+
 
         public void Clear()
         {
             Matches = null;
+            InvalidateFormattedMatchesStringView();
         }
 
         internal void Unique()
         {
             if (Matches == null)
                 return;
+            
             Matches.Set(Matches.Distinct().ToList());
+        
+            InvalidateFormattedMatchesStringView();
         }
 
         public bool IsMatched
