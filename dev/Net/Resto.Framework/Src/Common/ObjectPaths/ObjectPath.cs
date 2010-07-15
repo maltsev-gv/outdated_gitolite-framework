@@ -33,12 +33,12 @@ namespace Resto.Framework.Common.ObjectPaths
         /// Между вызовами <see cref="Path.StartTrackingChanges"/> и <see cref="Path.StopTrackingChanges"/> для объекта Obj,
         /// функция <paramref name="collectionAccessor"/> для объекта Obj должна всегда возвращать один и тот же экземпляр коллекции
         /// и не должна возвращать <c>null</c>.<br/>
-        /// Если этот путь продолжать с помощью одного из методов <c>Path.Combine</c>, элементами коллекции должны быть объекты,
+        /// Если этот путь продолжать с помощью одного из методов <c>LinearPath.Combine</c>, элементами коллекции должны быть объекты,
         /// тип которых унаследован от <see cref="DependencyObject"/>.
         /// </remarks>
-        public static Path Create<T>([NotNull] Func<T, INotifyCollectionChanged> collectionAccessor)
+        public static LinearPath Create<T>([NotNull] Func<T, INotifyCollectionChanged> collectionAccessor)
         {
-            return new DependencyObjectToINotifyCollectionChangedPath<T>(collectionAccessor);
+            return LinearPath.CreateLinearPath(collectionAccessor);
         }
 
         /// <summary>
@@ -51,9 +51,9 @@ namespace Resto.Framework.Common.ObjectPaths
         /// Путь, создаваемый этим методом, отслеживает изменения значения <paramref name="dependencyProperty"/>
         /// для объекта, задаваемого с помощью <see cref="Path.StartTrackingChanges"/>
         /// </remarks>
-        public static Path Create([NotNull] DependencyProperty dependencyProperty)
+        public static LinearPath Create([NotNull] DependencyProperty dependencyProperty)
         {
-            return new DependencyObjectToDependencyPropertyPath(dependencyProperty);
+            return LinearPath.CreateLinearPath(dependencyProperty);
         }
 
         /// <summary>
@@ -70,17 +70,17 @@ namespace Resto.Framework.Common.ObjectPaths
         /// <returns>
         /// Путь, создаваемый этим методом, никаких изменений не отслеживает.
         /// Он используется только как промежуточное звено к другому пути.
-        /// Для него необходимо вызвать один из методов <c>Path.Combine</c>.
+        /// Для него необходимо вызвать один из методов <c>LinearPath.Combine</c>.
         /// </returns>
-        public static Path Create<T>([NotNull] Func<T, object> objectAccessor)
+        public static LinearPath Create<T>([NotNull] Func<T, object> objectAccessor)
         {
-            return new DependencyObjectToDependencyObjectPath<T>(objectAccessor);
+            return LinearPath.CreateLinearPath(objectAccessor);
         }
 
         /// <summary>
         /// Extension-метод для <see cref="Create"/>
         /// </summary>
-        public static Path CreatePath([NotNull] this DependencyProperty dependencyProperty)
+        public static LinearPath CreatePath([NotNull] this DependencyProperty dependencyProperty)
         {
             return Create(dependencyProperty);
         }
@@ -91,18 +91,15 @@ namespace Resto.Framework.Common.ObjectPaths
         /// <returns>Составной путь</returns>
         /// <remarks>
         /// Данный метод предназначен для объединения параллельных путей, начинающихся от одного и того же типа.<br/>
-        /// Для построения последовательных путей используйте семейство методов <c>Path.Combine</c>.
+        /// Для построения последовательных путей используйте семейство методов <c>LinearPath.Combine</c>.
         /// </remarks>
         /// <seealso cref="Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
-        /// <seealso cref="Path.Combine"/>
-        /// <seealso cref="Path.Combine{T}(System.Func{T,System.Collections.Specialized.INotifyCollectionChanged})"/>
-        /// <seealso cref="Path.Combine{T}(System.Func{T,object})"/>
         public static Path Merge([NotNull] this Path path1, [NotNull] Path path2, [NotNull] params Path[] paths)
         {
             if (paths == null)
                 throw new ArgumentNullException("paths");
 
-            return new PathsComposition(path1.AsSequence().SequenceAdd(path2).Concat(paths));
+            return PathsComposition.MergePaths(path1.AsSequence().SequenceAdd(path2).Concat(paths));
         }
 
         /// <summary>
@@ -112,15 +109,12 @@ namespace Resto.Framework.Common.ObjectPaths
         /// <returns>Составной путь</returns>
         /// <remarks>
         /// Данный метод предназначен для объединения параллельных путей, начинающихся от одного и того же типа.<br/>
-        /// Для построения последовательных путей используйте семейство методов <c>Path.Combine</c>.
+        /// Для построения последовательных путей используйте семейство методов <c>LinearPath.Combine</c>.
         /// </remarks>
         /// <seealso cref="Merge(Resto.Framework.Common.ObjectPaths.ObjectPath.Path,Resto.Framework.Common.ObjectPaths.ObjectPath.Path,Resto.Framework.Common.ObjectPaths.ObjectPath.Path[])"/>
-        /// <seealso cref="Path.Combine"/>
-        /// <seealso cref="Path.Combine{T}(System.Func{T,System.Collections.Specialized.INotifyCollectionChanged})"/>
-        /// <seealso cref="Path.Combine{T}(System.Func{T,object})"/>
         public static Path Merge([NotNull] System.Collections.Generic.IEnumerable<Path> paths)
         {
-            return new PathsComposition(paths);
+            return PathsComposition.MergePaths(paths);
         }
     }
 }

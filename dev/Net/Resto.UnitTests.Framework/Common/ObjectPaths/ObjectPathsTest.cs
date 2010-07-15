@@ -479,6 +479,62 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
         }
 
         #region Bugs RMS-17024, RMS-18402
+        internal sealed class Item : ModelBase<Item>
+        {
+            public static readonly DependencyProperty OrderProperty = Register(m => m.Order);
+
+            public Order Order
+            {
+                get { return (Order)GetValue(OrderProperty); }
+                set { SetValue(OrderProperty, value); }
+            }
+
+            public string Name;
+
+            public override string ToString()
+            {
+                return Name;
+            }
+        }
+
+        internal sealed class Order : ModelBase<Order>
+        {
+            public static readonly DependencyProperty TableProperty = Register(m => m.Table);
+
+            public Table Table
+            {
+                get { return (Table)GetValue(TableProperty); }
+                set { SetValue(TableProperty, value); }
+            }
+
+            public readonly ObservableCollection<Table> Tables = new ObservableCollection<Table>();
+
+            public string Name;
+
+            public override string ToString()
+            {
+                return Name;
+            }
+        }
+
+        internal sealed class Table : ModelBase<Table>
+        {
+            public static readonly DependencyProperty NumberProperty = Register(m => m.Number);
+
+            public int Number
+            {
+                get { return (int)GetValue(NumberProperty); }
+                set { SetValue(NumberProperty, value); }
+            }
+
+            public string Name;
+
+            public override string ToString()
+            {
+                return Name;
+            }
+        }
+
         [Test]
         public void ReverseTreeObjectGraphTest1()
         {
@@ -641,63 +697,64 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
             path.PathDataChanged -= handler;
         }
         #endregion
+
+        #region Bug RMS-18653
+        private sealed class Child : ModelBase<Child>
+        {
+            public static readonly DependencyProperty ValueProperty = Register(m => m.Value);
+
+            public int Value
+            {
+                get { return (int)GetValue(ValueProperty); }
+                set { SetValue(ValueProperty, value); }
+            }
+        }
+
+        private sealed class Parent : ModelBase<Parent>
+        {
+            public static readonly DependencyProperty ChildProperty = Register(m => m.Child);
+
+            public static readonly ObjectPath.LinearPath PathToChild = ChildProperty.CreatePath();
+            public static readonly ObjectPath.Path PathToChildValue = PathToChild.Combine(Child.ValueProperty);
+
+            public Child Child
+            {
+                get { return (Child)GetValue(ChildProperty); }
+                set { SetValue(ChildProperty, value); }
+            }
+        }
+
+        [Test]
+        public void PathContinuationTest1()
+        {
+            var parent = new Parent();
+
+            Parent.PathToChildValue.StartTrackingChanges(parent);
+            Parent.PathToChild.StartTrackingChanges(parent);
+
+            parent.Child = new Child();
+
+            Parent.PathToChild.StopTrackingChanges(parent);
+            Parent.PathToChildValue.StopTrackingChanges(parent);
+        }
+
+        [Test]
+        public void PathContinuationTest2()
+        {
+            var parent = new Parent();
+
+            var tracer = new PathsEventTracer();
+            tracer.Subscribe(Parent.PathToChild);
+            tracer.Subscribe(Parent.PathToChildValue);
+
+            Parent.PathToChildValue.StartTrackingChanges(parent);
+
+            parent.Child = new Child();
+            Assert.AreEqual(1, tracer.Log.Count);
+            Assert.AreEqual(Parent.PathToChildValue, tracer.Log[0].Path);
+
+            Parent.PathToChildValue.StopTrackingChanges(parent);
+        }
+        #endregion
     }
-
-    #region Bugs RMS-17024, RMS-18402
-    internal sealed class Item : ModelBase<Item>
-    {
-        public static readonly DependencyProperty OrderProperty = Register(m => m.Order);
-
-        public Order Order
-        {
-            get { return (Order)GetValue(OrderProperty); }
-            set { SetValue(OrderProperty, value); }
-        }
-
-        public string Name;
-
-        public override string ToString()
-        {
-            return Name;
-        }
-    }
-
-    internal sealed class Order : ModelBase<Order>
-    {
-        public static readonly DependencyProperty TableProperty = Register(m => m.Table);
-
-        public Table Table
-        {
-            get { return (Table)GetValue(TableProperty); }
-            set { SetValue(TableProperty, value); }
-        }
-
-        public readonly ObservableCollection<Table> Tables = new ObservableCollection<Table>();
-
-        public string Name;
-
-        public override string ToString()
-        {
-            return Name;
-        }
-    }
-
-    internal sealed class Table : ModelBase<Table>
-    {
-        public static readonly DependencyProperty NumberProperty = Register(m => m.Number);
-
-        public int Number
-        {
-            get { return (int)GetValue(NumberProperty); }
-            set { SetValue(NumberProperty, value); }
-        }
-
-        public string Name;
-
-        public override string ToString()
-        {
-            return Name;
-        }
-    }
-    #endregion
 }

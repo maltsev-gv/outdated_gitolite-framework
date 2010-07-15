@@ -166,7 +166,12 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
             Assert.AreEqual(0, counter2);
         }
 
-
+        [Test]
+        [ExpectedException(typeof(ArgumentException))]
+        public void DpWithRegularMetadataWithoutDpPropertyWrapperTest()
+        {
+            DependencyPropertyWrapper.GetWrapperFor(DpWithRegularMetadataWithoutDpPropertyWrapper.FooProperty);
+        }
     }
 
     public sealed class Model : DependencyObject
@@ -232,4 +237,12 @@ namespace Resto.UnitTests.Framework.Common.DependencyPropertyWrappers
 
     public sealed class Derived : Base
     {}
+
+    public sealed class DpWithRegularMetadataWithoutDpPropertyWrapper : DependencyObject
+    {
+        // DependencyProperty регистрируется с обычными метаданными (не HandleChangesPropertyMetadata),
+        // но обёртки в виде свойства нет.
+        public static readonly DependencyProperty FooProperty =
+            DependencyProperty.Register("Foo", typeof(string), typeof(DpWithRegularMetadataWithoutDpPropertyWrapper));
+    }
 }

@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows;
@@ -24,13 +22,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 new CountingHashSet<PathDataChangedHandler>();
             #endregion
 
-            #region Props
-            protected internal abstract Path Root { get; }
-            #endregion
-
             #region Methods
-            protected internal abstract IEnumerable<Path> GetLinkPaths();
-
             protected bool Subscribe([NotNull] PathDataChangedHandler handler)
             {
                 if (handler == null)
@@ -53,7 +45,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 return handlers.Count == 0;
             }
 
-            protected virtual void OnPathDataChanged([NotNull] DependencyObject dependencyObject)
+            protected void OnPathDataChanged([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
 
@@ -67,28 +59,6 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Public Methods
-            /// <summary>
-            /// Создаёт путь, полученный продолжением текущего пути путём, полученным вызовом метода
-            /// <see cref="ObjectPath.Create{T}(System.Func{T,System.Collections.Specialized.INotifyCollectionChanged})"/>
-            /// </summary>
-            /// <returns>Созданный путь</returns>
-            public abstract Path Combine<T>([NotNull] Func<T, INotifyCollectionChanged> collectionAccessor);
-
-            /// <summary>
-            /// Создаёт путь, полученный продолжением текущего пути путём, полученным вызовом метода
-            /// <see cref="ObjectPath.Create"/>
-            /// </summary>
-            /// <returns>Созданный путь</returns>
-            public abstract Path Combine([NotNull] DependencyProperty dependencyProperty);
-
-            /// <summary>
-            /// Создаёт путь, полученный продолжением текущего пути путём, полученным вызовом метода
-            /// <see cref="ObjectPath.Create{T}(System.Func{T,object})"/>
-            /// </summary>
-            /// <returns>Созданный путь</returns>
-            public abstract Path Combine<T>([NotNull] Func<T, object> objectAccessor);
-
-
             /// <summary>
             /// Начинает отслеживать изменения данных в пути для объекта <paramref name="dependencyObject"/>.<br/>
             /// Метод для одного и того же объекта можно вызывать несколько раз;
@@ -133,7 +103,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #region Operators
             public static implicit operator Path(DependencyProperty dependencyProperty)
             {
-                return Create(dependencyProperty);
+                return LinearPath.CreateLinearPath(dependencyProperty);
             }
             #endregion
         }

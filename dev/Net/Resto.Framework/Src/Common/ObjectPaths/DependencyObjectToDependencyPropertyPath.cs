@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows;
@@ -9,7 +10,7 @@ namespace Resto.Framework.Common.ObjectPaths
 {
     public static partial class ObjectPath
     {
-        private sealed class DependencyObjectToDependencyPropertyPath : LinkPath
+        private sealed class DOToDPPathItem : PathItem
         {
             private const string VALUE_IS_NOT_DEPENDENCY_OBJECT =
                 "Value of dependency property is not dependency object. Path too long. Some of 'Combine()' method call was invalid.";
@@ -20,10 +21,9 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Ctor
-            internal DependencyObjectToDependencyPropertyPath([NotNull] DependencyProperty dependencyProperty)
+            public DOToDPPathItem([NotNull] DependencyProperty dependencyProperty) 
             {
-                if (dependencyProperty == null)
-                    throw new ArgumentNullException("dependencyProperty");
+                Debug.Assert(dependencyProperty != null);
 
                 this.dependencyProperty = dependencyProperty;
                 dependencyPropertyWrapper = DependencyPropertyWrapper.GetWrapperFor(dependencyProperty);
@@ -31,6 +31,11 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Methods
+            internal override PathItem Clone()
+            {
+                return new DOToDPPathItem(dependencyProperty);
+            }
+
             protected override void SubscribeForChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
@@ -45,24 +50,13 @@ namespace Resto.Framework.Common.ObjectPaths
                 dependencyPropertyWrapper.RemoveValueChanged(dependencyObject, PropertyChangedCallback);
             }
 
-            protected override void NotifyChildrenForStartTrackingChanges([NotNull] DependencyObject dependencyObject)
+            protected override IEnumerable<DependencyObject> GetChildrenObjects([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
+                Debug.Assert(HasChildren);
 
-                var propertyValue = GetPropertyValue(dependencyObject);
-
-                if (propertyValue != null)
-                    StartChildTrackingChanges(dependencyObject, propertyValue, 1);
-            }
-
-            protected override void NotifyChildrenForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
-            {
-                Debug.Assert(dependencyObject != null);
-
-                var propertyValue = GetPropertyValue(dependencyObject);
-
-                if (propertyValue != null)
-                    StopChildTrackingChanges(dependencyObject, propertyValue, false);
+                var propValue = GetPropertyValue(dependencyObject);
+                return propValue == null ? Enumerable.Empty<DependencyObject>() : propValue.AsSequence();
             }
 
             private DependencyObject GetPropertyValue([NotNull] DependencyObject dependencyObject)
@@ -88,29 +82,47 @@ namespace Resto.Framework.Common.ObjectPaths
             {
                 if (HasChildren)
                 {
-                    var childToParentRelations = 0;
-
                     if (e.OldValue != null)
-                        childToParentRelations = StopChildTrackingChanges(dependencyObject, (DependencyObject)e.OldValue, true);
-                            // Приведение типа безопасно, так как тип значения уже проверялся при подписке
-
-                    if (childToParentRelations == 0)
-                        childToParentRelations = GetRootObjectsFor(dependencyObject.AsSequence()).Count();
+                    {
+                        // Приведение типа безопасно, так как тип значения уже проверялся при подписке
+                        StopChildrenTrackingChanges(dependencyObject, (DependencyObject)e.OldValue);
+                    }
 
                     if (e.NewValue != null)
                     {
+                        DependencyObject newValue;
                         try
                         {
-                            StartChildTrackingChanges(dependencyObject, (DependencyObject)e.NewValue, childToParentRelations);
+                            newValue = (DependencyObject)e.NewValue;
                         }
                         catch (InvalidCastException castException)
                         {
                             throw new Exception(VALUE_IS_NOT_DEPENDENCY_OBJECT, castException);
                         }
+
+                        StartChildrenTrackingChanges(dependencyObject, newValue);
                     }
                 }
 
-                OnPathDataChanged(dependencyObject);
+                OnDataChanged(dependencyObject.AsSequence());
+            }
+            #endregion
+
+            #region Equility Members
+            public override bool Equals(object obj)
+            {
+                if (ReferenceEquals(null, obj))
+                    return false;
+                if (ReferenceEquals(this, obj))
+                    return true;
+                if (obj.GetType() != typeof(DOToDPPathItem))
+                    return false;
+                return Equals(((DOToDPPathItem)obj).dependencyProperty, dependencyProperty);
+            }
+
+            public override int GetHashCode()
+            {
+                return dependencyProperty.GetHashCode();
             }
             #endregion
         }

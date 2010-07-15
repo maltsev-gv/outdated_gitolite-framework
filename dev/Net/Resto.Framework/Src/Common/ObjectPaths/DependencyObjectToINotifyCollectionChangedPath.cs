@@ -12,201 +12,90 @@ namespace Resto.Framework.Common.ObjectPaths
 {
     public static partial class ObjectPath
     {
-        private sealed class DependencyObjectToINotifyCollectionChangedPath<T> : LinkPath
+        private sealed class DOToCollectionPathItem<T> : PathItem
         {
-            #region Inner Classes
-            private sealed class ObjectsAndCollectionsData
-            {
-                #region Fields
-                private readonly CountingHashSet<DependencyObject> dependencyObjects =
-                    new CountingHashSet<DependencyObject>();
-
-                private readonly Dictionary<DependencyObject, INotifyCollectionChanged> objectToCollection =
-                    new Dictionary<DependencyObject, INotifyCollectionChanged>();
-
-                private readonly MultiDictionary<INotifyCollectionChanged, DependencyObject> collectionToObjects =
-                    new MultiDictionary<INotifyCollectionChanged, DependencyObject>(false);
-                #endregion
-
-                #region Methods
-                internal int GetRegistrationCountOf([NotNull] DependencyObject dependencyObject)
-                {
-                    Debug.Assert(dependencyObject != null);
-
-                    return dependencyObjects.CountOf(dependencyObject);
-                }
-
-                internal bool TryIncreaseRegistrationsCountOf([NotNull] DependencyObject dependencyObject)
-                {
-                    Debug.Assert(dependencyObject != null);
-
-                    if (!dependencyObjects.Contains(dependencyObject))
-                        return false;
-
-                    dependencyObjects.AddOne(dependencyObject);
-                    return true;
-                }
-
-                internal bool TryDecreaseRegistrationsCountOf([NotNull] DependencyObject dependencyObject)
-                {
-                    Debug.Assert(dependencyObject != null);
-
-                    if (dependencyObjects.CountOf(dependencyObject) < 2)
-                        return false;
-
-                    dependencyObjects.RemoveOne(dependencyObject);
-                    return true;
-                }
-
-                internal bool Register([NotNull] DependencyObject dependencyObject, [NotNull] INotifyCollectionChanged collection)
-                {
-                    Debug.Assert(dependencyObject != null);
-                    Debug.Assert(collection != null);
-                    Debug.Assert(!dependencyObjects.Contains(dependencyObject));
-
-                    dependencyObjects.AddOne(dependencyObject);
-                    objectToCollection.Add(dependencyObject, collection);
-
-                    var firstCollectionRegistration = !collectionToObjects.ContainsKey(collection);
-                    collectionToObjects.Add(collection, dependencyObject);
-
-                    return firstCollectionRegistration;
-                }
-
-                internal bool UnRegister([NotNull] DependencyObject dependencyObject)
-                {
-                    Debug.Assert(dependencyObject != null);
-                    Debug.Assert(dependencyObjects.CountOf(dependencyObject) == 1);
-
-                    dependencyObjects.RemoveOne(dependencyObject);
-                    var collection = objectToCollection[dependencyObject];
-                    objectToCollection.Remove(dependencyObject);
-                    collectionToObjects.Remove(collection, dependencyObject);
-
-                    return !collectionToObjects.ContainsKey(collection);
-                }
-
-                internal INotifyCollectionChanged GetCollectionFor([NotNull] DependencyObject dependencyObject)
-                {
-                    Debug.Assert(dependencyObject != null);
-                    Debug.Assert(dependencyObjects.Contains(dependencyObject));
-
-                    return objectToCollection[dependencyObject];
-                }
-
-                internal int GetCountOfReferencesTo([NotNull] INotifyCollectionChanged collection)
-                {
-                    Debug.Assert(collection != null);
-                    Debug.Assert(collectionToObjects.ContainsKey(collection));
-
-                    return collectionToObjects[collection].Count;
-                }
-
-                internal List<DependencyObject> GetObjectsReferencingTo([NotNull] INotifyCollectionChanged collection)
-                {
-                    Debug.Assert(collection != null);
-                    Debug.Assert(collectionToObjects.ContainsKey(collection));
-
-                    return collectionToObjects[collection].ToList();
-                }
-                #endregion
-            }
-            #endregion
-
             private const string COLLECTION_ELEMENT_IS_NOT_DEPENDENCY_OBJECT =
                 "Value of collection element is not dependency object. Path too long. Some of 'Combine()' method call was invalid.";
 
             #region Fields
             private readonly Func<T, INotifyCollectionChanged> collectionAccessor;
 
-            private readonly ObjectsAndCollectionsData trackingData = new ObjectsAndCollectionsData();
+            private readonly CountingHashSet<INotifyCollectionChanged> collections = new CountingHashSet<INotifyCollectionChanged>();
+            private readonly MultiDictionary<INotifyCollectionChanged, DependencyObject> collectionToObjects =
+                new MultiDictionary<INotifyCollectionChanged, DependencyObject>(false);
 
             private readonly Dictionary<INotifyCollectionChanged, Bag<DependencyObject>> collectionToCollectionItems =
-                    new Dictionary<INotifyCollectionChanged, Bag<DependencyObject>>();
+                new Dictionary<INotifyCollectionChanged, Bag<DependencyObject>>();
+
+#if DEBUG
+            private readonly Dictionary<DependencyObject, INotifyCollectionChanged> parentToChild =
+                new Dictionary<DependencyObject, INotifyCollectionChanged>();
+#endif
             #endregion
 
             #region Ctor
-            internal DependencyObjectToINotifyCollectionChangedPath(
-                [NotNull] Func<T, INotifyCollectionChanged> collectionAccessor)
+            public DOToCollectionPathItem([NotNull] Func<T, INotifyCollectionChanged> collectionAccessor) 
             {
-                if (collectionAccessor == null)
-                    throw new ArgumentNullException("collectionAccessor");
+                Debug.Assert(collectionAccessor != null);
 
                 this.collectionAccessor = collectionAccessor;
             }
             #endregion
 
             #region Methods
+            internal override PathItem Clone()
+            {
+                return new DOToCollectionPathItem<T>(collectionAccessor);
+            }
+
             protected override void SubscribeForChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
 
-                if (trackingData.TryIncreaseRegistrationsCountOf(dependencyObject))
-                    return;
+#if DEBUG
+                parentToChild.Add(dependencyObject, GetCollection(dependencyObject));
+#endif
 
                 var collection = GetCollection(dependencyObject);
-                if (trackingData.Register(dependencyObject, collection))
-                    collection.CollectionChanged += OnCollectionChanged;
+                collectionToObjects.Add(collection, dependencyObject);
+                if (collections.AddOne(collection) > 1)
+                    return;
+
+                if (HasChildren)
+                    collectionToCollectionItems.Add(collection, new Bag<DependencyObject>(EnumerateCollection(collection)));
+
+                collection.CollectionChanged += OnCollectionChanged;
             }
 
             protected override void UnsubscribeFromChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
 
-                if (trackingData.GetRegistrationCountOf(dependencyObject) == 0)
-                    throw new ArgumentException("Tracking changes for collection of dependencyObject has not been started.", "dependencyObject");
-
-                Debug.Assert(ReferenceEquals(trackingData.GetCollectionFor(dependencyObject), GetCollection(dependencyObject)),
+#if DEBUG
+                Debug.Assert(ReferenceEquals(parentToChild[dependencyObject], GetCollection(dependencyObject)),
                              "Collection accessor returned invalid collection",
                              "Collection accessor must return same collection beetwen SubscribeForChanges and UnsubscribeFromChanges methods call.");
 
-                if (trackingData.TryDecreaseRegistrationsCountOf(dependencyObject))
+                parentToChild.Remove(dependencyObject);
+#endif
+
+                var collection = GetCollection(dependencyObject);
+                collectionToObjects.Remove(collection, dependencyObject);
+                if (collections.RemoveOne(collection) > 0)
                     return;
 
-                var collection = trackingData.GetCollectionFor(dependencyObject);
-                if (trackingData.UnRegister(dependencyObject))
-                    collection.CollectionChanged -= OnCollectionChanged;
-            }
-
-            protected override void NotifyChildrenForStartTrackingChanges([NotNull] DependencyObject dependencyObject)
-            {
-                Debug.Assert(dependencyObject != null);
-
-                if (trackingData.GetRegistrationCountOf(dependencyObject) > 1)
-                    return;
-
-                var collection = trackingData.GetCollectionFor(dependencyObject);
-
-                Bag<DependencyObject> collectionItems;
-                if (!collectionToCollectionItems.TryGetValue(collection, out collectionItems))
-                {
-                    collectionItems = new Bag<DependencyObject>(EnumerateCollection(collection));
-                    collectionToCollectionItems.Add(collection, collectionItems);
-                }
-
-                foreach (var item in collectionItems)
-                {
-                    StartChildTrackingChanges(dependencyObject, item, 1);
-                }
-            }
-
-            protected override void NotifyChildrenForStopTrackingChanges([NotNull] DependencyObject dependencyObject)
-            {
-                Debug.Assert(dependencyObject != null);
-
-                if (trackingData.GetRegistrationCountOf(dependencyObject) > 1)
-                    return;
-
-                var collection = trackingData.GetCollectionFor(dependencyObject);
-                var collectionItems = collectionToCollectionItems[collection];
-
-                foreach (var item in collectionItems)
-                {
-                    StopChildTrackingChanges(dependencyObject, item, false);
-                }
-
-                if (trackingData.GetCountOfReferencesTo(collection) == 1)
+                if (HasChildren)
                     collectionToCollectionItems.Remove(collection);
+
+                collection.CollectionChanged -= OnCollectionChanged;
+            }
+
+            protected override IEnumerable<DependencyObject> GetChildrenObjects([NotNull] DependencyObject dependencyObject)
+            {
+                Debug.Assert(dependencyObject != null);
+                Debug.Assert(HasChildren);
+
+                return collectionToCollectionItems[GetCollection(dependencyObject)];
             }
 
             private INotifyCollectionChanged GetCollection([NotNull] DependencyObject dependencyObject)
@@ -235,42 +124,41 @@ namespace Resto.Framework.Common.ObjectPaths
             private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
             {
                 var collection = (INotifyCollectionChanged)sender;
-                var referencingObjects = trackingData.GetObjectsReferencingTo(collection);
+                var referencingObjects = collectionToObjects[collection];
 
                 Debug.Assert(referencingObjects.Count > 0);
 
                 if (args.Action != NotifyCollectionChangedAction.Move && HasChildren)
                     ProcessCollectionChanged(collection, referencingObjects, args);
-
-                foreach (var dependencyObject in referencingObjects)
-                {
-                    OnPathDataChanged(dependencyObject);
-                }
+                
+                OnDataChanged(referencingObjects);
             }
 
             private void ProcessCollectionChanged([NotNull] INotifyCollectionChanged collection,
                 [NotNull] IEnumerable<DependencyObject> referencingObjects, NotifyCollectionChangedEventArgs args)
             {
+                Debug.Assert(HasChildren);
+
                 var collectionItems = collectionToCollectionItems[collection];
 
-                if (!NewAndOldItemsInfoExists(args))
+                if (!NewOrOldItemsInfoExists(args))
                 {
-                    foreach (var collectionItem in collectionItems)
+                    foreach (var childObject in collectionItems)
                     {
-                        foreach (var dependencyObject in referencingObjects)
+                        foreach (var parentObject in referencingObjects)
                         {
-                            StopChildTrackingChanges(dependencyObject, collectionItem, false);
+                            StopChildrenTrackingChanges(parentObject, childObject);
                         }
                     }
 
                     collectionItems.Clear();
 
-                    foreach (var collectionItem in EnumerateCollection(collection))
+                    foreach (var childObject in EnumerateCollection(collection))
                     {
-                        collectionItems.Add(collectionItem);
-                        foreach (var dependencyObject in referencingObjects)
+                        collectionItems.Add(childObject);
+                        foreach (var parentObject in referencingObjects)
                         {
-                            StartChildTrackingChanges(dependencyObject, collectionItem, 1);
+                            StartChildrenTrackingChanges(parentObject, childObject);
                         }
                     }
 
@@ -280,32 +168,50 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (args.OldItems != null)
                 {
                     // Приведение типа безопасно, так как тип значения уже проверялся при подписке
-                    foreach (var itemObject in args.OldItems.Cast<DependencyObject>().Where(item => item != null))
+                    foreach (var childObject in args.OldItems.Cast<DependencyObject>().Where(item => item != null))
                     {
-                        collectionItems.Remove(itemObject);
-                        foreach (var dependencyObject in referencingObjects)
+                        collectionItems.Remove(childObject);
+                        foreach (var parentObject in referencingObjects)
                         {
-                            StopChildTrackingChanges(dependencyObject, itemObject, false);
+                            StopChildrenTrackingChanges(parentObject, childObject);
                         }
                     }
                 }
 
                 if (args.NewItems != null)
                 {
-                    foreach (var itemObject in args.NewItems.Cast<object>().Where(item => item != null).Select(item => CastWithCheck(item)))
+                    foreach (var childObject in args.NewItems.Cast<object>().Where(item => item != null).Select(item => CastWithCheck(item)))
                     {
-                        collectionItems.Add(itemObject);
-                        foreach (var dependencyObject in referencingObjects)
+                        collectionItems.Add(childObject);
+                        foreach (var parentObject in referencingObjects)
                         {
-                            StartChildTrackingChanges(dependencyObject, itemObject, 1);
+                            StartChildrenTrackingChanges(parentObject, childObject);
                         }
                     }
                 }
             }
             #endregion
 
+            #region Equility Members
+            public override bool Equals(object obj)
+            {
+                if (ReferenceEquals(null, obj))
+                    return false;
+                if (ReferenceEquals(this, obj))
+                    return true;
+                if (obj.GetType() != typeof(DOToCollectionPathItem<T>))
+                    return false;
+                return Equals(((DOToCollectionPathItem<T>)obj).collectionAccessor, collectionAccessor);
+            }
+
+            public override int GetHashCode()
+            {
+                return collectionAccessor.GetHashCode();
+            }
+            #endregion
+
             #region Helpers
-            private static bool NewAndOldItemsInfoExists(NotifyCollectionChangedEventArgs args)
+            private static bool NewOrOldItemsInfoExists(NotifyCollectionChangedEventArgs args)
             {
                 return (args.OldItems != null && args.OldItems.Count > 0) ||
                        (args.NewItems != null && args.NewItems.Count > 0);

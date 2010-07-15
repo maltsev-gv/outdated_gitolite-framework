@@ -820,6 +820,8 @@
     <Compile Include="Src\Common\ObjectExtensions.cs" />
     <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
     <Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
+    <Compile Include="Src\Common\ObjectPaths\TreePath.cs" />
+    <Compile Include="Src\Common\ObjectPaths\ITreePath.cs" />
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
@@ -849,13 +851,11 @@
     <Compile Include="Src\Common\LanguageUtils.cs" />
     <Compile Include="Src\Common\Log\ActionLog.cs" />
     <Compile Include="Src\Common\Helpers\KeyboardHelper.cs" />
-    <Compile Include="Src\Common\ObjectPaths\ChainPath.cs" />
-    <Compile Include="Src\Common\ObjectPaths\ComplexPath.cs" />
+    <Compile Include="Src\Common\ObjectPaths\LinearPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyPropertyPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\DependencyObjectToINotifyCollectionChangedPath.cs" />
-    <Compile Include="Src\Common\ObjectPaths\IChainPathItem.cs" />
-    <Compile Include="Src\Common\ObjectPaths\LinkPath.cs" />
+    <Compile Include="Src\Common\ObjectPaths\PathItem.cs" />
     <Compile Include="Src\Common\ObjectPaths\ObjectPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\Path.cs" />
     <Compile Include="Src\Common\ObjectPaths\PathsComposition.cs" />

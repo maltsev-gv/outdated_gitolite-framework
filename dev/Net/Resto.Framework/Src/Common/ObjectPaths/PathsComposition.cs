@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
+using System.Diagnostics;
 using System.Windows;
 using JetBrains.Annotations;
 using System.Linq;
@@ -9,43 +9,54 @@ namespace Resto.Framework.Common.ObjectPaths
 {
     public static partial class ObjectPath
     {
-        private sealed class PathsComposition : ComplexPath
+        private sealed class PathsComposition : Path
         {
-            #region Ctor
-            internal PathsComposition([NotNull] IEnumerable<Path> paths) 
-                : base(paths)
-            {}
+            #region Fields
+            private readonly HashSet<ITreePath> paths;
             #endregion
 
-            #region Props
-            protected internal override Path Root
+            #region Ctors
+            private PathsComposition([NotNull] IEnumerable<ITreePath> paths)
             {
-                get { throw new NotSupportedException(); }
+                Debug.Assert(paths != null);
+
+                this.paths = new HashSet<ITreePath>(paths);
+            }
+            #endregion
+
+            #region Events
+            public override event PathDataChangedHandler PathDataChanged
+            {
+                add 
+                {
+                    if (!Subscribe(value))
+                        return;
+
+                    foreach (var path in paths)
+                    {
+                        path.PathDataChanged += SomePathDataChanged;
+                    }
+                }
+                remove
+                {
+                    if (!UnSubscribe(value))
+                        return;
+
+                    foreach (var path in paths)
+                    {
+                        path.PathDataChanged -= SomePathDataChanged;
+                    }
+                }
             }
             #endregion
 
             #region Public Methods
-            public override Path Combine<T>(Func<T, INotifyCollectionChanged> collectionAccessor)
-            {
-                throw new NotSupportedException();
-            }
-
-            public override Path Combine(DependencyProperty dependencyProperty)
-            {
-                throw new NotSupportedException();
-            }
-
-            public override Path Combine<T>(Func<T, object> objectAccessor)
-            {
-                throw new NotSupportedException();
-            }
-
             public override void StartTrackingChanges([NotNull] DependencyObject dependencyObject)
             {
                 if (dependencyObject == null)
                     throw new ArgumentNullException("dependencyObject");
 
-                foreach (var path in GetRootPaths().Distinct())
+                foreach (var path in paths)
                 {
                     path.StartTrackingChanges(dependencyObject);
                 }
@@ -56,7 +67,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (dependencyObject == null)
                     throw new ArgumentNullException("dependencyObject");
 
-                foreach (var path in GetRootPaths().Distinct())
+                foreach (var path in paths)
                 {
                     path.StopTrackingChanges(dependencyObject);
                 }
@@ -64,27 +75,44 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Methods
-            protected internal override IEnumerable<Path> GetLinkPaths()
+            private void SomePathDataChanged(Path path, DependencyObject dependencyObject)
             {
-                return Paths.SelectMany(p => p.GetLinkPaths()).Distinct();
+                OnPathDataChanged(dependencyObject);
             }
 
-            private IEnumerable<Path> GetRootPaths()
+            internal static Path MergePaths([NotNull] IEnumerable<Path> paths)
             {
-                foreach (var path in Paths)
+                Debug.Assert(paths != null);
+
+                var rootPaths = paths
+                    .OfType<ITreePath>().Concat(paths.OfType<PathsComposition>().SelectMany(pathsComposition => pathsComposition.paths))
+                    .Select(tp => tp.Root)
+                    .GroupBy(pi => pi)
+                    .Select(group => MergeChildren(group.Key.Clone(), group.SelectMany(pi => pi.Children)))
+                    .Select(pi => new TreePath(pi))
+                    .Cast<ITreePath>();
+
+                return new PathsComposition(rootPaths);
+            }
+
+            private static PathItem MergeChildren([NotNull] PathItem parent, [NotNull] IEnumerable<PathItem> children)
+            {
+                Debug.Assert(parent != null);
+                Debug.Assert(children != null);
+
+                if (!children.Any())
+                    return parent;
+
+                var mergedChildren = children
+                    .GroupBy(pi => pi)
+                    .Select(group => MergeChildren(group.Key.Clone(), group.SelectMany(pi => pi.Children)));
+
+                foreach (var child in mergedChildren)
                 {
-                    if (path is PathsComposition)
-                    {
-                        foreach (var innerPath in ((PathsComposition)path).Paths)
-                        {
-                            yield return innerPath.Root;
-                        }
-                    }
-                    else
-                    {
-                        yield return path.Root;
-                    }
+                    parent.AddChild(child);
                 }
+
+                return parent;
             }
             #endregion
         }
