@@ -34,6 +34,8 @@ namespace Resto.Framework.Testing.NUnitAddin
             if (decorators == null) return false;
 
             TestDecorators.Add(new MockeryAspect());
+            TestDecorators.Add(new MockeryVerifyAspect());
+            TestDecorators.Add(new MockeryVerifyAllAspect());
             TestDecorators.Add(new RandomDataLoggingAspect());
             TestDecorators.Add(new UnityMockAspect());
             TestDecorators.Add(new UiDispatcherMockAspect());

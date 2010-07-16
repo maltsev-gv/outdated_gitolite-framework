@@ -74,6 +74,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Aspects\MockeryVerifyAllAttribute.cs" />
+    <Compile Include="Aspects\MockeryVerifyAttribute.cs" />
     <Compile Include="Aspects\MsTest\ActivatorWrapper.cs" />
     <Compile Include="Aspects\MsTest\ITestAspect.cs" />
     <Compile Include="Aspects\MsTest\RandomDataLoggingAspect.cs" />
