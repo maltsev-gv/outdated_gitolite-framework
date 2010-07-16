@@ -820,6 +820,9 @@
     <Compile Include="Src\Common\ObjectExtensions.cs" />
     <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
     <Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
+    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPathItem.cs" />
+    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyPropertyPathItem.cs" />
+    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToINotifyCollectionChangedPathItem.cs" />
     <Compile Include="Src\Common\ObjectPaths\TreePath.cs" />
     <Compile Include="Src\Common\ObjectPaths\ITreePath.cs" />
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
@@ -852,9 +855,6 @@
     <Compile Include="Src\Common\Log\ActionLog.cs" />
     <Compile Include="Src\Common\Helpers\KeyboardHelper.cs" />
     <Compile Include="Src\Common\ObjectPaths\LinearPath.cs" />
-    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPath.cs" />
-    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyPropertyPath.cs" />
-    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToINotifyCollectionChangedPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\PathItem.cs" />
     <Compile Include="Src\Common\ObjectPaths\ObjectPath.cs" />
     <Compile Include="Src\Common\ObjectPaths\Path.cs" />
