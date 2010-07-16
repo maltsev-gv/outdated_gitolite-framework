@@ -34,6 +34,9 @@ namespace Resto.Framework.Common
 
         public HandleChangesPropertyMetadata(CoerceValueCallback coerceValueCallback)
             : base(null, coerceValueCallback) { }
+
+        public HandleChangesPropertyMetadata(PropertyChangedCallback propertyChangedCallback)
+            : base(propertyChangedCallback) { }
         
         public HandleChangesPropertyMetadata(object defaultValue, PropertyChangedCallback propertyChangedCallback, CoerceValueCallback coerceValueCallback)
             : base(defaultValue, propertyChangedCallback, coerceValueCallback) { }

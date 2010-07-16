@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Linq.Expressions;
 using JetBrains.Annotations;
+using Resto.Framework.Common;
 
 namespace Resto.UnitTests.Framework.Common.DependencyTracking
 {
@@ -177,7 +178,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         /// </returns>
         protected static DependencyProperty Register<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata)
+            [NotNull] HandleChangesPropertyMetadata metadata)
         {
             return Register<T, TProp>(expression, metadata);
         }
@@ -199,7 +200,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         /// </returns>
         protected static DependencyProperty Register<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata,
+            [NotNull] HandleChangesPropertyMetadata metadata,
             [NotNull] ValidateValueCallback validateValueCallback)
         {
             return Register<T, TProp>(expression, metadata, validateValueCallback);
@@ -366,7 +367,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         /// </returns>
         protected static DependencyPropertyKey RegisterReadOnly<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata)
+            [NotNull] HandleChangesPropertyMetadata metadata)
         {
             return RegisterReadOnly<T, TProp>(expression, metadata);
         }
@@ -388,7 +389,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         /// </returns>
         protected static DependencyPropertyKey RegisterReadOnly<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata,
+            [NotNull] HandleChangesPropertyMetadata metadata,
             [NotNull] ValidateValueCallback validateValueCallback)
         {
             return RegisterReadOnly<T, TProp>(expression, metadata, validateValueCallback);

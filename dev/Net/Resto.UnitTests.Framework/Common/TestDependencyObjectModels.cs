@@ -205,7 +205,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyProperty Register<TDepObj, TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
-            [NotNull] PropertyMetadata metadata)
+            [NotNull] HandleChangesPropertyMetadata metadata)
             where TDepObj : ModelBase
         {
             return DependencyPropertyHelper.Register(expression, metadata);
@@ -230,7 +230,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyProperty Register<TDepObj, TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
-            [NotNull] PropertyMetadata metadata,
+            [NotNull] HandleChangesPropertyMetadata metadata,
             [NotNull] ValidateValueCallback validateValueCallback)
             where TDepObj : ModelBase
         {
@@ -432,7 +432,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyPropertyKey RegisterReadOnly<TDepObj, TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
-            [NotNull] PropertyMetadata metadata) where TDepObj : ModelBase
+            [NotNull] HandleChangesPropertyMetadata metadata) where TDepObj : ModelBase
         {
             return DependencyPropertyHelper.RegisterReadOnly(expression, metadata);
         }
@@ -456,7 +456,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyPropertyKey RegisterReadOnly<TDepObj, TProp>(
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
-            [NotNull] PropertyMetadata metadata,
+            [NotNull] HandleChangesPropertyMetadata metadata,
             [NotNull] ValidateValueCallback validateValueCallback)
             where TDepObj : ModelBase
         {
@@ -642,7 +642,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyProperty Register<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata)
+            [NotNull] HandleChangesPropertyMetadata metadata)
         {
             return Register<T, TProp>(expression, metadata);
         }
@@ -664,7 +664,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyProperty Register<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata,
+            [NotNull] HandleChangesPropertyMetadata metadata,
             [NotNull] ValidateValueCallback validateValueCallback)
         {
             return Register<T, TProp>(expression, metadata, validateValueCallback);
@@ -831,7 +831,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyPropertyKey RegisterReadOnly<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata)
+            [NotNull] HandleChangesPropertyMetadata metadata)
         {
             return RegisterReadOnly<T, TProp>(expression, metadata);
         }
@@ -853,7 +853,7 @@ namespace Resto.UnitTests.Framework.Common
         /// </returns>
         protected static DependencyPropertyKey RegisterReadOnly<TProp>(
             [NotNull] Expression<Func<T, TProp>> expression,
-            [NotNull] PropertyMetadata metadata,
+            [NotNull] HandleChangesPropertyMetadata metadata,
             [NotNull] ValidateValueCallback validateValueCallback)
         {
             return RegisterReadOnly<T, TProp>(expression, metadata, validateValueCallback);
