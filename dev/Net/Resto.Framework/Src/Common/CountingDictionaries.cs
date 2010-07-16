@@ -211,7 +211,7 @@ namespace Resto.Framework.Common
 
             ValueWithCount<TValue> valueWithCount;
             if (!dict.TryGetValue(key, out valueWithCount))
-                throw new ArgumentException("Counting dictionary not contains key 'key'", "key");
+                throw new ArgumentException("Counting dictionary does not contains key 'key'", "key");
 
             if (valueWithCount.Count < count)
                 throw new ArgumentOutOfRangeException("count", count, "Count must be less or equal than actual values count");
@@ -238,7 +238,7 @@ namespace Resto.Framework.Common
             if (dict.TryGetValue(key, out valueWithCount))
                 return valueWithCount.Value;
 
-            throw new ArgumentException("Counting dictionary not contains key 'key'", "key");
+            throw new ArgumentException("Counting dictionary does not contains key 'key'", "key");
         }
         #endregion
 
@@ -429,7 +429,7 @@ namespace Resto.Framework.Common
             var values = dict[key];
 
             if (values.Count == 0)
-                throw new ArgumentOutOfRangeException("key", key, "Counting multi dictionary not contains key 'key'");
+                throw new ArgumentOutOfRangeException("key", key, "Counting multi dictionary does not contains key 'key'");
 
             var valueWithCount = values.Where(v => v.Value.Equals(value)).SingleOrDefault();
             if (valueWithCount == null || valueWithCount.Count < count)

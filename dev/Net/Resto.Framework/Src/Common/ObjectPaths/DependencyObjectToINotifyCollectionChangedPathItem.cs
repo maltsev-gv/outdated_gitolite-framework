@@ -12,9 +12,9 @@ namespace Resto.Framework.Common.ObjectPaths
 {
     public static partial class ObjectPath
     {
-        private sealed class DOToCollectionPathItem<T> : PathItem
+        private sealed class DependencyObjectToINotifyCollectionChangedPathItem<T> : PathItem
         {
-            private const string COLLECTION_ELEMENT_IS_NOT_DEPENDENCY_OBJECT =
+            private const string CollectionElementIsNotDependencyObject =
                 "Value of collection element is not dependency object. Path too long. Some of 'Combine()' method call was invalid.";
 
             #region Fields
@@ -34,7 +34,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Ctor
-            public DOToCollectionPathItem([NotNull] Func<T, INotifyCollectionChanged> collectionAccessor) 
+            internal DependencyObjectToINotifyCollectionChangedPathItem([NotNull] Func<T, INotifyCollectionChanged> collectionAccessor) 
             {
                 Debug.Assert(collectionAccessor != null);
 
@@ -45,7 +45,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #region Methods
             internal override PathItem Clone()
             {
-                return new DOToCollectionPathItem<T>(collectionAccessor);
+                return new DependencyObjectToINotifyCollectionChangedPathItem<T>(collectionAccessor);
             }
 
             protected override void SubscribeForChanges([NotNull] DependencyObject dependencyObject)
@@ -199,9 +199,9 @@ namespace Resto.Framework.Common.ObjectPaths
                     return false;
                 if (ReferenceEquals(this, obj))
                     return true;
-                if (obj.GetType() != typeof(DOToCollectionPathItem<T>))
+                if (obj.GetType() != typeof(DependencyObjectToINotifyCollectionChangedPathItem<T>))
                     return false;
-                return Equals(((DOToCollectionPathItem<T>)obj).collectionAccessor, collectionAccessor);
+                return Equals(((DependencyObjectToINotifyCollectionChangedPathItem<T>)obj).collectionAccessor, collectionAccessor);
             }
 
             public override int GetHashCode()
@@ -236,7 +236,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 }
                 catch (InvalidCastException castException)
                 {
-                    throw new Exception(COLLECTION_ELEMENT_IS_NOT_DEPENDENCY_OBJECT, castException);
+                    throw new Exception(CollectionElementIsNotDependencyObject, castException);
                 }
             }
             #endregion

@@ -8,9 +8,9 @@ namespace Resto.Framework.Common.ObjectPaths
 {
     public static partial class ObjectPath
     {
-        private sealed class DOToDOPathItem<T> : PathItem
+        private sealed class DependencyObjectToDependencyObjectPathItem<T> : PathItem
         {
-            private const string VALUE_IS_NOT_DEPENDENCY_OBJECT =
+            private const string ValueIsNotDependencyObject =
                 "Value returned by object accessor is not dependency object.";
 
             #region Fields
@@ -23,7 +23,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Ctor
-            public DOToDOPathItem([NotNull] Func<T, object> objectAccessor) 
+            internal DependencyObjectToDependencyObjectPathItem([NotNull] Func<T, object> objectAccessor) 
             {
                 Debug.Assert(objectAccessor != null);
 
@@ -34,7 +34,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #region Methods
             internal override PathItem Clone()
             {
-                return new DOToDOPathItem<T>(objectAccessor);
+                return new DependencyObjectToDependencyObjectPathItem<T>(objectAccessor);
             }
 
             protected override void SubscribeForChanges([NotNull] DependencyObject dependencyObject)
@@ -97,7 +97,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 }
                 catch (InvalidCastException castException)
                 {
-                    throw new Exception(VALUE_IS_NOT_DEPENDENCY_OBJECT, castException);
+                    throw new Exception(ValueIsNotDependencyObject, castException);
                 }
 
                 return childDependencyObject;
@@ -111,9 +111,9 @@ namespace Resto.Framework.Common.ObjectPaths
                     return false;
                 if (ReferenceEquals(this, obj))
                     return true;
-                if (obj.GetType() != typeof(DOToDOPathItem<T>))
+                if (obj.GetType() != typeof(DependencyObjectToDependencyObjectPathItem<T>))
                     return false;
-                return Equals(((DOToDOPathItem<T>)obj).objectAccessor, objectAccessor);
+                return Equals(((DependencyObjectToDependencyObjectPathItem<T>)obj).objectAccessor, objectAccessor);
             }
 
             public override int GetHashCode()

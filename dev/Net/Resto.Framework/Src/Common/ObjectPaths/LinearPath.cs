@@ -74,7 +74,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (collectionAccessor == null)
                     throw new ArgumentNullException("collectionAccessor");
 
-                return new LinearPath(this, new DOToCollectionPathItem<T>(collectionAccessor));
+                return new LinearPath(this, new DependencyObjectToINotifyCollectionChangedPathItem<T>(collectionAccessor));
             }
 
             public LinearPath Combine([NotNull] DependencyProperty dependencyProperty)
@@ -82,7 +82,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (dependencyProperty == null)
                     throw new ArgumentNullException("dependencyProperty");
 
-                return new LinearPath(this, new DOToDPPathItem(dependencyProperty));
+                return new LinearPath(this, new DependencyObjectToDependencyPropertyPathItem(dependencyProperty));
             }
 
             public LinearPath Combine<T>([NotNull] Func<T, object> objectAccessor)
@@ -90,7 +90,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (objectAccessor == null)
                     throw new ArgumentNullException("objectAccessor");
 
-                return new LinearPath(this, new DOToDOPathItem<T>(objectAccessor));
+                return new LinearPath(this, new DependencyObjectToDependencyObjectPathItem<T>(objectAccessor));
             }
             #endregion
 
@@ -99,21 +99,21 @@ namespace Resto.Framework.Common.ObjectPaths
             {
                 Debug.Assert(collectionAccessor != null);
 
-                return new LinearPath(new DOToCollectionPathItem<T>(collectionAccessor));
+                return new LinearPath(new DependencyObjectToINotifyCollectionChangedPathItem<T>(collectionAccessor));
             }
 
             internal static LinearPath CreateLinearPath([NotNull] DependencyProperty dependencyProperty)
             {
                 Debug.Assert(dependencyProperty != null);
 
-                return new LinearPath(new DOToDPPathItem(dependencyProperty));
+                return new LinearPath(new DependencyObjectToDependencyPropertyPathItem(dependencyProperty));
             }
 
             internal static LinearPath CreateLinearPath<T>([NotNull] Func<T, object> objectAccessor)
             {
                 Debug.Assert(objectAccessor != null);
 
-                return new LinearPath(new DOToDOPathItem<T>(objectAccessor));
+                return new LinearPath(new DependencyObjectToDependencyObjectPathItem<T>(objectAccessor));
             }
 
             public static implicit operator LinearPath(DependencyProperty dependencyProperty)

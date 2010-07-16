@@ -10,9 +10,9 @@ namespace Resto.Framework.Common.ObjectPaths
 {
     public static partial class ObjectPath
     {
-        private sealed class DOToDPPathItem : PathItem
+        private sealed class DependencyObjectToDependencyPropertyPathItem : PathItem
         {
-            private const string VALUE_IS_NOT_DEPENDENCY_OBJECT =
+            private const string ValueIsNotDependencyObject =
                 "Value of dependency property is not dependency object. Path too long. Some of 'Combine()' method call was invalid.";
 
             #region Fields
@@ -21,19 +21,21 @@ namespace Resto.Framework.Common.ObjectPaths
             #endregion
 
             #region Ctor
-            public DOToDPPathItem([NotNull] DependencyProperty dependencyProperty) 
+            internal DependencyObjectToDependencyPropertyPathItem([NotNull] DependencyProperty dependencyProperty) 
             {
                 Debug.Assert(dependencyProperty != null);
 
                 this.dependencyProperty = dependencyProperty;
                 dependencyPropertyWrapper = DependencyPropertyWrapper.GetWrapperFor(dependencyProperty);
+
+                Debug.Assert(dependencyPropertyWrapper != null); // TODO Добавить сообщение
             }
             #endregion
 
             #region Methods
             internal override PathItem Clone()
             {
-                return new DOToDPPathItem(dependencyProperty);
+                return new DependencyObjectToDependencyPropertyPathItem(dependencyProperty);
             }
 
             protected override void SubscribeForChanges([NotNull] DependencyObject dependencyObject)
@@ -74,7 +76,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 }
                 catch (InvalidCastException castException)
                 {
-                    throw new Exception(VALUE_IS_NOT_DEPENDENCY_OBJECT, castException);
+                    throw new Exception(ValueIsNotDependencyObject, castException);
                 }
             }
 
@@ -97,7 +99,7 @@ namespace Resto.Framework.Common.ObjectPaths
                         }
                         catch (InvalidCastException castException)
                         {
-                            throw new Exception(VALUE_IS_NOT_DEPENDENCY_OBJECT, castException);
+                            throw new Exception(ValueIsNotDependencyObject, castException);
                         }
 
                         StartChildrenTrackingChanges(dependencyObject, newValue);
@@ -115,9 +117,9 @@ namespace Resto.Framework.Common.ObjectPaths
                     return false;
                 if (ReferenceEquals(this, obj))
                     return true;
-                if (obj.GetType() != typeof(DOToDPPathItem))
+                if (obj.GetType() != typeof(DependencyObjectToDependencyPropertyPathItem))
                     return false;
-                return Equals(((DOToDPPathItem)obj).dependencyProperty, dependencyProperty);
+                return Equals(((DependencyObjectToDependencyPropertyPathItem)obj).dependencyProperty, dependencyProperty);
             }
 
             public override int GetHashCode()
