@@ -1,25 +1,41 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using NUnit.Core;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
-    internal class NUnitTestDecorator : NUnit.Core.TestDecorator
+    internal class NUnitTestDecorator : NUnitTestMethod
     {
-        private readonly List<Action> BeforeSetUpActions = new List<Action>();
-        private readonly List<Action> AfterSetUpActions = new List<Action>();
-        private readonly List<Action> BeforeTearDownActions = new List<Action>();
-        private readonly List<Action> AfterTearDownActions = new List<Action>();
-        private readonly List<Action<TestResult>> OnExceptionActions = new List<Action<TestResult>>();
+        private readonly List<Action> beforeSetUpActions = new List<Action>();
+        private readonly List<Action> afterSetUpActions = new List<Action>();
+        private readonly List<Action> beforeTearDownActions = new List<Action>();
+        private readonly List<Action> afterTearDownActions = new List<Action>();
+        private readonly List<Action<TestResult>> onExceptionActions = new List<Action<TestResult>>();
 
         private static readonly Func<TestMethod, object[]> GetArguments = ExpressionHelper.GetFieldGetter<TestMethod, object[]>("arguments");
         private static readonly Action<TestMethod, object[]> SetArguments = ExpressionHelper.GetFieldSetter<TestMethod, object[]>("arguments");
 
-        public NUnitTestDecorator(TestMethod method)
-            : base(method)
+        public NUnitTestDecorator(NUnitTestMethod method)
+            : base(method.Method)
         {
+            RunState = method.RunState;
+            IgnoreReason = method.IgnoreReason;
+            Description = method.Description;
+            Categories = new ArrayList(method.Categories);
             ExceptionProcessor = method.ExceptionProcessor;
+            Parent = method.Parent;
+
+            if (method.Properties != null)
+            {
+                Properties = new ListDictionary();
+                foreach (DictionaryEntry entry in method.Properties)
+                {
+                    Properties.Add(entry.Key, entry.Value);
+                }
+            }
             SetArguments(this, GetArguments(method));
         }
 
@@ -57,7 +73,7 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         private void BeforeSetUp()
         {
-            foreach (var action in BeforeSetUpActions)
+            foreach (var action in beforeSetUpActions)
             {
                 action();
             }
@@ -65,7 +81,7 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         private void AfterSetUp()
         {
-            foreach (var action in AfterSetUpActions)
+            foreach (var action in afterSetUpActions)
             {
                 action();
             }
@@ -73,23 +89,23 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         private void BeforeTearDown()
         {
-            for (var i = BeforeTearDownActions.Count - 1; i >= 0; i--)
+            for (var i = beforeTearDownActions.Count - 1; i >= 0; i--)
             {
-                BeforeTearDownActions[i]();
+                beforeTearDownActions[i]();
             }
         }
 
         private void AfterTearDown()
         {
-            for (var i = AfterTearDownActions.Count - 1; i >= 0; i--)
+            for (var i = afterTearDownActions.Count - 1; i >= 0; i--)
             {
-                AfterTearDownActions[i]();
+                afterTearDownActions[i]();
             }
         }
 
         private void OnException(TestResult testResult)
         {
-            foreach (var action in OnExceptionActions)
+            foreach (var action in onExceptionActions)
             {
                 try
                 {
@@ -106,19 +122,19 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         public void AddBeforeSetUpAfterTearDown(Action beforeSetUp, Action afterTearDown)
         {
-            BeforeSetUpActions.Add(beforeSetUp);
-            AfterTearDownActions.Add(afterTearDown);
+            beforeSetUpActions.Add(beforeSetUp);
+            afterTearDownActions.Add(afterTearDown);
         }
 
         public void AddAfterSetUpBeforeTearDown(Action afterSetUp, Action beforeTearDown)
         {
-            AfterSetUpActions.Add(afterSetUp);
-            BeforeTearDownActions.Add(beforeTearDown);
+            afterSetUpActions.Add(afterSetUp);
+            beforeTearDownActions.Add(beforeTearDown);
         }
 
         public void AddOnException(Action<TestResult> onException)
         {
-            OnExceptionActions.Add(onException);
+            onExceptionActions.Add(onException);
         }
     }
 }
