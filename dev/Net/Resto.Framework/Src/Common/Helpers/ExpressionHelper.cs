@@ -2,8 +2,10 @@
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Windows;
 using System.Windows.Input;
+using BLToolkit.Reflection.Emit;
 using Expression = System.Linq.Expressions.Expression;
 
 namespace Resto.Framework.Common
@@ -12,6 +14,32 @@ namespace Resto.Framework.Common
     {
         private const string CommandSuffix = "Command";
         private const string EventSuffix = "Event";
+
+
+        public static Func<T, TResult> GetFieldGetter<T, TResult>(string fieldName)
+        {
+            var param = Expression.Parameter(typeof(T), "");
+            var member = Expression.Field(param, fieldName);
+
+            var lambda = Expression.Lambda(typeof(Func<T, TResult>), member, param);
+            var compiled = (Func<T, TResult>)lambda.Compile();
+            return compiled;
+        }
+
+        public static Action<T, TValue> GetFieldSetter<T, TValue>(string fieldName)
+        {
+            var param = Expression.Parameter(typeof(T), "");
+            var field = (FieldInfo)Expression.Field(param, fieldName).Member;
+
+            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(T), typeof(TValue) }, typeof(T));
+            var emit = new EmitHelper(m.GetILGenerator());
+            emit
+                .ldarg_0
+                .ldarg_1
+                .stfld(field)
+                .ret();
+            return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
+        }
 
         public static string GetPropertyName<T, U>(Expression<Func<T, U>> expr)
         {

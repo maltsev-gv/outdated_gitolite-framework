@@ -16,10 +16,25 @@ namespace Resto.Framework.Testing.NUnitAddin
         
         public Test Decorate(Test test, MemberInfo member)
         {
+            var testSuite = test as ParameterizedMethodSuite;
+            if (testSuite != null)
+            {
+                for (var i = 0; i < testSuite.Tests.Count; i++)
+                {
+                    testSuite.Tests[i] = Decorate(testSuite.Tests[i] as Test);
+                }
+                return testSuite;
+            }
+
+            return Decorate(test);
+        }
+
+        private Test Decorate(Test test)
+        {
             var nUnitTestMethod = test as NUnitTestMethod;
             if (nUnitTestMethod == null)
                 return test;
-
+            
             var nUnitTestDecorator = new NUnitTestDecorator(nUnitTestMethod);
             foreach (var decorator in TestDecorators)
             {

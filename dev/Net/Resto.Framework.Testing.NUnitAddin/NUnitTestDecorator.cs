@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using NUnit.Core;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
@@ -12,10 +13,14 @@ namespace Resto.Framework.Testing.NUnitAddin
         private readonly List<Action> AfterTearDownActions = new List<Action>();
         private readonly List<Action<TestResult>> OnExceptionActions = new List<Action<TestResult>>();
 
+        private static readonly Func<TestMethod, object[]> GetArguments = ExpressionHelper.GetFieldGetter<TestMethod, object[]>("arguments");
+        private static readonly Action<TestMethod, object[]> SetArguments = ExpressionHelper.GetFieldSetter<TestMethod, object[]>("arguments");
+
         public NUnitTestDecorator(TestMethod method)
             : base(method)
         {
             ExceptionProcessor = method.ExceptionProcessor;
+            SetArguments(this, GetArguments(method));
         }
 
         public override void doRun(TestResult testResult)
