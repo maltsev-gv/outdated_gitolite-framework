@@ -16,6 +16,7 @@ namespace Resto.Framework.Testing.NUnitAddin
     {
         private readonly Dictionary<Type, Context> contexts = new Dictionary<Type, Context>();
         private static readonly Context NullContext = new Context();
+        private static readonly Context InvalidFixtureTypeExceptionContext = new Context(GetInvalidFixtureTypeException, _ => {});
         private static readonly MethodInfo GetFixtureMethodInfo;
         private static readonly FieldInfo MockeryFieldInfo;
         private static readonly MethodInfo MockeryCreateMethodInfo;
@@ -41,9 +42,18 @@ namespace Resto.Framework.Testing.NUnitAddin
             {
                 var fields = fixtureType.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                     .Where(fi => fi.GetCustomAttributes(typeof (MockFieldAttribute), true).Any()).ToArray();
-                contexts[fixtureType] = fields.Length > 0 ? new Context(EmitSetUp(fields, fixtureType), EmitTearDown(fields, fixtureType)) : NullContext;
+                contexts[fixtureType] = fields.Length > 0
+                    ? typeof(TestFixtureBase).IsAssignableFrom(fixtureType) 
+                        ? new Context(EmitSetUp(fields, fixtureType), EmitTearDown(fields, fixtureType))
+                        : InvalidFixtureTypeExceptionContext
+                    : NullContext;
             }
             return contexts[fixtureType];
+        }
+
+        private static void GetInvalidFixtureTypeException(NUnitTestDecorator obj)
+        {
+            throw new InvalidOperationException("MockFieldAttribute can be used only with tests which TestFixture is inherited from TestFixtureBase");
         }
 
         private static Action<NUnitTestDecorator> EmitSetUp(IEnumerable<FieldInfo> fields, Type fixtureType)
