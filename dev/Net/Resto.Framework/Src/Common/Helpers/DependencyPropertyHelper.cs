@@ -125,7 +125,7 @@ namespace Resto.Framework.Common
             [NotNull] Expression<Func<TDepObj, TProp>> expression,
             [NotNull] PropertyChangedCallback propertyChangedCallback)
         {
-            return DependencyPropertyHelper.Register(expression);
+            return DependencyPropertyHelper.Register(expression, propertyChangedCallback);
         }
 
         /// <summary>
