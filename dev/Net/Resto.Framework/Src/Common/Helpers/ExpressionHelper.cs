@@ -15,7 +15,6 @@ namespace Resto.Framework.Common
         private const string CommandSuffix = "Command";
         private const string EventSuffix = "Event";
 
-
         public static Func<T, TResult> GetFieldGetter<T, TResult>(string fieldName)
         {
             var param = Expression.Parameter(typeof(T), "");
@@ -41,6 +40,11 @@ namespace Resto.Framework.Common
             return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
         }
 
+        public static MemberInfo GetMemberInfo<T, U>(Expression<Func<T, U>> expr)
+        {
+            return ((MemberExpression)expr.Body).Member;
+        } 
+        
         public static string GetPropertyName<T, U>(Expression<Func<T, U>> expr)
         {
             return ((MemberExpression)expr.Body).Member.Name;

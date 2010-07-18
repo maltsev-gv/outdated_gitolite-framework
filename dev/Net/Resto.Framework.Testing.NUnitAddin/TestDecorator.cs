@@ -12,7 +12,7 @@ namespace Resto.Framework.Testing.NUnitAddin
     [NUnitAddin(Description = "Iiko Test Decorators")]
     public class TestDecorator : ITestDecorator, IAddin
     {
-        private readonly List<ITestDecoratorAspect> TestDecorators = new List<ITestDecoratorAspect>();
+        private readonly List<ITestDecoratorAspect> testDecorators = new List<ITestDecoratorAspect>();
         
         public Test Decorate(Test test, MemberInfo member)
         {
@@ -36,7 +36,7 @@ namespace Resto.Framework.Testing.NUnitAddin
                 return test;
             
             var nUnitTestDecorator = new NUnitTestDecorator(nUnitTestMethod);
-            foreach (var decorator in TestDecorators)
+            foreach (var decorator in testDecorators)
             {
                 decorator.Decorate(nUnitTestDecorator);
             }
@@ -48,12 +48,13 @@ namespace Resto.Framework.Testing.NUnitAddin
             var decorators = host.GetExtensionPoint("TestDecorators");
             if (decorators == null) return false;
 
-            TestDecorators.Add(new MockeryAspect());
-            TestDecorators.Add(new MockeryVerifyAspect());
-            TestDecorators.Add(new MockeryVerifyAllAspect());
-            TestDecorators.Add(new RandomDataLoggingAspect());
-            TestDecorators.Add(new UnityMockAspect());
-            TestDecorators.Add(new UiDispatcherMockAspect());
+            testDecorators.Add(new MockeryAspect());
+            testDecorators.Add(new MockFieldAspect());
+            testDecorators.Add(new MockeryVerifyAspect());
+            testDecorators.Add(new MockeryVerifyAllAspect());
+            testDecorators.Add(new RandomDataLoggingAspect());
+            testDecorators.Add(new UnityMockAspect());
+            testDecorators.Add(new UiDispatcherMockAspect());
             decorators.Install(this);
             return true;
         }
