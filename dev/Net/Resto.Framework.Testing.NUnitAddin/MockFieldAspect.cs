@@ -134,17 +134,4 @@ namespace Resto.Framework.Testing.NUnitAddin
             }
         }
     }
-
-    class Samp : TestFixtureBase
-    {
-        private IDisposable d1;
-        private IConvertible d2;
-
-        public static void SetUp(NUnitTestDecorator decorator)
-        {
-            var fixture = (Samp) decorator.Fixture;
-            fixture.d1 = fixture.Mockery.Create<IDisposable>().Object;
-            fixture.d2 = fixture.Mockery.Create<IConvertible>().Object;
-        }
-    }
 }
