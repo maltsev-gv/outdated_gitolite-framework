@@ -38,17 +38,19 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         private Context GetOrCreateContext(Type fixtureType)
         {
-            if (!contexts.ContainsKey(fixtureType))
+            Context ctx;
+            if (!contexts.TryGetValue(fixtureType, out ctx))
             {
                 var fields = fixtureType.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
                     .Where(fi => fi.GetCustomAttributes(typeof (MockFieldAttribute), true).Any()).ToArray();
-                contexts[fixtureType] = fields.Length > 0
+                ctx = fields.Length > 0
                     ? typeof(TestFixtureBase).IsAssignableFrom(fixtureType) 
                         ? new Context(EmitSetUp(fields, fixtureType), EmitTearDown(fields, fixtureType))
                         : InvalidFixtureTypeExceptionContext
                     : NullContext;
+                contexts[fixtureType] = ctx;
             }
-            return contexts[fixtureType];
+            return ctx;
         }
 
         private static void GetInvalidFixtureTypeException(NUnitTestDecorator obj)
