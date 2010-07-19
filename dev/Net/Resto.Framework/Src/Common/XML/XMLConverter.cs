@@ -265,7 +265,7 @@ namespace Resto.Framework.Xml
         {
             if (type.Namespace == null)
             {
-                throw new RestoException(string.Format("Please, don't use classes without namespace {0}", type));
+                throw new RestoException(string.Format("Please, don't use classes without namespace. Type - {0}", type));
             }
 
             if (type.IsPrimitive)
