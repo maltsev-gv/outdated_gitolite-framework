@@ -54,8 +54,11 @@ namespace Resto.Framework.Common
         protected override void OnApply(DependencyProperty dp, Type targetType)
         {
             if (targetType == null)
+            {
+                base.OnApply(dp, targetType);
                 return;
-            
+            }
+
             if (!Handlers.ContainsKey(dp))
                 Handlers[dp] = new EventHandlerSet();
 
