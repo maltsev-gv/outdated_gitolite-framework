@@ -811,6 +811,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\BarCode\Code11Barcode.cs" />
     <Compile Include="Src\Common\BarCode\EAN8BarCode.cs" />
     <Compile Include="Src\Common\Cache.cs" />

@@ -152,6 +152,37 @@ namespace Resto.Framework.Common
             [NotNull] Expression<Func<TDepObj, TProp>> expression, TProp defaultValue, [NotNull] PropertyChangedCallback propertyChangedCallback)
         {
             return Register(expression, new HandleChangesPropertyMetadata(defaultValue, propertyChangedCallback));
+        } 
+        
+        /// <summary>
+        /// Регистрирует <see cref="DependencyProperty"/>.
+        /// </summary>
+        /// <param name="expression">
+        /// <typeparam name="TDepObj">Тип владельца регистрируемого <see cref="DependencyProperty"/>.</typeparam>
+        /// <typeparam name="TProp">Тип данных в регистрируемом <see cref="DependencyProperty"/>.</typeparam>
+        /// <see cref="MemberExpression"/>, обращающийся к свойству-обёртке над регистрируемым <see cref="DependencyProperty"/>.
+        /// Используется для получения имени <see cref="DependencyProperty"/> и вывода типов
+        /// <typeparamref name="TDepObj"/> и <typeparamref name="TProp"/>.
+        /// </param>
+        /// <param name="defaultValue">
+        /// Значения <see cref="DependencyProperty"/> по умолчанию. Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <param name="propertyChangedCallback">
+        /// Делегат, вызываемый при изменении значения <see cref="DependencyProperty"/>.
+        /// Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <returns>
+        /// Зарегистрированное <see cref="DependencyProperty"/>.
+        /// </returns>
+        public static DependencyProperty Register<TProp>(
+            [NotNull] Expression<Func<TDepObj, TProp>> expression, TProp defaultValue, [NotNull] Action<TDepObj, DependencyPropertyChangedEventArgs<TProp>> propertyChangedCallback)
+        {
+            if (propertyChangedCallback == null)
+                throw new ArgumentNullException("propertyChangedCallback");
+
+            PropertyChangedCallback callback = 
+                (o, e) => propertyChangedCallback((TDepObj) o, new DependencyPropertyChangedEventArgs<TProp>(e));
+            return Register(expression, new HandleChangesPropertyMetadata(defaultValue, callback));
         }
 
         /// <summary>
@@ -391,6 +422,39 @@ namespace Resto.Framework.Common
             [NotNull] Expression<Func<TDepObj, TProp>> expression, TProp defaultValue, [NotNull] PropertyChangedCallback propertyChangedCallback)
         {
             return DependencyPropertyHelper.RegisterReadOnly(expression, defaultValue, propertyChangedCallback);
+        }
+
+        /// <summary>
+        /// Регистрирует <see cref="DependencyPropertyKey"/>.
+        /// </summary>
+        /// <param name="expression">
+        /// <typeparam name="TDepObj">Тип владельца регистрируемого <see cref="DependencyProperty"/>.</typeparam>
+        /// <typeparam name="TProp">Тип данных в регистрируемом <see cref="DependencyProperty"/>.</typeparam>
+        /// <see cref="MemberExpression"/>, обращающийся к свойству-обёртке над регистрируемым <see cref="DependencyProperty"/>.
+        /// Используется для получения имени <see cref="DependencyProperty"/> и вывода типов
+        /// <typeparamref name="TDepObj"/> и <typeparamref name="TProp"/>.
+        /// </param>
+        /// <param name="defaultValue">
+        /// Значения <see cref="DependencyProperty"/> по умолчанию. Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <param name="propertyChangedCallback">
+        /// Делегат, вызываемый при изменении значения <see cref="DependencyProperty"/>.
+        /// Передаётся в создаваемый <see cref="HandleChangesPropertyMetadata"/>.
+        /// </param>
+        /// <returns>
+        /// Зарегистрированное <see cref="DependencyProperty"/>.
+        /// </returns>
+        public static DependencyPropertyKey RegisterReadOnly<TProp>(
+            [NotNull] Expression<Func<TDepObj, TProp>> expression,
+            TProp defaultValue, 
+            [NotNull] Action<TDepObj, DependencyPropertyChangedEventArgs<TProp>> propertyChangedCallback)
+        {
+            if (propertyChangedCallback == null)
+                throw new ArgumentNullException("propertyChangedCallback");
+
+            PropertyChangedCallback callback =
+                (o, e) => propertyChangedCallback((TDepObj)o, new DependencyPropertyChangedEventArgs<TProp>(e));
+            return DependencyPropertyHelper.RegisterReadOnly(expression, new HandleChangesPropertyMetadata(defaultValue, callback));
         }
         #endregion
 
