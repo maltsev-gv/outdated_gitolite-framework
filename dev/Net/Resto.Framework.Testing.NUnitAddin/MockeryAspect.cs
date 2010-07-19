@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Moq;
+using NUnit.Core;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
@@ -32,7 +33,7 @@ namespace Resto.Framework.Testing.NUnitAddin
                 ((TestFixtureBase)Test.Fixture).Mockery = new MockFactory(MockBehavior.Strict);
             }
 
-            public void AfterTearDown()
+            public void AfterTearDown(TestResult testResult)
             {
                 ((TestFixtureBase)Test.Fixture).Mockery = null;
             }

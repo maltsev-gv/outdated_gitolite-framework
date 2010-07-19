@@ -4,6 +4,7 @@ using System.Linq;
 using JetBrains.Annotations;
 using Microsoft.Practices.Unity;
 using Moq;
+using NUnit.Core;
 using Resto.Framework.Common;
 using Resto.Framework.Testing.Aspects;
 
@@ -73,7 +74,7 @@ namespace Resto.Framework.Testing.NUnitAddin
                 }
             }
 
-            public void AfterTeardown()
+            public void AfterTeardown(TestResult testResult)
             {
                 foreach (var mockInfo in mockInfos)
                 {

@@ -11,8 +11,8 @@ namespace Resto.Framework.Testing.NUnitAddin
     {
         private readonly List<Action> beforeSetUpActions = new List<Action>();
         private readonly List<Action> afterSetUpActions = new List<Action>();
-        private readonly List<Action> beforeTearDownActions = new List<Action>();
-        private readonly List<Action> afterTearDownActions = new List<Action>();
+        private readonly List<Action<TestResult>> beforeTearDownActions = new List<Action<TestResult>>();
+        private readonly List<Action<TestResult>> afterTearDownActions = new List<Action<TestResult>>();
         private readonly List<Action<TestResult>> onExceptionActions = new List<Action<TestResult>>();
 
         private static readonly Func<TestMethod, object[]> GetArguments = ExpressionHelper.GetFieldGetter<TestMethod, object[]>("arguments");
@@ -48,7 +48,7 @@ namespace Resto.Framework.Testing.NUnitAddin
             }
             finally
             {
-                AfterTearDown();
+                AfterTearDown(testResult);
             }
         }
 
@@ -61,7 +61,7 @@ namespace Resto.Framework.Testing.NUnitAddin
             }
             finally
             {
-                BeforeTearDown();
+                BeforeTearDown(testResult);
             }
         }
 
@@ -87,19 +87,19 @@ namespace Resto.Framework.Testing.NUnitAddin
             }
         }
 
-        private void BeforeTearDown()
+        private void BeforeTearDown(TestResult testResult)
         {
             for (var i = beforeTearDownActions.Count - 1; i >= 0; i--)
             {
-                beforeTearDownActions[i]();
+                beforeTearDownActions[i](testResult);
             }
         }
 
-        private void AfterTearDown()
+        private void AfterTearDown(TestResult testResult)
         {
             for (var i = afterTearDownActions.Count - 1; i >= 0; i--)
             {
-                afterTearDownActions[i]();
+                afterTearDownActions[i](testResult);
             }
         }
 
@@ -120,13 +120,13 @@ namespace Resto.Framework.Testing.NUnitAddin
             }
         }
 
-        public void AddBeforeSetUpAfterTearDown(Action beforeSetUp, Action afterTearDown)
+        public void AddBeforeSetUpAfterTearDown(Action beforeSetUp, Action<TestResult> afterTearDown)
         {
             beforeSetUpActions.Add(beforeSetUp);
             afterTearDownActions.Add(afterTearDown);
         }
 
-        public void AddAfterSetUpBeforeTearDown(Action afterSetUp, Action beforeTearDown)
+        public void AddAfterSetUpBeforeTearDown(Action afterSetUp, Action<TestResult> beforeTearDown)
         {
             afterSetUpActions.Add(afterSetUp);
             beforeTearDownActions.Add(beforeTearDown);

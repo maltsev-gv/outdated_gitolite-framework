@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Windows.Threading;
+using NUnit.Core;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.NUnitAddin
@@ -34,7 +35,7 @@ namespace Resto.Framework.Testing.NUnitAddin
                 DispatcherHelperUiDispatcherField.SetValue(null, Dispatcher.CurrentDispatcher);
             }
 
-            public void AfterTeardown()
+            public void AfterTeardown(TestResult testResult)
             {
                 DispatcherHelperUiDispatcherField.SetValue(null, oldDispatcher);
             }

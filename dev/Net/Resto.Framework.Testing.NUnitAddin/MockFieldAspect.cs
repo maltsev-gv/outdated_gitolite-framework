@@ -33,7 +33,7 @@ namespace Resto.Framework.Testing.NUnitAddin
             var ctx = GetOrCreateContext(test.FixtureType);
             if (ctx == NullContext)
                 return;
-            test.AddBeforeSetUpAfterTearDown(() => ctx.SetUp(test), () => ctx.TearDown(test));
+            test.AddBeforeSetUpAfterTearDown(() => ctx.SetUp(test), _ => ctx.TearDown(test));
         }
 
         private Context GetOrCreateContext(Type fixtureType)

@@ -9,7 +9,7 @@ namespace Resto.Framework.Testing.NUnitAddin
         public void Decorate(NUnitTestDecorator test)
         {
             test.AddOnException(OnException);
-            test.AddBeforeSetUpAfterTearDown(Rand.ClearLog, () => {});
+            test.AddBeforeSetUpAfterTearDown(Rand.ClearLog, _ => {});
         }
 
         public void OnException(TestResult tr)

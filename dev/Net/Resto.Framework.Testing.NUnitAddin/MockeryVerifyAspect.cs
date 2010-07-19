@@ -12,11 +12,14 @@ namespace Resto.Framework.Testing.NUnitAddin
         public override void Decorate(NUnitTestDecorator test, MockeryVerifyAttribute[] methodAttributes, MockeryVerifyAttribute[] classAttributes)
         {
             if (methodAttributes.Length > 0 || classAttributes.Length > 0)
-                test.AddBeforeSetUpAfterTearDown(() => { }, () => AfterTearDown(test));
+                test.AddBeforeSetUpAfterTearDown(() => { }, tr => AfterTearDown(tr, test));
         }
 
-        private static void AfterTearDown(Test test)
+        private static void AfterTearDown(TestResult testResult, Test test)
         {
+            if (!testResult.IsSuccess)
+                return;
+
             if (!(test.Fixture is TestFixtureBase))
                 throw new InvalidOperationException("MockeryVerifyAttribute can be used only with tests which TestFixture is inherited from TestFixtureBase");
             var testBase = (TestFixtureBase)test.Fixture;
