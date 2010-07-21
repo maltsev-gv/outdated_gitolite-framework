@@ -201,6 +201,36 @@
             The relative time intervals between the values are preserved.
             </summary>
         </member>
+        <member name="M:System.Linq.EnumerableEx.Min``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IComparer{``0})">
+            <summary>
+            Returns the element with the minimum value by using a specified comparer.
+            </summary>
+        </member>
+        <member name="M:System.Linq.EnumerableEx.MinBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})">
+            <summary>
+            Returns the element with the minimum key value by using the default comparer for keys.
+            </summary>
+        </member>
+        <member name="M:System.Linq.EnumerableEx.MinBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IComparer{``1})">
+            <summary>
+            Returns the element with the minimum key value by using a specified key comparer.
+            </summary>
+        </member>
+        <member name="M:System.Linq.EnumerableEx.Max``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IComparer{``0})">
+            <summary>
+            Returns the element with the minimum value by using a specified comparer.
+            </summary>
+        </member>
+        <member name="M:System.Linq.EnumerableEx.MaxBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})">
+            <summary>
+            Returns the element with the maximum key value by using the default comparer for keys.
+            </summary>
+        </member>
+        <member name="M:System.Linq.EnumerableEx.MaxBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IComparer{``1})">
+            <summary>
+            Returns the element with the maximum key value by using a specified key comparer.
+            </summary>
+        </member>
         <member name="M:System.Linq.EnumerableEx.Concat``1(System.Collections.Generic.IEnumerable{``0}[])">
             <summary>
             Concatenates all sequences.

@@ -265,31 +265,6 @@
             Represents the disposable that does nothing when disposed.
             </summary>
         </member>
-        <member name="T:System.Disposables.FutureDisposable">
-            <summary>
-            Represents a disposable that can be disposed before the underlying resource has been created.
-            </summary>
-        </member>
-        <member name="M:System.Disposables.FutureDisposable.#ctor">
-            <summary>
-            Constructs a FutureDisposable.
-            </summary>
-        </member>
-        <member name="M:System.Disposables.FutureDisposable.Set(System.IDisposable)">
-            <summary>
-            Sets the underlying disposable. If the FutureDisposable is already disposed, the underlying disposable is immediately disposed.
-            </summary>
-        </member>
-        <member name="M:System.Disposables.FutureDisposable.Dispose">
-            <summary>
-            Disposes the underlying disposable as soon as it is available.
-            </summary>
-        </member>
-        <member name="P:System.Disposables.FutureDisposable.Disposable">
-            <summary>
-            Gets the underlying Disposable.
-            </summary>
-        </member>
         <member name="T:System.Disposables.CompositeDisposable">
             <summary>
             Represents a group of Disposables that are disposed together.
@@ -380,11 +355,6 @@
             Constructs a new MutableDisposable with no current underlying disposable.
             </summary>
         </member>
-        <member name="M:System.Disposables.MutableDisposable.Replace(System.IDisposable)">
-            <summary>
-            Swaps and disposes the current disposable with the new disposable. 
-            </summary>
-        </member>
         <member name="M:System.Disposables.MutableDisposable.Dispose">
             <summary>
             Disposes the underlying disposable as well as all future replacements.
@@ -393,6 +363,31 @@
         <member name="P:System.Disposables.MutableDisposable.Disposable">
             <summary>
             Gets a value indicating whether the MutableDisposable has an underlying disposable.
+            </summary>
+        </member>
+        <member name="T:System.Disposables.ScheduledDisposable">
+            <summary>
+            Represents an object that schedules units of work on a provided scheduler.
+            </summary>
+        </member>
+        <member name="M:System.Disposables.ScheduledDisposable.#ctor(System.Concurrency.IScheduler,System.IDisposable)">
+            <summary>
+            Constructs a ScheduledDisposable that uses a scheduler on which to dipose the disposable.
+            </summary>
+        </member>
+        <member name="M:System.Disposables.ScheduledDisposable.Dispose">
+            <summary>
+            Disposes the wrapped disposable on the provided scheduler.
+            </summary>
+        </member>
+        <member name="P:System.Disposables.ScheduledDisposable.Disposable">
+            <summary>
+            Gets a value indicating the underlying disposable.
+            </summary>
+        </member>
+        <member name="P:System.Disposables.ScheduledDisposable.Scheduler">
+            <summary>
+            Gets a value indicating the scheduler.
             </summary>
         </member>
         <member name="T:System.Diagnostics.ExceptionExtensions">
