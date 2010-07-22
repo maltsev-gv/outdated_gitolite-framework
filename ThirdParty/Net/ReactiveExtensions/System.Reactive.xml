@@ -164,6 +164,41 @@
             Subscribes an observer to the observable sequence.
             </summary>
         </member>
+        <member name="T:System.IQbservable`1">
+            <summary>
+            Provides functionality to evaluate queries against a specific data source wherein the type of the data is known.
+            </summary>
+        </member>
+        <member name="T:System.IQbservable">
+            <summary>
+            Provides functionality to evaluate queries against a specific data source wherein the type of the data is not specified.
+            </summary>
+        </member>
+        <member name="P:System.IQbservable.ElementType">
+            <summary>
+            Gets the type of the element(s) that are returned when the expression tree associated with this instance of IQbservable is executed.
+            </summary>
+        </member>
+        <member name="P:System.IQbservable.Expression">
+            <summary>
+            Gets the expression tree that is associated with the instance of IQbservable.
+            </summary>
+        </member>
+        <member name="P:System.IQbservable.Provider">
+            <summary>
+            Gets the query provider that is associated with this data source.
+            </summary>
+        </member>
+        <member name="T:System.IQbservableProvider">
+            <summary>
+            Defines methods to create and execute queries that are described by an IQbservable object.
+            </summary>
+        </member>
+        <member name="M:System.IQbservableProvider.CreateQuery``1(System.Linq.Expressions.Expression)">
+            <summary>
+            Constructs an IQbservable&gt;TResult&lt; object that can evaluate the query represented by a specified expression tree.
+            </summary>
+        </member>
         <member name="T:System.Joins.Pattern">
             <summary>
             Represents a join pattern.
@@ -1200,11 +1235,6 @@
             Converts a Begin/End invoke function pair into a asynchronous function.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.FromAsyncPattern``10(System.Func{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,System.AsyncCallback,System.Object,System.IAsyncResult})">
-            <summary>
-            Converts a Begin/End invoke function pair into a asynchronous function.
-            </summary>
-        </member>
         <member name="M:System.Linq.Observable.FromAsyncPattern``10(System.Func{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,System.AsyncCallback,System.Object,System.IAsyncResult},System.Action{System.IAsyncResult})">
             <summary>
             Converts a Begin/End invoke function pair into a asynchronous function.
@@ -1245,7 +1275,17 @@
             Returns a connectable observable sequence that shares a single subscription to the underlying source.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.Publish``1(System.IObservable{``0},System.Concurrency.IScheduler)">
+            <summary>
+            Returns a connectable observable sequence that shares a single subscription to the underlying source.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.Publish``2(System.IObservable{``0},System.Func{System.IObservable{``0},System.IObservable{``1}})">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on a connectable observable sequence that shares a single subscription to the underlying source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Publish``2(System.IObservable{``0},System.Func{System.IObservable{``0},System.IObservable{``1}},System.Concurrency.IScheduler)">
             <summary>
             Returns an observable sequence that is the result of invoking the selector on a connectable observable sequence that shares a single subscription to the underlying source.
             </summary>
@@ -1560,6 +1600,11 @@
             Subscribes an observer to an enumerable sequence.  Returns an object that can be used to unsubscribe the observer from the enumerable.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.FromEvent(System.Action{System.EventHandler},System.Action{System.EventHandler})">
+            <summary>
+            Returns an observable sequence that contains the values of the underlying .NET event.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.FromEvent``2(System.Func{System.EventHandler{``1},``0},System.Action{``0},System.Action{``0})">
             <summary>
             Returns an observable sequence that contains the values of the underlying .NET event.
@@ -1575,13 +1620,13 @@
             Returns an observable sequence that contains the values of the underlying .NET event.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.Generate``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``1},System.Func{``0,``0},System.Concurrency.IScheduler)">
+        <member name="M:System.Linq.Observable.Generate``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1},System.Concurrency.IScheduler)">
             <summary>
             Generates an observable sequence by iterating a state from an initial state until
             the condition fails.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.Generate``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``1},System.Func{``0,``0})">
+        <member name="M:System.Linq.Observable.Generate``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1})">
             <summary>
             Generates an observable sequence by iterating a state from an initial state until
             the condition fails.
@@ -1835,6 +1880,11 @@
             Merges an observable sequence of observable sequences into an observable sequence.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.AsQbservable``1(System.IObservable{``0})">
+            <summary>
+            Converts an observable sequence into a queryable observable sequence.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.Remotable``1(System.IObservable{``0})">
             <summary>
             Makes an observable sequence remotable.
@@ -1937,6 +1987,51 @@
             Invokes the action for its side-effects on each value in the observable sequence.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.Do``1(System.IObservable{``0},System.IObserver{``0})">
+            <summary>
+            Invokes the observer's methods for their side-effects.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.While``1(System.Func{System.Boolean},System.IObservable{``0})">
+            <summary>
+            Repeats source as long as condition holds.
+            </summary>        
+        </member>
+        <member name="M:System.Linq.Observable.If``1(System.Func{System.Boolean},System.IObservable{``0},System.IObservable{``0})">
+            <summary>
+            If condition is true, then thenSource else elseSource.
+            </summary>        
+        </member>
+        <member name="M:System.Linq.Observable.DoWhile``1(System.IObservable{``0},System.Func{System.Boolean})">
+            <summary>
+            Repeats source as long as condition holds.
+            </summary>   
+        </member>
+        <member name="M:System.Linq.Observable.Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.IObservable{``1}},System.IObservable{``1})">
+            <summary>
+            Uses selector to determine which source in sources to use, uses defaultSource if no match is found.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.IObservable{``1}},System.Concurrency.IScheduler)">
+            <summary>
+            Uses selector to determine which source in sources to use, empty if no match is found.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.IObservable{``1}})">
+            <summary>
+            Uses selector to determine which source in sources to use, empty if no match is found.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.For``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.IObservable{``1}})">
+            <summary>
+            Concatenates the observable sequences obtained by running the resultSelector for each element in source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Let``2(``0,System.Func{``0,System.IObservable{``1}})">
+            <summary>
+            Returns an observable sequence that invokes selector with value whenever a new observer subscribes.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.SkipLast``1(System.IObservable{``0},System.Int32)">
             <summary>
             Bypasses a specified number of values at the end of an observable sequence.
@@ -1945,6 +2040,21 @@
         <member name="M:System.Linq.Observable.TakeLast``1(System.IObservable{``0},System.Int32)">
             <summary>
             Returns a specified number of contiguous values from the end of an observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Iterate``1(System.Func{System.IObserver{``0},System.Collections.Generic.IEnumerable{System.IObservable{System.Object}}})">
+            <summary>
+            Subscribes to each observable sequence returned by the iteratorMethod in sequence and returns the observable sequence of values sent to the observer given to the iteratorMethod.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Iterate(System.Func{System.Collections.Generic.IEnumerable{System.IObservable{System.Object}}})">
+            <summary>
+            Subscribes to each observable sequence returned by the iteratorMethod in sequence and returns the observable sequence of values sent to the observer given to the iteratorMethod.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Start``1(System.IObservable{``0})">
+            <summary>
+            Immediately subscribes to source and retains the values in the observable sequence.
             </summary>
         </member>
         <member name="M:System.Linq.Observable.Select``2(System.IObservable{``0},System.Func{``0,``1})">
@@ -1988,11 +2098,6 @@
             </summary>
         </member>
         <member name="M:System.Linq.Observable.Take``1(System.IObservable{``0},System.Int32)">
-            <summary>
-            Returns a specified number of contiguous values from the start of an observable sequence.
-            </summary>
-        </member>
-        <member name="M:System.Linq.Observable.Take``1(System.IObservable{``0},System.Int32,System.Concurrency.IScheduler)">
             <summary>
             Returns a specified number of contiguous values from the start of an observable sequence.
             </summary>
@@ -2241,28 +2346,33 @@
             Returns the source observable sequence or the other observable sequence if dueTime elapses.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``1},System.Func{``0,System.TimeSpan},System.Func{``0,``0},System.Concurrency.IScheduler)">
+        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1},System.Func{``0,System.TimeSpan},System.Concurrency.IScheduler)">
             <summary>
             Generates an observable sequence by iterating a state from an initial state until
             the condition fails.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``1},System.Func{``0,System.TimeSpan},System.Func{``0,``0})">
+        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1},System.Func{``0,System.TimeSpan})">
             <summary>
             Generates an observable sequence by iterating a state from an initial state until
             the condition fails.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``1},System.Func{``0,System.DateTimeOffset},System.Func{``0,``0},System.Concurrency.IScheduler)">
+        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1},System.Func{``0,System.DateTimeOffset},System.Concurrency.IScheduler)">
             <summary>
             Generates an observable sequence by iterating a state from an initial state until
             the condition fails.
             </summary>
         </member>
-        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``1},System.Func{``0,System.DateTimeOffset},System.Func{``0,``0})">
+        <member name="M:System.Linq.Observable.GenerateWithTime``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1},System.Func{``0,System.DateTimeOffset})">
             <summary>
             Generates an observable sequence by iterating a state from an initial state until
             the condition fails.
+            </summary>
+        </member>
+        <member name="P:System.Linq.Observable.Provider">
+            <summary>
+            Gets the local Qbservable provider.
             </summary>
         </member>
         <member name="T:System.ObservableExtensions">
@@ -2335,9 +2445,96 @@
             Hides the identity of an observer.
             </summary>
         </member>
+        <member name="T:System.Collections.Generic.ListObservable`1">
+            <summary>
+            Represents an object that retains the values of the observable sequence and signals the end of the sequence.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.#ctor(System.IObservable{`0})">
+            <summary>
+            Constructs an object that retains the values of source and signals the end of the sequence.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.IndexOf(`0)">
+            <summary>
+            Determines the index of a specific item in the ListObservable.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.Insert(System.Int32,`0)">
+            <summary>
+            Inserts an item to the ListObservable at the specified index.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.RemoveAt(System.Int32)">
+            <summary>
+            Removes the ListObservable item at the specified index.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.Add(`0)">
+            <summary>
+            Adds an item to the ListObservable.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.Clear">
+            <summary>
+            Removes all items from the ListObservable.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.Contains(`0)">
+            <summary>
+            Determines whether the ListObservable contains a specific value.
+            </summary>
+            <param name="item"></param>
+            <returns></returns>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.CopyTo(`0[],System.Int32)">
+            <summary>
+            Copies the elements of the ListObservable to an System.Array, starting at a particular System.Array index.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.Remove(`0)">
+            <summary>
+            Removes the first occurrence of a specific object from the ListObservable.
+            </summary>        
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.GetEnumerator">
+            <summary>
+            Returns an enumerator that iterates through the collection.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.ListObservable`1.Subscribe(System.IObserver{System.Object})">
+            <summary>
+            Subscribes an observer to the ListObservable which will be notified upon completion.
+            </summary>
+        </member>
+        <member name="P:System.Collections.Generic.ListObservable`1.Value">
+            <summary>
+            Returns the last value of the observable sequence.
+            </summary>
+        </member>
+        <member name="P:System.Collections.Generic.ListObservable`1.Item(System.Int32)">
+            <summary>
+            Gets or sets the element at the specified index.
+            </summary>
+        </member>
+        <member name="P:System.Collections.Generic.ListObservable`1.Count">
+            <summary>
+            Gets the number of elements contained in the ListObservable.
+            </summary>
+        </member>
+        <member name="P:System.Collections.Generic.ListObservable`1.IsReadOnly">
+            <summary>
+            Gets a value indicating whether the ListObservable is read-only.
+            </summary>
+        </member>
         <member name="T:System.Collections.Generic.Subject`1">
             <summary>
             Represents an object that is both an observable sequence as well as an observer.
+            </summary>
+        </member>
+        <member name="M:System.Collections.Generic.Subject`1.#ctor(System.Concurrency.IScheduler)">
+            <summary>
+            Creates a subject.
             </summary>
         </member>
         <member name="M:System.Collections.Generic.Subject`1.#ctor">
