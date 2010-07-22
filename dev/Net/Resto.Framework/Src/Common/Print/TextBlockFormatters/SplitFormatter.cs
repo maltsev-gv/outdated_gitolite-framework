@@ -26,7 +26,7 @@ namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 
         private bool IsWordExceededTextLineLength
         {
-            get { return CharIndex - WhiteSpaceSequenceStart > TextLineLength; }
+            get { return CharIndex - WhiteSpaceSequenceEnd > TextLineLength; }
         }
 
         private bool IsLastChar

@@ -50,6 +50,19 @@ namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters
         }
 
         [Test]
+        public void SplitFormatter_Format_LineOf30Symbols_25SpacesAtEnd()
+        {
+            var str = Rand.GetRandomStringLatin1(5) + new string(' ', 25);
+            var order = new CallOrder();
+
+            textBlock.Expect(tb => tb.Append(str, 0, 5)).InOrder(order, 0);
+            textBlock.Expect(tb => tb.NewLine()).InOrder(order, 1);
+
+            new SplitFormatter().Format(textBlock.Object, str, position, lineLength);
+            textBlock.VerifyAll();
+        }
+
+        [Test]
         public void SplitFormatter_Format_LineOf38Symbols()
         {
             var str = Rand.GetRandomStringLatin1(38);
