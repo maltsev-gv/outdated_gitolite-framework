@@ -105,8 +105,8 @@
   </Target>
   -->
   <PropertyGroup>
-    <PostBuildEvent>if not exist "$(ProjectDir)\..\..\..\..\..\ThirdParty\Net\NUnit\addins" mkdir "$(ProjectDir)\..\..\..\..\..\ThirdParty\Net\NUnit\addins"
-copy "$(TargetDir)$(ProjectName).dll" "$(ProjectDir)\..\..\..\..\..\ThirdParty\Net\NUnit\addins"
-copy "$(TargetDir)$(ProjectName).pdb" "$(ProjectDir)\..\..\..\..\..\ThirdParty\Net\NUnit\addins"</PostBuildEvent>
+    <PostBuildEvent>if not exist "$(ProjectDir)\..\..\..\ThirdParty\Net\NUnit\addins" mkdir "$(ProjectDir)\..\..\..\ThirdParty\Net\NUnit\addins"
+copy "$(TargetDir)$(ProjectName).dll" "$(ProjectDir)\..\..\..\ThirdParty\Net\NUnit\addins"
+copy "$(TargetDir)$(ProjectName).pdb" "$(ProjectDir)\..\..\..\ThirdParty\Net\NUnit\addins"</PostBuildEvent>
   </PropertyGroup>
 </Project>
