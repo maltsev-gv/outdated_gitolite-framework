@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 
-namespace Resto.Framework.Src.Common.Helpers
+namespace Resto.Framework.Common.Helpers
 {
     public static class CommandSourceExtensions
     {
