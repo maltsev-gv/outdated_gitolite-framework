@@ -1,6 +1,6 @@
 ﻿using System.Linq;
 
-namespace Resto.Framework.Src.Common
+namespace Resto.Framework.Common
 {
     public static class ObjectExtensions
     {
