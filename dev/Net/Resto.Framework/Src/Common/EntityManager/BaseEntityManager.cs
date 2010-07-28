@@ -5,6 +5,7 @@ using System.Threading;
 using log4net;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
@@ -81,7 +82,9 @@ namespace Resto.Framework.Data
         FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity;
         FixedList<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
         FixedList<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
+        [CanBeNull]
         TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity;
+        [CanBeNull]
         TEntity GetSingleton<TEntity>(bool raiseExceptionOnIncorrectState) where TEntity : PersistedEntity;
         TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity;
         TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity;
