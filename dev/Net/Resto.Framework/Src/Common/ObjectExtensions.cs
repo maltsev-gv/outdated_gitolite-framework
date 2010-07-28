@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 
 namespace Resto.Framework.Common
 {
@@ -6,11 +7,15 @@ namespace Resto.Framework.Common
     {
         public static bool In(this object objectToCompare, params object[] objects)
         {
-            return objects.Any(e => e.Equals(objectToCompare));
+            if (objects == null)
+                throw new ArgumentNullException("objects");
+            return objects.Any(objectToCompare.Equals);
         }
 
         public static bool NotIn(this object objectToCompare, params object[] objects)
         {
+            if (objects == null)
+                throw new ArgumentNullException("objects");
             return !objectToCompare.In(objects);
         }
     }
