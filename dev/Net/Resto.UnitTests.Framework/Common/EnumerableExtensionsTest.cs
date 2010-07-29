@@ -27,6 +27,44 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [Test]
+        public void EnumerableExtensions_ContinueWith()
+        {
+            CollectionAssert.AreEqual(new[] { 1 }, new int[0].ContinueWith(1).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, new[] { 1, 2 }.ContinueWith(3).ToArray());
+        }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void EnumerableExtensions_ContinueWith_NullSequenceException()
+        {
+            int[] arr = null;
+            arr.ContinueWith(1).ToArray();
+        }
+
+        [Test]
+        public void EnumerableExtensions_ContinueWith_Params()
+        {
+            CollectionAssert.AreEqual(new[] { 1, 2 }, new int[0].ContinueWith(1, 2).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 3, 4 }, new[] { 1, 2 }.ContinueWith(3, 4).ToArray());
+        }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void EnumerableExtensions_ContinueWith_Params_NullSequenceException()
+        {
+            int[] arr = null;
+            arr.ContinueWith(1).ToArray();
+        }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void EnumerableExtensions_ContinueWith_Params_NullItemsException()
+        {
+            int[] arr = null;
+            Enumerable.Empty<int>().ContinueWith(arr).ToArray();
+        }
+
+        [Test]
         public void EnumerableExtensions_SequenceAddFirst()
         {
             CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAddFirst(1).ToArray());

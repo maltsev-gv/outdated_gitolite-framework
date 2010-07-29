@@ -145,7 +145,7 @@ namespace Resto.Framework.Common.DependencyTracking
             tree.VerifyCanAddDependency<TObj>(dependentProperty);
 
             tree.GetNodeFor<TObj>().PropsDepsMapping
-                .Add(dependentProperty, paths.Length == 0 ? path : ObjectPath.Merge(paths.SequenceAddFirst(path)),
+                .Add(dependentProperty, paths.Length == 0 ? path : ObjectPath.Merge(paths.StartWith(path)),
                      new DependentPropertyEvaluator(obj => evaluator((TObj)obj)));
         }
 

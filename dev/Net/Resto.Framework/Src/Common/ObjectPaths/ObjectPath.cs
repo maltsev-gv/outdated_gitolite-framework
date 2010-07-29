@@ -99,7 +99,7 @@ namespace Resto.Framework.Common.ObjectPaths
             if (paths == null)
                 throw new ArgumentNullException("paths");
 
-            return PathsComposition.MergePaths(path1.AsSequence().SequenceAdd(path2).Concat(paths));
+            return PathsComposition.MergePaths(paths.StartWith(path1, path2));
         }
 
         /// <summary>

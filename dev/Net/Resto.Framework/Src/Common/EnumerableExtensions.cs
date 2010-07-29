@@ -30,13 +30,60 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
+        [Obsolete("Use 'EnumerableExtensions.ContinueWith' instead")]
         public static IEnumerable<TSource> SequenceAdd<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
+        {
+            return sequence.ContinueWith(item);
+        }
+
+        /// <summary>
+        /// Возвращает последовательность, образованную добавлением <paramref name="item"/> в
+        /// конец последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в конец которой добавляется элемент <paramref name="item"/>.</param>
+        /// <param name="item">Добавляемый элемент.</param>
+        /// <returns>
+        /// Последовательность, образованная добавлением <paramref name="item"/> в
+        /// конец последовательности <paramref name="sequence"/>.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        public static IEnumerable<TSource> ContinueWith<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
 
             return sequence.Concat(item.AsSequence());
         }
+
+        /// <summary>
+        /// Возвращает последовательность, образованную добавлением <paramref name="items"/> в
+        /// конец последовательности <paramref name="sequence"/>.
+        /// </summary>
+        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, в конец которой добавляется элементы <paramref name="items"/>.</param>
+        /// <param name="items">Добавляемые элементы.</param>
+        /// <returns>
+        /// Последовательность, образованная добавлением <paramref name="items"/> в
+        /// конец последовательности <paramref name="sequence"/>.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c> или <paramref name="items"/><c> == null</c>.
+        /// </exception>
+        public static IEnumerable<TSource> ContinueWith<TSource>([NotNull] this IEnumerable<TSource> sequence, params TSource[] items)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            if (items == null)
+                throw new ArgumentNullException("items");
+
+            return sequence.Concat(items);
+        }
+
 
         /// <summary>
         /// Возвращает последовательность, образованную добавлением <paramref name="item"/> в
@@ -53,12 +100,10 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
+        [Obsolete("Use 'EnumerableEx.StartWith' from 'System.Interactive' instead")]
         public static IEnumerable<TSource> SequenceAddFirst<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
         {
-            if (sequence == null)
-                throw new ArgumentNullException("sequence");
-
-            return item.AsSequence().Concat(sequence);
+            return sequence.StartWith(item);
         }
 
         /// <summary>
@@ -123,7 +168,7 @@ namespace Resto.Framework.Common
         /// <returns>Последовательность, состоящая из одного элемента, <paramref name="item"/>.</returns>
         public static IEnumerable<TSource> AsSequence<TSource>(this TSource item)
         {
-            return Enumerable.Repeat(item, 1);
+            return EnumerableEx.Return(item);
         }
 
         /// <summary>
@@ -148,21 +193,12 @@ namespace Resto.Framework.Common
         /// <paramref name="right"/><c> == null</c> или
         /// <paramref name="selector"/><c> == null</c>.
         /// </exception>
+        [Obsolete("Use 'EnumerableEx.Zip' from 'System.Interactive' instead")]
         public static IEnumerable<TResult> Merge<TSource1, TSource2, TResult>([NotNull] this IEnumerable<TSource1> left,
                                                                               [NotNull] IEnumerable<TSource2> right,
                                                                               [NotNull] Func<TSource1, TSource2, TResult> selector)
         {
-            if (left == null)
-                throw new ArgumentNullException("left");
-            if (right == null)
-                throw new ArgumentNullException("right");
-            if (selector == null)
-                throw new ArgumentNullException("selector");
-
-            using (var leftEn = left.GetEnumerator())
-            using (var rightEn = right.GetEnumerator())
-                while (leftEn.MoveNext() && rightEn.MoveNext())
-                    yield return selector(leftEn.Current, rightEn.Current);
+            return left.Zip(right, selector);
         }
 
         /// <summary>
@@ -403,22 +439,11 @@ namespace Resto.Framework.Common
         /// <param name="sequence">Последовательность, к которой применяется действие.</param>
         /// <param name="function">Применяемое действие.</param>
         /// <returns>Исходная последовательность <paramref name="sequence"/>.</returns>
+        [Obsolete("Use 'EnumerableEx.Do' from 'System.Interactive' instead")]
         public static IEnumerable<TSource> SequenceForEach<TSource>([NotNull] this IEnumerable<TSource> sequence,
                                                             [NotNull] Action<TSource> function)
         {
-            if (sequence == null)
-                throw new ArgumentNullException("sequence");
-            if (function == null)
-                throw new ArgumentNullException("function");
-
-            using (var enumerable = sequence.GetEnumerator())
-            {
-                while (enumerable.MoveNext())
-                {
-                    function(enumerable.Current);
-                    yield return enumerable.Current;
-                }
-            }
+            return sequence.Do(function);
         }
 
         /// <summary>
@@ -427,21 +452,11 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, к которой применяется действие.</param>
         /// <param name="function">Применяемое действие.</param>
+        [Obsolete("Use 'EnumerableEx.Run' from 'System.Interactive' instead")]
         public static void ForEach<TSource>([NotNull] this IEnumerable<TSource> sequence,
                                             [NotNull] Action<TSource> function)
         {
-            if (sequence == null)
-                throw new ArgumentNullException("sequence");
-            if (function == null)
-                throw new ArgumentNullException("function");
-
-            using (var enumerable = sequence.GetEnumerator())
-            {
-                while (enumerable.MoveNext())
-                {
-                    function(enumerable.Current);
-                }
-            }
+            sequence.Run(function);
         }
 
         /// <summary>

@@ -16,7 +16,7 @@ namespace Resto.Framework.Common
         public static void AddRange<TKey, TValue>(this Dictionary<TKey, TValue> dic,
             IEnumerable<KeyValuePair<TKey, TValue>> pairs)
         {
-            pairs.ForEach(pair => dic.Add(pair.Key, pair.Value));
+            pairs.Run(pair => dic.Add(pair.Key, pair.Value));
         }
 
         public static void Remove<TKey, TValue>(this Dictionary<TKey, TValue> dic,

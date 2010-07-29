@@ -220,7 +220,7 @@ namespace Resto.Framework.Common.Search
         {
             return type
                 .GetInterfaces()
-                .SequenceAddFirst(type)
+                .StartWith(type)
                 .Where(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
                 .First();
         }

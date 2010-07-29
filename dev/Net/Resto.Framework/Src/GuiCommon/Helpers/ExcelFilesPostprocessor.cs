@@ -252,7 +252,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             if (exportParams.AdditionalProcessors != null)
             {
-                exportParams.AdditionalProcessors.ForEach(processor 
+                exportParams.AdditionalProcessors.Run(processor 
                                                           => processor.ProcessSheet(appObj, workbook));
             }
         }

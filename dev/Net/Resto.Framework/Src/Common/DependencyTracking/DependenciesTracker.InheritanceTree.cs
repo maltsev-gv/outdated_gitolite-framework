@@ -138,7 +138,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 /// </summary>
                 internal IEnumerable<TypeNode> WithAncestors
                 {
-                    get { return Ancestors.SequenceAddFirst(this); }
+                    get { return Ancestors.StartWith(this); }
                 }
 
                 /// <summary>
@@ -161,7 +161,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 /// </summary>
                 public IEnumerator<TypeNode> GetEnumerator()
                 {
-                    return Descendants.SequenceAddFirst(this).GetEnumerator();
+                    return Descendants.StartWith(this).GetEnumerator();
                 }
                 #endregion
 
