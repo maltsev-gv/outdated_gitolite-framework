@@ -1,4 +1,4 @@
-﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -517,6 +517,8 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardData.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardDataClass.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardOperationInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataCellFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataCellLoader.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataFormer.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataLoader.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardHandler.cs" />
@@ -610,11 +612,11 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.designer.cs">
       <DependentUpon>FieldChooser.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridState.cs">
-      <DependentUpon>RestoGrid.cs</DependentUpon>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewState.cs">
+      <DependentUpon>RestoGridView.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridStateSaver.cs">
-      <DependentUpon>RestoGrid.cs</DependentUpon>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewStateSaver.cs">
+      <DependentUpon>RestoGridView.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\IEntityEditForm.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoCompletion.cs" />

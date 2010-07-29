@@ -24,12 +24,12 @@ namespace Resto.Framework.UI.Common
     }
 
     /// <summary>
-    /// Объект-хранитель состояни грида
+    /// Объект-хранитель состояни GridView.
     /// </summary>
-    public sealed class GridStateSaver
-    {
+    public sealed class GridViewStateSaver
+    {        
         // сохраненное состояние
-        private GridState savedState;
+        private GridViewState savedState;
 
         /// <summary>
         /// Делегат сопоставления текущего объекта сохраненному. Должен быть определен в объектах просмотра, 
@@ -63,7 +63,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="view">GridView</param>
         /// <param name="state">состояние</param>
-        private static void SaveExpanded(ColumnView view, GridState state)
+        private static void SaveExpanded(ColumnView view, GridViewState state)
         {
             if (view.GroupedColumns.Count == 0)
                 return;
@@ -81,7 +81,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="view">GridView</param>
         /// <param name="state">состояние</param>
-        private static void RestoreExpanded(GridView view, GridState state)
+        private static void RestoreExpanded(GridView view, GridViewState state)
         {
             // если грид не находится в режиме группировки или в нем нет данных - ничего не делаем
             if ((ViewIsEmpty(view)) ||
@@ -166,7 +166,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="view">GridView</param>
         /// <param name="state">сохраненное состояние</param>
-        private static void SavePosition(GridView view, GridState state)
+        private static void SavePosition(GridView view, GridViewState state)
         {
             // сохраняем индекс первой видимой на экране строки
             state.TopRowVisibleIndex = view.TopRowIndex;
@@ -230,7 +230,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="view">GridView</param>
         /// <param name="state">сохраненное состояние</param>
-        private void RestorePositionByDataSource(GridView view, GridState state)
+        private void RestorePositionByDataSource(GridView view, GridViewState state)
         {
             IList datasource = view.DataSource as IList;
 
@@ -260,7 +260,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="view">GridView</param>
         /// <param name="state">сохраненное состояние</param>
-        private void RestorePosition(GridView view, GridState state)
+        private void RestorePosition(GridView view, GridViewState state)
         {
             // если в гриде не данных - ничего не делаем
             if (ViewIsEmpty(view))
@@ -349,7 +349,7 @@ namespace Resto.Framework.UI.Common
         public void SaveState(GridView view, SaveModes mode)
         {
             CheckView(view);
-            savedState = new GridState();
+            savedState = new GridViewState();
             // сохраняем групипровку
             //if ((mode & SaveModes.Grouping) == SaveModes.Grouping)
             //    SaveGrouping(view, savedState);

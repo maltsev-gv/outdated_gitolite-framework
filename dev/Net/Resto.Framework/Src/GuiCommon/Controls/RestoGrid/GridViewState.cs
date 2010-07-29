@@ -6,7 +6,7 @@ namespace Resto.Framework.UI.Common
     /// <summary>
     /// Класс для хранения состояние GridView
     /// </summary>
-    internal sealed class GridState
+    internal sealed class GridViewState
     {
         /// <summary>
         /// Хэндл активной строки

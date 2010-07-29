@@ -1,39 +1,58 @@
 ﻿using System;
-using System.Collections.Generic;
-using DevExpress.XtraGrid.Views.Grid;
 using System.Collections;
-using System.Reflection;
-using System.Linq;
-using System.Windows.Forms;
-using Resto.Framework.Common;
+using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Linq;
+using System.Reflection;
+using System.Windows.Forms;
+using DevExpress.XtraGrid.Views.Grid;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.UI.Common
 {
     public class RestoGridClipboardDataLoader : IRestoClipboardDataLoader
     {
-        private List<IRestoGridClipboardColumn> columns = new List<IRestoGridClipboardColumn>();
-        private Type instanceType = null;
+        #region Data members
+
+        protected List<IRestoGridClipboardColumn> columns = new List<IRestoGridClipboardColumn>();
+        protected GridView gridView;
+        protected readonly Type instanceType;
+
+        #endregion Data members
+
+        #region Constructors
+
+        public RestoGridClipboardDataLoader(GridView gridView, Type instanceType)
+            : this()
+        {
+            this.instanceType = instanceType;
+        }
+
+        public RestoGridClipboardDataLoader()
+        {
+        }
+
+        #endregion Constructors
 
         #region IRestoClipboardDataLoader Members
 
-        public List<object> LoadData(RestoClipboardData clipboardData, GridView gridView)
+        public List<int> LoadData(RestoClipboardData clipboardData, RestoGridClipboard clipboard, [NotNull] GridView view)
         {
             Contract.Requires(gridView != null);
 
-            this.columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
+            gridView = view;
+            columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
 
-            IList dataSource = GetDataSource(gridView) as IList;
+            IList dataSource = GetDataSource() as IList;
             if (dataSource == null || !(dataSource.GetType().IsGenericType))
             {
                 throw new Exception("gridView dataSource isn't List<T>");
             }
 
-            List<object> result = new List<object>();
             Type[] genericArguments = dataSource.GetType().GetGenericArguments();
             if (genericArguments.Length < 1)
             {
-                return new List<object>();
+                return new List<int>();
             }
 
             List<object> pastedData = new List<object>();
@@ -44,33 +63,49 @@ namespace Resto.Framework.UI.Common
                 {
                     continue;
                 }
-                Type type = instanceType;
-                if (type == null)
-                {
-                    type = genericArguments[0];
-                }
+                Type type = instanceType ?? genericArguments[0];
                 object data = CreateObject(type, record);
                 pastedData.Add(data);
             }
-            return pastedData;
+            return PasteData(pastedData, clipboard);
         }
 
         #endregion
 
-        private object GetDataSource(GridView gridView)
+        #region Methods
+
+        protected virtual List<int> PasteData(List<object> pastedRecords, RestoGridClipboard clipboard)
         {
-            object dataSource = gridView.DataSource;
-            if(dataSource is BindingSource)
+            List<int> result = new List<int>();
+            int fRowIndex = gridView.FocusedRowHandle;
+            if (fRowIndex < 0)
+                fRowIndex = 0;
+            IList dataSource = gridView.DataSource as IList;
+            if (dataSource != null)
             {
-                return (dataSource as BindingSource).DataSource;
+                foreach (object obj in pastedRecords)
+                {
+                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
+                    
+                    clipboard.BeforePasteObject(data);
+
+                    if (!data.Cancel)
+                    {
+                        dataSource.Insert(fRowIndex, obj);
+                        fRowIndex++;
+                        int ind = dataSource.IndexOf(obj);
+                        if (ind > -1)
+                        {
+                            result.Add(ind);
+                        }
+                    }
+                    clipboard.AfterPasteObject(obj);
+                }
             }
-            else
-            {
-                return dataSource;
-            }
+            return result;
         }
 
-        private object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
+        protected virtual object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
         {
             object result = Activator.CreateInstance(gridDataSourceType, true);
             try
@@ -105,7 +140,20 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void SetValueToObject(object data, object value, string fieldName)
+        private object GetDataSource()
+        {
+            object dataSource = gridView.DataSource;
+            if (dataSource is BindingSource)
+            {
+                return (dataSource as BindingSource).DataSource;
+            }
+            else
+            {
+                return dataSource;
+            }
+        }
+
+        private static void SetValueToObject(object data, object value, string fieldName)
         {
             Type dataType = data.GetType();
             PropertyInfo[] dataProperties = dataType.GetProperties();
@@ -119,14 +167,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        public RestoGridClipboardDataLoader(GridView gridView, Type instanceType)
-            : this()
-        {
-            this.instanceType = instanceType;
-        }
-
-        public RestoGridClipboardDataLoader()
-        {
-        }
+        #endregion Methods
     }
 }

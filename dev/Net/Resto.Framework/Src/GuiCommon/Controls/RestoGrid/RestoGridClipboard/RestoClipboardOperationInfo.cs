@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using DevExpress.XtraGrid.Columns;
 
 namespace Resto.Framework.UI.Common
 {
@@ -8,6 +9,22 @@ namespace Resto.Framework.UI.Common
     public enum RestoClipboardOperationType
     {
         Copy,Cut,Paste
+    }
+
+    /// <summary>
+    /// Класс, описывающий текущее действие с буфером обмена.
+    /// Используется в событиях буфера обмена при режиме ClipboardMode.Row.
+    /// </summary>	
+    public class RestoClipboardOperationInfoCell: RestoClipboardOperationInfo
+    {
+        public int FocusedRowHandle { get; set; }
+
+        public GridColumn FocusedColumn{ get; set; }
+
+        public RestoClipboardOperationInfoCell(RestoClipboardOperationType operationType)
+            :base(operationType)
+        {
+        }   
     }
 
     /// <summary>
@@ -27,10 +44,16 @@ namespace Resto.Framework.UI.Common
             set { cancel = value; }
         }
 
+        /// <summary>
+        /// Объект над которым производится операция.
+        /// </summary>
+        public object Item { get; set; }
+
         public RestoClipboardOperationType OperationType { get; set; }
+
         public RestoClipboardOperationInfo(RestoClipboardOperationType operationType)
         {
-            this.OperationType = operationType;
+            OperationType = operationType;
         }        
     }
 

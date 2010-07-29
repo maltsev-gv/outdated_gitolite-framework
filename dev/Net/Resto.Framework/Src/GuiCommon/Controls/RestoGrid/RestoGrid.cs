@@ -24,6 +24,19 @@ namespace Resto.Framework.UI.Common
 
     public delegate void ContexMenuShowedDelegate(object sender, EventArgs e, ToolStripItemCollection toolStrip);
 
+    #region ClipboardMode
+
+    /// <summary>
+    /// Режим Copy-Paste данных в гриде.
+    /// </summary>
+    public enum ClipboardMode
+    {
+        Row,
+        Cell
+    }
+
+    #endregion ClipboardMode
+
     public class RestoGrid : GridControl
     {
         #region Constants
@@ -75,6 +88,13 @@ namespace Resto.Framework.UI.Common
         private bool useMultyColumnSortHelper;
         private bool visibleOnly = true;
         private bool showClipboardMenu;
+        private ClipboardMode clipboardMode;
+        private bool cacheVisualStateDuringUpdate;
+
+        /// <summary>
+        /// Содержит визуальное состояние грид контрола.
+        /// </summary>
+        private Bitmap graphicalState;
 
         #endregion Data Members
 
@@ -102,6 +122,31 @@ namespace Resto.Framework.UI.Common
         #endregion Constructors
 
         #region Properties
+
+        /// <summary>
+        /// Сохранять визуальаное состояние контрола для отрисовки в OnPaint.
+        /// Требуется, если между view.BeginDataUpdate() и view.EndDataUpdate поверх грида
+        /// вызывается какой-нибудь контрол.
+        /// </summary>
+        [DefaultValue(false)]
+        [Description("Сохранять визуальаное состояние контрола для отрисовки в OnPaint."), Category("Resto properties")]
+        public bool CacheVisualStateDuringUpdate
+        {
+            get { return cacheVisualStateDuringUpdate; }
+            set { cacheVisualStateDuringUpdate = value; }
+        }
+
+
+        /// <summary>
+        /// Режим Copy-Paste для Грида.
+        /// </summary>
+        [DefaultValue(ClipboardMode.Row)]
+        [Description("Режим Copy-Paste для Грида."), Browsable(true), Category("Resto properties")]
+        public ClipboardMode ClipboardMode
+        {
+            get{ return clipboardMode; }
+            set { clipboardMode = value; }
+        }
 
         [DefaultValue(true)]
         [Category("Resto properties")]
@@ -240,6 +285,17 @@ namespace Resto.Framework.UI.Common
             get { return emptyGridLabelFont; }
             set { emptyGridLabelFont = value; }
         }
+
+        public override InfoCollection AvailableViews
+        {
+            get
+            {
+                InfoCollection views = base.AvailableViews;
+                views.Add(new RestoBandedGridViewRegistrator());
+                views.Add(new RestoGridInfoRegistrator());
+                return views;
+            }
+        }
         #endregion Properties
 
         #region Events
@@ -269,20 +325,18 @@ namespace Resto.Framework.UI.Common
         {
             base.CreateMainView();
             if (clipboard == null)
-                clipboard = new RestoGridClipboard((GridView)MainView);
-            else
-                clipboard.GridView = (GridView)MainView;
-            //clipboard.GridView = (GridView)this.MainView;
-        }
-
-        public override InfoCollection AvailableViews
-        {
-            get
             {
-                InfoCollection views = base.AvailableViews;
-                views.Add(new RestoBandedGridViewRegistrator());
-                views.Add(new RestoGridInfoRegistrator());
-                return views;
+                clipboard = new RestoGridClipboard((GridView)MainView);
+
+                if(clipboardMode == ClipboardMode.Cell)
+                {
+                    clipboard.CilpboardDataFormer = new RestoGridClipboardDataCellFormer();
+                    clipboard.ClipboardDataLoader = new RestoGridClipboardDataCellLoader();                                     
+                }
+            }
+            else
+            {
+                clipboard.GridView = (GridView) MainView;
             }
         }
 
@@ -290,24 +344,10 @@ namespace Resto.Framework.UI.Common
         {
             if (LayoutSaveHelperBuilder.Factory != null && layoutHelper == null)
             {
-                /*
-                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
-                    this,
-                    layoutCallBack,
-                    restoreLayout);
-                 */
-
                 if (useFieldChooser)
                 {
-                    chooser = new FieldChooser(
-                        this,
-                        unChangableColumns,
-                        visibleOnly,
-                        (BaseLayoutSaveHelper)null);
-
-                    chooser.SetLayoutSaveHelper(
-                        layoutHelper,
-                        chooser_DefaultLayoutClicked);
+                    chooser = new FieldChooser(this, unChangableColumns, visibleOnly, null);
+                    chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                 }
             }
         }
@@ -392,15 +432,8 @@ namespace Resto.Framework.UI.Common
                     
                     if (useFieldChooser)
                     {
-                        chooser = new FieldChooser(
-                            this,
-                            unChangableColumns,
-                            visibleOnly,
-                            (BaseLayoutSaveHelper)null);
-
-                        chooser.SetLayoutSaveHelper(
-                            layoutHelper,
-                            chooser_DefaultLayoutClicked);
+                        chooser = new FieldChooser(this, unChangableColumns, visibleOnly, null);
+                        chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                     }
                 }
             }
@@ -467,9 +500,60 @@ namespace Resto.Framework.UI.Common
             base.EndInit();
             UpdateSettingsNew();
         }
+
+        /// <summary>
+        /// Перегрузка OnPaint для отрисовки Грида.
+        /// </summary>
+        /// <param name="e"></param>
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            if (MainView != null && graphicalState != null)
+            {
+                e.Graphics.DrawImage(graphicalState, e.ClipRectangle, e.ClipRectangle, GraphicsUnit.Pixel);
+            }
+        }
+
+        protected override bool IsInputKey(Keys keyData)
+        {
+            try
+            {
+                return base.IsInputKey(keyData);
+            }
+            catch (NullReferenceException ex)
+            {
+                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
+                Debug.Write(ex);
+                return false;
+            }
+        }
+
         #endregion Methods
 
         #region Implementation
+
+        /// <summary>
+        /// Сохранение визуального состояния Грида.
+        /// </summary>
+        internal void SaveGraphicalState()
+        {
+            if (cacheVisualStateDuringUpdate)
+            {
+                graphicalState = new Bitmap(Width, Height);
+                DrawToBitmap(graphicalState, ClientRectangle);
+            }
+        }
+
+        /// <summary>
+        /// Очистка визуального состояния Грида.
+        /// </summary>
+        internal void ClearGraphicalState()
+        {
+            if (cacheVisualStateDuringUpdate)
+            {
+                graphicalState = null;
+            }
+        }
 
         private void InitializeComponent()
         {
@@ -499,20 +583,6 @@ namespace Resto.Framework.UI.Common
                     view.Appearance.Empty.BackColor = Color.White;
                     view.CustomDrawEmptyForeground -= drawEmptyGrid;
                 }
-            }
-        }
-
-        protected override bool IsInputKey(Keys keyData)
-        {
-            try
-            {
-                return base.IsInputKey(keyData);
-            }
-            catch (NullReferenceException ex)
-            {
-                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
-                Debug.Write(ex);
-                return false;
             }
         }
 
@@ -601,18 +671,13 @@ namespace Resto.Framework.UI.Common
                 view.OptionsMenu.EnableGroupPanelMenu = false;
 
                 view.DoubleClick += view_DoubleClick;
-                //view.MouseDown += view_MouseDown;
                 view.MouseUp += view_MouseDown;
                 view.RowCellStyle += view_RowCellStyle;
             }
 
             if (useFieldChooser)
             {
-                chooser = new FieldChooser(
-                    this,
-                    unChangableColumns,
-                    visibleOnly,
-                    (BaseLayoutSaveHelper)null);
+                chooser = new FieldChooser(this, unChangableColumns, visibleOnly, null);
             }
 
             if (useMultyColumnSortHelper)

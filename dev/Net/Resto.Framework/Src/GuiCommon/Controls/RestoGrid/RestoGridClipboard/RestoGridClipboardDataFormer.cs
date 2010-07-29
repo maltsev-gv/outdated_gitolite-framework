@@ -11,9 +11,54 @@ namespace Resto.Framework.UI.Common
 {
     public class RestoGridClipboardDataFormer : IRestoClipboardDataFormer
     {
-        protected GridView gridView = null;
+        protected GridView gridView;
 
-        protected virtual List<Dictionary<string, object>> GetRowData(int index, List<IRestoGridClipboardColumn> columns)
+        #region Constructor
+
+        public RestoGridClipboardDataFormer()
+        {
+        }
+
+        #endregion Constructor
+
+        #region IRestoClipboardDataFormer Members
+
+        public RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
+            GridView gridView)
+        {
+            this.gridView = gridView;
+            if (!(gridView.DataSource is IList))
+                throw new Exception("DataSource must implemetnt IList interface");
+            List<IRestoGridClipboardColumn> columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
+            RestoClipboardData result = new RestoClipboardData();
+            List<int> selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
+            IList gridDataSource = (IList) gridView.DataSource;
+            foreach (int ind in selectedRowIndexes)
+            {
+                int dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
+                if (dataSourceIndex > -1)
+                {
+                    result.ClipboardDataIndexes.Add(dataSourceIndex);
+                }
+            }
+
+            result.DataSource = new List<Dictionary<string, object>>();
+            foreach(int ind in selectedRowIndexes)
+            {
+                result.DataSource.AddRange(GetData(ind, columns));
+            }
+            if (operationType == RestoClipboardOperationType.Cut)
+            {
+                RemoveDataFromDataSource(selectedRowIndexes, clipboard);
+            }
+            return result;
+        }
+
+        #endregion
+
+        #region Methods
+
+        protected virtual List<Dictionary<string, object>> GetData(int index, List<IRestoGridClipboardColumn> columns)
         {
             List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
             object obj = gridView.GetRow(index);
@@ -50,75 +95,25 @@ namespace Resto.Framework.UI.Common
             return result;
         }
 
-        private object FillElementField(object source, string FieldName)
-        {
-            Type sourceType = source.GetType();
-            PropertyInfo[] sourceProperties = sourceType.GetProperties();
-            PropertyInfo property = sourceProperties.Where(
-                prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
-            if (property != null)
-                return property.GetValue(source, null);
-            return null;
-        }
-
-        //TODO - пока пустота определяется по полю Product.
-        private bool IsEmptyRow(object dataRow)
-        {
-            Type rowType = dataRow.GetType();
-            PropertyInfo[] props = rowType.GetProperties();
-            foreach(PropertyInfo prop in props)
-            {
-                if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase))
-                {
-                    return (prop.GetValue(dataRow, null) == null);
-                }
-            }
-            return false;
-        }
-
-        #region IRestoClipboardDataFormer Members
-
-        public RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType,
-            GridView gridView)
-        {
-            this.gridView = gridView;
-            if (!(gridView.DataSource is IList))
-                throw new Exception("DataSource must implemetnt IList interface");
-            List<IRestoGridClipboardColumn> columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
-            RestoClipboardData result = new RestoClipboardData();
-            List<int> selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
-            IList gridDataSource = (IList) gridView.DataSource;
-            foreach (int ind in selectedRowIndexes)
-            {
-                int dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
-                if (dataSourceIndex > -1)
-                {
-                    result.ClipboardDataIndexes.Add(dataSourceIndex);
-                }
-            }
-
-            result.DataSource = new List<Dictionary<string, object>>();
-            foreach(int ind in selectedRowIndexes)
-            {
-                result.DataSource.AddRange(GetRowData(ind, columns));
-            }
-            if (operationType == RestoClipboardOperationType.Cut)
-            {
-                RemoveRowsFromDataSource(selectedRowIndexes);
-            }
-            return result;
-        }
-
-        #endregion
-
-        private void RemoveRowsFromDataSource(List<int> selectedIndexes)
+        protected virtual void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard)
         {
             IList dataSource = (IList)gridView.DataSource;
             IList removedData =
-                selectedIndexes.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
+                selectedHandles.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
+
+            var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Cut);
+
             foreach (object removedObject in removedData)
             {
-                dataSource.Remove(removedObject);
+                data.Item = removedObject;
+                clipboard.BeforeCuttingObject(data);
+
+                if (!data.Cancel)
+                {
+                    dataSource.Remove(data.Item);
+                }
+
+                clipboard.AfterCuttingObject(data);
             }
             //Защита от косячного кода )
             //который позволяет удалять последнюю "пустую" строку
@@ -134,14 +129,38 @@ namespace Resto.Framework.UI.Common
                             null, Type.EmptyTypes, null);
                     if (constructor == null)
                         throw new RestoException("A class " + genericParametr.Name + " must have empty constructor");
-                    object data = constructor.Invoke(null);
-                    dataSource.Add(data);
+                    object obj = constructor.Invoke(null);
+                    dataSource.Add(obj);
                 }
             }
+        }        
+
+        protected static object FillElementField(object source, string FieldName)
+        {
+            Type sourceType = source.GetType();
+            PropertyInfo[] sourceProperties = sourceType.GetProperties();
+            PropertyInfo property = sourceProperties.Where(
+                prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
+            if (property != null)
+                return property.GetValue(source, null);
+            return null;
         }
 
-        public RestoGridClipboardDataFormer()
+        //TODO - пока пустота определяется по полю Product.
+        private static bool IsEmptyRow(object dataRow)
         {
+            Type rowType = dataRow.GetType();
+            PropertyInfo[] props = rowType.GetProperties();
+            foreach(PropertyInfo prop in props)
+            {
+                if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase))
+                {
+                    return (prop.GetValue(dataRow, null) == null);
+                }
+            }
+            return false;
         }
+
+        #endregion Methods
     }
 }

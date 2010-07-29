@@ -6,6 +6,6 @@ namespace Resto.Framework.UI.Common
 
     public interface IRestoClipboardDataLoader
     {
-        List<object> LoadData(RestoClipboardData data,GridView gridView);
+        List<int> LoadData(RestoClipboardData data, RestoGridClipboard clipboard, GridView gridView);
     }
 }

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using DevExpress.XtraGrid.Views.Grid;
-using System.Collections;
 
 namespace Resto.Framework.UI.Common
 {     
@@ -14,10 +13,7 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public class RestoGridClipboard
     {
-        private List<Dictionary<string, object>> dataSource = 
-            new List<Dictionary<string, object>>();
-
-        private GridView gridView = null;
+        private GridView gridView;
         private IRestoClipboard clipboardHandler;
         private IRestoClipboardDataFormer cilpboardDataFormer;
         private IRestoClipboardDataLoader clipboardDataLoader;
@@ -53,14 +49,17 @@ namespace Resto.Framework.UI.Common
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;
         public event RestoClipboardDataOperationDelegate AfterPasteFromClipBoard;
         public event RestoClipboardPasteRecordDelegate AfterPasteRecord;
-        public event Action<object> BeforePasteRecord;
+        public event Action<RestoClipboardOperationInfo> BeforePasteRecord;
+        public event Action<RestoClipboardOperationInfo> AfterCuttingRecord;
+        public event Action<RestoClipboardOperationInfo> BeforeCuttingRecord;
 
         public RestoGridClipboard(GridView gridView)
         {
             this.gridView = gridView;
-            this.ClipboardHandler = new RestoGridClipboardHandler();
-            this.CilpboardDataFormer = new RestoGridClipboardDataFormer();
-            this.ClipboardDataLoader = new RestoGridClipboardDataLoader();
+            ClipboardHandler = new RestoGridClipboardHandler();
+
+            CilpboardDataFormer = new RestoGridClipboardDataFormer();
+            ClipboardDataLoader = new RestoGridClipboardDataLoader();
         }
 
         public void CopyToClipboard()
@@ -92,7 +91,7 @@ namespace Resto.Framework.UI.Common
             try
             {
                 gridView.BeginDataUpdate();
-                data = CilpboardDataFormer.FormClipboardData(operationType, gridView);
+                data = CilpboardDataFormer.FormClipboardData(operationType, this, gridView);
                 ClipboardHandler.CopyToClipboard(data);
             }
             finally
@@ -125,15 +124,13 @@ namespace Resto.Framework.UI.Common
                 }
             }
             List<int> pastedIndexes;
-            List<object> pasteData;
             try
             {
                 gridView.BeginDataUpdate();
                 RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
                 if (data == null)
                     return;
-                pasteData = ClipboardDataLoader.LoadData(data, gridView);
-                pastedIndexes = PasteData(pasteData);
+                pastedIndexes = ClipboardDataLoader.LoadData(data, this, gridView);                
             }
             finally
             {
@@ -147,32 +144,48 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private List<int> PasteData(List<object> pastedRecords)
+        /// <summary>
+        /// Вызывает событие, которое генерируется перед вставкой объекта в Грид.
+        /// </summary>        
+        internal void BeforePasteObject(RestoClipboardOperationInfo data)
         {
-            List<int> result = new List<int>();
-            int fRowIndex = gridView.FocusedRowHandle;
-            if (fRowIndex < 0)
-                fRowIndex = 0;
-            IList dataSource = gridView.DataSource as IList;
-            foreach (object data in pastedRecords)
+            if (BeforePasteRecord != null)
             {
-                if (BeforePasteRecord != null)
-                {
-                    BeforePasteRecord(data);
-                }
-                dataSource.Insert(fRowIndex, data);
-                fRowIndex++;
-                int ind = dataSource.IndexOf(data);
-                if (ind > -1)
-                {
-                    result.Add(ind);
-                }
-                if (AfterPasteRecord != null)
-                {
-                    AfterPasteRecord(data);
-                }
+                BeforePasteRecord(data);
             }
-            return result;
+        }
+
+        /// <summary>
+        /// Вызывает событие, которое генерируется после вставки объекта в Грид.
+        /// </summary>        
+        internal void AfterPasteObject(object data)
+        {
+            if (AfterPasteRecord != null)
+            {
+                AfterPasteRecord(data);
+            }            
+        }
+
+        /// <summary>
+        /// Вызывает событие, которое генерируется перед вырезанием объекта из Грида.
+        /// </summary>        
+        internal void BeforeCuttingObject(RestoClipboardOperationInfo data)
+        {
+            if (BeforeCuttingRecord != null)
+            {
+                BeforeCuttingRecord(data);
+            }
+        }
+
+        /// <summary>
+        /// Вызывает событие, которое генерируется после вырезанием объекта из Грида.
+        /// </summary>        
+        internal void AfterCuttingObject(RestoClipboardOperationInfo data)
+        {
+            if (AfterCuttingRecord != null)
+            {
+                AfterCuttingRecord(data);
+            }
         }
     }
 }

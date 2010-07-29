@@ -10,12 +10,18 @@ namespace Resto.Framework.UI.Common
     [DesignTimeVisible(false), ToolboxItem(false)]
     public class RestoGridView : GridView
     {
+        #region Data members
+
         public static string GROUP_PANEL_TEXT_DEFAULT = "Перетащите сюда заголовки столбцов, по которым необходимо сгруппировать данные";
 
-        private readonly GridStateSaver stateSaver = new GridStateSaver();
-        private bool allowCopy = false;
-        private bool allowPaste = false;
-        private bool allowCut = false;
+        private readonly GridViewStateSaver stateSaver = new GridViewStateSaver();
+        private bool allowCopy;
+        private bool allowPaste;
+        private bool allowCut;
+
+        #endregion Data members
+
+        #region Properties
 
         [Browsable(true)]
         public bool AllowCut
@@ -49,6 +55,10 @@ namespace Resto.Framework.UI.Common
             set { allowPaste = value; }
         }
 
+        #endregion Properties
+
+        #region Constructor
+
         public RestoGridView()
         {
             EndSorting += RestoGridView_EndSorting;
@@ -56,47 +66,13 @@ namespace Resto.Framework.UI.Common
             StartGrouping += RestoGridView_StartGrouping;
         }
 
-        /// <summary>
-        /// Добавляет сортировку по идентификацонным колонкам
-        /// </summary>
-        private void AdditionalSort()
-        {
-            if (IdColumns == null)
-                return;
+        #endregion Constructor
 
-            if (IdColumns.Length > 0)
-            {
-                foreach (GridColumnSortInfo idColumn in IdColumns)
-                {
-                    if (!SortedColumns.Contains(idColumn.Column))
-                    {
-                        SortInfo.Add(idColumn.Column, idColumn.SortOrder != ColumnSortOrder.None ?
-                            idColumn.SortOrder : ColumnSortOrder.Ascending);
-                    }
-                }
-            }
-        }
+        #region Methods
 
         protected override GridColumnCollection CreateColumnCollection()
         {
             return new RestoGridColumnCollection(this);
-        }
-
-        public void SetIdColumns(List<GridColumnSortInfo> list)
-        {
-            IdColumns = list.ToArray();
-            AdditionalSort();
-        }
-
-        public void SetCurrencyName(string findPattern, string currencyName)
-        {
-            foreach (GridColumn column in Columns)
-            {
-                if (!String.IsNullOrEmpty(column.Caption) && column.Caption.Contains(findPattern))
-                {
-                    column.Caption = String.Format(column.Caption, currencyName);
-                }
-            }
         }
 
         void RestoGridView_StartGrouping(object sender, EventArgs e)
@@ -118,10 +94,40 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Перегрузка BeginUpdate для сохранения визуального состояния Грида.
+        /// </summary>
+        public override void BeginUpdate()
+        {
+            var grid = (RestoGrid)GridControl;
+            if (grid != null)
+            {
+                grid.SaveGraphicalState();
+            }
+
+            base.BeginUpdate();
+        }
+
+        /// <summary>
+        /// Перегрузка EndUpdateCore для сброса визуального состояния Грида.
+        /// </summary>
+        /// <param name="synchronized"></param>
+        protected override void EndUpdateCore(bool synchronized)
+        {
+            base.EndUpdateCore(synchronized);
+
+            var grid = (RestoGrid)GridControl;
+            if (grid != null)
+            {
+                grid.ClearGraphicalState();
+            }
+        }
+
         public override void BeginDataUpdate()
         {
             base.BeginDataUpdate();
-            var grid = GridControl as RestoGrid;
+
+            var grid = (RestoGrid)GridControl;
             if (grid != null)
             {
                 stateSaver.SaveState(this);
@@ -156,5 +162,49 @@ namespace Resto.Framework.UI.Common
         {
             base.SetGridControl(grid);
         }
+
+        #endregion Methods
+
+        #region Implementation
+
+        public void SetIdColumns(List<GridColumnSortInfo> list)
+        {
+            IdColumns = list.ToArray();
+            AdditionalSort();
+        }
+
+        public void SetCurrencyName(string findPattern, string currencyName)
+        {
+            foreach (GridColumn column in Columns)
+            {
+                if (!String.IsNullOrEmpty(column.Caption) && column.Caption.Contains(findPattern))
+                {
+                    column.Caption = String.Format(column.Caption, currencyName);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Добавляет сортировку по идентификацонным колонкам
+        /// </summary>
+        private void AdditionalSort()
+        {
+            if (IdColumns == null)
+                return;
+
+            if (IdColumns.Length > 0)
+            {
+                foreach (GridColumnSortInfo idColumn in IdColumns)
+                {
+                    if (!SortedColumns.Contains(idColumn.Column))
+                    {
+                        SortInfo.Add(idColumn.Column, idColumn.SortOrder != ColumnSortOrder.None ?
+                            idColumn.SortOrder : ColumnSortOrder.Ascending);
+                    }
+                }
+            }
+        }
+
+        #endregion Implementation
     }
 }
