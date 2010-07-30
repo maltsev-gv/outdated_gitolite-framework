@@ -95,32 +95,64 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Перегрузка BeginUpdate для сохранения визуального состояния Грида.
+        /// Сохраняет визуальное состояние Грида.
         /// </summary>
-        public override void BeginUpdate()
+        private void SaveGraphicalState()
         {
             var grid = (RestoGrid)GridControl;
             if (grid != null)
             {
                 grid.SaveGraphicalState();
-            }
-
-            base.BeginUpdate();
+            }            
         }
-
+        
         /// <summary>
-        /// Перегрузка EndUpdateCore для сброса визуального состояния Грида.
+        /// Очищает переменную в которой было сохранено визуальное состояние Грида.
         /// </summary>
-        /// <param name="synchronized"></param>
-        protected override void EndUpdateCore(bool synchronized)
+        private void ClearGraphicalState()
         {
-            base.EndUpdateCore(synchronized);
-
             var grid = (RestoGrid)GridControl;
             if (grid != null)
             {
                 grid.ClearGraphicalState();
-            }
+            } 
+        }
+
+        /// <summary>
+        /// Сохраняет визуальное состояния Грида и вызывает базовый метод BeginUpdate.
+        /// </summary>
+        public void BeginUpdateWithCaching()
+        {
+            SaveGraphicalState();
+            base.BeginUpdate();
+        }
+
+        /// <summary>
+        /// Вызывает базовый метод EndUpdate и сбрасывает визуальное состояния Грида.
+        /// </summary>
+        public void EndUpdateWithCaching()
+        {
+            base.EndUpdate();
+            ClearGraphicalState();
+           
+        }
+
+        /// <summary>
+        /// Сохраняет визуальное состояния Грида и вызывает базовый метод BeginDataUpdate.
+        /// </summary>
+        public void BeginDataUpdateWithCaching()
+        {
+            SaveGraphicalState();
+            base.BeginDataUpdate();
+        }
+
+        /// <summary>
+        /// Вызывает базовый метод EndDataUpdate и сбрасывает визуальное состояния Грида.
+        /// </summary>
+        public void EndDataUpdateWithCaching()
+        {
+            base.EndDataUpdate();
+            ClearGraphicalState();
         }
 
         public override void BeginDataUpdate()

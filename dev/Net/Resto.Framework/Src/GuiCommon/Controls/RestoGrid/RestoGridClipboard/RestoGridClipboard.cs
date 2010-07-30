@@ -88,15 +88,30 @@ namespace Resto.Framework.UI.Common
             }
 
             RestoClipboardData data;
+            RestoGrid grid = (RestoGrid)gridView.GridControl;
             try
-            {
-                gridView.BeginDataUpdate();
+            {                
+                if (grid.CacheVisualStateDuringUpdate)
+                {
+                    ((RestoGridView)gridView).BeginDataUpdateWithCaching();
+                }
+                else
+                {
+                    gridView.BeginDataUpdate();  
+                }                
                 data = CilpboardDataFormer.FormClipboardData(operationType, this, gridView);
                 ClipboardHandler.CopyToClipboard(data);
             }
             finally
             {
-                gridView.EndDataUpdate();
+                if (grid.CacheVisualStateDuringUpdate)
+                {
+                    ((RestoGridView)gridView).EndDataUpdateWithCaching();
+                }
+                else
+                {
+                    gridView.EndDataUpdate();
+                }                                
             }
 
             if (AfterCopyToClipBoard != null)
@@ -124,9 +139,18 @@ namespace Resto.Framework.UI.Common
                 }
             }
             List<int> pastedIndexes;
+            RestoGrid grid = (RestoGrid)gridView.GridControl;
             try
             {
-                gridView.BeginDataUpdate();
+                if (grid.CacheVisualStateDuringUpdate)
+                {
+                    ((RestoGridView)gridView).BeginDataUpdateWithCaching();
+                }
+                else
+                {
+                    gridView.BeginDataUpdate();
+                } 
+
                 RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
                 if (data == null)
                     return;
@@ -134,7 +158,14 @@ namespace Resto.Framework.UI.Common
             }
             finally
             {
-                gridView.EndDataUpdate();
+                if (grid.CacheVisualStateDuringUpdate)
+                {
+                    ((RestoGridView)gridView).EndDataUpdateWithCaching();
+                }
+                else
+                {
+                    gridView.EndDataUpdate();
+                }                                
             }
             if (AfterPasteFromClipBoard != null)
             {
