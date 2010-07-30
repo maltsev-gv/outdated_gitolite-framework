@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Resto.Framework.Common;
 using NUnit.Framework;
@@ -11,21 +10,6 @@ namespace Resto.UnitTests.Framework.Common
     public class EnumerableExtensionsTest
     {
         // ReSharper disable AssignNullToNotNullAttribute
-        [Test]
-        public void EnumerableExtensions_SequenceAdd()
-        {
-            CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAdd(1).ToArray());
-            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, new[] { 1, 2 }.SequenceAdd(3).ToArray());
-        }
-
-        [Test]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void EnumerableExtensions_SequenceAdd_NullSequenceException()
-        {
-            int[] arr = null;
-            arr.SequenceAdd(1).ToArray();
-        }
-
         [Test]
         public void EnumerableExtensions_ContinueWith()
         {
@@ -62,21 +46,6 @@ namespace Resto.UnitTests.Framework.Common
         {
             int[] arr = null;
             Enumerable.Empty<int>().ContinueWith(arr).ToArray();
-        }
-
-        [Test]
-        public void EnumerableExtensions_SequenceAddFirst()
-        {
-            CollectionAssert.AreEqual(new[] { 1 }, new int[0].SequenceAddFirst(1).ToArray());
-            CollectionAssert.AreEqual(new[] { 0, 1, 2 }, new[] { 1, 2 }.SequenceAddFirst(0).ToArray());
-        }
-
-        [Test]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void EnumerableExtensions_SequenceAddFirst_NullSequenceException()
-        {
-            int[] arr = null;
-            arr.SequenceAddFirst(1).ToArray();
         }
 
         [Test]
@@ -163,16 +132,6 @@ namespace Resto.UnitTests.Framework.Common
 
             const string nullString = null;
             CollectionAssert.AreEqual(new[] { nullString }, nullString.AsSequence().ToArray());
-        }
-
-        [Test]
-        public void EnumerableExtensions_Merge()
-        {
-            var list1 = new List<int> { 1, 2, 3, 4 };
-            var list2 = new List<string> { "один", "два", "три" };
-
-            var result = list1.Merge(list2, (i, s) => i + " Ч " + s).ToArray();
-            CollectionAssert.AreEqual(new[] { "1 Ч один", "2 Ч два", "3 Ч три" }, result);
         }
 
         [Test]
@@ -322,30 +281,6 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [Test]
-        public void EnumerableExtensions_SequenceForEach()
-        {
-            var arr = new[] { 4, 5, 6 };
-            var lst = new List<int>();
-            var seq = arr.SequenceForEach(lst.Add);
-            EnumerableAssert.AreEqual(new int[0], lst);
-            EnumerableAssert.AreEqual(arr, seq);
-            EnumerableAssert.AreEqual(arr, lst);
-            EnumerableAssert.AreEqual(arr, arr.SequenceForEach(i => lst.AddRange(new[] { 0, i })));
-            EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
-        }
-
-        [Test]
-        public void EnumerableExtensions_ForEach()
-        {
-            var arr = new[] { 4, 5, 6 };
-            var lst = new List<int>();
-            arr.ForEach(lst.Add);
-            EnumerableAssert.AreEqual(arr, lst);
-            arr.ForEach(i => lst.AddRange(new[] { 0, i }));
-            EnumerableAssert.AreEqual(new[] { 4, 5, 6, 0, 4, 0, 5, 0, 6 }, lst);
-        }
-
-        [Test]
         public void EnumerableExtensions_SelectManyWithSeparator_SingleItem_SingleSeparator()
         {
             var arr = new[] { 2 };
@@ -405,7 +340,7 @@ namespace Resto.UnitTests.Framework.Common
             EnumerableAssert.AreEqual(new[] { 3, 4, 5, 6 }, arr.SelectManyWithSeparator(i => new[] { i + 1, i + 2 }, sep));
         }
 
-        private class IntAbs
+        private sealed class IntAbs
         {
             private readonly int a;
             public IntAbs(int a) { this.a = a; }
