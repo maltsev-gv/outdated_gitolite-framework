@@ -1,39 +1,34 @@
-﻿namespace Resto.Framework.Common.BarCode
+﻿using System;
+using System.Text.RegularExpressions;
+using JetBrains.Annotations;
+
+namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
     /// Штрихкод EAN-13
     /// </summary>
-    public class EAN13BarCode : EANBarCode
+    public class Ean13BarCode : BarCode
     {
-        #region Constructor
+        public readonly string DataWithoutControlSum;
+        public readonly bool IsInternal;
 
-        /// <summary>
-        /// Конструктор
-        /// </summary>
-        internal EAN13BarCode()
+        internal Ean13BarCode(string data)
+            : base(data)
         {
-        }
-
-        #endregion
-
-        #region Override
-
-        /// <summary>
-        /// Строковая метка для типа штрихкода
-        /// </summary>
-        public override string Type
-        {
-            get { return "EAN-13"; }
+            DataWithoutControlSum = Data.Substring(0, Data.Length - 1);
+            IsInternal = DataWithoutControlSum[0] == BarCodeInfo.InnerEAN13Prefix;
         }
 
         /// <summary>
-        /// Длина штрихкода
+        /// Проверяем данные штрихкода
         /// </summary>
-        protected override int DataLength
+        internal static bool Validate([NotNull] string data)
         {
-            get { return BarCodeInfo.EAN13Length; }
+            if (data == null)
+                throw new ArgumentNullException("data");
+            
+            const string regex = @"^\d{13}$";
+            return Regex.IsMatch(data, regex);
         }
-
-        #endregion
     }
 }

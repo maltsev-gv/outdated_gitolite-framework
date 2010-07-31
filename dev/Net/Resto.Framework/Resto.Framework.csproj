@@ -1,4 +1,4 @@
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -231,19 +231,10 @@
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
-    <Compile Include="Src\Common\BarCode\BarCode.cs" />
-    <Compile Include="Src\Common\BarCode\BarCodeHelper.cs" />
     <Compile Include="Src\Common\BarCode\BarCodeInfo.cs" />
     <Compile Include="Src\Common\BarCode\RestoBarCodeType.cs" />
     <Compile Include="Src\Common\BarCode\EAN13BarCode.cs" />
-    <Compile Include="Src\Common\BarCode\EANBarCode.cs" />
-    <Compile Include="Src\Common\BarCode\LinearBarCode.cs" />
-    <Compile Include="Src\Common\BarCode\RestoBarCodeGenerator.cs" />
-    <Compile Include="Src\Common\BarCode\RFIDBarCode.cs" />
-    <Compile Include="Src\Common\BarCode\TwoDimensionalBarCode.cs" />
-    <Compile Include="Src\Common\BarCode\UPCABarCode.cs" />
-    <Compile Include="Src\Common\BarCode\UPCBarCode.cs" />
-    <Compile Include="Src\Common\BarCode\UPCEANBaseBarCode.cs" />
+    <Compile Include="Src\Common\BarCode\BarCode.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
@@ -814,8 +805,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
-    <Compile Include="Src\Common\BarCode\Code11Barcode.cs" />
-    <Compile Include="Src\Common\BarCode\EAN8BarCode.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />

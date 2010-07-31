@@ -1,7 +1,7 @@
-﻿using NUnit.Framework;
+﻿using System;
+using NUnit.Framework;
 using Resto.Framework.Common.BarCode;
 using Resto.Framework.Testing;
-using BarCodeBase = Resto.Framework.Common.BarCode.BarCode;
 
 namespace Resto.UnitTests.Framework.Common.BarCode
 {
@@ -9,31 +9,24 @@ namespace Resto.UnitTests.Framework.Common.BarCode
     public class BarCodeTest : TestFixtureBase
     {
         [Test]
-        public void TestBarCodeFactory()
+        public void TestBarCodeFactory_Ean13()
         {
-            // Создаем код UPC-A
-            BarCodeBase barCode_UPC_A = BarCodeFactory.CreateLinearBarCode("123456789012");
-            Assert.IsTrue(barCode_UPC_A as UPCABarCode != null);
+            Resto.Framework.Common.BarCode.BarCode barCodeEan13 = BarCodeFactory.CreateLinearBarCode("1234567890123");
+            Assert.IsTrue(barCodeEan13 as Ean13BarCode != null);
+        }
 
-            // Создаем код EAN-12
-            BarCodeBase barCode_EAN_13 = BarCodeFactory.CreateLinearBarCode("1234567890123");
-            Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void TestBarCodeFactory_NullData()
+        {
+            BarCodeFactory.CreateLinearBarCode(null);
+        }
 
-            // Создаем код Code11
-            BarCodeBase barCode_Code11 = BarCodeFactory.CreateLinearBarCode("12345678901");
-            Assert.IsTrue(barCode_Code11 as Code11BarCode != null);
-
-            // Создаем заведомо неверный код длиной 14
-            BarCodeBase barCode_Bad14 = BarCodeFactory.CreateLinearBarCode("12345678901234");
-            Assert.IsNull(barCode_Bad14);
-
-            // Создаем заведомо неверный код UPC-A (содержит не только цифры)
-            BarCodeBase barCode_Bad_UPC_A = BarCodeFactory.CreateLinearBarCode("123456 8901A");
-            Assert.IsNull(barCode_Bad_UPC_A);
-
-            // Создаем заведомо неверный код EAN-13 (содержит не только цифры)
-            BarCodeBase barCode_Bad_EAN_13 = BarCodeFactory.CreateLinearBarCode("12-45678r0123");
-            Assert.IsNull(barCode_Bad_EAN_13);
+        [Test]
+        [ExpectedException(typeof(ArgumentException))]
+        public void TestBarCodeFactory_EmptyData()
+        {
+            BarCodeFactory.CreateLinearBarCode("");
         }
 
         [Test]
@@ -45,16 +38,15 @@ namespace Resto.UnitTests.Framework.Common.BarCode
             const string data2 = "777";
 
             // генерим код EAN-13
-            BarCodeBase barCode_EAN_13 =
-                BarCodeFactory.CreateLinearBarCode(RestoBarCodeGenerator.Generate(country, type, data1));
-            Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
-            Assert.AreEqual(barCode_EAN_13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
+            var barCodeEan13 = BarCodeFactory.GenerateOrderBarcode(data1);
+            Assert.IsTrue(barCodeEan13 != null);
+            Assert.AreEqual(barCodeEan13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
                             country + (short)type + data1);
 
             // генерим код EAN-13
-            barCode_EAN_13 = BarCodeFactory.CreateLinearBarCode(RestoBarCodeGenerator.GenerateRestoCode(type, data2));
-            Assert.IsTrue(barCode_EAN_13 as EAN13BarCode != null);
-            Assert.AreEqual(barCode_EAN_13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
+            barCodeEan13 = BarCodeFactory.GenerateOrderBarcode(data2);
+            Assert.IsTrue(barCodeEan13 != null);
+            Assert.AreEqual(barCodeEan13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
                             country + (short)type + "0000000" + data2);
         }
     }

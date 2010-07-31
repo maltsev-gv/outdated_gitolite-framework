@@ -1,59 +1,28 @@
-﻿namespace Resto.Framework.Common.BarCode
+﻿using System;
+using System.Text.RegularExpressions;
+
+namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Штрихкод
+    /// Линейный штрихкод
     /// </summary>
-    public abstract class BarCode
+    public class BarCode
     {
-        #region Members
+        public readonly string Data;
 
-        /// <summary>
-        /// Является ли штрихкод валидным
-        /// </summary>
-        protected bool isValid = false;
-
-        #endregion
-
-        #region Constructor
-
-        protected BarCode()
+        public BarCode(string data)
         {
+            if (data == null)
+                throw new ArgumentNullException("data");
+            if (string.IsNullOrEmpty(data))
+                throw new ArgumentException("data");
+            
+            Data = data;
         }
 
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        /// Является ли штрихкод валидным
-        /// </summary>
-        public bool IsValid
+        public override string ToString()
         {
-            get { return isValid; }
+            return Data;
         }
-
-        /// <summary>
-        /// Строковая метка для типа штрихкода
-        /// </summary>
-        public abstract string Type { get; }
-
-        /// <summary>
-        /// Описание штрихкода
-        /// </summary>
-        public abstract string Description { get; }
-
-        #endregion
-
-        #region Utils
-
-        /// <summary>
-        /// Является ли штрихкод внутренним кодом iiko
-        /// </summary>
-        public bool IsInternalIIKOBarCode
-        {
-            get { return BarCodeHelper.IsInternalIIKOBarCode(this); }
-        }
-
-        #endregion
     }
 }
