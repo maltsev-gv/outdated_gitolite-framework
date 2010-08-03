@@ -11,12 +11,22 @@ namespace Resto.Framework.Common.Search
     /// <typeparam name="TObj">Класс объектов, по которым производится поиск.</typeparam>
     public class Searcher<TObj>
     {
+        /// <summary>
+        /// Максимальное количество результатов в последовательности. По умолчанию количество не ограничено (равно <see cref="int.MaxValue"/>).
+        /// </summary>
+        public int MaxMatches { get; set; }
+
         private List<SearcherNeedle<TObj>> Needles = new List<SearcherNeedle<TObj>>();
 
+        public Searcher()
+        {
+            MaxMatches = int.MaxValue;
+        }
+
         /// <summary>
-        /// Подготовить поисковую строку для поиска. Последующие вызовы <see cref="Check(TObj,Resto.Framework.Common.Search.SearcherAlgorithm{TObj})"/>
-        /// и <see cref="Filter(IEnumerable{TObj},SearcherAlgorithm{TObj})"/>
-        /// не потребуют анализа поисковой строки. Используйте, если методы будут вызываться несколько раз.
+        /// Подготовить поисковую строку для поиска.
+        /// Последующие вызовы методов поиска, не принимающих аргумент <paramref name="searchString"/>, не потребуют анализа поисковой строки.
+        /// Используйте, если методы будут вызываться несколько раз.
         /// </summary>
         /// <param name="alg">Алгоритм, по котрому проверяется соответствие.</param>
         /// <param name="searchString">Поисковая строка.</param>
@@ -26,10 +36,8 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// Проверить соответствие объекта <paramref name="obj"/> поисковой строке <paramref name="searchString"/>
-        /// по алгоритму <paramref name="alg"/>. Последующие вызовы <see cref="Check(TObj,Resto.Framework.Common.Search.SearcherAlgorithm{TObj})"/>
-        /// и <see cref="Filter(IEnumerable{TObj},SearcherAlgorithm{TObj})"/>
-        /// (без передачи новой поисковой строки) будут производить поиск по последней переданной строке.
+        /// Проверить соответствие объекта <paramref name="obj"/> поисковой строке <paramref name="searchString"/> по алгоритму <paramref name="alg"/>.
+        /// Последующие вызовы методов поиска, не принимающих аргумент <paramref name="searchString"/>, будут производить поиск по последней переданной строке.
         /// </summary>
         /// <param name="obj">Проверяемый объект.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
@@ -42,11 +50,8 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// Проверить соответствие объекта <paramref name="obj"/> по алгоритму <paramref name="alg"/>
-        /// поисковой строке, которая была передана в один из методов:
-        /// <list type="bullet"><item><description><see cref="Prepare"/></description></item></list>
-        /// <list type="bullet"><item><description><see cref="Check(TObj,SearcherAlgorithm{TObj},string)"/></description></item></list>
-        /// <list type="bullet"><item><description><see cref="Filter(IEnumerable{TObj},SearcherAlgorithm{TObj},string)"/></description></item></list>
+        /// Проверить соответствие объекта <paramref name="obj"/> по алгоритму <paramref name="alg"/> поисковой строке,
+        /// которая была передана в один из методов, принимающих аргумент <c>searchString</c>.
         /// </summary>
         /// <param name="obj">Проверяемый объект.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
@@ -56,12 +61,29 @@ namespace Resto.Framework.Common.Search
             return Needles.Any() ? Needles.All(needle => alg.Check(obj, needle)) : false;
         }
 
+        /// <summary>
+        /// Проверить соответствие объекта <paramref name="obj"/> поисковой строке <paramref name="searchString"/> по алгоритму <paramref name="alg"/>
+        /// и вернуть результат со списком найденных значений.
+        /// Последующие вызовы методов поиска, не принимающих аргумент <paramref name="searchString"/>, будут производить поиск по последней переданной строке.
+        /// </summary>
+        /// <param name="obj">Проверяемый объект.</param>
+        /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
+        /// <param name="searchString">Поисковая строка.</param>
+        /// <returns>Результат <see cref="SearcherMatch{TObj}"/> со списком найденных значений.</returns>
         public SearcherMatch<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg, string searchString)
         {
             Prepare(alg, searchString);
             return CheckMatch(obj, alg);
         }
 
+        /// <summary>
+        /// Проверить соответствие объекта <paramref name="obj"/> по алгоритму <paramref name="alg"/> поисковой строке,
+        /// которая была передана в один из методов, принимающих аргумент <c>searchString</c>,
+        /// и вернуть результат со списком найденных значений.
+        /// </summary>
+        /// <param name="obj">Проверяемый объект.</param>
+        /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
+        /// <returns>Объект <see cref="SearcherMatch{TObj}"/> со списком найденных значений.</returns>
         public SearcherMatch<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
         {
             var match = new SearcherMatch<TObj>(obj);
@@ -72,10 +94,8 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// Выбрать в последовательности <paramref name="source"/> объекты, соответствующие поисковой строке <paramref name="searchString"/>
-        /// по алгоритму <paramref name="alg"/>. Последующие вызовы <see cref="Check(TObj,SearcherAlgorithm{TObj})"/>
-        /// и <see cref="Filter(IEnumerable{TObj},SearcherAlgorithm{TObj})"/>
-        /// (без передачи новой поисковой строки) будут производить поиск по последней переданной строке.
+        /// Выбрать в последовательности <paramref name="source"/> объекты, соответствующие поисковой строке <paramref name="searchString"/> по алгоритму <paramref name="alg"/>.
+        /// Последующие вызовы методов поиска, не принимающих аргумент <paramref name="searchString"/>, будут производить поиск по последней переданной строке.
         /// </summary>
         /// <param name="source">Последовательность, в которой производится поиск.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
@@ -88,29 +108,43 @@ namespace Resto.Framework.Common.Search
         }
 
         /// <summary>
-        /// Выбрать в последовательности <paramref name="source"/> объекты по алгоритму <paramref name="alg"/>, соответствующие
-        /// поисковой строке, которая была передана в один из методов:
-        /// <list type="bullet"><item><description><see cref="Prepare"/></description></item></list>
-        /// <list type="bullet"><item><description><see cref="Check(TObj,SearcherAlgorithm{TObj},string)"/></description></item></list>
-        /// <list type="bullet"><item><description><see cref="Filter(IEnumerable{TObj},SearcherAlgorithm{TObj},string)"/></description></item></list>
+        /// Выбрать в последовательности <paramref name="source"/> объекты по алгоритму <paramref name="alg"/>, соответствующие поисковой строке,
+        /// которая была передана в один из методов, принимающих аргумент <c>searchString</c>.
         /// </summary>
         /// <param name="source">Последовательность, в которой производится поиск.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
         /// <returns>Отфильтрованная последовательность.</returns>
         public IEnumerable<TObj> Filter(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return Needles.Any() ? source.Where(obj => Needles.All(needle => alg.Check(obj, needle))) : Enumerable.Empty<TObj>();
+            return Needles.Any() ? source.Where(obj => Needles.All(needle => alg.Check(obj, needle))).Take(MaxMatches) : Enumerable.Empty<TObj>();
         }
 
+        /// <summary>
+        /// Выбрать в последовательности <paramref name="source"/> объекты, соответствующие поисковой строке <paramref name="searchString"/> по алгоритму <paramref name="alg"/>,
+        /// и вернуть список результатов со списками найденных значений.
+        /// Последующие вызовы методов поиска, не принимающих аргумент <paramref name="searchString"/>, будут производить поиск по последней переданной строке.
+        /// </summary>
+        /// <param name="source">Последовательность, в которой производится поиск.</param>
+        /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
+        /// <param name="searchString">Поисковая строка.</param>
+        /// <returns>Список результатов <see cref="SearcherMatch{TObj}"/> со списками найденных значений.</returns>
         public IEnumerable<SearcherMatch<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg, string searchString)
         {
             Prepare(alg, searchString);
             return FilterMatch(source, alg);
         }
 
+        /// <summary>
+        /// Выбрать в последовательности <paramref name="source"/> объекты по алгоритму <paramref name="alg"/>, соответствующие поисковой строке,
+        /// которая была передана в один из методов, принимающих аргумент <c>searchString</c>,
+        /// и вернуть список результатов со списками найденных значений.
+        /// </summary>
+        /// <param name="source">Последовательность, в которой производится поиск.</param>
+        /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
+        /// <returns>Список результатов <see cref="SearcherMatch{TObj}"/> со списками найденных значений.</returns>
         public IEnumerable<SearcherMatch<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched);
+            return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched).Take(MaxMatches);
         }
 
         private static List<SearcherNeedle<TObj>> SplitSearchStringToNeedles(string searchString, SearcherAlgorithm<TObj> alg)

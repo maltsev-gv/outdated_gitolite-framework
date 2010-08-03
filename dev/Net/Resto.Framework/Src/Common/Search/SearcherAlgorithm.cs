@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -20,6 +21,7 @@ namespace Resto.Framework.Common.Search
     public partial class SearcherAlgorithm<TObj>
     {
         private static ILog Log { get { return LogFactory.Instance.GetLogger(typeof(SearcherAlgorithm<TObj>)); } }
+        private static readonly CompareInfo Comparer = CultureInfo.CurrentCulture.CompareInfo;
 
         private readonly List<SearcherPropertyInfo> properties = new List<SearcherPropertyInfo>();
         private Func<TObj, SearcherNeedle<TObj>, bool> algorithmCheck;
@@ -172,10 +174,12 @@ namespace Resto.Framework.Common.Search
         #region Search methods
         private static bool SearchStringStartsWith(string haystack, SearcherNeedle<TObj> needle)
         {
+            // <ap> WTF? Getting Thread.CurrentThread.CultureInfo takes 35% of time required for IndexOf
             return
                 needle.String.Length > 0 &&
                 haystack != null &&
-                haystack.StartsWith(needle.String, StringComparison.CurrentCultureIgnoreCase);
+                //haystack.StartsWith(needle.String, StringComparison.CurrentCultureIgnoreCase);
+                Comparer.IsPrefix(haystack, needle.String, CompareOptions.IgnoreCase);
         }
 
         private static bool SearchStringInclude(string haystack, SearcherNeedle<TObj> needle)
@@ -183,7 +187,8 @@ namespace Resto.Framework.Common.Search
             return
                 needle.String.Length > 0 &&
                 haystack != null &&
-                haystack.IndexOf(needle.String, StringComparison.CurrentCultureIgnoreCase) != -1;
+                //haystack.IndexOf(needle.String, StringComparison.CurrentCultureIgnoreCase) != -1;
+                Comparer.IndexOf(haystack, needle.String, CompareOptions.IgnoreCase) != -1;
         }
 
         // TODO <ap> parse haystack only once depending on needle (create preparsed new{propparsed=prop} object and pass its props?)
@@ -192,7 +197,8 @@ namespace Resto.Framework.Common.Search
             return
                 needle.StringOnlyDigits.Length > 0 &&
                 haystack != null &&
-                SearcherUtils.LeaveOnlyDigits(haystack).IndexOf(needle.StringOnlyDigits, StringComparison.Ordinal) != -1;
+                //SearcherUtils.LeaveOnlyDigits(haystack).IndexOf(needle.StringOnlyDigits, StringComparison.Ordinal) != -1;
+                Comparer.IndexOf(SearcherUtils.LeaveOnlyDigits(haystack), needle.StringOnlyDigits, CompareOptions.Ordinal) != -1;
         }
 
         private static bool SearchDecimalEquals(decimal haystack, SearcherNeedle<TObj> needle)
