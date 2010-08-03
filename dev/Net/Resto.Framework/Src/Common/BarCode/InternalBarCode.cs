@@ -22,8 +22,8 @@ namespace Resto.Framework.Common.BarCode
             if (data == null)
                 throw new ArgumentNullException("data");
             
-            const string regex = @"^\d{13}$";
-            return data[0] == Prefix && Regex.IsMatch(data, regex);
+            const string regex = @"^2\d{12}$";
+            return Regex.IsMatch(data, regex);
         }
 
         /// <summary>

@@ -11,7 +11,11 @@ namespace Resto.UnitTests.Framework.Common.BarCode
         [Test]
         public void TestBarCodeFactory_Ean13()
         {
-            Resto.Framework.Common.BarCode.BarCode barCodeEan13 = BarCodeFactory.CreateLinearBarCode("1234567890123");
+            var barCodeEan13 = BarCodeFactory.CreateLinearBarCode("1234567890123");
+            Assert.IsFalse(barCodeEan13 as InternalBarCode != null);
+            barCodeEan13 = BarCodeFactory.CreateLinearBarCode("234567890123");
+            Assert.IsFalse(barCodeEan13 as InternalBarCode != null); 
+            barCodeEan13 = BarCodeFactory.CreateLinearBarCode("2345678901234");
             Assert.IsTrue(barCodeEan13 as InternalBarCode != null);
         }
 
