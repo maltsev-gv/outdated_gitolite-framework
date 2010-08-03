@@ -12,7 +12,7 @@ namespace Resto.UnitTests.Framework.Common.BarCode
         public void TestBarCodeFactory_Ean13()
         {
             Resto.Framework.Common.BarCode.BarCode barCodeEan13 = BarCodeFactory.CreateLinearBarCode("1234567890123");
-            Assert.IsTrue(barCodeEan13 as Ean13BarCode != null);
+            Assert.IsTrue(barCodeEan13 as InternalBarCode != null);
         }
 
         [Test]
@@ -40,13 +40,13 @@ namespace Resto.UnitTests.Framework.Common.BarCode
             // генерим код EAN-13
             var barCodeEan13 = BarCodeFactory.GenerateOrderBarcode(data1);
             Assert.IsTrue(barCodeEan13 != null);
-            Assert.AreEqual(barCodeEan13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
+            Assert.AreEqual(barCodeEan13.ToString().Substring(0, 12),
                             country + (short)type + data1);
 
             // генерим код EAN-13
             barCodeEan13 = BarCodeFactory.GenerateOrderBarcode(data2);
             Assert.IsTrue(barCodeEan13 != null);
-            Assert.AreEqual(barCodeEan13.ToString().Substring(0, BarCodeInfo.EAN13Length - 1),
+            Assert.AreEqual(barCodeEan13.ToString().Substring(0, 12),
                             country + (short)type + "0000000" + data2);
         }
     }
