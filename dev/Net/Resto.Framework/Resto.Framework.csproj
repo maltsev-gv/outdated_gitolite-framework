@@ -231,9 +231,8 @@
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
-    <Compile Include="Src\Common\BarCode\BarCodeInfo.cs" />
     <Compile Include="Src\Common\BarCode\RestoBarCodeType.cs" />
-    <Compile Include="Src\Common\BarCode\EAN13BarCode.cs" />
+    <Compile Include="Src\Common\BarCode\InternalBarCode.cs" />
     <Compile Include="Src\Common\BarCode\BarCode.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
