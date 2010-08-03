@@ -24,8 +24,8 @@ namespace Resto.Framework.Common.BarCode
             if (String.IsNullOrEmpty(data))
                 throw new ArgumentException("data");
             
-            if (Ean13BarCode.Validate(data))
-                return new Ean13BarCode(data);
+            if (InternalBarCode.Validate(data))
+                return new InternalBarCode(data);
 
             return new BarCode(data);
         }
@@ -35,7 +35,7 @@ namespace Resto.Framework.Common.BarCode
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
-        public static Ean13BarCode GenerateOrderBarcode(string data)
+        public static InternalBarCode GenerateOrderBarcode(string data)
         {
             return GenerateInternalBarcode((short)RestoBarCodeType.ORDER, data);
         }
@@ -46,19 +46,19 @@ namespace Resto.Framework.Common.BarCode
         /// <param name="secondNum">Вторая цифра</param>
         /// <param name="data">Данные штрихкода</param>
         /// <returns>Строка, по которой можно получить штрихкод из фабрики штрихкодов</returns>
-        public static Ean13BarCode GenerateInternalBarcode(int secondNum, string data)
+        public static InternalBarCode GenerateInternalBarcode(int secondNum, string data)
         {
             var result = new StringBuilder()
-                .Append(BarCodeInfo.InnerEAN13Prefix)
+                .Append(InternalBarCode.Prefix)
                 .Append(secondNum)
                 .Append(new string('0', 10 - data.Length))
                 .Append(data);
             result.Append(CalcEan13ControlSum(result.ToString()));     // Контрольная сумма
 
-            if (!Ean13BarCode.Validate(result.ToString()))
+            if (!InternalBarCode.Validate(result.ToString()))
                 throw new InvalidOperationException();
 
-            return new Ean13BarCode(result.ToString());
+            return new InternalBarCode(result.ToString());
         }
 
         /// <summary>
