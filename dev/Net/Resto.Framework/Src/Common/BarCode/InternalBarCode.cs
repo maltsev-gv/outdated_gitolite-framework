@@ -5,18 +5,13 @@ using JetBrains.Annotations;
 namespace Resto.Framework.Common.BarCode
 {
     /// <summary>
-    /// Штрихкод EAN-13
+    /// Штрихкод для внутренних задач
     /// </summary>
-    public class Ean13BarCode : BarCode
+    public class InternalBarCode : BarCode
     {
-        public readonly string DataWithoutControlSum;
-        public readonly bool IsInternal;
-
-        internal Ean13BarCode(string data)
+        internal InternalBarCode(string data)
             : base(data)
         {
-            DataWithoutControlSum = Data.Substring(0, Data.Length - 1);
-            IsInternal = DataWithoutControlSum[0] == BarCodeInfo.InnerEAN13Prefix;
         }
 
         /// <summary>
@@ -28,7 +23,12 @@ namespace Resto.Framework.Common.BarCode
                 throw new ArgumentNullException("data");
             
             const string regex = @"^\d{13}$";
-            return Regex.IsMatch(data, regex);
+            return data[0] == Prefix && Regex.IsMatch(data, regex);
         }
+
+        /// <summary>
+        /// 1-я цифра для штрихкодов внутреннего использования (EAN13)
+        /// </summary>
+        public const int Prefix = 2;
     }
 }
