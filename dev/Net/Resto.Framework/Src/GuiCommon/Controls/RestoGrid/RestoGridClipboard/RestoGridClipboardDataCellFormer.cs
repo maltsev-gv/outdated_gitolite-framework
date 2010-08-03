@@ -69,19 +69,23 @@ namespace Resto.Framework.UI.Common
                 foreach (var i in selectedHandles)
                 {
                     object row = gridView.GetRow(i);
-                    object obj = ReflectionHelper.GetProperty(row, column.FieldName);
-
-                    data.FocusedRowHandle = i;
-                    data.Item = obj;
-
-                    clipboard.BeforeCuttingObject(data);
-
-                    if (row != null && !data.Cancel)
+                    if (row != null)
                     {
-                        ReflectionHelper.SetProperty(row, column.FieldName, null);
-                        throw new RestoException("There are no common rule to implement this operation. Use CuttingObject event.");
+                        object obj = ReflectionHelper.GetProperty(row, column.FieldName);
+
+                        data.FocusedRowHandle = i;
+                        data.Item = obj;
+
+                        clipboard.BeforeCuttingObject(data);
+
+                        if (!data.Cancel)
+                        {
+                            ReflectionHelper.SetProperty(row, column.FieldName, null);
+                            throw new RestoException(
+                                "There are no common rule to implement this operation. Use CuttingObject event.");
+                        }
+                        clipboard.AfterCuttingObject(data);
                     }
-                    clipboard.AfterCuttingObject(data);
                 }
             }
         }
