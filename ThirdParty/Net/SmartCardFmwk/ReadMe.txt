@@ -1,0 +1,1 @@
+Фреймворк находится по адресу http://www.codeproject.com/KB/smart/SmartcardFmwk.aspx
