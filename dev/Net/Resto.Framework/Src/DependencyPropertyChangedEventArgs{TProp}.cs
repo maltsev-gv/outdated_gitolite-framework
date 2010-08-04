@@ -1,14 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
 
 namespace Resto.Framework
 {
-    public class DependencyPropertyChangedEventArgs<TProp>
+    public abstract class DpChangedBaseEventArgs
     {
-        public DependencyPropertyChangedEventArgs(DependencyPropertyChangedEventArgs baseArgs)
+        public abstract object OldValueUntyped { get; }
+        public abstract object NewValueUntyped { get; }
+        public abstract DependencyProperty Property { get; protected set; }
+    }
+
+    public class DpChangedEventArgs<TProp> : DpChangedBaseEventArgs
+    {
+        public DpChangedEventArgs(DependencyPropertyChangedEventArgs baseArgs)
         {
             OldValue = (TProp)baseArgs.OldValue;
             NewValue = (TProp)baseArgs.NewValue;
@@ -17,6 +20,8 @@ namespace Resto.Framework
 
         public TProp OldValue { get; private set; }
         public TProp NewValue { get; private set; }
-        public DependencyProperty Property { get; private set; }
+        public override DependencyProperty Property { get; protected set; }
+        public override object OldValueUntyped { get { return OldValue; } }
+        public override object NewValueUntyped { get { return NewValue; } }
     }
 }
