@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -157,11 +158,14 @@ namespace Resto.Framework.Common
             return task;
         }
 
-        private static void ThrowExceptionInUiThread(Exception exception)
+        private static void ThrowExceptionInUiThread(AggregateException aggregateException)
         {
-            if (exception == null)
+            if (aggregateException == null)
                 return;
-            UiDispatcher.Execute(() => { throw exception; });
+            var exception = aggregateException.InnerExceptions.Count == 1
+                ? aggregateException.InnerException
+                : aggregateException;
+            UiDispatcher.Execute(() => { throw exception.PrepareForRethrow(); });
         }
     }
 }
