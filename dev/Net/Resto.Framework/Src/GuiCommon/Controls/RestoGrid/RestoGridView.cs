@@ -124,7 +124,7 @@ namespace Resto.Framework.UI.Common
         public void BeginUpdateWithCaching()
         {
             SaveGraphicalState();
-            base.BeginUpdate();
+            BeginUpdate();
         }
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void EndUpdateWithCaching()
         {
-            base.EndUpdate();
+            EndUpdate();
             ClearGraphicalState();
            
         }
@@ -143,7 +143,7 @@ namespace Resto.Framework.UI.Common
         public void BeginDataUpdateWithCaching()
         {
             SaveGraphicalState();
-            base.BeginDataUpdate();
+            BeginDataUpdate();
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void EndDataUpdateWithCaching()
         {
-            base.EndDataUpdate();
+            EndDataUpdate();
             ClearGraphicalState();
         }
 
@@ -160,7 +160,8 @@ namespace Resto.Framework.UI.Common
             base.BeginDataUpdate();
 
             var grid = (RestoGrid)GridControl;
-            if (grid != null)
+            // сохраняем состояние, если это не вложенный вызов BeginDataUpdate
+            if (grid != null && fLockUpdate == 1)
             {
                 stateSaver.SaveState(this);
             }
@@ -172,7 +173,8 @@ namespace Resto.Framework.UI.Common
             if (!sortOnly)
             {
                 var grid = GridControl as RestoGrid;
-                if (grid != null)
+                // восстанавливаем состояние, если это не вложенный вызов EndDataUpdate
+                if (grid != null && fLockUpdate == 0)
                 {
                     AdditionalSort();
                     stateSaver.RestoreState(this);
