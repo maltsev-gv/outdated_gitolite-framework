@@ -83,11 +83,12 @@ namespace Resto.Framework.Common
                 if (inCache)
                     return val;
 
-                val = evaluator(key);
-
                 cacheLock.EnterWriteLock();
-                if (!cache.ContainsKey(key))
+                if (!cache.TryGetValue(key, out val))
+                {
+                    val = evaluator(key);
                     cache.Add(key, val);
+                }
                 cacheLock.ExitWriteLock();
 
                 return val;
