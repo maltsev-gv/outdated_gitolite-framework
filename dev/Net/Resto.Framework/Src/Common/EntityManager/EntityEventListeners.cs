@@ -34,6 +34,13 @@ namespace Resto.Framework.Data
     /// <summary>
     /// Вызывается при создании, обновлении или удалении объекта.
     /// </summary>
+    /// <param name="entity">Созданный, обновленный, или измененный объект</param>
+    /// <param name="eventType">Тип события</param>
+    public delegate void EntityEventListener(IEntity entity, EntityEventType eventType);
+
+    /// <summary>
+    /// Вызывается при создании, обновлении или удалении объекта.
+    /// </summary>
     /// <typeparam name="T">Тип объекта</typeparam>
     /// <param name="entity">Созданный, обновленный, или измененный объект</param>
     /// <param name="eventType">Тип события</param>
@@ -49,6 +56,35 @@ namespace Resto.Framework.Data
 
     /// <summary>
     /// Реализация нетипизированной завертки над EntityEventListener
+    /// </summary>
+    public class EntityEventListenersNoGenImpl : IEntityEventListenersNoGen
+    {
+        private readonly EntityEventListener listener;
+
+        public EntityEventListenersNoGenImpl(EntityEventListener listener)
+        {
+            if (listener == null) throw new NullReferenceException("listener == null");
+            this.listener = listener;
+        }
+
+        public void Invoke(PersistedEntity entity, EntityEventType eventType)
+        {
+            listener(entity, eventType);
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is EntityEventListenersNoGenImpl && listener.Equals(((EntityEventListenersNoGenImpl)obj).listener);
+        }
+
+        public override int GetHashCode()
+        {
+            return listener.GetHashCode();
+        }
+    }  
+    
+    /// <summary>
+    /// Реализация типизированной завертки над EntityEventListener
     /// </summary>
     public class EntityEventListenersNoGenImpl<T> : IEntityEventListenersNoGen where T : PersistedEntity
     {

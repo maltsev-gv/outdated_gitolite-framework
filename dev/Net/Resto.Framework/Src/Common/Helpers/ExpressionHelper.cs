@@ -40,6 +40,31 @@ namespace Resto.Framework.Common
             return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
         }
 
+        public static Func<TResult> GetStaticFieldGetter<TResult>(Type type, string fieldName)
+        {
+            var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var member = Expression.Field(null, field);
+
+            var lambda = Expression.Lambda(typeof(Func<TResult>), member);
+            var compiled = (Func<TResult>)lambda.Compile();
+            return compiled;
+        }
+
+        public static Action<TValue> GetStaticFieldSetter<TValue>(Type type, string fieldName)
+        {
+            var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+
+            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(TValue) }, type);
+            var emit = new EmitHelper(m.GetILGenerator());
+            emit
+                .nop
+                .ldarg_0
+                .stsfld(field)
+                .ret();
+
+            return (Action<TValue>)m.CreateDelegate(typeof(Action<TValue>));
+        }
+
         public static MemberInfo GetMemberInfo<T, U>(Expression<Func<T, U>> expr)
         {
             return ((MemberExpression)expr.Body).Member;

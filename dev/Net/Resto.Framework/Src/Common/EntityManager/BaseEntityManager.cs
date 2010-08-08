@@ -89,6 +89,21 @@ namespace Resto.Framework.Data
         TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity;
         TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity;
         void CallEntityEvent(PersistedEntity entity, EntityEventType eventType);
+
+        /// <summary>
+        /// Добавление подписки на события изменения всех объектов типа PersistedEntity
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="listener"></param>
+        void AddListener(Type type, EntityEventListener listener);
+
+        /// <summary>
+        /// Удаление подписки на события изменения всех объектов типа PersistedEntity
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="listener"></param>
+        void RemoveListener(Type type, EntityEventListener listener);
+
         /// <summary>
         /// Добавление подписки на события изменения всех объектов типа
         /// </summary>
@@ -611,6 +626,46 @@ namespace Resto.Framework.Data
         #endregion
 
         #region Listeners
+
+        public void AddListener(Type type, EntityEventListener listener)
+        {
+            if (!typeof(PersistedEntity).IsAssignableFrom(type))
+                throw new ArgumentOutOfRangeException("type");
+            
+            accessLock.EnterWriteLock();
+            try
+            {
+                if (!listenersByType.ContainsKey(type))
+                {
+                    listenersByType[type] = new Set<IEntityEventListenersNoGen>();
+                }
+                listenersByType[type].Add(new EntityEventListenersNoGenImpl(listener));
+            }
+            finally
+            {
+                accessLock.ExitWriteLock();
+            }
+        }
+
+        public void RemoveListener(Type type, EntityEventListener listener)
+        {
+            if (!typeof(PersistedEntity).IsAssignableFrom(type))
+                throw new ArgumentOutOfRangeException("type");
+            
+            accessLock.EnterWriteLock();
+            try
+            {
+                if (!listenersByType.ContainsKey(type))
+                {
+                    return;
+                }
+                listenersByType[type].Remove(new EntityEventListenersNoGenImpl(listener));
+            }
+            finally
+            {
+                accessLock.ExitWriteLock();
+            }
+        }
 
         public void AddListener<T>(EntityEventListener<T> listener) where T : PersistedEntity
         {

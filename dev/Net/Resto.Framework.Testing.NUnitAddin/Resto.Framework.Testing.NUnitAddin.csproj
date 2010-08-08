@@ -77,11 +77,11 @@
     <Compile Include="MockeryVerifyAllAspect.cs" />
     <Compile Include="MockeryVerifyAspect.cs" />
     <Compile Include="MockFieldAspect.cs" />
-    <Compile Include="UiDispatcherMockAspect.cs" />
     <Compile Include="NUnitTestDecorator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="RandomDataLoggingAspect.cs" />
+    <Compile Include="CustomActionsMockAspect.cs" />
     <Compile Include="TestDecorator.cs" />
     <Compile Include="TestDecoratorAspectBase.cs" />
     <Compile Include="UnityMockAspect.cs" />

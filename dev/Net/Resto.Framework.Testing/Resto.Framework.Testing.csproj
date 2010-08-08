@@ -84,10 +84,13 @@
     <Compile Include="Aspects\MsTest\TestAspect.cs" />
     <Compile Include="Aspects\MsTest\TestProperty.cs" />
     <Compile Include="Aspects\MsTest\UnityMockAspect.cs" />
+    <Compile Include="Aspects\CustomActionsMockAttribute.cs" />
+    <Compile Include="Aspects\UiDispatcherMockAttribute.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Aspects\UnityMockAttribute.cs" />
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />
-    <Compile Include="Aspects\UiDispatcherMockAttribute.cs" />
     <Compile Include="Moq.cs" />
     <Compile Include="Moq.OrderedExpect.cs" />
     <Compile Include="Moq.OrderedExpectSetter.cs" />

@@ -53,8 +53,8 @@ namespace Resto.Framework.Testing.NUnitAddin
             testDecorators.Add(new MockeryVerifyAspect());
             testDecorators.Add(new MockeryVerifyAllAspect());
             testDecorators.Add(new RandomDataLoggingAspect());
+            testDecorators.Add(new CustomActionsMockAspect());
             testDecorators.Add(new UnityMockAspect());
-            testDecorators.Add(new UiDispatcherMockAspect());
             decorators.Install(this);
             return true;
         }
