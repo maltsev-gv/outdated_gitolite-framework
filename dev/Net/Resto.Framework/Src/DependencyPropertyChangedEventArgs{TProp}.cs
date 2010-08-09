@@ -9,7 +9,7 @@ namespace Resto.Framework
         public abstract DependencyProperty Property { get; protected set; }
     }
 
-    public class DpChangedEventArgs<TProp> : DpChangedBaseEventArgs
+    public sealed class DpChangedEventArgs<TProp> : DpChangedBaseEventArgs
     {
         public DpChangedEventArgs(DependencyPropertyChangedEventArgs baseArgs)
         {
