@@ -8,12 +8,12 @@ namespace Resto.Framework.Common
 {
     public static class DrawUtil
     {
-        public static Image DrawCheckBox(Size size, object value)
+        public static Image DrawCheckBox(Size size, bool? value)
         {
             return DrawCheckBox(size, value, CheckStyles.Standard);
         }
 
-        public static Image DrawCheckBox(Size size, object value, CheckStyles style)
+        public static Image DrawCheckBox(Size size, bool? value, CheckStyles style)
         {
             Image image = new Bitmap(size.Width, size.Height);
             Graphics graphics = Graphics.FromImage(image);
@@ -21,7 +21,7 @@ namespace Resto.Framework.Common
             return image;
         }
 
-        public static void DrawCheckBox(Size size, object value, CheckStyles style, Graphics graphics)
+        public static void DrawCheckBox(Size size, bool? value, CheckStyles style, Graphics graphics)
         {
             RepositoryItemCheckEdit edit = new RepositoryItemCheckEdit { CheckStyle = style };
             CheckEditViewInfo info = (CheckEditViewInfo)edit.CreateViewInfo();
