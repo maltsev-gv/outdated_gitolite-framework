@@ -27,15 +27,6 @@ namespace Resto.Framework.Xml
         #endregion Делегаты для проверки PersistedEntity.
 
         #region Оптимизация чтения/записи данных в объекты
-
-        // Делегат для доступа к RtFieldInfo.GetValue
-        internal delegate object GetValueDelegate(object obj, bool doVisibilityCheck, 
-            bool doCheckConsistency);
-
-        // Делегат для доступа к RtFieldInfo.SetValue
-        internal delegate void SetValueDelegate(
-            object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture,
-            bool doVisibilityCheck, bool doCheckConsistency);
         
         /// <summary>
         /// Вспомогательный класс для быстрого чтения / записи полей объектов через Reflection.
@@ -51,21 +42,20 @@ namespace Resto.Framework.Xml
             private readonly Func<object, object> getValue;
             // Делегат установки значения поля
             private readonly Action<object, object> setValue;
-            // Binder по умолчанию (оптимизировать так оптимизировать :))
-            private readonly Binder binder = Type.DefaultBinder;
 
             /// <summary>
             /// Конструктор инстанса
             /// </summary>
+            /// <param name="ownerType">Тип объекта, поле которого </param>
             /// <param name="fi">FieldInfo с которым будут осуществляться операции</param>
-            internal FieldInfoEx(Type ownerType, FieldInfo fi)
+            internal FieldInfoEx(FieldInfo fi)
             {
                 // Запоминаем FieldInfo
                 fieldInfo = fi;
                 // Получаем делегат для чтения значения
-                getValue = ExpressionHelper.GetFieldGetter(ownerType, fi.Name);
+                getValue = ExpressionHelper.GetFieldGetter(fi.DeclaringType, fi.Name);
                 // Получаем делегат для записи значения
-                setValue = ExpressionHelper.GetFieldSetter(ownerType, fi.FieldType, fi.Name);
+                setValue = ExpressionHelper.GetFieldSetter(fi.DeclaringType, fi.FieldType, fi.Name);
             }
 
             /// <summary>
@@ -127,7 +117,7 @@ namespace Resto.Framework.Xml
         static CompoundConverter()
         {
             stringConverter = XMLConverter.GetConverter(typeof (string));
-            idField = new FieldInfoEx(typeof (Entity), typeof (Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
+            idField = new FieldInfoEx(typeof (Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
         }
 
         /// <summary>
@@ -215,7 +205,7 @@ namespace Resto.Framework.Xml
                     if ((ignoredFields != null) && (ignoredFields.Contains(field)))
                         continue;
 
-                    fields.Add(new FieldInfoEx(baseType, field));
+                    fields.Add(new FieldInfoEx(field));
 
                     if (field.GetCustomAttributes(typeof (HasDefaultValue), true).Length > 0)
                     {

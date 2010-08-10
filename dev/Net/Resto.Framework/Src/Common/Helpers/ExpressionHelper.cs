@@ -40,26 +40,26 @@ namespace Resto.Framework.Common
             return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
         }
 
-        public static Func<object, object> GetFieldGetter(Type type, string fieldName)
+        public static Func<object, object> GetFieldGetter(Type declaringType, string fieldName)
         {
             var param = Expression.Parameter(typeof(object), "_");
-            var member = Expression.Field(Expression.Convert(param, type), fieldName);
+            var member = Expression.Field(Expression.Convert(param, declaringType), fieldName);
 
             var lambda = Expression.Lambda(typeof(Func<object, object>), Expression.Convert(member, typeof(object)), param);
             var compiled = (Func<object, object>)lambda.Compile();
             return compiled;
         }
 
-        public static Action<object, object> GetFieldSetter(Type type, Type fieldType, string fieldName)
+        public static Action<object, object> GetFieldSetter(Type declaringType, Type fieldType, string fieldName)
         {
             var param = Expression.Parameter(typeof(object), "");
-            var field = (FieldInfo)Expression.Field(Expression.Convert(param, type), fieldName).Member;
+            var field = (FieldInfo)Expression.Field(Expression.Convert(param, declaringType), fieldName).Member;
 
-            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(object), typeof(object) }, type);
+            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(object), typeof(object) }, declaringType);
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .ldarg_0
-                .castType(type)
+                .castType(declaringType)
                 .ldarg_1
                 .castType(fieldType)
                 .stfld(field)
@@ -67,9 +67,9 @@ namespace Resto.Framework.Common
             return (Action<object, object>)m.CreateDelegate(typeof(Action<object, object>));
         }
 
-        public static Func<TResult> GetStaticFieldGetter<TResult>(Type type, string fieldName)
+        public static Func<TResult> GetStaticFieldGetter<TResult>(Type declaringType, string fieldName)
         {
-            var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var field = declaringType.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             var member = Expression.Field(null, field);
 
             var lambda = Expression.Lambda(typeof(Func<TResult>), member);
@@ -77,11 +77,11 @@ namespace Resto.Framework.Common
             return compiled;
         }
 
-        public static Action<TValue> GetStaticFieldSetter<TValue>(Type type, string fieldName)
+        public static Action<TValue> GetStaticFieldSetter<TValue>(Type declaringType, string fieldName)
         {
-            var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var field = declaringType.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
-            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(TValue) }, type);
+            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(TValue) }, declaringType);
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .nop
