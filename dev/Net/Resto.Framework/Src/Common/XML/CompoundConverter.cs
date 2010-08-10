@@ -48,9 +48,9 @@ namespace Resto.Framework.Xml
             // Исходное MemberInfo 
             private readonly FieldInfo fieldInfo;
             // Делегат получения значения поля
-            private readonly GetValueDelegate getValue;
+            private readonly Func<object, object> getValue;
             // Делегат установки значения поля
-            private readonly SetValueDelegate setValue;
+            private readonly Action<object, object> setValue;
             // Binder по умолчанию (оптимизировать так оптимизировать :))
             private readonly Binder binder = Type.DefaultBinder;
 
@@ -58,16 +58,14 @@ namespace Resto.Framework.Xml
             /// Конструктор инстанса
             /// </summary>
             /// <param name="fi">FieldInfo с которым будут осуществляться операции</param>
-            internal FieldInfoEx(FieldInfo fi)
+            internal FieldInfoEx(Type ownerType, FieldInfo fi)
             {
                 // Запоминаем FieldInfo
                 fieldInfo = fi;
                 // Получаем делегат для чтения значения
-                getValue = (GetValueDelegate)Delegate.CreateDelegate(
-                    typeof(GetValueDelegate), fi, "InternalGetValue");
+                getValue = ExpressionHelper.GetFieldGetter(ownerType, fi.Name);
                 // Получаем делегат для записи значения
-                setValue = (SetValueDelegate)Delegate.CreateDelegate(
-                    typeof(SetValueDelegate), fi, "InternalSetValue");
+                setValue = ExpressionHelper.GetFieldSetter(ownerType, fi.FieldType, fi.Name);
             }
 
             /// <summary>
@@ -77,7 +75,7 @@ namespace Resto.Framework.Xml
             /// <returns>Значение поля</returns>
             public object GetValue(object obj)
             {
-                return getValue(obj, false, false);
+                return getValue(obj);
             }
 
             /// <summary>
@@ -87,7 +85,7 @@ namespace Resto.Framework.Xml
             /// <param name="value">Значение поля</param>
             public void SetValue(object obj, object value)
             {
-                setValue(obj, value, BindingFlags.Default, binder, null, false, false);
+                setValue(obj, value);
             }
 
             /// <summary>
@@ -129,7 +127,7 @@ namespace Resto.Framework.Xml
         static CompoundConverter()
         {
             stringConverter = XMLConverter.GetConverter(typeof (string));
-            idField = new FieldInfoEx(typeof (Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
+            idField = new FieldInfoEx(typeof (Entity), typeof (Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
         }
 
         /// <summary>
@@ -217,7 +215,7 @@ namespace Resto.Framework.Xml
                     if ((ignoredFields != null) && (ignoredFields.Contains(field)))
                         continue;
 
-                    fields.Add(new FieldInfoEx(field));
+                    fields.Add(new FieldInfoEx(baseType, field));
 
                     if (field.GetCustomAttributes(typeof (HasDefaultValue), true).Length > 0)
                     {
