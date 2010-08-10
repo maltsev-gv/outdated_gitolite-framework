@@ -46,7 +46,6 @@ namespace Resto.Framework.Xml
             /// <summary>
             /// Конструктор инстанса
             /// </summary>
-            /// <param name="ownerType">Тип объекта, поле которого </param>
             /// <param name="fi">FieldInfo с которым будут осуществляться операции</param>
             internal FieldInfoEx(FieldInfo fi)
             {
