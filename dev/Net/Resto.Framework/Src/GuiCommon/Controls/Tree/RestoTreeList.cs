@@ -6,7 +6,6 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraTreeList;
 using DevExpress.XtraTreeList.Nodes;
-using java.lang;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.Tree
@@ -16,8 +15,8 @@ namespace Resto.Framework.UI.Common.Tree
     /// </summary>
     /// <remarks>
     /// <para> ласс €вл€етс€ потомком элемента управлени€ <see cref="DevExpress.XtraTreeList.TreeList"/>.</para>
-    /// <para>ƒобавлен функционал по пометке узла дерева меткой, аналогичной элементу управлени€ CheckBox. ѕри измнении 
-    /// состо€ни€ метки родительского узла, новое состо€ние проставл€етс€ вложеным узлам.</para>
+    /// <para>ƒобавлен функционал по пометке узла дерева меткой, аналогичной элементу управлени€ CheckBox. ѕри изменении 
+    /// состо€ни€ метки родительского узла, новое состо€ние проставл€етс€ вложенным узлам.</para>
     /// </remarks>
     public partial class RestoTreeList : TreeList
     {
@@ -42,7 +41,7 @@ namespace Resto.Framework.UI.Common.Tree
 
         #region Properties
         /// <summary>
-        /// ѕолучает и устанавливает значение управлющее режимом работы элемента управлени€ с метками.
+        /// ѕолучает и устанавливает значение управл€ющее режимом работы элемента управлени€ с метками.
         /// </summary>
         /// <value><c>true</c> - режим работы с метками вклен, в противном случае <c>false</c>.</value>
         [DefaultValue(false)]
