@@ -42,6 +42,8 @@ namespace Resto.Framework.Xml
             private readonly Func<object, object> getValue;
             // Делегат установки значения поля
             private readonly Action<object, object> setValue;
+            // Дефолтное значение
+            private readonly object defaultValue;
 
             /// <summary>
             /// Конструктор инстанса
@@ -55,6 +57,8 @@ namespace Resto.Framework.Xml
                 getValue = ExpressionHelper.GetFieldGetter(fi.DeclaringType, fi.Name);
                 // Получаем делегат для записи значения
                 setValue = ExpressionHelper.GetFieldSetter(fi.DeclaringType, fi.FieldType, fi.Name);
+                // получаем дефолтное значение (нужно для value-типов)
+                defaultValue = fieldInfo.FieldType.IsValueType ? Activator.CreateInstance(fieldInfo.FieldType) : null;
             }
 
             /// <summary>
@@ -74,7 +78,7 @@ namespace Resto.Framework.Xml
             /// <param name="value">Значение поля</param>
             public void SetValue(object obj, object value)
             {
-                setValue(obj, value);
+                setValue(obj, value ?? defaultValue);
             }
 
             /// <summary>
