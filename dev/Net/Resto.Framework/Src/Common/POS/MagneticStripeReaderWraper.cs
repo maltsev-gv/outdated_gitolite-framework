@@ -21,12 +21,12 @@ namespace Resto.Framework.POS
         private static MagneticStripeReader instance;
         private Msr currentMSR;
 
-        public MagneticStripeReader(Msr currentMSR)
+        public MagneticStripeReader(Msr currentMSR,string serviceObjectName)
         {
-            if (string.IsNullOrEmpty(currentMSR.ServiceCode) || currentMSR.ServiceCode == MsrErrorName)
-                return;
+            if (string.IsNullOrEmpty(serviceObjectName) || serviceObjectName == MsrErrorName)
+               return;
             this.currentMSR = currentMSR;
-            if (!activatedMSRs.Contains(currentMSR.ServiceCode))
+            if (!activatedMSRs.Contains(serviceObjectName))
             {
                 this.currentMSR.Open();
                 if (!this.currentMSR.Claimed)
@@ -46,7 +46,7 @@ namespace Resto.Framework.POS
                 EnableDevice();
                 this.currentMSR.AutoDisable = true;
                 this.currentMSR.ClearInput();
-                activatedMSRs.Add(this.currentMSR.ServiceCode);
+                activatedMSRs.Add(serviceObjectName);
             }
             this.currentMSR.DataEvent += OnMSRDataEvent;
         }
@@ -75,7 +75,7 @@ namespace Resto.Framework.POS
                 if (msr.ServiceObjectName == serviceObjectName
                     && !string.IsNullOrEmpty(msr.ServiceObjectName)
                     && msr.ServiceObjectName != MsrErrorName)
-                    instance = new MagneticStripeReader(POSWraper.CreateInstance(msr));
+                    instance = new MagneticStripeReader(POSWraper.CreateInstance(msr), serviceObjectName);
             }
         }
 
