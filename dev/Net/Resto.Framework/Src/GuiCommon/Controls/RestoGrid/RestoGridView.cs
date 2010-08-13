@@ -201,6 +201,24 @@ namespace Resto.Framework.UI.Common
 
         #region Implementation
 
+        /// <summary>
+        /// Возвращает true, если хендл валиден и принадлежит data row.
+        /// </summary>
+        /// <param name="rowHandle"хэндл></param>
+        public bool IsValidDataRow(int rowHandle)
+        {
+            return IsValidRowHandle(rowHandle) && IsDataRow(rowHandle);
+        }
+
+        /// <summary>
+        /// Возвращает true, если сфокусированный хендл валиден.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsValidFocusedDataRow()
+        {
+            return IsValidDataRow(FocusedRowHandle);
+        }
+
         public void SetIdColumns(List<GridColumnSortInfo> list)
         {
             IdColumns = list.ToArray();
