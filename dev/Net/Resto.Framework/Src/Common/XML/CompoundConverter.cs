@@ -27,6 +27,15 @@ namespace Resto.Framework.Xml
         #endregion Делегаты для проверки PersistedEntity.
 
         #region Оптимизация чтения/записи данных в объекты
+
+        // Делегат для доступа к RtFieldInfo.GetValue
+        internal delegate object GetValueDelegate(object obj, bool doVisibilityCheck, 
+            bool doCheckConsistency);
+
+        // Делегат для доступа к RtFieldInfo.SetValue
+        internal delegate void SetValueDelegate(
+            object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture,
+            bool doVisibilityCheck, bool doCheckConsistency);
         
         /// <summary>
         /// Вспомогательный класс для быстрого чтения / записи полей объектов через Reflection.
@@ -39,11 +48,11 @@ namespace Resto.Framework.Xml
             // Исходное MemberInfo 
             private readonly FieldInfo fieldInfo;
             // Делегат получения значения поля
-            private readonly Func<object, object> getValue;
+            private readonly GetValueDelegate getValue;
             // Делегат установки значения поля
-            private readonly Action<object, object> setValue;
-            // Дефолтное значение
-            private readonly object defaultValue;
+            private readonly SetValueDelegate setValue;
+            // Binder по умолчанию (оптимизировать так оптимизировать :))
+            private readonly Binder binder = Type.DefaultBinder;
 
             /// <summary>
             /// Конструктор инстанса
@@ -54,11 +63,11 @@ namespace Resto.Framework.Xml
                 // Запоминаем FieldInfo
                 fieldInfo = fi;
                 // Получаем делегат для чтения значения
-                getValue = ExpressionHelper.GetFieldGetter(fi.DeclaringType, fi.Name);
+                getValue = (GetValueDelegate)Delegate.CreateDelegate(
+                    typeof(GetValueDelegate), fi, "InternalGetValue");
                 // Получаем делегат для записи значения
-                setValue = ExpressionHelper.GetFieldSetter(fi.DeclaringType, fi.FieldType, fi.Name);
-                // получаем дефолтное значение (нужно для value-типов)
-                defaultValue = fieldInfo.FieldType.IsValueType ? Activator.CreateInstance(fieldInfo.FieldType) : null;
+                setValue = (SetValueDelegate)Delegate.CreateDelegate(
+                    typeof(SetValueDelegate), fi, "InternalSetValue");
             }
 
             /// <summary>
@@ -68,7 +77,7 @@ namespace Resto.Framework.Xml
             /// <returns>Значение поля</returns>
             public object GetValue(object obj)
             {
-                return getValue(obj);
+                return getValue(obj, false, false);
             }
 
             /// <summary>
@@ -78,7 +87,7 @@ namespace Resto.Framework.Xml
             /// <param name="value">Значение поля</param>
             public void SetValue(object obj, object value)
             {
-                setValue(obj, value ?? defaultValue);
+                setValue(obj, value, BindingFlags.Default, binder, null, false, false);
             }
 
             /// <summary>
