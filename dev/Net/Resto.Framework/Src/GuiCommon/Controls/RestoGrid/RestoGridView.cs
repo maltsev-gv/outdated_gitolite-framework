@@ -202,7 +202,7 @@ namespace Resto.Framework.UI.Common
         #region Implementation
 
         /// <summary>
-        /// Возвращает true, если хендл валиден и принадлежит data row.
+        /// Возвращает true, если хэндл валиден и принадлежит data row.
         /// </summary>
         /// <param name="rowHandle"хэндл></param>
         public bool IsValidDataRow(int rowHandle)
@@ -211,7 +211,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает true, если сфокусированный хендл валиден.
+        /// Возвращает true, если сфокусированный хэндл валиден.
         /// </summary>
         /// <returns></returns>
         public bool IsValidFocusedDataRow()

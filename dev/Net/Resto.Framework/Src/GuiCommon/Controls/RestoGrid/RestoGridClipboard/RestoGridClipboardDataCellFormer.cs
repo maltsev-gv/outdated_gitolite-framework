@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using DevExpress.Data;
 using Resto.Framework.Common;
@@ -80,9 +81,16 @@ namespace Resto.Framework.UI.Common
 
                         if (!data.Cancel)
                         {
-                            ReflectionHelper.SetProperty(row, column.FieldName, null);
-                            throw new RestoException(
-                                "There are no common rule to implement this operation. Use CuttingObject event.");
+                            try
+                            {
+                                ReflectionHelper.SetProperty(row, column.FieldName, null);
+                            }
+                            catch (Exception e)
+                            {
+                                throw new RestoException(
+                                    "There are no common rule to implement this operation. Use BeforeCuttingObject event." +
+                                    "Ошибка: " + e.Message);
+                            }                            
                         }
                         clipboard.AfterCuttingObject(data);
                     }
