@@ -714,7 +714,8 @@ namespace Resto.Framework.Data
                 }
                 catch (Exception e)
                 {
-                    logWrapper.Log.Warn("Exception in listener", e);
+                    logWrapper.Log.WarnFormat("Exception in listener on entity [{0}], event type [{1}]. Exception: {2}",
+                                              entity != null ? (Guid?) entity.Id : null, eventType, e);
                 }
             }
         }
