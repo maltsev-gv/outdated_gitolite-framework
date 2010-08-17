@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Data;
-using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -15,7 +14,7 @@ namespace Resto.Framework.Common
         private PropertyChangedCallback propertyChangedCallbackInternal;
 
         public HandleChangesPropertyMetadata()
-            : base() { }
+        { }
 
         public HandleChangesPropertyMetadata(object defaultValue)
             : base(defaultValue) { }
@@ -122,9 +121,9 @@ namespace Resto.Framework.Common
             RemovePropertyChanged(dp, type.SystemType, handler);
         }
 
-        private class EventHandlerSet
+        private sealed class EventHandlerSet
         {
-            private static readonly MultiDictionary<DependencyObjectType, Type> TypeHierarchyCache = new MultiDictionary<DependencyObjectType, Type>(false);
+            private static readonly HashSetMultiDictionary<DependencyObjectType, Type> TypeHierarchyCache = new HashSetMultiDictionary<DependencyObjectType, Type>();
 
             private readonly Dictionary<Type, List<DependencyPropertyChangedEventHandler>> Handlers = new Dictionary<Type, List<DependencyPropertyChangedEventHandler>>();
 

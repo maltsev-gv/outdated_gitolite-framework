@@ -21,8 +21,8 @@ namespace Resto.Framework.Common.ObjectPaths
             private readonly Func<T, INotifyCollectionChanged> collectionAccessor;
 
             private readonly CountingHashSet<INotifyCollectionChanged> collections = new CountingHashSet<INotifyCollectionChanged>();
-            private readonly MultiDictionary<INotifyCollectionChanged, DependencyObject> collectionToObjects =
-                new MultiDictionary<INotifyCollectionChanged, DependencyObject>(false);
+            private readonly HashSetMultiDictionary<INotifyCollectionChanged, DependencyObject> collectionToObjects =
+                new HashSetMultiDictionary<INotifyCollectionChanged, DependencyObject>();
 
             private readonly Dictionary<INotifyCollectionChanged, Bag<DependencyObject>> collectionToCollectionItems =
                 new Dictionary<INotifyCollectionChanged, Bag<DependencyObject>>();

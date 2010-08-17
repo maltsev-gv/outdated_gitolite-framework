@@ -803,6 +803,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
+    <Compile Include="Src\Common\ListMultiDictionary.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />

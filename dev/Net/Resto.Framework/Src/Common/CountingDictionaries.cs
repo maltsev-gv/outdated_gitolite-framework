@@ -90,7 +90,7 @@ namespace Resto.Framework.Common
         {
             if (ReferenceEquals(null, other)) return false;
             if (ReferenceEquals(this, other)) return true;
-            return Equals(other.value, value) && other.count == count;
+            return Equals(other.value, value);
         }
 
         public override bool Equals(object obj)
@@ -103,10 +103,7 @@ namespace Resto.Framework.Common
 
         public override int GetHashCode()
         {
-            unchecked
-            {
-                return (value.GetHashCode()*397) ^ count;
-            }
+            return value.GetHashCode();
         }
 
         public bool Equals(TValue other)
@@ -334,8 +331,8 @@ namespace Resto.Framework.Common
     public sealed class CountingMultiDictionary<TKey, TValue> : MultiDictionaryBase<TKey, ValueWithCount<TValue>>
     {
         #region Fields
-        private readonly MultiDictionary<TKey, ValueWithCount<TValue>> dict =
-            new MultiDictionary<TKey, ValueWithCount<TValue>>(false);
+        private readonly ListMultiDictionary<TKey, ValueWithCount<TValue>> dict =
+            new ListMultiDictionary<TKey, ValueWithCount<TValue>>();
         #endregion
 
         #region Methods
@@ -367,7 +364,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("count", count, "Count must be greater than zero");
 
             var values = dict[key];
-            var valueWithCount = values.Where(v => v.Value.Equals(value)).SingleOrDefault();
+            var valueWithCount = values.FirstOrDefault(v => v.Value.Equals(value));
             if (valueWithCount == null)
             {
                 values.Add(new ValueWithCount<TValue>(value, count));
@@ -393,7 +390,7 @@ namespace Resto.Framework.Common
                 return 0;
 
             var values = dict[key];
-            var valueWithCount = values.SingleOrDefault(v => v.Value.Equals(value));
+            var valueWithCount = values.FirstOrDefault(v => v.Value.Equals(value));
             return valueWithCount == null ? 0 : valueWithCount.Count;
         }
 
@@ -431,7 +428,7 @@ namespace Resto.Framework.Common
             if (values.Count == 0)
                 throw new ArgumentOutOfRangeException("key", key, "Counting multi dictionary does not contains key 'key'");
 
-            var valueWithCount = values.Where(v => v.Value.Equals(value)).SingleOrDefault();
+            var valueWithCount = values.FirstOrDefault(v => v.Value.Equals(value));
             if (valueWithCount == null || valueWithCount.Count < count)
                 throw new ArgumentOutOfRangeException("count", count, "Count must be less or equal than actual values count");
 

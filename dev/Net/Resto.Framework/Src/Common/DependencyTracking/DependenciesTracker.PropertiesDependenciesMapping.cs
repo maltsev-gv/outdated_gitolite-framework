@@ -5,7 +5,6 @@ using System.Linq;
 using System.Windows;
 using Resto.Framework.Common.ObjectPaths;
 using JetBrains.Annotations;
-using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common.DependencyTracking
 {
@@ -93,8 +92,8 @@ namespace Resto.Framework.Common.DependencyTracking
 
             private readonly HashSet<DependencyPropertyKey> dependentProperties = new HashSet<DependencyPropertyKey>();
 
-            private readonly MultiDictionary<ObjectPath.Path, DependencyPropertyKey> pathToDependentProperties =
-                new MultiDictionary<ObjectPath.Path, DependencyPropertyKey>(false);
+            private readonly HashSetMultiDictionary<ObjectPath.Path, DependencyPropertyKey> pathToDependentProperties =
+                new HashSetMultiDictionary<ObjectPath.Path, DependencyPropertyKey>();
 
             private readonly HashSet<ObjectPath.Path> paths = new HashSet<ObjectPath.Path>();
             #endregion

@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Windows;
 using JetBrains.Annotations;
 using System.Linq;
-using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common.ObjectPaths
 {
@@ -15,8 +14,8 @@ namespace Resto.Framework.Common.ObjectPaths
             #region Fields
             private readonly HashSet<PathItem> children = new HashSet<PathItem>();
 
-            private readonly MultiDictionary<DependencyObject, DependencyObject> childToParentObjects =
-                new MultiDictionary<DependencyObject, DependencyObject>(false);
+            private readonly HashSetMultiDictionary<DependencyObject, DependencyObject> childToParentObjects =
+                new HashSetMultiDictionary<DependencyObject, DependencyObject>();
 
             private readonly CountingHashSet<DependencyObject> registeredObjects = new CountingHashSet<DependencyObject>();
 
