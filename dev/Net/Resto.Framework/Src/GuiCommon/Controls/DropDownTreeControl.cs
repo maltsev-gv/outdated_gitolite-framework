@@ -184,7 +184,6 @@ namespace Resto.Framework.UI.Common
         public List<TreeNode> GetCheckedNodes(TreeListNode node)
         {
             var checkedNodes = new List<TreeNode>();
-
             var treeNode = GetTreeNode(node);
             
             if (!treeNode.Visible)
