@@ -181,29 +181,31 @@ namespace Resto.Framework.UI.Common
             GetTreeNode(node).InMenu = state;
         }
 
-        public void GetCheckedNodes(TreeListNode node, ref List<TreeNode> checkedNodes)
+        public List<TreeNode> GetCheckedNodes(TreeListNode node)
         {
+            var checkedNodes = new List<TreeNode>();
+
             var treeNode = GetTreeNode(node);
             
             if (!treeNode.Visible)
-                return;
+                return checkedNodes;
 
             if (treeNode.IsGroupNode())
             {
                 if (treeNode.InMenu == CheckState.Checked)
                 {
                     checkedNodes.Add(treeNode);
-                    return;
+                    return checkedNodes;
                 }
                 else if (treeNode.InMenu == CheckState.Unchecked)
                 {
-                    return;
+                    return checkedNodes;
                 }
                 else
                 {
                     foreach (TreeListNode n in node.Nodes)
                     {
-                        GetCheckedNodes(n, ref checkedNodes);
+                        checkedNodes.AddRange(GetCheckedNodes(n));
                     }
                 }
             }
@@ -212,9 +214,10 @@ namespace Resto.Framework.UI.Common
                 if (treeNode.InMenu == CheckState.Checked)
                 {
                     checkedNodes.Add(treeNode);
-                    return;
+                    return checkedNodes;
                 }
             }
+            return checkedNodes;
         }
 
         public void SetCheckedNode(TreeListNode node)
