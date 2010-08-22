@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Linq;
 
 namespace Resto.Framework.Common
@@ -26,6 +27,21 @@ namespace Resto.Framework.Common
             {
                 dic.Remove(key);
             }
+        }
+
+        public static TValue GetOrAdd<TKey, TValue>(this IDictionary<TKey, TValue> dict, TKey key, Func<TKey, TValue> valueFactory)
+        {
+            Contract.Requires(dict != null);
+            Contract.Requires(key != null);
+            Contract.Requires(valueFactory != null);
+
+            TValue value;
+            if (!dict.TryGetValue(key, out value))
+            {
+                value = valueFactory(key);
+                dict.Add(key, value);
+            }
+            return value;
         }
 
         public static TValue GetOrDefault<TKey, TValue>(this IDictionary<TKey, TValue> dic, TKey key, TValue defaultValue)
