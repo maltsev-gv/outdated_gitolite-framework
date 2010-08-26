@@ -1,5 +1,7 @@
 using DevExpress.XtraGrid.Views.Grid;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
+using DevExpress.XtraGrid;
 namespace Resto.Framework.UI.Common
 {
     public static class RestoGridExtentions
@@ -48,6 +50,49 @@ namespace Resto.Framework.UI.Common
             if (gridView.IsValidRowHandle(parentRowHandle) && gridView.IsGroupRow(parentRowHandle))
             {
                 gridView.ExpandGroupRowFromDownToUp(parentRowHandle);
+            }
+        }
+
+        /// <summary>
+        /// Метод возвращает старшего предка заданной строки
+        /// </summary>
+        public static int GetHighParentRowHandle(this GridView gridView, int rowHandle)
+        {
+            Contract.Requires(gridView != null);
+            Contract.Requires(rowHandle != GridControl.InvalidRowHandle);
+
+            int parent = rowHandle;
+            while (gridView.GetParentRowHandle(parent) != GridControl.InvalidRowHandle)
+            {
+                parent = gridView.GetParentRowHandle(parent);
+            }
+            return parent;
+        }
+
+        /// <summary>
+        /// Метод возвращает все записи, которые находятся в заданной группе
+        /// </summary>
+        /// <param name="groupRowHandle">хэндл строки-группы</param>
+        public static IEnumerable<T> GetChildRowsInGroup<T>(this GridView gridView, int groupRowHandle)
+        {
+            Contract.Requires(gridView != null);
+            Contract.Requires(gridView.IsGroupRow(groupRowHandle));
+
+            int childCount = gridView.GetChildRowCount(groupRowHandle);
+            for (int i = 0; i < childCount; i++)
+            {
+                int childHandle = gridView.GetChildRowHandle(groupRowHandle, i);
+                if (!gridView.IsGroupRow(childHandle))
+                {
+                    yield return (T)gridView.GetRow(childHandle);
+                }
+                else
+                {
+                    foreach (T record in gridView.GetChildRowsInGroup<T>(childHandle))
+                    {
+                        yield return record;
+                    }
+                }
             }
         }
     }
