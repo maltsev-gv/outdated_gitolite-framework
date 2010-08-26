@@ -803,6 +803,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
     <Compile Include="Src\Common\ListMultiDictionary.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
