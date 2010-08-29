@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+
 using JetBrains.Annotations;
 using log4net;
+
 using Resto.Framework.Common;
-using System.Diagnostics.Contracts;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Plugin
 {
@@ -28,10 +31,32 @@ namespace Resto.Framework.Plugin
         #endregion
 
         #region Singleton
-        private readonly static PluginManager instance = new PluginManager();
+
+        private PluginManager()
+        {
+        }
+
+        public static PluginManager CreateForPath(string path)
+        {
+            PluginManager manager = new PluginManager();
+            manager.LoadAndActivatePlugins(path);
+            instance = manager;
+            return manager;
+        }
+
+        private static PluginManager instance;
         public static PluginManager Instance
         {
-            get { return instance; }
+            get
+            {
+                Contract.Ensures(Contract.Result<PluginManager>() != null);
+
+                if (instance == null)
+                {
+                    throw new RestoException("PluginManager was not instantiated yet.");
+                }
+                return instance;
+            }
         }
         #endregion
 
@@ -59,17 +84,18 @@ namespace Resto.Framework.Plugin
         /// <param name="path">Директория с библиотеками</param>
         public static void LoadLibs<T>(ICollection<T> objList, string path)
         {
+            Contract.Requires(objList != null);
+            Contract.Requires(path != null);
+
             try
             {
                 foreach (var pluginFile in Directory.GetFiles(path, ASSEMBLY_SEARCH_MASK))
                 {
-
                     try
                     {
                         Assembly assembly = Assembly.LoadFrom(pluginFile);
                         if (assembly != null)
                         {
-
                             LOG.InfoFormat("Assembly full name: {0}", assembly.FullName);
                             string interfaceFullName = typeof(T).FullName;
                             foreach (Type type in assembly.GetExportedTypes())
@@ -80,7 +106,6 @@ namespace Resto.Framework.Plugin
                                     {
                                         objList.Add((T)Activator.CreateInstance(type));
                                     }
-
                                 }
                                 catch (Exception e)
                                 {
@@ -106,7 +131,7 @@ namespace Resto.Framework.Plugin
         /// </summary>
         /// <param name="path">Директория с плагинами</param>
         /// <returns>Список загруженных плагинов</returns>
-        public IList<IPlugin> LoadPlugins(string path)
+        private IList<IPlugin> LoadPlugins(string path)
         {
             LoadLibs(plugins, path);
             return plugins;
@@ -117,7 +142,7 @@ namespace Resto.Framework.Plugin
         /// </summary>
         /// <param name="path">Директория с адаптерами к плагинам</param>
         /// <returns>Список загруженных адаптеров</returns>
-        public IList<IPluginAdapter> LoadPluginAdapters(string path)
+        private IList<IPluginAdapter> LoadPluginAdapters(string path)
         {
             LoadLibs(adapters, path);
             return adapters;
@@ -126,7 +151,7 @@ namespace Resto.Framework.Plugin
         /// <summary>
         /// Активировать загруженные плагины, подобрав пары совместимых плагинов и адаптеров
         /// </summary>
-        public void Activate()
+        private void Activate()
         {
             foreach (IPluginAdapter adapter in adapters)
             {
@@ -155,6 +180,16 @@ namespace Resto.Framework.Plugin
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Загружает плагины и их адаптеры по указанному пути, а затем активирует их.
+        /// </summary>
+        private void LoadAndActivatePlugins(string pluginsPath)
+        {
+            LoadPlugins(pluginsPath);
+            LoadPluginAdapters(Path.Combine(pluginsPath, Settings.Default.PluginAdaptersRelativeDirectory));
+            Activate();
         }
 
         /// <summary>
