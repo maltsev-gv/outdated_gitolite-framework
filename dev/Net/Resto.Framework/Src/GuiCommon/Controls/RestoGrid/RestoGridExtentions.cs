@@ -95,5 +95,25 @@ namespace Resto.Framework.UI.Common
                 }
             }
         }
+
+        /// <summary>
+        /// Возвращает из данной коллекции ту запись, которая соответствует данному хэндлу строки грида.
+        /// </summary>
+        /// <typeparam name="T">Тип элемента записи грида.</typeparam>
+        /// <param name="rowHandle">Хэндл строки грида для получения по нему записи.</param>
+        /// <returns>Запись коллекции, которая соответствует данному хэндлу строки грида.</returns>
+        public static T GetRow<T>(this GridView gridView, int rowHandle) where T : class
+        {
+            Contract.Requires(gridView != null);
+
+            if (gridView.IsDataRow(rowHandle))
+            {
+                return (T)gridView.GetRow(rowHandle);
+            }
+            else
+            {
+                return null;
+            }
+        }
     }
 }

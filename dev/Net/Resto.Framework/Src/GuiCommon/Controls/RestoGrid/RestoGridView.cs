@@ -4,6 +4,7 @@ using System.ComponentModel;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
+using System.Diagnostics.Contracts;
 
 namespace Resto.Framework.UI.Common
 {    
@@ -196,18 +197,6 @@ namespace Resto.Framework.UI.Common
         {
             base.SetGridControl(grid);
         }
-
-        /// <summary>
-        /// Возвращает из данной коллекции ту запись, которая соответствует данному хэндлу строки грида.
-        /// </summary>
-        /// <typeparam name="T">Тип элемента записи грида.</typeparam>
-        /// <param name="records">Коллекция записей грида.</param>
-        /// <param name="rowHandle">Хэндл строки грида для получения по нему записи.</param>
-        /// <returns>Запись коллекции, которая соответствует данному хэндлу строки грида.</returns>
-        public T GetDataSourceRecordByRowHandle<T>(IList<T> records, int rowHandle)
-        {
-            return records[GetDataSourceRowIndex(rowHandle)];
-        } 
 
         #endregion Methods
 
