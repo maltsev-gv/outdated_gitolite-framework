@@ -15,6 +15,7 @@ namespace Resto.Framework.Common.DependencyTracking
             #region Fields
             private readonly Func<T, object> evaluator;
             private readonly Func<T, Func<object>, object> overridenEvaluator;
+            private readonly InheritanceTree.TypeNode node;
             #endregion
 
             #region Ctors
@@ -25,11 +26,14 @@ namespace Resto.Framework.Common.DependencyTracking
                 this.evaluator = evaluator;
             }
 
-            internal DependentPropertyEvaluator([NotNull] Func<T, Func<object>, object> overridenEvaluator)
+            internal DependentPropertyEvaluator([NotNull] Func<T, Func<object>, object> overridenEvaluator, [NotNull] InheritanceTree.TypeNode node)
             {
                 Debug.Assert(overridenEvaluator != null);
+                Debug.Assert(node != null);
+                Debug.Assert(!node.IsRoot);
 
                 this.overridenEvaluator = overridenEvaluator;
+                this.node = node;
             }
             #endregion
 
@@ -50,13 +54,23 @@ namespace Resto.Framework.Common.DependencyTracking
             {
                 Debug.Assert(dependentProperty != null);
                 Debug.Assert(dependencyObject != null);
+
+                if (IsDeclaration)
+                    DeclarationRecalculatePropertyValue(dependentProperty, dependencyObject);
+                else
+                    OverridenRecalculatePropertyValue(dependentProperty, dependencyObject);
+            }
+
+            private void DeclarationRecalculatePropertyValue([NotNull] DependencyPropertyKey dependentProperty, [NotNull] T dependencyObject)
+            {
+                Debug.Assert(dependentProperty != null);
+                Debug.Assert(dependencyObject != null);
                 Debug.Assert(evaluator != null);
 
                 dependencyObject.SetValue(dependentProperty, evaluator(dependencyObject));
             }
 
-            internal void RecalculatePropertyValue([NotNull] DependencyPropertyKey dependentProperty, [NotNull] T dependencyObject,
-                [NotNull] InheritanceTree.TypeNode node)
+            private void OverridenRecalculatePropertyValue([NotNull] DependencyPropertyKey dependentProperty, [NotNull] T dependencyObject)
             {
                 Debug.Assert(dependentProperty != null);
                 Debug.Assert(dependencyObject != null);

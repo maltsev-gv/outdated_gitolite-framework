@@ -427,7 +427,7 @@ namespace Resto.Framework.Common.DependencyTracking
 
             #region Helpers
             private static TypeNode AddNode<TDerived>([NotNull] IDependenciesTrackerInheritanceWrapper<TDerived> wrapper,
-                [NotNull] TypeNode node) where TDerived : T
+                                                      [NotNull] TypeNode node) where TDerived : T
             {
                 Debug.Assert(wrapper != null);
                 Debug.Assert(node != null);

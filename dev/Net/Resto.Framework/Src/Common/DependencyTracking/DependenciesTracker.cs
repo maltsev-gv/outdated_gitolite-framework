@@ -143,7 +143,7 @@ namespace Resto.Framework.Common.DependencyTracking
             }
 
             tree.VerifyCanAddDependency<TObj>(dependentProperty);
-
+            InvalidateRecalculationCaches();
             tree.GetNodeFor<TObj>().PropsDepsMapping
                 .Add(dependentProperty, paths.Length == 0 ? path : ObjectPath.Merge(paths.StartWith(path)),
                      new DependentPropertyEvaluator(obj => evaluator((TObj)obj)));
@@ -234,7 +234,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 path.StartTrackingChanges(dependencyObject);
             }
 
-            RecalculateDependentPropertiesValues(dependencyObject, node, n => n.PropsDepsMapping.DependentProperties);
+            RecalculateDependentPropertiesValues(dependencyObject);
         }
 
         private void StopTrackingOf([NotNull] T dependencyObject)
@@ -252,51 +252,7 @@ namespace Resto.Framework.Common.DependencyTracking
 
         private void PathDataChanged(ObjectPath.Path path, DependencyObject dependencyObject)
         {
-            var obj = (T)dependencyObject;
-            RecalculateDependentPropertiesValues(obj, tree.GetNearestNodeForObject(obj),
-                n => n.PropsDepsMapping.ContainsPath(path) ? n.PropsDepsMapping[path] : Enumerable.Empty<DependencyPropertyKey>());
-        }
-
-        private static void RecalculateDependentPropertiesValues([NotNull] T dependencyObject, [NotNull] InheritanceTree.TypeNode node,
-            [NotNull] Func<InheritanceTree.TypeNode, IEnumerable<DependencyPropertyKey>> dependentPropertiesAccessor)
-        {
-            Debug.Assert(dependencyObject != null);
-            Debug.Assert(node != null);
-            Debug.Assert(dependentPropertiesAccessor != null);
-
-            RecalculateDependentPropertiesValues(dependencyObject, node,
-                new HashSet<DependencyPropertyKey>(node.WithAncestors.SelectMany(dependentPropertiesAccessor)));
-        }
-
-        private static void RecalculateDependentPropertiesValues([NotNull] T dependencyObject, [NotNull] InheritanceTree.TypeNode node,
-            [NotNull] HashSet<DependencyPropertyKey> props)
-        {
-            Debug.Assert(dependencyObject != null);
-            Debug.Assert(node != null);
-            Debug.Assert(props != null);
-
-
-            if (props.Count == 0)
-                return;
-
-            var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).MemoizeAll();
-
-            foreach (var dependentProperty in propsToProcess)
-            {
-                var evaluator = node.PropsDepsMapping[dependentProperty];
-                if (evaluator.IsDeclaration)
-                    evaluator.RecalculatePropertyValue(dependentProperty, dependencyObject);
-                else
-                    evaluator.RecalculatePropertyValue(dependentProperty, dependencyObject, node);
-            }
-
-            props.ExceptWith(propsToProcess);
-
-            if (props.Count > 0)
-            {
-                Debug.Assert(!node.IsRoot);
-                RecalculateDependentPropertiesValues(dependencyObject, node.Parent, props);
-            }
+            RecalculateDependentPropertiesValues((T)dependencyObject, path);
         }
         #endregion
     }

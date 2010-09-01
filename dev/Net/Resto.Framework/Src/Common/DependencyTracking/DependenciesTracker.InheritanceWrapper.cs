@@ -110,7 +110,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 return node.GetWrapper<TDerived>();
 
             tree.VerifyCanAddNodeFor<TDerived>();
-
+            InvalidateRecalculationCaches();
             return tree.AddNode(new InheritanceWrapper<TDerived>(this)).GetWrapper<TDerived>();
         }
 
@@ -218,7 +218,7 @@ namespace Resto.Framework.Common.DependencyTracking
                 }
 
                 tracker.tree.VerifyCanOverrideDependency<TDerived>(dependentProperty);
-
+                tracker.InvalidateRecalculationCaches();
                 var path = additionalPaths.Length == 0
                     ? null 
                     : additionalPaths.Length == 1 
@@ -227,7 +227,7 @@ namespace Resto.Framework.Common.DependencyTracking
 
                 Node.PropsDepsMapping
                     .Add(dependentProperty, path,
-                         new DependentPropertyEvaluator((obj, baseValueLazy) => evaluator((TDerived)obj, () => (TProp)baseValueLazy())));
+                         new DependentPropertyEvaluator((obj, baseValueLazy) => evaluator((TDerived)obj, () => (TProp)baseValueLazy()), Node));
 
                 return this;
             }

@@ -814,6 +814,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
     <Compile Include="Src\Common\ArrayExtensions.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
     <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
     <Compile Include="Src\Common\ListMultiDictionary.cs" />

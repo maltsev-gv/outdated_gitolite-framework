@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Windows;
 using JetBrains.Annotations;
 
@@ -13,7 +12,6 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
         private readonly CountingMultiDictionary<DependencyObject, PropertyChangedCallback> objectToHandlers =
                 new CountingMultiDictionary<DependencyObject, PropertyChangedCallback>();
-        private readonly ReaderWriterLockSlim mapLock = new ReaderWriterLockSlim();
         #endregion
 
         #region Ctor
@@ -39,9 +37,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
                 throw new ArgumentNullException("propertyChangedCallback");
 
 
-            mapLock.EnterWriteLock();
             objectToHandlers.AddOne(dependencyObject, propertyChangedCallback);
-            mapLock.ExitWriteLock();
         }
 
         public virtual void RemoveValueChanged([NotNull] DependencyObject dependencyObject, [NotNull] PropertyChangedCallback propertyChangedCallback)
@@ -52,27 +48,17 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
                 throw new ArgumentNullException("propertyChangedCallback");
 
 
-            mapLock.EnterWriteLock();
             objectToHandlers.RemoveOne(dependencyObject, propertyChangedCallback);
-            mapLock.ExitWriteLock();
         }
 
         protected IList<PropertyChangedCallback> GetHandlersFor(DependencyObject dependencyObject)
         {
-            mapLock.EnterReadLock();
-            var callbacks = objectToHandlers.Get(dependencyObject);
-            mapLock.ExitReadLock();
-
-            return callbacks;
+            return objectToHandlers.Get(dependencyObject);
         }
 
         protected bool HasSubscribers()
         {
-            mapLock.EnterReadLock();
-            var hasSubscribers = objectToHandlers.Count > 0;
-            mapLock.ExitReadLock();
-
-            return hasSubscribers;
+            return objectToHandlers.Count > 0;
         }
         #endregion
 
