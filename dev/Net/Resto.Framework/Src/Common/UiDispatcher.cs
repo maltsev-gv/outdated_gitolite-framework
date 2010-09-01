@@ -22,7 +22,7 @@ namespace Resto.Framework.Common
                 {
                     if (appDispatcher == null)
                     {
-                        Interlocked.Exchange(ref appDispatcher, Application.Current.Dispatcher);
+                        Interlocked.Exchange(ref appDispatcher, Application.Current != null ? Application.Current.Dispatcher : Dispatcher.CurrentDispatcher);
                         appDispatcher.UnhandledException += HandleUiDispatcherException;
                     }
                 }
