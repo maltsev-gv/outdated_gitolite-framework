@@ -1290,6 +1290,36 @@
             Returns an observable sequence that is the result of invoking the selector on a connectable observable sequence that shares a single subscription to the underlying source.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.Publish``3(System.IObservable{``0},System.IObservable{``1},System.Func{System.IObservable{``0},System.IObservable{``1},System.IObservable{``2}})">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on connectable observable sequences that share a single subscription to each underlying source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Publish``3(System.IObservable{``0},System.IObservable{``1},System.Func{System.IObservable{``0},System.IObservable{``1},System.IObservable{``2}},System.Concurrency.IScheduler)">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on connectable observable sequences that share a single subscription to each underlying source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Publish``4(System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.Func{System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.IObservable{``3}})">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on connectable observable sequences that share a single subscription to each underlying source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Publish``4(System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.Func{System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.IObservable{``3}},System.Concurrency.IScheduler)">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on connectable observable sequences that share a single subscription to each underlying source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Publish``5(System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.IObservable{``3},System.Func{System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.IObservable{``3},System.IObservable{``4}})">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on connectable observable sequences that share a single subscription to each underlying source.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Publish``5(System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.IObservable{``3},System.Func{System.IObservable{``0},System.IObservable{``1},System.IObservable{``2},System.IObservable{``3},System.IObservable{``4}},System.Concurrency.IScheduler)">
+            <summary>
+            Returns an observable sequence that is the result of invoking the selector on connectable observable sequences that share a single subscription to each underlying source.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.Prune``1(System.IObservable{``0})">
             <summary>
             Returns a connectable observable sequence that shares a single subscription to the underlying source containing only the last notification.
