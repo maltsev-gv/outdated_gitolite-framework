@@ -14,5 +14,7 @@ namespace Resto.Framework.Common.CardProcessor
         List<string> ComBarcodeScanerPort { get; set; }
         bool UseKeyboardBarcodeScaner { get; set; }
         string ComIikoCardPort { get; set; }
+
+        string ProximusPortName { get; set; }
     }
 }
