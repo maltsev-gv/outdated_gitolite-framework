@@ -34,6 +34,11 @@ namespace Resto.Framework.Common
             return objectInterfaceName + "_" + objectUniqueIdentifier;
         }
 
+        public static int GetObjectIdentifierFromChannelName(string channelName, string objectInterfaceName)
+        {
+            return int.Parse(channelName.Substring(objectInterfaceName.Length + 1));
+        }
+
         public static string GetObjectUrl(string channelName)
         {
             return "ipc://" + channelName + "/" + SERVER_CHANNEL_NAME;
@@ -206,6 +211,13 @@ namespace Resto.Framework.Common
             Type objectType = typeof(T);
             IEnumerable<string> registeredChannels = GetAllRegisteredChannels(objectType.Name);
             return registeredChannels.Select(channelName => GetObjectFromChannel<T>(channelName)).ToList();
+        }
+
+        public static IEnumerable<int> GetAllRegisteredObjectsIdentifiers<T>()
+        {
+            var typeName = typeof(T).Name;
+            return GetAllRegisteredChannels(typeName)
+                .Select(channelName => GetObjectIdentifierFromChannelName(channelName, typeName));
         }
 
         #endregion Methods
