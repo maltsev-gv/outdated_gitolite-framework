@@ -1,9 +1,54 @@
 ﻿using System;
+using System.Linq;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
     public static class LanguageUtils
     {
+        /// <summary>
+        /// Выбирает форму множественного числа слова в соответствии с количеством. 
+        /// </summary>
+        /// <param name="count">Количество (от 0 до <see cref="int.MaxValue"><c>Int32.MaxValue</c></see>).</param>
+        /// <param name="wordPluralForms">Формы слова, перечисленные через точку с запятой</param>
+        /// <returns>
+        /// Слово в нужной форме множественного числа
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="count"/><c> &lt; 0</c>.
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="wordPluralForms"/><c> == null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="wordPluralForms"/> не содержит непустых форм слова (состоит из пробелов и точек с запятой).
+        /// </exception>
+        [NotNull]
+        public static string SelectWordFormAccordingToCount(int count, [NotNull] string wordPluralForms)
+        {
+            if (wordPluralForms == null)
+                throw new ArgumentNullException("wordPluralForms");
+
+            var pluralForms = wordPluralForms
+                .Split(';')
+                .Select(s => s.Trim())
+                .Where(s => !string.IsNullOrEmpty(s))
+                .ToList();
+
+            if (pluralForms.Count == 0)
+                throw new ArgumentException("Parameter contains no word forms", "wordPluralForms");
+
+            if (pluralForms.Count < 3)
+            {
+                var defaultWordForm = pluralForms.Last();
+                while (pluralForms.Count < 3)
+                {
+                    pluralForms.Add(defaultWordForm);
+                }
+            }
+            return SelectWordFormAccordingToCount(count, pluralForms[0], pluralForms[1], pluralForms[2]);
+        }
+
         /// <summary>
         /// Выбирает форму множественного числа слова в соответствии с количеством. 
         /// </summary>
@@ -31,10 +76,11 @@ namespace Resto.Framework.Common
         /// <paramref name="wordWithEndFrom2To4"/><c> == null</c> или
         /// <paramref name="wordWithEndFrom5To0"/><c> == null</c>.
         /// </exception>
-        public static string SelectWordFormAccordingToCount(int count, string wordWithEndFor1, string wordWithEndFrom2To4, string wordWithEndFrom5To0)
+        [NotNull]
+        public static string SelectWordFormAccordingToCount(int count, [NotNull] string wordWithEndFor1, [NotNull] string wordWithEndFrom2To4, [NotNull] string wordWithEndFrom5To0)
         {
             if (count < 0)
-                throw new ArgumentOutOfRangeException("count", count, "Count must be between 0 and Int32.MaxValue.");
+                throw new ArgumentOutOfRangeException("count", count, "Count must be greater than zero.");
             if (wordWithEndFor1 == null)
                 throw new ArgumentNullException("wordWithEndFor1");
             if (wordWithEndFrom2To4 == null)
