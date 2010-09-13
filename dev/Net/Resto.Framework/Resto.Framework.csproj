@@ -905,6 +905,9 @@
     <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
     <Compile Include="Src\GuiCommon\IMessageShower.cs" />
     <Compile Include="Src\GuiCommon\MessageShower.cs" />
+    <Compile Include="Src\Localization\Localizer.cs" />
+    <Compile Include="Src\Localization\LocalizersManager.cs" />
+    <Compile Include="Src\Localization\ResourceLoader.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\DocPreprocess.xslt" />
