@@ -24,11 +24,6 @@ namespace Resto.Framework.Common
         //public const string SHORT_LOG_PATTERN = @"[%date{HH:mm:ss,fff}] %5p [%t] - %m%n";
 
         /// <summary>
-        /// Маска форматирования лога с выравниванием по столбцам.
-        /// </summary>
-        public const string ALLIGNED_LOG_PATTERN = @"[%date{yyyy-MM-dd HH:mm:ss,fff}] %5p [%3.3t] [%20.20type{1}:%-24.24M] - %m%n";
-
-        /// <summary>
         /// Уровень лога по умолчанию (DEBUG)
         /// </summary>
         public const string DEFAULT_LOG_THRESHOLD = "DEBUG";
