@@ -270,6 +270,12 @@ namespace Resto.Framework.Common
                 SystemIcons.Error, 0, MessageBoxIcon.Error);
         }
 
+        public static void ShowErrorMessage(IWin32Window owner, string text)
+        {
+            ShowMessageBox(owner, text, "Ошибка", new DialogResult[] { DialogResult.OK },
+                SystemIcons.Error, 0, MessageBoxIcon.Error);
+        }
+
         public static DialogResult ShowWarningMessage(IWin32Window owner, string text)
         {
             return ShowMessageBox(owner, text, "Предупреждение", new DialogResult[] { DialogResult.Yes, DialogResult.Cancel },
