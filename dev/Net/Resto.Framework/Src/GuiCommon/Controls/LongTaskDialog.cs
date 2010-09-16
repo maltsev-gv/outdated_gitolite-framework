@@ -8,18 +8,23 @@ namespace Resto.Framework.UI.Common
     public partial class LongTaskDialog : XtraForm
     {
         #region Constructors
+
         public LongTaskDialog()
         {
             InitializeComponent();
         }
+
         #endregion Constructors
 
         #region Events
+
         public event DoWorkEventHandler DoWork;
         public event RunWorkerCompletedEventHandler RunWorkerCompleted;
+
         #endregion Events
 
         #region Methods
+
         public new DialogResult ShowDialog()
         {
             backgroundWorker.RunWorkerAsync();
@@ -43,24 +48,29 @@ namespace Resto.Framework.UI.Common
             dialog.DoWork += (sender, e) => action();
             return dialog.ShowDialog();
         }
+
         #endregion Methods
 
         #region Properties
+
         public string Caption
         {
             get { return Text; }
             set { Text = value; }
         }
+
         public string MessageText
         {
             get { return labelMessage.Text; }
             set { labelMessage.Text = value; }
         }
+
         public string WaitText
         {
             get { return labelWait.Text; }
             set { labelWait.Text = value; }
         }
+
         public bool SupportsCancellation
         {
             get { return backgroundWorker.WorkerSupportsCancellation; }
@@ -70,9 +80,11 @@ namespace Resto.Framework.UI.Common
                 buttonCancel.Enabled = value;
             }
         }
+
         #endregion Properties
 
         #region Event Handlers
+
         private void OnDoWork(object sender, DoWorkEventArgs e)
         {
             var handler = DoWork;
@@ -81,6 +93,7 @@ namespace Resto.Framework.UI.Common
                 handler(sender, e);
             }
         }
+
         private void OnRunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             var handler = RunWorkerCompleted;
@@ -90,6 +103,7 @@ namespace Resto.Framework.UI.Common
             }
             DialogResult = !e.Cancelled ? DialogResult.OK : DialogResult.Cancel;
         }
+
         private void OnFormClosing(object sender, FormClosingEventArgs e)
         {
             if (!backgroundWorker.IsBusy) return;
@@ -99,6 +113,7 @@ namespace Resto.Framework.UI.Common
             if (backgroundWorker.WorkerSupportsCancellation)
                 backgroundWorker.CancelAsync();
         }
+
         #endregion Event Handlers
     }
 }
