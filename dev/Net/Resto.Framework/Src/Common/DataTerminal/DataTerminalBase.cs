@@ -27,8 +27,6 @@ namespace Resto.Framework.Common.DataTerminal
 
         #endregion Constructor
 
-        #region Properties
-
         #region IDataTerminalConfig Members
 
         public string Name
@@ -95,8 +93,6 @@ namespace Resto.Framework.Common.DataTerminal
         {
             return Name;
         }
-
-        #endregion Properties
     }
     #endregion DataTerminalBase
 }
