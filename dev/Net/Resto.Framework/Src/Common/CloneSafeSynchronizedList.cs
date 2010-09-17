@@ -1,6 +1,7 @@
-﻿namespace System.Collections.Generic
-{
+﻿using System.Collections.ObjectModel;
 
+namespace System.Collections.Generic
+{
     public static class CollectionsHelper
     {
         public static CloneSafeSynchronizedList<T> ToCloneSafeList<T>(this IEnumerable<T> list)
@@ -24,16 +25,41 @@
         }
     }
 
-    public class DeepCloneSafeSynchronizedList<T> : CloneSafeSynchronizedList<T> where T : ICloneable
+    public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, IClonebleList<T>
+    {
+        #region Contructors
+        public CloneSafeSynchronizedList()
+        {}
+
+        public CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
+            : base(syncRoot, list)
+        {}
+        #endregion
+
+        #region Implementation of ICloneable
+        public object Clone()
+        {
+            return GetClone();
+        }
+
+        protected virtual object GetClone()
+        {
+            lock (SyncRoot)
+            {
+                return new CloneSafeSynchronizedList<T>(new object(), this);
+            }
+        }
+        #endregion
+    }
+
+    public sealed class DeepCloneSafeSynchronizedList<T> : CloneSafeSynchronizedList<T> where T : ICloneable
     {
         public DeepCloneSafeSynchronizedList()
-        {
-        }
+        {}
 
         public DeepCloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
             : base(syncRoot, list)
-        {
-        }
+        {}
 
         protected override object GetClone()
         {
@@ -48,38 +74,16 @@
             }
         }
     }
-    public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, IClonebleList<T>
+
+    public sealed class ReadOnlyDeepCloneSafeSynchronizedList<T> : ReadOnlyCollection<T> where T : ICloneable
     {
-        #region Contructors
+        public ReadOnlyDeepCloneSafeSynchronizedList(DeepCloneSafeSynchronizedList<T> list)
+            : base(list)
+        {}
 
-        public CloneSafeSynchronizedList()
+        public object SyncRoot
         {
-
+            get { return ((ICollection)this).SyncRoot; }
         }
-
-        public CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
-            : base(syncRoot, list)
-        {
-
-        }
-
-        #endregion
-
-        #region Implementation of ICloneable
-
-        public object Clone()
-        {
-            return GetClone();
-        }
-
-        protected virtual object GetClone()
-        {
-            lock (SyncRoot)
-            {
-                return new CloneSafeSynchronizedList<T>(new object(), this);
-            }
-        }
-
-        #endregion
     }
 }

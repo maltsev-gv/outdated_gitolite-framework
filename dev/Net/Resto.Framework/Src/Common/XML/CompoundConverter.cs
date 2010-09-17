@@ -351,6 +351,7 @@ namespace Resto.Framework.Xml
                 {
                     PersistedEntity entity = (PersistedEntity)obj;
                     context.OnDeserialized(entity);
+                    entity.AfterDeserialization();
                 }
                 return obj;
             }

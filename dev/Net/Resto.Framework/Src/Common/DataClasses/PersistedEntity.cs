@@ -67,6 +67,9 @@ namespace Resto.Framework.Data
             get { return modified; }
             set { modified = value; }
         }
+
+        public virtual void AfterDeserialization()
+        {}
     }
 
 }
