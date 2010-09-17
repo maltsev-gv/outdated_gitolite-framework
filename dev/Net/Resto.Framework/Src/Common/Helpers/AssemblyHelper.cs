@@ -61,30 +61,32 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// —оздать экземпл€р типа из заданой сборки (должна раполагатьс€ в одном каталоге с приложением)
+        /// —оздать экземпл€р типа из заданой сборки
         /// </summary>
         /// <typeparam name="T">“ип объекта</typeparam>
-        /// <param name="assemblyName">»м€ сборки</param>
+        /// <param name="assemblyNameOrPath">»м€ сборки (в этом случае будет братьс€ из одного каталога с исполн€емым модулем) 
+        /// или полный путь к ней</param>
         /// <param name="typeName">»м€ типа</param>
         /// <param name="separateDomain">true - сборка будет загружена в отдельный домен / false - в текущий</param>
         /// <param name="domain">AppDomain, куда загружена сборка</param>
         /// <returns>“ипизированный экземпл€р объекта</returns>
-        public static T GetInstanceFrom<T>(string assemblyName, string typeName, bool separateDomain, out AppDomain domain)
+        public static T GetInstanceFrom<T>(string assemblyNameOrPath, string typeName, bool separateDomain, 
+            out AppDomain domain)
         {
-            // получаем полное им€ файла сборки
-            assemblyName = AppDomain.CurrentDomain.BaseDirectory + assemblyName;
-            // если сборки нет - генерируем исключение
-            if (!File.Exists(assemblyName))
+            // получаем путь к сборке
+            var assemblyPath = assemblyNameOrPath;
+            if (!File.Exists(assemblyNameOrPath))
             {
-                throw new RestoException(
-                    String.Format("Assembly not found: '{0}'",
-                    assemblyName));
+                assemblyPath = AppDomain.CurrentDomain.BaseDirectory + assemblyNameOrPath;
+            }
+            // если сборки нет - генерируем исключение
+            if (!File.Exists(assemblyPath))
+            {
+                throw new RestoException(String.Format("Assembly not found: '{0}'", assemblyPath));
             }
 
-            logWrapper.Log.DebugFormat(
-                "Try to load assembly {0} and create instance of {1}",
-                assemblyName,
-                typeName);
+            logWrapper.Log.DebugFormat("Try to load assembly {0} and create instance of {1}",
+                assemblyPath, typeName);
 
             if (separateDomain)
             {
@@ -95,7 +97,7 @@ namespace Resto.Framework.Common
                             ApplicationBase = AppDomain.CurrentDomain.BaseDirectory
                         };
 
-                domain = AppDomain.CreateDomain(assemblyName, null, setup);
+                domain = AppDomain.CreateDomain(assemblyPath, null, setup);
             }
             else
             {
@@ -103,16 +105,12 @@ namespace Resto.Framework.Common
             }
 
             // получаем инстанс объекта
-            object instance = domain.CreateInstanceFromAndUnwrap(
-                assemblyName,
-                typeName);
+            object instance = domain.CreateInstanceFromAndUnwrap(assemblyPath, typeName);
 
             if (instance == null)
             {
-                throw new RestoException(
-                    String.Format("Can not create instance of type '{0}' from assembly '{1}'",
-                    typeName,
-                    assemblyName));
+                throw new RestoException(String.Format("Can not create instance of type '{0}' from assembly '{1}'",
+                    typeName, assemblyPath));
             }
 
             return (T)instance;
