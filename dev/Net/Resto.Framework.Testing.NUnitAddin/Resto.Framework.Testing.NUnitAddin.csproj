@@ -82,6 +82,7 @@
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="RandomDataLoggingAspect.cs" />
     <Compile Include="CustomActionsMockAspect.cs" />
+    <Compile Include="ResetLazyObjectAspect.cs" />
     <Compile Include="TestDecorator.cs" />
     <Compile Include="TestDecoratorAspectBase.cs" />
     <Compile Include="UnityMockAspect.cs" />

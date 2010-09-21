@@ -48,6 +48,7 @@ namespace Resto.Framework.Testing.NUnitAddin
             var decorators = host.GetExtensionPoint("TestDecorators");
             if (decorators == null) return false;
 
+            testDecorators.Add(new ResetLazyObjectAspect());
             testDecorators.Add(new MockeryAspect());
             testDecorators.Add(new MockFieldAspect());
             testDecorators.Add(new MockeryVerifyAspect());
