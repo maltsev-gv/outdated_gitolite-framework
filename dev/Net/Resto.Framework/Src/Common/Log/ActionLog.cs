@@ -112,8 +112,8 @@ namespace Resto.Framework.Common.Log
             public override string ToString()
             {
                 return Param == null
-                    ? string.Format("{0:dd.MM.yy hh:mm:ss.fff}, {1}", Dt, ActionName)
-                    : string.Format("{0:dd.MM.yy hh:mm:ss.fff}, {1}, {2}", Dt, ActionName, Param);
+                    ? string.Format("{0:dd.MM.yy HH:mm:ss.fff}, {1}", Dt, ActionName)
+                    : string.Format("{0:dd.MM.yy HH:mm:ss.fff}, {1}, {2}", Dt, ActionName, Param);
             }
 
             public override bool Equals(object obj)
