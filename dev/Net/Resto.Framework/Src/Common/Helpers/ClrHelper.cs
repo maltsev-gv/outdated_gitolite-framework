@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace Resto.Framework.Common.Helpers
 {
-    public static class CLRHelper
+    public static class ClrHelper
     {
         [DllImport("kernel32.dll")]
         private static extern bool SetProcessWorkingSetSize(IntPtr proc, int min, int max);
