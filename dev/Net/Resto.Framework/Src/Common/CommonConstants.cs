@@ -65,6 +65,11 @@ namespace Resto.Framework.Common
         /// </summary>
         public static readonly int MaxFlyersPerOrder = 100;
 
+        /// <summary>
+        /// Максимальная стоимость заказа, размер платежа.
+        /// </summary>
+        public const decimal MaxOrderSum = 100000000m;
+
         #endregion
 
         #region Banquet, Reserve, Delivery
@@ -164,7 +169,7 @@ namespace Resto.Framework.Common
         /// Ширина ленты при печати полного отчета.
         /// </summary>
         public const int FullReportTapeWidth = 50;
-        
+
         /// <summary>
         /// Ширина ленты виртуального принтера.
         /// </summary>
@@ -202,7 +207,7 @@ namespace Resto.Framework.Common
         /// Время, в течение которого должен показываться тултип (например, при нажатии на блюдо в заказе)
         /// </summary>
         public static readonly TimeSpan TooltupVisibilityDuration = new TimeSpan(0, 0, 5); //5 секунд
-        
+
         #endregion
 
         #region Close cafe session
