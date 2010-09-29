@@ -1,8 +1,9 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 
 namespace Resto.Framework
 {
-    public abstract class DpChangedBaseEventArgs
+    public abstract class DpChangedBaseEventArgs : EventArgs
     {
         public abstract object OldValueUntyped { get; }
         public abstract object NewValueUntyped { get; }
@@ -24,4 +25,6 @@ namespace Resto.Framework
         public override object OldValueUntyped { get { return OldValue; } }
         public override object NewValueUntyped { get { return NewValue; } }
     }
+
+    public delegate void DpChangedEventHandler<TProp>(object sender, DpChangedEventArgs<TProp> args);
 }
