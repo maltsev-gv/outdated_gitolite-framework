@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraPivotGrid.Data;
 
@@ -24,12 +26,19 @@ namespace Resto.Framework.UI.Common
 
         public bool IsCustomFieldUniqueValuesEnabled { get { return CustomFieldUniqueValues != null; } }
 
-
         internal object[] GetCustomFieldUniqueValue(PivotGridFieldBase field)
         {
             var args = new PivotGridCustomFieldUniqueValuesEventArgs(field);
             OnCustomFieldUniqueValues(args);
             return args.Values;
+        }
+
+        /// <summary>
+        /// Получить типизированную коллекцию полей.
+        /// </summary>
+        public virtual IEnumerable<PivotGridField> PivotGridFields
+        {
+            get { return Fields.Cast<PivotGridField>().ToArray(); }
         }
     }
 }
