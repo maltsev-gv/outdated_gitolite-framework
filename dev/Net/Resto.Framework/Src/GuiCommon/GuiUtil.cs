@@ -5,6 +5,7 @@ using System.Threading;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
 {
@@ -177,11 +178,14 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками подтверждения и отмены с заголовком по умолчанию.
+        /// Показывает модальный диалог с кнопками подтверждения и отмены с заголовком диалога по умолчанию.
         /// </summary>
+        /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
+        /// <param name="message">Текст для отображения в диалоге.</param>
+        /// <param name="confirmButtonCaption">Текст для отображения в кнопке подтверждения.</param>
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string message, string confirmButtonCaption)
         {
-            return ShowConfirmationDialog(owner, message, "Подтверждение", confirmButtonCaption);
+            return ShowConfirmationDialog(owner, message, Resources.DefaultConfirmationDialogCaption, confirmButtonCaption);
         }
 
         /// <summary>

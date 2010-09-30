@@ -130,4 +130,7 @@
   <data name="DocPreProcess" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Src\Common\Print\VirtualTape\DocPreprocess.xslt;System.String</value>
   </data>
+  <data name="DefaultConfirmationDialogCaption" xml:space="preserve">
+    <value>Подтверждение</value>
+  </data>
 </root>

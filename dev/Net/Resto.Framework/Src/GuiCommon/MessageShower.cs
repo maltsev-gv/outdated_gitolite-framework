@@ -1,7 +1,6 @@
 using System.Windows.Forms;
-using Resto.Framework.Common;
 
-namespace Resto.UI.PriceCategoriesManager
+namespace Resto.Framework.Common
 {
     /// <summary>
     /// –еализует <see cref="IMessageShower"/>.
@@ -10,6 +9,10 @@ namespace Resto.UI.PriceCategoriesManager
     {
         private readonly IWin32Window handle;
 
+        /// <summary>
+        /// »нициализирует новый экземпл€р класса <see cref="MessageShower"/>.
+        /// </summary>
+        /// <param name="handle">»нтерфейс с хэндлом окна дл€ вывода сообщени€ в потоке, в котором это окно было создано.</param>
         public MessageShower(IWin32Window handle)
         {
             this.handle = handle;
