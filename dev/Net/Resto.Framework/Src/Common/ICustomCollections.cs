@@ -1,11 +1,12 @@
 ﻿namespace System.Collections.Generic
 {
-    public interface IClonebleDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICloneable
+    public interface ICloneableDictionary<TKey, TValue> : IDictionary<TKey, TValue>
     {
-        IClonebleDictionary<TKey, TValue> CloneTyped();
+        ICloneableDictionary<TKey, TValue> Clone();
     }
 
-    public interface IClonebleList<T> : IList<T>, ICloneable
+    public interface ICloneableList<T> : IList<T>
     {
+        ICloneableList<T> Clone();
     }
 }

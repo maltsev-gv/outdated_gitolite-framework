@@ -25,21 +25,18 @@ namespace System.Collections.Generic
         }
     }
 
-    public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, IClonebleList<T>
+    public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, ICloneableList<T>
     {
-        #region Contructors
         public CloneSafeSynchronizedList()
         {}
 
         public CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
             : base(syncRoot, list)
         {}
-        #endregion
 
-        #region Implementation of ICloneable
-        public object Clone()
+        public ICloneableList<T> Clone()
         {
-            return GetClone();
+            return (ICloneableList<T>)GetClone();
         }
 
         protected virtual object GetClone()
@@ -49,7 +46,6 @@ namespace System.Collections.Generic
                 return new CloneSafeSynchronizedList<T>(new object(), this);
             }
         }
-        #endregion
     }
 
     public sealed class DeepCloneSafeSynchronizedList<T> : CloneSafeSynchronizedList<T> where T : ICloneable

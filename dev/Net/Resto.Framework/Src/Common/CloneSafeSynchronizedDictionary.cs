@@ -1,6 +1,6 @@
 ﻿namespace System.Collections.Generic
 {
-    public class CloneSafeSynchronizedDictionary<TKey, TValue> : IClonebleDictionary<TKey, TValue>, IDictionary, ICloneable
+    public sealed class CloneSafeSynchronizedDictionary<TKey, TValue> : ICloneableDictionary<TKey, TValue>, IDictionary
     {
         #region Fields / Properties
 
@@ -237,15 +237,8 @@
 
         #endregion
 
-        #region ICloneable Members
-        public object Clone()
-        {
-            return CloneTyped();
-        }
-        #endregion
-
-        #region IClonebleDictionary<TKey,TValue> Members
-        public IClonebleDictionary<TKey, TValue> CloneTyped()
+        #region ICloneableDictionary<TKey,TValue> Members
+        public ICloneableDictionary<TKey, TValue> Clone()
         {
             lock (syncRoot)
             {
