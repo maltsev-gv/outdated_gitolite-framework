@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Resto.Framework.Common.Log
 {
-    public class ActionLog
+    public sealed class ActionLog
     {
         private const int EntriesMaxCount = 100;
         public static readonly ActionLog Instance = new ActionLog();
@@ -17,7 +17,7 @@ namespace Resto.Framework.Common.Log
         {
             Enqueue(new ActionLogEntry(actionName));
         }
-        
+
         public void LogAction(string actionName, object param)
         {
             Enqueue(new ActionLogEntry(actionName, param));
@@ -149,13 +149,13 @@ namespace Resto.Framework.Common.Log
 
             public override string ToString()
             {
-                return string.Format("{0:dd.MM.yy hh:mm:ss.fff}, MessageBox \"{1}:{2}\" -> {3} ", Dt, Text, Caption, Result);
+                return string.Format("{0:dd.MM.yy HH:mm:ss.fff}, MessageBox \"{1}:{2}\" -> {3} ", Dt, Text, Caption, Result);
             }
         }
 
         private struct ChooserLogEntry
         {
-            
+
         }
 
         private struct NavigationLogEntry
@@ -200,7 +200,7 @@ namespace Resto.Framework.Common.Log
                 for (var i = 0; i < navs.Length; i++)
                     navsStr[i] = navs[navs.Length - i - 1].ToString();
 
-                return string.Format("{0:dd.MM.yy hh:mm:ss.fff}, {1}", Dt, string.Join(", ", navsStr));
+                return string.Format("{0:dd.MM.yy HH:mm:ss.fff}, {1}", Dt, string.Join(", ", navsStr));
             }
 
             public override bool Equals(object obj)
@@ -225,7 +225,7 @@ namespace Resto.Framework.Common.Log
             private struct Navigation
             {
                 public Type StateFrom;
-                public Type StateTo; 
+                public Type StateTo;
                 public bool IsBack;
 
                 public override string ToString()
