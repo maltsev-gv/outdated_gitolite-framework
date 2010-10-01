@@ -89,8 +89,10 @@ namespace Resto.Framework.Common
         [DllImport("gdi32.dll", EntryPoint = "DeleteObject")]
         public static extern bool DeleteObject(IntPtr hObject);
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        public static extern bool SetDllDirectory(string pathName);
+
         [ReliabilityContract(Consistency.WillNotCorruptState, Cer.Success), DllImport("kernel32.dll", SetLastError = true)]
         internal static extern void ZeroMemory(IntPtr handle, uint length);
-
     }
 }
