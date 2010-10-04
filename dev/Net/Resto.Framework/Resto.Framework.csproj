@@ -305,7 +305,6 @@
     </Compile>
     <Compile Include="Src\Common\CSV\MissingFieldAction.cs" />
     <Compile Include="Src\Common\CSV\ParseErrorAction.cs" />
-    <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs" />
     <Compile Include="Src\Common\DataAccess\BDE\Dbi.cs" />
     <Compile Include="Src\Common\DataAccess\BDE\DbiCursor.cs" />
     <Compile Include="Src\Common\DataAccess\BDE\DbiDatabase.cs" />
@@ -700,6 +699,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.resx">
       <SubType>Designer</SubType>
+      <CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ExceptionMessage.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
       <DependentUpon>ActiveButton.cs</DependentUpon>
@@ -810,6 +812,11 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Src\Common\CommandLineParameters.cs" />
+    <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ExceptionMessage.resx</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\DataClasses\SerializableDictionary.cs" />
     <Compile Include="Src\Common\DataTerminal\DataTerminalBase.cs" />
     <Compile Include="Src\Common\DataTerminal\IDataTerminalConfig.cs" />
