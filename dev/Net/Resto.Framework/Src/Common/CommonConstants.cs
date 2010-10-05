@@ -5,7 +5,7 @@ namespace Resto.Framework.Common
     /// <summary>
     /// Магические константы.
     /// </summary>
-    public class CommonConstants
+    public static class CommonConstants
     {
         #region Order
 
@@ -63,7 +63,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальное количество флаеров в заказе
         /// </summary>
-        public static readonly int MaxFlyersPerOrder = 100;
+        public const int MaxFlyersPerOrder = 100;
 
         /// <summary>
         /// Максимальная стоимость заказа, размер платежа.
@@ -140,12 +140,17 @@ namespace Resto.Framework.Common
         #region Diagnostics
 
         /// <summary>
-        /// Порог свободного места на диске при работе фронта, когда выдаётся предупреждение (в мибибайтах).
+        /// 1 мебибайт в байтах.
+        /// </summary>
+        public const long MegabyteInBytes = 1 << 20;
+
+        /// <summary>
+        /// Порог свободного места на диске при работе фронта, когда выдаётся предупреждение (в мебибайтах).
         /// </summary>
         public const long MinimumFreeSpaceWarningMB = 200;
 
         /// <summary>
-        /// Порог свободного места на диске при работе фронта, когда выдаётся критическое предупреждение (в мибибайтах).
+        /// Порог свободного места на диске при работе фронта, когда выдаётся критическое предупреждение (в мебибайтах).
         /// </summary>
         public const long MinimumFreeSpaceErrorMB = 10;
 
