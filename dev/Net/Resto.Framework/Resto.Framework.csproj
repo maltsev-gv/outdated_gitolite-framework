@@ -832,6 +832,7 @@
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
     <Compile Include="Src\Common\LazyObject.cs" />
     <Compile Include="Src\Common\ListMultiDictionary.cs" />
+    <Compile Include="Src\Common\ReactiveUtils.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />

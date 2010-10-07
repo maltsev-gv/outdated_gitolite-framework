@@ -12,7 +12,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Получить словарь с переводом дней недели.
         /// </summary>
-        /// <returns>Cловарь с переводом дней недели./returns>
+        /// <returns>Cловарь с переводом дней недели.</returns>
         public static IDictionary<DayOfWeek, string> GetDaysNames()
         {
             IDictionary<DayOfWeek, string> names = new Dictionary<DayOfWeek, string>();
@@ -57,6 +57,34 @@ namespace Resto.Framework.Common
                     return 6;
             }
             return 0;
+        }
+
+        /// <summary>
+        /// Преобразует номер дня недели (в серверном формате) в день недели
+        /// </summary>
+        /// <param name="weekDayNumber">Номер дня недели в серверном формарте</param>
+        /// <returns>День недели</returns>
+        public static DayOfWeek GetDayOfWeek(int weekDayNumber)
+        {
+            switch (weekDayNumber)
+            {
+                case 0:
+                    return DayOfWeek.Monday;
+                case 1:
+                    return DayOfWeek.Tuesday;
+                case 2:
+                    return DayOfWeek.Wednesday;
+                case 3:
+                    return DayOfWeek.Thursday;
+                case 4:
+                    return DayOfWeek.Friday;
+                case 5:
+                    return DayOfWeek.Saturday;
+                case 6:
+                    return DayOfWeek.Sunday;
+                default:
+                    throw new ArgumentOutOfRangeException("weekDayNumber", weekDayNumber, "weekDayNumber must be value between 0 and 6");
+            }
         }
 
         private static DateTime Min(this DateTime d1, DateTime d2)

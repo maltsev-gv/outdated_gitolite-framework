@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -134,6 +135,80 @@ namespace Resto.UnitTests.Framework.Common.ObjectPaths
     [TestFixture]
     public sealed class ObjectPathsTest
     {
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void PathCreateObservableFor_NullObject_Test()
+        {
+            var obj = new PropertyTestModel<int>();
+            var path = ObjectPath.Create(obj.DP1);
+            path.CreateObservableFor<PropertyTestModel<int>>(null);
+        }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentOutOfRangeException))]
+        public void PathCreateObservableFor_NotDependencyObject_Test()
+        {
+            var obj = new PropertyTestModel<int>();
+            var path = ObjectPath.Create(obj.DP1);
+            path.CreateObservableFor("Foo");
+        }
+
+        [Test]
+        public void PathCreateObservableForTest()
+        {
+            var obj1 = new PropertyTestModel<int>();
+            var obj2 = new PropertyTestModel<int>();
+            var path = ObjectPath.Create(obj1.DP1);
+            var onNextCounter1 = 0;
+            DependencyObject notificationObject1 = null;
+            var onNextCounter2 = 0;
+            DependencyObject notificationObject2 = null;
+
+            var subscription1 = path.CreateObservableFor(obj1).Subscribe(arg => { notificationObject1 = arg; onNextCounter1++; });
+            path.CreateObservableFor(obj1).Subscribe(arg => { notificationObject2 = arg; onNextCounter2++; });
+            path.StartTrackingChanges(obj2);
+
+
+            obj2.Property1++;
+            Assert.IsNull(notificationObject1);
+            Assert.IsNull(notificationObject2);
+            Assert.AreEqual(0, onNextCounter1);
+            Assert.AreEqual(0, onNextCounter2);
+
+            obj1.Property1++;
+            Assert.AreSame(obj1, notificationObject1);
+            Assert.AreSame(obj1, notificationObject2);
+            Assert.AreEqual(1, onNextCounter1);
+            Assert.AreEqual(1, onNextCounter2);
+            notificationObject1 = null;
+            notificationObject2 = null;
+
+            obj1.Property1++;
+            Assert.AreSame(obj1, notificationObject1);
+            Assert.AreSame(obj1, notificationObject2);
+            Assert.AreEqual(2, onNextCounter1);
+            Assert.AreEqual(2, onNextCounter2);
+            notificationObject1 = null;
+            notificationObject2 = null;
+
+            subscription1.Dispose();
+
+            obj1.Property1++;
+            Assert.IsNull(notificationObject1);
+            Assert.AreSame(obj1, notificationObject2);
+            Assert.AreEqual(2, onNextCounter1);
+            Assert.AreEqual(3, onNextCounter2);
+            notificationObject2 = null;
+
+            path.CreateObservableFor(obj1).Subscribe(arg => { notificationObject1 = arg; onNextCounter1++; });
+
+            obj1.Property1++;
+            Assert.AreSame(obj1, notificationObject1);
+            Assert.AreSame(obj1, notificationObject2);
+            Assert.AreEqual(3, onNextCounter1);
+            Assert.AreEqual(4, onNextCounter2);
+        }
+
         [Test]
         public void DOToDPPathTest()
         {

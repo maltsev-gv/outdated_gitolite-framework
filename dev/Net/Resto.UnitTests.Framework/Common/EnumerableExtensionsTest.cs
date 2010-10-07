@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Resto.Framework.Common;
 using NUnit.Framework;
@@ -7,7 +8,7 @@ using Resto.Framework.Testing;
 namespace Resto.UnitTests.Framework.Common
 {
     [TestFixture]
-    public class EnumerableExtensionsTest
+    public sealed class EnumerableExtensionsTest
     {
         // ReSharper disable AssignNullToNotNullAttribute
         [Test]

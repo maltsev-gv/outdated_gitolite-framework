@@ -116,5 +116,25 @@ namespace Resto.Framework.Common.ObjectPaths
         {
             return PathsComposition.MergePaths(paths);
         }
+
+        public static IObservable<T> CreateObservableFor<T>([NotNull] this Path path, [NotNull] T trackingObject) where T : class
+        {
+            if (path == null)
+                throw new ArgumentNullException("path");
+            if (trackingObject == null)
+                throw new ArgumentNullException("trackingObject");
+
+            var depObj = trackingObject as DependencyObject;
+            if (depObj == null)
+                throw new ArgumentOutOfRangeException("trackingObject", trackingObject, "tracking object must be dependencyObject");
+
+            return
+                Observable.FromEvent<PathDataChangedHandler, EventArgs<DependencyObject>>(
+                    handler => (sender, obj) => handler(sender, new EventArgs<DependencyObject>(obj)),
+                    handler => { path.StartTrackingChanges(depObj); path.PathDataChanged += handler; },
+                    handler => { path.StopTrackingChanges(depObj); path.PathDataChanged -= handler; })
+                .Where(args => ReferenceEquals(args.EventArgs.Value, depObj))
+                .Select(_ => trackingObject);
+        }
     }
 }
