@@ -585,5 +585,29 @@ namespace Resto.Framework.Common
                 else
                     nonMatchingItems.Add(item);
         }
+
+        /// <summary>
+        /// Получает все положения элемента <paramref name="element"/> в последовательности <paramref name="sequence"/>.
+        /// Равенство проверяется методом TSource.Equals.
+        /// </summary>
+        /// <typeparam name="T">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">Последовательность, по которой производится поиск.</param>
+        /// <param name="element">Искомый элемент.</param>
+        /// <returns>Все положения элемента в последовательности.</returns>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sequence"/><c> == null</c>.
+        /// </exception>
+        public static IEnumerable<int> IndexesOf<T>([NotNull] this IEnumerable<T> sequence, T element)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+            int i = 0;
+            foreach (var item in sequence)
+            {
+                if (element.Equals(item))
+                    yield return i;
+                i++;
+            }
+        }
     }
 }
