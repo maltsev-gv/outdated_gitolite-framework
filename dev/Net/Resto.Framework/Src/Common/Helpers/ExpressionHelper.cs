@@ -140,6 +140,9 @@ namespace Resto.Framework.Common
         public static Expression CloneAndReplaceParam(this Expression expr,
             ParameterExpression paramWhat, Expression paramWith)
         {
+            if (expr == null)
+                return null;
+            
             // Добавить типы выражений, если возникнет потребность
             switch (expr.NodeType)
             {
@@ -204,6 +207,11 @@ namespace Resto.Framework.Common
                     return Expression.Lambda(
                         ((LambdaExpression)expr).Body.CloneAndReplaceParam(paramWhat, paramWith),
                         ((LambdaExpression)expr).Parameters.Select(e => (ParameterExpression)e.CloneAndReplaceParam(paramWhat, paramWith)).ToArray()
+                        );
+                case ExpressionType.Coalesce:
+                    return Expression.Coalesce(
+                        ((BinaryExpression)expr).Left.CloneAndReplaceParam(paramWhat, paramWith),
+                        ((BinaryExpression)expr).Right.CloneAndReplaceParam(paramWhat, paramWith)
                         );
                 default:
                     throw new NotSupportedException(
