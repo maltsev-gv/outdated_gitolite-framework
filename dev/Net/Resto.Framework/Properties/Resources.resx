@@ -133,4 +133,7 @@
   <data name="DefaultConfirmationDialogCaption" xml:space="preserve">
     <value>Подтверждение</value>
   </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
 </root>
