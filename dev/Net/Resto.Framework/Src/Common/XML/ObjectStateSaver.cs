@@ -71,26 +71,19 @@ namespace Resto.Framework.Xml
         /// <returns>true - объект сохранен / false - объект не сохранен</returns>
         public static bool SaveObjectState<T>(string fileName, T savedObject)
         {
-            FileStream fs = null;
             try
             {
-                File.Delete(fileName);
-                XmlSerializer serializer = CheckType(savedObject.GetType());
-
-                fs = new FileStream(fileName, FileMode.OpenOrCreate, FileAccess.Write);
-                serializer.Serialize(fs, savedObject);
-                fs.Flush();
+                var serializer = CheckType(savedObject.GetType());
+                using (var fs = new FileStream(fileName, FileMode.Create))
+                {
+                    serializer.Serialize(fs, savedObject);
+                }
                 return true;
             }
             catch (Exception e)
             {
                 logWrapper.Log.Error("Error on save object state: " + e);
                 return false;
-            }
-            finally
-            {
-                if (fs != null)
-                    fs.Close();
             }
         }
 
