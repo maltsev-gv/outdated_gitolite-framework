@@ -915,8 +915,6 @@
     </Compile>
     <Compile Include="Src\GuiCommon\DrawUtil.cs" />
     <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
-    <Compile Include="Src\GuiCommon\IMessageShower.cs" />
-    <Compile Include="Src\GuiCommon\MessageShower.cs" />
     <Compile Include="Src\Localization\Localizer.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
   </ItemGroup>
