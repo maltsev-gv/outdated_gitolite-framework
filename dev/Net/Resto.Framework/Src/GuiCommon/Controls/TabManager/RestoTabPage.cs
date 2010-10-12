@@ -7,26 +7,56 @@ using DevExpress.Utils;
 
 namespace Resto.Framework.UI.Common
 {
+    /// <summary>
+    /// Класс вкладки окон приложения.
+    /// Вкладка содержит "основной элемент управления".
+    /// Вкладка предоставляет свой идентификатор через свойство <see cref="Control.Tag"/>.
+    /// </summary>
     public sealed class RestoTabPage : XtraTabPage
     {
-        private static readonly Font CAPTION_FONT = new Font("Tahoma", 16);
+        #region Private fields
 
+        private static readonly Font captionFont = new Font("Tahoma", 16);
+
+        /// <summary>
+        /// Группирующий элемент управления верхнего уровня, содержит непосредственно 
+        /// Основной элемент управления вкладки.
+        /// </summary>
         private readonly GroupControl group;
-        private readonly Control userControl;
 
+        /// <summary>
+        /// Основной элемент управления вкладки.
+        /// </summary>
+        private readonly Control userControl; 
+
+        #endregion
+
+        #region Constructor(s)
+
+        /// <summary>
+        /// Инициализирует новый экземпляр класса <see cref="RestoTabPage"/>.
+        /// </summary>
+        /// <param name="parent">Контейнер для данной вкладки.</param>
+        /// <param name="id">Идентификатор вкладки.</param>
+        /// <param name="name">Заголовок вкладки.</param>
+        /// <param name="userControl">Основной элемент управления вкладки.</param>
         internal RestoTabPage(XtraTabControl parent, string id, string name, Control userControl)
         {
             if (userControl == null)
+            {
                 throw new RestoException("User control must be defined");
+            }
 
             this.userControl = userControl;
             Tag = id;
 
             parent.TabPages.Insert(0, this);
 
-            group = new GroupControl();
-            group.Dock = DockStyle.Fill;
-            group.AppearanceCaption.Font = CAPTION_FONT;
+            group = new GroupControl
+                        {
+                            Dock = DockStyle.Fill
+                        };
+            group.AppearanceCaption.Font = captionFont;
             group.AppearanceCaption.TextOptions.Trimming = Trimming.EllipsisWord;
             group.ShowCaption = true;
             Controls.Add(group);
@@ -35,7 +65,11 @@ namespace Resto.Framework.UI.Common
             group.Controls.Add(userControl);
             Text = name;
             ShowCloseButton = DefaultBoolean.True;
-        }
+        } 
+
+        #endregion
+        
+        #region Properties
 
         public override string Text
         {
@@ -45,14 +79,19 @@ namespace Resto.Framework.UI.Common
                 base.Text = value;
                 if (group != null)
                 {
-                    group.Text = value;// +" [" + group.Controls[0] + "]";
+                    group.Text = value;
                 }
             }
         }
 
+        /// <summary>
+        /// Основной элемент управления данной вкладки.
+        /// </summary>
         public Control UserControl
         {
             get { return userControl; }
-        }
+        } 
+
+        #endregion
     }
 }
