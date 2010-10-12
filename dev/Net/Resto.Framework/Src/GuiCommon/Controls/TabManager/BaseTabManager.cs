@@ -100,7 +100,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Изменят id таба на новый
+        /// Изменят id таба на новый.
         /// </summary>
         /// <param name="lastId">Id таба для у которого меняют</param>
         /// <param name="newId">новый id</param>
@@ -132,7 +132,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Определяет существует ли таб с таким id
+        /// Определяет существует ли таб с таким id.
         /// </summary>
         public bool ContainsTab(string id)
         {
@@ -193,7 +193,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Вызывает асинхронное обновление данных у контролов реализующих интерфейс ISupportAsyncUpdate
+        /// Вызывает асинхронное обновление данных у контролов реализующих интерфейс ISupportAsyncUpdate.
         /// </summary>
         public void AsyncUpdateTabPages()
         {
@@ -244,7 +244,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет таб по идентификатору
+        /// Удаляет таб по идентификатору.
         /// </summary>
         public bool DeleteTab(string id)
         {
