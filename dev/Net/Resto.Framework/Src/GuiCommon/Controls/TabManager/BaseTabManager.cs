@@ -4,7 +4,6 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraTab;
 using DevExpress.XtraTab.ViewInfo;
-
 using Resto.Framework.Common;
 using Resto.Framework.Plugin;
 
@@ -12,21 +11,26 @@ namespace Resto.Framework.UI.Common
 {
     public class BaseTabManager
     {
-        public event VisibilityUpdated VisibilityUpdatedEvent;
-
         public static List<ContextMenuStrip> AttachedMenus = new List<ContextMenuStrip>();
 
         #region Fields
-        private readonly XtraTabControl tabControl;
-        private readonly ContextMenuStrip contextMenu;
+
         private readonly SimpleButton button;
-        private bool updatetingVisibility;
-        private readonly Dictionary<string, RestoTabPage> tabMap = new Dictionary<string, RestoTabPage>();
-        private readonly Dictionary<string, int?> helpMap = new Dictionary<string, int?>();
+        private readonly ContextMenuStrip contextMenu;
         private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
+
+        private readonly Dictionary<string, FocusTabHandler> focusHandlersMap =
+            new Dictionary<string, FocusTabHandler>();
+
         private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
-        private readonly Dictionary<string, FocusTabHandler> focusHandlersMap = new Dictionary<string, FocusTabHandler>();
-        private Dictionary<XtraTabPage, XtraTabPage> prevSelectedPage = new Dictionary<XtraTabPage, XtraTabPage>();
+        private readonly Dictionary<string, int?> helpMap = new Dictionary<string, int?>();
+
+        private readonly Dictionary<XtraTabPage, XtraTabPage> prevSelectedPage =
+            new Dictionary<XtraTabPage, XtraTabPage>();
+
+        private readonly XtraTabControl tabControl;
+        private readonly Dictionary<string, RestoTabPage> tabMap = new Dictionary<string, RestoTabPage>();
+        private bool updatetingVisibility;
 
         #endregion
 
@@ -53,7 +57,7 @@ namespace Resto.Framework.UI.Common
             UpdateVisibility();
         }
 
-        void MainForm_Deactivate(object sender, EventArgs e)
+        private void MainForm_Deactivate(object sender, EventArgs e)
         {
             contextMenu.Close();
         }
@@ -65,7 +69,6 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void AfterInit()
         {
-
         }
 
         public void HideContextMenu()
@@ -95,7 +98,7 @@ namespace Resto.Framework.UI.Common
         {
             get
             {
-                List<string> list = new List<string>(tabMap.Keys);
+                var list = new List<string>(tabMap.Keys);
                 list.Reverse();
                 return list;
             }
@@ -105,25 +108,32 @@ namespace Resto.Framework.UI.Common
 
         #region Methods
 
-        void ContextMenuButtonClick(object sender, EventArgs e)
+        private const string NOT_ENONUGTH_PERMISSIONS_CAPTION = "У вас нет прав для просмотра данной информации";
+
+        public bool UpdatetingVisibility
+        {
+            get { return updatetingVisibility; }
+        }
+
+        private void ContextMenuButtonClick(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
-            ToolStripMenuItem itemCloseAll = new ToolStripMenuItem("Закрыть все");
-            itemCloseAll.Click += new EventHandler(itemCloseAll_Click);
-            ToolStripMenuItem itemCloseAllExceptCurrent = new ToolStripMenuItem("Закрыть все, кроме текущей");
-            itemCloseAllExceptCurrent.Click += new EventHandler(itemCloseAllExceptCurrent_Click);
-            ToolStripSeparator separator = new ToolStripSeparator();
+            var itemCloseAll = new ToolStripMenuItem("Закрыть все");
+            itemCloseAll.Click += itemCloseAll_Click;
+            var itemCloseAllExceptCurrent = new ToolStripMenuItem("Закрыть все, кроме текущей");
+            itemCloseAllExceptCurrent.Click += itemCloseAllExceptCurrent_Click;
+            var separator = new ToolStripSeparator();
             contextMenu.Items.Add(itemCloseAll);
             contextMenu.Items.Add(itemCloseAllExceptCurrent);
             contextMenu.Items.Add(separator);
-            foreach (KeyValuePair<string, RestoTabPage> pair in tabMap)
+            foreach (var pair in tabMap)
             {
-                ToolStripMenuItem item = new ToolStripMenuItem(pair.Value.Text);
+                var item = new ToolStripMenuItem(pair.Value.Text);
                 item.Tag = pair.Value;
                 item.Click += item_Click;
                 contextMenu.Items.Add(item);
             }
-            Control btn = sender as Control;
+            var btn = sender as Control;
             if (btn == null)
                 return;
             contextMenu.Show(button, 0, button.Top + button.Height);
@@ -133,37 +143,37 @@ namespace Resto.Framework.UI.Common
         {
             if (tabControl.SelectedTabPage == null)
                 return;
-            List<string> keys = new List<string>(tabMap.Keys);
+            var keys = new List<string>(tabMap.Keys);
             foreach (string tabPagesId in keys)
             {
                 DeleteTab(tabPagesId);
             }
         }
 
-        void itemCloseAllExceptCurrent_Click(object sender, EventArgs e)
+        private void itemCloseAllExceptCurrent_Click(object sender, EventArgs e)
         {
             if (tabControl.SelectedTabPage == null)
                 return;
-            RestoTabPage curTab = (RestoTabPage)tabControl.SelectedTabPage;
+            var curTab = (RestoTabPage) tabControl.SelectedTabPage;
             string curId = "";
-            foreach (KeyValuePair<string, RestoTabPage> tabs in tabMap)
+            foreach (var tabs in tabMap)
                 if (tabs.Value.Equals(curTab))
                 {
                     curId = tabs.Key;
                     break;
                 }
 
-            List<string> keys = new List<string>(tabMap.Keys);
+            var keys = new List<string>(tabMap.Keys);
             foreach (string tabPagesId in keys)
                 if (!tabPagesId.Equals(curId))
                     DeleteTab(tabPagesId);
         }
 
-        void item_Click(object sender, EventArgs e)
+        private void item_Click(object sender, EventArgs e)
         {
             if (!(sender is ToolStripMenuItem))
                 return;
-            tabControl.SelectedTabPage = ((ToolStripMenuItem)sender).Tag as XtraTabPage;
+            tabControl.SelectedTabPage = ((ToolStripMenuItem) sender).Tag as XtraTabPage;
         }
 
         /// <summary>
@@ -281,7 +291,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (control is ISupportAsyncUpdate)
                 {
-                    ((ISupportAsyncUpdate)control).AsyncUpdateControl();
+                    ((ISupportAsyncUpdate) control).AsyncUpdateControl();
                 }
             }
         }
@@ -343,12 +353,14 @@ namespace Resto.Framework.UI.Common
         private void DeleteTabWithNoCheck(string id)
         {
             RestoTabPage tabPage = tabMap[id];
-            if (tabControl.SelectedTabPage == tabPage && prevSelectedPage.ContainsKey(tabPage) && tabControl.TabPages.Contains(prevSelectedPage[tabPage]))
+            if (tabControl.SelectedTabPage == tabPage && prevSelectedPage.ContainsKey(tabPage) &&
+                tabControl.TabPages.Contains(prevSelectedPage[tabPage]))
             {
                 tabControl.SelectedTabPage = prevSelectedPage[tabPage];
                 prevSelectedPage.Remove(tabPage);
             }
-            else if (tabControl.SelectedTabPage == tabPage && tabControl.SelectedTabPageIndex < tabControl.TabPages.Count - 1)
+            else if (tabControl.SelectedTabPage == tabPage &&
+                     tabControl.SelectedTabPageIndex < tabControl.TabPages.Count - 1)
             {
                 tabControl.SelectedTabPageIndex += 1;
             }
@@ -367,7 +379,7 @@ namespace Resto.Framework.UI.Common
 
         public bool DeleteAllTabs()
         {
-            List<string> tabsReadyToDelete = new List<string>();
+            var tabsReadyToDelete = new List<string>();
             foreach (string id in AllTabIds)
             {
                 CloseTabHandler handler = handlersMap[id];
@@ -418,7 +430,7 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         public int? GetTabHelpIndex(string id)
         {
-            return helpMap.ContainsKey(id) ? (int?)helpMap[id] : null;
+            return helpMap.ContainsKey(id) ? helpMap[id] : null;
         }
 
         /// <summary>
@@ -436,8 +448,6 @@ namespace Resto.Framework.UI.Common
         {
             return true;
         }
-
-        private const string NOT_ENONUGTH_PERMISSIONS_CAPTION = "У вас нет прав для просмотра данной информации";
 
         /// <summary>
         /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
@@ -511,7 +521,8 @@ namespace Resto.Framework.UI.Common
         /// <param name="id"></param>
         /// <param name="closeTabHandler"></param>
         /// <param name="focusTabHandler"></param>
-        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler)
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
+                                    FocusTabHandler focusTabHandler)
         {
             AddOrSelectPage(userControl, name, id, closeTabHandler, focusTabHandler, null);
         }
@@ -525,7 +536,8 @@ namespace Resto.Framework.UI.Common
         /// <param name="closeTabHandler"></param>
         /// <param name="focusTabHandler"></param>
         /// <param name="helpIndex"></param>
-        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler, FocusTabHandler focusTabHandler, int? helpIndex)
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
+                                    FocusTabHandler focusTabHandler, int? helpIndex)
         {
             if (id == null)
                 return;
@@ -544,7 +556,7 @@ namespace Resto.Framework.UI.Common
             }
 
             tabControl.BeginUpdate();
-            RestoTabPage tabPage = new RestoTabPage(tabControl, id, name, userControl);
+            var tabPage = new RestoTabPage(tabControl, id, name, userControl);
 
             tabMap.Add(id, tabPage);
             controlMap.Add(id, userControl);
@@ -570,7 +582,6 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void AfterAddOrSelectPage(UserControl control)
         {
-
         }
 
         private void UpdateVisibility()
@@ -595,11 +606,6 @@ namespace Resto.Framework.UI.Common
             updatetingVisibility = false;
             if (state != tabControl.Visible && VisibilityUpdatedEvent != null)
                 VisibilityUpdatedEvent();
-        }
-
-        public bool UpdatetingVisibility
-        {
-            get { return updatetingVisibility; }
         }
 
         /// <summary>
@@ -653,7 +659,6 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void SelectedPageChanged(UserControl control)
         {
-
         }
 
         /// <summary>
@@ -694,7 +699,7 @@ namespace Resto.Framework.UI.Common
             XtraTabHitInfo hi = tabControl.CalcHitInfo(e.Location);
             if (hi.HitTest == XtraTabHitTest.PageHeader && e.Button == MouseButtons.Middle)
             {
-                DeleteTab((string)hi.Page.Tag);
+                DeleteTab((string) hi.Page.Tag);
             }
         }
 
@@ -707,7 +712,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e is ClosePageButtonEventArgs)
             {
-                DeleteTab(Convert.ToString(((XtraTabPage)((ClosePageButtonEventArgs)e).Page).Tag));
+                DeleteTab(Convert.ToString(((XtraTabPage) ((ClosePageButtonEventArgs) e).Page).Tag));
             }
             else
             {
@@ -717,6 +722,6 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
+        public event VisibilityUpdated VisibilityUpdatedEvent;
     }
-
 }
