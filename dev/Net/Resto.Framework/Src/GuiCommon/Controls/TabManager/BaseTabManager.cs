@@ -125,9 +125,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        /// <summary>
-        ///
-        /// </summary>
         public void SelectNexTabPage()
         {
             int index = tabControl.SelectedTabPageIndex;
@@ -143,10 +140,8 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Переходит на таб с заданным id
+        /// Переходит на таб с заданным id.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
         public bool SelectTabById(string id)
         {
             if (tabMap.ContainsKey(id))
@@ -154,29 +149,23 @@ namespace Resto.Framework.UI.Common
                 tabControl.SelectedTabPage = tabMap[id];
                 return true;
             }
-            else
-                return false;
+            return false;
         }
 
         /// <summary>
-        /// Возвращает экземпляр таба по его идентификатору
+        /// Возвращает экземпляр таба по его идентификатору.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
         public RestoTabPage GetTabById(string id)
         {
             if (tabMap.ContainsKey(id))
             {
                 return tabMap[id];
             }
-            else
-            {
-                return null;
-            }
+            return null;
         }
 
         /// <summary>
-        /// Возвращает  контрол текущего таб
+        /// Возвращает  контрол текущего таба.
         /// </summary>
         public UserControl GetCurrentControl()
         {
@@ -184,16 +173,15 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает идентификатор текущего таба
+        /// Возвращает идентификатор текущего таба.
         /// </summary>
-        /// <returns></returns>
         public string GetCurrentTabId()
         {
             return tabControl.SelectedTabPage != null ? tabControl.SelectedTabPage.Tag.ToString() : null;
         }
 
         /// <summary>
-        /// Возвращает контрол по id таба
+        /// Возвращает контрол по id таба.
         /// </summary>
         public UserControl GetControlById(string id)
         {
@@ -201,8 +189,7 @@ namespace Resto.Framework.UI.Common
             {
                 return controlMap[id];
             }
-            else
-                return null;
+            return null;
         }
 
         /// <summary>
@@ -220,7 +207,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет текущий таб
+        /// Удаляет текущий таб.
         /// </summary>
         public void DeleteCurrentTab()
         {
@@ -229,7 +216,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет текущий таб
+        /// Удаляет текущий таб.
         /// </summary>
         public void DeleteCurrentTabWithNoCheck()
         {
@@ -259,7 +246,6 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Удаляет таб по идентификатору
         /// </summary>
-        /// <param name="id"></param>
         public bool DeleteTab(string id)
         {
             CloseTabHandler handler = handlersMap[id];
@@ -297,10 +283,8 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает загаловок таба с данным id
+        /// Устанавливает заголовок таба с данным id.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="caption"></param>
         public void SetTabCaption(string id, string caption)
         {
             if (tabMap.ContainsKey(id))
@@ -310,10 +294,8 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает загаловок таба с данным id
+        /// Возвращает заголовок таба с данным id.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
         public string GetTabCaption(string id)
         {
             return tabMap.ContainsKey(id) ? tabMap[id].Text : "";
@@ -322,17 +304,14 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Хэлп
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
         public int? GetTabHelpIndex(string id)
         {
             return helpMap.ContainsKey(id) ? helpMap[id] : null;
         }
 
         /// <summary>
-        /// Устанавливает загаловок текущего таба
+        /// Устанавливает заголовок текущего таба.
         /// </summary>
-        /// <param name="caption"></param>
         public void SetCurrentTabCaption(string caption)
         {
             if (tabControl.SelectedTabPage == null)
@@ -398,7 +377,6 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
         /// </summary>
-        /// <param name="page"></param>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler)
         {
             AddOrSelectPage(userControl, name, id, closeTabHandler, null);
@@ -407,11 +385,6 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
         /// </summary>
-        /// <param name="userControl"></param>
-        /// <param name="name"></param>
-        /// <param name="id"></param>
-        /// <param name="closeTabHandler"></param>
-        /// <param name="focusTabHandler"></param>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
                                     FocusTabHandler focusTabHandler)
         {
@@ -421,12 +394,6 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
         /// </summary>
-        /// <param name="userControl"></param>
-        /// <param name="name"></param>
-        /// <param name="id"></param>
-        /// <param name="closeTabHandler"></param>
-        /// <param name="focusTabHandler"></param>
-        /// <param name="helpIndex"></param>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
                                     FocusTabHandler focusTabHandler, int? helpIndex)
         {
@@ -466,15 +433,10 @@ namespace Resto.Framework.UI.Common
 
             AfterTabLoadDate(userControl);
 
-
             //TODO : изучить некорректный переход по TAB в CashBook
             //AddPanelToControl(userControl);
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <returns></returns>
         public XtraTabPage GetCurrentTabPage()
         {
             return tabControl.SelectedTabPage;
@@ -606,11 +568,6 @@ namespace Resto.Framework.UI.Common
 
         #region Event Handlers
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void tabControl_SelectedPageChanged(object sender, TabPageChangedEventArgs e)
         {
             if (e.Page == null || e.Page == e.PrevPage)
@@ -627,21 +584,11 @@ namespace Resto.Framework.UI.Common
             control.Focus();
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void tabControl_MouseLeave(object sender, EventArgs e)
         {
             tabControl.Cursor = Cursors.Default;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void tabControl_MouseMove(object sender, MouseEventArgs e)
         {
             XtraTabHitInfo hi = tabControl.CalcHitInfo(e.Location);
@@ -669,11 +616,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void tabControl_CloseButtonClick(object sender, EventArgs e)
         {
             if (e is ClosePageButtonEventArgs)
