@@ -99,6 +99,14 @@ namespace Resto.Framework.Common
                 handler(d, e);
         }
 
+        public static IObservable<IEvent<DpChangedEventArgs>> Observe(DependencyProperty dp, Type type)
+        {
+            return Observable.FromEvent<DependencyPropertyChangedEventHandler, DpChangedEventArgs>(
+                handler => (sender, args) => handler(sender, new DpChangedEventArgs(args)),
+                handler => AddPropertyChanged(dp, type, handler),
+                handler => RemovePropertyChanged(dp, type, handler));
+        }
+
         public static void AddPropertyChanged(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
         {
             if (!Handlers.ContainsKey(dp))

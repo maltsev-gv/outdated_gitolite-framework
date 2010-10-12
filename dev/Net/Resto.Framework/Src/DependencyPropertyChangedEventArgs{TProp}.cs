@@ -3,27 +3,31 @@ using System.Windows;
 
 namespace Resto.Framework
 {
-    public abstract class DpChangedBaseEventArgs : EventArgs
+    public class DpChangedEventArgs : EventArgs
     {
-        public abstract object OldValueUntyped { get; }
-        public abstract object NewValueUntyped { get; }
-        public abstract DependencyProperty Property { get; protected set; }
+        public object OldValueUntyped { get; private set; }
+        public object NewValueUntyped { get; private set; }
+        public DependencyProperty Property { get; private set; }
+
+        public DpChangedEventArgs(DependencyPropertyChangedEventArgs baseArgs)
+        {
+            OldValueUntyped = baseArgs.OldValue;
+            NewValueUntyped = baseArgs.NewValue;
+            Property = baseArgs.Property;
+        }
     }
 
-    public sealed class DpChangedEventArgs<TProp> : DpChangedBaseEventArgs
+    public sealed class DpChangedEventArgs<TProp> : DpChangedEventArgs
     {
         public DpChangedEventArgs(DependencyPropertyChangedEventArgs baseArgs)
+            : base(baseArgs)
         {
             OldValue = (TProp)baseArgs.OldValue;
             NewValue = (TProp)baseArgs.NewValue;
-            Property = baseArgs.Property;
         }
 
         public TProp OldValue { get; private set; }
         public TProp NewValue { get; private set; }
-        public override DependencyProperty Property { get; protected set; }
-        public override object OldValueUntyped { get { return OldValue; } }
-        public override object NewValueUntyped { get { return NewValue; } }
     }
 
     public delegate void DpChangedEventHandler<TProp>(object sender, DpChangedEventArgs<TProp> args);
