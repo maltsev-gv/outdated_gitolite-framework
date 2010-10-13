@@ -2,12 +2,23 @@
 using System.Windows;
 using NUnit.Framework;
 using Resto.Framework.Common.DependencyTracking;
+using Resto.Framework.Common.ObjectPaths;
+using Resto.Framework.Common;
+using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.DependencyTracking
 {
     [TestFixture]
-    public sealed class DependencyTrackerInheritanceTest
+    public sealed class DependencyTrackerInheritanceTest : TestFixtureBase
     {
+        private AnotherModel anotherModel;
+
+        protected override void SetUp()
+        {
+            base.SetUp();
+            anotherModel = new AnotherModel();
+        }
+
         [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void GetWrapperFor_Test1()
@@ -368,6 +379,49 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Child.ChildWrapper.UnRegister(child1);
             Child2.ChildWrapper.UnRegister(child2);
         }
+
+        /// <summary>
+        /// Есть простая иерархия классов:
+        ///     PetrolFuelledButNozzleNotHangedTimeoutWarning : FuellingPointWarningModel
+        ///     и
+        ///     FuellingPointIsUnavailableWarning : FuellingPointWarningModel
+        /// В базовом классе инициализирован путь к общему внешнему объекту.
+        /// Один потомок подписывается на изменение этого пути, другой использует путь в трекере.
+        /// 
+        /// CUR: При изменении пути у первого обработчик срабатывает, у второго трекер не пересчитывается.
+        /// EXP: Выполняются оба пересчёта.
+        /// 
+        /// Порядок инициализации такой:
+        /// 0. статический конструктор PetrolFuelledButNozzleNotHangedTimeoutWarning
+        /// 1. статический конструктор FuellingPointIsUnavailableWarning
+        /// 2. конструктор FuellingPointIsUnavailableWarning
+        /// 3. конструктор PetrolFuelledButNozzleNotHangedTimeoutWarning
+        /// 
+        /// Замены:
+        /// FuellingPointWarningModel -> AltParent
+        /// FuellingPointIsUnavailableWarning -> AltChild1
+        /// PetrolFuelledButNozzleNotHangedTimeoutWarning -> AltChild2
+        /// Общий внешний объект - AnotherModel.
+        /// 
+        /// CUR: в подписчик AltChild2 приходит объект AltChild1, падает с InvalidCastException 
+        /// </summary>
+        [Test]
+        [Ignore]
+        public void ReuseSamePathInInheritors()
+        {
+            var t2 = AltChild2.SomeValueProperty; // для вызова статических конструкторов.
+            var t1 = AltChild1.ValueProperty;
+            using (var child1 = new AltChild1(anotherModel))
+            using (var child2 = new AltChild2(anotherModel))
+            {
+                Assert.AreEqual(anotherModel.Value, child1.Value);
+                Rand.ExecuteSeveralTimes(() =>
+                {
+                    anotherModel.UpdateValue();
+                    Assert.AreEqual(anotherModel.Value, child1.Value);
+                });
+            }
+        }
     }
 
     #region Parent - Child - Grandchild
@@ -415,7 +469,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         }
     }
 
-    public class Dummy : Parent {}
+    public class Dummy : Parent { }
 
     public class Child : Dummy
     {
@@ -445,7 +499,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         }
     }
 
-    public sealed class ChildOfChild : Child {}
+    public sealed class ChildOfChild : Child { }
 
     public class Grandchild : Child
     {
@@ -476,7 +530,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         }
     }
 
-    public sealed class ChildOfGrandchild : Grandchild {}
+    public sealed class ChildOfGrandchild : Grandchild { }
 
     public sealed class Child2 : Parent
     {
@@ -486,6 +540,131 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         {
             ChildWrapper = Tracker.GetWrapperFor<Child2>()
                 .OverrideDependency<int>(Target1PropertyKey, (m, val) => val() * 5);
+        }
+    }
+
+    public abstract class AltParent : ModelBase<AltParent>, IDisposable
+    {
+        protected static readonly ObjectPath.LinearPath PathToAnotherModel, PathToAnotherModelValue;
+        protected readonly AnotherModel Another;
+
+        private static readonly DependenciesTracker<AltParent> Tracker;
+
+        static AltParent()
+        {
+            Tracker = new DependenciesTracker<AltParent>();
+            PathToAnotherModel = ObjectPath.Create<AltParent>(p => p.Another);
+            PathToAnotherModelValue = PathToAnotherModel.Combine(AnotherModel.ValueProperty);
+        }
+
+        protected AltParent(AnotherModel another)
+        {
+            Another = another;
+            Tracker.Register(this);
+        }
+
+        protected static IDependenciesTrackerInheritanceWrapper<TDerived> GetWrapperFor<TDerived>() where TDerived : AltParent
+        {
+            return Tracker.GetWrapperFor<TDerived>();
+        }
+
+        public virtual void Dispose()
+        {
+            Tracker.UnRegister(this);
+        }
+    }
+
+    public sealed class AltChild1 : AltParent
+    {
+        private static readonly IDependenciesTrackerInheritanceWrapper<AltChild1> Tracker;
+        private static readonly DependencyPropertyKey ValuePropertyKey = DependencyPropertyHelper<AltChild1>.RegisterReadOnly(m => m.Value, 0);
+        public static readonly DependencyProperty ValueProperty = ValuePropertyKey.DependencyProperty;
+
+        static AltChild1()
+        {
+            Tracker = GetWrapperFor<AltChild1>()
+                .AddDependency(ValuePropertyKey, m => m.Another.Value, PathToAnotherModelValue);
+        }
+
+        public AltChild1(AnotherModel another)
+            : base(another)
+        {
+            Tracker.Register(this);
+        }
+
+        public int Value
+        {
+            get { return (int)GetValue(ValueProperty); }
+        }
+
+        public override void Dispose()
+        {
+            Tracker.UnRegister(this);
+            base.Dispose();
+        }
+    }
+
+    public sealed class AltChild2 : AltParent
+    {
+        private static readonly IDependenciesTrackerInheritanceWrapper<AltChild2> Tracker;
+        private static readonly DependencyPropertyKey SomeValuePropertyKey = DependencyPropertyHelper<AltChild2>.RegisterReadOnly(m => m.SomeValue, 0);
+        public static readonly DependencyProperty SomeValueProperty = SomeValuePropertyKey.DependencyProperty;
+
+        static AltChild2()
+        {
+            Tracker = GetWrapperFor<AltChild2>()
+                .AddDependency(SomeValuePropertyKey, m => 42, PathToAnotherModel.Combine(AnotherModel.Value2Property));
+            PathToAnotherModelValue.PathDataChanged += OnAontherModelValueChanged;
+        }
+
+        public AltChild2(AnotherModel another)
+            : base(another)
+        {
+            Tracker.Register(this);
+            PathToAnotherModelValue.StartTrackingChanges(this);
+        }
+
+        private static void OnAontherModelValueChanged(ObjectPath.Path path, DependencyObject dependencyobject)
+        {
+            var child = (AltChild2)dependencyobject;
+            var i = child.Another.Value;
+        }
+
+        public int SomeValue
+        {
+            get { return (int)GetValue(SomeValueProperty); }
+        }
+
+
+        public override void Dispose()
+        {
+            Tracker.UnRegister(this);
+            PathToAnotherModelValue.StopTrackingChanges(this);
+            base.Dispose();
+        }
+    }
+
+    public sealed class AnotherModel : ModelBase<AnotherModel>
+    {
+        private static readonly DependencyPropertyKey ValuePropertyKey = RegisterReadOnly(m => m.Value, 0);
+        public static readonly DependencyProperty ValueProperty = ValuePropertyKey.DependencyProperty;
+        public static readonly DependencyProperty Value2Property = Register(m => m.Value2, 0);
+
+        public int Value
+        {
+            get { return (int)GetValue(ValueProperty); }
+            private set { SetValue(ValuePropertyKey, value); }
+        }
+
+        public int Value2
+        {
+            get { return (int)GetValue(Value2Property); }
+            set { SetValue(Value2Property, value); }
+        }
+
+        public void UpdateValue()
+        {
+            Value++;
         }
     }
     #endregion
