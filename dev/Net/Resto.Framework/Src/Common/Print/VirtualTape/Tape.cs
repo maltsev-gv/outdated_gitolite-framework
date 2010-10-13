@@ -16,6 +16,20 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 {
     public class Tape : ITape, ITextBlock
     {
+        private static Lazy<XslCompiledTransform> docPreProcess = new Lazy<XslCompiledTransform>(
+            () =>
+            {
+                var temp = new XslCompiledTransform();
+                temp.Load(XmlReader.Create(new StringReader(Resources.DocPreProcess)));
+                return temp;
+            });
+
+        private static XslCompiledTransform DocPreProcess
+        {
+            get { return docPreProcess.Value; }
+        }
+
+
         private const string EmptyFillSymbols = "Fill symbols cannot be empty";
         private const string FontOutOfRange = "Font doesn't exist in current FontPack";
         private const string NullFillSymbols = "Fill symbols cannot be null";
@@ -24,7 +38,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private readonly StringBuilder CurrentLine;
         private readonly List<string> Lines;
         private string fillSymbols;
-        private XslCompiledTransform docPreProcess;
 
         public IAlign Align { get; private set; }
         public string FillSymbols
@@ -166,14 +179,9 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         private XmlNode PreProcessDocument(XmlNode node)
         {
-            if (docPreProcess == null)
-            {
-                docPreProcess = new XslCompiledTransform();
-                docPreProcess.Load(XmlReader.Create(new StringReader(Resources.DocPreProcess)));
-            }
             var doc = new XmlDocument();
             using (var writer = doc.CreateNavigator().AppendChild())
-                docPreProcess.Transform(node, null, writer);
+                DocPreProcess.Transform(node, null, writer);
             return doc.FirstChild;
         }
 
