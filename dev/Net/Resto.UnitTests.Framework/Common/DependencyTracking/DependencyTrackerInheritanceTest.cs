@@ -380,45 +380,20 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
             Child2.ChildWrapper.UnRegister(child2);
         }
 
-        /// <summary>
-        /// Есть простая иерархия классов:
-        ///     PetrolFuelledButNozzleNotHangedTimeoutWarning : FuellingPointWarningModel
-        ///     и
-        ///     FuellingPointIsUnavailableWarning : FuellingPointWarningModel
-        /// В базовом классе инициализирован путь к общему внешнему объекту.
-        /// Один потомок подписывается на изменение этого пути, другой использует путь в трекере.
-        /// 
-        /// CUR: При изменении пути у первого обработчик срабатывает, у второго трекер не пересчитывается.
-        /// EXP: Выполняются оба пересчёта.
-        /// 
-        /// Порядок инициализации такой:
-        /// 0. статический конструктор PetrolFuelledButNozzleNotHangedTimeoutWarning
-        /// 1. статический конструктор FuellingPointIsUnavailableWarning
-        /// 2. конструктор FuellingPointIsUnavailableWarning
-        /// 3. конструктор PetrolFuelledButNozzleNotHangedTimeoutWarning
-        /// 
-        /// Замены:
-        /// FuellingPointWarningModel -> AltParent
-        /// FuellingPointIsUnavailableWarning -> AltChild1
-        /// PetrolFuelledButNozzleNotHangedTimeoutWarning -> AltChild2
-        /// Общий внешний объект - AnotherModel.
-        /// 
-        /// CUR: в подписчик AltChild2 приходит объект AltChild1, падает с InvalidCastException 
-        /// </summary>
         [Test]
         [Ignore]
         public void ReuseSamePathInInheritors()
         {
-            var t2 = AltChild2.SomeValueProperty; // для вызова статических конструкторов.
-            var t1 = AltChild1.ValueProperty;
             using (var child1 = new AltChild1(anotherModel))
             using (var child2 = new AltChild2(anotherModel))
             {
                 Assert.AreEqual(anotherModel.Value, child1.Value);
+                Assert.AreEqual(anotherModel.Value, child2.SomeValue);
                 Rand.ExecuteSeveralTimes(() =>
                 {
-                    anotherModel.UpdateValue();
+                    anotherModel.Value = Rand.GetRandomInt32();
                     Assert.AreEqual(anotherModel.Value, child1.Value);
+                    Assert.AreEqual(anotherModel.Value, child2.SomeValue);
                 });
             }
         }
@@ -545,7 +520,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
 
     public abstract class AltParent : ModelBase<AltParent>, IDisposable
     {
-        protected static readonly ObjectPath.LinearPath PathToAnotherModel, PathToAnotherModelValue;
+        protected static readonly ObjectPath.LinearPath PathToAnotherModelValue;
         protected readonly AnotherModel Another;
 
         private static readonly DependenciesTracker<AltParent> Tracker;
@@ -553,8 +528,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         static AltParent()
         {
             Tracker = new DependenciesTracker<AltParent>();
-            PathToAnotherModel = ObjectPath.Create<AltParent>(p => p.Another);
-            PathToAnotherModelValue = PathToAnotherModel.Combine(AnotherModel.ValueProperty);
+            PathToAnotherModelValue = ObjectPath.Create<AltParent>(p => p.Another).Combine(AnotherModel.ValueProperty);
         }
 
         protected AltParent(AnotherModel another)
@@ -612,8 +586,7 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
 
         static AltChild2()
         {
-            Tracker = GetWrapperFor<AltChild2>()
-                .AddDependency(SomeValuePropertyKey, m => 42, PathToAnotherModel.Combine(AnotherModel.Value2Property));
+            Tracker = GetWrapperFor<AltChild2>();
             PathToAnotherModelValue.PathDataChanged += OnAontherModelValueChanged;
         }
 
@@ -627,12 +600,13 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         private static void OnAontherModelValueChanged(ObjectPath.Path path, DependencyObject dependencyobject)
         {
             var child = (AltChild2)dependencyobject;
-            var i = child.Another.Value;
+            child.SomeValue = child.Another.Value;
         }
 
         public int SomeValue
         {
             get { return (int)GetValue(SomeValueProperty); }
+            set { SetValue(SomeValuePropertyKey, value); }
         }
 
 
@@ -646,25 +620,12 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
 
     public sealed class AnotherModel : ModelBase<AnotherModel>
     {
-        private static readonly DependencyPropertyKey ValuePropertyKey = RegisterReadOnly(m => m.Value, 0);
-        public static readonly DependencyProperty ValueProperty = ValuePropertyKey.DependencyProperty;
-        public static readonly DependencyProperty Value2Property = Register(m => m.Value2, 0);
+        public static readonly DependencyProperty ValueProperty = Register(m => m.Value, 0);
 
         public int Value
         {
             get { return (int)GetValue(ValueProperty); }
-            private set { SetValue(ValuePropertyKey, value); }
-        }
-
-        public int Value2
-        {
-            get { return (int)GetValue(Value2Property); }
-            set { SetValue(Value2Property, value); }
-        }
-
-        public void UpdateValue()
-        {
-            Value++;
+            set { SetValue(ValueProperty, value); }
         }
     }
     #endregion
