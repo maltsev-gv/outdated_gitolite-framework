@@ -921,6 +921,8 @@
     <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.SortingTracker.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\GridSize.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\SortingsCommon.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\StaticSortings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\StaticSortings.SortingTracker.cs" />
     <Compile Include="Src\WpfCommon\Controls\CustomControls\BindableRun.cs" />
     <Compile Include="Src\WpfCommon\Controls\CustomControls\IItemsControl.cs" />
     <Compile Include="Src\WpfCommon\Controls\Decorators\AlignmentDecorator.cs" />
