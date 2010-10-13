@@ -106,7 +106,7 @@ namespace Resto.Framework.UI.Common
         {
             Contract.Requires(gridView != null);
 
-            if (gridView.IsDataRow(rowHandle))
+            if (gridView.IsDataRow(rowHandle) || gridView.IsNewItemRow(rowHandle))
             {
                 return (T)gridView.GetRow(rowHandle);
             }
