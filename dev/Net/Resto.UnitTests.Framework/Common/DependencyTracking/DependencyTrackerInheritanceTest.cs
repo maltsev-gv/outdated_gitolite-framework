@@ -11,14 +11,6 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
     [TestFixture]
     public sealed class DependencyTrackerInheritanceTest : TestFixtureBase
     {
-        private AnotherModel anotherModel;
-
-        protected override void SetUp()
-        {
-            base.SetUp();
-            anotherModel = new AnotherModel();
-        }
-
         [Test]
         [ExpectedException(typeof(InvalidOperationException))]
         public void GetWrapperFor_Test1()
@@ -384,11 +376,10 @@ namespace Resto.UnitTests.Framework.Common.DependencyTracking
         [Ignore]
         public void ReuseSamePathInInheritors()
         {
+            var anotherModel = new AnotherModel();
             using (var child1 = new AltChild1(anotherModel))
             using (var child2 = new AltChild2(anotherModel))
             {
-                Assert.AreEqual(anotherModel.Value, child1.Value);
-                Assert.AreEqual(anotherModel.Value, child2.SomeValue);
                 Rand.ExecuteSeveralTimes(() =>
                 {
                     anotherModel.Value = Rand.GetRandomInt32();
