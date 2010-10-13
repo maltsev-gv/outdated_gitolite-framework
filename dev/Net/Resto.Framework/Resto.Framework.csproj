@@ -916,10 +916,57 @@
     <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
     <Compile Include="Src\Localization\Localizer.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.SortingTracker.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\GridSize.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\SortingsCommon.cs" />
+    <Compile Include="Src\WpfCommon\Controls\CustomControls\BindableRun.cs" />
+    <Compile Include="Src\WpfCommon\Controls\CustomControls\IItemsControl.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\AlignmentDecorator.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\CenteredTextDecorator.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\FillDecorator.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\TypedContainerItemsControl.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Panels\ProxyPanel.cs" />
+    <Compile Include="Src\WpfCommon\Converters\BoolToVisibilityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ChainConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ColorToBrushConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EnumIntersectionToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EnumNoIntersectionToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EqualityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EqualToParameterToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EqualToParameterToVisibilityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\IntegerToGridLengthConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\LambdaConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ListToItemByIndexConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\MultiLambdaConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToVisibilityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotNullConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\TypeMatchingConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ValueConverterInfo.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\BooleanExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\DataContextHook.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\DateTimeExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\DecimalExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\GenericExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\GenericTypeExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\Int32Extension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\MergeStyleExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\MultiLambdaExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\StaticMethodExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\StaticMethodExtensionConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\MoneyDisplayFormat.cs" />
+    <Compile Include="Src\WpfCommon\Selectors\DictionaryDataTemplateSelector.cs" />
+    <Compile Include="Src\WpfCommon\Selectors\TypeStyleSelector.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Src\Common\Print\VirtualTape\DocPreprocess.xslt" />
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
