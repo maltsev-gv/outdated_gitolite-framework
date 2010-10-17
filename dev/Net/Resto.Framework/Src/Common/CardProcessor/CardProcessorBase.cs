@@ -138,7 +138,7 @@ namespace Resto.Framework.Common.CardProcessor
 
         protected void ClaimProcessors(bool byType)
         {
-            Log.Debug("Clainming processors");
+            Log.Debug("Claiming processors");
             foreach (var processor in processors)
             {
                 if (!processor.Claimed && (!byType || claimedProcessors.Contains(processor.GetType().Name)))
