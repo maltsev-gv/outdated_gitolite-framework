@@ -58,25 +58,23 @@ namespace Resto.Framework.UI.Common
             get { return expandedGroupedRowsHandles; }
         }
 
-        private IList dataSource;
+        private HashSet<object> dataSource;
 
         /// <summary>
         /// Обьект источник данных
         /// </summary>
-        public IList DataSource
+        public HashSet<object> DataSource
         {
             get { return dataSource; }
-            set
+        }
+
+        public void SetDataSource(IEnumerable source)
+        {
+            dataSource = new HashSet<object>();
+            if (source != null)
             {
-                dataSource = new ArrayList();
-                if (value == null)
-                {
-                    return;
-                }
-                foreach (var o in value)
-                {
-                    dataSource.Add(o);
-                }
+                foreach (object value in source)
+                    dataSource.Add(value);
             }
         }
     }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
-
+using System.Collections.Generic;
+using System.Linq;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
@@ -68,10 +69,9 @@ namespace Resto.Framework.UI.Common
             if (view.GroupedColumns.Count == 0)
                 return;
             // дл€ всех строк-группировок..
-            foreach (GroupRowInfo groupInfo in view.DataController.GroupInfo)
+            foreach (GroupRowInfo groupInfo in
+                view.DataController.GroupInfo.Cast<GroupRowInfo>().Where(groupInfo => groupInfo.Expanded))
             {
-                if (!groupInfo.Expanded) continue;
-                // если строка "расхлопнута" - запоминает ее хэндл
                 state.ExpandedGroupedRowsHandles.Add(groupInfo.Handle);
             }
         }
@@ -92,9 +92,8 @@ namespace Resto.Framework.UI.Common
             view.CollapseAllGroups();
 
             // разворачиваем те, которые были развернуты
-            foreach (int expandedGroupRowHandle in state.ExpandedGroupedRowsHandles)
+            foreach (int expandedGroupRowHandle in state.ExpandedGroupedRowsHandles.Where(view.IsValidRowHandle))
             {
-                if (!view.IsValidRowHandle(expandedGroupRowHandle)) continue;
                 view.ExpandGroupRow(expandedGroupRowHandle, false);
             }
         }
@@ -189,7 +188,7 @@ namespace Resto.Framework.UI.Common
             // сохран€ем индекс активной колонки
             state.SelectedColumnIndex = view.FocusedColumn == null ? -1 : view.FocusedColumn.VisibleIndex;
 
-            state.DataSource = datasource;
+            state.SetDataSource(datasource);
         }
 
         /// <summary>
@@ -269,11 +268,12 @@ namespace Resto.Framework.UI.Common
             // дл€ первоначальной инициализации устанавливаем верхнюю видимую строку
             view.TopRowIndex = state.TopRowVisibleIndex;
 
-            object newOobject;
+            object newObject = GetOnlyOneDifference(view.DataSource as IList, state.DataSource);
             //если в процессе обновлени€ добавилась ровно одна строка
-            if (GetDataSourcesDifferenceDif(view.DataSource as IList, state.DataSource, out newOobject) == 1
-                && ActivateDataSourceObjectRow(view, view.DataSource as IList, newOobject))
-            {}
+            if (newObject != null)
+            {
+                ActivateDataSourceObjectRow(view, view.DataSource as IList, newObject);
+            }
             // была выделена строка-группировка
             else if (state.SelectedRowHandle < 0)
             {
@@ -301,32 +301,22 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Ќаходит количество различающихс€ обьктов в старом и новом источниках данных
+        /// Ќаходит различающийс€ элемент в новом источнике данных, если он всего один.
         /// </summary>
-        /// <param name="newDataSource">новый источник данных</param>
-        /// <param name="oldDataSource">старый источник данных</param>
-        /// <param name="newObject">новый добавленый обьект</param>
-        /// <returns>количество различающихс€ значений</returns>
-        private static int GetDataSourcesDifferenceDif(IList newDataSource, IList oldDataSource, out object newObject)
+        /// <param name="newDataSource">Ќовый источник данных</param>
+        /// <param name="oldDataSource">—тарый источник данных</param>
+        /// <returns>Ќовый добавленный элемент.</returns>
+        private static object GetOnlyOneDifference(IList newDataSource, HashSet<object> oldDataSource)
         {
-            newObject = null;
-            int dif = 0;
-            if (oldDataSource != null && newDataSource != null)
-            {
-                foreach (object obj in newDataSource)
+            object lastDifference = null;
+            int difference = 0;
+            foreach (object item in newDataSource)
+                if (!oldDataSource.Contains(item))
                 {
-                    if (!oldDataSource.Contains(obj))
-                    {
-                        dif++;
-                        newObject = obj;
-                    }
+                    difference++;
+                    lastDifference = item;
                 }
-                if (newDataSource.Count - oldDataSource.Count != dif)
-                {
-                    dif = int.MaxValue;
-                }
-            }
-            return dif;
+            return difference == 1 ? lastDifference : null;
         }
 
         #endregion
