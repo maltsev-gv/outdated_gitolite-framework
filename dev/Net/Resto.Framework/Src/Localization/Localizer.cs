@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Resources;
 
 using JetBrains.Annotations;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Localization
 {
@@ -182,7 +183,9 @@ namespace Resto.Framework.Localization
             lock (syncObj)
             {
                 var str = dataStringCache.ContainsKey(code) ? dataStringCache[code] : resourceManager.GetString(code);
-                return str == null ? string.Empty : str.Replace("\\n", "\n").Replace("\\t", "\t");
+                if (str == null)
+                    throw new RestoException("Localized string is not registered");
+                return str.Replace("\\n", "\n").Replace("\\t", "\t");
             }
         }
 
