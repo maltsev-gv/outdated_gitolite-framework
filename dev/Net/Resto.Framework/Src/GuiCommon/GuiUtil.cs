@@ -93,6 +93,15 @@ namespace Resto.Framework.Common
                                MessageBoxIcon.Question);
         }
 
+        /// <summary>
+        /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
+        /// клавиша Escape работает как нажатие кнопки "Нет"
+        /// </summary>
+        public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message)
+        {
+            return ShowYesNoMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption);
+        }
+
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
                                                   DialogResult[] buttons, Icon icon, int defaultButton,
                                                   MessageBoxIcon messageBeepSound)
