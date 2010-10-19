@@ -832,6 +832,7 @@
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
     <Compile Include="Src\Common\LazyObject.cs" />
     <Compile Include="Src\Common\ListMultiDictionary.cs" />
+    <Compile Include="Src\Common\ObservableExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
@@ -917,6 +918,7 @@
     <Compile Include="Src\Localization\Localizer.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.SortingTracker.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\GridSize.cs" />
