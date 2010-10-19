@@ -270,10 +270,7 @@ namespace Resto.Framework.UI.Common
 
             object newObject = GetOnlyOneDifference(view.DataSource as IList, state.DataSource);
             //если в процессе обновления добавилась ровно одна строка
-            if (newObject != null)
-            {
-                ActivateDataSourceObjectRow(view, view.DataSource as IList, newObject);
-            }
+            if (newObject != null && ActivateDataSourceObjectRow(view, view.DataSource as IList, newObject)) {}
             // была выделена строка-группировка
             else if (state.SelectedRowHandle < 0)
             {
