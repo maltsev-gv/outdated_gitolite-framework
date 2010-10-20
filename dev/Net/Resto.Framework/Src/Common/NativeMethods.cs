@@ -21,6 +21,14 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class NativeMethods
     {
+        #region Delegates
+
+        public delegate bool EnumWinCallBack(int hwnd, int lParam);
+
+        public delegate int WindowProc(IntPtr hWnd, int Msg, int wParam, int lParam);
+
+        #endregion
+
         public const byte AC_SRC_ALPHA = 0x01;
         public const byte AC_SRC_OVER = 0x00;
         public const int CS_HREDRAW = 0x0001;
@@ -34,7 +42,8 @@ namespace Resto.Framework.Common
         public const int HTCAPTION = 0x02;
         public const int SM_CXSCREEN = 0;
         public const int SM_CYSCREEN = 1;
-        public const int ULW_ALPHA = 0x02;
+        public const int LWA_COLORKEY = 0x1;
+        public const int LWA_ALPHA = 0x02;
         public const int WM_NCHITTEST = 0x84;
         public const int WS_EX_LAYERED = 0x00080000;
         public const uint WS_EX_PALETTEWINDOW = 0x00000100 | 0x00000080 | 0x00000008;
@@ -103,17 +112,18 @@ namespace Resto.Framework.Common
 
         [DllImport("ole32.dll")]
         public static extern int CreateStreamOnHGlobal(IntPtr hGlobal,
-                                                         [MarshalAs(UnmanagedType.Bool)] bool fDeleteOnRelease,
-                                                         out IStream ppstm);
+                                                       [MarshalAs(UnmanagedType.Bool)] bool fDeleteOnRelease,
+                                                       out IStream ppstm);
 
         [DllImport("user32.dll", ExactSpelling = true, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, ref Point pptDst, ref Size psize,
-                                                        IntPtr hdcSrc, ref Point pprSrc, int crKey,
-                                                        ref BLENDFUNCTION pblend, int dwFlags);
+                                                      IntPtr hdcSrc, ref Point pprSrc, int crKey,
+                                                      ref BLENDFUNCTION pblend, int dwFlags);
+
         [DllImport("user32.dll")]
         public static extern IntPtr SetActiveWindow(IntPtr hWnd);
-        
+
         [DllImport("user32.dll", ExactSpelling = true, SetLastError = true)]
         public static extern IntPtr GetDC(IntPtr hWnd);
 
@@ -122,12 +132,16 @@ namespace Resto.Framework.Common
 
         [DllImport("User32.dll", CharSet = CharSet.Unicode, EntryPoint = "CreateWindowExW")]
         public static extern IntPtr CreateWindowEx(uint dwExStyle, string lpClassName, string lpWindowName,
-                                                     uint dwStyle, int x, int y, int nWidth, int nHeight,
-                                                     IntPtr hWndParent, IntPtr hMenu, IntPtr hInstance, IntPtr lpParam);
+                                                   uint dwStyle, int x, int y, int nWidth, int nHeight,
+                                                   IntPtr hWndParent, IntPtr hMenu, IntPtr hInstance, IntPtr lpParam);
 
         [DllImport("User32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool DestroyWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool SetLayeredWindowAttributes(IntPtr hwnd, uint crKey, byte bAlpha, uint dwFlags);
 
         [DllImport("User32.dll", CharSet = CharSet.Unicode, EntryPoint = "RegisterClassExW")]
         [return: MarshalAs(UnmanagedType.U2)]
@@ -150,7 +164,7 @@ namespace Resto.Framework.Common
 
         [DllImport("Shell32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
         public static extern IntPtr CommandLineToArgvW([MarshalAs(UnmanagedType.LPWStr)] string cmdLine,
-                                                         out int numArgs);
+                                                       out int numArgs);
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         public static extern int DrawText(IntPtr hdc, string lpStr, int nCount, ref Rect lpRect, int wFormat);
@@ -178,8 +192,6 @@ namespace Resto.Framework.Common
 
         [DllImport("user32.dll")]
         public static extern Boolean ShowWindow(IntPtr hWnd, Int32 nCmdShow);
-
-        public delegate bool EnumWinCallBack(int hwnd, int lParam);
 
         public static string[] CommandLineToArgvW(string cmdLine)
         {
@@ -264,6 +276,37 @@ namespace Resto.Framework.Common
 
         #endregion
 
+        #region Nested type: RGB
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RGB
+        {
+            private readonly byte byRed;
+            private readonly byte byGreen;
+            private readonly byte byBlue;
+            private readonly byte RESERVED;
+
+            public RGB(Color colorIn)
+            {
+                byRed = colorIn.R;
+                byGreen = colorIn.G;
+                byBlue = colorIn.B;
+                RESERVED = 0;
+            }
+
+            public Int32 ToInt32()
+            {
+                var RGBCOLORS = new byte[4];
+                RGBCOLORS[0] = byRed;
+                RGBCOLORS[1] = byGreen;
+                RGBCOLORS[2] = byBlue;
+                RGBCOLORS[3] = RESERVED;
+                return BitConverter.ToInt32(RGBCOLORS, 0);
+            }
+        }
+
+        #endregion
+
         #region Nested type: Rect
 
         public struct Rect
@@ -322,12 +365,6 @@ namespace Resto.Framework.Common
             public IntPtr hook;
             public IntPtr unhook;
         }
-
-        #endregion
-
-        #region Nested type: WindowProc
-
-        public delegate int WindowProc(IntPtr hWnd, int Msg, int wParam, int lParam);
 
         #endregion
 
