@@ -10,7 +10,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
         F1,
         /// <summary>Шрифт: второй, крупный.</summary>
         F2,
-        /// <summary>Шрифт: штрих-код.</summary>
+        /// <summary>Шрифт: штрихкод.</summary>
         BarCode,
     }
 
