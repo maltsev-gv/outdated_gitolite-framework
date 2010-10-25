@@ -277,16 +277,27 @@ namespace Resto.Framework.Common
                    new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel }, SystemIcons.Question, 1));
         }
 
+        /// <summary>
+        /// Показывает модальный диалог сообщения об ошибке с данным текстом сообщения 
+        /// и данным заголовком.
+        /// </summary>
+        /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
+        /// <param name="text">Текст сообщения об ошибке.</param>
+        /// <param name="caption">Заголовок окна сообщения.</param>
         public static void ShowErrorMessage(IWin32Window owner, string text, string caption)
         {
-            ShowMessageBox(owner, text, caption, new DialogResult[] { DialogResult.OK },
+            ShowMessageBox(owner, text, caption, new[] { DialogResult.OK },
                 SystemIcons.Error, 0, MessageBoxIcon.Error);
         }
 
+        /// <summary>
+        /// Показывает модальный диалог сообщения об ошибке с данным текстом сообщения и с заголовком по умолчанию.
+        /// </summary>
+        /// <param name="owner">An object that serves as a dialog box's top-level window and owner. </param>
+        /// <param name="text">Текст сообщения об ошибке.</param>
         public static void ShowErrorMessage(IWin32Window owner, string text)
         {
-            ShowMessageBox(owner, text, "Ошибка", new DialogResult[] { DialogResult.OK },
-                SystemIcons.Error, 0, MessageBoxIcon.Error);
+            ShowErrorMessage(owner, text, Resources.ErrorMessageCaption);
         }
 
         public static DialogResult ShowWarningMessage(IWin32Window owner, string text)

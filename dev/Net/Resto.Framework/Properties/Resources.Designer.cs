@@ -104,6 +104,15 @@ namespace Resto.Framework.Properties {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Ошибка.
+        /// </summary>
+        internal static string ErrorMessageCaption {
+            get {
+                return ResourceManager.GetString("ErrorMessageCaption", resourceCulture);
+            }
+        }
+        
         internal static System.Drawing.Bitmap Excel {
             get {
                 object obj = ResourceManager.GetObject("Excel", resourceCulture);

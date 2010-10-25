@@ -136,4 +136,7 @@
   <data name="Yes" xml:space="preserve">
     <value>Да</value>
   </data>
+  <data name="ErrorMessageCaption" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
 </root>
