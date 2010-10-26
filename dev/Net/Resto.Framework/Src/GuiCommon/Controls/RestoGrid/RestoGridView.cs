@@ -65,9 +65,6 @@ namespace Resto.Framework.UI.Common
             EndSorting += RestoGridView_EndSorting;
             EndGrouping +=RestoGridView_EndGrouping;
             StartGrouping += RestoGridView_StartGrouping;
-
-            // Отключить фичу "Expanding and Collapsing Master Rows" за ненадобностью
-            OptionsDetail.EnableMasterViewMode = false;
         }
 
         #endregion Constructor
