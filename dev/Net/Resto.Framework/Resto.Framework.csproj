@@ -1,969 +1,980 @@
 ﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
-	<PropertyGroup>
-		<Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-		<Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-		<ProductVersion>9.0.30729</ProductVersion>
-		<SchemaVersion>2.0</SchemaVersion>
-		<ProjectGuid>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</ProjectGuid>
-		<OutputType>Library</OutputType>
-		<AppDesignerFolder>Properties</AppDesignerFolder>
-		<RootNamespace>Resto.Framework</RootNamespace>
-		<AssemblyName>Resto.Framework</AssemblyName>
-		<FileUpgradeFlags></FileUpgradeFlags>
-		<OldToolsVersion>2.0</OldToolsVersion>
-		<UpgradeBackupLocation></UpgradeBackupLocation>
-		<PublishUrl>publish\</PublishUrl>
-		<Install>true</Install>
-		<InstallFrom>Disk</InstallFrom>
-		<UpdateEnabled>false</UpdateEnabled>
-		<UpdateMode>Foreground</UpdateMode>
-		<UpdateInterval>7</UpdateInterval>
-		<UpdateIntervalUnits>Days</UpdateIntervalUnits>
-		<UpdatePeriodically>false</UpdatePeriodically>
-		<UpdateRequired>false</UpdateRequired>
-		<MapFileExtensions>true</MapFileExtensions>
-		<ApplicationRevision>0</ApplicationRevision>
-		<ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-		<IsWebBootstrapper>false</IsWebBootstrapper>
-		<UseApplicationTrust>false</UseApplicationTrust>
-		<BootstrapperEnabled>true</BootstrapperEnabled>
-		<TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
-		<TargetFrameworkSubset>Full</TargetFrameworkSubset>
-		<CodeContractsAssemblyMode>0</CodeContractsAssemblyMode>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<DebugSymbols>true</DebugSymbols>
-		<DebugType>full</DebugType>
-		<Optimize>false</Optimize>
-		<OutputPath>bin\Debug\</OutputPath>
-		<DefineConstants>DEBUG;TRACE</DefineConstants>
-		<ErrorReport>prompt</ErrorReport>
-		<WarningLevel>4</WarningLevel>
-		<UseVSHostingProcess>false</UseVSHostingProcess>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<DocumentationFile></DocumentationFile>
-		<CodeContractsEnableRuntimeChecking>False</CodeContractsEnableRuntimeChecking>
-		<CodeContractsRuntimeOnlyPublicSurface>False</CodeContractsRuntimeOnlyPublicSurface>
-		<CodeContractsRuntimeThrowOnFailure>True</CodeContractsRuntimeThrowOnFailure>
-		<CodeContractsRuntimeCallSiteRequires>False</CodeContractsRuntimeCallSiteRequires>
-		<CodeContractsRunCodeAnalysis>False</CodeContractsRunCodeAnalysis>
-		<CodeContractsNonNullObligations>False</CodeContractsNonNullObligations>
-		<CodeContractsBoundsObligations>False</CodeContractsBoundsObligations>
-		<CodeContractsArithmeticObligations>False</CodeContractsArithmeticObligations>
-		<CodeContractsRedundantAssumptions>False</CodeContractsRedundantAssumptions>
-		<CodeContractsRunInBackground>True</CodeContractsRunInBackground>
-		<CodeContractsShowSquigglies>False</CodeContractsShowSquigglies>
-		<CodeContractsUseBaseLine>False</CodeContractsUseBaseLine>
-		<CodeContractsEmitXMLDocs>False</CodeContractsEmitXMLDocs>
-		<CodeContractsCustomRewriterAssembly></CodeContractsCustomRewriterAssembly>
-		<CodeContractsCustomRewriterClass></CodeContractsCustomRewriterClass>
-		<CodeContractsLibPaths></CodeContractsLibPaths>
-		<CodeContractsPlatformPath></CodeContractsPlatformPath>
-		<CodeContractsExtraAnalysisOptions></CodeContractsExtraAnalysisOptions>
-		<CodeContractsBaseLineFile></CodeContractsBaseLineFile>
-		<CodeContractsRuntimeCheckingLevel>Full</CodeContractsRuntimeCheckingLevel>
-		<CodeContractsReferenceAssembly>%28none%29</CodeContractsReferenceAssembly>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<DebugType>pdbonly</DebugType>
-		<Optimize>true</Optimize>
-		<OutputPath>bin\Release\</OutputPath>
-		<DefineConstants>TRACE</DefineConstants>
-		<ErrorReport>prompt</ErrorReport>
-		<WarningLevel>4</WarningLevel>
-		<UseVSHostingProcess>false</UseVSHostingProcess>
-		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<DocumentationFile>bin\Release\Resto.Framework.xml</DocumentationFile>
-		<NoWarn>1591</NoWarn>
-		<DebugSymbols>true</DebugSymbols>
-	</PropertyGroup>
-	<ItemGroup>
-		<Reference Include="BLToolkit.3, Version=3.2.0.0, Culture=neutral, PublicKeyToken=b1d3f6ab3aadaca3, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\BLToolkit\BLToolkit.3.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.Data, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.Utils, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraBars, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraBars.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraEditors, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraLayout, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraLayout.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraNavBar, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraPivotGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraPivotGrid.Core, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.Core.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraPrinting, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraTreeList, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.dll</HintPath>
-		</Reference>
-		<Reference Include="DevExpress.XtraVerticalGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraVerticalGrid.dll</HintPath>
-		</Reference>
-		<Reference Include="GemCard, Version=1.0.3154.23777, Culture=neutral, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\SmartCardFmwk\GemCard.dll</HintPath>
-		</Reference>
-		<Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
-		</Reference>
-		<Reference Include="Microsoft.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=736440c9b414ea16, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\Contracts\Microsoft.Contracts.dll</HintPath>
-		</Reference>
-		<Reference Include="Microsoft.PointOfService, Version=1.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\POS\Microsoft.PointOfService.dll</HintPath>
-		</Reference>
-		<Reference Include="Microsoft.PointOfService.ControlBase, Version=1.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\POS\Microsoft.PointOfService.ControlBase.dll</HintPath>
-		</Reference>
-		<Reference Include="Microsoft.Practices.Unity, Version=1.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\Unity\Microsoft.Practices.Unity.dll</HintPath>
-		</Reference>
-		<Reference Include="Microsoft.Practices.Unity.Configuration, Version=1.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\Unity\Microsoft.Practices.Unity.Configuration.dll</HintPath>
-		</Reference>
-		<Reference Include="PowerCollections, Version=1.0.2141.24679, Culture=neutral, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\PowerCollections\PowerCollections.dll</HintPath>
-		</Reference>
-		<Reference Include="PresentationCore">
-			<RequiredTargetFramework>3.0</RequiredTargetFramework>
-		</Reference>
-		<Reference Include="PresentationFramework">
-			<RequiredTargetFramework>3.0</RequiredTargetFramework>
-		</Reference>
-		<Reference Include="System" />
-		<Reference Include="System.configuration" />
-		<Reference Include="System.Core">
-			<RequiredTargetFramework>3.5</RequiredTargetFramework>
-		</Reference>
-		<Reference Include="System.CoreEx, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.CoreEx.dll</HintPath>
-		</Reference>
-		<Reference Include="System.Data" />
-		<Reference Include="System.Design, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>C:\WINDOWS\Microsoft.NET\Framework\v2.0.50727\System.Design.dll</HintPath>
-		</Reference>
-		<Reference Include="System.Drawing" />
-		<Reference Include="System.Interactive, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Interactive.dll</HintPath>
-		</Reference>
-		<Reference Include="System.Management" />
-		<Reference Include="System.Observable, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Observable.dll</HintPath>
-		</Reference>
-		<Reference Include="System.Reactive, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Reactive.dll</HintPath>
-		</Reference>
-		<Reference Include="System.Runtime.Remoting" />
-		<Reference Include="System.ServiceModel">
-			<RequiredTargetFramework>3.0</RequiredTargetFramework>
-		</Reference>
-		<Reference Include="System.Threading, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Threading.dll</HintPath>
-		</Reference>
-		<Reference Include="System.Windows.Forms" />
-		<Reference Include="System.Xml" />
-		<Reference Include="System.Xml.Linq">
-			<RequiredTargetFramework>3.5</RequiredTargetFramework>
-		</Reference>
-		<Reference Include="vjslib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=x86">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>..\..\..\ThirdParty\Net\vjslib.dll</HintPath>
-		</Reference>
-		<Reference Include="WindowsBase">
-			<RequiredTargetFramework>3.0</RequiredTargetFramework>
-		</Reference>
-	</ItemGroup>
-	<ItemGroup>
-		<Compile Include="Properties\AssemblyInfo.cs" />
-		<Compile Include="Properties\VersionInfo.cs" />
-		<Compile Include="Src\Common\AlphanumStringComparer.cs" />
-		<Compile Include="Src\Common\Annotations.cs" />
-		<Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
-		<Compile Include="Src\Common\BarCode\RestoBarCodeType.cs" />
-		<Compile Include="Src\Common\BarCode\InternalBarCode.cs" />
-		<Compile Include="Src\Common\BarCode\BarCode.cs" />
-		<Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
-		<Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
-		<Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
-		<Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
-		<Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
-		<Compile Include="Src\Common\CardProcessor\IGuestAuthCardInfo.cs" />
-		<Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
-		<Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
-		<Compile Include="Src\Common\CardProcessor\IPOSCardReaderConfig.cs" />
-		<Compile Include="Src\Common\CardProcessor\Processor.cs" />
-		<Compile Include="Src\Common\CardProcessor\MagneticCardData.cs" />
-		<Compile Include="Src\Common\CloneSafeSynchronizedDictionary.cs" />
-		<Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
-		<Compile Include="Src\Common\CommonConstants.cs" />
-		<Compile Include="Src\Common\DataClasses\IWithId.cs" />
-		<Compile Include="Src\Common\DataClasses\IEntity.cs" />
-		<Compile Include="Src\Common\DateTimeUtils.cs" />
-		<Compile Include="Src\Common\DecimalUtils.cs" />
-		<Compile Include="Src\Common\DependencyPropertyWrappers\DependencyPropertyWrapper.cs" />
-		<Compile Include="Src\Common\DependencyPropertyWrappers\DependencyPropertyWrapperBase.cs" />
-		<Compile Include="Src\Common\DependencyPropertyWrappers\IDependencyPropertyWrapper.cs" />
-		<Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
-		<Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
-		<Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
-		<Compile Include="Src\Common\UiDispatcher.cs" />
-		<Compile Include="Src\Common\DynamicLinq.cs" />
-		<Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
-		<Compile Include="Src\Common\BaseMenuStruct\MenuGroup.cs" />
-		<Compile Include="Src\Common\BaseMenuStruct\MenuItem.cs" />
-		<Compile Include="Src\Common\BaseMenuStruct\MenuSubGroupLabel.cs" />
-		<Compile Include="Src\Common\BaseMenuStruct\MenuSeparator.cs" />
-		<Compile Include="Src\Common\EnumerableExtensions.cs" />
-		<Compile Include="Src\Common\EventArgs.cs" />
-		<Compile Include="Src\Common\Grouping.cs" />
-		<Compile Include="Src\Common\HandleChangesPropertyMetadata.cs" />
-		<Compile Include="Src\Common\Helpers\AssemblyHelper.cs" />
-		<Compile Include="Src\Common\BackgroundWorkerWrapper.cs" />
-		<Compile Include="Src\Common\EntityManager\BaseEntityManager.cs" />
-		<Compile Include="Src\Common\CommonReferences.cs" />
-		<Compile Include="Src\Common\Helpers\BooleanHelper.cs" />
-		<Compile Include="Src\Common\Helpers\CollectionHelper.cs" />
-		<Compile Include="Src\Common\Helpers\Crc32Helper.cs" />
-		<Compile Include="Src\Common\Crypto\CryproContainerInfo.cs" />
-		<Compile Include="Src\Common\Crypto\CrypterBase.cs" />
-		<Compile Include="Src\Common\Crypto\CryptoAlgorithmType.cs" />
-		<Compile Include="Src\Common\Crypto\CryptoContainerHelper.cs" />
-		<Compile Include="Src\Common\Crypto\CryptoContainerXmlConsts.cs" />
-		<Compile Include="Src\Common\Crypto\CryptoSettings.cs" />
-		<Compile Include="Src\Common\Crypto\CryptoXmlConsts.cs" />
-		<Compile Include="Src\Common\Crypto\DESCrypter.cs" />
-		<Compile Include="Src\Common\Crypto\DesSettings.cs" />
-		<Compile Include="Src\Common\Crypto\NoneCrypter.cs" />
-		<Compile Include="Src\Common\CSV\CachedCsvReader.cs" />
-		<Compile Include="Src\Common\CSV\CachedCsvReader.CsvBindingList.cs" />
-		<Compile Include="Src\Common\CSV\CachedCsvReader.CsvPropertyDescriptor.cs" />
-		<Compile Include="Src\Common\CSV\CachedCsvReader.CsvRecordComparer.cs" />
-		<Compile Include="Src\Common\CSV\CsvReader.cs" />
-		<Compile Include="Src\Common\CSV\CsvReader.DataReaderValidations.cs" />
-		<Compile Include="Src\Common\CSV\CsvReader.RecordEnumerator.cs" />
-		<Compile Include="Src\Common\CSV\Exceptions\MalformedCsvException.cs">
-			<SubType>Code</SubType>
-		</Compile>
-		<Compile Include="Src\Common\CSV\Exceptions\MissingFieldCsvException.cs">
-			<SubType>Code</SubType>
-		</Compile>
-		<Compile Include="Src\Common\CSV\Exceptions\ParseErrorEventArgs.cs">
-			<SubType>Code</SubType>
-		</Compile>
-		<Compile Include="Src\Common\CSV\MissingFieldAction.cs" />
-		<Compile Include="Src\Common\CSV\ParseErrorAction.cs" />
-		<Compile Include="Src\Common\DataAccess\BDE\Dbi.cs" />
-		<Compile Include="Src\Common\DataAccess\BDE\DbiCursor.cs" />
-		<Compile Include="Src\Common\DataAccess\BDE\DbiDatabase.cs" />
-		<Compile Include="Src\Common\DataAccess\BDE\DbiEnvironment.cs" />
-		<Compile Include="Src\Common\DataAccess\BDE\DbiException.cs" />
-		<Compile Include="Src\Common\DataAccess\BDE\DbiRecord.cs" />
-		<Compile Include="Src\Common\DataClasses\Attributes.cs" />
-		<Compile Include="Src\Common\DataClasses\ByValue.cs" />
-		<Compile Include="Src\Common\DataClasses\ByValueList.cs" />
-		<Compile Include="Src\Common\DataClasses\CachedEntity.cs" />
-		<Compile Include="Src\Common\DataClasses\DataUpdate.cs" />
-		<Compile Include="Src\Common\DataClasses\EntitesRegistry.cs" />
-		<Compile Include="Src\Common\DataClasses\EntitiesUpdate.cs" />
-		<Compile Include="Src\Common\DataClasses\EntitiesUpdateItem.cs" />
-		<Compile Include="Src\Common\DataClasses\Entity.cs" />
-		<Compile Include="Src\Common\DataClasses\EntityList.cs" />
-		<Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdate.cs" />
-		<Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdateItem.cs" />
-		<Compile Include="Src\Common\DataClasses\PersistedEntity.cs" />
-		<Compile Include="Src\Common\DisposableObject.cs" />
-		<Compile Include="Src\Common\EntityManager\EntityEventListeners.cs" />
-		<Compile Include="Src\Common\EntityManager\EntityManager.cs" />
-		<Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
-		<Compile Include="Src\Common\GuidGenerator.cs" />
-		<Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
-		<Compile Include="Src\Common\Helpers\DbgHelper.cs" />
-		<Compile Include="Src\Common\Helpers\DependencyPropertyHelper.cs" />
-		<Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
-		<Compile Include="Src\Common\Helpers\DictionaryHelper.cs" />
-		<Compile Include="Src\Common\Helpers\ExpressionHelper.cs" />
-		<Compile Include="Src\Common\Helpers\FileHelper.cs" />
-		<Compile Include="Src\Common\Helpers\TypeHelper.cs" />
-		<Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
-		<Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
-		<Compile Include="Src\Common\Helpers\ListHelper.cs" />
-		<Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
-		<Compile Include="Src\Common\Helpers\NamedEventsHelper.cs" />
-		<Compile Include="Src\Common\Helpers\RemotingHelper.cs" />
-		<Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
-		<Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
-		<Compile Include="Src\Common\Helpers\UnityHelper.cs" />
-		<Compile Include="Src\Common\Helpers\UserProfilesHelper.cs" />
-		<Compile Include="Src\Common\Helpers\Win32KernelObjectsHelper.cs" />
-		<Compile Include="Src\Common\ICustomCollections.cs" />
-		<Compile Include="Src\Common\IDiscountTypeManager.cs" />
-		<Compile Include="Src\Common\Interval.cs" />
-		<Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
-		<Compile Include="Src\Common\IWorkerState.cs" />
-		<Compile Include="Src\Common\IXmlStored.cs" />
-		<Compile Include="Src\Common\ListExtentions.cs" />
-		<Compile Include="Src\Common\Log\ILogFactory.cs" />
-		<Compile Include="Src\Common\Log\LogFactoryInternal.cs" />
-		<Compile Include="Src\Common\Log\LogWrapper.cs" />
-		<Compile Include="Src\Common\Helpers\ZipHelper.cs" />
-		<Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
-		<Compile Include="Src\Common\NamedValue.cs" />
-		<Compile Include="Src\Common\NativeMethods.cs" />
-		<Compile Include="Src\Common\Plugin\INavBarPluginAdapter.cs" />
-		<Compile Include="Src\Common\Plugin\IPlugin.cs" />
-		<Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
-		<Compile Include="Src\Common\Plugin\PluginManager.cs" />
-		<Compile Include="Src\Common\POS\MagneticStripeReaderWraper.cs" />
-		<Compile Include="Src\Common\POS\PCSCHelpers.cs" />
-		<Compile Include="Src\Common\POS\PCSCSmartCardReader.cs" />
-		<Compile Include="Src\Common\POS\POSWraper.cs" />
-		<Compile Include="Src\Common\Print\Alignment\AlignBase.cs" />
-		<Compile Include="Src\Common\Print\Alignment\AlignCenter.cs" />
-		<Compile Include="Src\Common\Print\Alignment\AlignJustify.cs" />
-		<Compile Include="Src\Common\Print\Alignment\AlignLeft.cs" />
-		<Compile Include="Src\Common\Print\Alignment\AlignRight.cs" />
-		<Compile Include="Src\Common\Print\Alignment\IAlign.cs" />
-		<Compile Include="Src\Common\Print\Tags\ITag.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagAlign.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagBarCode.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagBase.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagBr.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagDoc.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagFill.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagFLine.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagFont.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagFormatter.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagNobr.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagNp.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagSets.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.TableColumnFont.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTape.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTapeActions.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.VAlign.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.RowSpanConfig.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagUtil.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\BarCode.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\BellAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Br.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Cell.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Cells.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Center.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Column.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Columns.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\ColSpanAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Cut.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Doc.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\F0.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\F1.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\F2.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Fill.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\FontAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\FormatterAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Justify.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Left.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\LeftPair.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Line.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\NoBr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Np.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Pair.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Right.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Split.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Table.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\TextCell.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\VAlignAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\WidthAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\Wrap.cs" />
-		<Compile Include="Src\Common\Print\TextBlockFormatters\CutFormatter.cs" />
-		<Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlock.cs" />
-		<Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlockFormatter.cs" />
-		<Compile Include="Src\Common\Print\TextBlockFormatters\SplitFormatter.cs" />
-		<Compile Include="Src\Common\Print\TextBlockFormatters\WrapFormatter.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\BarCodeFont.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\Font.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
-		<Compile Include="Src\Common\Search\Searcher.cs" />
-		<Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
-		<Compile Include="Src\Common\Search\SearcherPropertyInfo.cs" />
-		<Compile Include="Src\Common\Search\SearcherMatch.cs" />
-		<Compile Include="Src\Common\Search\SearcherNeedle.cs" />
-		<Compile Include="Src\Common\Search\SearcherMode.cs" />
-		<Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
-		<Compile Include="Src\Common\Search\SearcherUtils.cs" />
-		<Compile Include="Src\Common\Search\SearcherMatchItem.cs" />
-		<Compile Include="Src\Common\SingleApplication.cs" />
-		<Compile Include="Src\Common\StringExtensions.cs" />
-		<Compile Include="Src\Common\TimeSpanUtils.cs" />
-		<Compile Include="Src\Common\WINAPI.cs" />
-		<Compile Include="Src\Common\XML\ColorConverter.cs" />
-		<Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
-		<Compile Include="Src\Common\XML\FloatConverter.cs" />
-		<Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
-		<Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
-		<Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
-		<Compile Include="Src\Common\XML\ZeroEntitiesCache.cs" />
-		<Compile Include="Src\Common\XML\ZeroWriteContext.cs" />
-		<Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\DropDownTreeControl.cs">
-			<SubType>UserControl</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\DropDownTreeControl.Designer.cs">
-			<DependentUpon>DropDownTreeControl.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\CommonEditDialog.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\CommonEditDialog.Designer.cs">
-			<DependentUpon>CommonEditDialog.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\HotImageSimpleButton.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\IValidator.cs" />
-		<Compile Include="Src\GuiCommon\Controls\LongTaskDialog.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\LongTaskDialog.Designer.cs">
-			<DependentUpon>LongTaskDialog.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
-		<Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoDataGridView.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\StringEditDialog.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\StringEditDialog.Designer.cs">
-			<DependentUpon>StringEditDialog.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumn.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumnCollection.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataLoader.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboard.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataFormer.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardColumnAttribute.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardData.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardDataClass.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardOperationInfo.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataCellFormer.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataCellLoader.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataFormer.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataLoader.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardHandler.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridColumn.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridView.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboard.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridColumnCollection.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridExtentions.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridInfoRegistrator.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridView.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\PivotGridCustomFieldUniqueValuesEventArgs.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\PivotGridExternalDataSource.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGrid.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGridViewInfoData.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\DataType.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditAmountParser.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditBaseParser.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditDecimalParser.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditIntegerParser.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParser.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParserBase.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditTextParser.cs" />
-		<Compile Include="Src\GuiCommon\Controls\ValidatedControl.cs">
-			<SubType>UserControl</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\WizardControl.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\WizardControl.Designer.cs">
-			<DependentUpon>WizardControl.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\GuiUtil.cs" />
-		<Compile Include="Src\Common\Log\LogFactory.cs" />
-		<Compile Include="Src\Common\MathUtil.cs" />
-		<Compile Include="Src\Common\RestoException.cs" />
-		<Compile Include="Src\Common\Set.cs" />
-		<Compile Include="Src\Common\XML\AggregateEntitiesCache.cs" />
-		<Compile Include="Src\Common\XML\AtomConverter.cs" />
-		<Compile Include="Src\Common\XML\BooleanConverter.cs" />
-		<Compile Include="Src\Common\XML\ByValueConverter.cs" />
-		<Compile Include="Src\Common\XML\CollectionConverter.cs" />
-		<Compile Include="Src\Common\XML\CompoundConverter.cs" />
-		<Compile Include="Src\Common\XML\ConverterException.cs" />
-		<Compile Include="Src\Common\XML\DateConverter.cs" />
-		<Compile Include="Src\Common\XML\DecimalConverter.cs" />
-		<Compile Include="Src\Common\XML\DictionaryConverter.cs" />
-		<Compile Include="Src\Common\XML\DoubleConverter.cs" />
-		<Compile Include="Src\Common\XML\EntitiesCache.cs" />
-		<Compile Include="Src\Common\XML\EnumClassConverter.cs" />
-		<Compile Include="Src\Common\XML\EnumConverter.cs" />
-		<Compile Include="Src\Common\XML\GuidConverter.cs" />
-		<Compile Include="Src\Common\XML\IntConverter.cs" />
-		<Compile Include="Src\Common\XML\ITypeConverter.cs" />
-		<Compile Include="Src\Common\XML\LongConverter.cs" />
-		<Compile Include="Src\Common\XML\SimpleEntitiesCache.cs" />
-		<Compile Include="Src\Common\XML\StringConverter.cs" />
-		<Compile Include="Src\Common\XML\UpdateEntitiesCache.cs" />
-		<Compile Include="Src\Common\XML\WriteContext.cs" />
-		<Compile Include="Src\Common\XML\XmlCompoundHelper.cs" />
-		<Compile Include="Src\Common\XML\XMLConverter.cs" />
-		<Compile Include="Src\Common\XML\XmlHelper.cs" />
-		<Compile Include="Src\Common\XML\XmlValidator.cs" />
-		<Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\Completion\SmartCompletion.cs" />
-		<Compile Include="Src\GuiCommon\Controls\DropDownListSelector.cs">
-			<SubType>UserControl</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\DropDownListSelector.designer.cs">
-			<DependentUpon>DropDownListSelector.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\ExcelExportControl.cs">
-			<SubType>UserControl</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\ExcelExportControl.designer.cs">
-			<DependentUpon>ExcelExportControl.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.cs">
-			<SubType>UserControl</SubType>
-			<DependentUpon>RestoGrid.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.designer.cs">
-			<DependentUpon>FieldChooser.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewState.cs">
-			<DependentUpon>RestoGridView.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewStateSaver.cs">
-			<DependentUpon>RestoGridView.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\IEntityEditForm.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoCompletion.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoDoubleList.cs">
-			<SubType>UserControl</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoDoubleList.designer.cs">
-			<DependentUpon>RestoDoubleList.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEdit.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\SearchTextEdit.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\SearchTextEdit.designer.cs">
-			<DependentUpon>SearchTextEdit.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\TabManager\TabManager.cs" />
-		<Compile Include="Src\GuiCommon\Controls\TabManager\TabManagerAbstractFactory.cs" />
-		<Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabManager.cs" />
-		<Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabPage.cs" />
-		<Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\ProgressBarForm.designer.cs">
-			<DependentUpon>ProgressBarForm.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.designer.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ExcelFilesPostprocessor.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptor.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptorsBuilder.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ExportParams.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\HelpHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\KeyMessagesTrapper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
-			<DependentUpon>LayoutSaveHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
-			<DependentUpon>LayoutSaveHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
-			<DependentUpon>MSOfficeHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Helpers\ReflectionHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\RegistryHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\ScreenshotMaker.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
-		<Compile Include="Src\Pair.cs" />
-		<Compile Include="Src\Triplet.cs" />
-	</ItemGroup>
-	<ItemGroup>
-		<EmbeddedResource Include="Properties\licenses.licx" />
-		<EmbeddedResource Include="Properties\Resources.resx">
-			<SubType>Designer</SubType>
-			<Generator>ResXFileCodeGenerator</Generator>
-			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.resx">
-			<SubType>Designer</SubType>
-			<CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
-			<Generator>ResXFileCodeGenerator</Generator>
-			<LastGenOutput>ExceptionMessage.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
-			<DependentUpon>ActiveButton.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\CommonEditDialog.resx">
-			<DependentUpon>CommonEditDialog.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
-			<DependentUpon>DropDownListSelector.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\DropDownTreeControl.resx">
-			<DependentUpon>DropDownTreeControl.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.resx">
-			<DependentUpon>ExcelExportControl.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.resx">
-			<DependentUpon>LongTaskDialog.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.resx">
-			<DependentUpon>FieldChooser.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.resx">
-			<DependentUpon>ProgressBarForm.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.resx">
-			<DependentUpon>RestoDoubleList.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.resx">
-			<DependentUpon>RestoGrid.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\Tree\RestoTreeList.resx">
-			<DependentUpon>RestoTreeList.cs</DependentUpon>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\StringEditDialog.resx">
-			<DependentUpon>StringEditDialog.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Controls\WizardControl.resx">
-			<DependentUpon>WizardControl.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
-			<DependentUpon>ExcelExportHelper.cs</DependentUpon>
-			<SubType>Designer</SubType>
-		</EmbeddedResource>
-	</ItemGroup>
-	<ItemGroup>
-		<None Include="Resources\Down.bmp" />
-		<None Include="Resources\Up.bmp" />
-	</ItemGroup>
-	<ItemGroup>
-		<None Include="Resources\excelIconSmall.bmp" />
-		<None Include="Resources\xmlContainer.xsd">
-			<SubType></SubType>
-		</None>
-	</ItemGroup>
-	<ItemGroup>
-		<BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
-			<Visible>False</Visible>
-			<ProductName>.NET Framework 2.0 %28x86%29</ProductName>
-			<Install>true</Install>
-		</BootstrapperPackage>
-		<BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
-			<Visible>False</Visible>
-			<ProductName>.NET Framework 3.0 %28x86%29</ProductName>
-			<Install>false</Install>
-		</BootstrapperPackage>
-		<BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
-			<Visible>False</Visible>
-			<ProductName>.NET Framework 3.5</ProductName>
-			<Install>false</Install>
-		</BootstrapperPackage>
-	</ItemGroup>
-	<ItemGroup>
-		<None Include="..\..\..\ThirdParty\Net\vjscor.dll">
-			<Link>vjscor.dll</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Include="..\..\..\ThirdParty\Net\vjslib.dll">
-			<Link>vjslib.dll</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Include="..\..\..\ThirdParty\Net\vjsnativ.dll">
-			<Link>vjsnativ.dll</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Include="app.config" />
-		<None Include="Properties\Settings.settings">
-			<Generator>SettingsSingleFileGenerator</Generator>
-			<LastGenOutput>Settings.Designer.cs</LastGenOutput>
-		</None>
-		<None Include="Src\Common\Print\Doc.xsd" />
-		<Compile Include="Properties\Resources.Designer.cs">
-			<AutoGen>True</AutoGen>
-			<DesignTime>True</DesignTime>
-			<DependentUpon>Resources.resx</DependentUpon>
-		</Compile>
-		<Compile Include="Src\Common\CommandLineParameters.cs" />
-		<Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs">
-			<AutoGen>True</AutoGen>
-			<DesignTime>True</DesignTime>
-			<DependentUpon>ExceptionMessage.resx</DependentUpon>
-		</Compile>
-		<Compile Include="Src\Common\DataClasses\SerializableDictionary.cs" />
-		<Compile Include="Src\Common\DataTerminal\DataTerminalBase.cs" />
-		<Compile Include="Src\Common\DataTerminal\IDataTerminalConfig.cs" />
-		<Compile Include="Properties\Settings.Designer.cs">
-			<AutoGen>True</AutoGen>
-			<DesignTimeSharedInput>True</DesignTimeSharedInput>
-			<DependentUpon>Settings.settings</DependentUpon>
-		</Compile>
-		<Compile Include="Src\Common\ArrayExtensions.cs" />
-		<Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
-		<Compile Include="Src\Common\Helpers\ClrHelper.cs" />
-		<Compile Include="Src\Common\Helpers\ImageHelper.cs" />
-		<Compile Include="Src\Common\HashSetMultiDictionary.cs" />
-		<Compile Include="Src\Common\LazyObject.cs" />
-		<Compile Include="Src\Common\ListMultiDictionary.cs" />
-		<Compile Include="Src\Common\ObservableExtensions.cs" />
-		<Compile Include="Src\Common\UiDispatcher.Observable.cs" />
-		<Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
-		<Compile Include="Src\Common\Cache.cs" />
-		<Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
-		<Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
-		<Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
-		<Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceTree.cs" />
-		<Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceWrapper.cs" />
-		<Compile Include="Src\Common\Helpers\CommandSourceExtensions.cs" />
-		<Compile Include="Src\Common\Helpers\VisualExtensions.cs" />
-		<Compile Include="Src\Common\ObjectExtensions.cs" />
-		<Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
-		<Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
-		<Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPathItem.cs" />
-		<Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyPropertyPathItem.cs" />
-		<Compile Include="Src\Common\ObjectPaths\DependencyObjectToINotifyCollectionChangedPathItem.cs" />
-		<Compile Include="Src\Common\ObjectPaths\TreePath.cs" />
-		<Compile Include="Src\Common\ObjectPaths\ITreePath.cs" />
-		<Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
-		<Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
-		<Compile Include="Src\Common\Log\ILogExtensions.cs" />
-		<Compile Include="Src\Common\Print\CustomMarkup\IChequeMarkupItem.cs" />
-		<Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\AutoWidthAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\LineCell.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\VAlignAttrValue.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\FormatterAttrValue.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\FontAttrValue.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\MaxWidthAttr.cs" />
-		<Compile Include="Src\Common\Print\Tags\Xml\MinWidthAttr.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\CharWidthProviderFactory.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\ICharWidthProvider.cs" />
-		<Compile Include="Src\Common\PropertyComparer.cs" />
-		<Compile Include="Src\Common\ReferenceEqualityComparer.cs" />
-		<Compile Include="Src\Common\SingleInstance.cs" />
-		<Compile Include="Src\Common\TaskUtils.cs" />
-		<Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
-		<Compile Include="Src\Common\Text\EncodingsManager.cs" />
-		<Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
-		<Compile Include="Src\Common\CountingDictionaries.cs" />
-		<Compile Include="Src\Common\CountingHashSet.cs" />
-		<Compile Include="Src\Common\Helpers\OlapHelper.cs" />
-		<Compile Include="Src\Common\LanguageUtils.cs" />
-		<Compile Include="Src\Common\Log\ActionLog.cs" />
-		<Compile Include="Src\Common\Helpers\KeyboardHelper.cs" />
-		<Compile Include="Src\Common\ObjectPaths\LinearPath.cs" />
-		<Compile Include="Src\Common\ObjectPaths\PathItem.cs" />
-		<Compile Include="Src\Common\ObjectPaths\ObjectPath.cs" />
-		<Compile Include="Src\Common\ObjectPaths\Path.cs" />
-		<Compile Include="Src\Common\ObjectPaths\PathsComposition.cs" />
-		<Compile Include="Src\Common\ThreadSafeReentrancyMonitor.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\PostProcess\BaseTapePostProcessor.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\PostProcess\DefaultTapePostProcessor.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\PostProcess\Epl2TapePostProcessor.cs" />
-		<Compile Include="Src\Common\Print\VirtualTape\PostProcess\ITapePostProcessor.cs" />
-		<Compile Include="Src\Common\Search\ISearchable.cs" />
-		<Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
-		<Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
-		<Compile Include="Src\Common\TimeSpanExtensions.cs" />
-		<Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
-		<Compile Include="Src\Common\WinApi.Credentials.cs" />
-		<Compile Include="Src\Common\WinApi.General.cs" />
-		<Compile Include="Src\Common\XML\NotInCacheException.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoDropDownButton.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\Tree\NodeCheckStateChangedEventArgs.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
-		<Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
-		<Compile Include="Src\GuiCommon\Controls\Tree\RestoTreeList.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\Tree\RestoTreeList.Designer.cs">
-			<DependentUpon>RestoTreeList.cs</DependentUpon>
-		</Compile>
-		<Compile Include="Src\GuiCommon\Controls\UserCredentialsDialog.cs">
-			<SubType>Component</SubType>
-		</Compile>
-		<Compile Include="Src\GuiCommon\DrawUtil.cs" />
-		<Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
-		<Compile Include="Src\Localization\Localizer.cs" />
-		<Compile Include="Src\Localization\ResourceLoader.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.SortingTracker.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\GridSize.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\SortingsCommon.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\StaticSortings.cs" />
-		<Compile Include="Src\WpfCommon\AttachedServices\StaticSortings.SortingTracker.cs" />
-		<Compile Include="Src\WpfCommon\Controls\CustomControls\BindableRun.cs" />
-		<Compile Include="Src\WpfCommon\Controls\CustomControls\IItemsControl.cs" />
-		<Compile Include="Src\WpfCommon\Controls\Decorators\AlignmentDecorator.cs" />
-		<Compile Include="Src\WpfCommon\Controls\Decorators\CenteredTextDecorator.cs" />
-		<Compile Include="Src\WpfCommon\Controls\Decorators\FillDecorator.cs" />
-		<Compile Include="Src\WpfCommon\Controls\Decorators\TypedContainerItemsControl.cs" />
-		<Compile Include="Src\WpfCommon\Controls\Panels\ProxyPanel.cs" />
-		<Compile Include="Src\WpfCommon\Converters\BoolToVisibilityConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\ChainConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\ColorToBrushConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\EnumIntersectionToBoolConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\EnumNoIntersectionToBoolConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\EqualityConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\EqualToParameterToBoolConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\EqualToParameterToVisibilityConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\IntegerToGridLengthConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\LambdaConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\ListToItemByIndexConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\MultiLambdaConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\NotConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToBoolConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToVisibilityConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\NotNullConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\TypeMatchingConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\ValueConverterInfo.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\BooleanExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\DataContextHook.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\DateTimeExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\DecimalExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\GenericExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\GenericTypeExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\Int32Extension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\MergeStyleExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\MultiLambdaExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\StaticMethodExtension.cs" />
-		<Compile Include="Src\WpfCommon\MarkupExtensions\StaticMethodExtensionConverter.cs" />
-		<Compile Include="Src\WpfCommon\Converters\MoneyDisplayFormat.cs" />
-		<Compile Include="Src\WpfCommon\Selectors\DictionaryDataTemplateSelector.cs" />
-		<Compile Include="Src\WpfCommon\Selectors\TypeStyleSelector.cs" />
-	</ItemGroup>
-	<ItemGroup>
-		<Content Include="Src\Common\Print\VirtualTape\DocPreprocess.xslt" />
-		<Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
-	</ItemGroup>
-	<ItemGroup>
-		<Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
-	</ItemGroup>
-	<Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-	<!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A1977E2B-B1E6-4DC7-8B1A-E5B09631B260}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Resto.Framework</RootNamespace>
+    <AssemblyName>Resto.Framework</AssemblyName>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <TargetFrameworkSubset>Full</TargetFrameworkSubset>
+    <CodeContractsAssemblyMode>0</CodeContractsAssemblyMode>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DocumentationFile>
+    </DocumentationFile>
+    <CodeContractsEnableRuntimeChecking>False</CodeContractsEnableRuntimeChecking>
+    <CodeContractsRuntimeOnlyPublicSurface>False</CodeContractsRuntimeOnlyPublicSurface>
+    <CodeContractsRuntimeThrowOnFailure>True</CodeContractsRuntimeThrowOnFailure>
+    <CodeContractsRuntimeCallSiteRequires>False</CodeContractsRuntimeCallSiteRequires>
+    <CodeContractsRunCodeAnalysis>False</CodeContractsRunCodeAnalysis>
+    <CodeContractsNonNullObligations>False</CodeContractsNonNullObligations>
+    <CodeContractsBoundsObligations>False</CodeContractsBoundsObligations>
+    <CodeContractsArithmeticObligations>False</CodeContractsArithmeticObligations>
+    <CodeContractsRedundantAssumptions>False</CodeContractsRedundantAssumptions>
+    <CodeContractsRunInBackground>True</CodeContractsRunInBackground>
+    <CodeContractsShowSquigglies>False</CodeContractsShowSquigglies>
+    <CodeContractsUseBaseLine>False</CodeContractsUseBaseLine>
+    <CodeContractsEmitXMLDocs>False</CodeContractsEmitXMLDocs>
+    <CodeContractsCustomRewriterAssembly>
+    </CodeContractsCustomRewriterAssembly>
+    <CodeContractsCustomRewriterClass>
+    </CodeContractsCustomRewriterClass>
+    <CodeContractsLibPaths>
+    </CodeContractsLibPaths>
+    <CodeContractsPlatformPath>
+    </CodeContractsPlatformPath>
+    <CodeContractsExtraAnalysisOptions>
+    </CodeContractsExtraAnalysisOptions>
+    <CodeContractsBaseLineFile>
+    </CodeContractsBaseLineFile>
+    <CodeContractsRuntimeCheckingLevel>Full</CodeContractsRuntimeCheckingLevel>
+    <CodeContractsReferenceAssembly>%28none%29</CodeContractsReferenceAssembly>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DocumentationFile>bin\Release\Resto.Framework.xml</DocumentationFile>
+    <NoWarn>1591</NoWarn>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BLToolkit.3, Version=3.2.0.0, Culture=neutral, PublicKeyToken=b1d3f6ab3aadaca3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\BLToolkit\BLToolkit.3.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Utils, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraBars, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraBars.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraEditors, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraLayout, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraLayout.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraNavBar, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPivotGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPivotGrid.Core, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPrinting, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeList, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraVerticalGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraVerticalGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="GemCard, Version=1.0.3154.23777, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\SmartCardFmwk\GemCard.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=736440c9b414ea16, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\Contracts\Microsoft.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.PointOfService, Version=1.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\POS\Microsoft.PointOfService.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.PointOfService.ControlBase, Version=1.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\POS\Microsoft.PointOfService.ControlBase.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity, Version=1.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\Unity\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=1.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\Unity\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="PowerCollections, Version=1.0.2141.24679, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\PowerCollections\PowerCollections.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="PresentationFramework">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.CoreEx, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.CoreEx.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\WINDOWS\Microsoft.NET\Framework\v2.0.50727\System.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Interactive, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Interactive.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Observable, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Observable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Reactive.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.ServiceModel">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Threading, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Threading.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="vjslib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\vjslib.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\VersionInfo.cs" />
+    <Compile Include="Src\Common\AlphanumStringComparer.cs" />
+    <Compile Include="Src\Common\Annotations.cs" />
+    <Compile Include="Src\Common\BarCode\BarCodeFactory.cs" />
+    <Compile Include="Src\Common\BarCode\RestoBarCodeType.cs" />
+    <Compile Include="Src\Common\BarCode\InternalBarCode.cs" />
+    <Compile Include="Src\Common\BarCode\BarCode.cs" />
+    <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
+    <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
+    <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
+    <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
+    <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
+    <Compile Include="Src\Common\CardProcessor\IGuestAuthCardInfo.cs" />
+    <Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
+    <Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
+    <Compile Include="Src\Common\CardProcessor\IPOSCardReaderConfig.cs" />
+    <Compile Include="Src\Common\CardProcessor\Processor.cs" />
+    <Compile Include="Src\Common\CardProcessor\MagneticCardData.cs" />
+    <Compile Include="Src\Common\CloneSafeSynchronizedDictionary.cs" />
+    <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
+    <Compile Include="Src\Common\CommonConstants.cs" />
+    <Compile Include="Src\Common\DataClasses\IWithId.cs" />
+    <Compile Include="Src\Common\DataClasses\IEntity.cs" />
+    <Compile Include="Src\Common\DateTimeUtils.cs" />
+    <Compile Include="Src\Common\DecimalUtils.cs" />
+    <Compile Include="Src\Common\DependencyPropertyWrappers\DependencyPropertyWrapper.cs" />
+    <Compile Include="Src\Common\DependencyPropertyWrappers\DependencyPropertyWrapperBase.cs" />
+    <Compile Include="Src\Common\DependencyPropertyWrappers\IDependencyPropertyWrapper.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\UiDispatcher.cs" />
+    <Compile Include="Src\Common\DynamicLinq.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuGroup.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuItem.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuSubGroupLabel.cs" />
+    <Compile Include="Src\Common\BaseMenuStruct\MenuSeparator.cs" />
+    <Compile Include="Src\Common\EnumerableExtensions.cs" />
+    <Compile Include="Src\Common\EventArgs.cs" />
+    <Compile Include="Src\Common\Grouping.cs" />
+    <Compile Include="Src\Common\HandleChangesPropertyMetadata.cs" />
+    <Compile Include="Src\Common\Helpers\AssemblyHelper.cs" />
+    <Compile Include="Src\Common\BackgroundWorkerWrapper.cs" />
+    <Compile Include="Src\Common\EntityManager\BaseEntityManager.cs" />
+    <Compile Include="Src\Common\CommonReferences.cs" />
+    <Compile Include="Src\Common\Helpers\BooleanHelper.cs" />
+    <Compile Include="Src\Common\Helpers\CollectionHelper.cs" />
+    <Compile Include="Src\Common\Helpers\Crc32Helper.cs" />
+    <Compile Include="Src\Common\Crypto\CryproContainerInfo.cs" />
+    <Compile Include="Src\Common\Crypto\CrypterBase.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoAlgorithmType.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoContainerHelper.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoContainerXmlConsts.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoSettings.cs" />
+    <Compile Include="Src\Common\Crypto\CryptoXmlConsts.cs" />
+    <Compile Include="Src\Common\Crypto\DESCrypter.cs" />
+    <Compile Include="Src\Common\Crypto\DesSettings.cs" />
+    <Compile Include="Src\Common\Crypto\NoneCrypter.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.CsvBindingList.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.CsvPropertyDescriptor.cs" />
+    <Compile Include="Src\Common\CSV\CachedCsvReader.CsvRecordComparer.cs" />
+    <Compile Include="Src\Common\CSV\CsvReader.cs" />
+    <Compile Include="Src\Common\CSV\CsvReader.DataReaderValidations.cs" />
+    <Compile Include="Src\Common\CSV\CsvReader.RecordEnumerator.cs" />
+    <Compile Include="Src\Common\CSV\Exceptions\MalformedCsvException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\Common\CSV\Exceptions\MissingFieldCsvException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\Common\CSV\Exceptions\ParseErrorEventArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\Common\CSV\MissingFieldAction.cs" />
+    <Compile Include="Src\Common\CSV\ParseErrorAction.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\Dbi.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiCursor.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiDatabase.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiEnvironment.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiException.cs" />
+    <Compile Include="Src\Common\DataAccess\BDE\DbiRecord.cs" />
+    <Compile Include="Src\Common\DataClasses\Attributes.cs" />
+    <Compile Include="Src\Common\DataClasses\ByValue.cs" />
+    <Compile Include="Src\Common\DataClasses\ByValueList.cs" />
+    <Compile Include="Src\Common\DataClasses\CachedEntity.cs" />
+    <Compile Include="Src\Common\DataClasses\DataUpdate.cs" />
+    <Compile Include="Src\Common\DataClasses\EntitesRegistry.cs" />
+    <Compile Include="Src\Common\DataClasses\EntitiesUpdate.cs" />
+    <Compile Include="Src\Common\DataClasses\EntitiesUpdateItem.cs" />
+    <Compile Include="Src\Common\DataClasses\Entity.cs" />
+    <Compile Include="Src\Common\DataClasses\EntityList.cs" />
+    <Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdate.cs" />
+    <Compile Include="Src\Common\DataClasses\ParsedEntitiesUpdateItem.cs" />
+    <Compile Include="Src\Common\DataClasses\PersistedEntity.cs" />
+    <Compile Include="Src\Common\DisposableObject.cs" />
+    <Compile Include="Src\Common\EntityManager\EntityEventListeners.cs" />
+    <Compile Include="Src\Common\EntityManager\EntityManager.cs" />
+    <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
+    <Compile Include="Src\Common\GuidGenerator.cs" />
+    <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
+    <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
+    <Compile Include="Src\Common\Helpers\DependencyPropertyHelper.cs" />
+    <Compile Include="Src\Common\Helpers\DeviceEventType.cs" />
+    <Compile Include="Src\Common\Helpers\DictionaryHelper.cs" />
+    <Compile Include="Src\Common\Helpers\ExpressionHelper.cs" />
+    <Compile Include="Src\Common\Helpers\FileHelper.cs" />
+    <Compile Include="Src\Common\Helpers\TypeHelper.cs" />
+    <Compile Include="Src\Common\Helpers\HexStringHelper.cs" />
+    <Compile Include="Src\Common\Helpers\IRemovableDeviceListener.cs" />
+    <Compile Include="Src\Common\Helpers\ListHelper.cs" />
+    <Compile Include="Src\Common\Helpers\MsHtmlHelper.cs" />
+    <Compile Include="Src\Common\Helpers\NamedEventsHelper.cs" />
+    <Compile Include="Src\Common\Helpers\RemotingHelper.cs" />
+    <Compile Include="Src\Common\Helpers\RemovableDeviceHelper.cs" />
+    <Compile Include="Src\Common\Helpers\UniqueFileNameHelper.cs" />
+    <Compile Include="Src\Common\Helpers\UnityHelper.cs" />
+    <Compile Include="Src\Common\Helpers\UserProfilesHelper.cs" />
+    <Compile Include="Src\Common\Helpers\Win32KernelObjectsHelper.cs" />
+    <Compile Include="Src\Common\ICustomCollections.cs" />
+    <Compile Include="Src\Common\IDiscountTypeManager.cs" />
+    <Compile Include="Src\Common\Interval.cs" />
+    <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
+    <Compile Include="Src\Common\IWorkerState.cs" />
+    <Compile Include="Src\Common\IXmlStored.cs" />
+    <Compile Include="Src\Common\ListExtentions.cs" />
+    <Compile Include="Src\Common\Log\ILogFactory.cs" />
+    <Compile Include="Src\Common\Log\LogFactoryInternal.cs" />
+    <Compile Include="Src\Common\Log\LogWrapper.cs" />
+    <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
+    <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
+    <Compile Include="Src\Common\NamedValue.cs" />
+    <Compile Include="Src\Common\NativeMethods.cs" />
+    <Compile Include="Src\Common\Plugin\INavBarPluginAdapter.cs" />
+    <Compile Include="Src\Common\Plugin\IPlugin.cs" />
+    <Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
+    <Compile Include="Src\Common\Plugin\PluginManager.cs" />
+    <Compile Include="Src\Common\POS\MagneticStripeReaderWraper.cs" />
+    <Compile Include="Src\Common\POS\PCSCHelpers.cs" />
+    <Compile Include="Src\Common\POS\PCSCSmartCardReader.cs" />
+    <Compile Include="Src\Common\POS\POSWraper.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignBase.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignCenter.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignJustify.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignLeft.cs" />
+    <Compile Include="Src\Common\Print\Alignment\AlignRight.cs" />
+    <Compile Include="Src\Common\Print\Alignment\IAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\ITag.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagBarCode.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagBase.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagBr.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagDoc.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFill.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFLine.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFont.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagFormatter.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagNobr.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagNp.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagSets.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnFont.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTape.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTapeActions.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.VAlign.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.WidthType.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.RowSpanConfig.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagUtil.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\AlignAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\BarCode.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\BellAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Br.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Cell.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Cells.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Center.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Column.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Columns.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\ColSpanAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Cut.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Doc.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\F0.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\F1.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\F2.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Fill.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FontAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FormatterAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Justify.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Left.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\LeftPair.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Line.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\NoBr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Np.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Pair.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Right.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Split.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Table.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\TextCell.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\VAlignAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\WidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Wrap.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\CutFormatter.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlock.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlockFormatter.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\SplitFormatter.cs" />
+    <Compile Include="Src\Common\Print\TextBlockFormatters\WrapFormatter.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\BarCodeFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Font.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
+    <Compile Include="Src\Common\Search\Searcher.cs" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
+    <Compile Include="Src\Common\Search\SearcherPropertyInfo.cs" />
+    <Compile Include="Src\Common\Search\SearcherMatch.cs" />
+    <Compile Include="Src\Common\Search\SearcherNeedle.cs" />
+    <Compile Include="Src\Common\Search\SearcherMode.cs" />
+    <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
+    <Compile Include="Src\Common\Search\SearcherUtils.cs" />
+    <Compile Include="Src\Common\Search\SearcherMatchItem.cs" />
+    <Compile Include="Src\Common\SingleApplication.cs" />
+    <Compile Include="Src\Common\StringExtensions.cs" />
+    <Compile Include="Src\Common\TimeSpanUtils.cs" />
+    <Compile Include="Src\Common\WINAPI.cs" />
+    <Compile Include="Src\Common\XML\ColorConverter.cs" />
+    <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
+    <Compile Include="Src\Common\XML\FloatConverter.cs" />
+    <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
+    <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
+    <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\Common\XML\ZeroEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\ZeroWriteContext.cs" />
+    <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\DropDownTreeControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\DropDownTreeControl.Designer.cs">
+      <DependentUpon>DropDownTreeControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\CommonEditDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\CommonEditDialog.Designer.cs">
+      <DependentUpon>CommonEditDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\HotImageSimpleButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\IValidator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\LongTaskDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\LongTaskDialog.Designer.cs">
+      <DependentUpon>LongTaskDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoDataGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\StringEditDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\StringEditDialog.Designer.cs">
+      <DependentUpon>StringEditDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridColumnCollection.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataLoader.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboard.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoClipboardDataFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardColumnAttribute.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardData.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardDataClass.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoClipboardOperationInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataCellFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataCellLoader.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataFormer.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardDataLoader.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboardHandler.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridColumn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\RestoGridClipboard.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridColumnCollection.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridExtentions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridInfoRegistrator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\PivotGridCustomFieldUniqueValuesEventArgs.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\PivotGridExternalDataSource.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGridViewInfoData.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\DataType.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditAmountParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditBaseParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditDecimalParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditIntegerParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParserBase.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditTextParser.cs" />
+    <Compile Include="Src\GuiCommon\Controls\ValidatedControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\WizardControl.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\WizardControl.Designer.cs">
+      <DependentUpon>WizardControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\GuiUtil.cs" />
+    <Compile Include="Src\Common\Log\LogFactory.cs" />
+    <Compile Include="Src\Common\MathUtil.cs" />
+    <Compile Include="Src\Common\RestoException.cs" />
+    <Compile Include="Src\Common\Set.cs" />
+    <Compile Include="Src\Common\XML\AggregateEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\AtomConverter.cs" />
+    <Compile Include="Src\Common\XML\BooleanConverter.cs" />
+    <Compile Include="Src\Common\XML\ByValueConverter.cs" />
+    <Compile Include="Src\Common\XML\CollectionConverter.cs" />
+    <Compile Include="Src\Common\XML\CompoundConverter.cs" />
+    <Compile Include="Src\Common\XML\ConverterException.cs" />
+    <Compile Include="Src\Common\XML\DateConverter.cs" />
+    <Compile Include="Src\Common\XML\DecimalConverter.cs" />
+    <Compile Include="Src\Common\XML\DictionaryConverter.cs" />
+    <Compile Include="Src\Common\XML\DoubleConverter.cs" />
+    <Compile Include="Src\Common\XML\EntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\EnumClassConverter.cs" />
+    <Compile Include="Src\Common\XML\EnumConverter.cs" />
+    <Compile Include="Src\Common\XML\GuidConverter.cs" />
+    <Compile Include="Src\Common\XML\IntConverter.cs" />
+    <Compile Include="Src\Common\XML\ITypeConverter.cs" />
+    <Compile Include="Src\Common\XML\LongConverter.cs" />
+    <Compile Include="Src\Common\XML\SimpleEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\StringConverter.cs" />
+    <Compile Include="Src\Common\XML\UpdateEntitiesCache.cs" />
+    <Compile Include="Src\Common\XML\WriteContext.cs" />
+    <Compile Include="Src\Common\XML\XmlCompoundHelper.cs" />
+    <Compile Include="Src\Common\XML\XMLConverter.cs" />
+    <Compile Include="Src\Common\XML\XmlHelper.cs" />
+    <Compile Include="Src\Common\XML\XmlValidator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\Completion\SmartCompletion.cs" />
+    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.designer.cs">
+      <DependentUpon>DropDownListSelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.designer.cs">
+      <DependentUpon>ExcelExportControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.cs">
+      <SubType>UserControl</SubType>
+      <DependentUpon>RestoGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.designer.cs">
+      <DependentUpon>FieldChooser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewState.cs">
+      <DependentUpon>RestoGridView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewStateSaver.cs">
+      <DependentUpon>RestoGridView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\IEntityEditForm.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoCompletion.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.designer.cs">
+      <DependentUpon>RestoDoubleList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.designer.cs">
+      <DependentUpon>SearchTextEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\TabManager\TabManager.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\TabManagerAbstractFactory.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabManager.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabPage.cs" />
+    <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.designer.cs">
+      <DependentUpon>ProgressBarForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.designer.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExcelFilesPostprocessor.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptor.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptorsBuilder.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ExportParams.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\HelpHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\KeyMessagesTrapper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
+      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
+      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
+      <DependentUpon>MSOfficeHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ReflectionHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\RegistryHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ScreenshotMaker.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
+    <Compile Include="Src\Pair.cs" />
+    <Compile Include="Src\Triplet.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.resx">
+      <SubType>Designer</SubType>
+      <CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ExceptionMessage.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
+      <DependentUpon>ActiveButton.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\CommonEditDialog.resx">
+      <DependentUpon>CommonEditDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
+      <DependentUpon>DropDownListSelector.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownTreeControl.resx">
+      <DependentUpon>DropDownTreeControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.resx">
+      <DependentUpon>ExcelExportControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.resx">
+      <DependentUpon>LongTaskDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.resx">
+      <DependentUpon>FieldChooser.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.resx">
+      <DependentUpon>ProgressBarForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.resx">
+      <DependentUpon>RestoDoubleList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.resx">
+      <DependentUpon>RestoGrid.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\Tree\RestoTreeList.resx">
+      <DependentUpon>RestoTreeList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\StringEditDialog.resx">
+      <DependentUpon>StringEditDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\WizardControl.resx">
+      <DependentUpon>WizardControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
+      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Down.bmp" />
+    <None Include="Resources\Up.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\excelIconSmall.bmp" />
+    <None Include="Resources\xmlContainer.xsd">
+      <SubType>
+      </SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\ThirdParty\Net\vjscor.dll">
+      <Link>vjscor.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\..\ThirdParty\Net\vjslib.dll">
+      <Link>vjslib.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\..\ThirdParty\Net\vjsnativ.dll">
+      <Link>vjsnativ.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Src\Common\Print\Doc.xsd" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\CommandLineParameters.cs" />
+    <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ExceptionMessage.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\DataClasses\SerializableDictionary.cs" />
+    <Compile Include="Src\Common\DataTerminal\DataTerminalBase.cs" />
+    <Compile Include="Src\Common\DataTerminal\IDataTerminalConfig.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\ArrayExtensions.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
+    <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
+    <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
+    <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
+    <Compile Include="Src\Common\LazyObject.cs" />
+    <Compile Include="Src\Common\ListMultiDictionary.cs" />
+    <Compile Include="Src\Common\ObservableExtensions.cs" />
+    <Compile Include="Src\Common\ObservableExtensions.Remotable.cs" />
+    <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
+    <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
+    <Compile Include="Src\Common\Cache.cs" />
+    <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
+    <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
+    <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceTree.cs" />
+    <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceWrapper.cs" />
+    <Compile Include="Src\Common\Helpers\CommandSourceExtensions.cs" />
+    <Compile Include="Src\Common\Helpers\VisualExtensions.cs" />
+    <Compile Include="Src\Common\ObjectExtensions.cs" />
+    <Compile Include="Src\Common\Helpers\KeyModifiers.cs" />
+    <Compile Include="Src\Common\Helpers\AuthenticationHelper.cs" />
+    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyObjectPathItem.cs" />
+    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToDependencyPropertyPathItem.cs" />
+    <Compile Include="Src\Common\ObjectPaths\DependencyObjectToINotifyCollectionChangedPathItem.cs" />
+    <Compile Include="Src\Common\ObjectPaths\TreePath.cs" />
+    <Compile Include="Src\Common\ObjectPaths\ITreePath.cs" />
+    <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
+    <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
+    <Compile Include="Src\Common\Log\ILogExtensions.cs" />
+    <Compile Include="Src\Common\Print\CustomMarkup\IChequeMarkupItem.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\AutoWidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\LineCell.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\VAlignAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FormatterAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\FontAttrValue.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\MaxWidthAttr.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\MinWidthAttr.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\CharWidthProviderFactory.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\ICharWidthProvider.cs" />
+    <Compile Include="Src\Common\PropertyComparer.cs" />
+    <Compile Include="Src\Common\ReferenceEqualityComparer.cs" />
+    <Compile Include="Src\Common\SingleInstance.cs" />
+    <Compile Include="Src\Common\TaskUtils.cs" />
+    <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
+    <Compile Include="Src\Common\Text\EncodingsManager.cs" />
+    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
+    <Compile Include="Src\Common\CountingDictionaries.cs" />
+    <Compile Include="Src\Common\CountingHashSet.cs" />
+    <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
+    <Compile Include="Src\Common\LanguageUtils.cs" />
+    <Compile Include="Src\Common\Log\ActionLog.cs" />
+    <Compile Include="Src\Common\Helpers\KeyboardHelper.cs" />
+    <Compile Include="Src\Common\ObjectPaths\LinearPath.cs" />
+    <Compile Include="Src\Common\ObjectPaths\PathItem.cs" />
+    <Compile Include="Src\Common\ObjectPaths\ObjectPath.cs" />
+    <Compile Include="Src\Common\ObjectPaths\Path.cs" />
+    <Compile Include="Src\Common\ObjectPaths\PathsComposition.cs" />
+    <Compile Include="Src\Common\ThreadSafeReentrancyMonitor.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\PostProcess\BaseTapePostProcessor.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\PostProcess\DefaultTapePostProcessor.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\PostProcess\Epl2TapePostProcessor.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\PostProcess\ITapePostProcessor.cs" />
+    <Compile Include="Src\Common\Search\ISearchable.cs" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
+    <Compile Include="Src\Common\TimeSpanExtensions.cs" />
+    <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
+    <Compile Include="Src\Common\WinApi.Credentials.cs" />
+    <Compile Include="Src\Common\WinApi.General.cs" />
+    <Compile Include="Src\Common\XML\NotInCacheException.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoDropDownButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\Tree\NodeCheckStateChangedEventArgs.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
+    <Compile Include="Src\GuiCommon\Controls\Tree\RestoTreeList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\Tree\RestoTreeList.Designer.cs">
+      <DependentUpon>RestoTreeList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\UserCredentialsDialog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\DrawUtil.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
+    <Compile Include="Src\Localization\Localizer.cs" />
+    <Compile Include="Src\Localization\ResourceLoader.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.SortingTracker.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\GridSize.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\SortingsCommon.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\StaticSortings.cs" />
+    <Compile Include="Src\WpfCommon\AttachedServices\StaticSortings.SortingTracker.cs" />
+    <Compile Include="Src\WpfCommon\Controls\CustomControls\BindableRun.cs" />
+    <Compile Include="Src\WpfCommon\Controls\CustomControls\IItemsControl.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\AlignmentDecorator.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\CenteredTextDecorator.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\FillDecorator.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Decorators\TypedContainerItemsControl.cs" />
+    <Compile Include="Src\WpfCommon\Controls\Panels\ProxyPanel.cs" />
+    <Compile Include="Src\WpfCommon\Converters\BoolToVisibilityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ChainConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ColorToBrushConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EnumIntersectionToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EnumNoIntersectionToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EqualityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EqualToParameterToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\EqualToParameterToVisibilityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\IntegerToGridLengthConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\LambdaConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ListToItemByIndexConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\MultiLambdaConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToBoolConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToVisibilityConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\NotNullConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\TypeMatchingConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ValueConverterInfo.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\BooleanExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\DataContextHook.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\DateTimeExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\DecimalExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\GenericExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\GenericTypeExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\Int32Extension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\MergeStyleExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\MultiLambdaExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\StaticMethodExtension.cs" />
+    <Compile Include="Src\WpfCommon\MarkupExtensions\StaticMethodExtensionConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\MoneyDisplayFormat.cs" />
+    <Compile Include="Src\WpfCommon\Selectors\DictionaryDataTemplateSelector.cs" />
+    <Compile Include="Src\WpfCommon\Selectors\TypeStyleSelector.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Src\Common\Print\VirtualTape\DocPreprocess.xslt" />
+    <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>

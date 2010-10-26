@@ -6,13 +6,20 @@ using log4net;
 
 namespace Resto.Framework.Common
 {
-    public static class ObservableExtensions
+    public static partial class ObservableExtensions
     {
+        public static IObservable<TSource> RemotableForever<TSource>(this IObservable<TSource> source)
+        {
+            return new SerializableObservable<TSource>(new RemotableForeverObservable<TSource>(source));
+        }
+           
+        public static IObservable<TSource> RemotableForeverWithFeedback<TSource>(this IObservable<TSource> source)
+        {
+            return new SerializableObservableWithFeedback<TSource>(new RemotableForeverObservable<TSource>(source));
+        }
+        
         public static IObservable<TSource> CatchToLog<TSource>(this IObservable<TSource> source, ILog log, string message)
         {
-            Contract.Requires(source != null);
-            Contract.Requires(log != null);
-
             return Observable.CreateWithDisposable<TSource>(observer => source.Subscribe(
                     x =>
                     {
