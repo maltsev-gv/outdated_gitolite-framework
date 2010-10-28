@@ -36,7 +36,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Возвращает типизированную коллекцию полей.
         /// </summary>
-        public virtual IEnumerable<PivotGridField> PivotGridFields
+        public virtual PivotGridField[] PivotGridFields
         {
             get { return Fields.Cast<PivotGridField>().ToArray(); }
         }
