@@ -1,6 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using System.Security.Permissions;
 using System.Text;
 
 namespace Resto.Framework.Common
@@ -24,7 +28,7 @@ namespace Resto.Framework.Common
         }
 
         [Serializable]
-        private class SerializableObservableWithFeedback<T> : IObservable<T>
+        private class SerializableObservableWithFeedback<T> : IObservable<T> where T : class, ISerializable
         {
             private readonly RemotableForeverObservable<T> remotableObservable;
 
@@ -40,7 +44,7 @@ namespace Resto.Framework.Common
         }
 
         [Serializable]
-        private class SerializableObserverWithFeedback<T> : IObserver<T>
+        private class SerializableObserverWithFeedback<T> : IObserver<T> where T : class, ISerializable
         {
             private readonly RemotableForeverObserverWithFeedback<T> remotableObserver;
 
@@ -51,7 +55,8 @@ namespace Resto.Framework.Common
 
             public void OnNext(T value)
             {
-                remotableObserver.OnNext(ref value);
+                var rf = remotableObserver.OnNext(value);
+                rf.Deserialize(value);
             }
 
             public void OnError(Exception exception)
@@ -136,7 +141,7 @@ namespace Resto.Framework.Common
             }
         }
 
-        private sealed class RemotableForeverObserverWithFeedback<T> : MarshalByRefObject
+        private sealed class RemotableForeverObserverWithFeedback<T> : MarshalByRefObject where T : class, ISerializable
         {
             private readonly IObserver<T> underlyingObserver;
 
@@ -160,9 +165,52 @@ namespace Resto.Framework.Common
                 underlyingObserver.OnError(exception);
             }
 
-            public void OnNext(ref T value)
+            public Reference OnNext(T value)
             {
                 underlyingObserver.OnNext(value);
+                return new Reference(value);
+            }
+        }
+
+        // В .Net Remoting есть механизм суррогатов (ISerializationSurrogate)
+        // Возможно более правильным будет использовать его
+        [Serializable]
+        private sealed class Reference : ISerializable
+        {
+            private static readonly Type[] CtorParams;
+            private static readonly ThreadSafeCache<Type, ConstructorInfo> CtorCache;
+
+            static Reference()
+            {
+                CtorParams = new[] { typeof(SerializationInfo), typeof(StreamingContext) };
+                CtorCache = new ThreadSafeCache<Type, ConstructorInfo>(t => t.GetConstructor(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance, null, CallingConventions.Any, CtorParams, null));
+            }
+
+            private readonly SerializationInfo si;
+            private readonly StreamingContext ctx;
+            private readonly ISerializable value;
+
+            public Reference(ISerializable value)
+            {
+                this.value = value;
+            }
+
+            private Reference(SerializationInfo info, StreamingContext context)
+            {
+                si = info;
+                ctx = context;
+            }
+
+            public void Deserialize(object v)
+            {
+                var ctor = CtorCache[v.GetType()];
+                ctor.Invoke(v, new object[] { si, ctx });
+            }
+
+            [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
+            public void GetObjectData(SerializationInfo info, StreamingContext context)
+            {
+                value.GetObjectData(info, context);
             }
         }
     }

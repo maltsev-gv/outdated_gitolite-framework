@@ -2,6 +2,8 @@
 using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using System.Linq;
+using System.Runtime.Serialization;
+using JetBrains.Annotations;
 using log4net;
 
 namespace Resto.Framework.Common
@@ -12,8 +14,8 @@ namespace Resto.Framework.Common
         {
             return new SerializableObservable<TSource>(new RemotableForeverObservable<TSource>(source));
         }
-           
-        public static IObservable<TSource> RemotableForeverWithFeedback<TSource>(this IObservable<TSource> source)
+
+        public static IObservable<TSource> RemotableForeverWithFeedback<TSource>(this IObservable<TSource> source) where TSource : class, ISerializable
         {
             return new SerializableObservableWithFeedback<TSource>(new RemotableForeverObservable<TSource>(source));
         }
@@ -29,10 +31,10 @@ namespace Resto.Framework.Common
                         }
                         catch (Exception e)
                         {
+                            log.Error(message, e);
                             try
                             {
                                 observer.OnError(e);
-                                log.Error(message, e);
                             } 
                             catch (Exception ex)
                             {
