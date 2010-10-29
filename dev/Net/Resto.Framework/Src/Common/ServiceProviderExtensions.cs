@@ -14,6 +14,9 @@ namespace Resto.Framework.Common
         [CanBeNull]
         public static T GetService<T>([NotNull] this IServiceProvider serviceProvider)
         {
+            if (serviceProvider == null)
+                throw new ArgumentNullException("serviceProvider");
+
             return (T)serviceProvider.GetService(typeof(T));
         }
     }
