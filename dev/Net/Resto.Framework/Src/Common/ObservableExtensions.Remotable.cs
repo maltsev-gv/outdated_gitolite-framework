@@ -203,6 +203,9 @@ namespace Resto.Framework.Common
 
             public void Deserialize(object v)
             {
+                if (si == null)
+                    return;
+
                 var ctor = CtorCache[v.GetType()];
                 ctor.Invoke(v, new object[] { si, ctx });
             }
