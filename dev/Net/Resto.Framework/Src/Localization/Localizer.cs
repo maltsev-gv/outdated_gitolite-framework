@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.Contracts;
-using System.Drawing;
 using System.Reflection;
 using System.Resources;
+using System.Threading;
 
 using JetBrains.Annotations;
+
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Localization
@@ -16,78 +18,74 @@ namespace Resto.Framework.Localization
     /// </summary>
     public class Localizer
     {
-        public const string LocaleVariantEmpty = "";
-
         #region Static Members
 
         #region Static Fields
 
-        private static string twoLetterLanguage = "";
-        private static string localeVariant = LocaleVariantEmpty;
-        private static readonly List<Localizer> loadedLocalizers = new List<Localizer>();
+        private static volatile LocalizerSettings settings;
+        private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
+        /// <summary>
+        /// Объект для синхронизации при работе со списком загруженных локализаторов.
+        /// </summary>
+        private static readonly object localizerListSync = new object();
 
         #endregion Static Fields
 
         #region Static Properties
 
         /// <summary>
-        /// Строка, идентифицирующая текущую языковую локализацию.
+        /// Возвращает или устанавливает настройки локализации.
         /// </summary>
+        /// <remarks>
+        /// После установки настроек локализации для всех зарегистрированных локализаторов производится перегрузка ресурсов.
+        /// Для проверки, установлены ли настройки локализации, используйте свойство <see cref="IsConfigured" />.
+        /// </remarks>
+        /// <exception cref="Resto.Framework.Common.RestoException">
+        /// В случае попытки получения значения свойства до его первой установки, выбрасывается исключение.
+        /// </exception>
+        /// <seealso cref="IsConfigured" />
         [NotNull]
-        public static string TwoLetterLanguage
+        public static LocalizerSettings Settings
         {
             get
             {
-                Contract.Ensures(Contract.Result<string>() != null);
+                Contract.Ensures(Contract.Result<LocalizerSettings>() != null);
 
-                return twoLetterLanguage;
+                if (settings == null)
+                    throw new RestoException("Localizer's settings aren't set. Use \"Localizer.Settings\" property to set localization settings before using it.");
+
+                return settings;
+            }
+            set
+            {
+                Contract.Requires(value != null);
+
+                LocalizerSettings oldSettings = settings;
+                if (value.Equals(oldSettings))
+                    return;
+
+                // Используем оптимистическую блокировку.
+#pragma warning disable 420
+                // http://msdn.microsoft.com/en-us/library/4bw5ewxy(VS.80).aspx
+                Interlocked.CompareExchange<LocalizerSettings>(ref settings, value, oldSettings);
+#pragma warning restore 420
+
+                ReloadAll();
             }
         }
 
         /// <summary>
-        /// Строка, идентифицирующая текущую отраслевую локализацию.
+        /// Возвращает <c>true</c> если настройки локализации <see cref="Settings"/> были установлены, иначе - <c>false</c>.
         /// </summary>
-        [NotNull]
-        public static string LocaleVariant
+        /// <seealso cref="Settings" />
+        public static bool IsConfigured
         {
-            get
-            {
-                Contract.Ensures(Contract.Result<string>() != null);
-
-                return localeVariant;
-            }
+            get { return settings != null; }
         }
 
         #endregion Static Properties
 
         #region Static Methods
-
-        /// <summary>
-        /// Устанавливает текущую локаль.
-        /// </summary>
-        /// <param name="twoLetterLanguage">Название языка в каноническом виде, например "ru".</param>
-        /// <param name="localeVariant">Строка, идентифицирующая отраслевую локаль, например "iikoptrl", или пустая строка.</param>
-        /// <remarks>
-        /// После установки локали для всех зарегистрированных локализаторов производится перегрузка ресурсов.
-        /// </remarks>
-        public static void SetLocale([NotNull] string twoLetterLanguage, [NotNull] string localeVariant)
-        {
-            Contract.Requires(twoLetterLanguage != null);
-            Contract.Requires(localeVariant != null);
-            // логическая импликация: (localeVariant.Length != 0) -> (twoLetterLanguage.Length > 0)
-            Contract.Requires(localeVariant.Length == 0 || twoLetterLanguage.Length > 0);
-
-            if (Localizer.twoLetterLanguage == twoLetterLanguage
-                && Localizer.localeVariant == localeVariant)
-            {
-                return;
-            }
-
-            Localizer.twoLetterLanguage = twoLetterLanguage;
-            Localizer.localeVariant = localeVariant;
-
-            ReloadAll();
-        }
 
         /// <summary>
         /// Создает локализатор для указанного ресурсного файла.
@@ -96,33 +94,45 @@ namespace Resto.Framework.Localization
         /// <param name="rmNamespace">Полный "ресурсный путь" к файлу (без расширения) для доступа к нему через менеджер ресурсов.</param>
         /// <param name="assembly">Сборка, содержащая файл в качестве встроенных ресурсов.</param>
         /// <returns>Локализатор, позволяющий получать по строковому ключу локализованные данные.</returns>
-        public static Localizer Create(string fileName, string rmNamespace, Assembly assembly)
+        public static Localizer Create([NotNull] string fileName, [NotNull] string rmNamespace, [NotNull] Assembly assembly)
         {
+            Contract.Requires(String.IsNullOrEmpty(fileName));
+            Contract.Requires(String.IsNullOrEmpty(rmNamespace));
+            Contract.Requires(assembly != null);
+
             Localizer localizer = new Localizer(fileName, rmNamespace, assembly);
-            RegisterLocalizer(localizer);
-            localizer.Load();
+            lock (localizerListSync)
+            {
+                if (!loadedLocalizers.Contains(localizer))
+                {
+                    localizer.Load();
+                    RegisterLocalizer(localizer);
+                }
+            }
             return localizer;
         }
 
         private static void RegisterLocalizer(Localizer localizer)
         {
-            loadedLocalizers.Add(localizer);
-        }
-
-        private static void UnregisterLocalizer(Localizer localizer)
-        {
-            loadedLocalizers.Remove(localizer);
-        }
-
-        public static void LoadAll()
-        {
-            loadedLocalizers.ForEach(localizer => localizer.Load());
+            lock (localizerListSync)
+            {
+                loadedLocalizers.Add(localizer);
+            }
         }
 
         public static void ReloadAll()
         {
-            loadedLocalizers.ForEach(localizer => localizer.Clear());
-            LoadAll();
+            lock (localizerListSync)
+            {
+                foreach (var localizer in loadedLocalizers)
+                {
+                    lock (localizer.dataSync)
+                    {
+                        localizer.Clear();
+                        localizer.Load();
+                    }
+                }
+            }
         }
 
         #endregion Static Methods
@@ -132,11 +142,20 @@ namespace Resto.Framework.Localization
         #region Fields
 
         private readonly string rsxFileName;
-        private readonly Dictionary<string, Image> dataImageCache = new Dictionary<string, Image>();
         private readonly Dictionary<string, string> dataStringCache = new Dictionary<string, string>();
-        private readonly Dictionary<string, object> dataCache = new Dictionary<string, object>();
-        private readonly object syncObj = new object();
+        /// <summary>
+        /// Объект для синхронизации при работе с данными локализатора.
+        /// </summary>
+        private readonly object dataSync = new object();
         private readonly ResourceManager resourceManager;
+        /// <summary>
+        /// Хэш-код сборки, которая используется при создании объекта. Используется для подстраховки от коллизий.
+        /// </summary>
+        private readonly int assemblyHashCode;
+        /// <summary>
+        /// Хэш-код объекта, рассчитываемый при создании и не меняющийся в дальнейшем, так как рассчитывается по readonly-полям.
+        /// </summary>
+        private readonly int calculatedHashCode;
 
         #endregion Fields
 
@@ -146,6 +165,8 @@ namespace Resto.Framework.Localization
         {
             rsxFileName = fileName;
             resourceManager = new ResourceManager(rmNamespace, assembly);
+            assemblyHashCode = assembly.GetHashCode();
+            calculatedHashCode = fileName.GetHashCode() ^ rmNamespace.GetHashCode() ^ assemblyHashCode;
         }
 
         #endregion Constructors
@@ -154,41 +175,61 @@ namespace Resto.Framework.Localization
 
         private void Load()
         {
-            lock (syncObj)
+            lock (dataSync)
             {
-                ResourceLoader.LoadResources(rsxFileName, resourceManager, dataImageCache, dataStringCache, dataCache);
+                ResourceLoader.LoadResources(rsxFileName, resourceManager, dataStringCache);
             }
         }
 
         private void Clear()
         {
-            lock (syncObj)
+            lock (dataSync)
             {
-                dataImageCache.Clear();
                 dataStringCache.Clear();
-                dataCache.Clear();
             }
         }
 
-        public T GetFromResources<T>(string code)
+        /// <summary>
+        /// Возвращает локализованное значение строкового ресурса по указанному ключу.
+        /// </summary>
+        /// <param name="code">Ключ строкового ресурса.</param>
+        /// <returns>Локализованное значение строкового ресурса.</returns>
+        [NotNull]
+        public string GetStringFromResources([NotNull] string code)
         {
-            lock (syncObj)
-            {
-                return dataCache.ContainsKey(code) ? (T) dataCache[code] : (T) resourceManager.GetObject(code);
-            }
-        }
-
-        public string GetStringFromResources(string code)
-        {
-            lock (syncObj)
+            lock (dataSync)
             {
                 var str = dataStringCache.ContainsKey(code) ? dataStringCache[code] : resourceManager.GetString(code);
                 if (str == null)
-                    throw new RestoException("Localized string is not registered");
+                {
+                    throw new RestoException(String.Format("String resource with key \"{0}\" is not registered", code));
+                }
                 return str.Replace("\\n", "\n").Replace("\\t", "\t");
             }
         }
 
         #endregion Methods
+
+        #region Overridden Methods
+
+        public override bool Equals(object obj)
+        {
+            Localizer other = obj as Localizer;
+            if (other == null)
+            {
+                return false;
+            }
+            return GetHashCode() == other.GetHashCode()
+                && assemblyHashCode == other.assemblyHashCode
+                && String.Equals(rsxFileName, other.rsxFileName, StringComparison.InvariantCultureIgnoreCase)
+                && String.Equals(resourceManager.BaseName, other.resourceManager.BaseName, StringComparison.InvariantCulture);
+        }
+
+        public override int GetHashCode()
+        {
+            return calculatedHashCode;
+        }
+
+        #endregion Overridden Methods
     }
 }

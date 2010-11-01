@@ -918,6 +918,7 @@
     <Compile Include="Src\GuiCommon\DrawUtil.cs" />
     <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
     <Compile Include="Src\Localization\Localizer.cs" />
+    <Compile Include="Src\Localization\LocalizerSettings.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />

@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
-using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Resources;
@@ -41,11 +40,19 @@ namespace Resto.Framework.Localization
         }
 
         [NotNull]
-        private static string GetResxFileName([NotNull] string fileName, string language, string localeVariant)
+        private static string GetResxFileName([NotNull] string fileName, [NotNull] string language, [NotNull] string localeVariant)
         {
             Contract.Requires(!String.IsNullOrEmpty(fileName));
             Contract.Requires(fileName.EndsWith(".resx", StringComparison.InvariantCultureIgnoreCase));
+            Contract.Requires(!String.IsNullOrEmpty(language));
             Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
+
+            if (!fileName.EndsWith(".resx", StringComparison.InvariantCultureIgnoreCase))
+            {
+                throw new ArgumentException(
+                    String.Format("{0} supports only files with .resx extension, but file with extension \"{1}\" was passed instead.", typeof(ResourceLoader).FullName, Path.GetExtension(fileName)),
+                    "fileName");
+            }
 
             const string fileExtension = ".resx";
             string localisedFileName = string.Format("{0}_{1}{2}{3}",
@@ -61,7 +68,7 @@ namespace Resto.Framework.Localization
         }
 
         private static void LoadResourcesFromFile(string filePath, ResourceManager resourceManager,
-            Dictionary<string, Image> dataImageCache, Dictionary<string, string> dataStringCache, Dictionary<string, object> dataCache)
+            Dictionary<string, string> dataStringCache)
         {
             ResXResourceReader reader = null;
             try
@@ -87,13 +94,17 @@ namespace Resto.Framework.Localization
                             dataStringCache[resourceKey] = customResourceString;
                         }
                     }
-                    else if (resourceValue is Image)
-                    {
-                        dataImageCache[resourceKey] = (Image)resourceValue;
-                    }
                     else
                     {
-                        dataCache[resourceKey] = resourceValue;
+                        string error = resourceValue == null
+                            // Судя по экспериментам, null не может прийти в качестве значения.
+                            // В работе ResXResourceReader обнаружен баг - при парсинге файла, содержащего данные в формате
+                            // <data name="ResourceKey" xml:space="preserve" /> ридер "проскакивает" и захватывает значение следующего элемента.
+                            // Так что неизвестно, что будет если в следующем сервис-паке это поведение поправят
+                            ? "ResourceLoader doesn't support null as resourse value"
+                            : String.Format("ResourceLoader doesn't support resource values of type {0}", resourceValue.GetType());
+
+                        throw new RestoException(error);
                     }
                 }
             }
@@ -122,37 +133,30 @@ namespace Resto.Framework.Localization
         /// </summary>
         /// <param name="fileName">Имя ресурсного файла, включая расширение (.resx).</param>
         /// <param name="resourceManager">Менеджер ресурсов, созданный для указанного файла ресурсов.</param>
-        /// <param name="dataImageCache">Кэш ресурсов с изображдениями.</param>
         /// <param name="dataStringCache">Кэш ресурсов со строками.</param>
-        /// <param name="dataCache">Кэш ресурсов с данными произвольного формата.</param>
         public static void LoadResources([NotNull] string fileName, [NotNull] ResourceManager resourceManager,
-            [NotNull] Dictionary<string, Image> dataImageCache,
-            [NotNull] Dictionary<string, string> dataStringCache,
-            [NotNull] Dictionary<string, object> dataCache)
+            [NotNull] Dictionary<string, string> dataStringCache)
         {
             Contract.Requires(!String.IsNullOrEmpty(fileName));
             Contract.Requires(resourceManager != null);
-            Contract.Requires(dataImageCache != null);
             Contract.Requires(dataStringCache != null);
-            Contract.Requires(dataCache != null);
 
-            string language = Localizer.TwoLetterLanguage;
+            LocalizerSettings settings = Localizer.Settings;
 
             // Первый проход - пытаемся загрузить с диска файл с локализованными ресурсами
-            var filePath = GetResxFileName(fileName, language, null);
+            var filePath = GetResxFileName(fileName, settings.TwoLetterLanguage, null);
             if (File.Exists(filePath))
             {
-                LoadResourcesFromFile(filePath, resourceManager, dataImageCache, dataStringCache, dataCache);
+                LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
             }
 
             // Второй проход - пытаемся загрузить с диска файл с отраслевыми уточнениями
-            string localeVariant = Localizer.LocaleVariant;
-            if (!String.IsNullOrEmpty(localeVariant))
+            if (settings.LocaleVariant != LocalizerSettings.LocaleVariantEmpty)
             {
-                filePath = GetResxFileName(fileName, language, localeVariant);
+                filePath = GetResxFileName(fileName, settings.TwoLetterLanguage, settings.LocaleVariant);
                 if (File.Exists(filePath))
                 {
-                    LoadResourcesFromFile(filePath, resourceManager, dataImageCache, dataStringCache, dataCache);
+                    LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
                 }
             }
         }
