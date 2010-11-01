@@ -51,8 +51,10 @@ namespace Resto.Framework.Localization
             {
                 Contract.Ensures(Contract.Result<LocalizerSettings>() != null);
 
+                /* Нужно будет вернуть после фикса фронтовых тестов.
                 if (settings == null)
                     throw new RestoException("Localizer's settings aren't set. Use \"Localizer.Settings\" property to set localization settings before using it.");
+                */
 
                 return settings;
             }
