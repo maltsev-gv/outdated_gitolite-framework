@@ -22,7 +22,8 @@ namespace Resto.Framework.Localization
 
         #region Static Fields
 
-        private static volatile LocalizerSettings settings;
+        // Нужно будет за-null-ить после фикса фронтовых тестов.
+        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", LocalizerSettings.LocaleVariantEmpty);
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.
@@ -51,10 +52,8 @@ namespace Resto.Framework.Localization
             {
                 Contract.Ensures(Contract.Result<LocalizerSettings>() != null);
 
-                /* Нужно будет вернуть после фикса фронтовых тестов.
                 if (settings == null)
                     throw new RestoException("Localizer's settings aren't set. Use \"Localizer.Settings\" property to set localization settings before using it.");
-                */
 
                 return settings;
             }
