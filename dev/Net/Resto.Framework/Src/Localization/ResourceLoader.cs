@@ -22,7 +22,8 @@ namespace Resto.Framework.Localization
 
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(ResourceLoader));
         private static readonly Regex bracesCounterEx = new Regex(@"\{(\d+).*?\}", RegexOptions.Compiled);
-        private const string ResourceFolder = "Resources";
+        private const string resourceFolder = "Resources";
+        private const string resourceFileExtension = ".resx";
 
         private static int GetMaxFormatParameterNumber(string str)
         {
@@ -43,27 +44,30 @@ namespace Resto.Framework.Localization
         private static string GetResxFileName([NotNull] string fileName, [NotNull] string language, [NotNull] string localeVariant)
         {
             Contract.Requires(!String.IsNullOrEmpty(fileName));
-            Contract.Requires(fileName.EndsWith(".resx", StringComparison.InvariantCultureIgnoreCase));
+            Contract.Requires(fileName.EndsWith(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase));
             Contract.Requires(!String.IsNullOrEmpty(language));
             Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
 
-            if (!fileName.EndsWith(".resx", StringComparison.InvariantCultureIgnoreCase))
+            if (!fileName.EndsWith(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
             {
                 throw new ArgumentException(
-                    String.Format("{0} supports only files with .resx extension, but file with extension \"{1}\" was passed instead.", typeof(ResourceLoader).FullName, Path.GetExtension(fileName)),
+                    String.Format(
+                        "{0} supports only files with {1} extension, but file with extension \"{2}\" was passed instead.",
+                        typeof(ResourceLoader).FullName,
+                        resourceFileExtension,
+                        Path.GetExtension(fileName)),
                     "fileName");
             }
 
-            const string fileExtension = ".resx";
             string localisedFileName = string.Format("{0}_{1}{2}{3}",
-                fileName.Remove(fileName.Length - 5 /* удаляем расширение .resx */),
+                Path.GetFileNameWithoutExtension(fileName),
                 language,
                 String.IsNullOrEmpty(localeVariant) ? "" : "__" + localeVariant,
-                fileExtension);
+                resourceFileExtension);
 
             string directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
-            var resFileName = Path.Combine(directory, Path.Combine(ResourceFolder, localisedFileName));
+            var resFileName = Path.Combine(directory, Path.Combine(resourceFolder, localisedFileName));
             return resFileName;
         }
 
