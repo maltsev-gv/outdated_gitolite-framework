@@ -32,14 +32,6 @@ namespace Resto.Framework.Common
                         catch (Exception e)
                         {
                             log.Error(message, e);
-                            try
-                            {
-                                observer.OnError(e);
-                            } 
-                            catch (Exception ex)
-                            {
-                                log.Error(message, ex);
-                            }
                         }
                     },
                     x =>
