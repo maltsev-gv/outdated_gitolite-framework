@@ -1260,6 +1260,11 @@
             Converts a Begin/End invoke function pair into a asynchronous function.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.GetAwaiter``1(System.IObservable{``0})">
+            <summary>
+            Returns an awaiter that lists all values of the observable sequence.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.Let``2(System.IObservable{``0},System.Func{System.IObservable{``0},System.IObservable{``1}})">
             <summary>
             Bind the source to the parameter without sharing subscription side-effects.
@@ -2087,6 +2092,16 @@
             Immediately subscribes to source and retains the values in the observable sequence.
             </summary>
         </member>
+        <member name="M:System.Linq.Observable.Drain``1(System.IObservable{``0},System.Func{``0,System.IObservable{System.Unit}})">
+            <summary>
+            Maintains a queue of values produced by source which are drained by pump.
+            </summary>
+        </member>
+        <member name="M:System.Linq.Observable.Drain``1(System.IObservable{``0},System.Func{``0,System.IObservable{System.Unit}},System.Concurrency.IScheduler)">
+            <summary>
+            Maintains a queue of values produced by source which are drained by pump.
+            </summary>
+        </member>
         <member name="M:System.Linq.Observable.Select``2(System.IObservable{``0},System.Func{``0,``1})">
             <summary>
             Projects each value of an observable sequence into a new form.
@@ -2405,6 +2420,21 @@
             Gets the local Qbservable provider.
             </summary>
         </member>
+        <member name="T:System.Linq.ObservableAwaiter`1">
+            <summary>
+            Represents an awaiter that lists all values of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Linq.ObservableAwaiter`1.BeginAwait(System.Action)">
+            <summary>
+            Starts the subscription of the underlying observable sequence and calls callback upon completion of the observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Linq.ObservableAwaiter`1.EndAwait">
+            <summary>
+            Returns a list containing all values of the underlying observable sequence.
+            </summary>
+        </member>
         <member name="T:System.ObservableExtensions">
             <summary>
             Provides a set of static methods for subscribing delegates to observables.
@@ -2630,6 +2660,46 @@
         <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToObservable``1(System.Threading.Tasks.Task{``0})">
             <summary>
             Returns an observable sequence that contains the values of the underlying task.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTaskLast``1(System.IObservable{``0})">
+            <summary>
+            Returns a task that contains the last value of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTaskLast``1(System.IObservable{``0},System.Object)">
+            <summary>
+            Returns a task that contains the last value of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTaskLast``1(System.IObservable{``0},System.Threading.CancellationToken)">
+            <summary>
+            Returns a task that contains the last value of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTaskLast``1(System.IObservable{``0},System.Threading.CancellationToken,System.Object)">
+            <summary>
+            Returns a task that contains the last value of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTask``1(System.IObservable{``0})">
+            <summary>
+            Returns a task that contains all values of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTask``1(System.IObservable{``0},System.Object)">
+            <summary>
+            Returns a task that contains all values of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTask``1(System.IObservable{``0},System.Threading.CancellationToken)">
+            <summary>
+            Returns a task that contains all values of the underlying observable sequence.
+            </summary>
+        </member>
+        <member name="M:System.Threading.Tasks.TaskObservableExtensions.ToTask``1(System.IObservable{``0},System.Threading.CancellationToken,System.Object)">
+            <summary>
+            Returns a task that contains all values of the underlying observable sequence.
             </summary>
         </member>
         <member name="T:System.Windows.Forms.ControlObservableExtensions">
