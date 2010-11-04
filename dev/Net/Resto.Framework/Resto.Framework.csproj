@@ -817,9 +817,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ExceptionMessage.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\DataTerminal\DataTerminalDriverBase.cs" />
+    <Compile Include="Src\Common\DataTerminal\IDataTerminalDriver.cs" />
     <Compile Include="Src\Common\DataClasses\SerializableDictionary.cs" />
-    <Compile Include="Src\Common\DataTerminal\DataTerminalBase.cs" />
-    <Compile Include="Src\Common\DataTerminal\IDataTerminalConfig.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>

@@ -3,7 +3,7 @@ namespace Resto.Framework.Common.DataTerminal
 {
     #region DataTerminalBase
 
-    public class DataTerminalBase : IDataTerminal
+    public class DataTerminalDriverBase : IDataTerminalDriver
     {
         #region Data members
 
@@ -16,18 +16,18 @@ namespace Resto.Framework.Common.DataTerminal
 
         #region Constructor
 
-        public DataTerminalBase()
+        public DataTerminalDriverBase()
         {            
         }
 
-        public DataTerminalBase(string name)
+        public DataTerminalDriverBase(string name)
         {
             this.name = name;
         }
 
         #endregion Constructor
 
-        #region IDataTerminalConfig Members
+        #region IDataTerminalDriver Members
 
         public string Name
         {
@@ -80,14 +80,14 @@ namespace Resto.Framework.Common.DataTerminal
             }
         }
 
-        public void Update(IDataTerminal newTerminal)
+        public void Update(IDataTerminalDriver newTerminal)
         {
             isActive = newTerminal.IsActive;
             outputPath = newTerminal.OutputPath;
             inputPath = newTerminal.InputPath;
         }
 
-        #endregion
+        #endregion IDataTerminalDriver
 
         public override string ToString()
         {
