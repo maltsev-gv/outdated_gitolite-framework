@@ -89,10 +89,32 @@ namespace Resto.Framework.Common.DataTerminal
 
         #endregion IDataTerminalDriver
 
+        #region Virtual methods
+
+        /// <summary>
+        /// Выгружает данные на терминал/устройство.
+        /// </summary>
+        public virtual void UploadToDevice()
+        {            
+        }
+
+        /// <summary>
+        /// Загружает ланные с терминала.
+        /// </summary>
+        public virtual void DownloadFromDevice()
+        {
+        }
+
+        #endregion Virtual methods
+
+        #region Overriden members
+
         public override string ToString()
         {
             return Name;
         }
+
+        #endregion Overriden members
     }
     #endregion DataTerminalBase
 }
