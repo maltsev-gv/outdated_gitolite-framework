@@ -72,7 +72,7 @@ namespace Resto.Framework.UI.Common
             treeList.ColumnWidthChanged += ChangeStateHandler;
             treeList.ColumnChanged += ChangeStateHandler;
             treeList.EndSorting += ChangeStateHandler;
-            savePath = SaveDir + uniqueLayoutName + '$' + treeList.Name + FileNameSpecificSufix + ".xml";
+            savePath = SaveDir + uniqueLayoutName + '$' + treeList.Name + FileNameSpecificSuffix + ".xml";
             if (restore)
             {
                 try
@@ -103,7 +103,7 @@ namespace Resto.Framework.UI.Common
                 {
                     try
                     {
-                        RestoreViewLayout(gridView, savePath + gridView.Name + FileNameSpecificSufix + ".xml");
+                        RestoreViewLayout(gridView, savePath + gridView.Name + FileNameSpecificSuffix + ".xml");
                     }
                     catch (Exception)
                     {
@@ -142,9 +142,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Получает суфикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
+        /// Возвращает суффикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
         /// </summary>
-        protected virtual string FileNameSpecificSufix
+        protected virtual string FileNameSpecificSuffix
         {
             get { return ""; }
         }
