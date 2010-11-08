@@ -4,7 +4,7 @@ namespace Resto.Framework.Common.DataTerminal
     #region IDataTerminal
 
     /// <summary>
-    /// Интерфейс для описания ТСД (терминал сбора данных) драйвера.
+    /// Интерфейс для описания драйвера под ТСД (терминалы сбора данных).
     /// </summary>
     public interface IDataTerminalDriver
     {

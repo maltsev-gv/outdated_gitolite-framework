@@ -3,6 +3,12 @@ namespace Resto.Framework.Common.DataTerminal
 {
     #region DataTerminalBase
 
+    /// <summary>
+    /// Базовый класс драйвера под ТСД.
+    /// Используется в качестве родителя, для реализации прослойки между конкретным 
+    /// программным обеспечением ТСД и iiko.
+    /// (Один и тот же ТСД, может сканировать используя программы от разных производителей)
+    /// </summary>
     public class DataTerminalDriverBase : IDataTerminalDriver
     {
         #region Data members
