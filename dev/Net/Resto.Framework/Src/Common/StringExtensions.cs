@@ -54,12 +54,14 @@ namespace Resto.Framework.Common
             return char.ToUpper(str[0]) + str.Substring(1);
         }
 
+        private static readonly Regex WordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
+
         public static string CapitalizeWords(this string str)
         {
             if (str == null)
                 throw new ArgumentNullException("str");
 
-            return str.Split(new[] { ' ' }).Select(word => word.Capitalize()).Join(" ");
+            return WordMathcher.Replace(str, m => m.Groups[1].Value.Capitalize());
         }
 
         /// <summary>
