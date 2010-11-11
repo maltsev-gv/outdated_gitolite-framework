@@ -25,18 +25,11 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             if (GetFocusWhenIsVisible(textBox))
             {
                 textBox.IsVisibleChanged += TextBoxIsVisibleChangedHandler;
-                textBox.PreviewLostKeyboardFocus += TextBoxPreviewLostKeyboardFocusHandler;
             }
             else
             {
                 textBox.IsVisibleChanged -= TextBoxIsVisibleChangedHandler;
-                textBox.PreviewLostKeyboardFocus -= TextBoxPreviewLostKeyboardFocusHandler;
             }
-        }
-
-        private static void TextBoxPreviewLostKeyboardFocusHandler(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e)
-        {
-            e.Handled = true;
         }
 
         private static void TextBoxIsVisibleChangedHandler(object sender, DependencyPropertyChangedEventArgs e)
