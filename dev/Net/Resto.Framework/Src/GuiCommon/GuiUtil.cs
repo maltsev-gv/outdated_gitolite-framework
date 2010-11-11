@@ -300,18 +300,34 @@ namespace Resto.Framework.Common
             ShowErrorMessage(owner, text, Resources.ErrorMessageCaption);
         }
 
+        /// <summary>
+        /// Показывает модальный диалог сообщения предупреждения с кнопками "Да", "Отмена".
+        /// </summary>
+        /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
+        /// <param name="text">Текст предупреждающего сообщения.</param>
         public static DialogResult ShowWarningMessage(IWin32Window owner, string text)
         {
             return ShowMessageBox(owner, text, "Предупреждение", new DialogResult[] { DialogResult.Yes, DialogResult.Cancel },
                 SystemIcons.Warning, 0, MessageBoxIcon.Warning);        
         }
 
+        /// <summary>
+        /// Показывает модальный диалог информационного сообщения.
+        /// </summary>
+        /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
+        /// <param name="text">Текст информационного сообщения.</param>
+        /// <param name="caption">Заголовок сообщения.</param>
         public static void ShowInfoMessage(IWin32Window owner, string text, string caption)
         {
             ShowMessageBox(owner, text, caption, new DialogResult[] { DialogResult.OK },
                 SystemIcons.Information, 0, MessageBoxIcon.Information);
         }
 
+        /// <summary>
+        /// Показывает модальный диалог информационного сообщения с заголовком по умолчанию.
+        /// </summary>
+        /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
+        /// <param name="text">Текст информационного сообщения.</param>
         public static void ShowInfoMessage(IWin32Window owner, string text)
         {
             ShowMessageBox(owner, text, "Сообщение", new DialogResult[] { DialogResult.OK },
