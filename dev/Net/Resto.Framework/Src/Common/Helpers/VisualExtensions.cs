@@ -47,7 +47,7 @@ namespace Resto.Framework.Common.Helpers
             foreach (DependencyObject child in parent.GetChildren())
             {
                 object propValue = child.GetValue(prop);
-                if (child is TControl && propValue is TProp && Equals((TProp)propValue, value))
+                if (child is TControl && (propValue is TProp || Equals(propValue, null)) && Equals((TProp)propValue, value))
                     return (TControl)child;
                 TControl result = child is Visual ? FindChild<TControl, TProp>((Visual)child, prop, value) : null;
                 if (result != null)
