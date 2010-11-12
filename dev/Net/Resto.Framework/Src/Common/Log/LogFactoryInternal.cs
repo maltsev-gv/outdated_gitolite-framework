@@ -154,7 +154,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="type">Тип, который будет ассоциирован с логгером</param>
         /// <returns>интерфейс ILog для использования</returns>
-        ILog ILogFactory.GetLogger(Type type)
+        ILog ILoggingFactory.GetLogger(Type type)
         {
             if (!configured)
                 throw new RestoException("Log factory not configured. Use LogFactory.Instance.Configure() method first");
