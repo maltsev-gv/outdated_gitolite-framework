@@ -7,6 +7,17 @@ namespace Resto.Framework.UI.Common
 {
     public partial class LongTaskDialog : XtraForm
     {
+        #region Data members
+
+        public delegate void CancelLoadingEventHandler();
+
+        /// <summary>
+        /// Событие, которое возникает при отмене процессинга.
+        /// </summary>
+        public event CancelLoadingEventHandler CancelLoading;
+
+        #endregion Data members
+
         #region Constructors
 
         public LongTaskDialog()
@@ -110,6 +121,12 @@ namespace Resto.Framework.UI.Common
 
             e.Cancel = true;
             buttonCancel.Enabled = false;
+
+            if (CancelLoading != null)
+            {
+                CancelLoading();
+            }
+
             if (backgroundWorker.WorkerSupportsCancellation)
                 backgroundWorker.CancelAsync();
         }
