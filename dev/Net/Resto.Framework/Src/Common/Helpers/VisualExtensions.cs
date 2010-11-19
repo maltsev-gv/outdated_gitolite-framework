@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 #pragma warning disable 642
@@ -9,9 +10,14 @@ namespace Resto.Framework.Common.Helpers
 {
     public static class VisualExtensions
     {
-        public static VisualChildrenEnumerable GetChildren(this Visual visual)
+        public static IEnumerable<DependencyObject> GetChildren(this Visual visual)
         {
-            return new VisualChildrenEnumerable(visual);
+            // <ap> You probably wonder, "WTF!?" I wonder too.
+            // <ap> Sometimes during creation of control tree, Content is already assigned, but VisualTreeHelper.GetChildrenCount still returns null...
+            var contentCtl = visual as ContentControl;
+            return VisualTreeHelper.GetChildrenCount(visual) == 0 && contentCtl != null && contentCtl.Content as Visual != null
+                ? EnumerableEx.Return((DependencyObject)contentCtl.Content)
+                : new VisualChildrenEnumerable(visual);
         }
 
         public static DependencyObject GetParent(this Visual visual)
@@ -23,7 +29,8 @@ namespace Resto.Framework.Common.Helpers
             where TParent : class
         {
             DependencyObject ctl;
-            for (ctl = visual; !(ctl is TParent); ctl = VisualTreeHelper.GetParent(ctl)) ;
+            for (ctl = visual; !(ctl is TParent); ctl = VisualTreeHelper.GetParent(ctl))
+                ;
             return ctl as TParent;
         }
 
@@ -66,9 +73,9 @@ namespace Resto.Framework.Common.Helpers
             return control.GetFullParentPath().OfType<UIElement>().All(c => c.Visibility == Visibility.Visible);
         }
 
-        public class VisualChildrenEnumerable : IEnumerable<DependencyObject>
+        private class VisualChildrenEnumerable : IEnumerable<DependencyObject>
         {
-            public int Count { get; private set; }
+            private int Count { get; set; }
             private Visual Visual { get; set; }
 
             public VisualChildrenEnumerable(Visual visual)
