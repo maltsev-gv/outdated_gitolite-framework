@@ -383,6 +383,25 @@ namespace Resto.Framework.Xml
             }
         }
 
+        /// <summary>
+        /// Копирует значения полей.
+        /// </summary>
+        /// <param name="from">Источник.</param>
+        /// <param name="to">Объект для присваивания.</param>
+        /// <remarks>Тип объекта для присваивания значения должен совпадать с типом источника, либо тип источника должен быть 
+        /// "присваиваемым" из него (например быть предком).</remarks>
+        public void FieldsCopy(object from, object to)
+        {
+            if (from.GetType() != type) throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
+            if (to.GetType() != type && !type.IsAssignableFrom(to.GetType()))
+                throw new ConverterException(string.Format("Invalid object type: {0}. Expected: {1} or it inheritor.", to.GetType(), type));
+            foreach (FieldInfoEx field in fields)
+            {
+                object fieldValue = field.GetValue(from);
+                field.SetValue(to, fieldValue);
+            }
+        }
+
         public string ObjectToString(object value, int depth)
         {
             if (depth == 0)

@@ -261,6 +261,19 @@ namespace Resto.Framework.Xml
             converter.ShallowCopy(from, to);
         }
 
+        /// <summary>
+        /// Копирует значение полей.
+        /// </summary>
+        /// <typeparam name="TFrom">Тип систочника.</typeparam>
+        /// <typeparam name="TTo">Тип побъекта для установки полей. Должен совпадать или быть наследником <typeparamref name="TFrom"/>.</typeparam>
+        /// <param name="from">Источник.</param>
+        /// <param name="to">Объект для установки полей.</param>
+        public static void FieldsCopy<TFrom, TTo>(TFrom from, TTo to) where TFrom : class where TTo : TFrom
+        {
+            CompoundConverter converter = (CompoundConverter)GetConverter(from.GetType());
+            converter.FieldsCopy(from, to);
+        }
+
         private static ITypeConverter CreateConverter(Type type)
         {
             if (type.Namespace == null)
