@@ -106,6 +106,13 @@ namespace Resto.Framework.Common
             configured = true;
         }
 
+        public void ConfigureFromConfig(string configFileName, string logFilesDirectory)
+        {
+            ThreadContext.Properties["LogFileDir"] = logFilesDirectory;
+            XmlConfigurator.Configure(new Uri(configFileName));
+            configured = true;
+        }
+
         /// <summary>
         /// Учтановить уровень логгирования для текущего AppDomain
         /// </summary>
