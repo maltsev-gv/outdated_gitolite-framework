@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,10 +18,51 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
         private static void IsChildScrollInfoChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var proxyPanel = GetParentProxyPanel(d);
+            proxyPanel.UnsubscribeGenerator();
             if ((bool)e.NewValue)
             {
-                proxyPanel.ChildScrollInfo = (IScrollInfo) d;
+                proxyPanel.childScrollInfo = (IScrollInfo) d;
+                proxyPanel.SubscribeGenerator();
                 proxyPanel.InvalidateMeasure();
+            }
+        }
+
+        private void SubscribeGenerator()
+        {
+            var generator = GetItemContainerGeneratorForPanel();
+            if (generator != null)
+                generator.ItemsChanged += ItemContainerGeneratorItemsChanged;
+        }
+
+        private void UnsubscribeGenerator()
+        {
+            var generator = GetItemContainerGeneratorForPanel();
+            if (generator != null)
+                generator.ItemsChanged -= ItemContainerGeneratorItemsChanged;
+        }
+
+        [CanBeNull]
+        private ItemContainerGenerator GetItemContainerGeneratorForPanel()
+        {
+            if (ChildPanel == null)
+                return null;
+            var itemsOwner = ItemsControl.GetItemsOwner(ChildPanel);
+            return itemsOwner == null ? null : itemsOwner.ItemContainerGenerator;
+        }
+
+        private void ItemContainerGeneratorItemsChanged(object sender, ItemsChangedEventArgs args)
+        {
+            switch (args.Action)
+            {
+                case NotifyCollectionChangedAction.Add:
+                case NotifyCollectionChangedAction.Remove:
+                    InvalidateArrange();
+                    break;
+                case NotifyCollectionChangedAction.Reset:
+                    InvalidateMeasure();
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -57,161 +99,161 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
         protected override Size ArrangeOverride(Size finalSize)
         {
             ChildPanel.Arrange(new Rect(new Point(0d, 0d), finalSize));
-            var finalRect = new Rect(-ChildScrollInfo.HorizontalOffset, -ChildScrollInfo.VerticalOffset, ChildScrollInfo.ExtentWidth, ChildScrollInfo.ExtentHeight);
+            var finalRect = new Rect(-childScrollInfo.HorizontalOffset, -childScrollInfo.VerticalOffset, childScrollInfo.ExtentWidth, childScrollInfo.ExtentHeight);
 
-            foreach (var child in InternalChildren.OfType<FrameworkElement>().Where(fe => fe != ChildScrollInfo))
+            foreach (var child in InternalChildren.OfType<FrameworkElement>().Where(fe => fe != childScrollInfo))
             {
                 child.Arrange(finalRect);
             }
             return finalSize;
         }
 
-        private IScrollInfo ChildScrollInfo = new NullScrollInfo();
+        private IScrollInfo childScrollInfo = new NullScrollInfo();
 
         private Panel ChildPanel
         {
-            get { return ChildScrollInfo as Panel; }
+            get { return childScrollInfo as Panel; }
         }
 
         public void LineUp()
         {
-            ChildScrollInfo.LineUp();
+            childScrollInfo.LineUp();
             InvalidateArrange();
         }
 
         public void LineDown()
         {
-            ChildScrollInfo.LineDown();
+            childScrollInfo.LineDown();
             InvalidateArrange();
         }
 
         public void LineLeft()
         {
-            ChildScrollInfo.LineLeft();
+            childScrollInfo.LineLeft();
             InvalidateArrange();
         }
 
         public void LineRight()
         {
-            ChildScrollInfo.LineRight();
+            childScrollInfo.LineRight();
             InvalidateArrange();
         }
 
         public void PageUp()
         {
-            ChildScrollInfo.PageUp();
+            childScrollInfo.PageUp();
             InvalidateArrange();
         }
 
         public void PageDown()
         {
-            ChildScrollInfo.PageDown();
+            childScrollInfo.PageDown();
             InvalidateArrange();
         }
 
         public void PageLeft()
         {
-            ChildScrollInfo.PageLeft();
+            childScrollInfo.PageLeft();
             InvalidateArrange();
         }
 
         public void PageRight()
         {
-            ChildScrollInfo.PageRight();
+            childScrollInfo.PageRight();
             InvalidateArrange();
         }
 
         public void MouseWheelUp()
         {
-            ChildScrollInfo.MouseWheelUp();
+            childScrollInfo.MouseWheelUp();
             InvalidateArrange();
         }
 
         public void MouseWheelDown()
         {
-            ChildScrollInfo.MouseWheelDown();
+            childScrollInfo.MouseWheelDown();
             InvalidateArrange();
         }
 
         public void MouseWheelLeft()
         {
-            ChildScrollInfo.MouseWheelLeft();
+            childScrollInfo.MouseWheelLeft();
             InvalidateArrange();
         }
 
         public void MouseWheelRight()
         {
-            ChildScrollInfo.MouseWheelRight();
+            childScrollInfo.MouseWheelRight();
             InvalidateArrange();
         }
 
         public void SetHorizontalOffset(double offset)
         {
-            ChildScrollInfo.SetHorizontalOffset(offset);
+            childScrollInfo.SetHorizontalOffset(offset);
             InvalidateArrange();
         }
 
         public void SetVerticalOffset(double offset)
         {
-            ChildScrollInfo.SetVerticalOffset(offset);
+            childScrollInfo.SetVerticalOffset(offset);
             InvalidateArrange();
         }
 
         public Rect MakeVisible(Visual visual, Rect rectangle)
         {
-            var rect = ChildScrollInfo.MakeVisible(visual, rectangle);
+            var rect = childScrollInfo.MakeVisible(visual, rectangle);
             InvalidateArrange();
             return rect;
         }
 
         public bool CanVerticallyScroll
         {
-            get { return ChildScrollInfo.CanVerticallyScroll; }
-            set { ChildScrollInfo.CanVerticallyScroll = value; }
+            get { return childScrollInfo.CanVerticallyScroll; }
+            set { childScrollInfo.CanVerticallyScroll = value; }
         }
 
         public bool CanHorizontallyScroll
         {
-            get { return ChildScrollInfo.CanHorizontallyScroll; }
-            set { ChildScrollInfo.CanHorizontallyScroll = value; }
+            get { return childScrollInfo.CanHorizontallyScroll; }
+            set { childScrollInfo.CanHorizontallyScroll = value; }
         }
 
         public double ExtentWidth
         {
-            get { return ChildScrollInfo.ExtentWidth; }
+            get { return childScrollInfo.ExtentWidth; }
         }
 
         public double ExtentHeight
         {
-            get { return ChildScrollInfo.ExtentHeight; }
+            get { return childScrollInfo.ExtentHeight; }
         }
 
         public double ViewportWidth
         {
-            get { return ChildScrollInfo.ViewportWidth; }
+            get { return childScrollInfo.ViewportWidth; }
         }
 
         public double ViewportHeight
         {
-            get { return ChildScrollInfo.ViewportHeight; }
+            get { return childScrollInfo.ViewportHeight; }
         }
 
         public double HorizontalOffset
         {
-            get { return ChildScrollInfo.HorizontalOffset; }
+            get { return childScrollInfo.HorizontalOffset; }
         }
 
         public double VerticalOffset
         {
-            get { return ChildScrollInfo.VerticalOffset; }
+            get { return childScrollInfo.VerticalOffset; }
         }
 
         public ScrollViewer ScrollOwner
         {
-            get { return ChildScrollInfo.ScrollOwner; }
+            get { return childScrollInfo.ScrollOwner; }
             set
             {
-                ChildScrollInfo.ScrollOwner = value;
+                childScrollInfo.ScrollOwner = value;
                 InvalidateMeasure();
             }
         }
