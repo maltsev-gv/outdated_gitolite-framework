@@ -34,7 +34,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (key == null)
                     return false;
-                dllPath = key.GetValue(String.Empty).ToString().Split('/')[0];
+                dllPath = key.GetValue(String.Empty).ToString().Split('/')[0].Trim(new[]{' ', '\"'});
             }
             return File.Exists(dllPath);
         }
