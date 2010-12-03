@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Linq;
 using NUnit.Framework;
 using System.Collections.Generic;
@@ -16,7 +17,24 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [Test]
-        public void OrderBy([Random(0, 100, 5)] int testDataLength)
+        [Ignore("Тест производительности.")]
+        public void BinaryOrderBy_Perfomance()
+        {
+            const int count = 1000000;
+            var list = new List<TestData>(count);
+            Enumerable.Range(0, count).Run(i => list.Add(new TestData { Bool = Rand.GetRandomBool() }));
+            
+            var sw = Stopwatch.StartNew();
+            list.BinaryOrderBy(i => i.Bool).ToList();
+            Debug.WriteLine("BinaryOrderBy time: " + sw.ElapsedMilliseconds);
+
+            sw = Stopwatch.StartNew();
+            list.OrderBy(i => i.Bool).ToList();
+            Debug.WriteLine("OrderBy time: " + sw.ElapsedMilliseconds);
+        }
+
+        [Test]
+        public void BinaryOrderBy([Random(0, 100, 5)] int testDataLength)
         {
             var list = new List<TestData>(testDataLength);
             Enumerable.Range(0, testDataLength).Run(i => list.Add(new TestData { Bool = Rand.GetRandomBool() }));
