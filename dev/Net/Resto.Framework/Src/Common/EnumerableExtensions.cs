@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
@@ -6,25 +6,25 @@ using JetBrains.Annotations;
 namespace Resto.Framework.Common
 {
     /// <summary>
-    /// Методы для работы с <see cref="IEnumerable{T}"/>.
+    /// РњРµС‚РѕРґС‹ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ <see cref="IEnumerable{T}"/>.
     /// </summary>
     public static class EnumerableExtensions
     {
         /// <summary>
-        /// Индекс ненайденного значения.
+        /// РРЅРґРµРєСЃ РЅРµРЅР°Р№РґРµРЅРЅРѕРіРѕ Р·РЅР°С‡РµРЅРёСЏ.
         /// </summary>
         public const int NotFound = -1;
 
         /// <summary>
-        /// Возвращает последовательность, образованную добавлением <paramref name="item"/> в
-        /// конец последовательности <paramref name="sequence"/>.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РѕР±СЂР°Р·РѕРІР°РЅРЅСѓСЋ РґРѕР±Р°РІР»РµРЅРёРµРј <paramref name="item"/> РІ
+        /// РєРѕРЅРµС† РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, в конец которой добавляется элемент <paramref name="item"/>.</param>
-        /// <param name="item">Добавляемый элемент.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РІ РєРѕРЅРµС† РєРѕС‚РѕСЂРѕР№ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ СЌР»РµРјРµРЅС‚ <paramref name="item"/>.</param>
+        /// <param name="item">Р”РѕР±Р°РІР»СЏРµРјС‹Р№ СЌР»РµРјРµРЅС‚.</param>
         /// <returns>
-        /// Последовательность, образованная добавлением <paramref name="item"/> в
-        /// конец последовательности <paramref name="sequence"/>.
+        /// РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РѕР±СЂР°Р·РѕРІР°РЅРЅР°СЏ РґРѕР±Р°РІР»РµРЅРёРµРј <paramref name="item"/> РІ
+        /// РєРѕРЅРµС† РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
@@ -39,19 +39,19 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Возвращает последовательность, образованную добавлением <paramref name="items"/> в
-        /// конец последовательности <paramref name="sequence"/>.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РѕР±СЂР°Р·РѕРІР°РЅРЅСѓСЋ РґРѕР±Р°РІР»РµРЅРёРµРј <paramref name="items"/> РІ
+        /// РєРѕРЅРµС† РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, в конец которой добавляется элементы <paramref name="items"/>.</param>
-        /// <param name="items">Добавляемые элементы.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РІ РєРѕРЅРµС† РєРѕС‚РѕСЂРѕР№ РґРѕР±Р°РІР»СЏРµС‚СЃСЏ СЌР»РµРјРµРЅС‚С‹ <paramref name="items"/>.</param>
+        /// <param name="items">Р”РѕР±Р°РІР»СЏРµРјС‹Рµ СЌР»РµРјРµРЅС‚С‹.</param>
         /// <returns>
-        /// Последовательность, образованная добавлением <paramref name="items"/> в
-        /// конец последовательности <paramref name="sequence"/>.
+        /// РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РѕР±СЂР°Р·РѕРІР°РЅРЅР°СЏ РґРѕР±Р°РІР»РµРЅРёРµРј <paramref name="items"/> РІ
+        /// РєРѕРЅРµС† РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="sequence"/><c> == null</c> или <paramref name="items"/><c> == null</c>.
+        /// <paramref name="sequence"/><c> == null</c> РёР»Рё <paramref name="items"/><c> == null</c>.
         /// </exception>
         public static IEnumerable<TSource> ContinueWith<TSource>([NotNull] this IEnumerable<TSource> sequence, params TSource[] items)
         {
@@ -64,21 +64,21 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Возвращает последовательность, образованную вставкой <paramref name="item"/> в
-        /// последовательность <paramref name="sequence"/> в позицию с индексом <paramref name="index"/>.
-        /// Если количество элементов в последовательности <paramref name="sequence"/> больше или равно
-        /// значению <paramref name="index"/>, <paramref name="item"/> добавляется в конец последовательности.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РѕР±СЂР°Р·РѕРІР°РЅРЅСѓСЋ РІСЃС‚Р°РІРєРѕР№ <paramref name="item"/> РІ
+        /// РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequence"/> РІ РїРѕР·РёС†РёСЋ СЃ РёРЅРґРµРєСЃРѕРј <paramref name="index"/>.
+        /// Р•СЃР»Рё РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/> Р±РѕР»СЊС€Рµ РёР»Рё СЂР°РІРЅРѕ
+        /// Р·РЅР°С‡РµРЅРёСЋ <paramref name="index"/>, <paramref name="item"/> РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РІ РєРѕРЅРµС† РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, в которую вставляется элемент <paramref name="item"/>.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РІ РєРѕС‚РѕСЂСѓСЋ РІСЃС‚Р°РІР»СЏРµС‚СЃСЏ СЌР»РµРјРµРЅС‚ <paramref name="item"/>.</param>
         /// <param name="index">
-        /// Отсчитываемый от нуля индекс позиции в последовательности <paramref name="sequence"/>
-        /// в которую будет вставлен элемент <paramref name="item"/>.
+        /// РћС‚СЃС‡РёС‚С‹РІР°РµРјС‹Р№ РѕС‚ РЅСѓР»СЏ РёРЅРґРµРєСЃ РїРѕР·РёС†РёРё РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>
+        /// РІ РєРѕС‚РѕСЂСѓСЋ Р±СѓРґРµС‚ РІСЃС‚Р°РІР»РµРЅ СЌР»РµРјРµРЅС‚ <paramref name="item"/>.
         /// </param>
-        /// <param name="item">Вставляемый элемент.</param>
+        /// <param name="item">Р’СЃС‚Р°РІР»СЏРµРјС‹Р№ СЌР»РµРјРµРЅС‚.</param>
         /// <returns>
-        /// Последовательность, образованная вставкой <paramref name="item"/> в
-        /// последовательность <paramref name="sequence"/> в позицию с индексом <paramref name="index"/>.
+        /// РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РѕР±СЂР°Р·РѕРІР°РЅРЅР°СЏ РІСЃС‚Р°РІРєРѕР№ <paramref name="item"/> РІ
+        /// РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequence"/> РІ РїРѕР·РёС†РёСЋ СЃ РёРЅРґРµРєСЃРѕРј <paramref name="index"/>.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
@@ -118,26 +118,26 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Преобразует элемент <paramref name="item"/> в последовательность, состоящую из одного элемента.
+        /// РџСЂРµРѕР±СЂР°Р·СѓРµС‚ СЌР»РµРјРµРЅС‚ <paramref name="item"/> РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, СЃРѕСЃС‚РѕСЏС‰СѓСЋ РёР· РѕРґРЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°.
         /// </summary>
-        /// <typeparam name="TSource">Тип элемента <paramref name="item"/> и тип элементов возвращаемой последовательности.</typeparam>
-        /// <param name="item">Элемент, преобразуемый в последовательность.</param>
-        /// <returns>Последовательность, состоящая из одного элемента, <paramref name="item"/>.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚Р° <paramref name="item"/> Рё С‚РёРї СЌР»РµРјРµРЅС‚РѕРІ РІРѕР·РІСЂР°С‰Р°РµРјРѕР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <param name="item">Р­Р»РµРјРµРЅС‚, РїСЂРµРѕР±СЂР°Р·СѓРµРјС‹Р№ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <returns>РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, СЃРѕСЃС‚РѕСЏС‰Р°СЏ РёР· РѕРґРЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°, <paramref name="item"/>.</returns>
         public static IEnumerable<TSource> AsSequence<TSource>(this TSource item)
         {
             return EnumerableEx.Return(item);
         }
 
         /// <summary>
-        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
-        /// не менее чем <paramref name="count"/> элементов.
+        /// РџСЂРѕРІРµСЂСЏРµС‚, С‡С‚Рѕ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequence"/> СЃРѕРґРµСЂР¶РёС‚
+        /// РЅРµ РјРµРЅРµРµ С‡РµРј <paramref name="count"/> СЌР»РµРјРµРЅС‚РѕРІ.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Проверяемая последовательность</param>
-        /// <param name="count">Минимально допустимое количество элементов.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџСЂРѕРІРµСЂСЏРµРјР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ</param>
+        /// <param name="count">РњРёРЅРёРјР°Р»СЊРЅРѕ РґРѕРїСѓСЃС‚РёРјРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ.</param>
         /// <returns>
-        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/> больше или равно <paramref name="count"/>,
-        /// <c>false</c> в противном случае.
+        /// <c>true</c>, РµСЃР»Рё РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/> Р±РѕР»СЊС€Рµ РёР»Рё СЂР°РІРЅРѕ <paramref name="count"/>,
+        /// <c>false</c> РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
@@ -166,17 +166,17 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
-        /// не менее чем <paramref name="count"/> элементов, удовлетворяющих предикату <paramref name="predicate"/>.
+        /// РџСЂРѕРІРµСЂСЏРµС‚, С‡С‚Рѕ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequence"/> СЃРѕРґРµСЂР¶РёС‚
+        /// РЅРµ РјРµРЅРµРµ С‡РµРј <paramref name="count"/> СЌР»РµРјРµРЅС‚РѕРІ, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёС… РїСЂРµРґРёРєР°С‚Сѓ <paramref name="predicate"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Проверяемая последовательность</param>
-        /// <param name="count">Минимально допустимое количество элементов.</param>
-        /// <param name="predicate">Предикат, определяющий учитываемые элементы.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџСЂРѕРІРµСЂСЏРµРјР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ</param>
+        /// <param name="count">РњРёРЅРёРјР°Р»СЊРЅРѕ РґРѕРїСѓСЃС‚РёРјРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ.</param>
+        /// <param name="predicate">РџСЂРµРґРёРєР°С‚, РѕРїСЂРµРґРµР»СЏСЋС‰РёР№ СѓС‡РёС‚С‹РІР°РµРјС‹Рµ СЌР»РµРјРµРЅС‚С‹.</param>
         /// <returns>
-        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/>, удовлетворяющих предикату,
-        /// больше или равно <paramref name="count"/>,
-        /// <c>false</c> в противном случае.
+        /// <c>true</c>, РµСЃР»Рё РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёС… РїСЂРµРґРёРєР°С‚Сѓ,
+        /// Р±РѕР»СЊС€Рµ РёР»Рё СЂР°РІРЅРѕ <paramref name="count"/>,
+        /// <c>false</c> РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
@@ -199,15 +199,15 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
-        /// не более чем <paramref name="count"/> элементов.
+        /// РџСЂРѕРІРµСЂСЏРµС‚, С‡С‚Рѕ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequence"/> СЃРѕРґРµСЂР¶РёС‚
+        /// РЅРµ Р±РѕР»РµРµ С‡РµРј <paramref name="count"/> СЌР»РµРјРµРЅС‚РѕРІ.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Проверяемая последовательность</param>
-        /// <param name="count">Максимально допустимое количество элементов.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџСЂРѕРІРµСЂСЏРµРјР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ</param>
+        /// <param name="count">РњР°РєСЃРёРјР°Р»СЊРЅРѕ РґРѕРїСѓСЃС‚РёРјРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ.</param>
         /// <returns>
-        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/> меньше или равно <paramref name="count"/>,
-        /// <c>false</c> в противном случае.
+        /// <c>true</c>, РµСЃР»Рё РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/> РјРµРЅСЊС€Рµ РёР»Рё СЂР°РІРЅРѕ <paramref name="count"/>,
+        /// <c>false</c> РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
@@ -236,17 +236,17 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Проверяет, что последовательность <paramref name="sequence"/> содержит
-        /// не более чем <paramref name="count"/> элементов, удовлетворяющих предикату <paramref name="predicate"/>.
+        /// РџСЂРѕРІРµСЂСЏРµС‚, С‡С‚Рѕ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequence"/> СЃРѕРґРµСЂР¶РёС‚
+        /// РЅРµ Р±РѕР»РµРµ С‡РµРј <paramref name="count"/> СЌР»РµРјРµРЅС‚РѕРІ, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёС… РїСЂРµРґРёРєР°С‚Сѓ <paramref name="predicate"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Проверяемая последовательность</param>
-        /// <param name="count">Максимально допустимое количество элементов.</param>
-        /// <param name="predicate">Предикат, определяющий учитываемые элементы.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџСЂРѕРІРµСЂСЏРµРјР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ</param>
+        /// <param name="count">РњР°РєСЃРёРјР°Р»СЊРЅРѕ РґРѕРїСѓСЃС‚РёРјРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ.</param>
+        /// <param name="predicate">РџСЂРµРґРёРєР°С‚, РѕРїСЂРµРґРµР»СЏСЋС‰РёР№ СѓС‡РёС‚С‹РІР°РµРјС‹Рµ СЌР»РµРјРµРЅС‚С‹.</param>
         /// <returns>
-        /// <c>true</c>, если количество элементов в последовательности <paramref name="sequence"/>, удовлетворяющих предикату,
-        /// меньше или равно <paramref name="count"/>,
-        /// <c>false</c> в противном случае.
+        /// <c>true</c>, РµСЃР»Рё РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёС… РїСЂРµРґРёРєР°С‚Сѓ,
+        /// РјРµРЅСЊС€Рµ РёР»Рё СЂР°РІРЅРѕ <paramref name="count"/>,
+        /// <c>false</c> РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ.
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
@@ -269,11 +269,11 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Ищет первый дубликат в последовательности <paramref name="sequence"/>.
+        /// РС‰РµС‚ РїРµСЂРІС‹Р№ РґСѓР±Р»РёРєР°С‚ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, в которой ищется дубликат.</param>
-        /// <returns>Первый найденный дубликат, или default(<typeparamref name="TSource"/>), если дубликатов нет.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РІ РєРѕС‚РѕСЂРѕР№ РёС‰РµС‚СЃСЏ РґСѓР±Р»РёРєР°С‚.</param>
+        /// <returns>РџРµСЂРІС‹Р№ РЅР°Р№РґРµРЅРЅС‹Р№ РґСѓР±Р»РёРєР°С‚, РёР»Рё default(<typeparamref name="TSource"/>), РµСЃР»Рё РґСѓР±Р»РёРєР°С‚РѕРІ РЅРµС‚.</returns>
         public static TSource FirstDuplicateOrDefault<TSource>([NotNull] this IEnumerable<TSource> sequence)
         {
             if (sequence == null)
@@ -284,11 +284,11 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Ищет дубликаты в последовательности <paramref name="sequence"/>.
+        /// РС‰РµС‚ РґСѓР±Р»РёРєР°С‚С‹ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, в которой ищутся дубликаты.</param>
-        /// <returns>true, если дубликаты есть, иначе false.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РІ РєРѕС‚РѕСЂРѕР№ РёС‰СѓС‚СЃСЏ РґСѓР±Р»РёРєР°С‚С‹.</param>
+        /// <returns>true, РµСЃР»Рё РґСѓР±Р»РёРєР°С‚С‹ РµСЃС‚СЊ, РёРЅР°С‡Рµ false.</returns>
         public static bool HasDuplicates<TSource>([NotNull] this IEnumerable<TSource> sequence)
         {
             if (sequence == null)
@@ -299,14 +299,14 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получает положение элемента <paramref name="element"/> в последовательности <paramref name="sequence"/>.
-        /// Равенство проверяется методом TSource.Equals. Если элемент встречается несколько раз,
-        /// возвращается положение первого из них.
+        /// РџРѕР»СѓС‡Р°РµС‚ РїРѕР»РѕР¶РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° <paramref name="element"/> РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
+        /// Р Р°РІРµРЅСЃС‚РІРѕ РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ РјРµС‚РѕРґРѕРј TSource.Equals. Р•СЃР»Рё СЌР»РµРјРµРЅС‚ РІСЃС‚СЂРµС‡Р°РµС‚СЃСЏ РЅРµСЃРєРѕР»СЊРєРѕ СЂР°Р·,
+        /// РІРѕР·РІСЂР°С‰Р°РµС‚СЃСЏ РїРѕР»РѕР¶РµРЅРёРµ РїРµСЂРІРѕРіРѕ РёР· РЅРёС….
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, по которой производится поиск.</param>
-        /// <param name="element">Искомый элемент.</param>
-        /// <returns>Положение элемента в последовательности, если он найден; <see cref="NotFound"/> (-1) в противном случае.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РїРѕ РєРѕС‚РѕСЂРѕР№ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РїРѕРёСЃРє.</param>
+        /// <param name="element">РСЃРєРѕРјС‹Р№ СЌР»РµРјРµРЅС‚.</param>
+        /// <returns>РџРѕР»РѕР¶РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё, РµСЃР»Рё РѕРЅ РЅР°Р№РґРµРЅ; <see cref="NotFound"/> (-1) РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ.</returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
@@ -326,13 +326,13 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получает положение элемента в последовательности <paramref name="sequence"/>, удовлетворяющего предикату
-        /// <paramref name="predicate"/>. Если предикату удовлетворяет несколько элементов, возвращается положение первого из них.
+        /// РџРѕР»СѓС‡Р°РµС‚ РїРѕР»РѕР¶РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РµРіРѕ РїСЂРµРґРёРєР°С‚Сѓ
+        /// <paramref name="predicate"/>. Р•СЃР»Рё РїСЂРµРґРёРєР°С‚Сѓ СѓРґРѕРІР»РµС‚РІРѕСЂСЏРµС‚ РЅРµСЃРєРѕР»СЊРєРѕ СЌР»РµРјРµРЅС‚РѕРІ, РІРѕР·РІСЂР°С‰Р°РµС‚СЃСЏ РїРѕР»РѕР¶РµРЅРёРµ РїРµСЂРІРѕРіРѕ РёР· РЅРёС….
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, по которой производится поиск.</param>
-        /// <param name="predicate">Предикат, определяющий искомый элемент.</param>
-        /// <returns>Положение элемента в последовательности, если он найден; <see cref="NotFound"/> (-1) в противном случае.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РїРѕ РєРѕС‚РѕСЂРѕР№ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РїРѕРёСЃРє.</param>
+        /// <param name="predicate">РџСЂРµРґРёРєР°С‚, РѕРїСЂРµРґРµР»СЏСЋС‰РёР№ РёСЃРєРѕРјС‹Р№ СЌР»РµРјРµРЅС‚.</param>
+        /// <returns>РџРѕР»РѕР¶РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё, РµСЃР»Рё РѕРЅ РЅР°Р№РґРµРЅ; <see cref="NotFound"/> (-1) РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ.</returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
@@ -357,16 +357,16 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Группирует исходную последовательность <paramref name="sequenceSelector"/> по ключу, возвращаемому <paramref name="keySelector"/>,
-        /// и возвращает группы элементов, преобразованные <paramref name="sequenceSelector"/>.
+        /// Р“СЂСѓРїРїРёСЂСѓРµС‚ РёСЃС…РѕРґРЅСѓСЋ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="sequenceSelector"/> РїРѕ РєР»СЋС‡Сѓ, РІРѕР·РІСЂР°С‰Р°РµРјРѕРјСѓ <paramref name="keySelector"/>,
+        /// Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РіСЂСѓРїРїС‹ СЌР»РµРјРµРЅС‚РѕРІ, РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРЅС‹Рµ <paramref name="sequenceSelector"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TKey">Тип ключа, по которому производится группировка.</typeparam>
-        /// <typeparam name="TResult">Тип элементов в группах результирующей последовательности.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <param name="keySelector">Ключ, по которому производится группировка.</param>
-        /// <param name="sequenceSelector">Преобразование последовательности.</param>
-        /// <returns>Последовательность групп.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РёСЃС…РѕРґРЅРѕР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <typeparam name="TKey">РўРёРї РєР»СЋС‡Р°, РїРѕ РєРѕС‚РѕСЂРѕРјСѓ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РіСЂСѓРїРїРёСЂРѕРІРєР°.</typeparam>
+        /// <typeparam name="TResult">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РіСЂСѓРїРїР°С… СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <param name="source">РСЃС…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="keySelector">РљР»СЋС‡, РїРѕ РєРѕС‚РѕСЂРѕРјСѓ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РіСЂСѓРїРїРёСЂРѕРІРєР°.</param>
+        /// <param name="sequenceSelector">РџСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёРµ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</param>
+        /// <returns>РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ РіСЂСѓРїРї.</returns>
         public static IEnumerable<IGrouping<TKey, TResult>> GroupBySelect<TSource, TKey, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, TKey> keySelector,
@@ -378,19 +378,19 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Вернуть значение из первого элемента последовательности <paramref name="source"/>, удовлетворяющего
-        /// предикату <paramref name="predicate"/>, или <paramref name="defaultValue"/>, если ни один элемент предикату
-        /// не удовлетворяет.
+        /// Р’РµСЂРЅСѓС‚СЊ Р·РЅР°С‡РµРЅРёРµ РёР· РїРµСЂРІРѕРіРѕ СЌР»РµРјРµРЅС‚Р° РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="source"/>, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РµРіРѕ
+        /// РїСЂРµРґРёРєР°С‚Сѓ <paramref name="predicate"/>, РёР»Рё <paramref name="defaultValue"/>, РµСЃР»Рё РЅРё РѕРґРёРЅ СЌР»РµРјРµРЅС‚ РїСЂРµРґРёРєР°С‚Сѓ
+        /// РЅРµ СѓРґРѕРІР»РµС‚РІРѕСЂСЏРµС‚.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов, по которым производится поиск.</typeparam>
-        /// <typeparam name="TResult">Тип результата.</typeparam>
-        /// <param name="source">Входная последовательность.</param>
-        /// <param name="predicate">Предикат, проверяющий входную последовательность.</param>
-        /// <param name="resultSelector">Функция для извлечения результата из найденного элемента.</param>
-        /// <param name="defaultValue">Значение, возвращаемое, если элемент не найден.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ, РїРѕ РєРѕС‚РѕСЂС‹Рј РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РїРѕРёСЃРє.</typeparam>
+        /// <typeparam name="TResult">РўРёРї СЂРµР·СѓР»СЊС‚Р°С‚Р°.</typeparam>
+        /// <param name="source">Р’С…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="predicate">РџСЂРµРґРёРєР°С‚, РїСЂРѕРІРµСЂСЏСЋС‰РёР№ РІС…РѕРґРЅСѓСЋ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="resultSelector">Р¤СѓРЅРєС†РёСЏ РґР»СЏ РёР·РІР»РµС‡РµРЅРёСЏ СЂРµР·СѓР»СЊС‚Р°С‚Р° РёР· РЅР°Р№РґРµРЅРЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°.</param>
+        /// <param name="defaultValue">Р—РЅР°С‡РµРЅРёРµ, РІРѕР·РІСЂР°С‰Р°РµРјРѕРµ, РµСЃР»Рё СЌР»РµРјРµРЅС‚ РЅРµ РЅР°Р№РґРµРЅ.</param>
         /// <returns>
-        /// Результат, возвращённый <paramref name="resultSelector"/>, если элемент найден.
-        /// В противном случае <paramref name="defaultValue"/>.
+        /// Р РµР·СѓР»СЊС‚Р°С‚, РІРѕР·РІСЂР°С‰С‘РЅРЅС‹Р№ <paramref name="resultSelector"/>, РµСЃР»Рё СЌР»РµРјРµРЅС‚ РЅР°Р№РґРµРЅ.
+        /// Р’ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ <paramref name="defaultValue"/>.
         /// </returns>
         public static TResult FirstOrDefault<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
@@ -405,18 +405,18 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Вернуть значение из первого элемента последовательности <paramref name="source"/>, удовлетворяющего
-        /// предикату <paramref name="predicate"/>, или значение по умолчанию для типа <typeparamref name="TResult"/>, если
-        /// ни один элемент предикату не удовлетворяет.
+        /// Р’РµСЂРЅСѓС‚СЊ Р·РЅР°С‡РµРЅРёРµ РёР· РїРµСЂРІРѕРіРѕ СЌР»РµРјРµРЅС‚Р° РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="source"/>, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РµРіРѕ
+        /// РїСЂРµРґРёРєР°С‚Сѓ <paramref name="predicate"/>, РёР»Рё Р·РЅР°С‡РµРЅРёРµ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РґР»СЏ С‚РёРїР° <typeparamref name="TResult"/>, РµСЃР»Рё
+        /// РЅРё РѕРґРёРЅ СЌР»РµРјРµРЅС‚ РїСЂРµРґРёРєР°С‚Сѓ РЅРµ СѓРґРѕРІР»РµС‚РІРѕСЂСЏРµС‚.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов, по которым производится поиск.</typeparam>
-        /// <typeparam name="TResult">Тип результата.</typeparam>
-        /// <param name="source">Входная последовательность.</param>
-        /// <param name="predicate">Предикат, проверяющий входную последовательность.</param>
-        /// <param name="resultSelector">Функция для извлечения результата из найденного элемента.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ, РїРѕ РєРѕС‚РѕСЂС‹Рј РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РїРѕРёСЃРє.</typeparam>
+        /// <typeparam name="TResult">РўРёРї СЂРµР·СѓР»СЊС‚Р°С‚Р°.</typeparam>
+        /// <param name="source">Р’С…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="predicate">РџСЂРµРґРёРєР°С‚, РїСЂРѕРІРµСЂСЏСЋС‰РёР№ РІС…РѕРґРЅСѓСЋ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="resultSelector">Р¤СѓРЅРєС†РёСЏ РґР»СЏ РёР·РІР»РµС‡РµРЅРёСЏ СЂРµР·СѓР»СЊС‚Р°С‚Р° РёР· РЅР°Р№РґРµРЅРЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°.</param>
         /// <returns>
-        /// Результат, возвращённый <paramref name="resultSelector"/>, если элемент найден.
-        /// В противном случае значение по умолчанию для типа <typeparamref name="TResult"/>.
+        /// Р РµР·СѓР»СЊС‚Р°С‚, РІРѕР·РІСЂР°С‰С‘РЅРЅС‹Р№ <paramref name="resultSelector"/>, РµСЃР»Рё СЌР»РµРјРµРЅС‚ РЅР°Р№РґРµРЅ.
+        /// Р’ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ Р·РЅР°С‡РµРЅРёРµ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РґР»СЏ С‚РёРїР° <typeparamref name="TResult"/>.
         /// </returns>
         public static TResult FirstOrDefault<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
@@ -427,15 +427,15 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Преобразовать последовательность <paramref name="source"/> с помощью <paramref name="selector"/> в набор последовательностей
-        /// и объединить последовательности в одну, разделяя их <paramref name="separator"/>.
+        /// РџСЂРµРѕР±СЂР°Р·РѕРІР°С‚СЊ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="source"/> СЃ РїРѕРјРѕС‰СЊСЋ <paramref name="selector"/> РІ РЅР°Р±РѕСЂ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚РµР№
+        /// Рё РѕР±СЉРµРґРёРЅРёС‚СЊ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё РІ РѕРґРЅСѓ, СЂР°Р·РґРµР»СЏСЏ РёС… <paramref name="separator"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TResult">Тип элементов результирующей последовательности.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
-        /// <param name="separator">Разделитель между объединёнными последовательностями.</param>
-        /// <returns>Объединённая последовательность.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РёСЃС…РѕРґРЅРѕР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <typeparam name="TResult">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <param name="source">РСЃС…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="selector">Р¤СѓРЅРєС†РёСЏ РґР»СЏ РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏ РёСЃС…РѕРґРЅС‹С… СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</param>
+        /// <param name="separator">Р Р°Р·РґРµР»РёС‚РµР»СЊ РјРµР¶РґСѓ РѕР±СЉРµРґРёРЅС‘РЅРЅС‹РјРё РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЏРјРё.</param>
+        /// <returns>РћР±СЉРµРґРёРЅС‘РЅРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</returns>
         public static IEnumerable<TResult> SelectManyWithSeparator<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, IEnumerable<TResult>> selector,
@@ -453,15 +453,15 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Преобразовать последовательность <paramref name="source"/> с помощью <paramref name="selector"/> в набор последовательностей
-        /// и объединить последовательности в одну, разделяя их <paramref name="separator"/>.
+        /// РџСЂРµРѕР±СЂР°Р·РѕРІР°С‚СЊ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="source"/> СЃ РїРѕРјРѕС‰СЊСЋ <paramref name="selector"/> РІ РЅР°Р±РѕСЂ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚РµР№
+        /// Рё РѕР±СЉРµРґРёРЅРёС‚СЊ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё РІ РѕРґРЅСѓ, СЂР°Р·РґРµР»СЏСЏ РёС… <paramref name="separator"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TResult">Тип элементов результирующей последовательности.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
-        /// <param name="separator">Разделитель между объединёнными последовательностями.</param>
-        /// <returns>Объединённая последовательность.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РёСЃС…РѕРґРЅРѕР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <typeparam name="TResult">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <param name="source">РСЃС…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="selector">Р¤СѓРЅРєС†РёСЏ РґР»СЏ РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏ РёСЃС…РѕРґРЅС‹С… СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</param>
+        /// <param name="separator">Р Р°Р·РґРµР»РёС‚РµР»СЊ РјРµР¶РґСѓ РѕР±СЉРµРґРёРЅС‘РЅРЅС‹РјРё РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЏРјРё.</param>
+        /// <returns>РћР±СЉРµРґРёРЅС‘РЅРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</returns>
         public static IEnumerable<TResult> SelectManyWithSeparator<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, IEnumerable<TResult>> selector,
@@ -478,15 +478,15 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Преобразовать последовательность <paramref name="source"/> с помощью <paramref name="selector"/>
-        /// и разделить элементы <paramref name="separator"/>.
+        /// РџСЂРµРѕР±СЂР°Р·РѕРІР°С‚СЊ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ <paramref name="source"/> СЃ РїРѕРјРѕС‰СЊСЋ <paramref name="selector"/>
+        /// Рё СЂР°Р·РґРµР»РёС‚СЊ СЌР»РµРјРµРЅС‚С‹ <paramref name="separator"/>.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TResult">Тип элементов результирующей последовательности.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
-        /// <param name="separator">Функция, возвращающая разделитель между элементами. Параметры: элемент, предшествующий разделителю, и элемент, следующий за разделителем.</param>
-        /// <returns>Объединённая последовательность.</returns>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РёСЃС…РѕРґРЅРѕР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <typeparam name="TResult">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <param name="source">РСЃС…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="selector">Р¤СѓРЅРєС†РёСЏ РґР»СЏ РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏ РёСЃС…РѕРґРЅС‹С… СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</param>
+        /// <param name="separator">Р¤СѓРЅРєС†РёСЏ, РІРѕР·РІСЂР°С‰Р°СЋС‰Р°СЏ СЂР°Р·РґРµР»РёС‚РµР»СЊ РјРµР¶РґСѓ СЌР»РµРјРµРЅС‚Р°РјРё. РџР°СЂР°РјРµС‚СЂС‹: СЌР»РµРјРµРЅС‚, РїСЂРµРґС€РµСЃС‚РІСѓСЋС‰РёР№ СЂР°Р·РґРµР»РёС‚РµР»СЋ, Рё СЌР»РµРјРµРЅС‚, СЃР»РµРґСѓСЋС‰РёР№ Р·Р° СЂР°Р·РґРµР»РёС‚РµР»РµРј.</param>
+        /// <returns>РћР±СЉРµРґРёРЅС‘РЅРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</returns>
         public static IEnumerable<TResult> SelectWithSeparator<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, TResult> selector,
@@ -528,12 +528,12 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сортирует элементы последовательности, в зависимости от порядка сортировки.
+        /// РЎРѕСЂС‚РёСЂСѓРµС‚ СЌР»РµРјРµРЅС‚С‹ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё, РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РїРѕСЂСЏРґРєР° СЃРѕСЂС‚РёСЂРѕРІРєРё.
         /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <param name="list">Исходная последовательность.</param>
-        /// <param name="func">Функция определяющая элементы сортировки.</param>
-        /// <param name="ascending">Порядок сортировки.</param>
+        /// <typeparam name="TSource">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РёСЃС…РѕРґРЅРѕР№ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</typeparam>
+        /// <param name="list">РСЃС…РѕРґРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ.</param>
+        /// <param name="func">Р¤СѓРЅРєС†РёСЏ РѕРїСЂРµРґРµР»СЏСЋС‰Р°СЏ СЌР»РµРјРµРЅС‚С‹ СЃРѕСЂС‚РёСЂРѕРІРєРё.</param>
+        /// <param name="ascending">РџРѕСЂСЏРґРѕРє СЃРѕСЂС‚РёСЂРѕРІРєРё.</param>
         /// <returns></returns>
         public static IEnumerable<TSource> SortByOrder<TSource>([NotNull] this IEnumerable<TSource> list, [NotNull] Func<TSource, string> func, bool ascending)
         {
@@ -541,15 +541,15 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сортирует коллекцию объектов по значению некоторого булевого свойства (или выражения, полученного на основе объекта) 
-        /// по возрастанию - сначала <c>false</c>, затем <c>true</c>.
+        /// РЎРѕСЂС‚РёСЂСѓРµС‚ РєРѕР»Р»РµРєС†РёСЋ РѕР±СЉРµРєС‚РѕРІ РїРѕ Р·РЅР°С‡РµРЅРёСЋ РЅРµРєРѕС‚РѕСЂРѕРіРѕ Р±СѓР»РµРІРѕРіРѕ СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ, РїРѕР»СѓС‡РµРЅРЅРѕРіРѕ РЅР° РѕСЃРЅРѕРІРµ РѕР±СЉРµРєС‚Р°) 
+        /// РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ - СЃРЅР°С‡Р°Р»Р° <c>false</c>, Р·Р°С‚РµРј <c>true</c>.
         /// </summary>
-        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
-        /// <param name="source">Список сортируемых объектов.</param>
-        /// <param name="boolPropertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
+        /// <typeparam name="T">РўРёРї СЃСЂР°РІРЅРёРІР°РµРјС‹С… РѕР±СЉРµРєС‚РѕРІ.</typeparam>
+        /// <param name="source">РЎРїРёСЃРѕРє СЃРѕСЂС‚РёСЂСѓРµРјС‹С… РѕР±СЉРµРєС‚РѕРІ.</param>
+        /// <param name="boolPropertySelector">Р”РµР»РµРіР°С‚ РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ Р·РЅР°С‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ) РѕР±СЉРµРєС‚Р°, РїРѕ РєРѕС‚РѕСЂРѕРјСѓ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ СЃСЂР°РІРЅРµРЅРёРµ.</param>
         /// <remarks>
-        /// Работа метода напоминает <see cref="Enumerable.OrderBy{TSource,TKey}(System.Collections.Generic.IEnumerable{TSource},System.Func{TSource,TKey})"/> за исключением того, что сортируется только по булевому выражению, за время O(n).
-        /// Наиболее оптимально передавать такой <paramref name="boolPropertySelector"/>, который чаще будет равен <c>false</c> на входном списке объектов.
+        /// Р Р°Р±РѕС‚Р° РјРµС‚РѕРґР° РЅР°РїРѕРјРёРЅР°РµС‚ <see cref="Enumerable.OrderBy{TSource,TKey}(System.Collections.Generic.IEnumerable{TSource},System.Func{TSource,TKey})"/> Р·Р° РёСЃРєР»СЋС‡РµРЅРёРµРј С‚РѕРіРѕ, С‡С‚Рѕ СЃРѕСЂС‚РёСЂСѓРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РїРѕ Р±СѓР»РµРІРѕРјСѓ РІС‹СЂР°Р¶РµРЅРёСЋ, Р·Р° РІСЂРµРјСЏ O(n).
+        /// РќР°РёР±РѕР»РµРµ РѕРїС‚РёРјР°Р»СЊРЅРѕ РїРµСЂРµРґР°РІР°С‚СЊ С‚Р°РєРѕР№ <paramref name="boolPropertySelector"/>, РєРѕС‚РѕСЂС‹Р№ С‡Р°С‰Рµ Р±СѓРґРµС‚ СЂР°РІРµРЅ <c>false</c> РЅР° РІС…РѕРґРЅРѕРј СЃРїРёСЃРєРµ РѕР±СЉРµРєС‚РѕРІ.
         /// </remarks>
         [NotNull]
         public static IEnumerable<T> BinaryOrderBy<T>([NotNull] this IEnumerable<T> source, [NotNull] Func<T, bool> boolPropertySelector)
@@ -582,12 +582,12 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Делит элементы исходного список по двум отдельным спискам по предикату.
+        /// Р”РµР»РёС‚ СЌР»РµРјРµРЅС‚С‹ РёСЃС…РѕРґРЅРѕРіРѕ СЃРїРёСЃРѕРє РїРѕ РґРІСѓРј РѕС‚РґРµР»СЊРЅС‹Рј СЃРїРёСЃРєР°Рј РїРѕ РїСЂРµРґРёРєР°С‚Сѓ.
         /// </summary>        
-        /// <param name="source">Исходный список.</param>
-        /// <param name="filter">Предикат, определяющий, в какой список попадёт элемент.</param>
-        /// <param name="matchingItems">Элементы, удовлетворяющие предикату.</param>
-        /// <param name="nonMatchingItems">Элементы, не удовлетворяющие предикату.</param>
+        /// <param name="source">РСЃС…РѕРґРЅС‹Р№ СЃРїРёСЃРѕРє.</param>
+        /// <param name="filter">РџСЂРµРґРёРєР°С‚, РѕРїСЂРµРґРµР»СЏСЋС‰РёР№, РІ РєР°РєРѕР№ СЃРїРёСЃРѕРє РїРѕРїР°РґС‘С‚ СЌР»РµРјРµРЅС‚.</param>
+        /// <param name="matchingItems">Р­Р»РµРјРµРЅС‚С‹, СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёРµ РїСЂРµРґРёРєР°С‚Сѓ.</param>
+        /// <param name="nonMatchingItems">Р­Р»РµРјРµРЅС‚С‹, РЅРµ СѓРґРѕРІР»РµС‚РІРѕСЂСЏСЋС‰РёРµ РїСЂРµРґРёРєР°С‚Сѓ.</param>
         public static void Split<T>([NotNull] this IEnumerable<T> source, Func<T, bool> filter, out List<T> matchingItems, out List<T> nonMatchingItems)
         {
             matchingItems = new List<T>();
@@ -600,13 +600,13 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Делит элементы исходного список по двум отдельным спискам по типу.
+        /// Р”РµР»РёС‚ СЌР»РµРјРµРЅС‚С‹ РёСЃС…РѕРґРЅРѕРіРѕ СЃРїРёСЃРѕРє РїРѕ РґРІСѓРј РѕС‚РґРµР»СЊРЅС‹Рј СЃРїРёСЃРєР°Рј РїРѕ С‚РёРїСѓ.
         /// </summary>        
-        /// <typeparam name="T">Тип элементов исходного списка.</typeparam>
-        /// <typeparam name="U">Тип элементов, которые нужно выделить их исходного списка.</typeparam>
-        /// <param name="source">Исходный список.</param>        
-        /// <param name="matchingItems">Элементы, являющиеся заданным типом <typeparamref name="U"/>.</param>
-        /// <param name="nonMatchingItems">Элементы, не являющиеся заданным типом <typeparamref name="U"/>.</param>
+        /// <typeparam name="T">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РёСЃС…РѕРґРЅРѕРіРѕ СЃРїРёСЃРєР°.</typeparam>
+        /// <typeparam name="U">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ РЅСѓР¶РЅРѕ РІС‹РґРµР»РёС‚СЊ РёС… РёСЃС…РѕРґРЅРѕРіРѕ СЃРїРёСЃРєР°.</typeparam>
+        /// <param name="source">РСЃС…РѕРґРЅС‹Р№ СЃРїРёСЃРѕРє.</param>        
+        /// <param name="matchingItems">Р­Р»РµРјРµРЅС‚С‹, СЏРІР»СЏСЋС‰РёРµСЃСЏ Р·Р°РґР°РЅРЅС‹Рј С‚РёРїРѕРј <typeparamref name="U"/>.</param>
+        /// <param name="nonMatchingItems">Р­Р»РµРјРµРЅС‚С‹, РЅРµ СЏРІР»СЏСЋС‰РёРµСЃСЏ Р·Р°РґР°РЅРЅС‹Рј С‚РёРїРѕРј <typeparamref name="U"/>.</param>
         public static void Split<T, U>([NotNull] this IEnumerable<T> source, out List<U> matchingItems, out List<T> nonMatchingItems)
             where U : T
         {
@@ -620,13 +620,13 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получает все положения элемента <paramref name="element"/> в последовательности <paramref name="sequence"/>.
-        /// Равенство проверяется методом TSource.Equals.
+        /// РџРѕР»СѓС‡Р°РµС‚ РІСЃРµ РїРѕР»РѕР¶РµРЅРёСЏ СЌР»РµРјРµРЅС‚Р° <paramref name="element"/> РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.
+        /// Р Р°РІРµРЅСЃС‚РІРѕ РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ РјРµС‚РѕРґРѕРј TSource.Equals.
         /// </summary>
-        /// <typeparam name="T">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
-        /// <param name="sequence">Последовательность, по которой производится поиск.</param>
-        /// <param name="element">Искомый элемент.</param>
-        /// <returns>Все положения элемента в последовательности.</returns>
+        /// <typeparam name="T">РўРёРї СЌР»РµРјРµРЅС‚РѕРІ РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё <paramref name="sequence"/>.</typeparam>
+        /// <param name="sequence">РџРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ, РїРѕ РєРѕС‚РѕСЂРѕР№ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ РїРѕРёСЃРє.</param>
+        /// <param name="element">РСЃРєРѕРјС‹Р№ СЌР»РµРјРµРЅС‚.</param>
+        /// <returns>Р’СЃРµ РїРѕР»РѕР¶РµРЅРёСЏ СЌР»РµРјРµРЅС‚Р° РІ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚Рё.</returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
