@@ -540,6 +540,39 @@ namespace Resto.Framework.Common
             return ascending ? list.OrderBy(func) : list.OrderByDescending(func);
         }
 
+        /// <summary>
+        /// Сортирует коллекцию объектов по значению некоторого булевого свойства (или выражения, полученного на основе объекта) 
+        /// по возрастанию - сначала <c>false</c>, затем <c>true</c>.
+        /// </summary>
+        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
+        /// <param name="source">Список сортируемых объектов.</param>
+        /// <param name="boolPropertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
+        /// <remarks>
+        /// Работа метода напоминает <see cref="Enumerable.OrderBy{TSource,TKey}(System.Collections.Generic.IEnumerable{TSource},System.Func{TSource,TKey})"/> за исключением того, что сортируется только по булевому выражению, за время O(n).
+        /// Наиболее оптимально передавать такой <paramref name="boolPropertySelector"/>, который чаще будет равен <c>false</c> на входном списке объектов.
+        /// </remarks>
+        [NotNull]
+        public static IEnumerable<T> BinaryOrderBy<T>([NotNull] this IEnumerable<T> source, [NotNull] Func<T, bool> boolPropertySelector)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (boolPropertySelector == null)
+                throw new ArgumentNullException("boolPropertySelector");
+
+            var itemsWithTrue = new List<T>();
+            foreach (var item in source)
+            {
+                if (!boolPropertySelector(item))
+                    yield return item;
+                else
+                    itemsWithTrue.Add(item);
+            }
+            foreach (var item in itemsWithTrue)
+            {
+                yield return item;
+            }
+        }
+
         public static TimeSpan Sum([NotNull] this IEnumerable<TimeSpan> seq)
         {
             if (seq == null)

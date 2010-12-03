@@ -836,7 +836,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Src\Common\CollectionExtensions.cs" />
     <Compile Include="Src\Common\CommandLineParameters.cs" />
     <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs">
       <AutoGen>True</AutoGen>
