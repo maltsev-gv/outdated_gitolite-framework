@@ -57,6 +57,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.CoreEx.dll</HintPath>
     </Reference>
+    <Reference Include="System.Interactive, Version=1.0.2787.102, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Interactive.dll</HintPath>
+    </Reference>
     <Reference Include="System.Observable, Version=1.0.0.102, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Observable.dll</HintPath>
@@ -81,6 +85,7 @@
     <Compile Include="Common\BarCode\BarCodeTest.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />
+    <Compile Include="Common\CollectionExtensionsTest.cs" />
     <Compile Include="Common\DecimalUtilsTest.cs" />
     <Compile Include="Common\DependencyPropertyWrappers\DependencyPropertyWrapperTest.cs" />
     <Compile Include="Common\DependencyTracking\AttachedProps.cs" />
