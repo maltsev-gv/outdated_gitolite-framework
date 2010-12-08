@@ -64,6 +64,7 @@ namespace Resto.Framework.UI.Common
 
         private readonly string name;
         private readonly ToStringHandler handler;
+        private readonly int? width = null;
         private readonly HorzAlignment alignment = HorzAlignment.Default;
         private CompletionSortOrder sortOrder = CompletionSortOrder.NONE;
         private CompletionValueType valueType = CompletionValueType.NONE;
@@ -81,11 +82,17 @@ namespace Resto.Framework.UI.Common
             this.handler = handler;
         }
 
+        public CompletionColumn(string name, int? width, ToStringHandler handler)
+            : this(name, handler)
+        {
+            this.width = width;
+        }
+
         public CompletionColumn(
             string name,
             ToStringHandler handler,
             CompletionSortOrder sortOrder,
-            CompletionValueType valueType) : this(name, handler)
+            CompletionValueType valueType) : this(name, null, handler)
         {
             this.sortOrder = sortOrder;
             this.valueType = valueType;
@@ -136,6 +143,10 @@ namespace Resto.Framework.UI.Common
             set { valueType = value; }
         }
 
+        public int? Width
+        {
+            get { return width; }
+        }
         #endregion
     }
 
