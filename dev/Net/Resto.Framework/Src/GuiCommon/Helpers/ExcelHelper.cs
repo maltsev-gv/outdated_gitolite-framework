@@ -85,6 +85,13 @@ namespace Resto.Framework.UI.Common
             base.CloseOfficeObj(ref obj);
         }
 
+        public bool IsExcel2010OrAbove(object appObj)
+        {
+            var version = GetVersion(appObj);
+            var majorNumber = int.Parse(version.Split('.')[0]);
+            return majorNumber >= 14;
+        }
+
         /// <summary>
         /// Отключение различных предупреждений
         /// </summary>
@@ -135,6 +142,13 @@ namespace Resto.Framework.UI.Common
             object workbooksObj = null;
             try
             {
+                // Новая фича Excel 2010 (Office File Validation), не открывает файлы, сгенерированные DevExpress.
+                // Отключаем проверку нашего файла
+                if (IsExcel2010OrAbove(appObj))
+                {
+                    ReflectionHelper.SetProperty(appObj, "FileValidation", 1);
+                }
+
                 // получаем коллекцию Workbooks
                 workbooksObj = GetWorkbooks(appObj);
                 // Пробуем открыть книгу

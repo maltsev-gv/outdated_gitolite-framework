@@ -286,6 +286,16 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Получить версию приложения
+        /// </summary>
+        /// <param name="obj">объект MS Office</param>
+        /// <returns>значение</returns>
+        public static string GetVersion(object obj)
+        {
+            return (string)ReflectionHelper.GetProperty(obj, "Version");
+        }
+
+        /// <summary>
         /// Проверка расширения файла. Используется для проверки корректности параметров методов
         /// </summary>
         /// <param name="fileName">имя фалйа</param>
