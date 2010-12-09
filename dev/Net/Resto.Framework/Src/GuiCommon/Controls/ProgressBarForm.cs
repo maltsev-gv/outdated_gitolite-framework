@@ -1,80 +1,62 @@
 using System;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace Resto.Framework.UI.Common
 {
-    //public delegate void VoidDelegate();
-
-    public partial class ProgressBarForm : DevExpress.XtraEditors.XtraForm
+    public interface IProgressForm
     {
-        private delegate void SetPositionDelegate(int position);
-        private delegate void SetEnabledDelegate(bool enabled);
+        void SetProgress(int position);
+        void CloseProgress();
+    }
 
-        private readonly SetPositionDelegate setProgressPosition;
-        private readonly SetEnabledDelegate setEnabled;
+    public partial class ProgressBarForm : DevExpress.XtraEditors.XtraForm, IProgressForm
+    {
+        private bool closingStarted;
+        private readonly SynchronizationContext uiContext;
 
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         public ProgressBarForm()
         {
             InitializeComponent();
-
-            setProgressPosition = (SetPositionDelegate)Delegate.CreateDelegate(
-                typeof(SetPositionDelegate), progress, "set_Position");
-
-            setEnabled = (SetEnabledDelegate)Delegate.CreateDelegate(
-                typeof(SetEnabledDelegate), buttonCancel, "set_Enabled");
-
             DialogResult = DialogResult.OK;
-
+            uiContext = SynchronizationContext.Current;
         }
 
-        /*public static void Show()
+        private void RunInUiThread(Action action)
         {
-            ProgressBarForm frm = new ProgressBarForm();
-            frm.ShowDialog();
-        }*/
-
-        /*private VoidDelegate onCancel;
-        public VoidDelegate OnCancel
-        {
-            get { return onCancel; }
-            set { onCancel = value; }
-        }*/
-
-        public void SetProgress(object sender, int position)
-        {
-            progress.Invoke(setProgressPosition, position);
-            // в начале операции, как правило, выполн€ютс€ т€желые операции, которые лучше не прерывать
-            // сделаем доступной кнопку ќтмена, только по достижении 1%
-            if ((position > 0) && (!buttonCancel.Enabled))
-            {
-                buttonCancel.Invoke(setEnabled, true);
-                Invoke(new MethodInvoker(Activate));
-            }
+            if (closingStarted || IsDisposed) return;
+            uiContext.Post(
+                delegate
+                    {
+                        if (closingStarted || IsDisposed) return;
+                        action();
+                    },
+                null);
         }
 
-        private void ProgressBarForm_FormClosing(object sender, FormClosingEventArgs e)
+        public void SetProgress(int position)
         {
-            //e.Cancel = (e.CloseReason == CloseReason.UserClosing);
-            DialogResult = DialogResult.Cancel;
+            RunInUiThread(() =>
+                              {
+                                  progress.Position = position;
+                                  // в начале операции, как правило, выполн€ютс€ т€желые операции, которые лучше не прерывать
+                                  // сделаем доступной кнопку ќтмена, только по достижении 1%
+                                  if ((position > 0) && (!buttonCancel.Enabled))
+                                  {
+                                      buttonCancel.Enabled = true;
+                                      Activate();
+                                  }
+                              });
         }
 
-        public void CloseNormal()
+        public void CloseProgress()
         {
-            Close();
-            DialogResult = DialogResult.OK;
+            RunInUiThread(Close);
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
         {
-            /*if (OnCancel != null)
-            {
-                OnCancel();
-            }*/
-            //DialogResult = DialogResult.Cancel;
-            Close();
+            closingStarted = true;
         }
 
     }

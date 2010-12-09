@@ -6,7 +6,6 @@ using System.Globalization;
 using System.Text;
 using System.Threading;
 using DevExpress.XtraGrid.Views.Grid;
-using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
@@ -29,15 +28,15 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <summary>
         /// Установить статус прогресса
         /// </summary>
-        /// <param name="onProgress">Делегат обработки прогресса</param>
+        /// <param name="progress">Прогресс</param>
         /// <param name="rowsInSheet">Количество строк на листе</param>
         /// <param name="masksCount">Количество масок</param>
         /// <param name="curMaskIndex">Индекс текущей маски</param>
         /// <param name="rowNum">Индекс текущей строки</param>
-        private static void SetProgress(OnProgressDelegate onProgress, int rowsInSheet, int masksCount, 
+        private static void SetProgress(IProgressForm progress, int rowsInSheet, int masksCount, 
             int curMaskIndex, int rowNum)
         {
-            if (onProgress == null)
+            if (progress == null)
                 return;
 
             if (rowNum%1000 == 0)
@@ -45,7 +44,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 int percentForColumn = 100 / masksCount;
                 double percentForRow = (double)100 / rowsInSheet / masksCount;
 
-                onProgress(null, percentForColumn * curMaskIndex
+                progress.SetProgress(percentForColumn * curMaskIndex
                     + (int) Math.Round(rowNum * percentForRow));
             }                                
         }
@@ -58,10 +57,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="rowsInSheet">Количество строк на листе</param>
         /// <param name="masksCount">Количество масок</param>
         /// <param name="curMaskIndex">Индекс текущей маски</param>
-        /// <param name="onProgress">Делегат обработки прогресса</param>
+        /// <param name="progress">Прогресс</param>
         private static void ApplayColumnMaskForMergedColumn(object sheet,
             KeyValuePair<int, string> maskDescriptor, int rowsInSheet,
-            int masksCount, int curMaskIndex, OnProgressDelegate onProgress)
+            int masksCount, int curMaskIndex, IProgressForm progress)
         {
             for (int rowNum = 1; rowNum <= rowsInSheet; rowNum++)
             {
@@ -73,7 +72,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     if (!mergeCells)
                         ReflectionHelper.SetProperty(cell, "NumberFormat", maskDescriptor.Value);
 
-                    SetProgress(onProgress, rowsInSheet, masksCount, curMaskIndex, rowNum);
+                    SetProgress(progress, rowsInSheet, masksCount, curMaskIndex, rowNum);
 
                 }
                 finally
@@ -89,32 +88,32 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="sheet">Лист</param>
         /// <param name="masks">Список масок</param>
         /// <param name="mergedCellsPresent">Присутствуют ли на листе объединенные ячейки</param>
-        /// <param name="onProgress">Делегат обработки прогресса</param>
+        /// <param name="progress">Прогресс</param>
         private static void ApplayColumnsMasks(object sheet, ICollection<KeyValuePair<int, string>> masks,
-            bool mergedCellsPresent, OnProgressDelegate onProgress)
+            bool mergedCellsPresent, IProgressForm progress)
         {
             if ((masks == null) || (masks.Count == 0))
                 return;
 
             int rowsInSheet = ExcelHelper.GetSheetRowsCount(sheet);
 
-            if ((mergedCellsPresent) && (onProgress != null))
-                onProgress(null, 0);
+            if ((mergedCellsPresent) && (progress != null))
+                progress.SetProgress(0);
 
             int curMaskIndex = 0;
             foreach (KeyValuePair<int, string> maskDescr in masks)
             {
                 if (mergedCellsPresent)
                     ApplayColumnMaskForMergedColumn(sheet, maskDescr, rowsInSheet,
-                                                    masks.Count, curMaskIndex, onProgress);
+                                                    masks.Count, curMaskIndex, progress);
                 else
                     ApplayColumnMaskForFlatColumn(sheet, maskDescr);
 
                 curMaskIndex++;
             }
 
-            if ((mergedCellsPresent) && (onProgress != null))
-                onProgress(null, 100);
+            if ((mergedCellsPresent) && (progress != null))
+                progress.SetProgress(100);
         }
 
         #region Открытие XLS-файлов без Excel
@@ -181,7 +180,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             #region Маски
             if ((exportParams.Modes & ExportModes.RestoreMasks) == ExportModes.RestoreMasks)
             {
-                ApplayColumnsMasks(sheet, masks, mergedCellsPresent, exportParams.OnProgress);
+                ApplayColumnsMasks(sheet, masks, mergedCellsPresent, exportParams.Progress);
             }
             #endregion
 
@@ -283,6 +282,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         internal static void ProcessFiles(List<string> files, GridView view,
             ExportParams exportParams)
         {
+            exportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
             if (((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel) &&
                 (!ExcelHelper.ExcelInstalled()))
             {
@@ -309,6 +309,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 for (int fileIndex = 0; fileIndex < files.Count; fileIndex++ )
                     //foreach (string fileName in files)
                 {
+                    exportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
                     string fileName = files[fileIndex];
                     ProcessFile(fileName, fileIndex, hlp, appObj, masks, mergedCellsPresent, columnsCount, exportParams);
                 }
@@ -335,9 +336,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     hlp.CloseOfficeObj(ref appObj);
                 }
             }
-            catch (ThreadAbortException)
+            catch (OperationCanceledException)
             {
                 hlp.CloseOfficeObj(ref appObj);
+                throw;
             }
             finally
             {

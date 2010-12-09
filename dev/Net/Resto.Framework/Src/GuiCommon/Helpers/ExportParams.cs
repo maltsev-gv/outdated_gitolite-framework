@@ -13,67 +13,34 @@ namespace Resto.Framework.UI.Common.ExcelExport
     /// <summary>
     /// Класс-описатель параметров экспорта в Excel.
     /// </summary>
-    internal sealed class ExportParams : DisposableObject
+    internal sealed class ExportParams
     {
-        protected override void InternalDispose()
+        public ExportParams()
         {
-            if (LayoutSettings != null)
-                LayoutSettings.Dispose();
-            if (readyForExportEvent != null)
-                readyForExportEvent.Close();
-            if (finishedExportEvent != null)
-                finishedExportEvent.Close();
+            Modes = ExportModes.Default;
         }
-
-        private readonly AutoResetEvent readyForExportEvent = new AutoResetEvent(false);
-        /// <summary>
-        /// Событие для оповещения вызывающей нити о готовности к экспорту.
-        /// Взводится, когда будет создан хэндл вспомогательной формы 
-        /// (для обеспечения работоспосбности Invoke)
-        /// </summary>
-        public AutoResetEvent ReadyForExportEvent
-        {
-            get { return readyForExportEvent; }
-        }
-
-        private readonly AutoResetEvent finishedExportEvent = new AutoResetEvent(false);
-        /// <summary>
-        /// Событие для оповещения о том, что экспорт закончился.
-        /// </summary>
-        public AutoResetEvent FinishedExportEvent
-        {
-            get { return finishedExportEvent; }
-        }
+      
+        public CancellationTokenSource CancellationTokenSource { get; set; }
 
         /// <summary>
         /// Поток, содержащий настройки грида из которого нужно произвести экспорт
         /// </summary>
-        public Stream LayoutSettings { get; private set;}
+        public Stream LayoutSettings { get; set;}
 
         /// <summary>
         /// Источник данных грида
         /// </summary>
-        public ICollection<IList> GridData { get; private set; }
+        public ICollection<IList> GridData { get; set; }
 
         /// <summary>
         /// Индекс выделенной строки в исходном гриде
         /// </summary>
-        public int SelectedRowInd { get; private set;}
-
-        /// <summary>
-        /// Делегат для оповещения об окончании операции
-        /// </summary>
-        public LongOperationCompleteDelegate CompleteDelegate { get; private set;}
+        public int SelectedRowInd { get; set;}
 
         /// <summary>
         /// Изменять ли имя файла при экспорте
         /// </summary>
         public static bool ChangeFileName { get; set; }
-
-        /// <summary>
-        /// Сбрасывать ли ожидание окончания экспорта
-        /// </summary>
-        public bool IsWaitFinishedExport { get; set; }
 
         /// <summary>
         /// Тип грида
@@ -120,114 +87,46 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Делегат для обработки прогресса
+        /// Прогресс-бар
         /// </summary>
-        public OnProgressDelegate OnProgress { get; private set; }
+        public IProgressForm Progress { get; set; }
 
         /// <summary>
         /// Показывать ли Excel после экспорта
         /// </summary>
-        public bool ShowExcel { get; private set; }
+        public bool ShowExcel { get; set; }
 
-        private ExportModes modes = ExportModes.Default;
         /// <summary>
         /// Режим экспорта (набор флагов из ExportModes)
         /// </summary>
-        public ExportModes Modes
-        {
-            get { return modes; }
-            set { modes = value; }
-        }
+        public ExportModes Modes { get; set; }
 
-        public CustomColumnSortEventHandler CustomSortDelegate { get; private set;}
+        public CustomColumnSortEventHandler CustomSortDelegate { get; set;}
 
-        public CustomColumnDataEventHandler UnboundDataDelegate { get; private set;}
+        public CustomColumnDataEventHandler UnboundDataDelegate { get; set;}
 
-        public RowCellStyleEventHandler CellStyleDelegate { get; private set;}
+        public RowCellStyleEventHandler CellStyleDelegate { get; set;}
 
-        public CustomSummaryEventHandler CustomSummaryDelegate { get; private set; }
+        public CustomSummaryEventHandler CustomSummaryDelegate { get; set; }
 
-        public RowCellCustomDrawEventHandler CellCustomDrawDelegate { get; private set; }
+        public RowCellCustomDrawEventHandler CellCustomDrawDelegate { get; set; }
 
-        public CustomColumnDisplayTextEventHandler CustomColumnDisplayTextDelegate { get; private set; }
+        public CustomColumnDisplayTextEventHandler CustomColumnDisplayTextDelegate { get; set; }
 
-        public Dictionary<string, object> ColumnsTags { get; private set; }
+        public Dictionary<string, object> ColumnsTags { get; set; }
 
-        public IList<string> ReportsCaptions { get; private set;}
+        public IList<string> ReportsCaptions { get; set;}
 
-        public IList<IList<string>> ReportsCaptionDetails { get; private set; }
+        public IList<IList<string>> ReportsCaptionDetails { get; set; }
 
         /// <summary>
         /// Коллекция дополнительных обработчиков книг Excel.
         /// Если коллекция непустая, входящие в нее обработчики будут применены к полученному
         /// файлу книги Excel.
         /// </summary>
-        public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; private set; }
+        public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; set; }
 
         public IList<string> ExportedFilesName { get; set; }
 
-        /// <summary>
-        /// Конструктор класса
-        /// </summary>
-        /// <param name="layoutSettings">Поток с настройками исходного GridView</param>
-        /// <param name="isBandedGridView"></param>
-        /// <param name="gridData">Данные исходного GridView</param>
-        /// <param name="reportsCaptions">Заголовки страниц отчета</param>
-        /// <param name="reportsCaptionDetails">Шапки страниц отчета</param>
-        /// <param name="completeDelegate">Делегат обработки окончания экспорта</param>
-        /// <param name="onProgress">Делегат обрботки прогресса</param>
-        /// <param name="exportFileName">Имя файла экспорта</param>
-        /// <param name="modes">Режимы экспорта (набор флагов из ExportModes)</param>
-        /// <param name="selectedRowInd">Индекс выделенной строки</param>
-        /// <param name="showExcel">Показывать ли Excel после окончания экспорта</param>
-        /// <param name="customSortDelegate">Обработчик пользовательской соратировки гриде (для сложных случаев)</param>
-        /// <param name="unboundDataDelegate">Обработчик пользовательского получения данных грида (для сложных случаев)</param>
-        /// <param name="cellStyleDelegate">Обработчик пользовательского определения стиля ячейки (для сложных случаев)</param>
-        /// <param name="customSummaryDelegate">Обработчик пользовательского вычисления строк-сумм</param>
-        /// <param name="cellCustomDrawDelegate">Обработчик пользовательской отрисовки ячеек</param>
-        /// <param name="customColumnDisplayTextDelegate">Обработчик пользовательского переопределения текста ячеек</param>
-        /// <param name="columnsTags">Пользовательские тэги колонок (для сложных случаев)</param>
-        /// <param name="additionalProcessors">Дополнительные обработчики.</param>
-        public ExportParams(
-            Stream layoutSettings, 
-            bool isBandedGridView,
-            ICollection<IList> gridData,
-            IList<string> reportsCaptions,
-            IList<IList<string>> reportsCaptionDetails,
-            LongOperationCompleteDelegate completeDelegate, 
-            OnProgressDelegate onProgress,
-            string exportFileName, 
-            ExportModes modes, 
-            int selectedRowInd, 
-            bool showExcel,
-            CustomColumnSortEventHandler customSortDelegate, 
-            CustomColumnDataEventHandler unboundDataDelegate,
-            RowCellStyleEventHandler cellStyleDelegate,
-            CustomSummaryEventHandler customSummaryDelegate,
-            RowCellCustomDrawEventHandler cellCustomDrawDelegate,
-            CustomColumnDisplayTextEventHandler customColumnDisplayTextDelegate,
-            Dictionary<string, object> columnsTags,
-            IEnumerable<IWorkbookPostProcessor> additionalProcessors)
-        {
-            LayoutSettings = layoutSettings;
-            IsBandedGridView = isBandedGridView;
-            ReportsCaptions = reportsCaptions;
-            ReportsCaptionDetails = reportsCaptionDetails;
-            GridData = gridData;
-            CompleteDelegate = completeDelegate;
-            ExportFileName = exportFileName;
-            Modes = modes;
-            OnProgress = onProgress;
-            SelectedRowInd = selectedRowInd;
-            ShowExcel = showExcel;
-            CustomSortDelegate = customSortDelegate;
-            UnboundDataDelegate = unboundDataDelegate;
-            ColumnsTags = columnsTags;
-            CellStyleDelegate = cellStyleDelegate;
-            CustomSummaryDelegate = customSummaryDelegate;
-            CellCustomDrawDelegate = cellCustomDrawDelegate;
-            CustomColumnDisplayTextDelegate = customColumnDisplayTextDelegate;
-            AdditionalProcessors = additionalProcessors;
-        }
     }
 }

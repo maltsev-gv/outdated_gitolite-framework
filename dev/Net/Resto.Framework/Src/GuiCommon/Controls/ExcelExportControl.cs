@@ -519,30 +519,34 @@ namespace Resto.Framework.UI.Common
             if (BeforeExport != null)
                 BeforeExport();
 
-            // *** пока старые свойства присутсвуют - их нужно учитывать
-            // Убрать после удаления obsolete свойств!
-            CheckObsoleteDataSources();
-
-            // пытаемся преобразовать компонент с данными для экспорта к типу GridView
-            // (для этого типа доступные наиболее продвинутые опции экспорта)
-            GridView view = CastDataSourceToGridView();
-
-            // если нужно проэкпортировать GridView и не запрошено использование старого режима
-            // (не нажато Ctrl + Shift + Pressed)..
-            if ((view != null) && (!CtrlShiftPressed()) && !UseDefaultExport)
+            try
             {
-                PerformGridExport(view, path, additionalDataSources, showProgressForm);
+                // *** пока старые свойства присутсвуют - их нужно учитывать
+                // Убрать после удаления obsolete свойств!
+                CheckObsoleteDataSources();
+
+                // пытаемся преобразовать компонент с данными для экспорта к типу GridView
+                // (для этого типа доступные наиболее продвинутые опции экспорта)
+                GridView view = CastDataSourceToGridView();
+
+                // если нужно проэкпортировать GridView и не запрошено использование старого режима
+                // (не нажато Ctrl + Shift + Pressed)..
+                if ((view != null) && (!CtrlShiftPressed()) && !UseDefaultExport)
+                {
+                    PerformGridExport(view, path, additionalDataSources, showProgressForm);
+                }
+                // если нужно проэкспортировать не GridView или запрошено использование старого режима
+                else
+                {
+                    PerformDefaultExport(path);
+                }                
             }
-            // если нужно проэкспортировать не GridView или запрошено использование старого режима
-            else
+            finally
             {
-                PerformDefaultExport(path);
+                // вызываем пользовательский обработчик завершения экспорта
+                if (AfterExport != null)
+                    AfterExport();
             }
-
-            // вызываем пользовательский обработчик завершения экспорта
-            if (AfterExport != null)
-                AfterExport();
-
         }
 
         public SimpleButton ExportButton
