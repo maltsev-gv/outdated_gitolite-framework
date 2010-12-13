@@ -83,17 +83,18 @@ namespace Resto.Framework.Common
 
         public static IObservable<IEvent<DpChangedEventArgs>> Observe(DependencyProperty dp, Type type)
         {
-            if (!Handlers.ContainsKey(dp))
+            EventHandlerSet ehs;
+            if (!Handlers.TryGetValue(dp, out ehs))
                 throw new ArgumentException(string.Format("DependencyProperty {0} have no owner type with HandleChangesPropertyMetadata metadata type", dp.Name), "dp");
-            return Observable.CreateWithDisposable<IEvent<DpChangedEventArgs>>(
-                    observer => Handlers[dp].Subscribe(type, (o, e) => observer.OnNext(Event.Create(o, new DpChangedEventArgs(e)))));
+            return ehs.Observe(type);
         }
 
         public static IDisposable Subscribe(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
         {
-            if (!Handlers.ContainsKey(dp))
+            EventHandlerSet ehs;
+            if (!Handlers.TryGetValue(dp, out ehs))
                 throw new ArgumentException(string.Format("DependencyProperty {0} have no owner type with HandleChangesPropertyMetadata metadata type", dp.Name), "dp");
-            return Handlers[dp].Subscribe(type, handler);
+            return ehs.Subscribe(type, handler);
         }
 
         public static IDisposable Subscribe(DependencyProperty dp, DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
@@ -108,6 +109,12 @@ namespace Resto.Framework.Common
             public EventHandlerSet()
             {
                 handlersCache = new Cache<Type, Data>(HandlersCacheEvaluator);
+            }
+
+            public IObservable<IEvent<DpChangedEventArgs>> Observe(Type type)
+            {
+                return Observable.CreateWithDisposable<IEvent<DpChangedEventArgs>>(
+                    observer => Subscribe(type, (o, e) => observer.OnNext(Event.Create(o, new DpChangedEventArgs(e)))));
             }
 
             public IDisposable Subscribe(Type type, DependencyPropertyChangedEventHandler handler)
