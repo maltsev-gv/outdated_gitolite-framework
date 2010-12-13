@@ -10,8 +10,7 @@ namespace Resto.Framework.Common
     public class HandleChangesPropertyMetadata : FrameworkPropertyMetadata
     {
         private static readonly Dictionary<DependencyProperty, EventHandlerSet> Handlers = new Dictionary<DependencyProperty, EventHandlerSet>();
-        private DependencyObjectType ownerType;
-        private HandleChangesPropertyMetadata rootMetadata;
+        private EventHandlerSet handlers;
         private PropertyChangedCallback propertyChangedCallbackInternal;
 
         public HandleChangesPropertyMetadata()
@@ -60,34 +59,17 @@ namespace Resto.Framework.Common
             }
 
             if (!Handlers.ContainsKey(dp))
-                Handlers[dp] = new EventHandlerSet();
-
-            ownerType = DependencyObjectType.FromSystemType(targetType);
-            rootMetadata = GetRootMetadata(ownerType, dp);
-            if (rootMetadata == null)
             {
+                handlers = new EventHandlerSet();
                 propertyChangedCallbackInternal = PropertyChangedCallback;
                 PropertyChangedCallback = OnPropertyChanged;
+                Handlers[dp] = handlers;
+            }
+            else
+            {
+                handlers = Handlers[dp];
             }
             base.OnApply(dp, targetType);
-        }
-
-        private static HandleChangesPropertyMetadata GetRootMetadata(DependencyObjectType type, DependencyProperty property)
-        {
-            do
-            {
-                type = type.BaseType;
-
-                var pm = property.GetMetadata(type);
-                if (pm == null)
-                    return null;
-
-                var hcpm = pm as HandleChangesPropertyMetadata;
-                if (hcpm != null)
-                    return hcpm.rootMetadata ?? hcpm;
-
-            } while (type != null);
-            return null;
         }
 
         private void OnPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -95,13 +77,14 @@ namespace Resto.Framework.Common
             if (propertyChangedCallbackInternal != null)
                 propertyChangedCallbackInternal(d, e);
 
-            var handlers = Handlers[e.Property].GetHandlers(d.DependencyObjectType).ToList();
-            foreach (var handler in handlers)
+            foreach (var handler in handlers.GetHandlers(d.DependencyObjectType).ToList())
                 handler(d, e);
         }
 
         public static IObservable<IEvent<DpChangedEventArgs>> Observe(DependencyProperty dp, Type type)
         {
+            if (!Handlers.ContainsKey(dp))
+                throw new ArgumentException(string.Format("DependencyProperty {0} have no owner type with HandleChangesPropertyMetadata metadata type", dp.Name), "dp");
             return Observable.CreateWithDisposable<IEvent<DpChangedEventArgs>>(
                     observer => Handlers[dp].Subscribe(type, (o, e) => observer.OnNext(Event.Create(o, new DpChangedEventArgs(e)))));
         }
