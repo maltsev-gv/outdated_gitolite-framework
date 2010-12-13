@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Disposables;
 using System.Linq;
 using System.Windows;
 using System.Windows.Data;
@@ -101,80 +102,73 @@ namespace Resto.Framework.Common
 
         public static IObservable<IEvent<DpChangedEventArgs>> Observe(DependencyProperty dp, Type type)
         {
-            return Observable.FromEvent<DependencyPropertyChangedEventHandler, DpChangedEventArgs>(
-                handler => (sender, args) => handler(sender, new DpChangedEventArgs(args)),
-                handler => AddPropertyChanged(dp, type, handler),
-                handler => RemovePropertyChanged(dp, type, handler));
+            return Observable.CreateWithDisposable<IEvent<DpChangedEventArgs>>(
+                    observer => Handlers[dp].Subscribe(type, (o, e) => observer.OnNext(Event.Create(o, new DpChangedEventArgs(e)))));
         }
 
-        public static void AddPropertyChanged(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
+        public static IDisposable Subscribe(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
         {
             if (!Handlers.ContainsKey(dp))
                 throw new ArgumentException(string.Format("DependencyProperty {0} have no owner type with HandleChangesPropertyMetadata metadata type", dp.Name), "dp");
-            Handlers[dp].AddHandler(type, handler);
+            return Handlers[dp].Subscribe(type, handler);
         }
 
-        public static void RemovePropertyChanged(DependencyProperty dp, Type type, DependencyPropertyChangedEventHandler handler)
+        public static IDisposable Subscribe(DependencyProperty dp, DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
         {
-            Handlers[dp].RemoveHandler(type, handler);
-        }
-
-        public static void AddPropertyChanged(DependencyProperty dp, DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
-        {
-            AddPropertyChanged(dp, type.SystemType, handler);
-        }
-
-        public static void RemovePropertyChanged(DependencyProperty dp, DependencyObjectType type, DependencyPropertyChangedEventHandler handler)
-        {
-            RemovePropertyChanged(dp, type.SystemType, handler);
+            return Subscribe(dp, type.SystemType, handler);
         }
 
         private sealed class EventHandlerSet
         {
-            private static readonly HashSetMultiDictionary<DependencyObjectType, Type> TypeHierarchyCache = new HashSetMultiDictionary<DependencyObjectType, Type>();
+            private readonly Cache<Type, Data> handlersCache;
 
-            private readonly Dictionary<Type, List<DependencyPropertyChangedEventHandler>> Handlers = new Dictionary<Type, List<DependencyPropertyChangedEventHandler>>();
-
-            public void AddHandler(Type type, DependencyPropertyChangedEventHandler handler)
+            public EventHandlerSet()
             {
-                List<DependencyPropertyChangedEventHandler> handlers;
-                if (!Handlers.TryGetValue(type, out handlers))
-                {
-                    handlers = new List<DependencyPropertyChangedEventHandler>();
-                    Handlers[type] = handlers;
-                }
-                handlers.Add(handler);
+                handlersCache = new Cache<Type, Data>(HandlersCacheEvaluator);
             }
 
-            public void RemoveHandler(Type type, DependencyPropertyChangedEventHandler handler)
+            public IDisposable Subscribe(Type type, DependencyPropertyChangedEventHandler handler)
             {
-                List<DependencyPropertyChangedEventHandler> handlers;
-                if (!Handlers.TryGetValue(type, out handlers) || !handlers.Remove(handler))
-                {
-                    throw new InvalidOperationException("Cannot unsubscribe event handler that hadn't been subscribed");
-                }
+                var handlers = handlersCache[type].TypeHandlers;
+                var node = handlers.AddLast(handler);
+                return Disposable.Create(() => handlers.Remove(node));
             }
 
             public IEnumerable<DependencyPropertyChangedEventHandler> GetHandlers(DependencyObjectType type)
             {
-                if (!TypeHierarchyCache.ContainsKey(type))
-                {
-                    TypeHierarchyCache[type] = CreateInvocationList(type).ToList();
-                }
-                return TypeHierarchyCache[type].Where(t => Handlers.ContainsKey(t)).SelectMany(t => Handlers[t]).Where(h => h != null);
+                var tw = handlersCache[type.SystemType];
+                return tw.TypeHandlers.Concat(tw.TypeHierarchy.SelectMany(t => t.TypeHandlers));
             }
 
-            private static IEnumerable<Type> CreateInvocationList(DependencyObjectType type)
+            private Data HandlersCacheEvaluator(Type type)
             {
-                foreach (var i in type.SystemType.GetInterfaces())
-                {
+                return type.IsInterface
+                    ? new Data(new Data[]{})
+                    : new Data(GetHierarchy(type).Select(t => handlersCache[t]).ToArray());
+            }
+
+            private static IEnumerable<Type> GetHierarchy(Type type)
+            {
+                foreach (var i in type.GetInterfaces())
                     yield return i;
-                }
+
+                type = type.BaseType;
                 while (type != null)
                 {
-                    yield return type.SystemType;
+                    yield return type;
                     type = type.BaseType;
                 }
+            }
+
+            private class Data
+            {
+                public readonly Data[] TypeHierarchy;
+                public readonly LinkedList<DependencyPropertyChangedEventHandler> TypeHandlers = new LinkedList<DependencyPropertyChangedEventHandler>();
+
+                public Data(Data[] data)
+                {
+                    TypeHierarchy = data;
+                }               
             }
         }
     }

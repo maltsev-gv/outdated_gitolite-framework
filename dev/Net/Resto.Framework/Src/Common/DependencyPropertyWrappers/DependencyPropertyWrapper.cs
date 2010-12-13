@@ -125,6 +125,10 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
         private sealed class DependencyPropertyWrapperForPropertyWithHandleChangesPropertyMetadata : DependencyPropertyWrapperBase
         {
+            #region Fields
+            private IDisposable unsubscribe;
+            #endregion
+            
             #region Ctor
             internal DependencyPropertyWrapperForPropertyWithHandleChangesPropertyMetadata([NotNull] DependencyProperty dependencyProperty)
                 : base(dependencyProperty)
@@ -140,7 +144,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
                 base.AddValueChanged(dependencyObject, propertyChangedCallback);
 
                 if (firstSubscribe)
-                    HandleChangesPropertyMetadata.AddPropertyChanged(Property, Property.OwnerType, Handler);
+                    unsubscribe = HandleChangesPropertyMetadata.Subscribe(Property, Property.OwnerType, Handler);
             }
 
             public override void RemoveValueChanged([NotNull] DependencyObject dependencyObject,
@@ -149,7 +153,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
                 base.RemoveValueChanged(dependencyObject, propertyChangedCallback);
 
                 if (!HasSubscribers())
-                    HandleChangesPropertyMetadata.RemovePropertyChanged(Property, Property.OwnerType, Handler);
+                    unsubscribe.Dispose();
             }
 
             private void Handler(object sender, DependencyPropertyChangedEventArgs args)
