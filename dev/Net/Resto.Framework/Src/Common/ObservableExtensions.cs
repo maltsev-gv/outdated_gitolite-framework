@@ -1,8 +1,16 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Concurrency;
 using System.Diagnostics;
 using System.Diagnostics.Contracts;
+using System.Disposables;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
+using System.Security.Permissions;
+using System.Threading;
 using JetBrains.Annotations;
 using log4net;
 
@@ -57,6 +65,60 @@ namespace Resto.Framework.Common
                         }
                     }
                 ));
+        }
+    }
+
+    /// <summary>
+    /// Subject с быстрой отпиской (в стандартном Subject'е пока что используется List<typeparamref name="T"/>)
+    /// Использовать только в случае, когда нужна оптимизация отписки. Во всех остальных случаях использовать Subject<typeparamref name="T"/>
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    public class LinkedListSubject<T> : ISubject<T>
+    {
+        private readonly LinkedList<IObserver<T>> observers = new LinkedList<IObserver<T>>();
+        
+        public void OnNext(T value)
+        {
+            var local = GetLocalCopy();
+            foreach (var t in local)
+                t.OnNext(value);
+        }
+
+        public void OnError(Exception exception) 
+        {
+            var local = GetLocalCopy();
+            foreach (var t in local)
+                t.OnError(exception);
+        }
+
+        public void OnCompleted()
+        {
+            var local = GetLocalCopy();
+            foreach (var t in local)
+                t.OnCompleted();
+        }
+
+        public IDisposable Subscribe(IObserver<T> observer)
+        {
+            LinkedListNode<IObserver<T>> node;
+            lock (observers)
+            {
+                node = observers.AddLast(observer);
+            }
+            return Disposable.Create(() => {
+                lock (observers)
+                    observers.Remove(node);
+            });
+        }
+
+        private IEnumerable<IObserver<T>> GetLocalCopy()
+        {
+            lock (observers)
+            {
+                var local = new IObserver<T>[observers.Count];
+                observers.CopyTo(local, 0);
+                return local;
+            }
         }
     }
 }
