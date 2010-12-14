@@ -23,8 +23,8 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         public static readonly DependencyProperty ComparerProperty =
             DependencyProperty.RegisterAttached("Comparer", typeof(Func<object, object, int>), typeof(DynamicSortings));
 
-        public static readonly DependencyProperty PropertyNameProperty =
-            DependencyProperty.RegisterAttached("PropertyName", typeof(string), typeof(DynamicSortings));
+        public static readonly DependencyProperty PropertyPathProperty =
+            DependencyProperty.RegisterAttached("PropertyPath", typeof(string), typeof(DynamicSortings));
 
         public static readonly DependencyProperty SourceProperty =
             DependencyProperty.RegisterAttached("Source", typeof(object), typeof(DynamicSortings));
@@ -74,20 +74,20 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             element.SetValue(ComparerProperty, value);
         }
 
-        public static string GetPropertyName(ToggleButton element)
+        public static string GetPropertyPath(ToggleButton element)
         {
             if (element == null)
                 throw new ArgumentNullException("element");
 
-            return (string)element.GetValue(PropertyNameProperty);
+            return (string)element.GetValue(PropertyPathProperty);
         }
 
-        public static void SetPropertyName(ToggleButton element, string value)
+        public static void SetPropertyPath(ToggleButton element, string value)
         {
             if (element == null)
                 throw new ArgumentNullException("element");
 
-            element.SetValue(PropertyNameProperty, value);
+            element.SetValue(PropertyPathProperty, value);
         }
 
         public static object GetSource(ToggleButton element)

@@ -35,12 +35,12 @@ namespace Resto.Framework.WpfCommon.AttachedServices
     #region Comparers
     internal abstract class PropertyComparer
     {
-        private readonly string propertyName;
+        private readonly string propertyPath;
         private Func<object, IComparable> Getter { get; set; }
 
-        protected PropertyComparer(string propertyName)
+        protected PropertyComparer(string propertyPath)
         {
-            this.propertyName = propertyName;
+            this.propertyPath = propertyPath;
         }
 
         protected IComparable GetPropertyValue(object obj)
@@ -48,7 +48,13 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             if (Getter == null)
             {
                 var parameterExpression = Expression.Parameter(typeof(object), "obj");
-                var memberExpression = Expression.Property(Expression.Convert(parameterExpression, obj.GetType()), propertyName);
+
+                var splittedProperties = propertyPath.Split('.');
+                var memberExpression = Expression.Property(Expression.Convert(parameterExpression, obj.GetType()), splittedProperties[0]);
+
+                for (int i = 1; i < splittedProperties.Length; i++)
+                    memberExpression = Expression.Property(memberExpression, splittedProperties[i]);
+
                 var lambdaExpression = Expression.Lambda(Expression.Convert(memberExpression, typeof(IComparable)), parameterExpression);
                 Getter = (Func<object, IComparable>)lambdaExpression.Compile();
             }

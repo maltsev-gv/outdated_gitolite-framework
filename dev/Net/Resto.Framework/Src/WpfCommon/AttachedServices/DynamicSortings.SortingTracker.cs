@@ -29,7 +29,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
                 tracker.AddDependency(CustomComparerPropertyKey, st => st.GetCustomComparer(),
                                       pathToButton.Combine(ToggleButton.IsCheckedProperty),
-                                      pathToButton.Combine(PropertyNameProperty),
+                                      pathToButton.Combine(PropertyPathProperty),
                                       pathToButton.Combine(ComparerProperty));
 
                 tracker.AddDependency(CollectionPropertyKey, st => st.GetCollection(),
@@ -86,13 +86,13 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
                 var sortDirection = button.IsChecked.Value ? ListSortDirection.Ascending : ListSortDirection.Descending;
 
-                var propertyName = GetPropertyName(button);
+                var propertyPath = GetPropertyPath(button);
 
-                if (propertyName != null)
+                if (propertyPath != null)
                 {
                     return sortDirection == ListSortDirection.Ascending
-                               ? (IComparer)new AscendingPropertyComparer(propertyName)
-                               : new DescendingPropertyComparer(propertyName);
+                               ? (IComparer)new AscendingPropertyComparer(propertyPath)
+                               : new DescendingPropertyComparer(propertyPath);
                 }
 
                 var comparer = GetComparer(button);
