@@ -101,5 +101,14 @@ namespace Resto.Framework.Common
         {
             return d.Min(max).Max(min);
         }
+
+        private static readonly DateTime UnixBaseTime = new DateTime(1970, 1, 1);
+        /// <summary>
+        /// Преобразовать DateTime в Unix-based формат (кол-во секунд с 1970.01.01)
+        /// </summary>
+        public static long ToUnixTime(this DateTime utcDateTime)
+        {
+            return (long)utcDateTime.Subtract(UnixBaseTime).TotalSeconds;
+        }
     }
 }
