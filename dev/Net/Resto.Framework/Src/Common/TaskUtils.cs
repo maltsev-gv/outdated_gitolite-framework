@@ -81,9 +81,29 @@ namespace Resto.Framework.Common
         {
             if (delayInMilliseconds < 0)
                 throw new ArgumentOutOfRangeException("delayInMilliseconds", delayInMilliseconds, "Delay value must be nonnegative");
+            return GetDelayTask(TimeSpan.FromMilliseconds(delayInMilliseconds));
+        }
+
+        /// <summary>
+        /// Получить задачу, которая закончится через интервал времени <paramref name="delay"/>.
+        /// </summary>
+        /// <param name="delay">
+        /// Задержка.
+        /// </param>
+        /// <returns>
+        /// Задача, которая закончится через интервал времени <paramref name="delay"/>.
+        /// </returns>
+        /// 
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="delay"/><c> &lt; 0</c>
+        /// </exception>
+        public static Task GetDelayTask(TimeSpan delay)
+        {
+            if (delay.TotalMilliseconds < 0)
+                throw new ArgumentOutOfRangeException("delay", delay, "Delay value must be nonnegative");
 
             var tcs = new TaskCompletionSource<object>();
-            var timer = new Timer(_ => tcs.SetResult(null), null, delayInMilliseconds, Timeout.Infinite);
+            var timer = new Timer(_ => tcs.SetResult(null), null, delay, TimeSpan.FromMilliseconds(Timeout.Infinite));
             tcs.Task.ContinueWith(_ => timer.Dispose());
             return tcs.Task;
         }
