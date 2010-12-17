@@ -7,6 +7,7 @@ namespace Resto.Framework.Common.Search
     {
         private SearcherPropertyInfo Property { get; set; }
         public object MatchedValue { get; set; }
+        public string SearchPropertyKey { get { return Property != null ? Property.SearchPropertyKey : null; } }
 
         internal SearcherMatchItem(SearcherPropertyInfo property, object matchedValue)
         {

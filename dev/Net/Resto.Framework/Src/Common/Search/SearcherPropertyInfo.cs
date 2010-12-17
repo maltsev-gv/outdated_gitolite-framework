@@ -11,6 +11,7 @@ namespace Resto.Framework.Common.Search
     internal class SearcherPropertyInfo
     {
         public LambdaExpression Expression { get; set; }
+        public string SearchPropertyKey { get; set; }
         public SearcherPropertyMode Mode { get; set; }
         public string Format { get; set; }
         public Type Type { get { return Expression.Body.Type; } }

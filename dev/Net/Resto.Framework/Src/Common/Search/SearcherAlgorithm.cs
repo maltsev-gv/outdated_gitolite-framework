@@ -88,13 +88,17 @@ namespace Resto.Framework.Common.Search
         /// <returns><c>this</c></returns>
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, params DependencyProperty[] depProp)
         {
-            properties.Add(new SearcherPropertyInfo { Expression = propertyExpr, Mode = mode, PropertyChains = new[] { depProp } });
-            return this;
+            return AddProperty(propertyExpr, mode, null, depProp);
         }
 
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
         {
-            properties.Add(new SearcherPropertyInfo { Expression = propertyExpr, Mode = mode, Format = format, PropertyChains = new[] { depProp } });
+            return AddProperty(propertyExpr, null, mode, format, depProp);
+        }
+
+        public SearcherAlgorithm<TObj> AddProperty<TProp>(Expression<Func<TObj, TProp>> propertyExpr, string propertyKey, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
+        {
+            properties.Add(new SearcherPropertyInfo { Expression = propertyExpr, SearchPropertyKey = propertyKey, Mode = mode, Format = format, PropertyChains = new[] { depProp } });
             return this;
         }
 
