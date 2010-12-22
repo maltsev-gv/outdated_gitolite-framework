@@ -115,5 +115,17 @@ namespace Resto.Framework.UI.Common
                 return null;
             }
         }
+
+
+        /// <summary>
+        /// Метод возвращает запись, которая соответствует сфокусированной строке грида.
+        /// </summary>
+        /// <typeparam name="T">Тип элемента записи грида.</typeparam>
+        public static T GetFocusedRow<T>(this GridView gridView) where T : class
+        {
+            Contract.Requires(gridView != null);
+
+            return GetRow<T>(gridView, gridView.FocusedRowHandle);
+        }
     }
 }
