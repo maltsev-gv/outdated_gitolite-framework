@@ -936,6 +936,9 @@
     <Compile Include="Src\Common\WinApi.Credentials.cs" />
     <Compile Include="Src\Common\WinApi.General.cs" />
     <Compile Include="Src\Common\XML\NotInCacheException.cs" />
+    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector{T}.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoDropDownButton.cs">
       <SubType>Component</SubType>
     </Compile>

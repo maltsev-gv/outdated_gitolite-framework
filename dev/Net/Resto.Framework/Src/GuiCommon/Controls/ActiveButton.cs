@@ -21,7 +21,7 @@ namespace Resto.Framework.UI.Common
     }
 
     /// <summary>
-    ///  нопка подписывающа€с€ на изменени€ значений контролов и измен€юща€ свой вид.
+    ///  нопка, подписывающа€с€ на изменени€ значений контролов и измен€юща€ свой вид.
     /// </summary>
     public class ActiveButton : SimpleButton
     {
