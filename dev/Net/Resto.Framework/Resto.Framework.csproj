@@ -870,6 +870,7 @@
     <Compile Include="Src\Common\ObjectPaths\Path.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\ObservableExtensions.cs" />
     <Compile Include="Src\Common\ObservableExtensions.Remotable.cs" />
+    <Compile Include="Src\Common\Plugin\INavBarPlugin.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
