@@ -872,6 +872,7 @@
     <Compile Include="Src\Common\ObservableExtensions.Remotable.cs" />
     <Compile Include="Src\Common\Plugin\INavBarPlugin.cs" />
     <Compile Include="Src\Common\PropertyMetadataWithFeedback.cs" />
+    <Compile Include="Src\Common\Search\ISearchable{T}.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
