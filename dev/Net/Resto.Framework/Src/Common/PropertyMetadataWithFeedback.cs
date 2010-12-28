@@ -82,7 +82,7 @@ namespace Resto.Framework.Common
 
         private void CreateFeedbackDp(string dpName, Type propertyType)
         {
-            var name = string.Format("{0}_{1}_{2}_feedback", dpName, propertyType.FullName);
+            var name = string.Format("{0}_{1}_feedback", dpName, propertyType.FullName);
             feedbackDp = DependencyProperty.Register(name, typeof(List<DependencyObject>), propertyType, new PropertyMetadata(null));
         }
 

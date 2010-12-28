@@ -14,7 +14,7 @@ namespace Resto.UnitTests.Framework.Common
     [UiDispatcherMock]
     public class PropertyMetadataWithFeedbackTest : TestFixtureBase
     {
-        private static readonly DependencyProperty Dp = DependencyProperty.RegisterAttached("TestName", typeof(DoValue), typeof(Do), new PropertyMetadataWithFeedback());
+        private static readonly DependencyProperty Dp = DependencyProperty.Register("TestName", typeof(DoValue), typeof(Do), new PropertyMetadataWithFeedback());
 
         [Test]
         public void PropertyMetadataWithFeedback_GetReferenceBy()
