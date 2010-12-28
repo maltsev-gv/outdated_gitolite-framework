@@ -64,6 +64,11 @@ namespace Resto.Framework.Testing
             Assert.IsFalse(actualEnumerator.MoveNext(), ActualCollectionLongerThanExpectedMessage());
         }
 
+        public static void AreEquivalent<U, V>(IEnumerable<U> expected, IEnumerable<V> actual)
+        {
+            AreEquivalent(expected, actual, (u, v) => Equals(u, v));
+        }
+
         public static void AreEquivalent<U, V>(IEnumerable<U> expected, IEnumerable<V> actual, Func<U, V, bool> predicate)
         {
             Assert.AreEqual(expected.Count(), actual.Count(), CollectionsHasDifferentLength(expected.Count(), actual.Count()));
