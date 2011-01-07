@@ -1,16 +1,18 @@
 package resto.licensing;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joda.time.DateTimeZone;
 import org.joda.time.LocalDate;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -84,6 +86,17 @@ public class License
             }
         }
         return false;
+    }
+
+    @Nullable
+    public InstallationInfo getFirstValid(@NotNull List<InstallationInfo> installationInfos) {
+        for (InstallationInfo info : installationInfos) {
+            if (getHash(this, info).equals(hash)) {
+                return info;
+            }
+        }
+
+        return null;
     }
 
     private static String sprintf(String fmt, Object... args)
