@@ -294,7 +294,7 @@ namespace Resto.Framework.UI.Common
             view.LeftCoord = state.HScrollPosition;
             // восстанавливаем активную колонку
             if ((state.SelectedColumnIndex >= 0) && (state.SelectedColumnIndex < view.Columns.Count))
-                view.FocusedColumn = view.Columns[state.SelectedColumnIndex];
+                view.FocusedColumn = view.VisibleColumns[state.SelectedColumnIndex];
         }
 
         /// <summary>
