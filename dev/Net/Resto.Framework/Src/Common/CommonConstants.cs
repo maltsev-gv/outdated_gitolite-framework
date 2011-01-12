@@ -135,6 +135,8 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int ReservesStartTimeRoundValueAtMinutes = 15;
 
+        public const int StreetNameMaxLength = 60;
+
         #endregion
 
         #region Diagnostics
