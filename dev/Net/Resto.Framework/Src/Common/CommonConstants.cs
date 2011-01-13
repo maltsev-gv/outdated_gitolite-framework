@@ -25,6 +25,16 @@ namespace Resto.Framework.Common
         public const decimal MaximumItemAmount = 999.999m;
 
         /// <summary>
+        /// Максимальное количество оплачиваемой по времени услуги в заказе (в минутах, 12 часов)
+        /// </summary>
+        public const decimal MaximumTimePayProductAmount = 12m * 60m;
+
+        /// <summary>
+        /// Максимальная продолжительность оплачиваемой по времени услуги в заказе
+        /// </summary>
+        public static TimeSpan MaximumTimePayServiceLength = new TimeSpan(12, 0, 0);
+
+        /// <summary>
         /// Номер ячейки официанта, передаваемый при создании заказа, чтобы заказ добавился в первую свободную ячейку.
         /// </summary>
         public const int FirstFreeWaiterSlot = -1;
