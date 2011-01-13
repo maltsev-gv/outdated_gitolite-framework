@@ -945,6 +945,7 @@
     <Compile Include="Src\GuiCommon\Controls\RestoDropDownButton.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\DefaultMenuItemsFactory.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\NodeCheckStateChangedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IRestoGridClipboardColumn.cs" />
