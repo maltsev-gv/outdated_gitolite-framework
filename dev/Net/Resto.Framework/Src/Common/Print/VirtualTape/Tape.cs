@@ -61,7 +61,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
         }
 
-        public string PagecutEsc { get; private set; }
+        private readonly string pagecutEsc;
         public FontPack Fonts { get; private set; }
         public ICharWidthProvider CharWidthProvider { get; private set; }
         public ITextBlockFormatter TextBlockFormatter { get; set; }
@@ -111,7 +111,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
             SetFontInternal(Fonts.Font0);
 
-            PagecutEsc = pagecutEsc;
+            this.pagecutEsc = pagecutEsc;
         }
 
         public virtual void AppendTextBlock(string text)
@@ -347,7 +347,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         public void Pagecut()
         {
-            Lines.Add(PagecutEsc);
+            Lines.Add(pagecutEsc);
         }
     }
 }

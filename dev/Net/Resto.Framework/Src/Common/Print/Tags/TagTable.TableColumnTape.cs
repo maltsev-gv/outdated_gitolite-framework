@@ -55,8 +55,8 @@ namespace Resto.CashServer.Agent.Print.Tags
             public int Width { get; set; }
             public WidthType WidthType { get; private set; }
 
-            private TableColumnTape(FontPack fonts, ICharWidthProvider charWidthProvider, string pagecutEsc)
-                : base(Copy(fonts), charWidthProvider, pagecutEsc)
+            private TableColumnTape(FontPack fonts, ICharWidthProvider charWidthProvider)
+                : base(Copy(fonts), charWidthProvider, string.Empty)
             {
                 LineFonts = new SortedDictionary<int, TableColumnFont>();
             }
@@ -101,7 +101,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             public static TableColumnTape GetInstance(XmlNode columnNode, ITape tape)
             {
-                var ci = new TableColumnTape(tape.Fonts, tape.CharWidthProvider, tape.PagecutEsc);
+                var ci = new TableColumnTape(tape.Fonts, tape.CharWidthProvider);
 
                 InheritValues(ci, tape);
                 foreach (var attr in columnNode.Attributes.Cast<XmlAttribute>()
@@ -116,7 +116,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             public static TableColumnTape GetCopy(TableColumnTape source, ITape tape)
             {
-                var copy = new TableColumnTape(source.Fonts, source.CharWidthProvider, tape.PagecutEsc);
+                var copy = new TableColumnTape(source.Fonts, source.CharWidthProvider);
                 InheritValues(copy, tape);
                 return copy;
             }

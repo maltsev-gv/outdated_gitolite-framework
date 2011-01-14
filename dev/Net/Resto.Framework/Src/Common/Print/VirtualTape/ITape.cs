@@ -16,7 +16,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         FontPack Fonts { get; }
         ICharWidthProvider CharWidthProvider { get; }
         ITextBlockFormatter TextBlockFormatter { get; set; }
-        string PagecutEsc { get; }
         int TotalLength { get; }
 
         void AppendTextBlock(string s);

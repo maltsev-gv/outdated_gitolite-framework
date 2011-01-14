@@ -66,8 +66,6 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
             tapeMock.ExpectGet(t => t.CharWidthProvider).Returns(charWidthProvider);
 
-            tapeMock.ExpectGet(t => t.PagecutEsc).Returns(string.Empty);
-
             parentTapeAlign = null;
             parentTapeFont = null;
             parentTapeFormatter = null;
