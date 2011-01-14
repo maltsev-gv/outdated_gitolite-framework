@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
@@ -12,10 +11,9 @@ namespace Resto.CashServer.Agent.Print.Tags
     /// <remarks>
     /// Xml-тэг barcode может содержать внутри себя только текст.
     /// </remarks>
-    public class TagBarCode : TagBase
+    public sealed class TagBarCode : TagBase
     {
         public static readonly TagBarCode Instance;
-        private const string InvalidBarcode = "Invalid BarCode";
 
         static TagBarCode()
         {
@@ -27,7 +25,7 @@ namespace Resto.CashServer.Agent.Print.Tags
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
             if (node.ChildNodes.Count != 1 || node.ChildNodes[0].NodeType != XmlNodeType.Text)
-                throw new ArgumentException(InvalidBarcode);
+                return;
 
             var barCodeFont = tape.Fonts.BarCode;
             if (barCodeFont != null && barCodeFont.IsSupported)
