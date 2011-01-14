@@ -24,7 +24,8 @@ namespace Resto.CashServer.Agent.Print.Tags
              TagFormatter.Split,
              TagFormatter.Wrap,
              TagTable.Instance,
-             TagBarCode.Instance
+             TagBarCode.Instance,
+             TagPagecut.Instance
         };
 
         public static Dictionary<string, ITag> Full

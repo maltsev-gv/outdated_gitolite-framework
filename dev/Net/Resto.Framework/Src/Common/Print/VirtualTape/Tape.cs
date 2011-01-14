@@ -6,6 +6,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Xsl;
+using JetBrains.Annotations;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.Tags;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
@@ -59,6 +60,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 fillSymbols = value;
             }
         }
+
+        public string PagecutEsc { get; private set; }
         public FontPack Fonts { get; private set; }
         public ICharWidthProvider CharWidthProvider { get; private set; }
         public ITextBlockFormatter TextBlockFormatter { get; set; }
@@ -91,8 +94,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         }
 
         private int Position { get; set; }
-        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider)
+        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider, [NotNull] string pagecutEsc)
         {
+            if (pagecutEsc == null)
+                throw new ArgumentNullException("pagecutEsc");
+
             Fonts = fonts;
             CharWidthProvider = charWidthProvider;
 
@@ -104,6 +110,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             TextBlockFormatter = new WrapFormatter();
 
             SetFontInternal(Fonts.Font0);
+
+            PagecutEsc = pagecutEsc;
         }
 
         public virtual void AppendTextBlock(string text)
@@ -335,6 +343,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private int CurrentLineLength
         {
             get { return CurrentLine.Length; }
+        }
+
+        public void Pagecut()
+        {
+            Lines.Add(PagecutEsc);
         }
     }
 }

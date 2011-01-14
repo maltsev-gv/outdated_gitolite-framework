@@ -71,6 +71,9 @@
         <xs:element name="np">
           <xs:complexType/>
         </xs:element>
+        <xs:element name="pagecut">
+          <xs:complexType/>
+        </xs:element>
         <xs:element name="right" type="anyInput"/>
         <xs:element name="split" type="anyInput"/>
         <xs:element name="table">

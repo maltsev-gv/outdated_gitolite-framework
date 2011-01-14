@@ -16,7 +16,7 @@ using Resto.Framework.Testing.PropertyTesting;
 namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 {
     [TestFixture]
-    public class TapeTest : TestFixtureBase
+    public sealed class TapeTest : TestFixtureBase
     {
         private FontPack defaultFontPack;
         private Mock<IAlign> defaultAlignMock;
@@ -38,7 +38,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             defaultCharWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             defaultCharWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
 
-            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider)
+            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty)
                               {
                                   FillSymbols = defaultFillSymbols,
                                   TextBlockFormatter = defaultFormatterMock.Object
@@ -49,7 +49,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [Test]
         public void Tape_Instance()
         {
-            var tape = new Tape(defaultFontPack, defaultCharWidthProvider);
+            var tape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty);
             var textBlock = (ITextBlock) tape;
 
             Assert.AreEqual(" ", tape.FillSymbols);
@@ -70,7 +70,6 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_Properties()
         {
             var tape = (ITape)defaultTape;
-            var textBlock = (ITextBlock) tape;
             PropertyTester.VerifyPropertySet(new PropertyList
                                                  {
                                                      {() => tape.FillSymbols, v => tape.FillSymbols = v,
@@ -225,7 +224,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var formatString = Rand.GetRandomStringLatin1(10) + "{0}" + Rand.GetRandomStringLatin1(10);
             var param = Rand.GetRandomStringLatin1(13);
             var extectedString = formatString.Replace("{0}", param);
-            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider);
+            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider, string.Empty);
             tapeMock.Expect(f => f.AppendTextBlock(extectedString));
             tapeMock.Object.AppendTextBlock(formatString, param);
             tapeMock.VerifyAll();
@@ -239,7 +238,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var param1 = Rand.GetRandomStringLatin1(13);
             var param2 = Rand.GetRandomStringLatin1(14);
             var extectedString = formatString.Replace("{0}", param1).Replace("{1}", param2);
-            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider);
+            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider, string.Empty);
             tapeMock.Expect(f => f.AppendTextBlock(extectedString));
             tapeMock.Object.AppendTextBlock(formatString, param1, param2);
             tapeMock.VerifyAll();
@@ -259,7 +258,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                 formatStringBuilder.AppendFormat("{0}{{{1}}}", salt, i);
                 expectedStringBuilder.AppendFormat("{0}{1}", salt, parameters[i]);
             }
-            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider);
+            Mock<Tape> tapeMock = Mockery.Create<Tape>(MockBehavior.Strict, defaultFontPack, defaultCharWidthProvider, string.Empty);
             tapeMock.Expect(f => f.AppendTextBlock(expectedStringBuilder.ToString()));
             tapeMock.Object.AppendTextBlock(formatStringBuilder.ToString(), parameters);
             tapeMock.VerifyAll();

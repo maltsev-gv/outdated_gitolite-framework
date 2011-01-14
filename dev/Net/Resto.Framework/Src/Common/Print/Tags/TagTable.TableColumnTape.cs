@@ -9,7 +9,7 @@ using Resto.Framework.Common.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public partial class TagTable
+    public sealed partial class TagTable
     {
         internal const string ALIGN_ATTRIBUTE = "align";
         internal const string FONT_ATTRIBUTE = "font";
@@ -17,14 +17,14 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string VALIGN_ATTRIBUTE = "valign";
         internal const string WIDTH_ATTRIBUTE = "width";
 
-        internal static readonly string VALIGN_TOP = VAlignAttrValue.Top.GetName();
-        internal static readonly string VALIGN_CENTER = VAlignAttrValue.Center.GetName();
-        internal static readonly string VALIGN_BOTTOM = VAlignAttrValue.Bottom.GetName();
+        private static readonly string VALIGN_TOP = VAlignAttrValue.Top.GetName();
+        private static readonly string VALIGN_CENTER = VAlignAttrValue.Center.GetName();
+        private static readonly string VALIGN_BOTTOM = VAlignAttrValue.Bottom.GetName();
 
         private static readonly Dictionary<string, string> ManualAttributes =
             new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR, CELLSPACING_ATTR }.ToDictionary(i => i);
 
-        private class TableColumnTape : Tape
+        private sealed class TableColumnTape : Tape
         {
             private static readonly TableColumnTapeActions Actions;
 
@@ -51,12 +51,12 @@ namespace Resto.CashServer.Agent.Print.Tags
             }
 
             public TableColumnFont InitialFont { get; private set; }
-            public VAlign VAlign { get; set; }
+            private VAlign VAlign { get; set; }
             public int Width { get; set; }
             public WidthType WidthType { get; private set; }
 
-            private TableColumnTape(FontPack fonts, ICharWidthProvider charWidthProvider)
-                : base(Copy(fonts), charWidthProvider)
+            private TableColumnTape(FontPack fonts, ICharWidthProvider charWidthProvider, string pagecutEsc)
+                : base(Copy(fonts), charWidthProvider, pagecutEsc)
             {
                 LineFonts = new SortedDictionary<int, TableColumnFont>();
             }
@@ -101,7 +101,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             public static TableColumnTape GetInstance(XmlNode columnNode, ITape tape)
             {
-                var ci = new TableColumnTape(tape.Fonts, tape.CharWidthProvider);
+                var ci = new TableColumnTape(tape.Fonts, tape.CharWidthProvider, tape.PagecutEsc);
 
                 InheritValues(ci, tape);
                 foreach (var attr in columnNode.Attributes.Cast<XmlAttribute>()
@@ -116,7 +116,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             public static TableColumnTape GetCopy(TableColumnTape source, ITape tape)
             {
-                var copy = new TableColumnTape(source.Fonts, source.CharWidthProvider);
+                var copy = new TableColumnTape(source.Fonts, source.CharWidthProvider, tape.PagecutEsc);
                 InheritValues(copy, tape);
                 return copy;
             }
