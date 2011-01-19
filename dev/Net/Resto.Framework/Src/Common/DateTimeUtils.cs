@@ -110,5 +110,24 @@ namespace Resto.Framework.Common
         {
             return (long)utcDateTime.Subtract(UnixBaseTime).TotalSeconds;
         }
+
+        /// <summary>
+        /// Временный метод, для получения строки, описывающей колиство дней.
+        /// //TODO локализация
+        /// </summary>
+        /// <param name="days"></param>
+        /// <returns></returns>
+        public static string GetStringRepresentationOfDaysCount(int days)
+        {
+            if (days >= 10 && days <= 20)
+                return "дней";
+            int lastDigit = days % 10;
+            if (lastDigit == 0
+                || lastDigit > 4)
+                return "дней";
+            if (lastDigit == 1)
+                return "день";
+            return "дня";
+        }
     }
 }
