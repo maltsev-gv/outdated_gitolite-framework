@@ -34,6 +34,18 @@ namespace Resto.Framework.Common.Helpers
         }
 
         /// <summary>
+        /// Преобразует картинку в формат Base64.
+        /// </summary>
+        /// <param name="image">Картинка</param>
+        /// <param name="format">Формат в котором сохранять изображение</param>
+        /// <returns>Строка Base64</returns>
+        /// <remarks>Картинка преобразуется к выбранному формату и далее конвертируется в формат Base64.</remarks>
+        public static string ToBase64String(this Image image, ImageFormat format)
+        {
+            return image != null ? Convert.ToBase64String(image.ToBytes(format)) : string.Empty;
+        }
+
+        /// <summary>
         /// Преобразует изображение к масиву байт.
         /// </summary>
         /// <param name="image">Изображение</param>
@@ -60,6 +72,39 @@ namespace Resto.Framework.Common.Helpers
                     return ms.GetBuffer();
                 }
             }
+        }
+
+        /// <summary>
+        /// По необходимости уменьшает изображение чтобы поместилось в максимальные границы
+        /// </summary>
+        /// <param name="image">Исходное изображение</param>
+        /// <param name="maxWidth">Максимальная ширина</param>
+        /// <param name="maxHeight">Максимальная высота</param>
+        /// <returns>исходное изображение если оно помещается в границы
+        /// или новая уменьшенная версия в противном случае</returns>
+        public static Image FitTo(this Image image, int maxWidth, int maxHeight)
+        {
+            int newHeight = image.Height;
+            int newWidth = image.Width;
+
+            if (newHeight > maxHeight)
+            {
+                newHeight = maxHeight;
+                newWidth = (image.Width * maxHeight) / image.Height;
+            }
+
+            if (newWidth > maxWidth)
+            {
+                newHeight = (image.Height * maxWidth) / image.Width;
+                newWidth = maxWidth;
+            }
+
+            if (image.Height != newHeight || image.Width != newWidth)
+            {
+                image = new Bitmap(image, newWidth, newHeight);
+            }
+
+            return image;
         }
     }
 }
