@@ -17,7 +17,7 @@ namespace Resto.Framework.WpfCommon.Converters
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            throw new NotImplementedException();
+            return Equals(value, DependencyProperty.UnsetValue) ? DependencyProperty.UnsetValue : !(bool)value;
         }
 
         #endregion
