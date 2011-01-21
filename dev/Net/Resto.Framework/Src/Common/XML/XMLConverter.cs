@@ -62,6 +62,7 @@ namespace Resto.Framework.Xml
             converters[typeof(Guid)] = new GuidConverter();
             converters[typeof(Type)] = new TypeByNameConverter();
             converters[typeof(FieldInfo)] = new FieldByNameConverter();
+            converters[typeof(Byte)] = new ByteConverter();
         }
 
         public static ITypeConverter GetConverter(Type type)

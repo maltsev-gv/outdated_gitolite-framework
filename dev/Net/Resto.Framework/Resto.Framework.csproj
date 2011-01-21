@@ -876,6 +876,7 @@
     <Compile Include="Src\Common\Search\ISearchable{T}.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
+    <Compile Include="Src\Common\XML\ByteConverter.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
