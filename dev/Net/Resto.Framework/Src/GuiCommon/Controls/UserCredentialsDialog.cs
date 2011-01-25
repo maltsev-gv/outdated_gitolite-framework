@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -24,10 +25,17 @@ namespace Resto.Framework.GuiCommon.Controls
         public const int BannerHeight = WinApi.CredUiBannerHeight;
         public const int BannerWidth = WinApi.CredUiBannerWidth;
 
+        private string user;
+        private SecureString password;
+        private string domain;
+        private string target;
+        private string message;
+        private string caption;
+        private Image banner;
 
         #region Properties
-
-        private string user;
+        
+        [Localizable(true)]
         public string User
         {
             get { return user; }
@@ -40,8 +48,8 @@ namespace Resto.Framework.GuiCommon.Controls
                 user = value;
             }
         }
-
-        private SecureString password;
+        
+        [Localizable(true)]
         public SecureString Password
         {
             get { return password; }
@@ -55,7 +63,7 @@ namespace Resto.Framework.GuiCommon.Controls
             }
         }
 
-        private string domain;
+        [Localizable(true)]
         public string Domain
         {
             get { return domain; }
@@ -68,8 +76,8 @@ namespace Resto.Framework.GuiCommon.Controls
                 domain = value;
             }
         }
-
-        private string target;
+        
+        [Localizable(true)]
         public string Target
         {
             get { return target; }
@@ -83,7 +91,7 @@ namespace Resto.Framework.GuiCommon.Controls
             }
         }
 
-        private string message;
+        [Localizable(true)]
         public string Message
         {
             get { return message; }
@@ -97,7 +105,7 @@ namespace Resto.Framework.GuiCommon.Controls
             }
         }
 
-        private string caption;
+        [Localizable(true)]
         public string Caption
         {
             get { return caption; }
@@ -110,8 +118,8 @@ namespace Resto.Framework.GuiCommon.Controls
                 caption = value;
             }
         }
-
-        private Image banner;
+        
+        [Localizable(true)]
         public Image Banner
         {
             get { return banner; }

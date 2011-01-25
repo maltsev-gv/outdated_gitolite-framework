@@ -74,6 +74,7 @@ namespace Resto.Framework.UI.Common
             FillList();
         }
 
+        [Localizable(true)]
         public string Caption
         {
             get { return caption; }
@@ -249,16 +250,16 @@ namespace Resto.Framework.UI.Common
             }
             if (_selectedData.Count > 0)
             {
-                /// если оптимальный размер текста больше размера кнопки, то добавляется "окончание"
+                // если оптимальный размер текста больше размера кнопки, то добавляется "окончание"
                 Button.Text = visibleCaption;
                 string str = (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width) ? string.Format("...({0})", _selectedData.Count) : string.Empty;
                 visibleCaption += str;                
                 
                 int n = visibleCaption.Length - str.Length;
-                /// если оптимальный размер текста больше размера кнопки, то текст уменьшается
+                // если оптимальный размер текста больше размера кнопки, то текст уменьшается
                 while (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width && n > 0)
                 {
-                    /// удаляется один символ из строки
+                    // удаляется один символ из строки
                     visibleCaption = visibleCaption.Remove(n - 1, visibleCaption.Length > 0 ? 1:0);
                     Button.Text = visibleCaption;
                     n--;                    

@@ -126,6 +126,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        [Localizable(true)]
         public string FirstFieldName
         {
             get { return this.firstFieldName; }

@@ -58,9 +58,11 @@ namespace Resto.Framework.UI.Common
         private Image normalImage;
 
         [Description("Gets or sets the button hot image."), Category(CategoryName.Appearance), DefaultValue(null)]
+        [Localizable(true)]
         public Image HotImage { get; set; }
 
         [Description("Gets or sets the button pressed image."), Category(CategoryName.Appearance), DefaultValue(null)]
+        [Localizable(true)]
         public Image PressedImage { get; set; }
 
         protected override DevExpress.XtraEditors.ViewInfo.BaseStyleControlViewInfo CreateViewInfo()

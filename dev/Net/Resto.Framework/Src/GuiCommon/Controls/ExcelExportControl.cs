@@ -68,6 +68,7 @@ namespace Resto.Framework.UI.Common
             Button.Enabled = true;
         }
 
+        [Localizable(true)]
         public string Caption
         {
             get { return Button.Text; }

@@ -228,6 +228,7 @@ namespace Resto.Framework.UI.Common
             set { columnsRemovingAvailable = value; }
         }
 
+        [Localizable(true)]
         public string EmptyGridLabel
         {
             get { return emptyGridLabel; }
@@ -275,6 +276,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [Description("Шрифт надписи в гриде, когда грид пустой."), Category("Resto properties")]
+        [Localizable(true)]
         public Font EmptyGridLabelFont
         {
             get { return emptyGridLabelFont; }

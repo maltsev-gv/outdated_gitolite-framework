@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows.Forms;
 using System.Drawing;
 using DevExpress.XtraTab;
@@ -71,6 +72,7 @@ namespace Resto.Framework.UI.Common
         
         #region Properties
 
+        [Localizable(true)]
         public override string Text
         {
             get { return base.Text; }

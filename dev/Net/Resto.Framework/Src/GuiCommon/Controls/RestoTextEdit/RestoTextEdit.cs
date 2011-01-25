@@ -183,6 +183,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [Description(""), Category("Resto properties")]
+        [Localizable(true)]
         public string ErrorCaption
         {
             get { return errorCaption; }
@@ -194,6 +195,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [Description(""), Category("Resto properties")]
+        [Localizable(true)]
         public string ErrorMessage
         {
             get { return errorMessage; }
@@ -414,6 +416,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [Description(""), Category("Resto properties")]
+        [Localizable(true)]
         public string ErrorCaption
         {
             get { return Properties.ErrorCaption; }
@@ -421,6 +424,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [Description(""), Category("Resto properties")]
+        [Localizable(true)]
         public string ErrorMessage
         {
             get { return Properties.ErrorMessage; }
