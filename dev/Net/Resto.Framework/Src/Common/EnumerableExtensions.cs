@@ -278,7 +278,7 @@ namespace Resto.Framework.Common
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
-            
+
             var hashSet = new HashSet<TSource>();
             return sequence.FirstOrDefault(e => !hashSet.Add(e));
         }
@@ -293,7 +293,7 @@ namespace Resto.Framework.Common
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
-            
+
             var hashSet = new HashSet<TSource>();
             return sequence.Any(e => !hashSet.Add(e));
         }
@@ -641,6 +641,15 @@ namespace Resto.Framework.Common
                     yield return i;
                 i++;
             }
+        }
+
+        [NotNull]
+        public static HashSet<T> ToHashSet<T>([NotNull] this IEnumerable<T> sequence)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+
+            return new HashSet<T>(sequence);
         }
     }
 }
