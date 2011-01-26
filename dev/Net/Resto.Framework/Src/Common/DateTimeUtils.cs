@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
 {
@@ -112,22 +113,21 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Временный метод, для получения строки, описывающей колиство дней.
-        /// //TODO локализация
+        /// Временный метод, для получения строки, описывающей количество дней.
         /// </summary>
-        /// <param name="days"></param>
+        /// <param name="days">количество дней</param>
         /// <returns></returns>
         public static string GetStringRepresentationOfDaysCount(int days)
         {
             if (days >= 10 && days <= 20)
-                return "дней";
+                return Resources.DayForm3;
             int lastDigit = days % 10;
             if (lastDigit == 0
                 || lastDigit > 4)
-                return "дней";
+                return Resources.DayForm3;
             if (lastDigit == 1)
-                return "день";
-            return "дня";
+                return Resources.DayForm1;
+            return Resources.DayForm2;
         }
     }
 }
