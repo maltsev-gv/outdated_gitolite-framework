@@ -1,16 +1,8 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Concurrency;
-using System.Diagnostics;
-using System.Diagnostics.Contracts;
 using System.Disposables;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
-using System.Security.Permissions;
-using System.Threading;
 using JetBrains.Annotations;
 using log4net;
 
@@ -18,6 +10,24 @@ namespace Resto.Framework.Common
 {
     public static partial class ObservableExtensions
     {
+        public static ISubject<T> IgnoreNext<T>([NotNull] this ISubject<T> subject)
+        {
+            if (subject == null)
+                throw new ArgumentNullException("subject");
+
+            var wrapper = new Subject<T>();
+            wrapper.Where(_ => false).Subscribe(subject);
+            return wrapper;
+        }
+
+        public static IObservable<List<T>> AggregateToList<T>([NotNull] this IObservable<T> observable)
+        {
+            if (observable == null)
+                throw new ArgumentNullException("observable");
+
+            return observable.Aggregate(new List<T>(), (lst, item) => { lst.Add(item); return lst; });
+        }
+
         public static IObservable<TSource> RemotableForever<TSource>(this IObservable<TSource> source)
         {
             return new SerializableObservable<TSource>(new RemotableForeverObservable<TSource>(source));
@@ -73,7 +83,7 @@ namespace Resto.Framework.Common
     /// Использовать только в случае, когда нужна оптимизация отписки. Во всех остальных случаях использовать Subject<typeparamref name="T"/>
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public class LinkedListSubject<T> : ISubject<T>
+    public sealed class LinkedListSubject<T> : ISubject<T>
     {
         private readonly LinkedList<IObserver<T>> observers = new LinkedList<IObserver<T>>();
         

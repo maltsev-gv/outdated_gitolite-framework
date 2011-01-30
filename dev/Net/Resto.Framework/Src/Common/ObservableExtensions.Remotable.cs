@@ -1,18 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Security.Permissions;
-using System.Text;
 
 namespace Resto.Framework.Common
 {
     partial class ObservableExtensions
     {       
         [Serializable]
-        private class SerializableObservable<T> : IObservable<T>
+        private sealed class SerializableObservable<T> : IObservable<T>
         {
             private readonly RemotableForeverObservable<T> remotableObservable;
 
@@ -28,7 +24,7 @@ namespace Resto.Framework.Common
         }
 
         [Serializable]
-        private class SerializableObservableWithFeedback<T> : IObservable<T> where T : class, ISerializable
+        private sealed class SerializableObservableWithFeedback<T> : IObservable<T> where T : class, ISerializable
         {
             private readonly RemotableForeverObservable<T> remotableObservable;
 
@@ -44,7 +40,7 @@ namespace Resto.Framework.Common
         }
 
         [Serializable]
-        private class SerializableObserverWithFeedback<T> : IObserver<T> where T : class, ISerializable
+        private sealed class SerializableObserverWithFeedback<T> : IObserver<T> where T : class, ISerializable
         {
             private readonly RemotableForeverObserverWithFeedback<T> remotableObserver;
 
