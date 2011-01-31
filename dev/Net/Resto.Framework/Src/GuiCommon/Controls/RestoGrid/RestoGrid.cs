@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Text;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.Utils;
 using DevExpress.XtraGrid;
@@ -371,7 +372,7 @@ namespace Resto.Framework.UI.Common
             RefreshView();
         }
 
-        public void SetGroupPanelText(string text, GridView view)
+        private static void SetGroupPanelText(string text, GridView view)
         {
             CheckInitilization();
 
@@ -379,22 +380,17 @@ namespace Resto.Framework.UI.Common
 
             if (view.OptionsCustomization.AllowGroup)
             {
-                foreach (object column in view.Columns)
+                foreach (GridColumn column in view.Columns.OfType<GridColumn>())
                 {
-                    if (column is GridColumn)
+                    if (column.OptionsColumn.AllowGroup == DefaultBoolean.True && column.Caption != String.Empty)
                     {
-                        GridColumn gColumn = column as GridColumn;
-                        if (gColumn.OptionsColumn.AllowGroup == DefaultBoolean.True &&
-                            gColumn.Caption != String.Empty)
-                        {
-                            view.GroupPanelText += gColumn.Caption + ", ";
-                        }
+                        view.GroupPanelText += column.Caption + @", ";
                     }
                 }
 
                 if (view.GroupPanelText != String.Empty)
                 {
-                    view.GroupPanelText = " (" + view.GroupPanelText.Substring(0, view.GroupPanelText.Length - 2) + ")";
+                    view.GroupPanelText = @"(" + view.GroupPanelText.Substring(0, view.GroupPanelText.Length - 2) + @")";
                 }
             }
 
@@ -650,14 +646,10 @@ namespace Resto.Framework.UI.Common
                 view.ShownEditor += view_ShownEditor;
                 view.HiddenEditor += view_HiddenEditor;
 
-                if (view.GroupPanelText.IndexOf('(') < 0)
-                {
-                    SetGroupPanelText(view.GroupPanelText, view);
-                }
-                else
-                {
-                    SetGroupPanelText(view.GroupPanelText.Substring(0, view.GroupPanelText.IndexOf('(') - 1), view);
-                }
+                SetGroupPanelText(
+                    view.GroupPanelText.IndexOf('(') < 0
+                        ? view.GroupPanelText
+                        : view.GroupPanelText.Substring(0, view.GroupPanelText.IndexOf('(')), view);
 
                 view.Appearance.FocusedRow.BackColor = Color.LightSteelBlue;
                 view.Appearance.FocusedRow.ForeColor = Color.Black;
