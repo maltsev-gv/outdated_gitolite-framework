@@ -111,12 +111,15 @@ namespace Resto.Framework.Common.CardProcessor
         }
 
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type, ICardParserSettings settings);
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, ICardParserSettings settings);
         public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, IEnumerable<SubCardHandlerInfo> types);
         public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, EventHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
         public abstract void RemoveMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> successHandler);
         public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler);
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, int priority);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, int priority, ICardParserSettings settings);
 
         public void Attach()
         {

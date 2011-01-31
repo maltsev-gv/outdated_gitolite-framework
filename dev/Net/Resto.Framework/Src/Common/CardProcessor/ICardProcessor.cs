@@ -14,6 +14,12 @@ namespace Resto.Framework.Common.CardProcessor
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type);
         /// <summary>Подписаться на событие прокатки карты.</summary>
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type);
+        /// <summary>Подписаться на событие прокатки карты.</summary>
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, ICardParserSettings settings);
+        /// <summary>Подписаться на событие прокатки карты.</summary>
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, int priority);
+        /// <summary>Подписаться на событие прокатки карты.</summary>
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type, int priority, ICardParserSettings settings);
         /// <summary>Отписаться от события прокатки карты.</summary>
         void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler);
         /// <summary>Подписаться на событие прокатки карты, приводящей к обработке несколькими парсерами.</summary>
