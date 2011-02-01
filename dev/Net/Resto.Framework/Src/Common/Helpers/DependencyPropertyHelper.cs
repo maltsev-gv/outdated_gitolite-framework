@@ -549,6 +549,18 @@ namespace Resto.Framework.Common
             return DependencyPropertyHelper.RegisterReadOnly(expression, defaultValue, propertyChangedCallback);
         }
 
+        public static DependencyPropertyKey RegisterReadOnly<TProp>([NotNull] Expression<Func<TDepObj, TProp>> expression,
+            TProp defaultValue, [NotNull] PropertyChangedCallback propertyChangedCallback, [NotNull] CoerceValueCallback coerceValueCallback)
+        {
+            if (propertyChangedCallback == null)
+                throw new ArgumentNullException("propertyChangedCallback");
+            if (coerceValueCallback == null)
+                throw new ArgumentNullException("coerceValueCallback");
+
+            var metadata = new HandleChangesPropertyMetadata(defaultValue, propertyChangedCallback, coerceValueCallback);
+            return DependencyPropertyHelper.RegisterReadOnly(expression, metadata);
+        }
+
         /// <summary>
         /// Регистрирует <see cref="DependencyPropertyKey"/>.
         /// </summary>
