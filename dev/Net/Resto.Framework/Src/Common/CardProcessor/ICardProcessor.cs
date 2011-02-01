@@ -27,8 +27,8 @@ namespace Resto.Framework.Common.CardProcessor
         /// <summary>Отключить все доступные на данный момент процессоры.</summary>
         void Detach();
         /// <summary>Подписаться на событие о завершении прокатки карты. Обработчки вызваны или закончилось ошибкой.</summary>
-        void AddCardRollCompletedHandler(EventHandler сardRollCompletedHandler);
+        void AddCardRollCompletedHandler(EventHandler cardRollCompletedHandler);
         /// <summary>Отписаться от события о завершении прокатки карты.</summary>
-        void RemoveCardRollCompletedHandler(EventHandler сardRollCompletedHandler);
+        void RemoveCardRollCompletedHandler(EventHandler cardRollCompletedHandler);
     }
 }

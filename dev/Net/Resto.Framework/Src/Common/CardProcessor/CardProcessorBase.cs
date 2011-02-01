@@ -84,16 +84,16 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        public void AddCardRollCompletedHandler(EventHandler ñardRollCompletedHandler)
+        public void AddCardRollCompletedHandler(EventHandler cardRollCompletedHandler)
         {
-            completedHandlers.Add(ñardRollCompletedHandler);
+            completedHandlers.Add(cardRollCompletedHandler);
         }
 
-        public void RemoveCardRollCompletedHandler(EventHandler ñardRollCompletedHandler)
+        public void RemoveCardRollCompletedHandler(EventHandler cardRollCompletedHandler)
         {
-            if (completedHandlers.Contains(ñardRollCompletedHandler))
+            if (completedHandlers.Contains(cardRollCompletedHandler))
             {
-                completedHandlers.Remove(ñardRollCompletedHandler);
+                completedHandlers.Remove(cardRollCompletedHandler);
             }
         }
 
