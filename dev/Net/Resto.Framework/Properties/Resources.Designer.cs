@@ -193,11 +193,29 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Настройка конфигурации ресторана.
+        /// </summary>
+        internal static string HelpHelperShowPopupRestaurantSettings {
+            get {
+                return ResourceManager.GetString("HelpHelperShowPopupRestaurantSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Вставить.
         /// </summary>
         internal static string Paste {
             get {
                 return ResourceManager.GetString("Paste", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Список пуст.
+        /// </summary>
+        internal static string RestoGridEmpty {
+            get {
+                return ResourceManager.GetString("RestoGridEmpty", resourceCulture);
             }
         }
         

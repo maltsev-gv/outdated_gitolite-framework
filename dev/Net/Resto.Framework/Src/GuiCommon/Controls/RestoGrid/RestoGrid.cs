@@ -14,6 +14,7 @@ using DevExpress.XtraGrid.Registrator;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -67,7 +68,7 @@ namespace Resto.Framework.UI.Common
 
         private bool columnsRemovingAvailable = true;
         protected ToolStripItemCollection contextMenuItems;
-        private string emptyGridLabel = "Список пуст";
+        private string emptyGridLabel = Resources.RestoGridEmpty;
 
         private bool isCompletionClicked;
         private DefaultLayoutCallback layoutCallBack;

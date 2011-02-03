@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework
 {
@@ -72,7 +73,7 @@ namespace Resto.Framework
                 throw new InvalidOperationException(CLASS_NOT_INITIALIZED_MSG);
             }
 
-            Help.ShowPopup(ctrl, "Настройка конфигурации ресторана", new Point(ctrl.Left, ctrl.Top));
+            Help.ShowPopup(ctrl, Resources.HelpHelperShowPopupRestaurantSettings, new Point(ctrl.Left, ctrl.Top));
         } 
 
         #endregion

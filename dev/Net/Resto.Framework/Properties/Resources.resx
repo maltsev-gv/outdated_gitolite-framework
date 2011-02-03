@@ -166,4 +166,10 @@
   <data name="DayForm3" xml:space="preserve">
     <value>дней</value>
   </data>
+	<data name="HelpHelperShowPopupRestaurantSettings">
+		<value xml:space="preserve">Настройка конфигурации ресторана</value>
+	</data>
+	<data name="RestoGridEmpty">
+		<value xml:space="preserve">Список пуст</value>
+	</data>
 </root>
