@@ -7,7 +7,7 @@ namespace Resto.Framework.Common.Helpers
     {
         public static DateTime EndOfDay(this DateTime a)
         {
-            return a.AddDays(1).AddMilliseconds(-1.0);
+            return a.AddDays(1).Date.AddMilliseconds(-1.0);
         }
 
         public static bool MonthEquals(this DateTime a, DateTime b)
