@@ -142,5 +142,20 @@ namespace Resto.Framework.Common
             }
             stringBuilder.Remove(0, stringBuilder.Length);
         }
+
+        /// <summary>
+        /// Indicates whether a specified string is nullNothingnullptra null reference, empty, or consists only of white-space characters.
+        /// </summary>
+        /// <param name="str"></param>
+        public static bool IsNullOrEmptyOrWhiteSpace(this string str)
+        {
+            if (string.IsNullOrEmpty(str))
+                return true;
+
+            for (int i = 0; i < str.Length; i++)
+                if (!char.IsWhiteSpace(str, i))
+                    return false;
+            return true;
+        }
     }
 }

@@ -28,7 +28,7 @@ namespace Resto.Framework.Common
         
         public static CommandLineParameters Parse(string commandLine)
         {
-            CommandLineParameters parameters = new CommandLineParameters();
+            var parameters = new CommandLineParameters();
             foreach (var line in commandLine.Split(new[] { ParamDelimiter }, StringSplitOptions.RemoveEmptyEntries)
                            .Select(val => val.Trim())
                            .Where(val => !String.IsNullOrEmpty(val)))
@@ -65,7 +65,7 @@ namespace Resto.Framework.Common
         public override string ToString()
         {
             var sb = new StringBuilder();
-            foreach (var value in values)
+            foreach (var value in values.Where(v => !v.Value.IsNullOrEmptyOrWhiteSpace()))
             {
                 AppendParam(sb, value.Key, value.Value);
             }
