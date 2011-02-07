@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using System.Linq;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Testing
 {
@@ -206,34 +208,49 @@ namespace Resto.Framework.Testing
         }
 
         /// <summary>
-        /// Выполнить указанное действие несколько (1..10) раз
+        /// Выполнить указанное действие несколько (1..10) раз.
         /// </summary>
         /// <param name="action"></param>
-        public static void ExecuteSeveralTimes(Action action)
+        public static void ExecuteSeveralTimes([NotNull] Action action)
         {
             ExecuteSeveralTimes(action, 1, 10);
         }
 
         /// <summary>
-        /// Выполнить указанное действие несколько (<paramref name="minTimes"/>..<paramref name="maxTimes"/>) раз
+        /// Выполнить указанное действие несколько (<paramref name="minTimes"/>..<paramref name="maxTimes"/>) раз.
         /// </summary>
         /// <param name="action"></param>
         /// <param name="minTimes"></param>
         /// <param name="maxTimes"></param>
-        public static void ExecuteSeveralTimes(Action action, int minTimes, int maxTimes)
+        public static void ExecuteSeveralTimes([NotNull] Action action, int minTimes, int maxTimes)
         {
             ExecuteSeveralTimes(action, GetRandomInt32(minTimes, maxTimes));
         }
 
         /// <summary>
-        /// Выполнить указанное действие определённое число раз
+        /// Выполнить указанное действие определённое число раз.
         /// </summary>
         /// <param name="action"></param>
         /// <param name="times"></param>
-        public static void ExecuteSeveralTimes(Action action, int times)
+        public static void ExecuteSeveralTimes([NotNull] Action action, int times)
         {
             for (var i = 0; i < times; i++)
                 action();
+        }
+
+        public static IEnumerable<T> CreateSeveralItems<T>([NotNull] Func<T> fabric)
+        {
+            return CreateSeveralItems(fabric, 1, 10);
+        }
+
+        public static IEnumerable<T> CreateSeveralItems<T>([NotNull] Func<T> fabric, int minCount, int maxCount)
+        {
+            return CreateSeveralItems(fabric, GetRandomInt32(minCount, maxCount));
+        }
+
+        public static IEnumerable<T> CreateSeveralItems<T>([NotNull] Func<T> fabric, int count)
+        {
+            return Enumerable.Range(0, count).Select(_ => fabric());
         }
     }
 }

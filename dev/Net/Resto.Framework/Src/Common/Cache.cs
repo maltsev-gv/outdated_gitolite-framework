@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
-    public class Cache<TKey, TValue>
+    public sealed class Cache<TKey, TValue>
     {
         #region Fields
         private readonly Dictionary<TKey, TValue> cache = new Dictionary<TKey, TValue>();
@@ -50,7 +50,7 @@ namespace Resto.Framework.Common
         #endregion
     }
 
-    public class ThreadSafeCache<TKey, TValue>
+    public sealed class ThreadSafeCache<TKey, TValue>
     {
         #region Fields
         private readonly ReaderWriterLockSlim cacheLock = new ReaderWriterLockSlim();
