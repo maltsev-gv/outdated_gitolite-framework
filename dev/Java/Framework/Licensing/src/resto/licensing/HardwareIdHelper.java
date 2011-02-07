@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import org.apache.log4j.Logger;
 
 import java.math.BigInteger;
+import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
@@ -57,6 +58,18 @@ public class HardwareIdHelper
         return r;
     }
 
+    private static boolean hasAtLeastOneIPv4Address(NetworkInterface networkInterface)
+    {
+        Enumeration<InetAddress> addresses = networkInterface.getInetAddresses();
+        while (addresses.hasMoreElements()) {
+            InetAddress address = addresses.nextElement();
+            if (address instanceof Inet4Address) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static List<String> getAvailableMacAddresses()
     {
         //ќпредел€ем MAC адреса только один раз
@@ -70,6 +83,25 @@ public class HardwareIdHelper
                 NetworkInterface networkInterface = enumeration.nextElement();
 
                     log("Acquiring address for '%s'", networkInterface.getDisplayName());
+
+                // —етевой интерфейс не должен быть локальной петлей
+                if (networkInterface.isLoopback()){
+                    log("Is loopback. Skipped.");
+                    continue;
+                }
+
+                // .. не должен быть виртуальным
+                if (networkInterface.isVirtual()) {
+                    log("Is virtual. Skipped.");
+                    continue;
+                }
+
+                // .. должен содержать как минимум 1 адрес формата IPv4 (таким образом отсекаютс€ скрытые
+                // служебные интерфейсы дл€ IPv6)
+                if (!hasAtLeastOneIPv4Address(networkInterface)) {
+                    log("No IPv4 addresses found. Skipped.");
+                    continue;
+                }
 
                 byte[] val = networkInterface.getHardwareAddress();
                 if (val != null && val.length > 0) {
