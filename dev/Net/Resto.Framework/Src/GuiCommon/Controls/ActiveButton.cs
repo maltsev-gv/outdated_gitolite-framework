@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -28,13 +31,14 @@ namespace Resto.Framework.UI.Common
         private static readonly Dictionary<ActiveButtonType, string> buttonTextByType =
             new Dictionary<ActiveButtonType, string>();
 
+        [CanBeNull]
         private SubscribedControlWrap[] subscribedControls;
         private ActiveButtonType type = ActiveButtonType.RefreshButton;
 
         static ActiveButton()
         {
-            buttonTextByType[ActiveButtonType.RefreshButton] = "Обновить";
-            buttonTextByType[ActiveButtonType.ApplyButton] = "Применить";
+            buttonTextByType[ActiveButtonType.RefreshButton] = Resources.Refresh;
+            buttonTextByType[ActiveButtonType.ApplyButton] = Resources.Apply;
         }
 
         public ActiveButton()
@@ -82,60 +86,34 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void SubscribeControls(IEnumerable<SubscribedControlWrap> subscribedControlWraps)
+        private void SubscribeControls([NotNull] IEnumerable<SubscribedControlWrap> subscribedControlWraps)
         {
-            SubscribeControls(subscribedControlWraps, false);
+            foreach (var control in subscribedControlWraps.Select(cw => cw.SubscribedControl))
+            {
+                if (control is BaseEdit)
+                    ((BaseEdit)control).EditValueChanging += BaseEdit_EditValueChanging;
+
+                if (control is BaseCheckedListBoxControl)
+                    ((BaseCheckedListBoxControl)control).ItemCheck += MakeChanged;
+                else if (control is IChangeable)
+                    ((IChangeable)control).Changed += IChangeable_Changed;
+            }
         }
 
-        private void UnSubscribeControls(IEnumerable<SubscribedControlWrap> subscribedControlWraps)
-        {
-            SubscribeControls(subscribedControlWraps, true);
-        }
-
-        private void SubscribeControls(IEnumerable<SubscribedControlWrap> subscribedControlWraps, bool unSubscribe)
+        private void UnSubscribeControls([CanBeNull] IEnumerable<SubscribedControlWrap> subscribedControlWraps)
         {
             if (subscribedControlWraps == null)
-            {
                 return;
-            }
 
-            foreach (SubscribedControlWrap cw in subscribedControlWraps)
+            foreach (var control in subscribedControlWraps.Select(cw => cw.SubscribedControl))
             {
-                Control control = cw.SubscribedControl;
-
                 if (control is BaseEdit)
-                {
-                    if (unSubscribe)
-                    {
-                        ((BaseEdit)control).EditValueChanging -= BaseEdit_EditValueChanging;
-                    }
-                    else
-                    {
-                        ((BaseEdit)control).EditValueChanging += BaseEdit_EditValueChanging;
-                    }
-                }
+                    ((BaseEdit)control).EditValueChanging -= BaseEdit_EditValueChanging;
+
                 if (control is BaseCheckedListBoxControl)
-                {
-                    if (unSubscribe)
-                    {
-                        ((BaseCheckedListBoxControl)control).ItemCheck -= MakeChanged;
-                    }
-                    else
-                    {
-                        ((BaseCheckedListBoxControl)control).ItemCheck += MakeChanged;
-                    }
-                }
+                    ((BaseCheckedListBoxControl)control).ItemCheck -= MakeChanged;
                 else if (control is IChangeable)
-                {
-                    if (unSubscribe)
-                    {
-                        ((IChangeable)control).Changed -= IChangeable_Changed;
-                    }
-                    else
-                    {
-                        ((IChangeable)control).Changed += IChangeable_Changed;
-                    }
-                }
+                    ((IChangeable)control).Changed -= IChangeable_Changed;
             }
         }
 
@@ -177,19 +155,9 @@ namespace Resto.Framework.UI.Common
         private bool UseCustomeText()
         {
             if (String.IsNullOrEmpty(Text))
-            {
                 return false;
-            }
 
-            foreach (ActiveButtonType buttonType in buttonTextByType.Keys)
-            {
-                if (Text == buttonTextByType[buttonType])
-                {
-                    return false;
-                }
-            }
-
-            return true;
+            return buttonTextByType.Keys.All(buttonType => Text != buttonTextByType[buttonType]);
         }
 
         public void NoChanged()
@@ -223,10 +191,11 @@ namespace Resto.Framework.UI.Common
 
                 SubscribeToShortcuts();
 
-                Enabled = (type != ActiveButtonType.ApplyButton);
+                Enabled = type != ActiveButtonType.ApplyButton;
             }
         }
 
+        [CanBeNull]
         public SubscribedControlWrap[] SubscribedControls
         {
             get { return subscribedControls; }
@@ -240,27 +209,12 @@ namespace Resto.Framework.UI.Common
                     return;
                 }
 
-                List<Control> list = new List<Control>();
-
-                for (int i = 0; i < value.Length; i++)
-                {
-                    SubscribedControlWrap cw = value[i];
-
-                    if (cw.SubscribedControl == null ||
-                        list.Contains(cw.SubscribedControl))
-                    {
-                        continue;
-                    }
-
-                    list.Add(cw.SubscribedControl);
-                }
-
-                subscribedControls = new SubscribedControlWrap[list.Count];
-
-                for (int i = 0; i < list.Count; i++)
-                {
-                    subscribedControls[i] = new SubscribedControlWrap(list[i]);
-                }
+                subscribedControls = value
+                    .Select(cw => cw.SubscribedControl)
+                    .Where(subscribedControl => subscribedControl != null)
+                    .Distinct()
+                    .Select(subscribedControl => new SubscribedControlWrap(subscribedControl))
+                    .ToArray();
 
                 SubscribeControls(subscribedControls);
             }
@@ -306,14 +260,7 @@ namespace Resto.Framework.UI.Common
 
             public override string ToString()
             {
-                if (subscribedControl != null)
-                {
-                    return subscribedControl.Name;
-                }
-                else
-                {
-                    return string.Empty;
-                }
+                return subscribedControl != null ? subscribedControl.Name : string.Empty;
             }
         }
 

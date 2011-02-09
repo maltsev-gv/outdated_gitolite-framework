@@ -153,4 +153,10 @@
   <data name="DayForm3" xml:space="preserve">
     <value>days</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
 </root>
