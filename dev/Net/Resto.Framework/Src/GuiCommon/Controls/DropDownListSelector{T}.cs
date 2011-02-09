@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -11,14 +11,14 @@ namespace Resto.Framework.UI.Common
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList<T> SelectedItems
         {
-            get { return SelectedData.Cast<T>().ToList(); }
+            get { return new GenericListWrapper<T>(SelectedData); }
             set { SelectedData = (IList)value; }
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList<T> Items
         {
-            get { return Data.Cast<T>().ToList(); }
+            get { return new GenericListWrapper<T>(Data); }
             set { Data = (IList)value; }
         }
     }

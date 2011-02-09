@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
@@ -47,7 +48,7 @@ namespace Resto.Framework.UI.Common
             chooseAllMenuItem = new ToolStripMenuItem("Выбрать все", null);
             chooseNoneMenuItem = new ToolStripMenuItem("Очистить все", null);
 
-            chooseAllMenuItem.Click += new EventHandler(chooseAllMenuItem_Click);
+            chooseAllMenuItem.Click += chooseAllMenuItem_Click;
             chooseNoneMenuItem.Click += chooseNoneMenuItem_Click;
             OnSelectionChanged += DropDownListSelector_OnSelectionChanged;
             Button.ShowToolTips = true;
@@ -213,14 +214,7 @@ namespace Resto.Framework.UI.Common
         public bool IsAllItemsSelected()
         {
             if (_data.Count == 0) return false;
-            foreach (object o in _data)
-            {
-                if (!_selectedData.Contains(o))
-                {
-                    return false;
-                }
-            }
-            return true;
+            return _data.All(_selectedData.Contains);
         }
 
         public bool NoItemsSelected()
@@ -253,16 +247,16 @@ namespace Resto.Framework.UI.Common
                 // если оптимальный размер текста больше размера кнопки, то добавляется "окончание"
                 Button.Text = visibleCaption;
                 string str = (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width) ? string.Format("...({0})", _selectedData.Count) : string.Empty;
-                visibleCaption += str;                
-                
+                visibleCaption += str;
+
                 int n = visibleCaption.Length - str.Length;
                 // если оптимальный размер текста больше размера кнопки, то текст уменьшается
                 while (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width && n > 0)
                 {
                     // удаляется один символ из строки
-                    visibleCaption = visibleCaption.Remove(n - 1, visibleCaption.Length > 0 ? 1:0);
+                    visibleCaption = visibleCaption.Remove(n - 1, visibleCaption.Length > 0 ? 1 : 0);
                     Button.Text = visibleCaption;
-                    n--;                    
+                    n--;
                 }
             }
             else
@@ -274,22 +268,14 @@ namespace Resto.Framework.UI.Common
             {
                 visibleCaption = "Все";
             }
-            
+
             Button.Text = (Menu.Visible) ? "Закрыть" : visibleCaption;
-            
+
         }
 
         public List<T> GetSelectedData<T>()
         {
-            List<T> list = new List<T>();
-            foreach (object o in _selectedData)
-            {
-                if (o is T)
-                {
-                    list.Add((T)o);
-                }
-            }
-            return list;
+            return _selectedData.OfType<T>().ToList();
         }
 
         private void FillList()
@@ -301,8 +287,7 @@ namespace Resto.Framework.UI.Common
             Menu.Items.Add(toolStripSeparator2);
             foreach (object o in _data)
             {
-                ToolStripMenuItem item;
-                item = new ToolStripMenuItem(_listCaptionHandler(o));
+                ToolStripMenuItem item = new ToolStripMenuItem(_listCaptionHandler(o));
                 item.Click += item_Click;
                 item.Tag = o;
                 item.Text = _listCaptionHandler(o);
@@ -403,8 +388,7 @@ namespace Resto.Framework.UI.Common
                 }
                 if (OnClosing != null)
                 {
-                    ClosingDropDownListSelectorArgs arg = new ClosingDropDownListSelectorArgs();
-                    arg.Cancel = false;
+                    var arg = new ClosingDropDownListSelectorArgs { Cancel = false };
                     OnClosing(_selectedData, arg);
                     if (arg.Cancel)
                     {
