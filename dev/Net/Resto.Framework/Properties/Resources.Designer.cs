@@ -70,6 +70,33 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Все.
+        /// </summary>
+        internal static string All {
+            get {
+                return ResourceManager.GetString("All", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Очистить все.
+        /// </summary>
+        internal static string ClearAllAction {
+            get {
+                return ResourceManager.GetString("ClearAllAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Закрыть.
+        /// </summary>
+        internal static string CloseAction {
+            get {
+                return ResourceManager.GetString("CloseAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Копировать.
         /// </summary>
         internal static string Copy {
@@ -288,6 +315,15 @@ namespace Resto.Framework.Properties {
         internal static string RestoGridEmpty {
             get {
                 return ResourceManager.GetString("RestoGridEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Выбрать все.
+        /// </summary>
+        internal static string SelectAllAction {
+            get {
+                return ResourceManager.GetString("SelectAllAction", resourceCulture);
             }
         }
         

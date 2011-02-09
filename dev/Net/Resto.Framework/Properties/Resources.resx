@@ -196,4 +196,16 @@
 	<data name="ExcelExportControlOpenByExcelErrorMessage">
 		<value xml:space="preserve">Произошла ошибка при попытке открыть файл [{0}] в Excel.</value>
 	</data>
+	<data name="CloseAction">
+		<value xml:space="preserve">Закрыть</value>
+	</data>
+	<data name="SelectAllAction">
+		<value xml:space="preserve">Выбрать все</value>
+	</data>
+	<data name="ClearAllAction">
+		<value xml:space="preserve">Очистить все</value>
+	</data>
+	<data name="All">
+		<value xml:space="preserve">Все</value>
+	</data>
 </root>

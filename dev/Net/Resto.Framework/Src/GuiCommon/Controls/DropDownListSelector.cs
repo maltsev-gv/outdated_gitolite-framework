@@ -43,10 +43,10 @@ namespace Resto.Framework.UI.Common
             _listCaptionHandler = delegate(object o) { return o.ToString(); };
 
             closeMenuItem =
-                new ToolStripMenuItem("Закрыть", null,
-                                      delegate { Menu.Close(ToolStripDropDownCloseReason.CloseCalled); });
-            chooseAllMenuItem = new ToolStripMenuItem("Выбрать все", null);
-            chooseNoneMenuItem = new ToolStripMenuItem("Очистить все", null);
+                new ToolStripMenuItem(Resources.CloseAction, null,
+                                      (sender, args) => Menu.Close(ToolStripDropDownCloseReason.CloseCalled));
+            chooseAllMenuItem = new ToolStripMenuItem(Resources.SelectAllAction, null);
+            chooseNoneMenuItem = new ToolStripMenuItem(Resources.ClearAllAction, null);
 
             chooseAllMenuItem.Click += chooseAllMenuItem_Click;
             chooseNoneMenuItem.Click += chooseNoneMenuItem_Click;
@@ -266,10 +266,10 @@ namespace Resto.Framework.UI.Common
 
             if (IsAllItemsSelected())
             {
-                visibleCaption = "Все";
+                visibleCaption = Resources.All;
             }
 
-            Button.Text = (Menu.Visible) ? "Закрыть" : visibleCaption;
+            Button.Text = (Menu.Visible) ? Resources.CloseAction : visibleCaption;
 
         }
 
