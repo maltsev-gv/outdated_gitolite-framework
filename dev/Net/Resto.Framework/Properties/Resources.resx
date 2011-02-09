@@ -172,4 +172,28 @@
 	<data name="RestoGridEmpty">
 		<value xml:space="preserve">Список пуст</value>
 	</data>
+	<data name="GuiUtilWarningMessageCaption">
+		<value xml:space="preserve">Предупреждение</value>
+	</data>
+	<data name="GuiUtilInfoMessageCaption">
+		<value xml:space="preserve">Сообщение</value>
+	</data>
+	<data name="GuiUtilContinueWithUnsavedDataMessage">
+		<value xml:space="preserve">Несохраненные изменения будут утеряны. Продолжить?</value>
+	</data>
+	<data name="GuiUtilSaveDataQuestionMessage">
+		<value xml:space="preserve">Сохранить изменения?</value>
+	</data>
+	<data name="ExcelExportControlDefaultExcelFileExtension">
+		<value xml:space="preserve">.xls</value>
+	</data>
+	<data name="ExcelExportControlMaxColumnErrorMessage">
+		<value xml:space="preserve">Невозможно выполнить экспорт. Превышено допустимое количество колонок - 256.</value>
+	</data>
+	<data name="ExcelExportControlDefaultExportErrorMessage">
+		<value xml:space="preserve">Невозможно выполнить экспорт. Возможно превышено допустимое количество колонок - 256.</value>
+	</data>
+	<data name="ExcelExportControlOpenByExcelErrorMessage">
+		<value xml:space="preserve">Произошла ошибка при попытке открыть файл [{0}] в Excel.</value>
+	</data>
 </root>

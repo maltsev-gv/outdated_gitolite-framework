@@ -70,7 +70,7 @@ namespace Resto.Framework.Common
                         }
                         catch (Exception e)
                         {
-                            logWrapper.Log.Error("GuiUtil.ExecLater failed for " + runnable.Target + ":" + runnable.Method, e);
+                            logWrapper.Log.Error(string.Format("GuiUtil.ExecLater failed for {0}:{1}", runnable.Target, runnable.Method), e);
                         }
                     });
             }
@@ -89,7 +89,7 @@ namespace Resto.Framework.Common
         {
             return
                 ShowMessageBox(owner, message, caption,
-                               new DialogResult[] { DialogResult.Yes, DialogResult.No }, SystemIcons.Question, 0,
+                               new[] { DialogResult.Yes, DialogResult.No }, SystemIcons.Question, 0,
                                MessageBoxIcon.Question);
         }
 
@@ -108,14 +108,14 @@ namespace Resto.Framework.Common
         {
             XtraMessageBoxForm form = new XtraMessageBoxForm();
             form.KeyDown +=
-                delegate(object sender, KeyEventArgs e)
-                {
-                    if (e.KeyCode == Keys.Escape)
+                (sender, e) =>
                     {
-                        form.DialogResult = DialogResult.No;
-                        form.Close();
-                    }
-                };
+                        if (e.KeyCode == Keys.Escape)
+                        {
+                            form.DialogResult = DialogResult.No;
+                            form.Close();
+                        }
+                    };
             form.FormBorderStyle = FormBorderStyle.FixedSingle;
             form.StartPosition = FormStartPosition.CenterParent;
             form.ControlBox = true;
@@ -131,22 +131,22 @@ namespace Resto.Framework.Common
             switch (buttons)
             {
                 case MessageBoxButtons.OK:
-                    resultButtons = new DialogResult[] { DialogResult.OK };
+                    resultButtons = new[] { DialogResult.OK };
                     break;
                 case MessageBoxButtons.OKCancel:
-                    resultButtons = new DialogResult[] { DialogResult.OK, DialogResult.Cancel };
+                    resultButtons = new[] { DialogResult.OK, DialogResult.Cancel };
                     break;
                 case MessageBoxButtons.YesNo:
-                    resultButtons = new DialogResult[] { DialogResult.Yes, DialogResult.No };
+                    resultButtons = new[] { DialogResult.Yes, DialogResult.No };
                     break;
                 case MessageBoxButtons.RetryCancel:
-                    resultButtons = new DialogResult[] { DialogResult.Retry, DialogResult.Cancel };
+                    resultButtons = new[] { DialogResult.Retry, DialogResult.Cancel };
                     break;
                 case MessageBoxButtons.YesNoCancel:
-                    resultButtons = new DialogResult[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel };
+                    resultButtons = new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel };
                     break;
                 case MessageBoxButtons.AbortRetryIgnore:
-                    resultButtons = new DialogResult[] { DialogResult.Abort, DialogResult.Retry, DialogResult.Ignore };
+                    resultButtons = new[] { DialogResult.Abort, DialogResult.Retry, DialogResult.Ignore };
                     break;
             }
             Icon drawIcon = null;
@@ -210,14 +210,14 @@ namespace Resto.Framework.Common
         {
             XtraMessageBoxForm form = new XtraMessageBoxForm();
             form.KeyDown +=
-                delegate(object sender, KeyEventArgs e)
-                {
-                    if (e.KeyCode == Keys.Escape)
+                (sender, e) =>
                     {
-                        form.DialogResult = DialogResult.Cancel;
-                        form.Close();
-                    }
-                };
+                        if (e.KeyCode == Keys.Escape)
+                        {
+                            form.DialogResult = DialogResult.Cancel;
+                            form.Close();
+                        }
+                    };
             form.ControlAdded += delegate(object sender, ControlEventArgs e)
             {
                 if (e.Control.Text == Localizer.Active.GetLocalizedString(StringId.XtraMessageBoxYesButtonText))
@@ -229,7 +229,7 @@ namespace Resto.Framework.Common
             };
             return
                 form.ShowMessageBoxDialog(
-                    new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, cancelResult }, SystemIcons.Question, 1));
+                    new XtraMessageBoxArgs(null, owner, message, caption, new[] { DialogResult.Yes, cancelResult }, SystemIcons.Question, 1));
         }
 
         /// <summary>
@@ -274,7 +274,7 @@ namespace Resto.Framework.Common
             };
 
             return form.ShowMessageBoxDialog(
-                   new XtraMessageBoxArgs(null, owner, message, caption, new DialogResult[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel }, SystemIcons.Question, 1));
+                   new XtraMessageBoxArgs(null, owner, message, caption, new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel }, SystemIcons.Question, 1));
         }
 
         /// <summary>
@@ -307,7 +307,7 @@ namespace Resto.Framework.Common
         /// <param name="text">Текст предупреждающего сообщения.</param>
         public static DialogResult ShowWarningMessage(IWin32Window owner, string text)
         {
-            return ShowMessageBox(owner, text, "Предупреждение", new DialogResult[] { DialogResult.Yes, DialogResult.Cancel },
+            return ShowMessageBox(owner, text, Resources.GuiUtilWarningMessageCaption, new[] { DialogResult.Yes, DialogResult.Cancel },
                 SystemIcons.Warning, 0, MessageBoxIcon.Warning);        
         }
 
@@ -319,7 +319,7 @@ namespace Resto.Framework.Common
         /// <param name="caption">Заголовок сообщения.</param>
         public static void ShowInfoMessage(IWin32Window owner, string text, string caption)
         {
-            ShowMessageBox(owner, text, caption, new DialogResult[] { DialogResult.OK },
+            ShowMessageBox(owner, text, caption, new[] { DialogResult.OK },
                 SystemIcons.Information, 0, MessageBoxIcon.Information);
         }
 
@@ -330,19 +330,19 @@ namespace Resto.Framework.Common
         /// <param name="text">Текст информационного сообщения.</param>
         public static void ShowInfoMessage(IWin32Window owner, string text)
         {
-            ShowMessageBox(owner, text, "Сообщение", new DialogResult[] { DialogResult.OK },
+            ShowMessageBox(owner, text, Resources.GuiUtilInfoMessageCaption, new[] { DialogResult.OK },
                 SystemIcons.Information, 0, MessageBoxIcon.Information);
         }
 
         public static DialogResult ContinueWithUnsavedData(IWin32Window owner)
         {
-            return ShowConfirmationDialog(owner, "Несохраненные изменения будут утеряны. Продолжить?",
-                                                      "Предупреждение", "Да");
+            return ShowConfirmationDialog(owner, Resources.GuiUtilContinueWithUnsavedDataMessage,
+                                                      Resources.GuiUtilWarningMessageCaption, Resources.Yes);
         }
 
         public static DialogResult SaveDataQuestion(IWin32Window owner)
         {
-            return ShowMessageBox(owner, "Сохранить изменения?", "Предупреждение", MessageBoxButtons.YesNoCancel,
+            return ShowMessageBox(owner, Resources.GuiUtilSaveDataQuestionMessage, Resources.GuiUtilWarningMessageCaption, MessageBoxButtons.YesNoCancel,
                                   MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
         }
 
@@ -356,7 +356,7 @@ namespace Resto.Framework.Common
 
         public static Color MakeDarker(Color color)
         {
-            double factor = 0.7;
+            const double factor = 0.7;
             int a = Math.Max(0, (int)(color.A * factor));
             int r = Math.Max(0, (int)(color.R * factor));
             int g = Math.Max(0, (int)(color.G * factor));
@@ -366,7 +366,7 @@ namespace Resto.Framework.Common
 
         public static Color MakeBrighter(Color color)
         {
-            double factor = 0.7;
+            const double factor = 0.7;
             int a = Math.Min(255, (int)(color.A / factor));
             int r = Math.Min(255, (int)(color.R / factor));
             int g = Math.Min(255, (int)(color.G / factor));
@@ -376,7 +376,7 @@ namespace Resto.Framework.Common
 
         public static void SetTextBackColor(Control control, bool errorCondition)
         {
-            control.BackColor = errorCondition ? GuiUtil.ErrorBackColor : Color.White;
+            control.BackColor = errorCondition ? ErrorBackColor : Color.White;
         }
 
         #endregion

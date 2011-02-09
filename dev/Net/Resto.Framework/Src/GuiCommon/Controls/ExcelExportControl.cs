@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Drawing.Printing;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
@@ -13,8 +14,8 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraTreeList;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 using Resto.Framework.UI.Common.ExcelExport;
-using System.Linq;
 
 namespace Resto.Framework.UI.Common
 {
@@ -264,11 +265,11 @@ namespace Resto.Framework.UI.Common
             string fileName;
             try
             {
-                fileName = TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()) + ".xls";
+                fileName = TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()) + Resources.ExcelExportControlDefaultExcelFileExtension;
             }
             catch
             {
-                fileName = GuidGenerator.Next() + ".xls";
+                fileName = GuidGenerator.Next() + Resources.ExcelExportControlDefaultExcelFileExtension;
             }
             return OfficeHelper.GetNormalizeFilePath(OfficeHelper.TEMP_FOLDER_RESTO, fileName);
         }
@@ -306,9 +307,7 @@ namespace Resto.Framework.UI.Common
 
             if (view.VisibleColumns.Count > ExcelHelper.MAX_XLS_COLUMNS_COUNT)
             {
-                GuiUtil.ShowMessageBox(this,
-                                       "Невозможно выполнить экспорт. Превышено допустимое количество колонок - 256.",
-                                       "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlMaxColumnErrorMessage);
                 return;                
             }
 
@@ -429,9 +428,7 @@ namespace Resto.Framework.UI.Common
             }
             catch
             {
-                GuiUtil.ShowMessageBox(this,
-                                       "Невозможно выполнить экспорт. Возможно превышено допустимое количество колонок - 256.",
-                                       "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
                 return;
             }
 
@@ -484,10 +481,7 @@ namespace Resto.Framework.UI.Common
                 // .. пытаемся открыть файл с помощью ассоциированной программы
                 if (!ExcelFilesPostprocessor.OpenXlsFileWithoutExcel(exportFilePath))
                 {
-                    GuiUtil.ShowMessageBox(
-                        this,
-                        "Произошла ошибка при попытке открыть файл \"" + exportFilePath + "\" в Excel.",
-                        "Ошибка", new[] { DialogResult.OK }, null, 0, MessageBoxIcon.None);
+                    GuiUtil.ShowErrorMessage(this, string.Format(Resources.ExcelExportControlOpenByExcelErrorMessage, exportFilePath));
                 }
             }
 

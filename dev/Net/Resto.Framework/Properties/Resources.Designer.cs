@@ -193,6 +193,78 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .xls.
+        /// </summary>
+        internal static string ExcelExportControlDefaultExcelFileExtension {
+            get {
+                return ResourceManager.GetString("ExcelExportControlDefaultExcelFileExtension", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Невозможно выполнить экспорт. Возможно превышено допустимое количество колонок - 256..
+        /// </summary>
+        internal static string ExcelExportControlDefaultExportErrorMessage {
+            get {
+                return ResourceManager.GetString("ExcelExportControlDefaultExportErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Невозможно выполнить экспорт. Превышено допустимое количество колонок - 256..
+        /// </summary>
+        internal static string ExcelExportControlMaxColumnErrorMessage {
+            get {
+                return ResourceManager.GetString("ExcelExportControlMaxColumnErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Произошла ошибка при попытке открыть файл [{0}] в Excel..
+        /// </summary>
+        internal static string ExcelExportControlOpenByExcelErrorMessage {
+            get {
+                return ResourceManager.GetString("ExcelExportControlOpenByExcelErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Несохраненные изменения будут утеряны. Продолжить?.
+        /// </summary>
+        internal static string GuiUtilContinueWithUnsavedDataMessage {
+            get {
+                return ResourceManager.GetString("GuiUtilContinueWithUnsavedDataMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Сообщение.
+        /// </summary>
+        internal static string GuiUtilInfoMessageCaption {
+            get {
+                return ResourceManager.GetString("GuiUtilInfoMessageCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Сохранить изменения?.
+        /// </summary>
+        internal static string GuiUtilSaveDataQuestionMessage {
+            get {
+                return ResourceManager.GetString("GuiUtilSaveDataQuestionMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Предупреждение.
+        /// </summary>
+        internal static string GuiUtilWarningMessageCaption {
+            get {
+                return ResourceManager.GetString("GuiUtilWarningMessageCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Настройка конфигурации ресторана.
         /// </summary>
         internal static string HelpHelperShowPopupRestaurantSettings {
