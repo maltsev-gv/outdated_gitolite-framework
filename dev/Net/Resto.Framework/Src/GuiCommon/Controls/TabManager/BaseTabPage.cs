@@ -59,6 +59,7 @@ namespace Resto.Framework.UI.Common
         /// ¬ызываетьс€ при закрытии таба
         /// если возврашает true то таб закрываетьс€ если false то не закрываетьс€
         /// </summary>
+        /// <param name="control"> онтрол который был создан через метод <see cref="CreateControl"/></param>
         public abstract bool Closed(UserControl control);
 
         public string TabBaseName
