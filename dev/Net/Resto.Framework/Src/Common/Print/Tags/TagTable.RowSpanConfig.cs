@@ -3,9 +3,9 @@ using System.Linq;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public partial class TagTable
+    public sealed partial class TagTable
     {
-        private class IntArrayComparer : IEqualityComparer<List<int>>
+        private sealed class IntArrayComparer : IEqualityComparer<List<int>>
         {
             public bool Equals(List<int> x, List<int> y)
             {

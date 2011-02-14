@@ -6,15 +6,15 @@ namespace Resto.CashServer.Agent.Print.Tags
 {
     public abstract class TagBase : ITag
     {
-        private readonly string TagName;
+        private readonly string tagName;
         public string Name
         {
-            get { return TagName; }
+            get { return tagName; }
         }
 
         protected TagBase (string name)
         {
-            TagName = name;
+            tagName = name;
         }
 
         public virtual void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)

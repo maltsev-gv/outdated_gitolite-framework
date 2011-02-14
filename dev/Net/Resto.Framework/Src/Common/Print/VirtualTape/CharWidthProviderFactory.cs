@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using System.Text;
 
 namespace Resto.Framework.Common.Print.VirtualTape
 {
-    public class CharWidthProviderFactory
+    public static class CharWidthProviderFactory
     {
         public static readonly ICharWidthProvider DefaultCharWidthProvider;
-        public static readonly Dictionary<Encoding, ICharWidthProvider> Providers;
+        private static readonly Dictionary<Encoding, ICharWidthProvider> Providers;
 
         static CharWidthProviderFactory()
         {
@@ -27,7 +25,7 @@ namespace Resto.Framework.Common.Print.VirtualTape
                 : DefaultCharWidthProvider;
         }
 
-        private class CharWidthProviderGb2312 : ICharWidthProvider
+        private sealed class CharWidthProviderGb2312 : ICharWidthProvider
         {
             public int GetCharWidth(char c)
             {
@@ -35,7 +33,7 @@ namespace Resto.Framework.Common.Print.VirtualTape
             }
         }
         
-        private class CharWidthProviderBase64 : ICharWidthProvider
+        private sealed class CharWidthProviderBase64 : ICharWidthProvider
         {
             public int GetCharWidth(char c)
             {

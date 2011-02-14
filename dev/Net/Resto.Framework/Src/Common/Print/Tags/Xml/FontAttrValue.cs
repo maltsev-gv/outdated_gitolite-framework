@@ -9,9 +9,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
         /// <summary>Шрифт: первый, средний.</summary>
         F1,
         /// <summary>Шрифт: второй, крупный.</summary>
-        F2,
-        /// <summary>Шрифт: штрихкод.</summary>
-        BarCode,
+        F2
     }
 
     internal static class FontAttrValueExtensions
@@ -19,8 +17,7 @@ namespace Resto.CashServer.Agent.Print.Tags.Xml
         private static readonly Dictionary<FontAttrValue, string> Names = new Dictionary<FontAttrValue, string> {
             { FontAttrValue.F0, "f0" },
             { FontAttrValue.F1, "f1" },
-            { FontAttrValue.F2, "f2" },
-            { FontAttrValue.BarCode, "barcode" },
+            { FontAttrValue.F2, "f2" }
         };
 
         public static string GetName(this FontAttrValue self)

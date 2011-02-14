@@ -6,9 +6,9 @@ using Resto.Framework.Common;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public partial class TagTable
+    public sealed partial class TagTable
     {
-        private static void PreProcessZeroColSpans(XmlDocument doc, List<XmlNode> columns, List<XmlNode> cells)
+        private static void PreProcessZeroColSpans(List<XmlNode> columns, List<XmlNode> cells)
         {
             // TODO <ap> Подсчитывать количество незанятых ячеек до конца строки
             foreach (XmlNode cell in cells.Where(cell => GetIntAttr(cell, COLSPAN_ATTR, 1) == 0))
@@ -95,7 +95,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             }
         }
 
-        private class AutoWidthColumnInfo
+        private sealed class AutoWidthColumnInfo
         {
             public XmlNode Node { get; set; }
             public int MaxCellWidth { get; set; }

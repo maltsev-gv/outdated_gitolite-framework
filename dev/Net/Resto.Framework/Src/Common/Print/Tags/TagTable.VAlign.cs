@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Resto.CashServer.Agent.Print.Tags {
     public partial class TagTable {
-        private class VAlign
+        private sealed class VAlign
         {
             public static readonly VAlign Top = new VAlign((lines, lineFonts, maxLinesCount, c) =>
             {

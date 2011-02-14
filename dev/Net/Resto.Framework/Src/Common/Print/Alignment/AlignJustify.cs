@@ -6,7 +6,7 @@ using Resto.Framework.Common.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Alignment
 {
-    public class AlignJustify : AlignBase
+    public sealed class AlignJustify : AlignBase
     {
         private const string Space = " ";
 

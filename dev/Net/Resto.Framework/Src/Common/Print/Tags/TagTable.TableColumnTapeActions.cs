@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public partial class TagTable
+    public sealed partial class TagTable
     {
-        private class TableColumnTapeActions : Dictionary<string, Dictionary<string, Action<TableColumnTape>>>
+        private sealed class TableColumnTapeActions : Dictionary<string, Dictionary<string, Action<TableColumnTape>>>
         {
             public void Add(string name, string value, Action<TableColumnTape> action)
             {

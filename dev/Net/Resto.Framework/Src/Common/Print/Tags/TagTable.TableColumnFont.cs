@@ -2,11 +2,11 @@
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public partial class TagTable
+    public sealed partial class TagTable
     {
-        private class TableColumnFont : Font
+        private sealed class TableColumnFont : Font
         {
-            public string ParentEsc { get; set; }
+            public string ParentEsc { get; private set; }
 
             public TableColumnFont(Font font)
             {

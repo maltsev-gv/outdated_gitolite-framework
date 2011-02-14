@@ -1,6 +1,6 @@
 ﻿namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 {
-    public class WrapFormatter : ITextBlockFormatter
+    public sealed class WrapFormatter : ITextBlockFormatter
     {
         public void Format(ITextBlock textBlock, string text, int position, int lineLength)
         {

@@ -7,7 +7,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagDoc : TagBase
+    public sealed class TagDoc : TagBase
     {
         internal const string LINE_TAG = "line";
         private const string ALIGN_ATTRIBUTE = "align";
@@ -48,7 +48,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             base.Format(tape, node, tags);
         }
 
-        private class ActionDictionary : Dictionary<string, Dictionary<string, Action<ITape>>>
+        private sealed class ActionDictionary : Dictionary<string, Dictionary<string, Action<ITape>>>
         {
             public void Add(string name, string value, Action<ITape> action)
             {

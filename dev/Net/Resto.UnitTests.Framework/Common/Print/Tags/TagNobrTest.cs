@@ -11,7 +11,7 @@ using Resto.Framework.Testing;
 namespace Resto.UnitTests.Framework.Common.Print.Tags
 {
     [TestFixture]
-    public class TagNobrTest : TestFixtureBase
+    public sealed class TagNobrTest : TestFixtureBase
     {
         [Test]
         public void TagNobr_Format()

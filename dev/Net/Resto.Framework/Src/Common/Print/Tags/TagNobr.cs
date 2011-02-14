@@ -4,7 +4,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagNobr : TagBase
+    public sealed class TagNobr : TagBase
     {
         public static readonly TagNobr Instance;
 

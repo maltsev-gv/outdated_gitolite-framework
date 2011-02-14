@@ -9,7 +9,7 @@ namespace Resto.CashServer.Agent.Print.Tags
     /// <summary>
     /// Тэг, задающий параметры выравнивания строк на ленте
     /// </summary>
-    public class TagAlign : TagBase
+    public sealed class TagAlign : TagBase
     {
         /// <summary>
         /// Задает выравнивание "по центру"

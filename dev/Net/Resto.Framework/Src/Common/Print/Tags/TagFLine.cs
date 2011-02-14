@@ -4,7 +4,8 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagFLine : TagBase
+    /// TODO это где нужно? и что делает?
+    public sealed class TagFLine : TagBase
     {
         private const string SYMBOLS_ATTRIBUTE = "symbols";
         

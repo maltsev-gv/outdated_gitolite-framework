@@ -6,7 +6,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagFont : TagBase
+    public sealed class TagFont : TagBase
     {
         public readonly static TagFont F0;
         public readonly static TagFont F1;

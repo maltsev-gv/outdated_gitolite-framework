@@ -7,7 +7,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagFormatter : TagBase
+    public sealed class TagFormatter : TagBase
     {
         public readonly static TagFormatter Cut;
         public readonly static TagFormatter Split;

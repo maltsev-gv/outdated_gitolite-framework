@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace Resto.CashServer.Agent.Print.TextBlockFormatters
 {
-    public class SplitFormatter : ITextBlockFormatter
+    public sealed class SplitFormatter : ITextBlockFormatter
     {
         private const int LineStartDefault = 0;
         private const int WhiteSpaceDefaultIndex = -1;

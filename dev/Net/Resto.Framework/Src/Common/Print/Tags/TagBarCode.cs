@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Xml;
-using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
@@ -20,7 +19,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             Instance = new TagBarCode();
         }
 
-        private TagBarCode() : base(FontAttrValue.BarCode.GetName()) { }
+        private TagBarCode() : base("barcode") { }
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
@@ -28,13 +27,12 @@ namespace Resto.CashServer.Agent.Print.Tags
                 return;
 
             var barCodeFont = tape.Fonts.BarCode;
-            if (barCodeFont != null && barCodeFont.IsSupported)
-            {
-                Font oldFont = tape.CurrentFont;
-                tape.SetFont(barCodeFont);
-                tape.AppendLineWithoutFormatting(node.ChildNodes[0].Value + barCodeFont.EndEsc);
-                tape.SetFont(oldFont);
-            }
+            if (barCodeFont == null || !barCodeFont.IsSupported) 
+                return;
+            var oldFont = tape.CurrentFont;
+            tape.SetFont(barCodeFont);
+            tape.AppendLineWithoutFormatting(node.ChildNodes[0].Value + barCodeFont.EndEsc);
+            tape.SetFont(oldFont);
         }
     }
 }

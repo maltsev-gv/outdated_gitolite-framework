@@ -3,7 +3,7 @@
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     /// <summary>Горизонтальное выравнивание текста в ячейке или столбце таблицы.</summary>
-    public class AlignAttr : XAttribute
+    public sealed class AlignAttr : XAttribute
     {
         private AlignAttr(AlignAttrValue value) : base(TagTable.ALIGN_ATTRIBUTE, value.GetName()) { }
 

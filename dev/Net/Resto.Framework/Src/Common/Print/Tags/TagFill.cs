@@ -4,7 +4,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagFill : TagBase
+    public sealed class TagFill : TagBase
     {
         internal const string SYMBOLS_ATTRIBUTE = "symbols";
 

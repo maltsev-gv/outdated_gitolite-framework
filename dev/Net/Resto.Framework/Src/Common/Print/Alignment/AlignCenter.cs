@@ -3,7 +3,7 @@ using Resto.Framework.Common.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Alignment
 {
-    public class AlignCenter : AlignBase
+    public sealed class AlignCenter : AlignBase
     {
         public static readonly AlignCenter Instance;
 

@@ -7,7 +7,7 @@ using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
-    public partial class TagTable : TagBase
+    public sealed partial class TagTable : TagBase
     {
         internal const string COLUMNS_TAG = "columns";
         internal const string CELLS_TAG = "cells";
@@ -39,7 +39,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                 return;
 
             // Preprocess tags
-            PreProcessZeroColSpans(node.OwnerDocument, columns, cells);
+            PreProcessZeroColSpans(columns, cells);
             int cellSpacing = GetIntAttr(node, CELLSPACING_ATTR, 1);
             if (cellSpacing != 0)
                 PreProcessCellSpacing(node.OwnerDocument, columns, cells, cellSpacing);

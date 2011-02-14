@@ -1,6 +1,6 @@
 ﻿namespace Resto.CashServer.Agent.Print.Tags
 {
-    public class TagUtil : TagBase
+    public sealed class TagUtil : TagBase
     {
         public static readonly TagUtil Bell;
 
