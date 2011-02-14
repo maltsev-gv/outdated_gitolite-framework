@@ -214,4 +214,7 @@
 	<data name="All">
 		<value xml:space="preserve">Все</value>
 	</data>
+	<data name="HelpFileNameIsNull">
+		<value xml:space="preserve">{0} не может быть null.</value>
+	</data>
 </root>

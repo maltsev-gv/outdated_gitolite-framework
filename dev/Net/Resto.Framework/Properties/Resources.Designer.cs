@@ -301,6 +301,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} не может быть null..
+        /// </summary>
+        internal static string HelpFileNameIsNull {
+            get {
+                return ResourceManager.GetString("HelpFileNameIsNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Настройка конфигурации ресторана.
         /// </summary>
         internal static string HelpHelperShowPopupRestaurantSettings {

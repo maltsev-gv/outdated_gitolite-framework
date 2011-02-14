@@ -44,7 +44,7 @@ namespace Resto.Framework
         {
             if (helpFileName == null)
             {
-                throw new ArgumentOutOfRangeException("helpFileName", "helpFileName не может быть null.");
+                throw new ArgumentOutOfRangeException("helpFileName", string.Format(Resources.HelpFileNameIsNull, helpFileName));
             }
             helpFile = helpFileName;
         }
