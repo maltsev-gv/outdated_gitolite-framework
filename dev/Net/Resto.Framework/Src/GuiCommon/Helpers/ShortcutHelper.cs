@@ -62,6 +62,12 @@ namespace Resto.Framework.UI.Common
                     if (keysList != null && keysList.Contains(e.KeyData))
                     {
                         button.PerformClick();
+
+                        if (!controlButtonKeysAssoc.ContainsKey(curControl))
+                        {
+                            // если контрол был удалён из списка <see cref="control_Disposed" />
+                            break;
+                        }
                     }
                 }
             }
