@@ -543,7 +543,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var nums = new[] { 0, 1, 2 };
             var reverse = new int[3];
 
-            Rand.Shuffle(nums);
+            Rand.ShuffleInPlace(nums);
             Array.ForEach(nums, i => reverse[nums[i]] = i);
 
             var attr = doc.CreateAttribute(attrName);

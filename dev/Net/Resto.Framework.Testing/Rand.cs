@@ -206,7 +206,10 @@ namespace Resto.Framework.Testing
             return objects[GetRandomInt32(0, objects.Length)];
         }
 
-        public static void Shuffle<T>(IList<T> items)
+        /// <summary>
+        /// Перемешивает элементы на месте.
+        /// </summary>        
+        public static void ShuffleInPlace<T>([NotNull] IList<T> items)
         {
             var n = items.Count;
             while (n > 1)
@@ -217,6 +220,17 @@ namespace Resto.Framework.Testing
                 items[n] = items[k];
                 items[k] = temp;
             }
+        }
+
+        /// <summary>
+        /// Возвращает исходные элементы в перемешанном виде.
+        /// </summary>        
+        [NotNull]
+        public static IList<T> Shuffle<T>([NotNull] IEnumerable<T> items)
+        {
+            var result = new List<T>(items);
+            ShuffleInPlace(result);
+            return result;
         }
 
         /// <summary>

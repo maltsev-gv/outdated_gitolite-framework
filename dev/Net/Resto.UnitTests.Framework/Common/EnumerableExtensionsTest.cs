@@ -68,11 +68,11 @@ namespace Resto.UnitTests.Framework.Common
         public void EnumerableExtensions_HasDuplicates()
         {
             var seq = new[] { 1, 2, 3 };
-            Rand.Shuffle(seq);
+            Rand.ShuffleInPlace(seq);
             Assert.False(seq.HasDuplicates());
             
             seq = new[] { 1, 2, 3, 2 };
-            Rand.Shuffle(seq);
+            Rand.ShuffleInPlace(seq);
             Assert.True(seq.HasDuplicates());
 
             seq = new int[0];
@@ -92,11 +92,11 @@ namespace Resto.UnitTests.Framework.Common
         public void EnumerableExtensions_FirstDuplicateOrDefault()
         {
             var seq = new[] { 1, 2, 3 };
-            Rand.Shuffle(seq);
+            Rand.ShuffleInPlace(seq);
             Assert.AreEqual(default(int), seq.FirstDuplicateOrDefault());
             
             seq = new[] { 1, 2, 3, 2 };
-            Rand.Shuffle(seq);
+            Rand.ShuffleInPlace(seq);
             Assert.AreEqual(2, seq.FirstDuplicateOrDefault());
 
             seq = new int[0];
