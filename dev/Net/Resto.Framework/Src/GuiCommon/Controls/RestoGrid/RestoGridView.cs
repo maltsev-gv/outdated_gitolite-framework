@@ -198,6 +198,35 @@ namespace Resto.Framework.UI.Common
             base.SetGridControl(grid);
         }
 
+        public void DoWithDataUpdate(Action action)
+        {
+            BeginDataUpdate();
+            try
+            {
+                action();
+                RefreshData();
+            }
+            finally 
+            {
+                EndDataUpdate();
+            }
+        }
+
+        public TResult DoWithDataUpdate<TResult>(Func<TResult> action)
+        {
+            BeginDataUpdate();
+            try
+            {
+                TResult result = action();
+                RefreshData();
+                return result;
+            }
+            finally
+            {
+                EndDataUpdate();
+            }
+        }
+
         #endregion Methods
 
         #region Implementation
