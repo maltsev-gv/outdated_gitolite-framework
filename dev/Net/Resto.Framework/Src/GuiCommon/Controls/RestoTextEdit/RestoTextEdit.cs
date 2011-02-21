@@ -250,7 +250,6 @@ namespace Resto.Framework.UI.Common
         private const char decimalSeparator = ',';
 
         private bool shouldSelectAllOnMouseUp = true;
-        private bool leaved;
         private bool suppresCheckValue = false;
 
         static RestoTextEdit()
@@ -272,13 +271,13 @@ namespace Resto.Framework.UI.Common
             KeyDown += RestoTextEdit_KeyDown;
             KeyPress += RestoTextEdit_KeyPress;
             Enter += RestoTextEdit_Enter;
-            Leave += RestoTextEdit_Leave;
+            Validating += RestoTextEdit_Validating;
             MouseUp += RestoTextEdit_MouseUp;
             Properties.Changed += Properties_Changed;
             Properties.KeyPress += RestoTextEdit_KeyPress;
             Properties.KeyDown += RestoTextEdit_KeyDown;
             Properties.Enter += RestoTextEdit_Enter;
-            Properties.Leave += RestoTextEdit_Leave;
+            Properties.Validating += RestoTextEdit_Validating;
             Properties.MouseUp += RestoTextEdit_MouseUp;
             Properties.PropertiesAssigned += Properties_PropertiesAssigned;
         }
@@ -334,25 +333,9 @@ namespace Resto.Framework.UI.Common
             SelectionLength = base.Text.Length;
         }
 
-        private void RestoTextEdit_Leave(object sender, EventArgs e)
+        private void RestoTextEdit_Validating(object sender, CancelEventArgs e)
         {
-            lock (this)
-            {
-                if (leaved)
-                {
-                    return;
-                }
-                leaved = true;
-            }
-
-            shouldSelectAllOnMouseUp = true;
-
-            if (!Properties.Parser.ValueIsValid(base.EditValue))
-            {
-                GuiUtil.ShowMessageBox(this, Properties.ErrorMessage, Properties.ErrorCaption, new[] { DialogResult.OK }, null, 0, 0);
-                Focus();
-            }
-            leaved = false;
+            shouldSelectAllOnMouseUp = true;            
         }
 
         private void RestoTextEdit_MouseUp(object sender, MouseEventArgs e)
