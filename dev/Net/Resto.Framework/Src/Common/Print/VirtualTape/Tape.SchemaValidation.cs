@@ -33,7 +33,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private static void SchemaValidationEventHandler(object sender, ValidationEventArgs args)
         {
             Debug.WriteLine("Print doc validation: " + args.Severity + " " + args.Message);
-            Debug.WriteLineIf(args.Exception!=null, args.Exception.Message);
             // Printing document validation error. Details in args.Message, args.Exception.
             if (args.Severity==XmlSeverityType.Error)
                 throw new InvalidOperationException("Printing document schema validation error");
