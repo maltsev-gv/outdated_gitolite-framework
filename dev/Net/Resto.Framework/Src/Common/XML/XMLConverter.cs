@@ -5,6 +5,7 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 using System.Xml;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Data;
 
@@ -75,7 +76,7 @@ namespace Resto.Framework.Xml
             }
 
             // если не находим - разворачиваем Nullable<T> в T (конвертер для них один и тот же)
-            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof (Nullable<>))
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
             {
                 type = type.GetGenericArguments()[0];
             }
@@ -255,8 +256,10 @@ namespace Resto.Framework.Xml
             return (T)ParseXml(obj.GetType(), new XmlTextReader(new StringReader(xml)), new UpdateEntitiesCache(EntityManager.INSTANCE), true);
         }
 
-        public static void ShallowCopy<T>(T from, T to)
+        public static void ShallowCopy<T>([NotNull] T from, [NotNull] T to)
         {
+            if (ReferenceEquals(from, to))
+                return;
             if (from.GetType() != to.GetType()) throw new ConverterException("Cannot copy objects of different types: " + from.GetType() + " and " + to.GetType());
             CompoundConverter converter = (CompoundConverter)GetConverter(from.GetType());
             converter.ShallowCopy(from, to);
@@ -269,7 +272,9 @@ namespace Resto.Framework.Xml
         /// <typeparam name="TTo">Тип побъекта для установки полей. Должен совпадать или быть наследником <typeparamref name="TFrom"/>.</typeparam>
         /// <param name="from">Источник.</param>
         /// <param name="to">Объект для установки полей.</param>
-        public static void FieldsCopy<TFrom, TTo>(TFrom from, TTo to) where TFrom : class where TTo : TFrom
+        public static void FieldsCopy<TFrom, TTo>(TFrom from, TTo to)
+            where TFrom : class
+            where TTo : TFrom
         {
             CompoundConverter converter = (CompoundConverter)GetConverter(from.GetType());
             converter.FieldsCopy(from, to);
@@ -328,12 +333,12 @@ namespace Resto.Framework.Xml
 
         private static Boolean IsEnumClass(ICustomAttributeProvider type)
         {
-            return type.GetCustomAttributes(typeof(EnumClass), false).Length > 0;
+            return type.IsDefined(typeof(EnumClass), false);
         }
 
         private static Boolean IsFlag(ICustomAttributeProvider type)
         {
-            return type.GetCustomAttributes(typeof(FlagsAttribute), false).Length > 0;
+            return type.IsDefined(typeof(FlagsAttribute), false);
         }
 
         public static string ObjectToString(object value)

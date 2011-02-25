@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 
 namespace Resto.Framework.Data
@@ -57,12 +58,9 @@ namespace Resto.Framework.Data
         private static string ComputeClassName(ICustomAttributeProvider type)
         {
             object[] attrs = type.GetCustomAttributes(typeof(DataClass), false);
-            foreach (object a in attrs)
+            foreach (DataClass a in attrs.OfType<DataClass>())
             {
-                if (a is DataClass)
-                {
-                    return ((DataClass)a).Name;
-                }
+                return (a).Name;
             }
             throw new ArgumentException("Attribute [DataClass] must be defined for " + type);
         }

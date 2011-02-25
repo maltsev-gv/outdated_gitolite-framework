@@ -75,10 +75,9 @@ namespace Resto.Framework.Xml
                         {
                             if (dict.Contains(keyItem))
                             {
-                                XMLConverter.ObjectToString(valueItem);
                                 logWrapper.Log.WarnFormat(
                                     "Key already exists. Can not add item with key '{0}' and value '{1}'",
-                                    XMLConverter.ObjectToString(keyItem), 
+                                    XMLConverter.ObjectToString(keyItem),
                                     XMLConverter.ObjectToString(valueItem));
                             }
                             else
@@ -119,7 +118,7 @@ namespace Resto.Framework.Xml
 
         public string ObjectToString(object value, int depth)
         {
-            IDictionary dict = (IDictionary) value;
+            IDictionary dict = (IDictionary)value;
 
             if (depth == 0)
             {

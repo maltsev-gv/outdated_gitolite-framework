@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
@@ -21,14 +23,14 @@ namespace Resto.Framework.Common
         /// <typeparam name="T">“ип аттрибута</typeparam>
         /// <param name="assembly">—борка</param>
         /// <returns>јттрибут</returns>
+        [CanBeNull]
         public static T GetAssemblyCustomAttribute<T>(Assembly assembly) where T : Attribute
         {
             if (assembly == null)
             {
-                throw new ArgumentNullException("Assembly");
+                throw new ArgumentNullException("assembly");
             }
-            object[] attr = assembly.GetCustomAttributes(typeof(T), false);
-            return (attr.Length > 0) ? (T)attr[0] : default(T);
+            return assembly.GetCustomAttributes(typeof(T), false).Cast<T>().FirstOrDefault();
         }
 
         /// <summary>
@@ -57,7 +59,7 @@ namespace Resto.Framework.Common
         public static T GetInstanceFrom<T>(string assemblyName, string typeName)
         {
             AppDomain domain;
-            return GetInstanceFrom<T>(assemblyName, typeName, false, out domain);   
+            return GetInstanceFrom<T>(assemblyName, typeName, false, out domain);
         }
 
         /// <summary>
@@ -70,7 +72,7 @@ namespace Resto.Framework.Common
         /// <param name="separateDomain">true - сборка будет загружена в отдельный домен / false - в текущий</param>
         /// <param name="domain">AppDomain, куда загружена сборка</param>
         /// <returns>“ипизированный экземпл€р объекта</returns>
-        public static T GetInstanceFrom<T>(string assemblyNameOrPath, string typeName, bool separateDomain, 
+        public static T GetInstanceFrom<T>(string assemblyNameOrPath, string typeName, bool separateDomain,
             out AppDomain domain)
         {
             // получаем путь к сборке
@@ -91,7 +93,7 @@ namespace Resto.Framework.Common
             if (separateDomain)
             {
                 // создаем домен приложени€ и загружаем в него сборку
-                AppDomainSetup setup = 
+                AppDomainSetup setup =
                     new AppDomainSetup
                         {
                             ApplicationBase = AppDomain.CurrentDomain.BaseDirectory

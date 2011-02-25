@@ -29,14 +29,14 @@ namespace Resto.Framework.Xml
         #region Оптимизация чтения/записи данных в объекты
 
         // Делегат для доступа к RtFieldInfo.GetValue
-        internal delegate object GetValueDelegate(object obj, bool doVisibilityCheck, 
+        internal delegate object GetValueDelegate(object obj, bool doVisibilityCheck,
             bool doCheckConsistency);
 
         // Делегат для доступа к RtFieldInfo.SetValue
         internal delegate void SetValueDelegate(
             object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture,
             bool doVisibilityCheck, bool doCheckConsistency);
-        
+
         /// <summary>
         /// Вспомогательный класс для быстрого чтения / записи полей объектов через Reflection.
         /// В отличие от стандартной реализации (MemberInfo.GetValue / SetValue), 
@@ -128,8 +128,8 @@ namespace Resto.Framework.Xml
 
         static CompoundConverter()
         {
-            stringConverter = XMLConverter.GetConverter(typeof (string));
-            idField = new FieldInfoEx(typeof (Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
+            stringConverter = XMLConverter.GetConverter(typeof(string));
+            idField = new FieldInfoEx(typeof(Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
         }
 
         /// <summary>
@@ -147,7 +147,7 @@ namespace Resto.Framework.Xml
         private static Action<PersistedEntity> PersistedEntityCheck
         {
             get { return overridedPersistedEntityCheck ?? defaultPersistedEntityCheck; }
-        }        
+        }
 
         /// <summary>
         /// Указать поле, которое будет игнорироваться при сериализации/десериализации
@@ -169,7 +169,7 @@ namespace Resto.Framework.Xml
         /// <param name="createInstanceDelegate">Метод создания экземпляра</param>
         public static void SetDefaultCreateInstanceDelegate(CreateInstanceDelegate createInstanceDelegate)
         {
-            defaultCreateInstance = createInstanceDelegate;    
+            defaultCreateInstance = createInstanceDelegate;
         }
 
         /// <summary>
@@ -188,10 +188,10 @@ namespace Resto.Framework.Xml
 
             fields = new List<FieldInfoEx>();
 
-            
+
             // сразу определяем, какой метод будет использоваться для создания экземпляров
-            createInstance = typesWithOverridedCreateInstance.ContainsKey(type) 
-                ? typesWithOverridedCreateInstance[type] 
+            createInstance = typesWithOverridedCreateInstance.ContainsKey(type)
+                ? typesWithOverridedCreateInstance[type]
                 : defaultCreateInstance;
 
             helper = new XmlCompoundHelper(type.ToString());
@@ -208,22 +208,22 @@ namespace Resto.Framework.Xml
                     if (field.IsStatic)
                         continue;
 
-                    if (field.FieldType.IsSubclassOf(typeof(Delegate)))
-                        continue;
-                   
-                    if (field.GetCustomAttributes(typeof(Transient), false).Length > 0)
+                    if ((ignoredFields != null) && (ignoredFields.Contains(field)))
                         continue;
 
-                    if ((ignoredFields != null) && (ignoredFields.Contains(field)))
+                    if (field.FieldType.IsSubclassOf(typeof(Delegate)))
+                        continue;
+
+                    if (field.IsDefined(typeof(Transient), false))
                         continue;
 
                     fields.Add(new FieldInfoEx(field));
 
-                    if (field.GetCustomAttributes(typeof (HasDefaultValue), true).Length > 0)
+                    if (field.IsDefined(typeof(HasDefaultValue), true))
                     {
                         helper.AddOptionalElement(field.Name);
                     }
-                    if (field.GetCustomAttributes(typeof (NotNullAttribute), true).Length > 0)
+                    if (field.IsDefined(typeof(NotNullAttribute), true))
                     {
                         helper.AddNotNullElement(field.Name);
                     }
@@ -237,9 +237,7 @@ namespace Resto.Framework.Xml
             valuesPrototype = new object[helper.Count];
             for (int i = 0; i < valuesPrototype.Length; i++)
                 valuesPrototype[i] = notFoundValue;
-
         }
-
 
         public virtual void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
@@ -334,7 +332,7 @@ namespace Resto.Framework.Xml
                     }
                     //Creating child entity and saving it in context
                     obj = ConstructObject();
-                    Entity e = (Entity) obj;
+                    Entity e = (Entity)obj;
                     idField.SetValue(e, id);
                     if (id != Guid.Empty || !context.SaveZeroChildEntities)
                     {
@@ -408,7 +406,7 @@ namespace Resto.Framework.Xml
             {
                 if (value is Entity)
                 {
-                    return GuidGenerator.FormatGuid(((Entity) value).Id);
+                    return GuidGenerator.FormatGuid(((Entity)value).Id);
                 }
                 return value.GetType().Name + "@" + value.GetHashCode();
             }
@@ -425,7 +423,7 @@ namespace Resto.Framework.Xml
                 string fieldStr;
                 if (fieldValue is Entity)
                 {
-                    fieldStr = GuidGenerator.FormatGuid(((Entity) fieldValue).Id);
+                    fieldStr = GuidGenerator.FormatGuid(((Entity)fieldValue).Id);
                 }
                 else
                 {

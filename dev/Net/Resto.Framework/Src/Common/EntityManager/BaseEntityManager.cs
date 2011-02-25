@@ -316,10 +316,10 @@ namespace Resto.Framework.Data
             rootType = entityType;
             while (rootType != null)
             {
-                if (rootType.GetCustomAttributes(typeof(RootEntity), false).Length > 0)
+                if (rootType.IsDefined(typeof(RootEntity), false))
                 {
                     rootTypes[entityType] = rootType;
-                    return rootType;                    
+                    return rootType;
                 }
                 rootType = rootType.BaseType;
             }
@@ -342,7 +342,7 @@ namespace Resto.Framework.Data
                 if (!entitiesByType.TryGetValue(type, out list))
                 {
                     list = new EntityList<PersistedEntity>();
-                    entitiesByType[type] = list;                    
+                    entitiesByType[type] = list;
                 }
 
                 list.Add(entity);
@@ -380,7 +380,7 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                Type entityType = typeof (TEntity);
+                Type entityType = typeof(TEntity);
                 Type rootType = GetRootType(entityType);
                 if (!entitiesByType.ContainsKey(rootType)) return FixedList<TEntity>.Empty();
 
@@ -393,9 +393,9 @@ namespace Resto.Framework.Data
                 foreach (PersistedEntity e in entitiesForSearch)
                 {
                     if (notDeleted && e.Deleted) continue;
-                    if (filter == null || filter((TEntity) e))
+                    if (filter == null || filter((TEntity)e))
                     {
-                        result.Add((TEntity) e);
+                        result.Add((TEntity)e);
                     }
                 }
                 return new FixedList<TEntity>(result);
@@ -602,7 +602,7 @@ namespace Resto.Framework.Data
             try
             {
                 for (Type entityType = entity.GetType();
-                     entityType != null && !entityType.Equals(typeof (object));
+                     entityType != null && !entityType.Equals(typeof(object));
                      entityType = entityType.BaseType)
                 {
                     if (listenersByType.ContainsKey(entityType))
@@ -615,7 +615,7 @@ namespace Resto.Framework.Data
             {
                 accessLock.ExitUpgradeableReadLock();
             }
-            
+
             foreach (var listener in listeners)
             {
                 CallEntityListeners(listener, entity, eventType);
@@ -631,7 +631,7 @@ namespace Resto.Framework.Data
         {
             if (!typeof(PersistedEntity).IsAssignableFrom(type))
                 throw new ArgumentOutOfRangeException("type");
-            
+
             accessLock.EnterWriteLock();
             try
             {
@@ -651,7 +651,7 @@ namespace Resto.Framework.Data
         {
             if (!typeof(PersistedEntity).IsAssignableFrom(type))
                 throw new ArgumentOutOfRangeException("type");
-            
+
             accessLock.EnterWriteLock();
             try
             {
@@ -715,7 +715,7 @@ namespace Resto.Framework.Data
                 catch (Exception e)
                 {
                     logWrapper.Log.WarnFormat("Exception in listener on entity [{0}], event type [{1}]. Exception: {2}",
-                                              entity != null ? (Guid?) entity.Id : null, eventType, e);
+                                              entity != null ? (Guid?)entity.Id : null, eventType, e);
                 }
             }
         }
