@@ -173,7 +173,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     .AppendFormat("    Font0: {0}", Fonts.Font0.Width).AppendLine()
                     .AppendFormat("    Font1: {0}", Fonts.Font1.Width).AppendLine()
                     .AppendFormat("    Font2: {0}", Fonts.Font2.Width).AppendLine()
-                    .AppendFormat("    BarCode: {0}", Fonts.BarCode.IsSupported).AppendLine();
+                    .AppendFormat("    BarCode: {0}", Fonts.BarCode == null ? false : Fonts.BarCode.IsSupported).AppendLine();
 
                 exsb.AppendLine("Formatted lines: ");
                 foreach (var line in lines)

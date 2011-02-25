@@ -452,36 +452,37 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [Test]
         public void Tape_Print_IEnumerable()
         {
-            var tagName1 = Rand.GetRandomStringLatin1(3);
-            var tagName2 = Rand.GetRandomStringLatin1(4);
-            var tagName3 = Rand.GetRandomStringLatin1(5);
-            var tag1 = Mockery.Create<ITag>();
+            const string rootTagName = "doc";
+            var childTags = GetRandomChildTags();
+            var tagName2 = childTags[0];
+            var tagName3 = childTags[1];
+            var rootTag = Mockery.Create<ITag>();
             var tag2 = Mockery.Create<ITag>();
             var tag3 = Mockery.Create<ITag>();
 
             var doc = new XmlDocument();
-            var node1 = doc.CreateElement(tagName1);
+            var rootNode = doc.CreateElement(rootTagName);
             var node2 = doc.CreateElement(tagName2);
             var node3 = doc.CreateElement(tagName3);
             node2.AppendChild(node3);
-            node1.AppendChild(node2);
-            doc.AppendChild(node1);
+            rootNode.AppendChild(node2);
+            doc.AppendChild(rootNode);
 
             var tags = new[]
                            {
-                               tag1.Object,
+                               rootTag.Object,
                                tag2.Object,
                                tag3.Object
                            };
 
-            tag1.ExpectGet(t => t.Name).Returns(tagName1);
+            rootTag.ExpectGet(t => t.Name).Returns(rootTagName);
             tag2.ExpectGet(t => t.Name).Returns(tagName2);
             tag3.ExpectGet(t => t.Name).Returns(tagName3);
 
             var tagsDict = tags.ToDictionary(t => t.Name);
 
             var order = new CallOrder();
-            tag1.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node1.Name), It.IsAny<Dictionary<string, ITag>>()))
+            rootTag.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == rootNode.Name), It.IsAny<Dictionary<string, ITag>>()))
                 .InOrder(order, 0)
                 .Callback(() => 
                               {
@@ -498,7 +499,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
                 .InOrder(order, 2);
 
             defaultTape.Print(doc.DocumentElement, tags.ToDictionary(t=>t.Name));
-            tag1.VerifyAll();
+            rootTag.VerifyAll();
             tag2.VerifyAll();
             tag3.VerifyAll();
         }
@@ -506,15 +507,16 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [Test]
         public void Tape_Print_Dictionary()
         {
-            var tagName1 = Rand.GetRandomStringLatin1(3);
-            var tagName2 = Rand.GetRandomStringLatin1(4);
-            var tagName3 = Rand.GetRandomStringLatin1(5);
+            const string rootTagName = "doc";
+            var childTags = GetRandomChildTags();
+            var tagName2 = childTags[0];
+            var tagName3 = childTags[1];
             var tag1 = Mockery.Create<ITag>();
             var tag2 = Mockery.Create<ITag>();
             var tag3 = Mockery.Create<ITag>();
 
             var doc = new XmlDocument();
-            var node1 = doc.CreateElement(tagName1);
+            var node1 = doc.CreateElement(rootTagName);
             var node2 = doc.CreateElement(tagName2);
             var node3 = doc.CreateElement(tagName3);
             node2.AppendChild(node3);
@@ -523,7 +525,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             var tags = new Dictionary<string, ITag>
                            {
-                               { tagName1, tag1.Object },
+                               { rootTagName, tag1.Object },
                                { tagName2, tag2.Object },
                                { tagName3, tag3.Object }
                            };
@@ -651,6 +653,11 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var font1 = new Font {Esc = "<f1>", Width = font1Width};
             var font2 = new Font {Esc = "<f2>", Width = font2Width};
             return new FontPack { Font0 = font0, Font1 = font1, Font2 = font2 };
+        }
+
+        private static IList<string> GetRandomChildTags()
+        {
+            return Rand.Shuffle(new[] { "left", "right", "center", "f0", "f1", "f2", "split", "cut", "wrap" });
         }
     }
 }
