@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
@@ -50,18 +51,19 @@ namespace Resto.Framework.Data
             {
                 return classNames[type.GetGenericTypeDefinition()];
             }
-            
+
             string assemblyName = type.Assembly.FullName;
             return type.FullName + (assemblyName != null ? ", " + assemblyName.Substring(0, assemblyName.IndexOf(",")) : string.Empty);
         }
 
-        private static string ComputeClassName(ICustomAttributeProvider type)
+        private static string ComputeClassName([NotNull] ICustomAttributeProvider type)
         {
-            object[] attrs = type.GetCustomAttributes(typeof(DataClass), false);
-            foreach (DataClass a in attrs.OfType<DataClass>())
-            {
-                return (a).Name;
-            }
+            var attribute = type.GetCustomAttributes(typeof(DataClass), false)
+                .Cast<DataClass>()
+                .FirstOrDefault();
+
+            if (attribute != null)
+                return attribute.Name;
             throw new ArgumentException("Attribute [DataClass] must be defined for " + type);
         }
 
