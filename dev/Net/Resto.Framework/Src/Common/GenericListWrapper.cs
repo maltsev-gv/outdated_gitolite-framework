@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
-    public sealed class GenericListWrapper<T> : IList<T>
+    public sealed class GenericListWrapper<T> : IList<T>, IList
     {
         private readonly IList source;
 
@@ -32,9 +32,34 @@ namespace Resto.Framework.Common
             source.Add(item);
         }
 
+        public int Add(object value)
+        {
+            return source.Add(value);
+        }
+
+        public bool Contains(object value)
+        {
+            return source.Contains(value);
+        }
+
         public void Clear()
         {
             source.Clear();
+        }
+
+        public int IndexOf(object value)
+        {
+            return source.IndexOf(value);
+        }
+
+        public void Insert(int index, object value)
+        {
+            source.Insert(index, value);
+        }
+
+        public void Remove(object value)
+        {
+            source.Remove(value);
         }
 
         public bool Contains(T item)
@@ -56,14 +81,34 @@ namespace Resto.Framework.Common
             return true;
         }
 
+        public void CopyTo(Array array, int index)
+        {
+            source.CopyTo(array, index);
+        }
+
         public int Count
         {
             get { return source.Count; }
         }
 
+        public object SyncRoot
+        {
+            get { return source.SyncRoot; }
+        }
+
+        public bool IsSynchronized
+        {
+            get { return source.IsSynchronized; }
+        }
+
         public bool IsReadOnly
         {
             get { return source.IsReadOnly; }
+        }
+
+        public bool IsFixedSize
+        {
+            get { return source.IsFixedSize; }
         }
 
         public int IndexOf(T item)
@@ -79,6 +124,12 @@ namespace Resto.Framework.Common
         public void RemoveAt(int index)
         {
             source.RemoveAt(index);
+        }
+
+        object IList.this[int index]
+        {
+            get { return source[index]; }
+            set { source[index] = value; }
         }
 
         public T this[int index]
