@@ -1,4 +1,5 @@
 using System;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
@@ -34,15 +35,16 @@ namespace Resto.Framework.Data
     {
     }
 
-    public class DataClass : Attribute
+    public class DataClassAttribute : Attribute
     {
         private readonly string name;
 
-        public DataClass(string name)
+        public DataClassAttribute([NotNull] string name)
         {
             this.name = name;
         }
 
+        [NotNull]
         public string Name
         {
             get { return name; }

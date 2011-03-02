@@ -58,8 +58,8 @@ namespace Resto.Framework.Data
 
         private static string ComputeClassName([NotNull] ICustomAttributeProvider type)
         {
-            var attribute = type.GetCustomAttributes(typeof(DataClass), false)
-                .Cast<DataClass>()
+            var attribute = type.GetCustomAttributes(typeof(DataClassAttribute), false)
+                .Cast<DataClassAttribute>()
                 .FirstOrDefault();
 
             if (attribute != null)

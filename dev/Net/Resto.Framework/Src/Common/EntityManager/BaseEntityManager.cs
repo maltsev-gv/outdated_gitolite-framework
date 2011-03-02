@@ -31,12 +31,14 @@ namespace Resto.Framework.Data
         /// Загружает PE из кэша
         /// </summary>
         /// <returns>Весь кэш PE одним объектом</returns>
+        [CanBeNull]
         ParsedEntitiesUpdate LoadEntites();
         /// <summary>
         /// Разбирает оновление пришедшее с сервера
         /// </summary>
         /// <param name="update">Апдейт</param>
         /// <returns>Разобранные PE</returns>
+        [CanBeNull]
         ParsedEntitiesUpdate ParseUpdate(EntitiesUpdate update);
         /// <summary>
         /// Обработка разробранного обновление пришедшего с сервера или загруженного из кэша
@@ -120,11 +122,7 @@ namespace Resto.Framework.Data
 
     public abstract class BaseEntityManager : IBaseEntityManager
     {
-        #region Shared Members
-
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseEntityManager));
-
-        #endregion Shared Members
+        protected static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(BaseEntityManager));
 
         #region Data Members
 
@@ -143,11 +141,6 @@ namespace Resto.Framework.Data
         #endregion Data Members
 
         #region Properties
-
-        protected static ILog LOG
-        {
-            get { return logWrapper.Log; }
-        }
 
         public virtual string CacheFilePath
         {
@@ -296,7 +289,7 @@ namespace Resto.Framework.Data
             }
             catch (Exception ex)
             {
-                LOG.Error(
+                Log.Error(
                     string.Format("Can't find entitiy of type {0}, id: {1}", typeof(T), id), ex);
                 throw;
             }
@@ -388,16 +381,12 @@ namespace Resto.Framework.Data
                                         ? entitiesByType[rootType]
                                         : entitiesByType[rootType].Where(e => e is TEntity);
 
-                List<TEntity> result = new List<TEntity>();
+                var result = entitiesForSearch
+                    .Where(e => !notDeleted || !e.Deleted)
+                    .Where(e => filter == null || filter((TEntity)e))
+                    .Cast<TEntity>()
+                    .ToList();
 
-                foreach (PersistedEntity e in entitiesForSearch)
-                {
-                    if (notDeleted && e.Deleted) continue;
-                    if (filter == null || filter((TEntity)e))
-                    {
-                        result.Add((TEntity)e);
-                    }
-                }
                 return new FixedList<TEntity>(result);
 
             }
@@ -424,7 +413,7 @@ namespace Resto.Framework.Data
                     string errorStr = String.Format(
                         "Too many instances of '{0}': {1}. Must be only one.",
                         typeof(TEntity).Name, list.Count);
-                    LOG.Error(errorStr);
+                    Log.Error(errorStr);
                     throw new RestoException(errorStr);
                 }
                 return list[0];
@@ -494,7 +483,7 @@ namespace Resto.Framework.Data
 
             if (update.Revision <= entitiesUpdateRevision && update.ServerInstanceId == serverInstanceId)
             {
-                LOG.Info("Obsolete server update revision " + update.Revision + ". Local timestamp: " + entitiesUpdateRevision);
+                Log.Info("Obsolete server update revision " + update.Revision + ". Local timestamp: " + entitiesUpdateRevision);
                 return false;
             }
 
@@ -564,19 +553,19 @@ namespace Resto.Framework.Data
                                         {
                                             //Чтобы запросить полный update, ставим ревизию в -1
                                             entitiesUpdateRevision = -1;
-                                            LOG.Info("Server instance id was changed, resetting revision number");
+                                            Log.Info("Server instance id was changed, resetting revision number");
                                         }
                     */
                     serverInstanceId = update.ServerInstanceId;
-                    LOG.Info("New server instance id: " + serverInstanceId);
+                    Log.Info("New server instance id: " + serverInstanceId);
                 }
 
-                LOG.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Revision: " + entitiesUpdateRevision);
+                Log.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Revision: " + entitiesUpdateRevision);
 
             }
             catch (Exception e)
             {
-                LOG.Warn("Cannot load update from server", e);
+                Log.Warn("Cannot load update from server", e);
 
                 return false;
             }
@@ -585,7 +574,7 @@ namespace Resto.Framework.Data
                 accessLock.ExitWriteLock();
             }
 
-            LOG.Info("Processing listeners");
+            Log.Info("Processing listeners");
 
             foreach (KeyValuePair<PersistedEntity, EntityEventType> kvp in entityEvents)
             {
@@ -714,7 +703,7 @@ namespace Resto.Framework.Data
                 }
                 catch (Exception e)
                 {
-                    logWrapper.Log.WarnFormat("Exception in listener on entity [{0}], event type [{1}]. Exception: {2}",
+                    Log.WarnFormat("Exception in listener on entity [{0}], event type [{1}]. Exception: {2}",
                                               entity != null ? (Guid?)entity.Id : null, eventType, e);
                 }
             }
