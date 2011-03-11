@@ -153,10 +153,58 @@
   <data name="DayForm3" xml:space="preserve">
     <value>days</value>
   </data>
+  <data name="HelpHelperShowPopupRestaurantSettings" xml:space="preserve">
+    <value>Configuring restaurant</value>
+  </data>
+  <data name="RestoGridEmpty" xml:space="preserve">
+    <value>The list is empty</value>
+  </data>
   <data name="Apply" xml:space="preserve">
     <value>Apply</value>
   </data>
   <data name="Refresh" xml:space="preserve">
     <value>Refresh</value>
+  </data>
+  <data name="GuiUtilWarningMessageCaption" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="GuiUtilInfoMessageCaption" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="GuiUtilContinueWithUnsavedDataMessage" xml:space="preserve">
+    <value>Unsaved changes will be lost. Continue?</value>
+  </data>
+  <data name="GuiUtilSaveDataQuestionMessage" xml:space="preserve">
+    <value>Save changes?</value>
+  </data>
+  <data name="ExcelExportControlMaxColumnErrorMessage" xml:space="preserve">
+    <value>Unable to export. Exceeded the number of columns - 256.</value>
+  </data>
+  <data name="ExcelExportControlDefaultExportErrorMessage" xml:space="preserve">
+    <value>Unable to export. Possibly exceeded the number of columns - 256.</value>
+  </data>
+  <data name="ExcelExportControlOpenByExcelErrorMessage" xml:space="preserve">
+    <value>An error occurred while trying to open the file [{0}] in Excel.</value>
+  </data>
+  <data name="CloseAction" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SelectAllAction" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="ClearAllAction" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="HelpFileNameIsNull" xml:space="preserve">
+    <value>{0} can not be null.</value>
+  </data>
+  <data name="WizardControlLastNextText" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="WizardControlNextText" xml:space="preserve">
+    <value>Next&gt;</value>
   </data>
 </root>

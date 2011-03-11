@@ -217,4 +217,10 @@
 	<data name="HelpFileNameIsNull">
 		<value xml:space="preserve">{0} не может быть null.</value>
 	</data>
+	<data name="WizardControlLastNextText">
+		<value xml:space="preserve">Завершить</value>
+	</data>
+	<data name="WizardControlNextText">
+		<value><![CDATA[Далее >]]></value>
+	</data>
 </root>

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -48,12 +50,14 @@ namespace Resto.Framework.UI.Common
                 set { parentWizard = value; }
             }
 
+            [Localizable(true)]
             public string Caption
             {
                 get { return caption; }
                 set { caption = value; }
             }
 
+            [Localizable(true)]
             public string Description
             {
                 get { return description; }
@@ -67,10 +71,10 @@ namespace Resto.Framework.UI.Common
 
         #region Data Members
 
-        private string lastNextName = "Завершить";
-        private List<WizardPage> wizardPages = new List<WizardPage>();
-        private int pageIndex = 0;
-        private WizardPage visiblePage = null;
+        private string lastNextName = Resources.WizardControlLastNextText;
+        private readonly List<WizardPage> wizardPages = new List<WizardPage>();
+        private int pageIndex;
+        private WizardPage visiblePage;
 
         #endregion
 
@@ -97,17 +101,7 @@ namespace Resto.Framework.UI.Common
 
         public int PageCount
         {
-            get
-            {
-                if (this.wizardPages != null)
-                {
-                    return this.wizardPages.Count;
-                }
-                else
-                {
-                    return 0;
-                }
-            }
+            get { return wizardPages != null ? wizardPages.Count : 0; }
         }
 
         public string PageCaption
@@ -200,9 +194,9 @@ namespace Resto.Framework.UI.Common
         private void PageIndexChanged(bool byNextButton)
         {
             buttonBack.Enabled = pageIndex != 0;
-            buttonBack.Visible = this.wizardPages.Count > 1;
+            buttonBack.Visible = wizardPages.Count > 1;
             buttonNext.Enabled = true;
-            buttonNext.Text = pageIndex == (wizardPages.Count - 1) ? lastNextName : "Далее >";
+            buttonNext.Text = pageIndex == (wizardPages.Count - 1) ? lastNextName : Resources.WizardControlNextText;
 
             //buttonNext.Image = pageIndex == (wizardPages.Count - 1) ? null : Resources.Right;
             //buttonNext.ImageAlignment = pageIndex == (wizardPages.Count - 1) ? HorzAlignment.Default : HorzAlignment.Far;
@@ -242,8 +236,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (!string.IsNullOrEmpty(validationResult))
                 {
-                    GuiUtil.ShowMessageBox(this, validationResult, this.Text,
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    GuiUtil.ShowErrorMessage(this, validationResult);
                 }
             }
         }

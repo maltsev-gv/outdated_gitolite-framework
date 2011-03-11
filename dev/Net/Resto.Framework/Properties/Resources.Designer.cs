@@ -362,6 +362,24 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Завершить.
+        /// </summary>
+        internal static string WizardControlLastNextText {
+            get {
+                return ResourceManager.GetString("WizardControlLastNextText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Далее &gt;.
+        /// </summary>
+        internal static string WizardControlNextText {
+            get {
+                return ResourceManager.GetString("WizardControlNextText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Да.
         /// </summary>
         internal static string Yes {
