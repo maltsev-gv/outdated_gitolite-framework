@@ -692,10 +692,9 @@ namespace Resto.Framework.Data
             }
         }
 
-        protected static void CallEntityListeners(Set<IEntityEventListenersNoGen> listeners, PersistedEntity entity, EntityEventType eventType)
+        protected static void CallEntityListeners([NotNull] IEnumerable<IEntityEventListenersNoGen> listeners, PersistedEntity entity, EntityEventType eventType)
         {
-            var list = new List<IEntityEventListenersNoGen>(listeners);
-            foreach (IEntityEventListenersNoGen listener in list)
+            foreach (var listener in listeners.ToList())
             {
                 try
                 {
