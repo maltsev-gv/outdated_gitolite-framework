@@ -132,6 +132,7 @@ namespace Resto.Framework.Xml
         }
 
 
+
         /// <summary>
         /// Сохранить состояние объекта в StringBuilder (для отладки)
         /// </summary>
@@ -247,6 +248,32 @@ namespace Resto.Framework.Xml
                 return LoadState.Corrupt;
             }            
         }
+
+        /// <summary>
+        /// Загрузить объект из XmlReader
+        /// </summary>
+        /// <typeparam name="T">Тип объекта</typeparam>
+        /// <param name="reader">Экземпляр XmlReader</param>
+        /// <param name="restoredObjectType">Тип объекта (для загрузки классов-наследников)</param>
+        /// <param name="restoredObject">Загруженный объект</param>
+        /// <returns>состояние загрузки объекта</returns>
+        public static LoadState LoadObject<T>(TextReader reader, Type restoredObjectType,
+            out T restoredObject)
+        {
+            restoredObject = default(T);
+            try
+            {
+                XmlSerializer serializer = CheckType(restoredObjectType);
+                restoredObject = (T)serializer.Deserialize(reader);
+                return LoadState.Normal;
+            }
+            catch (Exception e)
+            {
+                logWrapper.Log.Error("Error on load object state: " + e);
+                return LoadState.Corrupt;
+            }
+        }
+
 
         #endregion
 
