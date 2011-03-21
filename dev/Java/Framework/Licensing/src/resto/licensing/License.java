@@ -75,17 +75,24 @@ public class License
                 cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR));
     }
 
-    public boolean isValidFor(List<InstallationInfo> installationInfos)
+    @Nullable
+    public static InstallationInfo getAppropriateInstallationInfoForLicense(License license,
+            List<InstallationInfo> installationInfos)
     {
         if (installationInfos.isEmpty()) {
-            throw new RuntimeException("You computer doesn't have any mac adress, license couldn't be validated");
+            throw new RuntimeException("You computer doesn't have any mac address, license couldn't be validated");
         }
         for (InstallationInfo info : installationInfos) {
-            if (getHash(this, info).equals(hash)) {
-                return true;
+            if (getHash(license, info).equals(license.getHash())) {
+                return info;
             }
         }
-        return false;
+        return null;
+    }
+
+    public boolean isValidFor(List<InstallationInfo> installationInfos)
+    {
+        return getAppropriateInstallationInfoForLicense(this, installationInfos) != null;
     }
 
     @Nullable
@@ -157,6 +164,11 @@ public class License
     public void setHash(String hash)
     {
         this.hash = hash;
+    }
+
+    public String getHash()
+    {
+        return this.hash;
     }
 
     public Date getValidTill()
@@ -362,11 +374,10 @@ public class License
         return validTillMillis != 0;
     }
 
-    public boolean isExpiredFor(Date checkDate)
+    public boolean isExpiredFor(LocalDate checkDate)
     {
         final LocalDate localExpireDate = new LocalDate(validTill, DateTimeZone.UTC);
-        final LocalDate checkLocalDate = LocalDate.fromDateFields(checkDate);
-        return isTimeLimited() && localExpireDate.isBefore(checkLocalDate);
+        return isTimeLimited() && localExpireDate.isBefore(checkDate);
     }
 
 }
