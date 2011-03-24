@@ -157,5 +157,12 @@ namespace Resto.Framework.Common
                     return false;
             return true;
         }
+
+        public static int NullSafeLength(this string str)
+        {
+            return str == null
+                       ? -1
+                       : str.Length;
+        }
     }
 }
