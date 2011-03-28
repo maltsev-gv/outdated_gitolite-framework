@@ -169,7 +169,7 @@ namespace Resto.Framework.Xml
         }
 
         public static bool LoadObjectState<T>(XmlReader reader, Type restoredObjectType,
-            out T restoredObject) where T: class
+            out T restoredObject)
         {
             return LoadObject(reader, restoredObjectType, out restoredObject) == LoadState.Normal;
         }
@@ -233,19 +233,20 @@ namespace Resto.Framework.Xml
         /// <param name="restoredObject">Загруженный объект</param>
         /// <returns>состояние загрузки объекта</returns>
         public static LoadState LoadObject<T>(XmlReader reader, Type restoredObjectType,
-            out T restoredObject) where T : class
+            out T restoredObject)
         {
             restoredObject = default(T);
             try
             {
                 XmlSerializer serializer = CheckType(restoredObjectType);
                 restoredObject = (T)serializer.Deserialize(reader);
+                return LoadState.Normal;
             }
             catch (InvalidOperationException e)
             {
                 logWrapper.Log.Error("Error on load object state: " + e);
+                return LoadState.Corrupt;
             }
-            return restoredObject == null ? LoadState.Corrupt : LoadState.Normal;
         }
 
         /// <summary>
