@@ -8,10 +8,12 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Добавить элементы к коллекции.
         /// </summary>
-        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
+        /// <typeparam name="TAddedItem">Тип добавляемых элементов - подтип типа элементов коллекции</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
         /// <param name="items">Добавляемые элементы.</param>
-        public static void AddRange<T>(this ICollection<T> list, IEnumerable<T> items)
+        public static void AddRange<TItem, TAddedItem>(this ICollection<TItem> list, IEnumerable<TAddedItem> items)
+            where TAddedItem : TItem
         {
             foreach (var item in items)
                 list.Add(item);
