@@ -21,6 +21,7 @@ import java.security.MessageDigest;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -76,14 +77,14 @@ public class License
     }
 
     @Nullable
-    public static InstallationInfo getAppropriateInstallationInfoForLicense(License license,
-            List<InstallationInfo> installationInfos)
+    public InstallationInfo getAppropriateInstallationInfoForLicense(Collection<InstallationInfo> installationInfos)
     {
         if (installationInfos.isEmpty()) {
             throw new RuntimeException("You computer doesn't have any mac address, license couldn't be validated");
         }
+        String licenseHash = getHash();
         for (InstallationInfo info : installationInfos) {
-            if (getHash(license, info).equals(license.getHash())) {
+            if (getHash(this, info).equals(licenseHash)) {
                 return info;
             }
         }
@@ -92,7 +93,7 @@ public class License
 
     public boolean isValidFor(List<InstallationInfo> installationInfos)
     {
-        return getAppropriateInstallationInfoForLicense(this, installationInfos) != null;
+        return getAppropriateInstallationInfoForLicense(installationInfos) != null;
     }
 
     @Nullable
