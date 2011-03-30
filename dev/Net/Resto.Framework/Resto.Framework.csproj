@@ -923,8 +923,6 @@
     </Compile>
     <Compile Include="Src\Common\ArrayExtensions.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
-    <Compile Include="Src\Common\GenericEnumeratorWrapper.cs" />
-    <Compile Include="Src\Common\GenericListWrapper.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
     <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
@@ -1008,9 +1006,6 @@
     <Compile Include="Src\Common\WinApi.Credentials.cs" />
     <Compile Include="Src\Common\WinApi.General.cs" />
     <Compile Include="Src\Common\XML\NotInCacheException.cs" />
-    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector{T}.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoDropDownButton.cs">
       <SubType>Component</SubType>
     </Compile>
