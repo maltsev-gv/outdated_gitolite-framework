@@ -680,11 +680,11 @@ namespace Resto.Framework.Data
             try
             {
                 Type type = typeof(T);
-                if (!listenersByType.ContainsKey(type))
+                Set<IEntityEventListenersNoGen> listeners;
+                if (listenersByType.TryGetValue(type, out listeners))
                 {
-                    return;
+                    listeners.Remove(new EntityEventListenersNoGenImpl<T>(listener));
                 }
-                listenersByType[type].Remove(new EntityEventListenersNoGenImpl<T>(listener));
             }
             finally
             {
