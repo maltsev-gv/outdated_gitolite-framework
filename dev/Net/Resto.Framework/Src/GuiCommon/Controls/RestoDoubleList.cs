@@ -510,7 +510,7 @@ namespace Resto.Framework.UI.Common
             {
                 bool add = true;
 
-                foreach (CompletionDataFilter filter in this.dataModel.Filters)
+                foreach (CompletionDataFilter filter in this.dataModel.SoftFilters)
                 {
                     if (!filter.IsIncluded(o)) add = false;
                 }

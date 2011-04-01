@@ -201,7 +201,16 @@ namespace Resto.Framework.UI.Common
 
         ToStringHandler StringHandler { get; set; }
 
-        List<CompletionDataFilter> Filters { get; }
+        /// <summary>
+        /// Жёсткие фильтры которые работают и при полном совпадении,
+        /// но если в поле уже изначально было отфильтрованное значение то оно отображается
+        /// </summary>
+        List<CompletionDataFilter> HardFilters { get; }
+
+        /// <summary>
+        /// Мягкие фильтры которые игнорируются при полном совпадении
+        /// </summary>
+        List<CompletionDataFilter> SoftFilters { get; }
 
         List<CompletionColumn> Columns { get; }
 
