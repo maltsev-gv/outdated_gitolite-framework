@@ -121,7 +121,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// Открыть файл Excel с помощью ассоциированной программу
         /// </summary>
         /// <param name="fileName">Имя файла</param>
-        public static bool OpenXlsFileWithoutExcel(string fileName)
+        private static bool OpenXlsFileWithoutExcel(string fileName)
         {
             Process process = new Process {StartInfo = {FileName = fileName}};
             try
@@ -139,7 +139,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// Открыть файлы Excel с помощью ассоциированной программы
         /// </summary>
         /// <param name="files">Список имен файлов</param>
-        internal static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
+        public static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
         {
             StringBuilder sb = new StringBuilder();
             string pathToFile = string.Empty;

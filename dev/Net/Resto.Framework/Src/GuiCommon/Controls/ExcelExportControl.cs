@@ -44,7 +44,7 @@ namespace Resto.Framework.UI.Common
 
         private IPrintable dataSource;
 
-        private IList<GridView> additionalDataSources = new List<GridView>();
+        private readonly IList<GridView> additionalDataSources = new List<GridView>();
 
         private readonly PrintingSystem ps = new PrintingSystem();
         private PrintableComponentLink link;
@@ -345,8 +345,8 @@ namespace Resto.Framework.UI.Common
             if (additionalViews.Count == 0)
                 return; // нет дополнительных гридов - выходим
 
-            List<string> addViewFiles = new List<string>();
-            addViewFiles.Add(exportedFiles[exportedFiles.Count - 1]); // берем последний файл для добавления
+            // берем последний файл для добавления
+            List<string> addViewFiles = new List<string> {exportedFiles[exportedFiles.Count - 1]};
             foreach (GridView addView in additionalViews)
             {
                 string addViewFilePath = Path.GetTempFileName();
@@ -479,10 +479,7 @@ namespace Resto.Framework.UI.Common
             else
             {
                 // .. пытаемся открыть файл с помощью ассоциированной программы
-                if (!ExcelFilesPostprocessor.OpenXlsFileWithoutExcel(exportFilePath))
-                {
-                    GuiUtil.ShowErrorMessage(this, string.Format(Resources.ExcelExportControlOpenByExcelErrorMessage, exportFilePath));
-                }
+                ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(new[] {exportFilePath});
             }
 
         }
