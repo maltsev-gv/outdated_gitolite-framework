@@ -4,9 +4,19 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
+using log4net;
 
 namespace Resto.Framework.Common.CardProcessor
 {
+    /// <summary>
+    /// Класс реализующий поиск по шаблону. При совпадении, часть сиволов может быть "захвачена".
+    /// <remarks>
+    /// Каждый символ в шаблоне имеет определенный смысл:
+    /// 'N' --- любая цифра, эта цифра является частью "захвата";
+    /// '*' --- любой символ, это символ не является часть "захвата";
+    /// любой другой символ --- ищется точное совпадения символа, это символ не является часть "захвата". 
+    /// </remarks>
+    /// </summary>
     public sealed class MaskMatcher
     {
         private readonly List<Mask> masks = new List<Mask>();
@@ -15,14 +25,13 @@ namespace Resto.Framework.Common.CardProcessor
         {
             if (masks == null)
                 throw new ArgumentNullException("masks");
-            if (masks.Any(s => string.IsNullOrEmpty(s)))
-                throw new ArgumentOutOfRangeException("masks");
-            foreach (var mask in masks)
+            foreach (var mask in masks.Where(m => !string.IsNullOrEmpty(m)))
             {
                 this.masks.Add(new Mask(mask));
             }
         }
 
+        [NotNull]
         public IList<string> GetMatches([NotNull] string value)
         {
             if (value == null)
@@ -30,23 +39,27 @@ namespace Resto.Framework.Common.CardProcessor
             return masks.Select(m => m.Match(value)).Where(m => m != null).Select(m => m.Match).ToList();
         }
 
+        [NotNull]
         public IList<string> GetCaptures([NotNull] string value)
         {
             if (value == null)
                 throw new ArgumentNullException("value");
             return masks.Select(m => m.Match(value)).Where(m => m != null).Select(m => m.Capture).ToList();
         }
-        
+
         private sealed class Mask
         {
             private Regex Regex { get; set; }
 
-            public Mask(string mask)
+            public Mask([NotNull] string mask)
             {
+                if (string.IsNullOrEmpty(mask))
+                    throw new ArgumentOutOfRangeException("mask");
                 Regex = CreateRegex(mask);
             }
 
-            private static Regex CreateRegex(string mask)
+            [NotNull]
+            private static Regex CreateRegex([NotNull] string mask)
             {
                 var buffer = new StringBuilder();
                 buffer.Append("^");
@@ -55,7 +68,7 @@ namespace Resto.Framework.Common.CardProcessor
                     switch (mask[i])
                     {
                         case 'N':
-                            AddRegexItem(buffer, mask, ref i, c => ".", true);
+                            AddRegexItem(buffer, mask, ref i, c => "\\d", true);
                             break;
                         case '*':
                             AddRegexItem(buffer, mask, ref i, c => ".", false);
@@ -70,14 +83,14 @@ namespace Resto.Framework.Common.CardProcessor
                 return new Regex(buffer.ToString(), RegexOptions.Compiled);
             }
 
-            public MaskMatch Match(string text)
+            public MaskMatch Match([NotNull] string text)
             {
                 var match = Regex.Match(text);
                 if (!match.Success)
                     return null;
-                return new MaskMatch 
+                return new MaskMatch
                 {
-                    Match = match.Value, 
+                    Match = match.Value,
                     Capture = match.Groups.Cast<Group>().Skip(1).SelectMany(
                         gr => gr.Captures.Cast<Capture>().Select(c => c.Value)).Join(string.Empty)
                 };

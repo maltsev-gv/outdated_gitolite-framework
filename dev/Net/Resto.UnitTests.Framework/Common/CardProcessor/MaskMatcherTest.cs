@@ -19,20 +19,6 @@ namespace Resto.UnitTests.Framework.Common.CardProcessor
         }
 
         [Test]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MaskMatcherConstruction_ParameterValidation_MaskNull()
-        {
-            new MaskMatcher(new[] { "mask", null });
-        }
-
-        [Test]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MaskMatcherGetMatches_ParameterValidation_ForEmptyMask()
-        {
-            new MaskMatcher(new[] { string.Empty });
-        }
-
-        [Test]
         [ExpectedException(typeof(ArgumentNullException))]
         public void MaskMatcherGetMatches_ParameterValidation_MasksCollectionNull()
         {
@@ -132,8 +118,8 @@ namespace Resto.UnitTests.Framework.Common.CardProcessor
 
             CollectionAssert.IsEmpty(matcher.GetMatches("5482123445545**12"));
             CollectionAssert.IsEmpty(matcher.GetCaptures("5482123445545**12"));
-            CollectionAssert.AreEqual(new[] { "5482NNNNNNNNN***" }, matcher.GetMatches("5482NNNNNNNNN***"));
-            CollectionAssert.AreEqual(new[] { "NNNNNNNNN" }, matcher.GetCaptures("5482NNNNNNNNN***"));
+            CollectionAssert.AreEqual(new[] { "5482987654321***" }, matcher.GetMatches("5482987654321***"));
+            CollectionAssert.AreEqual(new[] { "987654321" }, matcher.GetCaptures("5482987654321***"));
             var number = Rand.GetRandomStringNumber(9);
             CollectionAssert.AreEqual(new[] { number }, matcher.GetCaptures("5482" + number + "***"));
         }
@@ -142,8 +128,6 @@ namespace Resto.UnitTests.Framework.Common.CardProcessor
         public void MaskMatcherGetMatches_Capture_ComplexCapture()
         {
             var matcher = new MaskMatcher(new[] { "NNN5482NNNNNN***" });
-
-            CollectionAssert.AreEqual(new[] { "NNN5482NNNNNN***" }, matcher.GetMatches("NNN5482NNNNNN***"));
             var number1 = Rand.GetRandomStringNumber(3);
             var number2 = Rand.GetRandomStringNumber(6);
             CollectionAssert.AreEqual(new[] { number1 + number2 }, matcher.GetCaptures(number1 + "5482" + number2 + "123"));
