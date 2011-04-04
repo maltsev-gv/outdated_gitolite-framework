@@ -71,6 +71,7 @@ namespace Resto.Framework.Data
         /// <param name="id"></param>
         /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
         /// <returns></returns>
+        [NotNull]
         PersistedEntity Get(Guid id);
         /// <summary>
         /// Получение объекта из EM по идентификатору и типу
@@ -262,6 +263,7 @@ namespace Resto.Framework.Data
             }
         }
 
+        [NotNull]
         public virtual PersistedEntity Get(Guid id)
         {
             accessLock.EnterReadLock();
@@ -319,7 +321,7 @@ namespace Resto.Framework.Data
             throw new RestoException("Class and its superclasses are not annotated with [RootEntity]: " + entityType);
         }
 
-        protected void Add(PersistedEntity entity)
+        protected void Add([NotNull] PersistedEntity entity)
         {
             accessLock.EnterWriteLock();
             try
