@@ -4,19 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
-using log4net;
 
 namespace Resto.Framework.Common.CardProcessor
 {
     /// <summary>
     /// Класс реализующий поиск по шаблону. При совпадении, часть сиволов может быть "захвачена".
+    /// </summary>
     /// <remarks>
     /// Каждый символ в шаблоне имеет определенный смысл:
     /// 'N' --- любая цифра, эта цифра является частью "захвата";
     /// '*' --- любой символ, это символ не является часть "захвата";
     /// любой другой символ --- ищется точное совпадения символа, это символ не является часть "захвата". 
     /// </remarks>
-    /// </summary>
     public sealed class MaskMatcher
     {
         private readonly List<Mask> masks = new List<Mask>();
