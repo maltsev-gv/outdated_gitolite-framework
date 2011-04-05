@@ -301,7 +301,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        protected static Type GetRootType(Type entityType)
+        public static Type GetRootType(Type entityType)
         {
             Type rootType;
             if (rootTypes.TryGetValue(entityType, out rootType))
