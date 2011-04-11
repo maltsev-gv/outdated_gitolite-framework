@@ -935,6 +935,7 @@
     <Compile Include="Src\Common\ObservableExtensions.Remotable.cs" />
     <Compile Include="Src\Common\Plugin\INavBarPlugin.cs" />
     <Compile Include="Src\Common\Print\Tags\TagPagecut.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Pagecut.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.SchemaValidation.cs">
       <DependentUpon>Tape.cs</DependentUpon>
     </Compile>
