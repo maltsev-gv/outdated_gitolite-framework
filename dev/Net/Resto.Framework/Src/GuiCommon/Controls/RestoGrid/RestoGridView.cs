@@ -230,20 +230,20 @@ namespace Resto.Framework.UI.Common
         #endregion Methods
 
         #region Implementation
-
         /// <summary>
-        /// Возвращает true, если хэндл валиден и принадлежит data row.
+        /// Проверяет корректность указателя на строку.
         /// </summary>
-        /// <param name="rowHandle"хэндл></param>
+        /// <param name="rowHandle">Указатель.</param>
+        /// <returns><c>true</c> - корректная строка, <c>false</c> - неверный указатель на строку.</returns>
         public bool IsValidDataRow(int rowHandle)
         {
             return IsValidRowHandle(rowHandle) && IsDataRow(rowHandle);
         }
 
         /// <summary>
-        /// Возвращает true, если сфокусированный хэндл валиден.
+        /// Проверяет корректность текущего указателя на строку.
         /// </summary>
-        /// <returns></returns>
+        /// <returns><c>true</c> - корректная строка, <c>false</c> - неверный указатель на строку.</returns>
         public bool IsValidFocusedDataRow()
         {
             return IsValidDataRow(FocusedRowHandle);
