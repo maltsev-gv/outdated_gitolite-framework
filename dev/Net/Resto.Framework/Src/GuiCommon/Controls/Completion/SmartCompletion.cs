@@ -14,13 +14,11 @@ namespace Resto.Framework.UI.Common
 
         private readonly ToStringHandler filterText;
         private readonly FilterFunction filterFunction;
-        private readonly bool strict;
 
-        public CompletionDataFilter(bool strict, ToStringHandler filterText, FilterFunction filterFunction)
+        public CompletionDataFilter(ToStringHandler filterText, FilterFunction filterFunction)
         {
             if (filterFunction == null) throw new NullReferenceException("filterFunction == null");
 
-            this.strict = strict;
             this.filterText = filterText;
             this.filterFunction = filterFunction;
         }
@@ -33,11 +31,6 @@ namespace Resto.Framework.UI.Common
         public string GetFilterText(object data)
         {
             return filterText(data);
-        }
-
-        public bool Strict
-        {
-            get { return strict; }
         }
     }
 
