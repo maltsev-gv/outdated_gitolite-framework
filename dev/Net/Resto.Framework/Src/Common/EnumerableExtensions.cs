@@ -651,5 +651,29 @@ namespace Resto.Framework.Common
 
             return new HashSet<T>(sequence);
         }
+
+        /// <summary>
+        /// Возвращает для каждого существующего в <paramref name="dictionary"/> ключа из <paramref name="keys"/>
+        /// соответствующее значение.
+        /// </summary>
+        /// <typeparam name="T">Тип ключа</typeparam>
+        /// <typeparam name="U">Тип значения</typeparam>
+        /// <param name="keys">Ключи</param>
+        /// <param name="dictionary">Словарь</param>
+        /// <returns>Набор значений из <paramref name="dictionary"/> для ключей из <paramref name="keys"/>.</returns>
+        [NotNull]
+        public static IEnumerable<U> SelectValuesForExistingKeys<T, U>([NotNull] this IEnumerable<T> keys, [NotNull] IDictionary<T, U> dictionary)
+        {
+            if (keys == null)
+                throw new ArgumentNullException("keys");
+            if (dictionary == null)
+                throw new ArgumentNullException("dictionary");
+
+            return keys.SelectMany(key =>
+                                   {
+                                       U value;
+                                       return dictionary.TryGetValue(key, out value) ? value.AsSequence() : Enumerable.Empty<U>();
+                                   });
+        }
     }
 }

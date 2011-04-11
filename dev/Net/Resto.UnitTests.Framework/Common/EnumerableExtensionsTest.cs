@@ -408,5 +408,41 @@ namespace Resto.UnitTests.Framework.Common
         {
             public bool Bool { get; set; }
         }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void SelectValuesForExistingKeys_NullKeys()
+        {
+            IEnumerable<int> keys = null;
+            keys.SelectValuesForExistingKeys(new Dictionary<int, int>());
+        }
+
+        [Test]
+        [ExpectedException(typeof(ArgumentNullException))]
+        public void SelectValuesForExistingKeys_NullDictionary()
+        {
+            Enumerable.Empty<int>().SelectValuesForExistingKeys<int, int>(null);
+        }
+
+        [Test]
+        public void SelectedValuesForExistingKeys_EmptyKeys()
+        {
+            CollectionAssert.IsEmpty(Enumerable.Empty<int>().SelectValuesForExistingKeys(new Dictionary<int, int> { { 1, 1 } }));
+        }
+
+        [Test]
+        public void SelectedValuesForExistingKeys_EmptyDictionary()
+        {
+            CollectionAssert.IsEmpty(1.AsSequence().SelectValuesForExistingKeys(new Dictionary<int, int>()));
+        }
+
+        [Test]
+        public void SelectedValuesForExistingKeys_MainTest()
+        {
+            var keys = new [] { 3, 1, 2 };
+            var dict = new Dictionary<int, string> { { 2, "2" }, { 3, "3" }, { 4, "4" } };
+
+            CollectionAssert.AreEqual(new [] { "3", "2" }, keys.SelectValuesForExistingKeys(dict));
+        }
     }
 }
