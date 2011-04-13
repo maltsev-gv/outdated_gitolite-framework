@@ -4,13 +4,15 @@ using System.IO;
 using System.Reflection;
 using System.Xml;
 using System.Xml.Schema;
+using Resto.Framework.Common;
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
 {
     public partial class Tape
     {
-        [Conditional("DEBUG")]
-        partial void ValidateXml(string xmlDoc)
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(Tape));
+
+        private static void ValidateXml(string xmlDoc)
         {
             XmlSchema schema;
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Resto.Framework.Src.Common.Print.Doc.xsd"))
@@ -32,10 +34,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         private static void SchemaValidationEventHandler(object sender, ValidationEventArgs args)
         {
-            Debug.WriteLine("Print doc validation: " + args.Severity + " " + args.Message);
-            // Printing document validation error. Details in args.Message, args.Exception.
+            logWrapper.Log.ErrorFormat("Print document validation error: {0} {1}", args.Severity, args.Message);
+#if DEBUG
             if (args.Severity==XmlSeverityType.Error)
-                throw new InvalidOperationException("Printing document schema validation error");
+                throw new InvalidOperationException("Printing document schema validation error: " + args.Message);
+#endif
         }
     }
 }

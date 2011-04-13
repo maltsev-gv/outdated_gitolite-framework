@@ -19,7 +19,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         int TotalLength { get; }
 
         void AppendTextBlock(string s);
-        void AppendLineWithoutFormatting(string s);
+        void AppendRawLine(string s);
         void Clean();
         void Print(XmlNode node, Dictionary<string, ITag> tags);
         void Print(XNode node, Dictionary<string, ITag> tags);
@@ -30,5 +30,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         void Reset();
         void SetAlign(IAlign align);
         void SetFont(Font font);
+        void AppendLineWithoutFormatting(string s);
+        void StartNewLineWithFontEsc();
     }
 }

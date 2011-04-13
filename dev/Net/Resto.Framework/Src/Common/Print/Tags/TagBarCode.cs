@@ -12,6 +12,7 @@ namespace Resto.CashServer.Agent.Print.Tags
     /// </remarks>
     public sealed class TagBarCode : TagBase
     {
+        internal const string TagName = "barcode";
         public static readonly TagBarCode Instance;
 
         static TagBarCode()
@@ -19,7 +20,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             Instance = new TagBarCode();
         }
 
-        private TagBarCode() : base("barcode") { }
+        private TagBarCode() : base(TagName) { }
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {

@@ -85,6 +85,7 @@
   <ItemGroup>
     <Compile Include="Common\Barcodes\BarcodeEan13Test.cs" />
     <Compile Include="Common\CardProcessor\MaskMatcherTest.cs" />
+    <Compile Include="Common\Print\TableFunctionalTest.cs" />
     <Compile Include="Common\PropertyMetadataWithFeedbackTest.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />

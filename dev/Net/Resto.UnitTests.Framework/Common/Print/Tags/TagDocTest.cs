@@ -29,7 +29,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             childNode = doc.CreateElement("testTag");
 
             childNodeTagMock = Mockery.Create<ITag>();
-            tags = new Dictionary<string, ITag> {{childNode.Name, childNodeTagMock.Object}};
+            tags = new Dictionary<string, ITag> { { childNode.Name, childNodeTagMock.Object } };
         }
 
         [Test]
@@ -48,7 +48,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         [Test]
         public void TagDoc_Format_AlignCenter()
         {
-            tapeMock.Expect( t => t.SetAlign(AlignCenter.Instance));
+            tapeMock.Expect(t => t.SetAlign(AlignCenter.Instance));
             TagDoc_Format("align", TagAlign.Center.Name);
         }
 
@@ -149,7 +149,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var font0 = new Font { Esc = "<f0>", Width = font0Width };
             var font1 = new Font { Esc = "<f1>", Width = font1Width };
             var font2 = new Font { Esc = "<f2>", Width = font2Width };
-            return new FontPack { Font0 = font0, Font1 = font1, Font2 = font2 };
+            return new FontPack(font0, font1, font2);
         }
     }
 }

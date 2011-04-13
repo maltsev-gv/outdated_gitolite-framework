@@ -2,13 +2,20 @@
 {
     public class Font
     {
+        public string Esc { get; set; }
+        public int Width { get; set; }
+        public string Id { get; internal set; }
+
         public Font()
         {
             Esc = string.Empty;
         }
 
-        public string Esc { get; set; }
-        public int Width { get; set; }
+        public Font(Font font)
+        {
+            Esc = font.Esc;
+            Width = font.Width;
+        }
 
         public override bool Equals(object obj)
         {

@@ -3,8 +3,9 @@
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     /// <summary>Таблица с ячейками, расположенными в столбцах и строках.</summary>
-    public class Table : XElement
+    public sealed class Table : XElement
     {
-        public Table(Columns collumns, Cells cells) : base(TagTable.Instance.Name, collumns, cells) { }
+        public Table(Columns collumns, Cells cells, params XAttribute[] attributes)
+            : base(TagTable.Instance.Name, attributes, collumns, cells) { }
     }
 }

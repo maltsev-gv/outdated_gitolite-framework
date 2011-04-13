@@ -50,7 +50,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         public void Tape_Instance()
         {
             var tape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty);
-            var textBlock = (ITextBlock) tape;
+            var textBlock = (ITextBlock)tape;
 
             Assert.AreEqual(" ", tape.FillSymbols);
             Assert.AreEqual(defaultFontPack.Font0, tape.CurrentFont);
@@ -65,7 +65,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(tape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
                             tape.GetLines()[0]);
         }
-        
+
         [Test]
         public void Tape_Properties()
         {
@@ -104,16 +104,16 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         {
             var length = 10;
             var input = Rand.GetRandomStringLatin1(length);
-            var textBlock = (ITextBlock) defaultTape;
+            var textBlock = (ITextBlock)defaultTape;
             var expected = input;
 
             defaultAlignMock
                 .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols, defaultCharWidthProvider))
                 .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) => Assert.AreEqual(expected, sb.ToString()));
             textBlock.Append(input, 0, input.Length);
-            
+
             Assert.AreEqual(length, defaultTape.TotalLength);
-            
+
             var line = defaultTape.GetLines()[0];
             expected = defaultTape.CurrentFont.Esc + input;
             Assert.AreEqual(expected, line);
@@ -201,7 +201,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             defaultFormatterMock
                 .Expect(f => f.Format(defaultTape, input, It.IsAny<int>(), It.IsAny<int>()))
-                .Callback((ITextBlock tb, string s, int p, int l) => 
+                .Callback((ITextBlock tb, string s, int p, int l) =>
                 {
                     Assert.AreEqual(input, s);
                     Assert.AreEqual(defaultTape.CurrentFont.Width, l);
@@ -215,7 +215,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             defaultTape.AppendTextBlock(input);
             Assert.AreEqual(2 * length, defaultTape.TotalLength);
-            Assert.AreEqual(2 * length, position); 
+            Assert.AreEqual(2 * length, position);
         }
 
         [Test]
@@ -251,7 +251,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var formatStringBuilder = new StringBuilder();
             var expectedStringBuilder = new StringBuilder();
             var parameters = new object[n];
-            for(int i=0; i<n; i++ )
+            for (int i = 0; i < n; i++)
             {
                 var salt = Rand.GetRandomStringLatin1(4);
                 parameters[i] = Rand.GetRandomStringLatin1(7);
@@ -312,7 +312,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             defaultAlignMock
                 .Expect(a => a.Format(It.IsAny<StringBuilder>(), defaultFontPack.Font0.Width, defaultFillSymbols, defaultCharWidthProvider))
-                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) => 
+                .Callback((StringBuilder sb, int w, string f, ICharWidthProvider cwp) =>
                           sb.Append(new string(' ', w - sb.Length)));
 
             defaultAlignMock
@@ -448,7 +448,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(4, defaultTape.GetLines().Count);
             Assert.AreEqual(leftFormatted, defaultTape.GetLines()[3]);
         }
-        
+
         [Test]
         public void Tape_Print_IEnumerable()
         {
@@ -484,7 +484,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var order = new CallOrder();
             rootTag.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == rootNode.Name), It.IsAny<Dictionary<string, ITag>>()))
                 .InOrder(order, 0)
-                .Callback(() => 
+                .Callback(() =>
                               {
                                   foreach (var kv in tagsDict)
                                   {
@@ -498,7 +498,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             tag3.Expect(t => t.Format(defaultTape, It.Is<XmlNode>(n => n.Name == node3.Name), It.IsAny<Dictionary<string, ITag>>()))
                 .InOrder(order, 2);
 
-            defaultTape.Print(doc.DocumentElement, tags.ToDictionary(t=>t.Name));
+            defaultTape.Print(doc.DocumentElement, tags.ToDictionary(t => t.Name));
             rootTag.VerifyAll();
             tag2.VerifyAll();
             tag3.VerifyAll();
@@ -603,7 +603,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             var textBlock = (ITextBlock)defaultTape;
             defaultTape.SetAlign(AlignJustify.Instance);
 
-            var sb = new StringBuilder(defaultFontPack.Font2.Width + 4, defaultFontPack.Font2.Width + 4);   
+            var sb = new StringBuilder(defaultFontPack.Font2.Width + 4, defaultFontPack.Font2.Width + 4);
             Func<IAlign, string, string> getExpected = (align, s) =>
                                                            {
                                                                sb.Remove(0, sb.Length);
@@ -644,15 +644,15 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void Tape_SetFont_ArgumentOutOfRangeException()
         {
-            defaultTape.SetFont(new Font{Esc = Rand.GetRandomStringLatin1(5), Width = 50});
+            defaultTape.SetFont(new Font { Esc = Rand.GetRandomStringLatin1(5), Width = 50 });
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
         {
-            var font0 = new Font {Esc = "<f0>", Width = font0Width};
-            var font1 = new Font {Esc = "<f1>", Width = font1Width};
-            var font2 = new Font {Esc = "<f2>", Width = font2Width};
-            return new FontPack { Font0 = font0, Font1 = font1, Font2 = font2 };
+            var font0 = new Font { Esc = "<f0>", Width = font0Width };
+            var font1 = new Font { Esc = "<f1>", Width = font1Width };
+            var font2 = new Font { Esc = "<f2>", Width = font2Width };
+            return new FontPack(font0, font1, font2);
         }
 
         private static IList<string> GetRandomChildTags()

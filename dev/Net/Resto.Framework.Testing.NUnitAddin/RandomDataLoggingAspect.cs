@@ -1,9 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Diagnostics;
 using NUnit.Core;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
+    [DebuggerStepThrough]
     internal sealed class RandomDataLoggingAspect : ITestDecoratorAspect
     {
         public void Decorate(NUnitTestDecorator test)

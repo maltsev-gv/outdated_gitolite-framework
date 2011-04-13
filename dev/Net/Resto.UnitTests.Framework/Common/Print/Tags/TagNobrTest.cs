@@ -44,14 +44,14 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             Assert.AreEqual(2, lines.Count);
             Assert.AreEqual(tape.CurrentFont.Esc + line1 + "\u00A0" + line2.Substring(0, 4), lines[0]);
             Assert.AreEqual(line2.Substring(4) + new string(' ', 10), lines[1]);
-        } 
- 
+        }
+
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
         {
             var font0 = new Font { Esc = "<f0>", Width = font0Width };
             var font1 = new Font { Esc = "<f1>", Width = font1Width };
             var font2 = new Font { Esc = "<f2>", Width = font2Width };
-            return new FontPack { Font0 = font0, Font1 = font1, Font2 = font2 };
+            return new FontPack(font0, font1, font2);
         }
     }
 }

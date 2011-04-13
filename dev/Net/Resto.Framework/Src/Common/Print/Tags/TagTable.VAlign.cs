@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags {
     public partial class TagTable {
@@ -52,14 +53,14 @@ namespace Resto.CashServer.Agent.Print.Tags {
                 }
             });
 
-            private Action<List<string>, IDictionary<int, TableColumnFont>, int, TableColumnTape> FormatAction { get; set; }            
+            private Action<List<string>, IDictionary<int, Font>, int, TableColumnTape> FormatAction { get; set; }            
             
-            private VAlign(Action<List<string>, IDictionary<int, TableColumnFont>, int, TableColumnTape> formatAction)
+            private VAlign(Action<List<string>, IDictionary<int, Font>, int, TableColumnTape> formatAction)
             {
                 FormatAction = formatAction;
             }
 
-            public void Format(List<string> lines, IDictionary<int, TableColumnFont> lineFonts, int maxLinesCount, TableColumnTape column)
+            public void Format(List<string> lines, IDictionary<int, Font> lineFonts, int maxLinesCount, TableColumnTape column)
             {
                 FormatAction(lines, lineFonts, maxLinesCount, column);
             }

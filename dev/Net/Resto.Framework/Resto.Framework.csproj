@@ -416,7 +416,6 @@
     <Compile Include="Src\Common\Print\Tags\TagNp.cs" />
     <Compile Include="Src\Common\Print\Tags\TagSets.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.cs" />
-    <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnFont.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTape.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.TableColumnTapeActions.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.VAlign.cs" />

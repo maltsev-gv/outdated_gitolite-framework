@@ -2,11 +2,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Diagnostics;
 using NUnit.Core;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {
+    [DebuggerStepThrough]
     internal class NUnitTestDecorator : NUnitTestMethod
     {
         private readonly List<Action> beforeSetUpActions = new List<Action>();

@@ -22,11 +22,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         {
             base.SetUp();
             tapeMock = Mockery.Create<ITape>();
-            
+
             var font0 = new Font { Esc = Rand.GetRandomString(4), Width = Rand.GetRandomInt32(10, 20) };
             var font1 = new Font { Esc = Rand.GetRandomString(4), Width = Rand.GetRandomInt32(20, 30) };
             var font2 = new Font { Esc = Rand.GetRandomString(4), Width = Rand.GetRandomInt32(30, 40) };
-            fontPack = new FontPack{ Font0 = font0, Font1 = font1, Font2 = font2 };
+            fontPack = new FontPack(font0, font1, font2);
             tapeMock.ExpectGet(t => t.Fonts).Returns(fontPack);
 
             doc = new XmlDocument();

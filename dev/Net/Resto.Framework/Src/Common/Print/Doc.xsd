@@ -81,8 +81,8 @@
         <xs:element name="br">
           <xs:annotation>
             <xs:documentation>
-              Переход на новую строку. 
-              Переход осуществится только если текущая строка пустая. 
+              Переход на новую строку.
+              Переход осуществится только если текущая строка пустая.
               Любое количество подряд-идущих &lt;br &gt; на выходе дадут одну пустую строку.
             </xs:documentation>
           </xs:annotation>
@@ -90,8 +90,8 @@
         <xs:element name="nobr">
           <xs:annotation>
             <xs:documentation>
-              Неразрывный пробел. 
-              Слова, которые идут через неразрывный пробел, будут восприниматься как единое слово. 
+              Неразрывный пробел.
+              Слова, которые идут через неразрывный пробел, будут восприниматься как единое слово.
               Это значит, что они не будут разбиваться при форматировании при использовании split formatter или justify alignment.
             </xs:documentation>
           </xs:annotation>
@@ -99,9 +99,9 @@
         <xs:element name="np">
           <xs:annotation>
             <xs:documentation>
-              Новый параграф. 
-              После его применения, следующий за ним текст начнется с новой строки, 
-              и при этом если предшествующий параграф был отформатирован по ширине, 
+              Новый параграф.
+              После его применения, следующий за ним текст начнется с новой строки,
+              и при этом если предшествующий параграф был отформатирован по ширине,
               то последняя строка этого параграфа будет выровнена по левому краю (аналогично работает MS Word).
             </xs:documentation>
           </xs:annotation>
@@ -159,12 +159,180 @@
                             </xs:restriction>
                           </xs:simpleType>
                         </xs:attribute>
-                        <xs:attribute name="font">
+                        <xs:attribute name="formatter">
                           <xs:simpleType>
                             <xs:restriction base="xs:string">
-                              <xs:enumeration value="f0"/>
-                              <xs:enumeration value="f1"/>
-                              <xs:enumeration value="f2"/>
+                              <xs:enumeration value="cut"/>
+                              <xs:enumeration value="split"/>
+                              <xs:enumeration value="wrap"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="valign">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="bottom"/>
+                              <xs:enumeration value="center"/>
+                              <xs:enumeration value="top"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="width">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:pattern value="[0-9]+%?"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="minwidth" type="xs:positiveInteger"/>
+                        <xs:attribute name="maxwidth" type="xs:positiveInteger"/>
+                        <xs:attribute name="autowidth" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="cells">
+                <xs:complexType>
+                  <xs:sequence minOccurs="0" maxOccurs="unbounded">
+                    <xs:choice>
+                      <xs:element name="c">
+                        <xs:complexType>
+                          <xs:complexContent>
+                            <xs:extension base="anyInputWithoutFont">
+                              <xs:attribute name="width" type="xs:string"/>
+                              <xs:attribute name="colspan" type="xs:nonNegativeInteger"/>
+                              <xs:attribute name="font">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:enumeration value="f0"/>
+                                    <xs:enumeration value="f1"/>
+                                    <xs:enumeration value="f2"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:attribute>
+                            </xs:extension>
+                          </xs:complexContent>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="ct">
+                        <xs:complexType>
+                          <xs:simpleContent>
+                            <xs:extension base="xs:string">
+                              <xs:attribute name="font">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:enumeration value="f0"/>
+                                    <xs:enumeration value="f1"/>
+                                    <xs:enumeration value="f2"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:attribute>
+                            </xs:extension>
+                          </xs:simpleContent>
+                        </xs:complexType>
+                      </xs:element>
+                    </xs:choice>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="cellspacing" type="xs:unsignedInt"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="anyInputWithoutFont" mixed="true">
+    <xs:sequence minOccurs="0" maxOccurs="unbounded">
+      <xs:choice>
+        <xs:element name="center" type="anyInputWithoutFont"/>
+        <xs:element name="justify" type="anyInputWithoutFont"/>
+        <xs:element name="left" type="anyInputWithoutFont"/>
+        <xs:element name="right" type="anyInputWithoutFont"/>
+
+        <xs:element name="split" type="anyInputWithoutFont"/>
+        <xs:element name="cut" type="anyInputWithoutFont"/>
+        <xs:element name="wrap" type="anyInputWithoutFont"/>
+
+        <xs:element name="br">
+          <xs:annotation>
+            <xs:documentation>
+              Переход на новую строку.
+              Переход осуществится только если текущая строка пустая.
+              Любое количество подряд-идущих &lt;br &gt; на выходе дадут одну пустую строку.
+            </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="nobr">
+          <xs:annotation>
+            <xs:documentation>
+              Неразрывный пробел.
+              Слова, которые идут через неразрывный пробел, будут восприниматься как единое слово.
+              Это значит, что они не будут разбиваться при форматировании при использовании split formatter или justify alignment.
+            </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="np">
+          <xs:annotation>
+            <xs:documentation>
+              Новый параграф.
+              После его применения, следующий за ним текст начнется с новой строки,
+              и при этом если предшествующий параграф был отформатирован по ширине,
+              то последняя строка этого параграфа будет выровнена по левому краю (аналогично работает MS Word).
+            </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="pagecut">
+          <xs:annotation>
+            <xs:documentation>
+              Разрез бумаги.
+              Примечание: в конце документа вставляется автоматически.
+            </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+
+        <xs:element name="fill">
+          <xs:annotation>
+            <xs:documentation>
+              Переопределяет символ, используемый для заполнения пустого пространства,
+              новый символы (или набор символов) задается атрибутом @symbol.
+
+              Примечания:
+              - Не наследуется таблицей, если ее обернуть тегом fill.
+              - Тег не переопределяет пробельные символы пользовательского текста.
+            </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:complexContent>
+              <xs:extension base="anyInputWithoutFont">
+                <xs:attribute name="symbols" use="required">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:minLength value="1"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+              </xs:extension>
+            </xs:complexContent>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="table">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="columns">
+                <xs:complexType>
+                  <xs:sequence maxOccurs="unbounded">
+                    <xs:element name="column">
+                      <xs:complexType>
+                        <xs:attribute name="align">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="center"/>
+                              <xs:enumeration value="justify"/>
+                              <xs:enumeration value="left"/>
+                              <xs:enumeration value="right"/>
                             </xs:restriction>
                           </xs:simpleType>
                         </xs:attribute>
@@ -195,7 +363,6 @@
                         </xs:attribute>
                         <xs:attribute name="minwidth" type="xs:positiveInteger"/>
                         <xs:attribute name="maxwidth" type="xs:positiveInteger"/>
-                        <xs:attribute name="cellspacing" type="xs:unsignedInt"/>
                         <xs:attribute name="autowidth" type="xs:string"/>
                       </xs:complexType>
                     </xs:element>
@@ -209,19 +376,45 @@
                       <xs:element name="c">
                         <xs:complexType>
                           <xs:complexContent>
-                            <xs:extension base="anyInput">
+                            <xs:extension base="anyInputWithoutFont">
                               <xs:attribute name="width" type="xs:string"/>
                               <xs:attribute name="colspan" type="xs:nonNegativeInteger"/>
+                              <xs:attribute name="font">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:enumeration value="f0"/>
+                                    <xs:enumeration value="f1"/>
+                                    <xs:enumeration value="f2"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:attribute>
                             </xs:extension>
                           </xs:complexContent>
                         </xs:complexType>
                       </xs:element>
-                      <xs:element name="ct" type="xs:string" />
+                      <xs:element name="ct">
+                        <xs:complexType>
+                          <xs:simpleContent>
+                            <xs:extension base="xs:string">
+                              <xs:attribute name="font">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:enumeration value="f0"/>
+                                    <xs:enumeration value="f1"/>
+                                    <xs:enumeration value="f2"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:attribute>
+                            </xs:extension>
+                          </xs:simpleContent>
+                        </xs:complexType>
+                      </xs:element>
                     </xs:choice>
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
             </xs:sequence>
+            <xs:attribute name="cellspacing" type="xs:unsignedInt"/>
           </xs:complexType>
         </xs:element>
       </xs:choice>

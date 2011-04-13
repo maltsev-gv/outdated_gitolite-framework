@@ -61,6 +61,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
 
             fonts = CreateFontPack(40, 30, 20);
             tapeMock.ExpectGet(t => t.Fonts).Returns(fonts);
+            tapeMock.Expect(t => t.StartNewLineWithFontEsc());
 
             charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
@@ -94,7 +95,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var lines = new List<string>();
 
             tapeMock
-                .Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>()))
+                .Expect(t => t.AppendRawLine(It.IsAny<string>()))
                 .Callback<string>(lines.Add);
 
             var sb0 = new StringBuilder();
@@ -110,30 +111,32 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var cell20Input = Rand.GetRandomStringLatin1(10);
             var cell21Input = Rand.GetRandomStringLatin1(6);
 
-            Action<ITape, string, StringBuilder> cellAction =
-                (tape, input, sb) =>
+            Action<ITape, string, StringBuilder, bool> cellAction =
+                (tape, input, sb, firstCell) =>
                 {
                     Assert.AreEqual(parentTapeAlign, tape.Align);
                     Assert.AreEqual(string.Empty, tape.CurrentFont.Esc);
                     Assert.AreEqual(parentTapeFormatter, tape.TextBlockFormatter);
+                    if (firstCell)
+                        sb.Append(tapeMock.Object.CurrentFont.Esc);
                     AppendTextBlock(input, tape, sb);
                 };
             var cell00 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell00Input, sb0));
+                                             (tape, node, tagsDict) => cellAction(tape, cell00Input, sb0, true));
             var cell01 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell01Input, sb0));
+                                             (tape, node, tagsDict) => cellAction(tape, cell01Input, sb0, false));
             var cell02 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell02Input, sb0));
+                                             (tape, node, tagsDict) => cellAction(tape, cell02Input, sb0, false));
             var cell10 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell10Input, sb1));
+                                             (tape, node, tagsDict) => cellAction(tape, cell10Input, sb1, true));
             var cell11 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell11Input, sb1));
+                                             (tape, node, tagsDict) => cellAction(tape, cell11Input, sb1, false));
             var cell12 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell12Input, sb1));
+                                             (tape, node, tagsDict) => cellAction(tape, cell12Input, sb1, false));
             var cell20 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell20Input, sb2));
+                                             (tape, node, tagsDict) => cellAction(tape, cell20Input, sb2, true));
             var cell21 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (tape, node, tagsDict) => cellAction(tape, cell21Input, sb2));
+                                             (tape, node, tagsDict) => cellAction(tape, cell21Input, sb2, false));
 
             TagTable.Instance.Format(tapeMock.Object, table, tags);
             // <ap> Видимых причин добавлять пробелы в конце строки нет, кроме того это случай исключительный, потому что
@@ -206,83 +209,6 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         }
 
         [Test]
-        public void TagTable_Format_FontF0()
-        {
-            parentTapeFont = Rand.GetRandomObject(fonts.Font1, fonts.Font2);
-            TagTable_Format_Font(TagFont.F0, fonts.Font0);
-        }
-
-
-        [Test]
-        public void TagTable_Format_FontF1()
-        {
-            parentTapeFont = Rand.GetRandomObject(fonts.Font0, fonts.Font2);
-            TagTable_Format_Font(TagFont.F1, fonts.Font1);
-        }
-
-        [Test]
-        public void TagTable_Format_FontF2()
-        {
-            parentTapeFont = Rand.GetRandomObject(fonts.Font0, fonts.Font1);
-            TagTable_Format_Font(TagFont.F2, fonts.Font2);
-        }
-
-        private void TagTable_Format_Font(ITag fontTag, Font font)
-        {
-            SetParentTapeGetters();
-
-            var attr = doc.CreateAttribute("font");
-            attr.Value = fontTag.Name;
-
-            AppendColumn("10").Attributes.Append(attr);
-            AppendColumn("20%");
-            AppendColumn();
-
-            var sb0 = new StringBuilder(parentTapeFont.Width);
-            var sb1 = new StringBuilder(parentTapeFont.Width);
-
-            var lines = new List<string>();
-
-            tapeMock
-                .Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>()))
-                .Callback<string>(lines.Add);
-
-            var cell00 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (t, n, d) =>
-                                             {
-                                                 sb0.Append(font.Esc);
-                                                 AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 sb1.Append(font.Esc);
-                                                 AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                             });
-            var cell01 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (t, n, d) =>
-                                             {
-                                                 sb0.Append(parentTapeFont.Esc);
-                                                 AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 sb1.Append(parentTapeFont.Esc);
-                                                 AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                             });
-            var cell02 = AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                                             (t, n, d) =>
-                                             {
-                                                 AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0);
-                                                 AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1);
-                                             });
-
-            TagTable.Instance.Format(tapeMock.Object, table, tags);
-
-            Assert.AreEqual(2, lines.Count);
-            Assert.AreEqual(sb0.ToString(), lines[0]);
-            Assert.AreEqual(sb1.ToString(), lines[1]);
-
-            tapeMock.VerifyAll();
-            cell00.VerifyAll();
-            cell01.VerifyAll();
-            cell02.VerifyAll();
-        }
-
-        [Test]
         public void TagTable_Format_FormatterCut()
         {
             parentTapeFormatter = Rand.GetRandomObject<ITextBlockFormatter>(
@@ -330,7 +256,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var lines = new List<string>();
 
             tapeMock
-                .Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>()))
+                .Expect(t => t.AppendRawLine(It.IsAny<string>()))
                 .Callback<string>(lines.Add);
 
             FormatWithAttribute("valign", "top",
@@ -357,10 +283,10 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                 });
 
             Assert.AreEqual(4, lines.Count);
-            Assert.AreEqual(sb0.ToString(), lines[0]);
-            Assert.AreEqual(sb1.ToString(), lines[1]);
-            Assert.AreEqual(sb2.ToString(), lines[2]);
-            Assert.AreEqual(sb3.ToString(), lines[3]);
+            Assert.AreEqual(parentTapeFont.Esc + sb0, lines[0]);
+            Assert.AreEqual(parentTapeFont.Esc + sb1, lines[1]);
+            Assert.AreEqual(parentTapeFont.Esc + sb2, lines[2]);
+            Assert.AreEqual(parentTapeFont.Esc + sb3, lines[3]);
         }
 
         [Test]
@@ -379,7 +305,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var lines = new List<string>();
 
             tapeMock
-                .Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>()))
+                .Expect(t => t.AppendRawLine(It.IsAny<string>()))
                 .Callback<string>(lines.Add);
 
             FormatWithAttribute("valign", "center",
@@ -409,11 +335,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                 });
 
             Assert.AreEqual(5, lines.Count);
-            Assert.AreEqual(sb0.ToString(), lines[0]);
-            Assert.AreEqual(sb1.ToString(), lines[1]);
-            Assert.AreEqual(sb2.ToString(), lines[2]);
-            Assert.AreEqual(sb3.ToString(), lines[3]);
-            Assert.AreEqual(sb4.ToString(), lines[4]);
+            Assert.AreEqual(parentTapeFont.Esc + sb0, lines[0]);
+            Assert.AreEqual(parentTapeFont.Esc + sb1, lines[1]);
+            Assert.AreEqual(parentTapeFont.Esc + sb2, lines[2]);
+            Assert.AreEqual(parentTapeFont.Esc + sb3, lines[3]);
+            Assert.AreEqual(parentTapeFont.Esc + sb4, lines[4]);
         }
 
         [Test]
@@ -431,7 +357,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var lines = new List<string>();
 
             tapeMock
-                .Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>()))
+                .Expect(t => t.AppendRawLine(It.IsAny<string>()))
                 .Callback<string>(lines.Add);
 
             FormatWithAttribute("valign", "bottom",
@@ -458,10 +384,10 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                 });
 
             Assert.AreEqual(4, lines.Count);
-            Assert.AreEqual(sb0.ToString(), lines[0]);
-            Assert.AreEqual(sb1.ToString(), lines[1]);
-            Assert.AreEqual(sb2.ToString(), lines[2]);
-            Assert.AreEqual(sb3.ToString(), lines[3]);
+            Assert.AreEqual(parentTapeFont.Esc + sb0, lines[0]);
+            Assert.AreEqual(parentTapeFont.Esc + sb1, lines[1]);
+            Assert.AreEqual(parentTapeFont.Esc + sb2, lines[2]);
+            Assert.AreEqual(parentTapeFont.Esc + sb3, lines[3]);
         }
 
         [Test]
@@ -471,7 +397,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
 
             var sbs = Enumerable.Repeat(0, 6).Select(i => new StringBuilder(parentTapeFont.Width)).ToList();
             var lines = new List<string>();
-            tapeMock.Expect(t => t.AppendLineWithoutFormatting(It.IsAny<string>())).Callback<string>(lines.Add);
+            tapeMock.Expect(t => t.AppendRawLine(It.IsAny<string>())).Callback<string>(lines.Add);
 
             for (int i = 0; i < 4; ++i)
                 AppendColumn("10");
@@ -523,7 +449,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 tagMock.VerifyAll();
             Assert.AreEqual(sbs.Count, lines.Count);
             for (int i = 0; i < sbs.Count; ++i)
-                Assert.AreEqual(sbs[i].ToString(), lines[i]);
+                Assert.AreEqual(tapeMock.Object.CurrentFont.Esc + sbs[i].ToString(), lines[i]);
         }
 
         private void FormatWithAttribute(string attrName, string attrValue,
@@ -632,7 +558,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var font0 = new Font { Esc = "<f0>", Width = font0Width };
             var font1 = new Font { Esc = "<f1>", Width = font1Width };
             var font2 = new Font { Esc = "<f2>", Width = font2Width };
-            return new FontPack { Font0 = font0, Font1 = font1, Font2 = font2 };
+            return new FontPack(font0, font1, font2);
         }
 
         private static IAlign GetRandomAlign()

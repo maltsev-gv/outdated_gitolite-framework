@@ -1,10 +1,77 @@
-﻿namespace Resto.CashServer.Agent.Print.VirtualTape
+﻿using System;
+using Resto.CashServer.Agent.Print.Tags;
+using Resto.CashServer.Agent.Print.Tags.Xml;
+
+namespace Resto.CashServer.Agent.Print.VirtualTape
 {
     public sealed class FontPack
     {
-        public Font Font0 { get; set; }
-        public Font Font1 { get; set; }
-        public Font Font2 { get; set; }
-        public BarCodeFont BarCode { get; set; }
+        public FontPack(Font font0, Font font1, Font font2)
+        {
+            Font0 = font0;
+            Font1 = font1;
+            Font2 = font2;
+        }
+
+        private Font font0;
+        public Font Font0
+        {
+            get { return font0; }
+            private set
+            {
+                font0 = value;
+                font0.Id = FontAttr.F0.Value;
+            }
+        }
+
+        private Font font1;
+        public Font Font1
+        {
+            get { return font1; }
+            private set
+            {
+                font1 = value;
+                font1.Id = FontAttr.F1.Value;
+            }
+        }
+
+        private Font font2;
+        public Font Font2
+        {
+            get { return font2; }
+            private set
+            {
+                font2 = value;
+                font2.Id = FontAttr.F2.Value;
+            }
+        }
+
+        private BarCodeFont barCode;
+        public BarCodeFont BarCode
+        {
+            get { return barCode; }
+            set
+            {
+                barCode = value;
+                if (barCode!=null)
+                    barCode.Id = TagBarCode.TagName;
+            }
+        }
+
+        public Font this[string id]
+        {
+            get
+            {
+                if (font0.Id == id)
+                    return font0;
+                if (font1.Id == id)
+                    return font1;
+                if (font2.Id == id)
+                    return font2;
+                if (barCode!=null && barCode.Id == id)
+                    return barCode;
+                throw new NotSupportedException();
+            }
+        }
     }
 }

@@ -119,6 +119,12 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             TextBlockFormatter.Format(this, text, Position, CurrentFontWidth);
         }
 
+        public void AppendRawLine(string s)
+        {
+            NewParagraph(true);
+            lines.Add(s);
+        }
+
         public void AppendLineWithoutFormatting(string s)
         {
             NewParagraph(true);
@@ -131,6 +137,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 lines.Add(s);
             }
+        }
+
+        public void StartNewLineWithFontEsc()
+        {
+            StartLineWithFontEsc = true;
         }
 
         public void AppendTextBlock(string format, object arg0)
@@ -153,8 +164,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             ClearCurrentLine();
             lines.Clear();
         }
-
-        partial void ValidateXml(string xmlDoc);
 
         public void Print(XmlNode node, Dictionary<string, ITag> tags)
         {

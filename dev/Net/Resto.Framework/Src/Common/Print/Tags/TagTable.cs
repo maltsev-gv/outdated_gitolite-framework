@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Xml;
+using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
 namespace Resto.CashServer.Agent.Print.Tags
@@ -14,6 +15,7 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string COLUMN_TAG = "column";
         internal const string CELL_TAG = "c";
         internal const string TEXTCELL_TAG = "ct";
+        internal const string FONT_ATTRIBUTE = "font";
 
         internal const string COLSPAN_ATTR = "colspan";
         internal const string CELLSPACING_ATTR = "cellspacing";
@@ -48,10 +50,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             // Prepare formatting
             List<TableColumnTape> columnTapes = GetColumns(columns, tape);
             CalculateAllWidths(columnTapes, tape);
-            var rowSpanConfigs = new Dictionary<List<int>, List<TableColumnTape>>(new IntArrayComparer()) {
-                { columnTapes.Select(c => 1).ToList(), columnTapes }
-            };
-
+            var rowSpanConfigs = new Dictionary<List<int>, List<TableColumnTape>>(new IntArrayComparer());
             // Format table
             for (var i = 0; i < cells.Count; )
             {
@@ -60,9 +59,11 @@ namespace Resto.CashServer.Agent.Print.Tags
                 {
                     rowSpanConfigs.Add(currentRowSpanConfig, CreateColumnsForRowSpanConfig(columnTapes, currentRowSpanConfig, tape));
                 }
-                var currentColumns = rowSpanConfigs[currentRowSpanConfig];
-                int cellsInRow = currentRowSpanConfig.Count;
 
+                var currentColumns = rowSpanConfigs[currentRowSpanConfig];
+                ApplyInheritance(currentColumns, currentRowSpanConfig, tape, columnTapes, cells[i]);
+
+                int cellsInRow = currentRowSpanConfig.Count;
                 for (int j = 0; j < cellsInRow; j++)
                 {
                     base.Format(currentColumns[j], cells[i + j], tags);
@@ -70,11 +71,23 @@ namespace Resto.CashServer.Agent.Print.Tags
                 FillLines(tape, currentColumns, cellsInRow);
                 i += cellsInRow;
             }
+            tape.StartNewLineWithFontEsc();
         }
 
         private static int GetIntAttr(XmlNode node, string attrName, int defaultValue)
         {
             return node.Attributes[attrName] != null ? int.Parse(node.Attributes[attrName].Value) : defaultValue;
+        }
+
+        private static Font GetFont(FontPack fontPack, string font)
+        {
+            if (font == FontAttr.F0.Value)
+                return fontPack.Font0;
+            if (font == FontAttr.F1.Value)
+                return fontPack.Font1;
+            if (font == FontAttr.F2.Value)
+                return fontPack.Font2;
+            return null;
         }
 
         private static List<TableColumnTape> CreateColumnsForRowSpanConfig(List<TableColumnTape> columns, List<int> rowSpanConfig, ITape tape)
@@ -84,10 +97,11 @@ namespace Resto.CashServer.Agent.Print.Tags
             {
                 var sourceColumns = columns.Skip(i).Take(rowSpanConfig[j]).ToList();
                 var resultColumn = TableColumnTape.GetCopy(sourceColumns.First(), tape);
-                // TODO <ap> Учитывать, что у разных колонок могут быть разные шрифты. (Впрочем, это нигде не используется и всё равно глючит, поэтому полезность под вопросом.)
-                resultColumn.Fonts.Font0.Width = sourceColumns.Sum(c => c.Fonts.Font0.Width);
-                resultColumn.Fonts.Font1.Width = sourceColumns.Sum(c => c.Fonts.Font1.Width);
-                resultColumn.Fonts.Font2.Width = sourceColumns.Sum(c => c.Fonts.Font2.Width);
+
+                resultColumn.OriginalFontsPack.Font0.Width = sourceColumns.Sum(c => c.Fonts.Font0.Width);
+                resultColumn.OriginalFontsPack.Font1.Width = sourceColumns.Sum(c => c.Fonts.Font1.Width);
+                resultColumn.OriginalFontsPack.Font2.Width = sourceColumns.Sum(c => c.Fonts.Font2.Width);
+
                 resultColumn.Width = sourceColumns.Sum(c => c.Width);
                 resultColumn.SetAlign(sourceColumns.First().Align);
                 config.Add(resultColumn);
@@ -162,11 +176,8 @@ namespace Resto.CashServer.Agent.Print.Tags
 
                 ReduceColumnsWidth(columnsWithDefinedWidth, summaryWidthSizeToReduce);
             }
-
-
-            UpdateFontWidth(columns, tape, fp => fp.Font0);
-            UpdateFontWidth(columns, tape, fp => fp.Font1);
-            UpdateFontWidth(columns, tape, fp => fp.Font2);
+            UpdateAllFontWidth(columns, tape, ct => ct.OriginalFontsPack);
+            UpdateAllFontWidth(columns, tape, ct => ct.Fonts);
         }
 
         private static void ReduceColumnsWidth(ICollection<TableColumnTape> columns, int widthSizeToReduce)
@@ -227,34 +238,26 @@ namespace Resto.CashServer.Agent.Print.Tags
         private static void AppendLines(IList<TableColumnTape> columns, IList<List<string>> lineBlocks,
             ITape tape, int maxLinesCount, int columnsCount)
         {
-            var sb = new StringBuilder();
-            var currentFontEsc = tape.CurrentFont.Esc;
-
+            var buffer = new StringBuilder();
             for (int i = 0; i < maxLinesCount; i++)
             {
+                // добавляем смену шрифта только для самой внутренней таблицы
+                var firstBlock = lineBlocks[0][i];
+                var tapeFont = tape.Fonts[columns[0].GetLineFont(i).Id];
+                if (!firstBlock.StartsWith(tape.Fonts.Font0.Esc) && !firstBlock.StartsWith(tape.Fonts.Font1.Esc) && !firstBlock.StartsWith(tape.Fonts.Font2.Esc))
+                    buffer.Append(tapeFont.Esc);
+
                 for (int j = 0; j < columnsCount; j++)
                 {
-                    var esc = columns[j].GetLineFont(i).ParentEsc;
-                    currentFontEsc = AppendText(currentFontEsc, esc, sb, lineBlocks[j][i]);
+                    buffer.Append(lineBlocks[j][i]);
                 }
                 for (int j = columnsCount; j < columns.Count; j++)
                 {
-                    sb.Append(new string(' ', columns[j].Width));
+                    buffer.Append(new string(' ', columns[j].Width));
                 }
-                tape.AppendLineWithoutFormatting(sb.ToString());
-                sb.Remove(0, sb.Length);
+                tape.AppendRawLine(buffer.ToString());
+                buffer.Remove(0, buffer.Length);
             }
-        }
-
-        private static string AppendText(string currentFontEsc, string esc, StringBuilder sb, string s)
-        {
-            if (currentFontEsc != esc)
-            {
-                currentFontEsc = esc;
-                sb.Append(esc);
-            }
-            sb.Append(s);
-            return currentFontEsc;
         }
 
         private static List<TableColumnTape> GetColumns(IEnumerable<XmlNode> columns, ITape tape)
@@ -262,18 +265,38 @@ namespace Resto.CashServer.Agent.Print.Tags
             return columns.Select(columnNode => TableColumnTape.GetInstance(columnNode, tape)).ToList();
         }
 
+        private static void UpdateAllFontWidth(List<TableColumnTape> columns,
+            ITape tape, Func<TableColumnTape, FontPack> fontPackSelector)
+        {
+            UpdateFontWidth(columns, tape, fp => fp.Font0, fontPackSelector);
+            UpdateFontWidth(columns, tape, fp => fp.Font1, fontPackSelector);
+            UpdateFontWidth(columns, tape, fp => fp.Font2, fontPackSelector);
+        }
+
         private static void UpdateFontWidth(List<TableColumnTape> columns,
-            ITape tape, Func<FontPack, Font> fontSelector)
+            ITape tape, Func<FontPack, Font> fontSelector, Func<TableColumnTape, FontPack> fontPackSelector)
         {
             int totalFontWidth = fontSelector(tape.Fonts).Width;
             int totalWidth = tape.CurrentFont.Width;
 
-            columns.ForEach(c => fontSelector(c.Fonts).Width = (c.Width * totalFontWidth) / totalWidth);
+            columns.ForEach(c => fontSelector(fontPackSelector(c)).Width = (c.Width * totalFontWidth) / totalWidth);
 
-            int rest = totalFontWidth - columns.Sum(c => fontSelector(c.Fonts).Width);
+            int rest = totalFontWidth - columns.Sum(c => fontSelector(fontPackSelector(c)).Width);
             for (int i = columns.Count - rest; i < columns.Count; i++)
             {
-                fontSelector(columns[i].Fonts).Width++;
+                fontSelector(fontPackSelector(columns[i])).Width++;
+            }
+        }
+
+        private void ApplyInheritance(IList<TableColumnTape> targetColumns, List<int> rowSpanConfig, ITape parentTape, List<TableColumnTape> sourceColumnTapes, XmlNode firstCell)
+        {
+            for (int i = 0, j = 0; i < sourceColumnTapes.Count && j < rowSpanConfig.Count; i += rowSpanConfig[j++])
+            {
+                var columnTape = targetColumns[j];
+                var sourceColumnTape = rowSpanConfig[j] == 1 ? sourceColumnTapes[i] : null;
+
+                var needToFreezeFonts = rowSpanConfig.Count > 1;
+                columnTape.ApplyInheritance(parentTape, sourceColumnTape, firstCell, needToFreezeFonts);
             }
         }
     }

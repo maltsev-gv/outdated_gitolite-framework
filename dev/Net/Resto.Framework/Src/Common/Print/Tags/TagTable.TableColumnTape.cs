@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Alignment;
@@ -12,7 +13,6 @@ namespace Resto.CashServer.Agent.Print.Tags
     public sealed partial class TagTable
     {
         internal const string ALIGN_ATTRIBUTE = "align";
-        internal const string FONT_ATTRIBUTE = "font";
         internal const string FORMATTER_ATTRIBUTE = "formatter";
         internal const string VALIGN_ATTRIBUTE = "valign";
         internal const string WIDTH_ATTRIBUTE = "width";
@@ -22,13 +22,12 @@ namespace Resto.CashServer.Agent.Print.Tags
         private static readonly string VALIGN_BOTTOM = VAlignAttrValue.Bottom.GetName();
 
         private static readonly Dictionary<string, string> ManualAttributes =
-            new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR, CELLSPACING_ATTR }.ToDictionary(i => i);
+            new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR }.ToDictionary(i => i);
 
         private sealed class TableColumnTape : Tape
         {
             private static readonly TableColumnTapeActions Actions;
-
-            private readonly IDictionary<int, TableColumnFont> LineFonts;
+            private readonly IDictionary<int, Font> LineFonts;
 
             static TableColumnTape()
             {
@@ -38,9 +37,6 @@ namespace Resto.CashServer.Agent.Print.Tags
                     {ALIGN_ATTRIBUTE, TagAlign.Justify.Name, t => t.SetAlign(AlignJustify.Instance)},
                     {ALIGN_ATTRIBUTE, TagAlign.Left.Name, t => t.SetAlign(AlignLeft.Instance)},
                     {ALIGN_ATTRIBUTE, TagAlign.Right.Name, t => t.SetAlign(AlignRight.Instance)},
-                    {FONT_ATTRIBUTE, TagFont.F0.Name, t => t.SetFont(t.Fonts.Font0)},
-                    {FONT_ATTRIBUTE, TagFont.F1.Name, t => t.SetFont(t.Fonts.Font1)},
-                    {FONT_ATTRIBUTE, TagFont.F2.Name, t => t.SetFont(t.Fonts.Font2)},
                     {FORMATTER_ATTRIBUTE, TagFormatter.Cut.Name, t => t.TextBlockFormatter = new CutFormatter()},
                     {FORMATTER_ATTRIBUTE, TagFormatter.Split.Name, t => t.TextBlockFormatter = new SplitFormatter()},
                     {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, t => t.TextBlockFormatter = new WrapFormatter()},
@@ -50,23 +46,22 @@ namespace Resto.CashServer.Agent.Print.Tags
                 };
             }
 
-            public TableColumnFont InitialFont { get; private set; }
+            public Font InitialFont { get; private set; }
             private VAlign VAlign { get; set; }
             public int Width { get; set; }
             public WidthType WidthType { get; private set; }
+            public FontPack OriginalFontsPack { get; set; }
 
             private TableColumnTape(FontPack fonts, ICharWidthProvider charWidthProvider)
                 : base(Copy(fonts), charWidthProvider, string.Empty)
             {
-                LineFonts = new SortedDictionary<int, TableColumnFont>();
+                LineFonts = new SortedDictionary<int, Font>();
+                OriginalFontsPack = Copy(fonts);
             }
 
             private static FontPack Copy(FontPack fonts)
             {
-                return new FontPack {
-                    Font0 = new TableColumnFont(fonts.Font0),
-                    Font1 = new TableColumnFont(fonts.Font1),
-                    Font2 = new TableColumnFont(fonts.Font2),
+                return new FontPack(new Font(fonts.Font0), new Font(fonts.Font1), new Font(fonts.Font2)) {
                     BarCode = fonts.BarCode
                 };
             }
@@ -78,7 +73,6 @@ namespace Resto.CashServer.Agent.Print.Tags
                 {
                     LineFonts[i] = lastFont;
                 }
-
                 VAlign.Format(lines, LineFonts, maxLinesCount, this);
             }
 
@@ -91,10 +85,10 @@ namespace Resto.CashServer.Agent.Print.Tags
                 {
                     LineFonts[i] = lastFont;
                 }
-                LineFonts[StoredLinesCount] = (TableColumnFont)font;
+                LineFonts[StoredLinesCount] = font;
             }
 
-            public TableColumnFont GetLineFont(int line)
+            public Font GetLineFont(int line)
             {
                 return LineFonts[line];
             }
@@ -121,22 +115,9 @@ namespace Resto.CashServer.Agent.Print.Tags
                 return copy;
             }
 
-            private static Font GetFontByTapeCurrentFont(TableColumnTape ci, ITape tape)
-            {
-                return tape.CurrentFont == tape.Fonts.Font0
-                           ? ci.Fonts.Font0
-                           : tape.CurrentFont == tape.Fonts.Font1
-                                 ? ci.Fonts.Font1
-                                 : ci.Fonts.Font2;
-            }
-
             private static void InheritValues(TableColumnTape ci, ITape tape)
             {
-                ci.InitialFont = (TableColumnFont)GetFontByTapeCurrentFont(ci, tape);
-                ci.LineFonts[0] = ci.InitialFont;
-
                 ci.SetAlign(tape.Align);
-                ci.SetFont(ci.InitialFont);
                 ci.TextBlockFormatter = tape.TextBlockFormatter;
                 ci.VAlign = VAlign.Top;
                 ci.Width = 0;
@@ -161,6 +142,47 @@ namespace Resto.CashServer.Agent.Print.Tags
                     ci.Width = (totalWidth * width) / 100;
                     ci.WidthType = WidthType.Percent;
                 }
+            }
+
+            internal void ApplyInheritance(ITape parentTape, TableColumnTape sourceColumnTape, XmlNode firstCell, bool needToFreezeFonts)
+            {
+                // tape inheritance
+                TextBlockFormatter = parentTape.TextBlockFormatter;
+                SetAlign(parentTape.Align);
+                var currentFont = GetFont(OriginalFontsPack, parentTape.CurrentFont.Id);
+
+                // column inheritance
+                if (sourceColumnTape != null)
+                {
+                    TextBlockFormatter = sourceColumnTape.TextBlockFormatter;
+                    SetAlign(sourceColumnTape.Align);
+                    VAlign = sourceColumnTape.VAlign;
+                }
+
+                // cell font override
+                var rowFontRaw = firstCell != null && firstCell.Attributes[FONT_ATTRIBUTE] != null ? firstCell.Attributes[FONT_ATTRIBUTE].Value : null;
+                // шрифты в таблице "замораживаются", если это не таблица с одной колонкой на всю ширину
+                currentFont = GetFont(OriginalFontsPack, rowFontRaw) ?? currentFont;
+                if (needToFreezeFonts)
+                {
+                    Fonts.Font0.Width = currentFont.Width;
+                    Fonts.Font1.Width = currentFont.Width;
+                    Fonts.Font2.Width = currentFont.Width;
+                    Fonts.Font0.Esc = Fonts.Font1.Esc = Fonts.Font2.Esc = "";
+                }
+                else
+                {
+                    Fonts.Font0.Width = OriginalFontsPack.Font0.Width;
+                    Fonts.Font0.Esc = OriginalFontsPack.Font0.Esc;
+                    Fonts.Font1.Width = OriginalFontsPack.Font1.Width;
+                    Fonts.Font1.Esc = OriginalFontsPack.Font1.Esc;
+                    Fonts.Font2.Width = OriginalFontsPack.Font2.Width;
+                    Fonts.Font2.Esc = OriginalFontsPack.Font2.Esc;
+                }
+                currentFont = GetFont(Fonts, currentFont.Id);
+                InitialFont = currentFont;
+                LineFonts[0] = currentFont;
+                SetFont(currentFont);
             }
         }
     }
