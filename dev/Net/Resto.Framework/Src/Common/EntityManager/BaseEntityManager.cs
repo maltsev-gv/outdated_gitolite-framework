@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using JetBrains.Annotations;
 using log4net;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
-using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
@@ -512,12 +512,16 @@ namespace Resto.Framework.Data
                             Remove(oldValue);
                             entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(oldValue, EntityEventType.REMOVED));
                             deleteCounter++;
+//                            if (update.Items.Count < 10)
+//                                Log.DebugFormat("Deleted entity type - {0}", oldValue.GetType().FullName);
                         }
                         else
                         {
                             XMLConverter.ShallowCopy(item.Entity, oldValue);
                             entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(oldValue, EntityEventType.UPDATED));
                             updateCounter++;
+//                            if (update.Items.Count < 10)
+//                                Log.DebugFormat("Updated entity type - {0}", oldValue.GetType().FullName);
                         }
                     }
                     else if (!item.Deleted)
@@ -525,6 +529,8 @@ namespace Resto.Framework.Data
                         Add(item.Entity);
                         entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(item.Entity, EntityEventType.CREATED));
                         createCounter++;
+//                        if (update.Items.Count < 10)
+//                            Log.DebugFormat("Created entity type - {0}", item.Entity.GetType().FullName);
                     }
                 }
 
