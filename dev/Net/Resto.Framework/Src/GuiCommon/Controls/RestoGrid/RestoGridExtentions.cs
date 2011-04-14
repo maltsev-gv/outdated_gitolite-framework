@@ -127,5 +127,26 @@ namespace Resto.Framework.UI.Common
 
             return GetRow<T>(gridView, gridView.FocusedRowHandle);
         }
+
+        /// <summary>
+        /// Возвращает список список записей, выделенных строк.
+        /// </summary>
+        /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
+        public static IEnumerable<T> GetSelectedRecords<T>(this GridView gridView) where T : class
+        {
+            RestoGridView view = (RestoGridView)gridView;
+
+            if (view != null)
+            {
+                int[] handles = view.GetSelectedRows();
+                foreach (var rowHandle in handles)
+                {
+                    if (view.IsValidDataRow(rowHandle))
+                    {
+                        yield return view.GetRow<T>(rowHandle);
+                    }
+                }
+            }
+        }
     }
 }
