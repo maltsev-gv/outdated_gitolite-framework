@@ -58,6 +58,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.CoreEx.dll</HintPath>
     </Reference>
+    <Reference Include="System.Data" />
     <Reference Include="System.Interactive, Version=1.0.2787.102, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Interactive.dll</HintPath>
@@ -86,6 +87,7 @@
     <Compile Include="Common\Barcodes\BarcodeEan13Test.cs" />
     <Compile Include="Common\CardProcessor\MaskMatcherTest.cs" />
     <Compile Include="Common\Print\TableFunctionalTest.cs" />
+    <Compile Include="Common\ObjectPaths\ObjectPathObservableTests.cs" />
     <Compile Include="Common\PropertyMetadataWithFeedbackTest.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />
