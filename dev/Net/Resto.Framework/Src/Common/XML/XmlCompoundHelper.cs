@@ -14,8 +14,8 @@ namespace Resto.Framework.Xml
         private readonly List<string> names = new List<string>();
         private readonly List<Type> types = new List<Type>();
         private readonly Dictionary<string, int> nameToIndex = new Dictionary<string, int>();
-        private readonly Set<string> optionalElements = new Set<string>();
-        private readonly Set<string> notNullElements = new Set<string>();
+        private readonly HashSet<string> optionalElements = new HashSet<string>();
+        private readonly HashSet<string> notNullElements = new HashSet<string>();
 
 
         public XmlCompoundHelper(string description)

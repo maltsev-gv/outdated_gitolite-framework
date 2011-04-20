@@ -25,12 +25,22 @@ namespace Resto.Framework.Xml
                 throw new ArgumentException("Type is not a dictionary");
             }
 
-            this.dictionaryType = dictionaryType;
-            Type[] args = this.dictionaryType.GetGenericArguments();
+            Type genericType = dictionaryType;
+            while (!genericType.IsGenericType && genericType.BaseType != null)
+            {
+                genericType = genericType.BaseType;
+            }
+            if (!genericType.IsGenericType)
+            {
+                throw new ArgumentException("Dictionary must be generic");    
+            }
+
+            Type[] args = genericType.GetGenericArguments();
             if (args.Length < 2)
             {
-                throw new ArgumentException("Dictionary is not generic or not enough type arguments");
+                throw new ArgumentException("Not enough type arguments");
             }
+            this.dictionaryType = dictionaryType;
             keysType = args[0];
             valuesType = args[1];
 
