@@ -7,7 +7,7 @@ namespace Resto.Framework.Xml
     {
         private const string oldSeparator = "|";
         
-        private readonly Type enumType;
+        protected readonly Type enumType;
 
         public EnumConverter([NotNull] Type enumType)
         {
