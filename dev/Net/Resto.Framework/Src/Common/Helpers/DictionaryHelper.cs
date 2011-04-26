@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
@@ -27,6 +28,18 @@ namespace Resto.Framework.Common
             {
                 dic.Remove(key);
             }
+        }
+
+        /// <summary>
+        /// Removes the elements range with the specified keys from the IDictionary&lt;TKey,TValue&gt;.
+        /// </summary>
+        /// <param name="dictionary"></param>
+        /// <param name="keys">Keys of the elements to remove.</param>
+        /// <exception cref="T:System.ArgumentNullException"><paramref name="keys"/> is null.</exception>
+        /// <exception cref="T:System.NotSupportedException">The <see cref="T:System.Collections.Generic.IDictionary`2"/> is read-only.</exception>
+        public static void RemoveRange<TKey, TValue>([NotNull] this IDictionary<TKey, TValue> dictionary, [NotNull] IEnumerable<TKey> keys)
+        {
+            keys.Run(key => dictionary.Remove(key));
         }
 
         public static TValue GetOrAdd<TKey, TValue>(this IDictionary<TKey, TValue> dict, TKey key, Func<TKey, TValue> valueFactory)
