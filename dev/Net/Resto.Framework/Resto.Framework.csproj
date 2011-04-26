@@ -1021,7 +1021,7 @@
     <Compile Include="Src\GuiCommon\Controls\Tree\RestoTreeList.Designer.cs">
       <DependentUpon>RestoTreeList.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\Tree\TreeListExtentions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\Tree\TreeListExtensions.cs" />
     <Compile Include="Src\GuiCommon\Controls\UserCredentialsDialog.cs">
       <SubType>Component</SubType>
     </Compile>
