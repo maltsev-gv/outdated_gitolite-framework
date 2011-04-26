@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.UI.Common.Tree
 {
-    public static class TreeListExtentions
+    public static class TreeListExtensions
     {
         public static T GetFocusedRecord<T>([NotNull]this TreeList treeList) where T : class 
         {
