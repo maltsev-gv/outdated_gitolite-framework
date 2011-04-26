@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraTab;
 using DevExpress.XtraTab.ViewInfo;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Plugin;
 
@@ -241,6 +242,14 @@ namespace Resto.Framework.UI.Common
             string id = GetTabIdByControl(control);
             if (id != null)
                 DeleteTab(id);
+        }
+
+        /// <summary>
+        /// Удаляет таб, если он открыт
+        /// </summary>
+        public bool DeleteTabIfExists([NotNull]string id)
+        {
+            return ContainsTab(id) && DeleteTab(id);
         }
 
         /// <summary>
