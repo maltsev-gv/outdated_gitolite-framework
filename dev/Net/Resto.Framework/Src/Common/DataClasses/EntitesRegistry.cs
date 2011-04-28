@@ -11,6 +11,11 @@ namespace Resto.Framework.Data
         private static readonly Dictionary<string, Type> classes = new Dictionary<string, Type>();
         private static readonly Dictionary<Type, string> classNames = new Dictionary<Type, string>();
 
+        static EntitiesRegistryBase()
+        {
+            AddType(typeof(Pair));
+        }
+
         public static void AddType(Type type)
         {
             string className = ComputeClassName(type);
