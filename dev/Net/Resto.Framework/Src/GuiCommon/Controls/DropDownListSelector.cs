@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
+using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
@@ -31,12 +32,8 @@ namespace Resto.Framework.UI.Common
 
         public bool NeedCheckAll { get; set; }
 
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
         public DropDownListSelector()
         {
-            // This call is required by the Windows.Forms Form Designer.
             InitializeComponent();
 
             _buttonCaptionHandler = delegate(object o) { return o.ToString(); };
@@ -60,19 +57,7 @@ namespace Resto.Framework.UI.Common
 
         void chooseAllMenuItem_Click(object sender, EventArgs e)
         {
-            SuspendLayout();
-            Menu.SuspendLayout();
-            selectAll();
-            Menu.ResumeLayout();
-            ResumeLayout();
-        }
-
-        public DropDownListSelector(IList data)
-            : this()
-        {
-            // TODO: Add any initialization after the InitForm call
-            Data.Add(data);
-            FillList();
+            SelectAll();
         }
 
         [Localizable(true)]
@@ -97,13 +82,7 @@ namespace Resto.Framework.UI.Common
                 _selectedData.Clear();
                 if (value != null)
                 {
-                    foreach (object o in value)
-                    {
-                        if (o != null)
-                        {
-                            _selectedData.Add(o);
-                        }
-                    }
+                    _selectedData.AddRange(value.Cast<object>().Where(item => item != null));
                     FillList();
                     if (OnSelectionChanged != null)
                     {
@@ -123,10 +102,7 @@ namespace Resto.Framework.UI.Common
                 _data.Clear();
                 if (value != null)
                 {
-                    foreach (object o in value)
-                    {
-                        _data.Add(o);
-                    }
+                    _data.AddRange(value.Cast<object>());
                     FillList();
                 }
             }
@@ -194,14 +170,8 @@ namespace Resto.Framework.UI.Common
 
         private void chooseNoneMenuItem_Click(object sender, EventArgs e)
         {
-            foreach (object o in Menu.Items)
+            foreach (var item in Menu.Items.OfType<ToolStripMenuItem>().Where(item => _data.Contains(item.Tag) && _selectedData.Contains(item.Tag)))
             {
-                ToolStripMenuItem item = o as ToolStripMenuItem;
-                if (item == null || !_data.Contains(item.Tag) || !_selectedData.Contains(item.Tag))
-                {
-                    continue;
-                }
-
                 _selectedData.Remove(item.Tag);
                 item.Checked = false;
             }
@@ -213,13 +183,12 @@ namespace Resto.Framework.UI.Common
 
         public bool IsAllItemsSelected()
         {
-            if (_data.Count == 0) return false;
-            return _data.All(_selectedData.Contains);
+            return _data.Count != 0 && _data.All(_selectedData.Contains);
         }
 
         public bool NoItemsSelected()
         {
-            return (_selectedData.Count < 1);
+            return _selectedData.Count == 0;
         }
 
         private void DropDownListSelector_OnSelectionChanged()
@@ -269,8 +238,7 @@ namespace Resto.Framework.UI.Common
                 visibleCaption = Resources.All;
             }
 
-            Button.Text = (Menu.Visible) ? Resources.CloseAction : visibleCaption;
-
+            Button.Text = Menu.Visible ? Resources.CloseAction : visibleCaption;
         }
 
         public List<T> GetSelectedData<T>()
@@ -280,33 +248,34 @@ namespace Resto.Framework.UI.Common
 
         private void FillList()
         {
-            Menu.Items.Clear();
-            Menu.Items.Add(chooseAllMenuItem);
-            Menu.Items.Add(chooseNoneMenuItem);
-            ToolStripSeparator toolStripSeparator2 = new ToolStripSeparator();
-            Menu.Items.Add(toolStripSeparator2);
-            foreach (object o in _data)
+            using (this.WithoutLayout())
+            using (Menu.WithoutLayout())
             {
-                ToolStripMenuItem item = new ToolStripMenuItem(_listCaptionHandler(o));
-                item.Click += item_Click;
-                item.Tag = o;
-                item.Text = _listCaptionHandler(o);
-                Menu.Items.Add(item);
+                Menu.Items.Clear();
+                Menu.Items.Add(chooseAllMenuItem);
+                Menu.Items.Add(chooseNoneMenuItem);
+                Menu.Items.Add(new ToolStripSeparator());
 
-                item.Checked = _selectedData.Contains(o);
+                var menuItems = _data
+                          .Select(dataItem => new ToolStripMenuItem(_listCaptionHandler(dataItem))
+                                                  {
+                                                      Tag = dataItem,
+                                                      Checked = _selectedData.Contains(dataItem)
+                                                  })
+                          .Do(menuItem => menuItem.Click += item_Click)
+                          .ToArray();
+                Menu.Items.AddRange(menuItems);
+
+                Menu.Items.Add(new ToolStripSeparator());
+                Menu.Items.Add(closeMenuItem);
             }
-            ToolStripSeparator toolStripSeparator1 = new ToolStripSeparator();
-            Menu.Items.Add(toolStripSeparator1);
-            Menu.Items.Add(closeMenuItem);
         }
 
         private void item_Click(object sender, EventArgs e)
         {
             ToolStripMenuItem item = sender as ToolStripMenuItem;
             if (item == null)
-            {
                 return;
-            }
 
             if (item.Checked)
             {
@@ -323,19 +292,18 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void selectAll()
+        private void SelectAll()
         {
-            foreach (object o in Menu.Items)
+            using (this.WithoutLayout())
+            using (Menu.WithoutLayout())
             {
-                ToolStripMenuItem item = o as ToolStripMenuItem;
-
-                if (item == null || !_data.Contains(item.Tag) || _selectedData.Contains(item.Tag))
+                foreach (var item in Menu.Items.OfType<ToolStripMenuItem>().Where(item => _data.Contains(item.Tag) && !_selectedData.Contains(item.Tag)))
                 {
-                    continue;
+                    _selectedData.Add(item.Tag);
+                    item.Checked = true;
                 }
-                _selectedData.Add(item.Tag);
-                item.Checked = true;
             }
+
             if (OnSelectionChanged != null)
             {
                 OnSelectionChanged();
@@ -344,14 +312,8 @@ namespace Resto.Framework.UI.Common
 
         private void defaultsMenuItem_Click(object sender, EventArgs e)
         {
-            SuspendLayout();
-            Menu.SuspendLayout();
-            if (isNeedSelectAll)
-            {
-                selectAll();
-            }
-            Menu.ResumeLayout();
-            ResumeLayout();
+            if (IsNeedSelectAll)
+                SelectAll();
         }
 
         private void Button_Click(object sender, EventArgs e)

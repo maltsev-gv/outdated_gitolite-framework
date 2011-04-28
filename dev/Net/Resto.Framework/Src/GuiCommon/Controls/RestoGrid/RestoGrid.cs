@@ -14,6 +14,7 @@ using DevExpress.XtraGrid.Registrator;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
@@ -418,14 +419,15 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void UpdateSettings()
         {
-            if (saveLayout)
+            if (!saveLayout)
             {
-                foreach (object o in ViewCollection)
+                Debug.WriteLine(Resources.RestoGridUnnecessaryCallToUpdateSettings);
+                return;
+            }
+            using (this.WithoutLayout())
+            {
+                foreach (var view in ViewCollection.OfType<GridView>().Where(view => view != null))
                 {
-                    var view = o as GridView;
-
-                    if (view == null) continue;
-
                     oldLayouts[view] = SaveLayoutToString(view);
                 }
 
@@ -443,10 +445,6 @@ namespace Resto.Framework.UI.Common
                         chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                     }
                 }
-            }
-            else
-            {
-                Debug.WriteLine(Resources.RestoGridUnnecessaryCallToUpdateSettings);
             }
         }
 
@@ -1069,7 +1067,7 @@ namespace Resto.Framework.UI.Common
             GridView view = MainView as GridView;
 
             GridHitInfo info = view.CalcHitInfo(e.Location);
-            if(useFieldChooser && info.InColumnPanel)
+            if (useFieldChooser && info.InColumnPanel)
             {
                 return;
             }
