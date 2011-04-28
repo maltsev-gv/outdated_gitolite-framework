@@ -19,7 +19,7 @@ public class HardwareIdHelper
 {
     private static final MessageDigest DIGEST;
     private static final Logger LOG;
-    private static final List<String> macAddresses = Lists.newArrayList();
+    private static final List<String> MAC_ADDRESSES = Lists.newArrayList();
 
     static {
         //Ќельз€ гарантировать, что LOG4J будет доступен, т.к. этот класс используетс€ в LicenseGenerator
@@ -73,9 +73,9 @@ public class HardwareIdHelper
     public static List<String> getAvailableMacAddresses()
     {
         //ќпредел€ем MAC адреса только один раз
-        synchronized (macAddresses) {
-            if (!macAddresses.isEmpty()) {
-                return macAddresses;
+        synchronized (MAC_ADDRESSES) {
+            if (!MAC_ADDRESSES.isEmpty()) {
+                return MAC_ADDRESSES;
             }
         try {
             Enumeration<NetworkInterface> enumeration = NetworkInterface.getNetworkInterfaces();
@@ -106,14 +106,14 @@ public class HardwareIdHelper
                 byte[] val = networkInterface.getHardwareAddress();
                 if (val != null && val.length > 0) {
                     String mac = formatMacAddress(val);
-                    macAddresses.add(mac);
+                    MAC_ADDRESSES.add(mac);
 
                         log("Address '%s' obtained for '%s'", mac, networkInterface.getDisplayName());
                 } else {
                         log("Address not available for '%s'", networkInterface.getDisplayName());
                 }
             }
-                return macAddresses.isEmpty() ? Collections.<String>emptyList() : macAddresses;
+                return MAC_ADDRESSES.isEmpty() ? Collections.<String>emptyList() : MAC_ADDRESSES;
             } catch (SocketException e) {
                 throw new RuntimeException("Can't get mac-adress", e);
             }

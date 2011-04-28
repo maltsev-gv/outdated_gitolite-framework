@@ -64,10 +64,6 @@ public class LicenseBlackList
         return canceledLicenseKeys.contains(licenseKey);
     }
 
-    public final boolean isLicenseCanceled(License license) {
-        return isLicenseCanceled(license.getKey());
-    }
-
     public final Collection<String> getCanceledLicenseKeys()
     {
         return canceledLicenseKeys;

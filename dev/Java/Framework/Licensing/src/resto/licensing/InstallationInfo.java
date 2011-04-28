@@ -1,8 +1,11 @@
 package resto.licensing;
 
+import resto.db.DataClass;
+
 import java.util.List;
 import java.util.ArrayList;
 
+@DataClass
 public class InstallationInfo
 {
     private final String edition;
@@ -19,19 +22,9 @@ public class InstallationInfo
         return edition;
     }
 
-
     public String getHardwareId()
     {
         return hardwareId;
-    }
-
-    public static List<InstallationInfo> getPossibleInfos(String edition)
-    {
-        ArrayList<InstallationInfo> r = new ArrayList<InstallationInfo>();
-        for (String hardwareId : HardwareIdHelper.getAvailableIds()) {
-            r.add(new InstallationInfo(edition, hardwareId));
-        }
-        return r;
     }
 
     public String toString()
