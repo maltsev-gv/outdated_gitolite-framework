@@ -11,6 +11,7 @@ using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -90,16 +91,16 @@ namespace Resto.Framework.UI.Common
                 }
             }
             closeMenuItem =
-                new ToolStripMenuItem("Закрыть", null, delegate
+                new ToolStripMenuItem(Resources.CloseAction, null, delegate
                                                            {
                                                                cMenu.Close(
                                                                    ToolStripDropDownCloseReason.
                                                                        CloseCalled);
                                                            });
-            defaultsMenuItem = new ToolStripMenuItem("По умолчанию", null);
+            defaultsMenuItem = new ToolStripMenuItem(Resources.FieldChooserDefault, null);
             defaultsMenuItem.Visible = false;
             defaultsMenuItem.Click += defaultsMenuItem_Click;
-            bestFitMenuItem = new ToolStripMenuItem("Оптимальная ширина", null);
+            bestFitMenuItem = new ToolStripMenuItem(Resources.FieldChooserOptimalWidth, null);
             bestFitMenuItem.Click += bestFitMenuItem_Click;
 
             columns = new List<GridColumn>();
@@ -121,7 +122,7 @@ namespace Resto.Framework.UI.Common
 
             grid.MouseDown += grid_MouseDown;
 
-            renameColumnItem = new ToolStripMenuItem("Переименовать...", null);
+            renameColumnItem = new ToolStripMenuItem(Resources.FieldChooserRename, null);
             renameColumnItem.Click += RenameColumnItemClick;
         }
 
@@ -355,7 +356,7 @@ namespace Resto.Framework.UI.Common
             if (lastMouseDownColumn == null)
                 return;
 
-            using (StringEditDialog dialog = new StringEditDialog("Переименовать...", "Введите новое имя колонки:", lastMouseDownColumn.Caption))
+            using (StringEditDialog dialog = new StringEditDialog(Resources.FieldChooserRename, Resources.FieldChooserEnterNewColumnName, lastMouseDownColumn.Caption))
             {
                 if (dialog.ShowDialog(MainFormInstance.MainForm) == DialogResult.OK)
                     lastMouseDownColumn.Caption = dialog.UserString;

@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Text;
 using System.Threading;
 using DevExpress.XtraGrid.Views.Grid;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
@@ -150,7 +151,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                  {
                      if (sb.Length == 0)
                      {
-                         sb.AppendLine("Не удалось открыть файл:");
+                         sb.AppendLine(Resources.ExcelFilesPostprocessorFailedOpenFile);
                      }
                      sb.AppendLine("  " + fileName);
                      pathToFile = fileName;

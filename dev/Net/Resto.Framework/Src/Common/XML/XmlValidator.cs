@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Xml;
 using System.Xml.Schema;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Xml
 {
@@ -40,7 +41,7 @@ namespace Resto.Framework.Xml
             error = String.Empty;
             if (!File.Exists(filePath))
             {
-                error = String.Format("Файл '{0}' не найден", filePath);
+                error = String.Format(Resources.XmlValidatorFileIsNotFound, filePath);
             }
             return String.IsNullOrEmpty(error);
         }
@@ -74,7 +75,7 @@ namespace Resto.Framework.Xml
             }
             catch (XmlException exp)
             {
-                message = String.Format("Невозможно загрузить XML документ: {0}", exp.Message);
+                message = String.Format(Resources.XmlValidatorImpossibleDownloadXMLDocument, exp.Message);
                 return false;
             }
             // на всякий случай устанавлиаваем namespace такой же как и у схемы

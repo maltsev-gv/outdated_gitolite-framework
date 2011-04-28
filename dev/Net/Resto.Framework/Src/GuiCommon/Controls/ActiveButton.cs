@@ -250,8 +250,7 @@ namespace Resto.Framework.UI.Common
                     if (!(value is BaseEdit || value is IChangeable || value is BaseCheckedListBoxControl))
                     {
                         throw new RestoException(
-                            "Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, " +
-                            "либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common."
+                            Resources.SubscribedControlWrapAddControlMustBeInheritedFrom
                             );
                     }
                     subscribedControl = value;

@@ -25,11 +25,6 @@ namespace Resto.Framework
 
         #region Private constants
 
-        /// <summary>
-        /// Сообщение исключения, генерируемого при использовании непроинициализированного класса.
-        /// </summary>
-        private const string CLASS_NOT_INITIALIZED_MSG = "Класс должен быть проинициализирован вызовом метода Initialize().";
-
         #endregion
 
         #region Public methods
@@ -53,7 +48,7 @@ namespace Resto.Framework
         {
             if (helpFile == null)
             {
-                throw new InvalidOperationException(CLASS_NOT_INITIALIZED_MSG);
+                throw new InvalidOperationException(Resources.HelpHelperClassMustBeInitialize);
             }
 
             if (index.HasValue)
@@ -70,7 +65,7 @@ namespace Resto.Framework
         {
             if (helpFile == null)
             {
-                throw new InvalidOperationException(CLASS_NOT_INITIALIZED_MSG);
+                throw new InvalidOperationException(Resources.HelpHelperClassMustBeInitialize);
             }
 
             Help.ShowPopup(ctrl, Resources.HelpHelperShowPopupRestaurantSettings, new Point(ctrl.Left, ctrl.Top));

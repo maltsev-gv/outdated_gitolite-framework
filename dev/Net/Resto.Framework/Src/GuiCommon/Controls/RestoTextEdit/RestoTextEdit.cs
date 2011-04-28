@@ -12,6 +12,7 @@ using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
 
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -30,8 +31,8 @@ namespace Resto.Framework.UI.Common
         private bool allowNullForNumber = true;
         private DataType dataType = DataType.Text;
 
-        private string errorCaption = "ќшибка ввода";
-        private string errorMessage = "¬ведены неверные данные";
+        private string errorCaption = Resources.RepositoryItemRestoTextEditInputError;
+        private string errorMessage = Resources.RepositoryItemRestoTextEditEnteredIncorrectData;
 
         private decimal maxDecimalValue = 100000000;
         private decimal minDecimalValue = -100000000;

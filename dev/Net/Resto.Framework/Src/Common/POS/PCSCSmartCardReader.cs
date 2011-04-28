@@ -6,6 +6,7 @@ using log4net;
 using Microsoft.PointOfService;
 using Microsoft.PointOfService.BaseServiceObjects;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.POS
 {
@@ -190,7 +191,7 @@ namespace Resto.Framework.POS
                 EventHandler<EventArgs<string>> handler = ErrorStringEvent;
                 if (handler != null)
                 {
-                    handler.Invoke(this, new EventArgs<string>(string.Format("Ошибка устройства. {0}", e.Message)));
+                    handler.Invoke(this, new EventArgs<string>(string.Format(Resources.PCSCSmartCardReaderDeviceError, e.Message)));
                 }
             }
         }

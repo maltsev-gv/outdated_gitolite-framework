@@ -2,6 +2,7 @@ using System;
 using System.Text;
 using System.Xml;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Xml
 {
@@ -94,7 +95,7 @@ namespace Resto.Framework.Xml
             }
             catch (Exception e)
             {
-                throw new Exception(string.Format("Невозможно сохранить файл {0}:{1}", fileName, e.Message));
+                throw new Exception(string.Format(Resources.XmlHelperImpossibleSaveFile, fileName, e.Message));
             }
         }
 

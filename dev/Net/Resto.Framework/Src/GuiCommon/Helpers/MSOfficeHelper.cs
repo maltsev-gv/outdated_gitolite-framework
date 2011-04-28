@@ -7,6 +7,7 @@ using System.Globalization;
 using System.Windows.Forms;
 using Resto.Framework.Common;
 using System.Diagnostics;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -391,11 +392,11 @@ namespace Resto.Framework.UI.Common
         public static void OpenTempFolderResto(IWin32Window parent, string message, string path)
         {
             message += Environment.NewLine;
-            message += "Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов.";
+            message += Resources.OfficeHelperNoAnyApplicationAssociatedWithThatFileType;
             message += Environment.NewLine;
-            message += "Открыть папку куда был сохранён файл?";            
+            message += Resources.OfficeHelperOpenFolderWithSavedFile;            
 
-            if (GuiUtil.ShowYesNoMessageBox(parent, message, "Информация") == DialogResult.Yes)
+            if (GuiUtil.ShowYesNoMessageBox(parent, message, Resources.OfficeHelperInformation) == DialogResult.Yes)
             {
                 path = Path.GetDirectoryName(path);
                 string windir = Environment.GetEnvironmentVariable("WINDIR");

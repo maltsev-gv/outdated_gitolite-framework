@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Xml;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common.Crypto
 {
@@ -210,12 +211,6 @@ namespace Resto.Framework.Common.Crypto
 
         #region Чтение
 
-        private const string 
-            ATTRIBUTE_NOT_FOUND_TEMPATE = "Неверный формат файла: атрибут '{0}' не найден.";
-
-        private const string
-            CAN_NOT_PARSE_TEMPLATE = "Неверный формат файла: невозможно интерпретировать значение '{0}'.";
-
         /// <summary>
         /// Прочитать заголовок криптоконтейнера
         /// </summary>
@@ -228,27 +223,27 @@ namespace Resto.Framework.Common.Crypto
             error = null;
             if (reader.Name != CryptoContainerXmlConsts.RootNode)
             {
-                error = "Неверный формат файла.";
+                error = Resources.CryptoContainerHelperInvalidFileFormat;
                 return false;
             }
 
             #region Версия
             if (!reader.MoveToAttribute(CryptoContainerXmlConsts.Version))
             {
-                error = String.Format(ATTRIBUTE_NOT_FOUND_TEMPATE, CryptoContainerXmlConsts.Version);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatAttributeNotFound, CryptoContainerXmlConsts.Version);
                 return false;
             }
 
             int ver;
             if (!int.TryParse(reader.Value, out ver))
             {
-                error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatCanNotInterpretValue, reader.Value);
                 return false;
             }
 
             if (ver != CONTAINER_VERSION)
             {
-                error = String.Format("Неизвестная версия контейнера '{0}'", reader.Value);
+                error = String.Format(Resources.CryptoContainerHelperUnknownContainerVersion, reader.Value);
                 return false;
             }
             #endregion
@@ -263,14 +258,14 @@ namespace Resto.Framework.Common.Crypto
             #region DateCreated
             if (!reader.MoveToAttribute(CryptoContainerXmlConsts.Created))
             {
-                error = String.Format(ATTRIBUTE_NOT_FOUND_TEMPATE, CryptoContainerXmlConsts.Created);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatAttributeNotFound, CryptoContainerXmlConsts.Created);
                 return false;
             }
 
             DateTime created;
             if (!DateTime.TryParseExact(reader.Value, DATE_TIME_FORMAT, null,  DateTimeStyles.None, out created))
             {
-                error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatCanNotInterpretValue, reader.Value);
                 return false;
             }
             info.Created = created;
@@ -291,7 +286,7 @@ namespace Resto.Framework.Common.Crypto
             error = null;
             if (!reader.MoveToAttribute(CryptoContainerXmlConsts.Algorithm))
             {
-                error = String.Format(ATTRIBUTE_NOT_FOUND_TEMPATE, CryptoContainerXmlConsts.Algorithm);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatAttributeNotFound, CryptoContainerXmlConsts.Algorithm);
                 return false;
             }
 
@@ -305,7 +300,7 @@ namespace Resto.Framework.Common.Crypto
                     info.Algorithm = CryptoAlgorithmType.None;
                     return true;
                 default:
-                    error = String.Format("Неподдерживаемое значение '{0}' для атрибута '{1}'", 
+                    error = String.Format(Resources.CryptoContainerHelperUnsupportedAttributeValue, 
                         algStr, CryptoContainerXmlConsts.Algorithm);
                     return false;
             }
@@ -345,28 +340,28 @@ namespace Resto.Framework.Common.Crypto
             error = null;
             if (!reader.MoveToAttribute(CryptoContainerXmlConsts.DataSize))
             {
-                error = String.Format(ATTRIBUTE_NOT_FOUND_TEMPATE, CryptoContainerXmlConsts.DataSize);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatAttributeNotFound, CryptoContainerXmlConsts.DataSize);
                 return false;                
             }
             
             int tempInt;
             if (!int.TryParse(reader.Value, out tempInt))
             {
-                error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatCanNotInterpretValue, reader.Value);
                 return false;
             }
             info.Length = tempInt;
 
             if (!reader.MoveToAttribute(CryptoContainerXmlConsts.DataCrc32))
             {
-                error = String.Format(ATTRIBUTE_NOT_FOUND_TEMPATE, CryptoContainerXmlConsts.DataCrc32);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatAttributeNotFound, CryptoContainerXmlConsts.DataCrc32);
                 return false;
             }
 
             uint tempUint;
             if (!uint.TryParse(reader.Value, out tempUint))
             {
-                error = String.Format(CAN_NOT_PARSE_TEMPLATE, reader.Value);
+                error = String.Format(Resources.CryptoContainerHelperInvalidFileFormatCanNotInterpretValue, reader.Value);
                 return false;
             }
             info.Crc32 = tempUint;
@@ -375,7 +370,7 @@ namespace Resto.Framework.Common.Crypto
             reader.Read();
             if (reader.NodeType != XmlNodeType.CDATA)
             {
-                error = "Не найдена секция данных";
+                error = Resources.CryptoContainerHelperDataSectionNotFound;
                 return false;
             }
             string dataStr = reader.ReadContentAsString();
@@ -461,12 +456,12 @@ namespace Resto.Framework.Common.Crypto
             }
             catch (XmlException xmlException)
             {
-                error = "Неверный формат XML:" + xmlException.Message;
+                error = string.Format(Resources.CryptoContainerHelperInvalidXMLFormat, xmlException.Message);
                 return false;
             }
             catch (Exception e)
             {
-                error = "Ошибка при обработке файла: " + e.Message;
+                error = string.Format(Resources.CryptoContainerHelperFileProcessingError, e.Message);
                 return false;
             }
         }

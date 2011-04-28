@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DevExpress.Data;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -88,8 +89,7 @@ namespace Resto.Framework.UI.Common
                             catch (Exception e)
                             {
                                 throw new RestoException(
-                                    "There are no common rule to implement this operation. Use BeforeCuttingObject event." +
-                                    "Ошибка: " + e.Message);
+                                    string.Format(Resources.RestoGridClipboardDataCellFormerError, e.Message));
                             }                            
                         }
                         clipboard.AfterCuttingObject(data);

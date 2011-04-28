@@ -446,7 +446,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                Debug.WriteLine("Ненужный вызов UpdateSettings");
+                Debug.WriteLine(Resources.RestoGridUnnecessaryCallToUpdateSettings);
             }
         }
 

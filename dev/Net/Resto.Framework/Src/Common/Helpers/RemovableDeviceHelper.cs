@@ -4,6 +4,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
 {
@@ -610,7 +611,7 @@ namespace Resto.Framework.Common
         }
 
         public const string RESTO_FOLDER_NAME = "iiko";
-        public const string RESTO_CARRIER_NAME = "Носитель iiko";
+        public static readonly string RESTO_CARRIER_NAME = Resources.RemovableDeviceHelperIikoCarrier;
 
         public static string GetRestoFolder(string rootPath)
         {

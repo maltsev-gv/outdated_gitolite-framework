@@ -7,6 +7,7 @@ using DevExpress.XtraTab.ViewInfo;
 using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Plugin;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -36,8 +37,6 @@ namespace Resto.Framework.UI.Common
         private readonly XtraTabControl tabControl;
         private readonly Dictionary<string, RestoTabPage> tabMap = new Dictionary<string, RestoTabPage>();
         private bool updatetingVisibility;
-
-        private const string NotEnoughPermissionsCaption = "У вас нет прав для просмотра данной информации";
 
         #endregion
 
@@ -347,7 +346,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (!CheckPermissionForPage(id))
                 {
-                    GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, NotEnoughPermissionsCaption, "Ошибка");
+                    GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, Resources.BaseTabManagerNoRightsToViewInformation, Resources.ErrorMessageCaption);
                     return;
                 }
             }
@@ -364,7 +363,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, NotEnoughPermissionsCaption, "Ошибка");
+                GuiUtil.ShowErrorMessage(MainFormInstance.MainForm, Resources.BaseTabManagerNoRightsToViewInformation, Resources.ErrorMessageCaption);
             }
 
             UpdateVisibility();
@@ -479,9 +478,9 @@ namespace Resto.Framework.UI.Common
         private void ContextMenuButtonClick(object sender, EventArgs e)
         {
             contextMenu.Items.Clear();
-            var itemCloseAll = new ToolStripMenuItem("Закрыть все");
+            var itemCloseAll = new ToolStripMenuItem(Resources.BaseTabManagerCloseAll);
             itemCloseAll.Click += itemCloseAll_Click;
-            var itemCloseAllExceptCurrent = new ToolStripMenuItem("Закрыть все, кроме текущей");
+            var itemCloseAllExceptCurrent = new ToolStripMenuItem(Resources.BaseTabManagerCloseAllExceptCurrent);
             itemCloseAllExceptCurrent.Click += itemCloseAllExceptCurrent_Click;
             var separator = new ToolStripSeparator();
             contextMenu.Items.Add(itemCloseAll);

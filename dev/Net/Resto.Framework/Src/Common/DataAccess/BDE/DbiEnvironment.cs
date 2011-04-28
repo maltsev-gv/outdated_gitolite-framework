@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
@@ -58,10 +59,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
             if (this.handle == IntPtr.Zero)
             {
-                throw new Win32Exception("Библиотеки BDE не найдены. Попробуйте переустановить приложение.");
+                throw new Win32Exception(Resources.DbiEnvironmentBDELibraryNotFoundTryReinstallApplication);
             }
 
-            Dbi.CheckError("Ошибка инициализации драйвера Paradox.\nВозможно запущенны другие приложения использующие этот драйвер (например UCS StoreHouse, ImportRK).\nЗакройте эти приложения и повторите попытку.\n\nКод ошибки: ", Dbi.Init(null));
+            Dbi.CheckError(string.Format(Resources.DbiEnvironmentParadoxDriverInitializationError, Environment.NewLine), Dbi.Init(null));
 
             this.disposed = false;
         }

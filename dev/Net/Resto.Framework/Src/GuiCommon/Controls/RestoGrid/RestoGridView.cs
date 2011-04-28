@@ -5,6 +5,7 @@ using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Diagnostics.Contracts;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {    
@@ -13,7 +14,7 @@ namespace Resto.Framework.UI.Common
     {
         #region Data members
 
-        public static string GROUP_PANEL_TEXT_DEFAULT = "Перетащите сюда заголовки столбцов, по которым необходимо сгруппировать данные";
+        public static string GROUP_PANEL_TEXT_DEFAULT = Resources.RestoGridViewDragColumnTitlesToGroupData;
 
         private readonly GridViewStateSaver stateSaver = new GridViewStateSaver();
         private bool allowCopy;

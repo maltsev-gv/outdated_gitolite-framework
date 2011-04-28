@@ -13,6 +13,7 @@ using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -27,7 +28,7 @@ namespace Resto.Framework.UI.Common
         private readonly List<Record> listTo = new List<Record>();
         private bool showFromFilter = true;
         private bool showToFilter = true;
-        private string firstFieldName = "Èìÿ";
+        private string firstFieldName = Resources.RestoDoubleListName;
         private readonly EventHandler textFromChangedEventHandler = null;
         private readonly EventHandler textToChangedEventHandler = null;
         private CompletionSortOrder firstColumnSortOrder = CompletionSortOrder.NONE;

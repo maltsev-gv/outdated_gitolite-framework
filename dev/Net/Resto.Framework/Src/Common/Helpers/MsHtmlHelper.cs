@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using System.Threading;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
 {
@@ -70,7 +71,7 @@ namespace Resto.Framework.Common
             new[]
                 {
                     "Page Setup",
-                    "Параметры страницы"
+                    Resources.MsHtmlHelperPageSetup
                 };
 
         // Возможные названия (WindowText) радиобаттона Partrait 
@@ -80,8 +81,8 @@ namespace Resto.Framework.Common
                 {
                     "Portrait",
                     "P&ortrait",
-                    "Книжная",
-                    "К&нижная"
+                    Resources.MsHtmlHelperBook,
+                    Resources.MsHtmlHelperBook1
                 };
 
         // Возможные названия (WindowText) радиобаттона Landscape 
@@ -91,8 +92,8 @@ namespace Resto.Framework.Common
                 {
                     "Landscape",
                     "L&andscape",
-                    "Альбомная",
-                    "Аль&бомная"
+                    Resources.MsHtmlHelperLandscape,
+                    Resources.MsHtmlHelperLandscape1
                 };
 
         /// <summary>
