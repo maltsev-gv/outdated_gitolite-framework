@@ -95,8 +95,18 @@ namespace Resto.Framework.Common
         public static MemberInfo GetMemberInfo<T, U>(Expression<Func<T, U>> expr)
         {
             return ((MemberExpression)expr.Body).Member;
-        } 
-        
+        }
+
+        public static string GetPropertyName(Expression<Func<object>> expr)
+        {
+            var convertExpression = expr.Body as UnaryExpression;
+            if (convertExpression != null && convertExpression.NodeType != ExpressionType.Convert)
+                throw new InvalidOperationException("Invalid expression");
+
+            var memberExpression = (MemberExpression)(convertExpression != null ? convertExpression.Operand : expr.Body);
+            return memberExpression.Member.Name;
+        }
+
         public static string GetPropertyName<T, U>(Expression<Func<T, U>> expr)
         {
             return ((MemberExpression)expr.Body).Member.Name;
@@ -142,7 +152,7 @@ namespace Resto.Framework.Common
         {
             if (expr == null)
                 return null;
-            
+
             // Добавить типы выражений, если возникнет потребность
             switch (expr.NodeType)
             {
