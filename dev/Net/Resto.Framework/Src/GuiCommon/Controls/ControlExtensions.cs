@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using JetBrains.Annotations;
-using Wintellect;
+using System.Disposables;
 
 namespace Resto.Framework.GuiCommon.Controls
 {
@@ -14,7 +14,7 @@ namespace Resto.Framework.GuiCommon.Controls
         public static IDisposable WithoutLayout([NotNull] this Control control)
         {
             control.SuspendLayout();
-            return new Disposer(control.ResumeLayout);
+            return Disposable.Create(control.ResumeLayout);
         }
     }
 }
