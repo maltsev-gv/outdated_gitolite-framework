@@ -28,6 +28,9 @@ namespace Resto.Framework.UI.Common
         private readonly Dictionary<string, FocusTabHandler> focusHandlersMap =
             new Dictionary<string, FocusTabHandler>();
 
+        private readonly Dictionary<string, Action<UserControl>> lostFocusHandlersMap =
+            new Dictionary<string, Action<UserControl>>();
+
         private readonly Dictionary<string, CloseTabHandler> handlersMap = new Dictionary<string, CloseTabHandler>();
         private readonly Dictionary<string, int?> helpMap = new Dictionary<string, int?>();
 
@@ -359,7 +362,7 @@ namespace Resto.Framework.UI.Common
 
             if (CheckPermissionForPage(id))
             {
-                AddOrSelectPage(control, name, id, page.Closed, page.Focused, page.TabHelpIndex);
+                AddOrSelectPage(control, name, id, page.Closed, page.Focused, page.LostFocus, page.TabHelpIndex);
             }
             else
             {
@@ -397,6 +400,16 @@ namespace Resto.Framework.UI.Common
                                     FocusTabHandler focusTabHandler)
         {
             AddOrSelectPage(userControl, name, id, closeTabHandler, focusTabHandler, null);
+        }
+
+        /// <summary>
+        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// </summary>
+        public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
+                                    FocusTabHandler focusTabHandler, Action<UserControl> lostFocusHandler, int? helpIndex)
+        {
+            lostFocusHandlersMap[id] = lostFocusHandler;
+            AddOrSelectPage(userControl, name, id, closeTabHandler, focusTabHandler, helpIndex);
         }
 
         /// <summary>
@@ -585,9 +598,19 @@ namespace Resto.Framework.UI.Common
             if (control == null)
                 return;
             SelectedPageChanged(control);
-            if (focusHandlersMap.ContainsKey(e.Page.Tag as string) && focusHandlersMap[e.Page.Tag as string] != null)
+            if (e.PrevPage != null && lostFocusHandlersMap.ContainsKey((string)e.PrevPage.Tag) &&
+                lostFocusHandlersMap[(string)e.PrevPage.Tag] != null)
             {
-                focusHandlersMap[e.Page.Tag as string](control);
+                UserControl prevControl = GetControlById(e.PrevPage.Tag as string);
+                if (prevControl != null)
+                {
+                    lostFocusHandlersMap[e.PrevPage.Tag as string](prevControl);
+                }
+            }
+            if (focusHandlersMap.ContainsKey((string)e.Page.Tag) &&
+                focusHandlersMap[(string)e.Page.Tag] != null)
+            {
+                focusHandlersMap[(string)e.Page.Tag](control);
             }
             control.Focus();
         }

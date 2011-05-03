@@ -54,6 +54,14 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public virtual void Focused(UserControl control) { }
 
+        /// <summary>
+        /// Вызывается при потери фокуса у таба
+        /// </summary>
+        public virtual void LostFocus(UserControl control)
+        {
+            
+        }
+
 
         /// <summary>
         /// Вызываеться при закрытии таба
