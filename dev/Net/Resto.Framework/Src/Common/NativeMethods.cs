@@ -44,6 +44,7 @@ namespace Resto.Framework.Common
         public const int SM_CYSCREEN = 1;
         public const int LWA_COLORKEY = 0x1;
         public const int LWA_ALPHA = 0x02;
+        public const int ULW_OPAQUE = 0x00000004;
         public const int WM_NCHITTEST = 0x84;
         public const int WS_EX_LAYERED = 0x00080000;
         public const uint WS_EX_PALETTEWINDOW = 0x00000100 | 0x00000080 | 0x00000008;
@@ -52,6 +53,12 @@ namespace Resto.Framework.Common
         public const uint WS_VISIBLE = 0x10000000;
 
         public static readonly IntPtr IDC_ARROW = new IntPtr(32512);
+
+        [DllImport("gdi32.dll")]
+        public static extern IntPtr CreateRoundRectRgn(int x1, int y1, int x2, int y2, int cx, int cy);
+
+        [DllImport("user32.dll")]
+        public static extern int SetWindowRgn(IntPtr hWnd, IntPtr hRgn, bool bRedraw);
 
         [DllImport("gdi32.dll", ExactSpelling = true, SetLastError = true)]
         public static extern IntPtr CreateCompatibleDC(IntPtr hDC);
