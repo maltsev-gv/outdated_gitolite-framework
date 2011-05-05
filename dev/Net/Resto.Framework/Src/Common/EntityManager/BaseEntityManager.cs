@@ -289,7 +289,7 @@ namespace Resto.Framework.Data
             {
                 return (T)entities[id];
             }
-            catch (Exception ex)
+            catch (KeyNotFoundException ex)
             {
                 Log.Error(
                     string.Format("Can't find entitiy of type {0}, id: {1}", typeof(T), id), ex);
