@@ -32,6 +32,9 @@ namespace Resto.Framework.UI.Common
 
         public bool NeedCheckAll { get; set; }
 
+        /// <summary> 
+        /// Required designer variable.
+        /// </summary>
         public DropDownListSelector()
         {
             InitializeComponent();

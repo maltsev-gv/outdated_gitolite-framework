@@ -220,127 +220,124 @@
   <data name="WizardControlNextText" xml:space="preserve">
     <value>Далее &gt;</value>
   </data>
-	<data name="CryptoContainerHelperInvalidFileFormatAttributeNotFound">
-		<value><![CDATA[Неверный формат файла: атрибут '{0}' не найден.]]></value>
-	</data>
-	<data name="CryptoContainerHelperInvalidFileFormatCanNotInterpretValue">
-		<value><![CDATA[Неверный формат файла: невозможно интерпретировать значение '{0}'.]]></value>
-	</data>
-	<data name="CryptoContainerHelperInvalidFileFormat">
-		<value xml:space="preserve">Неверный формат файла.</value>
-	</data>
-	<data name="CryptoContainerHelperUnknownContainerVersion">
-		<value><![CDATA[Неизвестная версия контейнера '{0}']]></value>
-	</data>
-	<data name="CryptoContainerHelperUnsupportedAttributeValue">
-		<value><![CDATA[Неподдерживаемое значение '{0}' для атрибута '{1}']]></value>
-	</data>
-	<data name="CryptoContainerHelperDataSectionNotFound">
-		<value xml:space="preserve">Не найдена секция данных</value>
-	</data>
-	<data name="CryptoContainerHelperInvalidXMLFormat">
-		<value xml:space="preserve">Неверный формат XML:{0}</value>
-	</data>
-	<data name="CryptoContainerHelperFileProcessingError">
-		<value xml:space="preserve">Ошибка при обработке файла: {0}</value>
-	</data>
-	<data name="DbiEnvironmentBDELibraryNotFoundTryReinstallApplication">
-		<value xml:space="preserve">Библиотеки BDE не найдены. Попробуйте переустановить приложение.</value>
-	</data>
-	<data name="DbiEnvironmentParadoxDriverInitializationError">
-		<value><![CDATA[Ошибка инициализации драйвера Paradox.{0}Возможно запущенны другие приложения использующие этот драйвер (например UCS StoreHouse, ImportRK).{0}Закройте эти приложения и повторите попытку.{0}{0}Код ошибки: ]]></value>
-	</data>
-	<data name="MsHtmlHelperPageSetup">
-		<value xml:space="preserve">Параметры страницы</value>
-	</data>
-	<data name="MsHtmlHelperBook">
-		<value xml:space="preserve">Книжная</value>
-	</data>
-	<data name="MsHtmlHelperBook1">
-		<value><![CDATA[К&нижная]]></value>
-	</data>
-	<data name="MsHtmlHelperLandscape">
-		<value xml:space="preserve">Альбомная</value>
-	</data>
-	<data name="MsHtmlHelperLandscape1">
-		<value><![CDATA[Аль&бомная]]></value>
-	</data>
-	<data name="OlapHelperYes">
-		<value xml:space="preserve">Да</value>
-	</data>
-	<data name="OlapHelperNo">
-		<value xml:space="preserve">Нет</value>
-	</data>
-	<data name="RemovableDeviceHelperIikoCarrier">
-		<value xml:space="preserve">Носитель iiko</value>
-	</data>
-	<data name="PCSCSmartCardReaderDeviceError">
-		<value xml:space="preserve">Ошибка устройства. {0}</value>
-	</data>
-	<data name="XmlHelperImpossibleSaveFile">
-		<value xml:space="preserve">Невозможно сохранить файл {0}:{1}</value>
-	</data>
-	<data name="XmlValidatorFileIsNotFound">
-		<value><![CDATA[Файл '{0}' не найден]]></value>
-	</data>
-	<data name="XmlValidatorImpossibleDownloadXMLDocument">
-		<value xml:space="preserve">Невозможно загрузить XML документ: {0}</value>
-	</data>
-	<data name="SubscribedControlWrapAddControlMustBeInheritedFrom">
-		<value xml:space="preserve">Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common.</value>
-	</data>
-	<data name="RestoDoubleListName">
-		<value xml:space="preserve">Имя</value>
-	</data>
-	<data name="RestoGridUnnecessaryCallToUpdateSettings">
-		<value xml:space="preserve">Ненужный вызов UpdateSettings</value>
-	</data>
-	<data name="FieldChooserDefault">
-		<value xml:space="preserve">По умолчанию</value>
-	</data>
-	<data name="FieldChooserOptimalWidth">
-		<value xml:space="preserve">Оптимальная ширина</value>
-	</data>
-	<data name="FieldChooserRename">
-		<value xml:space="preserve">Переименовать...</value>
-	</data>
-	<data name="FieldChooserEnterNewColumnName">
-		<value xml:space="preserve">Введите новое имя колонки:</value>
-	</data>
-	<data name="RestoGridClipboardDataCellFormerError">
-		<value xml:space="preserve">There are no common rule to implement this operation. Use BeforeCuttingObject event. Ошибка: {0}</value>
-	</data>
-	<data name="RestoGridViewDragColumnTitlesToGroupData">
-		<value xml:space="preserve">Перетащите сюда заголовки столбцов, по которым необходимо сгруппировать данные</value>
-	</data>
-	<data name="RepositoryItemRestoTextEditInputError">
-		<value xml:space="preserve">Ошибка ввода</value>
-	</data>
-	<data name="RepositoryItemRestoTextEditEnteredIncorrectData">
-		<value xml:space="preserve">Введены неверные данные</value>
-	</data>
-	<data name="BaseTabManagerNoRightsToViewInformation">
-		<value xml:space="preserve">У вас нет прав для просмотра данной информации</value>
-	</data>
-	<data name="BaseTabManagerCloseAll">
-		<value xml:space="preserve">Закрыть все</value>
-	</data>
-	<data name="BaseTabManagerCloseAllExceptCurrent">
-		<value xml:space="preserve">Закрыть все, кроме текущей</value>
-	</data>
-	<data name="ExcelFilesPostprocessorFailedOpenFile">
-		<value xml:space="preserve">Не удалось открыть файл:</value>
-	</data>
-	<data name="HelpHelperClassMustBeInitialize">
-		<value xml:space="preserve">Класс должен быть проинициализирован вызовом метода Initialize().</value>
-	</data>
-	<data name="OfficeHelperNoAnyApplicationAssociatedWithThatFileType">
-		<value xml:space="preserve">Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов.</value>
-	</data>
-	<data name="OfficeHelperOpenFolderWithSavedFile">
-		<value xml:space="preserve">Открыть папку куда был сохранён файл?</value>
-	</data>
-	<data name="OfficeHelperInformation">
-		<value xml:space="preserve">Информация</value>
-	</data>
+  <data name="CryptoContainerHelperInvalidFileFormatAttributeNotFound" xml:space="preserve">
+    <value>Неверный формат файла: атрибут '{0}' не найден.</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidFileFormatCanNotInterpretValue" xml:space="preserve">
+    <value>Неверный формат файла: невозможно интерпретировать значение '{0}'.</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidFileFormat" xml:space="preserve">
+    <value>Неверный формат файла.</value>
+  </data>
+  <data name="CryptoContainerHelperUnknownContainerVersion" xml:space="preserve">
+    <value>Неизвестная версия контейнера '{0}'</value>
+  </data>
+  <data name="CryptoContainerHelperUnsupportedAttributeValue" xml:space="preserve">
+    <value>Неподдерживаемое значение '{0}' для атрибута '{1}'</value>
+  </data>
+  <data name="CryptoContainerHelperDataSectionNotFound" xml:space="preserve">
+    <value>Не найдена секция данных</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidXMLFormat" xml:space="preserve">
+    <value>Неверный формат XML:{0}</value>
+  </data>
+  <data name="CryptoContainerHelperFileProcessingError" xml:space="preserve">
+    <value>Ошибка при обработке файла: {0}</value>
+  </data>
+  <data name="DbiEnvironmentBDELibraryNotFoundTryReinstallApplication" xml:space="preserve">
+    <value>Библиотеки BDE не найдены. Попробуйте переустановить приложение.</value>
+  </data>
+  <data name="DbiEnvironmentParadoxDriverInitializationError" xml:space="preserve">
+    <value>Ошибка инициализации драйвера Paradox.{0}Возможно запущенны другие приложения использующие этот драйвер (например UCS StoreHouse, ImportRK).{0}Закройте эти приложения и повторите попытку.{0}{0}Код ошибки: </value>
+  </data>
+  <data name="MsHtmlHelperPageSetup" xml:space="preserve">
+    <value>Параметры страницы</value>
+  </data>
+  <data name="MsHtmlHelperBook" xml:space="preserve">
+    <value>Книжная</value>
+  </data>
+  <data name="MsHtmlHelperBook1" xml:space="preserve">
+    <value>К&amp;нижная</value>
+  </data>
+  <data name="MsHtmlHelperLandscape" xml:space="preserve">
+    <value>Альбомная</value>
+  </data>
+  <data name="MsHtmlHelperLandscape1" xml:space="preserve">
+    <value>Аль&amp;бомная</value>
+  </data>
+  <data name="OlapHelperYes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="OlapHelperNo" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="RemovableDeviceHelperIikoCarrier" xml:space="preserve">
+    <value>Носитель iiko</value>
+  </data>
+  <data name="PCSCSmartCardReaderDeviceError" xml:space="preserve">
+    <value>Ошибка устройства. {0}</value>
+  </data>
+  <data name="XmlHelperImpossibleSaveFile" xml:space="preserve">
+    <value>Невозможно сохранить файл {0}:{1}</value>
+  </data>
+  <data name="XmlValidatorFileIsNotFound" xml:space="preserve">
+    <value>Файл '{0}' не найден</value>
+  </data>
+  <data name="XmlValidatorImpossibleDownloadXMLDocument" xml:space="preserve">
+    <value>Невозможно загрузить XML документ: {0}</value>
+  </data>
+  <data name="SubscribedControlWrapAddControlMustBeInheritedFrom" xml:space="preserve">
+    <value>Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common.</value>
+  </data>
+  <data name="RestoDoubleListName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="FieldChooserDefault" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="FieldChooserOptimalWidth" xml:space="preserve">
+    <value>Оптимальная ширина</value>
+  </data>
+  <data name="FieldChooserRename" xml:space="preserve">
+    <value>Переименовать...</value>
+  </data>
+  <data name="FieldChooserEnterNewColumnName" xml:space="preserve">
+    <value>Введите новое имя колонки:</value>
+  </data>
+  <data name="RestoGridClipboardDataCellFormerError" xml:space="preserve">
+    <value>There are no common rule to implement this operation. Use BeforeCuttingObject event. Ошибка: {0}</value>
+  </data>
+  <data name="RestoGridViewDragColumnTitlesToGroupData" xml:space="preserve">
+    <value>Перетащите сюда заголовки столбцов, по которым необходимо сгруппировать данные</value>
+  </data>
+  <data name="RepositoryItemRestoTextEditInputError" xml:space="preserve">
+    <value>Ошибка ввода</value>
+  </data>
+  <data name="RepositoryItemRestoTextEditEnteredIncorrectData" xml:space="preserve">
+    <value>Введены неверные данные</value>
+  </data>
+  <data name="BaseTabManagerNoRightsToViewInformation" xml:space="preserve">
+    <value>У вас нет прав для просмотра данной информации</value>
+  </data>
+  <data name="BaseTabManagerCloseAll" xml:space="preserve">
+    <value>Закрыть все</value>
+  </data>
+  <data name="BaseTabManagerCloseAllExceptCurrent" xml:space="preserve">
+    <value>Закрыть все, кроме текущей</value>
+  </data>
+  <data name="ExcelFilesPostprocessorFailedOpenFile" xml:space="preserve">
+    <value>Не удалось открыть файл:</value>
+  </data>
+  <data name="HelpHelperClassMustBeInitialize" xml:space="preserve">
+    <value>Класс должен быть проинициализирован вызовом метода Initialize().</value>
+  </data>
+  <data name="OfficeHelperNoAnyApplicationAssociatedWithThatFileType" xml:space="preserve">
+    <value>Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов.</value>
+  </data>
+  <data name="OfficeHelperOpenFolderWithSavedFile" xml:space="preserve">
+    <value>Открыть папку куда был сохранён файл?</value>
+  </data>
+  <data name="OfficeHelperInformation" xml:space="preserve">
+    <value>Информация</value>
+  </data>
 </root>

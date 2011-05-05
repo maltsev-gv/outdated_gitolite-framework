@@ -419,11 +419,9 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void UpdateSettings()
         {
-            if (!saveLayout)
-            {
-                Debug.WriteLine(Resources.RestoGridUnnecessaryCallToUpdateSettings);
+            if (!SaveLayout)
                 return;
-            }
+
             using (this.WithoutLayout())
             {
                 foreach (var view in ViewCollection.OfType<GridView>().Where(view => view != null))

@@ -1,7 +1,7 @@
 ﻿using System;
+using System.Disposables;
 using System.Windows.Forms;
 using JetBrains.Annotations;
-using System.Disposables;
 
 namespace Resto.Framework.GuiCommon.Controls
 {
