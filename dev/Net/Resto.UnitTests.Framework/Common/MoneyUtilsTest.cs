@@ -7,7 +7,7 @@ using Resto.Framework.Common;
 namespace Resto.UnitTests.Framework.Common
 {
     [TestFixture]
-    public class DecimalUtilsTest
+    public sealed class MoneyUtilsTest
     {
         #region Fields
         private CultureInfo temp;
@@ -30,31 +30,22 @@ namespace Resto.UnitTests.Framework.Common
         #endregion
 
         [Test]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MoneyToStringForPrint_NegativeFractionalPartLength()
-        {
-            0m.MoneyToStringForPrint(-1);
-        }
-
-        [Test]
         public void MoneyToStringForPrint()
         {
             var sum = 0m;
             Assert.AreEqual("0,00", sum.MoneyToStringForPrint(2));
             Assert.AreEqual("0,0", sum.MoneyToStringForPrint(1));
             Assert.AreEqual("0", sum.MoneyToStringForPrint(0));
+            Assert.AreEqual("0", sum.MoneyToStringForPrint(-1));
+            Assert.AreEqual("0", sum.MoneyToStringForPrint(-2));
 
-            sum = 1234.561m;
-            Assert.AreEqual("1234,56", sum.MoneyToStringForPrint(2));
-            Assert.AreEqual("1234,6", sum.MoneyToStringForPrint(1));
-            Assert.AreEqual("1235", sum.MoneyToStringForPrint(0));
-        }
-
-        [Test]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MoneyToString_WithoutCurrencySign_NegativeFractionalPartLength()
-        {
-            0m.MoneyToString(-1);
+            sum = 2345.561m;
+            Assert.AreEqual("2345,56", sum.MoneyToStringForPrint(2));
+            Assert.AreEqual("2345,6", sum.MoneyToStringForPrint(1));
+            Assert.AreEqual("2346", sum.MoneyToStringForPrint(0));
+            Assert.AreEqual("2350", sum.MoneyToStringForPrint(-1));
+            Assert.AreEqual("2300", sum.MoneyToStringForPrint(-2));
+            Assert.AreEqual("2000", sum.MoneyToStringForPrint(-3));
         }
 
         [Test]
@@ -64,20 +55,18 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual("0,00", sum.MoneyToString(2));
             Assert.AreEqual("0,0", sum.MoneyToString(1));
             Assert.AreEqual("0", sum.MoneyToString(0));
+            Assert.AreEqual("0", sum.MoneyToString(-1));
+            Assert.AreEqual("0", sum.MoneyToString(-2));
 
-            sum = 1234.561m;
-            Assert.AreEqual("1\u00A0234,56", sum.MoneyToString(2));
-            Assert.AreEqual("1\u00A0234,6", sum.MoneyToString(1));
-            Assert.AreEqual("1\u00A0235", sum.MoneyToString(0));
+            sum = 2345.561m;
+            Assert.AreEqual("2\u00A0345,56", sum.MoneyToString(2));
+            Assert.AreEqual("2\u00A0345,6", sum.MoneyToString(1));
+            Assert.AreEqual("2\u00A0346", sum.MoneyToString(0));
+            Assert.AreEqual("2\u00A0350", sum.MoneyToString(-1));
+            Assert.AreEqual("2\u00A0300", sum.MoneyToString(-2));
+            Assert.AreEqual("2\u00A0000", sum.MoneyToString(-3));
 
             // \u00A0 — неразрывный пробел
-        }
-
-        [Test]
-        [ExpectedException(typeof(ArgumentOutOfRangeException))]
-        public void MoneyToString_WithCurrencySign_NegativeFractionalPartLength()
-        {
-            0m.MoneyToString(-1, "$", false);
         }
 
         [Test]
@@ -102,12 +91,17 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual("0,00\u00A0р.", sum.MoneyToString(2, currency, true));
             Assert.AreEqual("0,0\u00A0р.", sum.MoneyToString(1, currency, true));
             Assert.AreEqual("0\u00A0р.", sum.MoneyToString(0, currency, true));
+            Assert.AreEqual("0\u00A0р.", sum.MoneyToString(-1, currency, true));
+            Assert.AreEqual("0\u00A0р.", sum.MoneyToString(-2, currency, true));
 
-            sum = 1234.561m;
+            sum = 2345.561m;
             currency = "$";
-            Assert.AreEqual("$\u00A01\u00A0234,56", sum.MoneyToString(2, currency, false));
-            Assert.AreEqual("$\u00A01\u00A0234,6", sum.MoneyToString(1, currency, false));
-            Assert.AreEqual("$\u00A01\u00A0235", sum.MoneyToString(0, currency, false));
+            Assert.AreEqual("$\u00A02\u00A0345,56", sum.MoneyToString(2, currency, false));
+            Assert.AreEqual("$\u00A02\u00A0345,6", sum.MoneyToString(1, currency, false));
+            Assert.AreEqual("$\u00A02\u00A0346", sum.MoneyToString(0, currency, false));
+            Assert.AreEqual("$\u00A02\u00A0350", sum.MoneyToString(-1, currency, false));
+            Assert.AreEqual("$\u00A02\u00A0300", sum.MoneyToString(-2, currency, false));
+            Assert.AreEqual("$\u00A02\u00A0000", sum.MoneyToString(-3, currency, false));
 
             // \u00A0 — неразрывный пробел
         }

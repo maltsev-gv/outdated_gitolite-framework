@@ -930,6 +930,7 @@
     <Compile Include="Src\Common\LazyObject.cs" />
     <Compile Include="Src\Common\ListMultiDictionary.cs" />
     <Compile Include="Src\Common\Log\ILoggingFactory.cs" />
+    <Compile Include="Src\Common\MoneyUtils.cs" />
     <Compile Include="Src\Common\ObjectPaths\ObjectPathObservable.cs" />
     <Compile Include="Src\Common\ObjectPaths\Path.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\ObservableExtensions.cs" />
