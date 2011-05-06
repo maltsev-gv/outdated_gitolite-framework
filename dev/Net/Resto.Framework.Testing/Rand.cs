@@ -203,7 +203,7 @@ namespace Resto.Framework.Testing
 
         public static T GetRandomObject<T>(params T[] objects)
         {
-            return objects[GetRandomInt32(0, objects.Length)];
+            return objects[GetRandomInt32(0, objects.Length - 1)];
         }
 
         /// <summary>
