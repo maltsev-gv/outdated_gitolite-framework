@@ -7,6 +7,8 @@ namespace Resto.Framework.Common
 {
     public static class MoneyUtils
     {
+        private const int MinDecimals = -28;
+
         private static CultureInfo FormatCulture
         {
             get { return CultureInfo.CurrentCulture; }
@@ -24,11 +26,16 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Округлить денежную сумму до количества знаков после запятой равному параметру decimals.
+        /// Округлить денежную сумму с точностью <paramref name="decimals"/>.
         /// </summary>
         /// <param name="sum">Сумма</param>
-        /// <param name="decimals">Число знаков после запятой</param>
+        /// <param name="decimals">
+        /// Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.
+        /// </param>
         /// <returns>Округленная сумма</returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="decimals"/> меньше -28 или больше 28
+        /// </exception>
         public static decimal MoneyRound(this decimal sum, int decimals)
         {
             return decimals >= 0 ? Math.Round(sum, decimals, MidpointRounding.AwayFromZero) : Round(sum, decimals);
@@ -38,7 +45,7 @@ namespace Resto.Framework.Common
         {
             Debug.Assert(decimals < 0);
 
-            if (decimals < -28)
+            if (decimals < MinDecimals)
                 throw new ArgumentOutOfRangeException("decimals", decimals, "decimals too small");
 
             value = Math.Round(value, MidpointRounding.AwayFromZero);
@@ -108,26 +115,29 @@ namespace Resto.Framework.Common
 
         /// <summary>
         /// Преобразует денежную величину <paramref name="value"/> в строку
-        /// с точностью <paramref name="fractionalPartLength"/> цифр в дробной части.
+        /// с точностью <paramref name="decimals"/>.
         /// Преобразование выполняется с использованием региональных настроек ОС для денежных величин.
         /// </summary>
-        /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
-        /// <param name="fractionalPartLength">Точность — количество цифр в дробной части строкового представления</param>
+        /// <param name="value">Денежная величина, которую нужно преобразовать в строку</param>
+        /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
         /// <returns>
         /// Строковое представление денежной величины <paramref name="value"/>
         /// </returns>
-        public static string MoneyToString(this decimal value, int fractionalPartLength)
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="decimals"/> меньше -28 или больше 28
+        /// </exception>
+        public static string MoneyToString(this decimal value, int decimals)
         {
-            return value.MoneyRound(fractionalPartLength).ToString("n" + Math.Max(fractionalPartLength, 0), FormatCulture);
+            return value.MoneyRound(decimals).ToString("n" + Math.Max(decimals, 0), FormatCulture);
         }
 
         /// <summary>
         /// Преобразует денежную величину <paramref name="value"/> в строку
-        /// с точностью <paramref name="fractionalPartLength"/> цифр в дробной части и
+        /// с точностью <paramref name="decimals"/> и
         /// использованием символа валюты <paramref name="currencyString"/>.
         /// </summary>
         /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
-        /// <param name="fractionalPartLength">Точность — количество цифр в дробной части строкового представления</param>
+        /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
         /// <param name="currencyString">Символьное обозначение валюты, непустая строка</param>
         /// <param name="currencyStringAfterSum">
         /// Где выводить символьное обозначение валюты <paramref name="currencyString"/>:
@@ -140,9 +150,9 @@ namespace Resto.Framework.Common
         /// <paramref name="currencyString"/><c> == null</c>
         /// </exception>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// <paramref name="currencyString"/><c>.Trim().Length == 0</c>
+        /// <paramref name="currencyString"/><c>.Trim().Length == 0</c> или <paramref name="decimals"/> меньше -28 или больше 28
         /// </exception>
-        public static string MoneyToString(this decimal value, int fractionalPartLength, string currencyString, bool currencyStringAfterSum)
+        public static string MoneyToString(this decimal value, int decimals, string currencyString, bool currencyStringAfterSum)
         {
             if (currencyString == null)
                 throw new ArgumentNullException("currencyString");
@@ -150,30 +160,30 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("currencyString", currencyString, "Currency string must be nonempty");
 
             var formatString = currencyStringAfterSum
-                                   ? "{0:n" + Math.Max(fractionalPartLength, 0) + "}\u00A0{1}"
-                                   : "{1}\u00A0{0:n" + Math.Max(fractionalPartLength, 0) + "}";
+                                   ? "{0:n" + Math.Max(decimals, 0) + "}\u00A0{1}"
+                                   : "{1}\u00A0{0:n" + Math.Max(decimals, 0) + "}";
 
-            return String.Format(FormatCulture, formatString, value.MoneyRound(fractionalPartLength), currencyString.Trim());
+            return String.Format(FormatCulture, formatString, value.MoneyRound(decimals), currencyString.Trim());
 
             // \u00A0 — неразрывный пробел
         }
 
         /// <summary>
         /// Преобразует денежную величину <paramref name="value"/> в строку для печати (без разделителей групп символов)
-        /// с точностью <paramref name="fractionalPartLength"/> цифр в дробной части.
+        /// с точностью <paramref name="decimals"/>.
         /// Преобразование выполняется с использованием региональных настроек ОС для денежных величин.
         /// </summary>
         /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
-        /// <param name="fractionalPartLength">Точность — количество цифр в дробной части строкового представления</param>
+        /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
         /// <returns>
         /// Строковое представление денежной величины <paramref name="value"/> для печати (без разделителей групп символов)
         /// </returns>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// <paramref name="fractionalPartLength"/><c> &lt; 0</c>
+        /// <paramref name="decimals"/> меньше -28 или больше 28
         /// </exception>
-        public static string MoneyToStringForPrint(this decimal value, int fractionalPartLength)
+        public static string MoneyToStringForPrint(this decimal value, int decimals)
         {
-            return value.MoneyRound(fractionalPartLength).ToString("f" + Math.Max(fractionalPartLength, 0), FormatCulture);
+            return value.MoneyRound(decimals).ToString("f" + Math.Max(decimals, 0), FormatCulture);
         }
     }
 }
