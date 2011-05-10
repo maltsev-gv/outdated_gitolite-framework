@@ -13,13 +13,15 @@ namespace Resto.Framework.Testing
     {
         private const string InvalidOrderFormat = "Wrong method call order. Expected place in order: {0}. Actual: {1}";
         private static readonly MethodInfo CreateMethodInfo = typeof(MockFactory).GetMethod("Create", new Type[0]);
-        
+
         public static Mock Create(this MockFactory mockery, Type type)
         {
             return (Mock)CreateMethodInfo.MakeGenericMethod(type).Invoke(mockery, new object[0]);
         }
 
-        public static U MoqAs<T,U>(this T obj) where T : class where U : class
+        public static U MoqAs<T, U>(this T obj)
+            where T : class
+            where U : class
         {
             return Mock.Get(obj).As<U>().Object;
         }
@@ -38,12 +40,17 @@ namespace Resto.Framework.Testing
         {
             return Mock.Get(obj).ExpectGet(func);
         }
-        
+
         public static IExpectSetter<TProperty> MoqExpectSet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func, TProperty value) where T : class
         {
             return Mock.Get(obj).ExpectSet(func, value);
         }
-        
+
+        public static IExpectSetter<TProperty> MoqExpectSet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func) where T : class
+        {
+            return Mock.Get(obj).ExpectSet(func);
+        }
+
         public static IExpect InOrder(this IExpect expect, CallOrder order, params int[] placesInOrder)
         {
             return new OrderedExpect(expect, order, placesInOrder);
@@ -72,7 +79,7 @@ namespace Resto.Framework.Testing
             return list.Select(o => o.Object);
         }
 
-        public static IEnumerable<IMock<T>> CreateEnumerable<T>(this MockFactory mockery, int count) where T : class 
+        public static IEnumerable<IMock<T>> CreateEnumerable<T>(this MockFactory mockery, int count) where T : class
         {
             for (var i = 0; i < count; i++)
             {
