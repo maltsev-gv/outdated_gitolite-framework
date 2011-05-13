@@ -20,14 +20,14 @@ namespace Resto.Framework.Plugin
     {
         #region Consts
 
-        private const string ASSEMBLY_SEARCH_MASK = "*.dll";
+        private const string AssemblySearchMark = "*.dll";
 
         #endregion
 
         #region Fields
         private readonly List<IPlugin> plugins = new List<IPlugin>();
         private readonly List<IPluginAdapter> adapters = new List<IPluginAdapter>();
-        private static readonly ILog LOG = LogFactory.Instance.GetLogger(typeof(PluginManager));
+        private static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(PluginManager));
         #endregion
 
         #region Singleton
@@ -89,14 +89,14 @@ namespace Resto.Framework.Plugin
 
             try
             {
-                foreach (var pluginFile in Directory.GetFiles(path, ASSEMBLY_SEARCH_MASK))
+                foreach (var pluginFile in Directory.GetFiles(path, AssemblySearchMark))
                 {
                     try
                     {
                         Assembly assembly = Assembly.LoadFrom(pluginFile);
                         if (assembly != null)
                         {
-                            LOG.InfoFormat("Assembly full name: {0}", assembly.FullName);
+                            Log.InfoFormat("Assembly full name: {0}", assembly.FullName);
                             string interfaceFullName = typeof(T).FullName;
                             foreach (Type type in assembly.GetExportedTypes())
                             {
@@ -109,20 +109,20 @@ namespace Resto.Framework.Plugin
                                 }
                                 catch (Exception e)
                                 {
-                                    LOG.Error(e.Message);
+                                    Log.Error(e.Message);
                                 }
                             }
                         }
                     }
                     catch (Exception e)
                     {
-                        LOG.Error(e.Message);
+                        Log.Error(e.Message);
                     }
                 }
             }
             catch (Exception e)
             {
-                LOG.Warn(e.Message); // ошибки чтения директории
+                Log.Warn(e.Message); // ошибки чтения директории
             }
         }
 
@@ -176,7 +176,7 @@ namespace Resto.Framework.Plugin
                     }
                     catch (Exception exception)
                     {
-                        LOG.Error(string.Format("Error activate plugin {0}", activatablePlugin.GetType().FullName), exception);
+                        Log.Error(string.Format("Error activate plugin {0}", activatablePlugin.GetType().FullName), exception);
                     }
                 }
             }
