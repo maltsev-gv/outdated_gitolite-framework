@@ -65,7 +65,7 @@ namespace Resto.Framework.Testing
 
         private void SetTestPrerequisites()
         {
-            if (GetTestAttributes().Any(attr => attr is UiDispatcherMockAttribute))
+            if (GetTestAttributes().Any(attr => attr is MockUiDispatcherAttribute))
                 MockDispatcherHelper();
         }
 

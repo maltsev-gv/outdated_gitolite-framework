@@ -77,6 +77,7 @@
     <Compile Include="Aspects\MockeryVerifyAllAttribute.cs" />
     <Compile Include="Aspects\MockeryVerifyAttribute.cs" />
     <Compile Include="Aspects\MockFieldAttribute.cs" />
+    <Compile Include="Aspects\MoqExpectAttribute.cs" />
     <Compile Include="Aspects\MsTest\ActivatorWrapper.cs" />
     <Compile Include="Aspects\MsTest\ITestAspect.cs" />
     <Compile Include="Aspects\MsTest\RandomDataLoggingAspect.cs" />
@@ -85,7 +86,7 @@
     <Compile Include="Aspects\MsTest\TestProperty.cs" />
     <Compile Include="Aspects\MsTest\UnityMockAspect.cs" />
     <Compile Include="Aspects\CustomActionsMockAttribute.cs" />
-    <Compile Include="Aspects\UiDispatcherMockAttribute.cs">
+    <Compile Include="Aspects\MockUiDispatcherAttribute.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Aspects\UnityMockAttribute.cs" />

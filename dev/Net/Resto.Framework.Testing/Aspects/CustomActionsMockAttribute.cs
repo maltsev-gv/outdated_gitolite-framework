@@ -1,12 +1,13 @@
 ﻿using System;
+using Moq;
 
 namespace Resto.Framework.Testing.Aspects
 {
     [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, AllowMultiple = false)]
     public abstract class CustomActionsMockAttribute : Attribute
     {
-        protected internal abstract void BeforeSetup();
-        protected internal abstract void AfterTeardown();
+        protected internal abstract void BeforeSetup(MockFactory mockery);
+        protected internal abstract void AfterTeardown(MockFactory mockery);
 
         public sealed override bool Equals(object obj)
         {

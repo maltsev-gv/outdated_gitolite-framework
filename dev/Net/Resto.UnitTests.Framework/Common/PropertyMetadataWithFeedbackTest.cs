@@ -11,7 +11,7 @@ using Resto.Framework.Testing;
 namespace Resto.UnitTests.Framework.Common
 {
     [TestFixture]
-    [UiDispatcherMock]
+    [MockUiDispatcher]
     public class PropertyMetadataWithFeedbackTest : TestFixtureBase
     {
         private static readonly DependencyProperty Dp = DependencyProperty.Register("TestName", typeof(DoValue), typeof(Do), new PropertyMetadataWithFeedback());

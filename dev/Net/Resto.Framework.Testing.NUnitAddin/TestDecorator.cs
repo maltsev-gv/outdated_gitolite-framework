@@ -48,14 +48,15 @@ namespace Resto.Framework.Testing.NUnitAddin
             var decorators = host.GetExtensionPoint("TestDecorators");
             if (decorators == null) return false;
 
+            //Важно! Порядок в списке определяет порядок вызова аспектов.
             testDecorators.Add(new ResetLazyObjectAspect());
             testDecorators.Add(new MockeryAspect());
             testDecorators.Add(new MockFieldAspect());
             testDecorators.Add(new MockeryVerifyAspect());
             testDecorators.Add(new MockeryVerifyAllAspect());
             testDecorators.Add(new RandomDataLoggingAspect());
-            testDecorators.Add(new CustomActionsMockAspect());
             testDecorators.Add(new UnityMockAspect());
+            testDecorators.Add(new CustomActionsMockAspect());
             decorators.Install(this);
             return true;
         }
