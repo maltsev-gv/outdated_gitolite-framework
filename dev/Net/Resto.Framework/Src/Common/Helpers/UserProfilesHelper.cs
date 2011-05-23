@@ -13,7 +13,7 @@ namespace Resto.Framework.Common
     /// Хэлпер, для работы с профилями пользователей
     /// </summary>
     [ComVisible(false)]
-    public static class UserProfilesHelper
+    public static partial class UserProfilesHelper
     {
         #region
 
@@ -174,9 +174,11 @@ namespace Resto.Framework.Common
         /// <returns></returns>
         public static string GetUserNameBySid(string sid)
         {
+            if (WellKnownSids.ContainsKey(sid))
+                return WellKnownSids[sid];
             string queryStr = String.Format("select Name from Win32_UserAccount where SID='{0}'", sid);
-            SelectQuery query = new SelectQuery(queryStr);
-            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+            var query = new SelectQuery(queryStr);
+            using (var searcher = new ManagementObjectSearcher(query))
             {
                 foreach (ManagementObject envVar in searcher.Get())
                 {
