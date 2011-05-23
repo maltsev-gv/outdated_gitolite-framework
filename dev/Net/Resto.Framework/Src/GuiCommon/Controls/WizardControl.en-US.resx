@@ -132,4 +132,7 @@
   <data name="lbPageCaption.Text" xml:space="preserve">
     <value>Select Computer</value>
   </data>
+  <data name="$this.Icon" xml:space="preserve">
+    <value>(Icon)</value>
+  </data>
 </root>

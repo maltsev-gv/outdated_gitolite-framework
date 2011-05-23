@@ -183,9 +183,6 @@
   <data name="ExcelExportControlDefaultExportErrorMessage" xml:space="preserve">
     <value>Unable to export. Possibly exceeded the number of columns - 256.</value>
   </data>
-  <data name="ExcelExportControlOpenByExcelErrorMessage" xml:space="preserve">
-    <value>An error occurred while trying to open the file [{0}] in Excel.</value>
-  </data>
   <data name="CloseAction" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -206,5 +203,125 @@
   </data>
   <data name="WizardControlNextText" xml:space="preserve">
     <value>Next&gt;</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidFileFormatAttributeNotFound" xml:space="preserve">
+    <value>Invalid file format: attribute '{0}' not found.</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidFileFormatCanNotInterpretValue" xml:space="preserve">
+    <value>Invalid file format: it is impossible to interpret the value '{0}'.</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidFileFormat" xml:space="preserve">
+    <value>Invalid file format.</value>
+  </data>
+  <data name="CryptoContainerHelperUnknownContainerVersion" xml:space="preserve">
+    <value>Unknown version container '{0}'</value>
+  </data>
+  <data name="CryptoContainerHelperUnsupportedAttributeValue" xml:space="preserve">
+    <value>Unsupported value '{0}' for attribute '{1}'</value>
+  </data>
+  <data name="CryptoContainerHelperDataSectionNotFound" xml:space="preserve">
+    <value>Not found the data section</value>
+  </data>
+  <data name="CryptoContainerHelperInvalidXMLFormat" xml:space="preserve">
+    <value>Invalid format XML: {0}</value>
+  </data>
+  <data name="CryptoContainerHelperFileProcessingError" xml:space="preserve">
+    <value>Error processing file: {0}</value>
+  </data>
+  <data name="DbiEnvironmentBDELibraryNotFoundTryReinstallApplication" xml:space="preserve">
+    <value>Library BDE is not found. Try reinstalling the application.</value>
+  </data>
+  <data name="DbiEnvironmentParadoxDriverInitializationError" xml:space="preserve">
+    <value>Failed to initialize driver Paradox. {0} Probably running other applications using this driver (for example, UCS StoreHouse, ImportRK). {0} Close these applications and try again. {0} {0} Error Code:</value>
+  </data>
+  <data name="MsHtmlHelperPageSetup" xml:space="preserve">
+    <value>Page Options</value>
+  </data>
+  <data name="MsHtmlHelperBook" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="MsHtmlHelperBook1" xml:space="preserve">
+    <value>K &amp; lower</value>
+  </data>
+  <data name="MsHtmlHelperLandscape" xml:space="preserve">
+    <value>Landscape</value>
+  </data>
+  <data name="MsHtmlHelperLandscape1" xml:space="preserve">
+    <value>Al &amp; bomnaya</value>
+  </data>
+  <data name="OlapHelperYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="OlapHelperNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="RemovableDeviceHelperIikoCarrier" xml:space="preserve">
+    <value>Media iiko</value>
+  </data>
+  <data name="PCSCSmartCardReaderDeviceError" xml:space="preserve">
+    <value>Error unit. {0}</value>
+  </data>
+  <data name="XmlHelperImpossibleSaveFile" xml:space="preserve">
+    <value>Unable to save file {0}: {1}</value>
+  </data>
+  <data name="XmlValidatorFileIsNotFound" xml:space="preserve">
+    <value>File '{0}' not found</value>
+  </data>
+  <data name="XmlValidatorImpossibleDownloadXMLDocument" xml:space="preserve">
+    <value>Unable to load the XML document: {0}</value>
+  </data>
+  <data name="SubscribedControlWrapAddControlMustBeInheritedFrom" xml:space="preserve">
+    <value>Added controls should be inherited from BaseEdit, BaseCheckedListBoxControl of DevExpress.XtraEditors, or implement the interface of IChangeable Resto.Framework.UI.Common.</value>
+  </data>
+  <data name="RestoDoubleListName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="FieldChooserDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="FieldChooserOptimalWidth" xml:space="preserve">
+    <value>Optimal width</value>
+  </data>
+  <data name="FieldChooserRename" xml:space="preserve">
+    <value>Rename ...</value>
+  </data>
+  <data name="FieldChooserEnterNewColumnName" xml:space="preserve">
+    <value>Enter the new name of the column:</value>
+  </data>
+  <data name="RestoGridClipboardDataCellFormerError" xml:space="preserve">
+    <value>There are no common rule to implement this operation. Use BeforeCuttingObject event. Error: {0}</value>
+  </data>
+  <data name="RestoGridViewDragColumnTitlesToGroupData" xml:space="preserve">
+    <value>Drag the column headers here, which need to be grouped data</value>
+  </data>
+  <data name="RepositoryItemRestoTextEditInputError" xml:space="preserve">
+    <value>Input Error</value>
+  </data>
+  <data name="RepositoryItemRestoTextEditEnteredIncorrectData" xml:space="preserve">
+    <value>Incorrect data</value>
+  </data>
+  <data name="BaseTabManagerNoRightsToViewInformation" xml:space="preserve">
+    <value>You are not authorized to view this information</value>
+  </data>
+  <data name="BaseTabManagerCloseAll" xml:space="preserve">
+    <value>Close all</value>
+  </data>
+  <data name="BaseTabManagerCloseAllExceptCurrent" xml:space="preserve">
+    <value>Close all but current</value>
+  </data>
+  <data name="ExcelFilesPostprocessorFailedOpenFile" xml:space="preserve">
+    <value>Could not open file:</value>
+  </data>
+  <data name="HelpHelperClassMustBeInitialize" xml:space="preserve">
+    <value>The class must be initialized by calling the Initialize ().</value>
+  </data>
+  <data name="OfficeHelperNoAnyApplicationAssociatedWithThatFileType" xml:space="preserve">
+    <value>May not be installed any applications associated with the file type.</value>
+  </data>
+  <data name="OfficeHelperOpenFolderWithSavedFile" xml:space="preserve">
+    <value>Open the folder where you saved the file?</value>
+  </data>
+  <data name="OfficeHelperInformation" xml:space="preserve">
+    <value>Information</value>
   </data>
 </root>
