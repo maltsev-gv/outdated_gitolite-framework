@@ -9,6 +9,7 @@ namespace Resto.Framework.Testing.NUnitAddin
         public void Decorate(NUnitTestDecorator test)
         {
             test.AddBeforeSetUpAfterTearDown(() => {}, ResetLazyObjects);
+            test.AddOnException(ResetLazyObjects);
         }
 
         private static void ResetLazyObjects(TestResult obj)
