@@ -24,6 +24,13 @@ namespace Resto.Framework.UI.Common
             return obj.GetType().InvokeMember(propName, BindingFlags.GetProperty, null, obj, prms);
         }
 
+        public static object GetField(object obj, string fieldName)
+        {
+            return obj.GetType().InvokeMember(fieldName,
+                BindingFlags.Instance | BindingFlags.GetField | BindingFlags.NonPublic | BindingFlags.Public, 
+                null, obj, null);
+        }
+
         /// <summary>
         /// Установить значение свойства
         /// </summary>
@@ -35,6 +42,14 @@ namespace Resto.Framework.UI.Common
             obj.GetType().InvokeMember(propName, BindingFlags.SetProperty, null, obj, new[] { value });
         }
 
+        public static void SetField(object obj, string fieldName, object value)
+        {
+            obj.GetType().InvokeMember(fieldName, 
+                BindingFlags.Instance | BindingFlags.SetField | BindingFlags.NonPublic | BindingFlags.Public, 
+                null, obj, new[] { value });
+        }
+
+
         /// <summary>
         /// Вызвать метод
         /// </summary>
@@ -44,7 +59,9 @@ namespace Resto.Framework.UI.Common
         /// <returns>результат выполнения</returns>
         public static object CallMethod(object obj, string methodName, params object[] prms)
         {
-            return obj.GetType().InvokeMember(methodName, BindingFlags.InvokeMethod, null, obj, prms);
+            return obj.GetType().InvokeMember(methodName, 
+                BindingFlags.InvokeMethod | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, 
+                null, obj, prms);
         }
 
         public static void DumpObjectToHtml(object o, StringBuilder sb)
