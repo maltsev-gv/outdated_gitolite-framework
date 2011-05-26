@@ -1,3 +1,6 @@
+using System;
+using DevExpress.Data;
+using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
@@ -147,6 +150,42 @@ namespace Resto.Framework.UI.Common
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Возвращает результат сравнения двух объектов для двух строк Грида.
+        /// Для объектов унаследованных от IComparable, вызывается соответсвующий метод CompareTo.
+        /// </summary>
+        public static int CustomColumnsCompare(this GridView gridView, CustomColumnSortEventArgs e)
+        {
+            int result;
+
+            IRestoGridRow record1 = gridView.GetRow<IRestoGridRow>(e.RowHandle1);
+            IRestoGridRow record2 = gridView.GetRow<IRestoGridRow>(e.RowHandle1);
+
+            if (record1 == null || record1.IsEmptyRecord)
+            {
+                result = e.SortOrder == ColumnSortOrder.Ascending ? 1 : -1;
+            }
+            else if (record2 == null || record2.IsEmptyRecord)
+            {
+                result = e.SortOrder == ColumnSortOrder.Ascending ? -1 : 1;
+            }
+            else
+            {
+                if ((e.Value1 is IComparable) && (e.Value2 is IComparable))
+                {
+                    result = ((e.Value1 as IComparable).CompareTo(e.Value2));
+                }
+                else
+                {
+                    string s1 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value1);
+                    string s2 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value2);
+                    result = s1.CompareTo(s2);
+                }
+            }
+
+            return result;
         }
     }
 }
