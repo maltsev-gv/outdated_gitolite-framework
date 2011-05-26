@@ -1,4 +1,5 @@
 ﻿using System;
+using JetBrains.Annotations;
 using log4net;
 using log4net.Appender;
 using log4net.Config;
@@ -161,6 +162,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="type">Тип, который будет ассоциирован с логгером</param>
         /// <returns>интерфейс ILog для использования</returns>
+        [NotNull]
         ILog ILoggingFactory.GetLogger(Type type)
         {
             if (!configured)

@@ -1,4 +1,5 @@
-﻿using log4net;
+﻿using System;
+using log4net;
 using log4net.Core;
 
 namespace Resto.Framework.Common.Log
@@ -13,6 +14,11 @@ namespace Resto.Framework.Common.Log
         public static void TraceFormat(this ILog log, string format, params object[] args)
         {
             log.Trace(string.Format(format, args));
+        }
+
+        public static void ErrorFormat(this ILog log, Exception exception, string format, params object[] args)
+        {
+            log.Error(string.Format(format, args), exception);
         }
     }
 }
