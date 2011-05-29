@@ -156,12 +156,12 @@ namespace Resto.Framework.UI.Common
         /// Возвращает результат сравнения двух объектов для двух строк Грида.
         /// Для объектов унаследованных от IComparable, вызывается соответсвующий метод CompareTo.
         /// </summary>
-        public static int CustomColumnsCompare(this GridView gridView, CustomColumnSortEventArgs e)
+        public static int CustomCompareValues(this GridView gridView, CustomColumnSortEventArgs e)
         {
             int result;
 
             IRestoGridRow record1 = gridView.GetRow<IRestoGridRow>(e.RowHandle1);
-            IRestoGridRow record2 = gridView.GetRow<IRestoGridRow>(e.RowHandle1);
+            IRestoGridRow record2 = gridView.GetRow<IRestoGridRow>(e.RowHandle2);
 
             if (record1 == null || record1.IsEmptyRecord)
             {
