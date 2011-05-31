@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using log4net.Core;
 using Resto.Framework.Common;
 
@@ -12,7 +13,8 @@ namespace log4net.Appender
     /// </summary>
     public class ZippedRollingFileAppender : RollingFileAppender
     {
-        private const string DATE_PATTERN = ".dd.MM.yyy";
+        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*).(\d{4}.\d{2}.\d{2})");
+        private const string DATE_PATTERN = ".yyyy.MM.dd";
         //private const int MAX_LOG_SIZE = 1024*1024*10;
 
         private bool autoCompress;
@@ -26,7 +28,7 @@ namespace log4net.Appender
 
         public ZippedRollingFileAppender()
         {
-            init();
+            Init();
         }
 
         /// <summary>
@@ -36,15 +38,15 @@ namespace log4net.Appender
         public ZippedRollingFileAppender(bool autoCompress)
         {
             this.autoCompress = autoCompress;
-            init();
+            Init();
         }
 
-        private void init()
+        private void Init()
         {
             // устанавливаем параметры appender'a
             // ..тип - по дате 
             RollingStyle = RollingMode.Date;
-            // ..формат даты, приписываемой к имени файла "dd.MM.yyyy"
+            // ..формат даты, приписываемой к имени файла "yyyy.MM.dd"
             DatePattern = DATE_PATTERN;
             // .. максимально допустимый размер после которого будет выполнено переключение
             //MaxFileSize = MAX_LOG_SIZE;
@@ -95,12 +97,12 @@ namespace log4net.Appender
             }
         }
 
-        private static void ZipLog(string logName)
+        private void ZipLog(string logName)
         {
             try
             {
                 // архивируем файл
-                ZipHelper.ZipFile(logName + ".zip", logName);
+                ZipHelper.ZipFile(GetZipFileName(logName), logName);
                 // удаляем файл
                 System.IO.File.Delete(logName);
             }
@@ -108,6 +110,7 @@ namespace log4net.Appender
             {
             }            
         }
+
         /// <summary>
         /// Перекрытый метод добавления записи в лог
         /// </summary>
@@ -125,5 +128,23 @@ namespace log4net.Appender
                 ZipLog(curScheduledName);
             }
         }
+
+        /// <summary>
+        /// Делает из названия файла вида "*.dd.mm.yyyy", имя вида "yyyy.mm.dd.*" если возможно
+        /// </summary>
+        private string GetZipFileName(string logName)
+        {
+            var zipFileName = logName;
+            var directory = Path.GetDirectoryName(logName);
+            var match = fileNameWithoutDateRegex.Match(Path.GetFileName(logName));
+            if (match.Success)
+            {
+                var fileNamePart = match.Groups[1].Value;
+                var datePart = match.Groups[2].Value;
+                zipFileName = Path.Combine(directory, datePart + "." + fileNamePart);
+            }
+            return zipFileName + ".zip";
+        }
+
     }
 }
