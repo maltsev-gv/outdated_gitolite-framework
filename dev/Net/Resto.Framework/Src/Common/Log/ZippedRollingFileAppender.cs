@@ -13,9 +13,8 @@ namespace log4net.Appender
     /// </summary>
     public class ZippedRollingFileAppender : RollingFileAppender
     {
-        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*).(\d{4}.\d{2}.\d{2})");
-        private const string DATE_PATTERN = ".yyyy.MM.dd";
-        //private const int MAX_LOG_SIZE = 1024*1024*10;
+        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*).(\d{4}.\d{2}.\d{2})", RegexOptions.Compiled);
+        private const string DateSuffixPattern = ".yyyy.MM.dd";
 
         private bool autoCompress;
         private FieldInfo scheduledFileFieldInfo;
@@ -47,7 +46,7 @@ namespace log4net.Appender
             // ..тип - по дате 
             RollingStyle = RollingMode.Date;
             // ..формат даты, приписываемой к имени файла "yyyy.MM.dd"
-            DatePattern = DATE_PATTERN;
+            DatePattern = DateSuffixPattern;
             // .. максимально допустимый размер после которого будет выполнено переключение
             //MaxFileSize = MAX_LOG_SIZE;
             // запоминаем FieldInfo private поля базового класса.
