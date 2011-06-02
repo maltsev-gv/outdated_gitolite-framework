@@ -255,9 +255,6 @@
   <data name="OlapHelperNo" xml:space="preserve">
     <value>No</value>
   </data>
-  <data name="RemovableDeviceHelperIikoCarrier" xml:space="preserve">
-    <value>Media iiko</value>
-  </data>
   <data name="PCSCSmartCardReaderDeviceError" xml:space="preserve">
     <value>Error unit. {0}</value>
   </data>

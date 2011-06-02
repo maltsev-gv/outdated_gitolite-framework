@@ -271,9 +271,6 @@
   <data name="OlapHelperNo" xml:space="preserve">
     <value>Нет</value>
   </data>
-  <data name="RemovableDeviceHelperIikoCarrier" xml:space="preserve">
-    <value>Носитель iiko</value>
-  </data>
   <data name="PCSCSmartCardReaderDeviceError" xml:space="preserve">
     <value>Ошибка устройства. {0}</value>
   </data>

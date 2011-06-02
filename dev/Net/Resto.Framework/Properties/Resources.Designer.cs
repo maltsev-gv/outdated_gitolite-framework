@@ -598,15 +598,6 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Носитель iiko.
-        /// </summary>
-        internal static string RemovableDeviceHelperIikoCarrier {
-            get {
-                return ResourceManager.GetString("RemovableDeviceHelperIikoCarrier", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Введены неверные данные.
         /// </summary>
         internal static string RepositoryItemRestoTextEditEnteredIncorrectData {

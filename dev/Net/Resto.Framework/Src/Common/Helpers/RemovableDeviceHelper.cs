@@ -611,7 +611,6 @@ namespace Resto.Framework.Common
         }
 
         public const string RESTO_FOLDER_NAME = "iiko";
-        public static readonly string RESTO_CARRIER_NAME = Resources.RemovableDeviceHelperIikoCarrier;
 
         public static string GetRestoFolder(string rootPath)
         {
