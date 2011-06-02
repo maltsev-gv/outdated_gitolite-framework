@@ -20,6 +20,8 @@ namespace Resto.Front.Common
         public const int WM_MOUSELAST = 0x020E;
         public const int WM_SETCURSOR = 0x0020;
 
+        public const int MAPVK_VK_TO_CHAR = 2;
+
         public static bool IsInputMessage(MSG msg)
         {
             return (msg.message >= WM_KEYFIRST && msg.message <= WM_KEYLAST) ||
@@ -85,7 +87,7 @@ namespace Resto.Front.Common
         public static extern IntPtr GetMessageExtraInfo();
 
         [DllImport("user32.dll", EntryPoint = "GetKeyboardState")]
-        [return: MarshalAs(UnmanagedType.Bool)] 
+        [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool GetKeyboardState(byte[] state);
 
         [DllImport("user32.dll", EntryPoint = "SetKeyboardState")]
@@ -96,5 +98,29 @@ namespace Resto.Front.Common
         [DllImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool FlushFileBuffers(SafeFileHandle hFile);
+
+        /// <summary>
+        /// Translates (maps) a virtual-key code into a scan code or character value, or translates a scan code into a virtual-key code.
+        /// </summary>
+        /// <param name="uCode">The virtual key code or scan code for a key. How this value is interpreted depends on the value of the <paramref name="uMapType"/> parameter.</param>
+        /// <param name="uMapType">The translation to be performed. The value of this parameter depends on the value of the <paramref name="uCode"/> parameter.</param>
+        /// <remarks>To specify a handle to the keyboard layout to use for translating the specified code, use the <see cref="MapVirtualKeyEx"/>.</remarks>
+        /// <returns>
+        /// The return value is either a scan code, a virtual-key code, or a character value, depending on the value of <paramref name="uCode"/> and <paramref name="uMapType"/>. 
+        /// If there is no translation, the return value is zero.
+        /// </returns>
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        public static extern uint MapVirtualKey(uint uCode, uint uMapType);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        public static extern uint MapVirtualKeyEx(uint uCode, uint uMapType, IntPtr layoutId);
+
+        [DllImport("user32.dll")]
+        public static extern short VkKeyScan(char ch);
+
+        public static char MapVirtualKeyToChar(uint virtualKeyCode)
+        {
+            return (char)MapVirtualKey(virtualKeyCode, MAPVK_VK_TO_CHAR);
+        }
     }
 }

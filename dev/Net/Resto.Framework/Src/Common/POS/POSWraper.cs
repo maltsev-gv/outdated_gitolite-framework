@@ -13,12 +13,7 @@ namespace Resto.Framework.POS
 
         private static PosExplorer Explorer
         {
-            get
-            {
-                if (explorer == null)
-                    explorer = new PosExplorer();
-                return explorer;
-            }
+            get { return explorer ?? (explorer = new PosExplorer()); }
         }
 
         public static List<Msr> GetMSRList()
@@ -40,7 +35,7 @@ namespace Resto.Framework.POS
         {
             if (createdMsrs.ContainsKey(info.ServiceObjectName))
                 return createdMsrs[info.ServiceObjectName];
-            var instance = (Msr) Explorer.CreateInstance(info);
+            var instance = (Msr)Explorer.CreateInstance(info);
             createdMsrs[info.ServiceObjectName] = instance;
             return instance;
         }
