@@ -14,15 +14,14 @@ namespace Resto.Framework.Common
         #region Общие свойста и методы
 
         // размера буфера для чтения/записи данных. Меньше 10Кб чтобы не загружать Large Object Heap
-        private const int BUFF_SIZE = 1024 * 8;
+        private const int BuffSize = 1024 * 8;
 
         // дефолтное расширение для файлов
-        public const string DEFAULT_EXTENSION = ".zip";
+        public const string ZipExtension = ".zip";
 
         /// <summary>
         /// Получить название для временного файла
         /// </summary>
-        /// <returns></returns>
         private static string GetTempFileName()
         {
             return Path.GetTempFileName();
@@ -50,7 +49,7 @@ namespace Resto.Framework.Common
 
         internal class EnumerationAdapter : IEnumerable
         {
-            private class EnumerationWrapper : IEnumerator
+            private sealed class EnumerationWrapper : IEnumerator
             {
                 private readonly EnumerationMethod m_Method;
                 private Enumeration m_Wrapped;
@@ -78,10 +77,10 @@ namespace Resto.Framework.Common
                 {
                     if (m_Wrapped == null)
                         Reset();
-                    bool Result = m_Wrapped.hasMoreElements();
-                    if (Result)
+                    bool result = m_Wrapped.hasMoreElements();
+                    if (result)
                         m_Current = m_Wrapped.nextElement();
-                    return Result;
+                    return result;
                 }
                 #endregion
             }
@@ -113,7 +112,7 @@ namespace Resto.Framework.Common
         /// <returns>экземпляр ZipOutputStream</returns>
         private static ZipOutputStream GetOutputStream(string zipFileName, string packedObjectName)
         {
-            ZipOutputStream outStream = new ZipOutputStream(new java.io.FileOutputStream(zipFileName));
+            var outStream = new ZipOutputStream(new java.io.FileOutputStream(zipFileName));
             outStream.setLevel(Deflater.BEST_COMPRESSION);
             /*string comment = String.Format("Zipped '{0}' by {1} at {2}",
                 packedObjectName, typeof(ZipHelper), DateTime.Now);
@@ -162,7 +161,7 @@ namespace Resto.Framework.Common
             ZipOutputStream outStream = GetOutputStream(zipFileName, sourceDir);
             try
             {
-                sbyte[] tmpBuff = new sbyte[BUFF_SIZE];
+                sbyte[] tmpBuff = new sbyte[BuffSize];
                 AddDir(sourceDir.Length, sourceDir, outStream, tmpBuff);
             }
             finally
@@ -190,7 +189,7 @@ namespace Resto.Framework.Common
             ZipOutputStream outStream = GetOutputStream(zipFileName, sourceFile);
             try
             {
-                sbyte[] tmpBuff = new sbyte[BUFF_SIZE];
+                sbyte[] tmpBuff = new sbyte[BuffSize];
                 string fileDir = Path.GetDirectoryName(sourceFile);
                 // если файл находится в корне диска - от его названия нужно отрезать один слэш
                 int rootDirLength = fileDir.EndsWith("\\") ? fileDir.Length - 1 : fileDir.Length;
@@ -399,7 +398,7 @@ namespace Resto.Framework.Common
                 // создаем объект для манипуляции с архивом
                 file = new ZipFile(zipFileName);
 
-                sbyte[] tmpBuff = new sbyte[BUFF_SIZE];
+                sbyte[] tmpBuff = new sbyte[BuffSize];
                 // извлекаем все элементы архива в папку для распаковки
                 foreach (ZipEntry entry in new EnumerationAdapter(file.entries))
                 {
