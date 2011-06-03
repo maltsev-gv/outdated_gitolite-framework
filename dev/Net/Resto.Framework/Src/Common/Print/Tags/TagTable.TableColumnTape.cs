@@ -61,7 +61,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             private static FontPack Copy(FontPack fonts)
             {
-                return new FontPack(new Font(fonts.Font0), new Font(fonts.Font1), new Font(fonts.Font2)) {
+                return new FontPack(fonts.Font0.Clone(), fonts.Font1.Clone(), fonts.Font2.Clone()) {
                     BarCode = fonts.BarCode
                 };
             }

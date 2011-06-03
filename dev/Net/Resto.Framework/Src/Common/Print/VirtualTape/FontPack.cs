@@ -8,9 +8,9 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
     {
         public FontPack(Font font0, Font font1, Font font2)
         {
-            Font0 = font0;
-            Font1 = font1;
-            Font2 = font2;
+            Font0 = font0.Clone();
+            Font1 = font1.Clone();
+            Font2 = font2.Clone();
         }
 
         private Font font0;

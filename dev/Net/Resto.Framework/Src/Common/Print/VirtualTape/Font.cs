@@ -11,12 +11,7 @@
             Esc = string.Empty;
         }
 
-        public Font(Font font)
-        {
-            Esc = font.Esc;
-            Width = font.Width;
-        }
-
+        #region Equality members
         public override bool Equals(object obj)
         {
             return Equals(obj as Font);
@@ -45,6 +40,13 @@
         public static bool operator !=(Font f1, Font f2)
         {
             return !(f1 == f2);
+        }
+
+        #endregion
+
+        public Font Clone()
+        {
+            return new Font { Id = Id, Esc = Esc, Width = Width };
         }
 
         public override string ToString()
