@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
+using System.Security.Principal;
+using JetBrains.Annotations;
 using log4net;
 using Microsoft.Win32;
 
@@ -13,12 +15,12 @@ namespace Resto.Framework.Common
     /// Хэлпер, для работы с профилями пользователей
     /// </summary>
     [ComVisible(false)]
-    public static partial class UserProfilesHelper
+    public static class UserProfilesHelper
     {
         #region
 
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(UserProfilesHelper));
-        private static ILog LOG
+        private static ILog Log
         {
             get { return logWrapper.Log; }
         }
@@ -44,26 +46,24 @@ namespace Resto.Framework.Common
         /// <returns>Коллекция SID, Путь к профилю пользователя</returns>
         public static Dictionary<string, string> GetAllSidsWithLocalProfile()
         {
-            LOG.Debug("Start getting all sids with local profiles..");
-            Dictionary<string, string> result = new Dictionary<string, string>();
-            using (RegistryKey profilesKey = Registry.LocalMachine.OpenSubKey(ALL_PROFILES_PATH, false))
+            Log.Debug("Start getting all sids with local profiles..");
+            var result = new Dictionary<string, string>();
+            using (var profilesKey = Registry.LocalMachine.OpenSubKey(ALL_PROFILES_PATH, false))
             {
-                if (profilesKey != null)
+                if (profilesKey == null) 
+                    return result;
+                var profileNames = profilesKey.GetSubKeyNames();
+                foreach (var profileName in profileNames)
                 {
-                    string[] profileNames = profilesKey.GetSubKeyNames();
-                    foreach (string profileName in profileNames)
+                    using (var profileKey = profilesKey.OpenSubKey(profileName, false))
                     {
-                        using (RegistryKey profileKey = profilesKey.OpenSubKey(profileName, false))
+                        if (profileKey == null) 
+                            continue;
+                        var val = (string)profileKey.GetValue(PROFILE_IMAGE_KEY, String.Empty);
+                        if (!String.IsNullOrEmpty(val) && (Directory.Exists(val)))
                         {
-                            if (profileKey != null)
-                            {
-                                string val = (string)profileKey.GetValue(PROFILE_IMAGE_KEY, String.Empty);
-                                if (!String.IsNullOrEmpty(val) && (Directory.Exists(val)))
-                                {
-                                    LOG.DebugFormat("Adding {0} : {1}", profileName, val);
-                                    result.Add(profileName, val);
-                                }
-                            }
+                            Log.DebugFormat("Adding {0} : {1}", profileName, val);
+                            result.Add(profileName, val);
                         }
                     }
                 }
@@ -79,7 +79,7 @@ namespace Resto.Framework.Common
         /// <returns>Полный путь к подпапке/String.Empty если не найдена</returns>
         private static string FindSubFolder(DirectoryInfo rootFolder, string subFolderName)
         {
-            string result = String.Empty;
+            string result = string.Empty;
             // условие выхода из рекурсии - совпадение названия
             if (string.Compare(rootFolder.Name, subFolderName, StringComparison.OrdinalIgnoreCase) == 0)
             {
@@ -101,12 +101,12 @@ namespace Resto.Framework.Common
             // на некоторые папки может не быть доступа - пропускаем
             catch (UnauthorizedAccessException uae)
             {
-                LOG.DebugFormat("Access denied to directory '{0}': {1}", rootFolder.FullName, uae.Message);
+                Log.DebugFormat("Access denied to directory '{0}': {1}", rootFolder.FullName, uae.Message);
             }
             // некоторые папки могут быть уже удалены - пропускаем
             catch (DirectoryNotFoundException)
             {
-                LOG.DebugFormat("Directory '{0}' not found", rootFolder.FullName);
+                Log.DebugFormat("Directory '{0}' not found", rootFolder.FullName);
             }
             return result;
         }
@@ -134,15 +134,15 @@ namespace Resto.Framework.Common
         public static Dictionary<string, string> GetAllSidsWithAppHomeFolder(
             Dictionary<string, string> sidsWithProfile, string appHomeFolderName)
         {
-            LOG.Debug("Start getting all sids with app home folder..");
-            Dictionary<string, string> result = new Dictionary<string, string>();
+            Log.Debug("Start getting all sids with app home folder..");
+            var result = new Dictionary<string, string>();
             foreach (var sidProfile in sidsWithProfile)
             {
-                LOG.DebugFormat("Try get app folder for {0}:{1}", sidProfile.Key ?? "[NULL]", sidProfile.Value ?? "[NULL]");
+                Log.DebugFormat("Try get app folder for {0}:{1}", sidProfile.Key ?? "[NULL]", sidProfile.Value ?? "[NULL]");
                 string appHomeFolder = GetAppHomeFolderPathForSidProfile(sidProfile.Value, appHomeFolderName);
                 if (!String.IsNullOrEmpty(appHomeFolder))
                 {
-                    LOG.DebugFormat("Adding {0} : {1}", sidProfile.Key, appHomeFolder);
+                    Log.DebugFormat("Adding {0} : {1}", sidProfile.Key, appHomeFolder);
                     result.Add(sidProfile.Key, appHomeFolder);
                 }
             }
@@ -155,9 +155,9 @@ namespace Resto.Framework.Common
         /// <returns>Коллекция SID, Имя пользователя</returns>
         public static Dictionary<string, string> GetAllRegisteredUsers()
         {
-            Dictionary<string, string> result = new Dictionary<string, string>();
-            SelectQuery query = new SelectQuery("select SID, Name from Win32_UserAccount");
-            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+            var result = new Dictionary<string, string>();
+            var query = new SelectQuery("select SID, Name from Win32_UserAccount");
+            using (var searcher = new ManagementObjectSearcher(query))
             {
                 foreach (ManagementObject envVar in searcher.Get())
                 {
@@ -172,20 +172,19 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="sid"></param>
         /// <returns></returns>
+        [CanBeNull]
         public static string GetUserNameBySid(string sid)
         {
-            if (WellKnownSids.ContainsKey(sid))
-                return WellKnownSids[sid];
-            string queryStr = String.Format("select Name from Win32_UserAccount where SID='{0}'", sid);
-            var query = new SelectQuery(queryStr);
-            using (var searcher = new ManagementObjectSearcher(query))
+            var si = new SecurityIdentifier(sid);
+            try
             {
-                foreach (ManagementObject envVar in searcher.Get())
-                {
-                    return envVar["Name"].ToString();
-                }
+                var ntAccount = si.Translate(typeof(NTAccount));
+                return ntAccount.ToString();
             }
-            return sid;
+            catch (IdentityNotMappedException)
+            {
+                return null;
+            }
         }
 
         public static string GetAppHomeFolderForSid(string sid, string homeFolderName)
@@ -194,7 +193,7 @@ namespace Resto.Framework.Common
             const string PROFILES_DIRECTORY = "ProfilesDirectory";
 
            // ищем профиль среди всех зарегистрированных
-            LOG.Debug("Search profile from in registered users..");
+            Log.Debug("Search profile from in registered users..");
             var allSids = GetAllSidsWithLocalProfile();
             var sidsWithAppHomeFolder = GetAllSidsWithAppHomeFolder(allSids, homeFolderName);
             string result = sidsWithAppHomeFolder
@@ -203,7 +202,7 @@ namespace Resto.Framework.Common
                 .FirstOrDefault();
             // ищем профиль у Default User
             if (!string.IsNullOrEmpty(result)) return result;
-            LOG.Debug("Not found. Search in default user profile");
+            Log.Debug("Not found. Search in default user profile");
             using (RegistryKey profilesKey = Registry.LocalMachine.OpenSubKey(ALL_PROFILES_PATH, false))
             {
                 if (profilesKey != null)
