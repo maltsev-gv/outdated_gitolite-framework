@@ -676,7 +676,6 @@ namespace Resto.Framework.Common
                                    });
         }
 
-
         public static IEnumerable<T> Union<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
             if (first == null) throw new ArgumentNullException("first");
@@ -684,6 +683,14 @@ namespace Resto.Framework.Common
             if (getKey == null) throw new ArgumentNullException("getKey");
 
             return first.Union(second, new EqualityComparerByKey<T, U>(getKey));
+        }
+
+        public static IEnumerable<T> Distinct<T, U>([NotNull] this IEnumerable<T> first, [NotNull] Func<T, U> getKey)
+        {
+            if (first == null) throw new ArgumentNullException("first");
+            if (getKey == null) throw new ArgumentNullException("getKey");
+            
+            return first.Distinct(new EqualityComparerByKey<T, U>(getKey));
         }
 
         private class EqualityComparerByKey<T, U> : IEqualityComparer<T>
@@ -707,7 +714,6 @@ namespace Resto.Framework.Common
             {
                 return keysComparer.GetHashCode(getKey(obj));
             }
-        } 
-
+        }
     }
 }
