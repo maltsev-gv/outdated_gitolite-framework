@@ -13,8 +13,8 @@ namespace log4net.Appender
     /// </summary>
     public class ZippedRollingFileAppender : RollingFileAppender
     {
-        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*)-(\d{4}-\d{2}-\d{2})", RegexOptions.Compiled);
-        private const string DateSuffixPattern = "-yyyy-MM-dd";
+        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*)\.(\d{4}-\d{2}-\d{2})", RegexOptions.Compiled);
+        private const string DateSuffixPattern = ".yyyy-MM-dd";
 
         private bool autoCompress;
         private FieldInfo scheduledFileFieldInfo;
