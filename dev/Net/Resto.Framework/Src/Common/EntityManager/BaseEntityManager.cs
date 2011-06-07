@@ -134,7 +134,7 @@ namespace Resto.Framework.Data
         protected Guid? serverInstanceId;
 
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
-        protected readonly Dictionary<Type, Set<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, Set<IEntityEventListenersNoGen>>();
+        protected readonly Dictionary<Type, HashSet<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, HashSet<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
 
         private static readonly Dictionary<Type, Type> rootTypes = new Dictionary<Type, Type>();
@@ -588,7 +588,7 @@ namespace Resto.Framework.Data
 
         public virtual void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
         {
-            var listeners = new List<Set<IEntityEventListenersNoGen>>();
+            var listeners = new List<HashSet<IEntityEventListenersNoGen>>();
             accessLock.EnterUpgradeableReadLock();
             try
             {
@@ -628,7 +628,7 @@ namespace Resto.Framework.Data
             {
                 if (!listenersByType.ContainsKey(type))
                 {
-                    listenersByType[type] = new Set<IEntityEventListenersNoGen>();
+                    listenersByType[type] = new HashSet<IEntityEventListenersNoGen>();
                 }
                 listenersByType[type].Add(new EntityEventListenersNoGenImpl(listener));
             }
@@ -666,7 +666,7 @@ namespace Resto.Framework.Data
                 Type type = typeof(T);
                 if (!listenersByType.ContainsKey(type))
                 {
-                    listenersByType[type] = new Set<IEntityEventListenersNoGen>();
+                    listenersByType[type] = new HashSet<IEntityEventListenersNoGen>();
                 }
                 listenersByType[type].Add(new EntityEventListenersNoGenImpl<T>(listener));
             }
@@ -682,7 +682,7 @@ namespace Resto.Framework.Data
             try
             {
                 Type type = typeof(T);
-                Set<IEntityEventListenersNoGen> listeners;
+                HashSet<IEntityEventListenersNoGen> listeners;
                 if (listenersByType.TryGetValue(type, out listeners))
                 {
                     listeners.Remove(new EntityEventListenersNoGenImpl<T>(listener));
