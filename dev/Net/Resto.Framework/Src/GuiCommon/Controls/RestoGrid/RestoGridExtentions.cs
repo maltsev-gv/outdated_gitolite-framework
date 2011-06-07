@@ -75,6 +75,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Метод возвращает все записи, которые находятся в заданной группе
         /// </summary>
+        /// <param name="gridView"></param>
         /// <param name="groupRowHandle">хэндл строки-группы</param>
         public static IEnumerable<T> GetChildRowsInGroup<T>(this GridView gridView, int groupRowHandle)
         {
@@ -103,6 +104,7 @@ namespace Resto.Framework.UI.Common
         /// Метод возвращает запись, которая соответствует данному хэндлу строки грида.
         /// </summary>
         /// <typeparam name="T">Тип элемента записи грида.</typeparam>
+        /// <param name="gridView"></param>
         /// <param name="rowHandle">Хэндл строки грида для получения по нему записи.</param>
         /// <returns>Запись коллекции, которая соответствует данному хэндлу строки грида.</returns>
         public static T GetRow<T>(this GridView gridView, int rowHandle) where T : class

@@ -67,20 +67,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         public bool HasLinesParams { get; set; }
 #endregion Перенос в DefaultTapeProcessor
         
-        /// <summary>
-        /// Вернуть ширину символа шрифта по его индексу
-        /// </summary>
-        /// <param name="fontIndex">Индекс шрифта (0,1,2,3)</param>
-        /// <returns>Ширина шрифта в точках</returns>
-        //protected int GetFontWidth(ITape tape,int fontIndex)
-        //{
-        //    FontPack fonts = tape.Fonts;
-        //    return (fontIndex == 1 ? fonts.Font1.Width :
-        //                (fontIndex == 2 ? fonts.Font2.Width :
-        //                    (fontIndex == 3 ? (fonts.BarCode.Width) :
-        //                        fonts.Font0.Width)));
-
-        //}
     }
 
 }

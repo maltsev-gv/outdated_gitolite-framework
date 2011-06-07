@@ -112,7 +112,7 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (GridColumn key in savedData.Keys)
                 {
-                    /// добавляются видимые колонки
+                    // добавляются видимые колонки
                     if (key.Visible)
                     {
                         columns.Add(key);
@@ -155,7 +155,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (band.Columns == null || band.Columns.VisibleColumnCount == 0)
                 {
-                    /// колонок у band-а нету или кол-во видимых колонок равно нулю
+                    // колонок у band-а нету или кол-во видимых колонок равно нулю
                     band.Visible = false;
                 }
                 else
@@ -191,7 +191,7 @@ namespace Resto.Framework.UI.Common
             {
                 bool show = false;
 
-                /// проверяется случай BandedGridView
+                // проверяется случай BandedGridView
                 if (hitInfo is BandedGridHitInfo)
                 {
                     BandedGridHitInfo bandHitInfo = (BandedGridHitInfo)hitInfo;
@@ -200,7 +200,7 @@ namespace Resto.Framework.UI.Common
                         show = true;
                     }
                 }
-                /// проверяется случай GridView
+                // проверяется случай GridView
                 else if (hitInfo.InColumnPanel)
                 {
                     show = true;
@@ -231,7 +231,7 @@ namespace Resto.Framework.UI.Common
 
             if (bands != null && bands.Count > 0)
             {
-                /// строится меню в случае наличия band-ов
+                // строится меню в случае наличия band-ов
                 foreach (GridBand band in bands)
                 {
                     ToolStripLabel item = new ToolStripLabel(band.Caption);
@@ -284,7 +284,7 @@ namespace Resto.Framework.UI.Common
                     cMenu.Items.Add(item);
 
                     item.Checked = column.Visible || view.GroupedColumns.Contains(column);
-                    /// если колонка образует группу, галочку снять нельзя
+                    // если колонка образует группу, галочку снять нельзя
                     item.Enabled = !view.GroupedColumns.Contains(column);
                 }
             }

@@ -170,7 +170,7 @@ namespace Resto.Framework.Text
         /// <summary>
         /// Вернуть максимальное число символов необходимое для конвертации указанного числа байт
         /// </summary>
-        /// <param name="charCount">Число байт для конвертации.</param>
+        /// <param name="byteCount">Число байт для конвертации.</param>
         /// <returns>Максимальное число симолов необходимое для конвертации.</returns>
         public override int GetMaxCharCount(int byteCount)
         {

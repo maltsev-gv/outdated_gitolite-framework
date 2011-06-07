@@ -705,22 +705,22 @@ namespace Resto.Framework.UI.Common
                 int num1, num2;
                 DateTime dt1, dt2;
 
-                /// сравнение целых чисел
+                // сравнение целых чисел
                 if (int.TryParse(num1String, out num1) && int.TryParse(num2String, out num2))
                 {
                     res = num1.CompareTo(num2);
                 }
-                /// сравнение дат
+                // сравнение дат
                 else if (DateTime.TryParse(num1String, out dt1) && DateTime.TryParse(num2String, out dt2))
                 {
                     res = dt1.CompareTo(dt2);
                 }
-                /// сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
+                // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
                 else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
                 {
                     res = num1String.CompareTo(num2String);
                 }
-                /// если одно из значений равно null
+                // если одно из значений равно null
                 else
                 {
                     res = string.IsNullOrEmpty(num1String) ? -1 : 1;

@@ -8,6 +8,7 @@ namespace Resto.Framework.UI.Common
         /// (см. http://www.codeproject.com/KB/cs/ProcessKeyPreview.aspx)
         /// </summary>
         /// <param name="m">Сообщение для конвертации</param>
+        /// <param name="modiferKeys"></param>
         /// <returns>KeyEventArgs, если конвертация допустима и null
         /// в противном случае.
         /// </returns>

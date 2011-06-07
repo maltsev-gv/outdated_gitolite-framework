@@ -813,6 +813,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// Получить значение поля типа <c>String</c>.
         /// </summary>
         /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="encoding">Кодировка.</param>
         /// <returns>Значение поля.</returns>
         public string GetString(int fieldIndex, Encoding encoding)
         {

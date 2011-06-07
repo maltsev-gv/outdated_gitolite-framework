@@ -79,7 +79,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// Initializes a new instance of the <see cref="Resto.Framework.Common.DataAccess.BDE.DbiCursor"/> class with the specified database and query.
         /// </summary>
         /// <param name="db">The assocoated <see cref="Resto.Framework.Common.DataAccess.BDE.DbiDatabase"/>.</param>
-        /// <param name="queryLanguage">The <see cref="Resto.Framework.Common.DataAccess.BDE.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
+        /// <param name="queryLanguage">The <see cref="Dbi.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
         /// <param name="query">The query string, formulated in the appropriate language.</param>
         internal DbiCursor(DbiDatabase db, Dbi.QueryLanguage queryLanguage, string query)
         {

@@ -12,6 +12,7 @@ namespace Resto.Framework.UI.Common
         /// из грида
         /// </summary>
         /// <param name="operationType">Тип операции(копировать, вырезать, вставить)</param>
+        /// <param name="clipboard"></param>
         /// <param name="gridView">Грид, который является источником для данных</param>
         /// <returns>Список строк, инкапстулированных в класс RestoClipboardData</returns>
         RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard,

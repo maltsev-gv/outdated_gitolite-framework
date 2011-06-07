@@ -33,7 +33,7 @@ namespace Resto.Framework.Text
                 // Если стандартная кодировка то возвращаем ее 
                 resultEncoding = Encoding.GetEncoding(codePage);
             }
-            catch (ArgumentException ex)
+            catch (ArgumentException)
             {
                 // Пробуем поискать в уже созданных кодировках
                 lock (_lock)

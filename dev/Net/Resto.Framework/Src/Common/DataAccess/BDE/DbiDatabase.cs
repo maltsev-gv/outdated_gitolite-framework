@@ -178,7 +178,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// <summary>
         /// Executes the specified query.
         /// </summary>
-        /// <param name="queryLanguage">The <see cref="Resto.Framework.Common.DataAccess.BDE.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
+        /// <param name="queryLanguage">The <see cref="Dbi.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
         /// <param name="query">The query string, formulated in the appropriate language.</param>
         /// <returns>The <see cref="Resto.Framework.Common.DataAccess.BDE.DbiCursor"/> class instance.</returns>
         public DbiCursor QExecDirect(Dbi.QueryLanguage queryLanguage, string query)

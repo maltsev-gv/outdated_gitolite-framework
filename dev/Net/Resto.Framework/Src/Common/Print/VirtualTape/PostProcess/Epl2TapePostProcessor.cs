@@ -66,7 +66,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <summary>
         /// Обработать ленту и вернуть форматированную понятную для данного принтера строку 
         /// </summary>
-        /// <param name="driver">Драйвер принтера</param>
         /// <param name="tape">Обрабатываемая лента</param>
         /// <returns>Сформированная для отправки принтеру строка</returns>
         public override string Process(ITape tape)
@@ -352,7 +351,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// </summary>
         /// <param name="code"></param>
         /// <param name="narrowWidth">Ширина узкого бара</param>
-        /// <param name="wideWidth">Ширина широкого бара</param>
         /// <returns></returns>
         private int CalcEan13BarCodeWidth(string code, int narrowWidth)
         {

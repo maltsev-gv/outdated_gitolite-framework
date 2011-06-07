@@ -19,7 +19,6 @@ namespace Resto.Framework.Common
 
             /// <summary>
             /// This logon type is intended for high performance servers to authenticate plaintext passwords.
-
             /// The LogonUser function does not cache credentials for this logon type.
             /// </summary>
             Logon32LogonNetwork = 3,
