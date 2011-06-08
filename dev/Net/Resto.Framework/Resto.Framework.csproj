@@ -172,6 +172,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\SmartCardFmwk\GemCard.dll</HintPath>
     </Reference>
+    <Reference Include="Ionic.Zip.Reduced, Version=1.9.1.5, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ThirdParty\Net\DotNetZip\Ionic.Zip.Reduced.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
@@ -384,7 +388,6 @@
     <Compile Include="Src\Common\Log\ILogFactory.cs" />
     <Compile Include="Src\Common\Log\LogFactoryInternal.cs" />
     <Compile Include="Src\Common\Log\LogWrapper.cs" />
-    <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\Common\NamedValue.cs" />
     <Compile Include="Src\Common\NativeMethods.cs" />
@@ -925,6 +928,7 @@
     <Compile Include="Src\Common\ArrayExtensions.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
+    <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
     <Compile Include="Src\Common\LazyObject.cs" />
