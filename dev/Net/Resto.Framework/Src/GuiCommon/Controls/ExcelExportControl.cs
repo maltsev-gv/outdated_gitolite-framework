@@ -415,10 +415,11 @@ namespace Resto.Framework.UI.Common
 
         private static string GetAdditionalFileName(int num)
         {
-            string mainFileName = Path.GetFileNameWithoutExtension(GetExportFileName());
-            string ext = Path.GetExtension(GetExportFileName());
-            string path = Path.GetDirectoryName(GetExportFileName());
-            return ExcelHelper.ExcelInstalled() ? Path.GetTempFileName() : string.Format("{0}\\{1} ({2}){3}", path, mainFileName, num, ext);
+            string pathToFile = GetExportFileName();
+            string mainFileName = Path.GetFileNameWithoutExtension(pathToFile);
+            string ext = Path.GetExtension(pathToFile);
+            string path = Path.GetDirectoryName(pathToFile);
+            return ExcelHelper.ExcelInstalled() ? Path.GetTempFileName() : Path.Combine(path, string.Format("{0}({1}){2}", mainFileName, num, ext));
         }
 
         private IList GetVisibleData(GridView view)
