@@ -284,10 +284,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ExportParams exportParams)
         {
             exportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
-            if (((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel) &&
-                (!ExcelHelper.ExcelInstalled()))
+            if (!ExcelHelper.ExcelInstalled())
             {
-                OpenXlsFilesWithoutExcel(files);
+                if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
+                {
+                    OpenXlsFilesWithoutExcel(files);
+                }
                 return;
             }
 

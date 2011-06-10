@@ -347,9 +347,11 @@ namespace Resto.Framework.UI.Common
 
             // берем последний файл для добавления
             List<string> addViewFiles = new List<string> {exportedFiles[exportedFiles.Count - 1]};
+            int i = 0;
             foreach (GridView addView in additionalViews)
             {
-                string addViewFilePath = Path.GetTempFileName();
+                string addViewFilePath = GetAdditionalFileName(++i);
+
                 exportedFiles = ExcelExportHelper.ExportToExcel(
                     addView,
                     GetVisibleData(addView),
@@ -364,6 +366,11 @@ namespace Resto.Framework.UI.Common
                 addViewFiles.AddRange(exportedFiles);
             }
 
+            if(!ExcelHelper.ExcelInstalled())
+            {
+                ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(addViewFiles);
+                return;
+            }
             CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
             ExcelHelper hlp = new ExcelHelper(false);
@@ -404,6 +411,14 @@ namespace Resto.Framework.UI.Common
                 hlp.Dispose();
                 Thread.CurrentThread.CurrentCulture = oldCulture;
             }
+        }
+
+        private static string GetAdditionalFileName(int num)
+        {
+            string mainFileName = Path.GetFileNameWithoutExtension(GetExportFileName());
+            string ext = Path.GetExtension(GetExportFileName());
+            string path = Path.GetDirectoryName(GetExportFileName());
+            return ExcelHelper.ExcelInstalled() ? Path.GetTempFileName() : string.Format("{0}\\{1} ({2}){3}", path, mainFileName, num, ext);
         }
 
         private IList GetVisibleData(GridView view)

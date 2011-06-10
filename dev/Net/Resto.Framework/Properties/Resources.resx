@@ -323,7 +323,7 @@
     <value>Закрыть все, кроме текущей</value>
   </data>
   <data name="ExcelFilesPostprocessorFailedOpenFile" xml:space="preserve">
-    <value>Не удалось открыть файл:</value>
+    <value>Не удалось открыть файл(ы):</value>
   </data>
   <data name="HelpHelperClassMustBeInitialize" xml:space="preserve">
     <value>Класс должен быть проинициализирован вызовом метода Initialize().</value>
