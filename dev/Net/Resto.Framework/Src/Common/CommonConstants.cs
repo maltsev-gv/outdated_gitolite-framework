@@ -60,6 +60,11 @@ namespace Resto.Framework.Common
         public const int MaxRealGuestCount = 1000;
 
         /// <summary>
+        /// Количество гостей по умолчанию для нового заказа.
+        /// </summary>
+        public const int DefaultGuestsCount = 1;
+
+        /// <summary>
         /// Промежуток времени, по прохождении которого приготовленное блюдо становится "умирающим".
         /// Используется в плагине штрихкодов.
         /// </summary>
