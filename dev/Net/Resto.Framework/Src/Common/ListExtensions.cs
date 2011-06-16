@@ -7,7 +7,7 @@ namespace Resto.Framework.Common
     /// <summary>
     /// Класс-расширитель для <see cref="IList{T}"/> и <see cref="List{T}"/>.
     /// </summary>
-    public static class ListExtentions
+    public static class ListExtensions
     {
         public static bool CheckIndex<TSource>([NotNull]this IList<TSource> source, int index)
         {
@@ -26,7 +26,7 @@ namespace Resto.Framework.Common
         {
             if (index < 0 || index >= source.Count)
                 throw new ArgumentOutOfRangeException("index");
-            for (int i = index; i >=0; i--)
+            for (int i = index; i >= 0; i--)
                 yield return source[i];
         }
 
@@ -64,6 +64,39 @@ namespace Resto.Framework.Common
             where T : class
         {
             list.Sort(new StringPropertyComparer<T>(propertySelector));
+        }
+
+        public static void RemoveAll<T>(this IList<T> list, IList<T> itemsToRemove)
+        {
+            foreach (var item in itemsToRemove)
+                list.Remove(item);
+        }
+
+        public static void RemoveAll<T>(this IList<T> list, Func<T, bool> filter)
+        {
+            var index1 = 0;
+
+            while (index1 < list.Count && !filter(list[index1]))
+                ++index1;
+
+            if (index1 >= list.Count)
+                return;
+
+            var index2 = index1 + 1;
+
+            while (index2 < list.Count)
+            {
+                while (index2 < list.Count && filter(list[index2]))
+                    ++index2;
+
+                if (index2 < list.Count)
+                    list[index1++] = list[index2++];
+            }
+
+            //Инвариант: index2 = list.Count
+
+            while (--index2 >= index1)
+                list.RemoveAt(index2);
         }
     }
 }

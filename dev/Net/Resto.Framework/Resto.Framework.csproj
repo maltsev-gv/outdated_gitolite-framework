@@ -380,7 +380,7 @@
     <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
     <Compile Include="Src\Common\IXmlStored.cs" />
-    <Compile Include="Src\Common\ListExtentions.cs" />
+    <Compile Include="Src\Common\ListExtensions.cs" />
     <Compile Include="Src\Common\Log\ILogFactory.cs" />
     <Compile Include="Src\Common\Log\LogFactoryInternal.cs" />
     <Compile Include="Src\Common\Log\LogWrapper.cs" />
