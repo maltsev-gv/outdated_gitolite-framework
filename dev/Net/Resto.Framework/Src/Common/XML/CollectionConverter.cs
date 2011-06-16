@@ -43,7 +43,12 @@ namespace Resto.Framework.Xml
 
         private static Type GetElementType(Type collectionType)
         {
-            Type[] args = collectionType.GetGenericArguments();
+            Type genericType = collectionType;
+            while (!genericType.IsGenericType && genericType.BaseType != null)
+            {
+                genericType = genericType.BaseType;
+            }
+            Type[] args = genericType.GetGenericArguments();
             if (args.Length == 0) throw new ArgumentException("Collection type is not generic");
             return args[0];
         }
