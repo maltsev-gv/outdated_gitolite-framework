@@ -12,11 +12,6 @@ namespace Resto.Framework.Xml
 
         public abstract PersistedEntity GetPersistedEntity(Guid id, Type type);
 
-        public T TryGetPersistedEntity<T>(Guid id) where T : PersistedEntity
-        {
-            return id != Guid.Empty ? (T)GetPersistedEntity(id, typeof(T)) : null;
-        }
-
         public abstract void OnDeserialized(PersistedEntity entity);
 
         public virtual bool ContainsChildEntity(Guid entityId)
