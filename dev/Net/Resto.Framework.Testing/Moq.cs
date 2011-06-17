@@ -44,6 +44,16 @@ namespace Resto.Framework.Testing
             return Mock.Get(obj).ExpectSet(func);
         }
 
+        public static void MoqVerifyAll<T>(this T obj) where T : class
+        {
+            Mock.Get(obj).VerifyAll();
+        }
+
+        public static void MoqVerify<T>(this T obj) where T : class
+        {
+            Mock.Get(obj).Verify();
+        }
+
         public static IExpect InOrder(this IExpect expect, CallOrder order, params int[] placesInOrder)
         {
             return new OrderedExpect(expect, order, placesInOrder);
