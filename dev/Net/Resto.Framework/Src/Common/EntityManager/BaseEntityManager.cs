@@ -12,10 +12,6 @@ namespace Resto.Framework.Data
     public interface IBaseEntityManager
     {
         /// <summary>
-        /// Путь до файла, где хранится кэш Persisted entities
-        /// </summary>
-        string CacheFilePath { get; }
-        /// <summary>
         /// Текущая версия PE
         /// </summary>
         int EntitiesUpdateRevision { get; }
@@ -142,11 +138,6 @@ namespace Resto.Framework.Data
         #endregion Data Members
 
         #region Properties
-
-        public virtual string CacheFilePath
-        {
-            get { return String.Empty; }
-        }
 
         #endregion Properties
 

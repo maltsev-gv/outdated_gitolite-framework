@@ -84,7 +84,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <remarks>
         /// Если базовая строка короче требуемой длины, то слева добавляются символы. Если базовая строка длиннее,
-        /// то берется подстрока необходимой длинны справа.
+        /// то берется подстрока необходимой длины справа.
         /// </remarks>
         /// <param name="str">Базовая строка.</param>
         /// <param name="length">Желаемая длинна строки.</param>
@@ -95,7 +95,7 @@ namespace Resto.Framework.Common
             return str.Length < length ? str.PadLeft(length, symbol) : str.Substring(str.Length - length, length);
         }
 
-        public static string TrimSafe(this string str)
+        public static string TrimSafe([CanBeNull] this string str)
         {
             return str == null ? null : str.Trim();
         }
