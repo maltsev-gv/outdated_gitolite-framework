@@ -1,4 +1,6 @@
-﻿namespace Resto.Framework.Common.CardProcessor
+﻿using JetBrains.Annotations;
+
+namespace Resto.Framework.Common.CardProcessor
 {
     public interface ICardInfo
     {
@@ -6,6 +8,7 @@
         /// Возвращает тип карты.
         /// Один и тот же экземпляр всегда должен возвращать одно и то же значение
         /// </summary>
+        [NotNull]
         string GetCardType();
     }
 }

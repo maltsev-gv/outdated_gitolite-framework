@@ -895,6 +895,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\Barcodes\ArbitraryBarcode.cs" />
+    <Compile Include="Src\Common\Barcodes\IBarcode.cs" />
     <Compile Include="Src\Common\CardProcessor\MaskMatcher.cs" />
     <Compile Include="Src\Common\CommandLineParameters.cs" />
     <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs">

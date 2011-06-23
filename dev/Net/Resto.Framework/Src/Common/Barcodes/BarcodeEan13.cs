@@ -6,9 +6,9 @@ using System.Linq;
 namespace Resto.Framework.Common.Barcodes
 {
     /// <summary>
-    /// Линейный штрихкод EAN13
+    /// Линейный штрихкод EAN13.
     /// </summary>
-    public sealed class BarcodeEan13 : IEquatable<BarcodeEan13>
+    public sealed class BarcodeEan13 : IBarcode, IEquatable<BarcodeEan13>
     {
         #region Fields
         private const string InternalBarcodePrefix = "2";
@@ -36,7 +36,7 @@ namespace Resto.Framework.Common.Barcodes
                 throw new ArgumentNullException("barcodeString");
             if (!IsValid(barcodeString))
                 throw new ArgumentOutOfRangeException("barcodeString", barcodeString, "Invalid barcode string");
-            
+
             this.barcodeString = barcodeString;
         }
 
@@ -95,8 +95,8 @@ namespace Resto.Framework.Common.Barcodes
             get
             {
                 if (!IsInternal)
-                    throw new InvalidOperationException(); 
-                
+                    throw new InvalidOperationException();
+
                 return uint.Parse(barcodeString.Substring(2, 10));
             }
         }
@@ -132,8 +132,8 @@ namespace Resto.Framework.Common.Barcodes
             get
             {
                 if (!IsInternal)
-                    throw new InvalidOperationException(); 
-                
+                    throw new InvalidOperationException();
+
                 return decimal.Parse(barcodeString.Substring(7, 5)) / 1000m;
             }
         }
