@@ -15,9 +15,14 @@ namespace Resto.Framework.Xml
     {
         #region Nested types
 
-        public class StringWriterWithEncoding : StringWriter
+        public sealed class StringWriterWithEncoding : StringWriter
         {
             private readonly Encoding encoding;
+
+            public StringWriterWithEncoding(Encoding encoding)
+            {
+                this.encoding = encoding;
+            }
 
             public StringWriterWithEncoding(StringBuilder builder, Encoding encoding)
                 : base(builder)
