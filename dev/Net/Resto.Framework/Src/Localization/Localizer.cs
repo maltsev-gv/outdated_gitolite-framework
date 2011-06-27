@@ -23,7 +23,7 @@ namespace Resto.Framework.Localization
         #region Static Fields
 
         // Нужно будет за-null-ить после фикса фронтовых тестов.
-        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", LocalizerSettings.LocaleVariantEmpty);
+        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", LocalizerSettings.LocaleVariantEmpty, "ru-RU");
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.

@@ -71,6 +71,55 @@ namespace Resto.Framework.Localization
             return resFileName;
         }
 
+        [NotNull]
+        private static string GetResxFileNameNetStyle([NotNull] string fileName, [NotNull] string cultureName)
+        {
+            Contract.Requires(!String.IsNullOrEmpty(fileName));
+            Contract.Requires(!String.IsNullOrEmpty(cultureName));
+            Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
+
+            string extension = Path.GetExtension(fileName);
+            if (extension == null || !extension.Equals(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
+            {
+                throw new ArgumentException(
+                    String.Format(
+                        "{0} supports only files with {1} extension, but file with extension \"{2}\" was passed instead.",
+                        typeof(ResourceLoader).FullName,
+                        resourceFileExtension,
+                        extension),
+                    "fileName");
+            }
+
+            string localizedFileName = string.Format("{0}.{1}{2}", Path.GetFileNameWithoutExtension(fileName), cultureName, resourceFileExtension);
+
+            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), Path.Combine(resourceFolder, localizedFileName));
+        }
+
+        [NotNull]
+        private static string GetResxFileNameNetStyle([NotNull] string fileName, [NotNull] string cultureName, [NotNull] string localeVariant)
+        {
+            Contract.Requires(!String.IsNullOrEmpty(fileName));
+            Contract.Requires(!String.IsNullOrEmpty(cultureName));
+            Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
+
+            string extension = Path.GetExtension(fileName);
+            if (extension == null || !extension.Equals(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
+            {
+                throw new ArgumentException(
+                    String.Format(
+                        "{0} supports only files with {1} extension, but file with extension \"{2}\" was passed instead.",
+                        typeof(ResourceLoader).FullName,
+                        resourceFileExtension,
+                        extension),
+                    "fileName");
+            }
+
+            string localizedFileName = string.Format("{0}.x-{1}-{2}{3}", Path.GetFileNameWithoutExtension(fileName),
+                                                     cultureName, localeVariant, resourceFileExtension);
+
+            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), Path.Combine(resourceFolder, localizedFileName));
+        }
+
         private static void LoadResourcesFromFile(string filePath, ResourceManager resourceManager,
             Dictionary<string, string> dataStringCache)
         {
@@ -148,7 +197,7 @@ namespace Resto.Framework.Localization
             LocalizerSettings settings = Localizer.Settings;
 
             // Первый проход - пытаемся загрузить с диска файл с локализованными ресурсами
-            var filePath = GetResxFileName(fileName, settings.TwoLetterLanguage, null);
+            var filePath = GetResxFileNameNetStyle(fileName, settings.CultureName);
             if (File.Exists(filePath))
             {
                 LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
@@ -157,7 +206,7 @@ namespace Resto.Framework.Localization
             // Второй проход - пытаемся загрузить с диска файл с отраслевыми уточнениями
             if (settings.LocaleVariant != LocalizerSettings.LocaleVariantEmpty)
             {
-                filePath = GetResxFileName(fileName, settings.TwoLetterLanguage, settings.LocaleVariant);
+                filePath = GetResxFileNameNetStyle(fileName, settings.CultureName, settings.LocaleVariant);
                 if (File.Exists(filePath))
                 {
                     LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
