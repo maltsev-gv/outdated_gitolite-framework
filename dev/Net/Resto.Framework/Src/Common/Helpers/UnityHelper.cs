@@ -15,24 +15,24 @@ namespace Resto.Framework.Common
 
         public static IUnityContainer GetFactoryContainer()
         {
+            if (factoryContainer != null)
+                return factoryContainer;
             lock (SyncRoot)
             {
                 if (factoryContainer == null)
                 {
                     var section = GetUnityConfigurationSection();
                     if (section == null)
-                    {
                         throw new InvalidOperationException("No unity section defined");
-                    }
 
                     var factoryContainerSection = section.Containers["factoryContainer"];
                     if (factoryContainerSection == null)
-                    {
                         throw new InvalidOperationException("factoryContainer not configured");
-                    }
 
-                    factoryContainer = new UnityContainer();
-                    factoryContainerSection.Configure(factoryContainer);
+                    var newFactoryContainer = new UnityContainer();
+                    factoryContainerSection.Configure(newFactoryContainer);
+
+                    factoryContainer = newFactoryContainer;
                 }
                 return factoryContainer;
             }
@@ -41,24 +41,25 @@ namespace Resto.Framework.Common
         private static IUnityContainer defaultContainer;
         public static IUnityContainer GetDefaultContainer()
         {
+            if (defaultContainer != null)
+                return defaultContainer;
+
             lock (SyncRoot)
             {
                 if (defaultContainer == null)
                 {
                     var section = GetUnityConfigurationSection();
                     if (section == null)
-                    {
                         throw new InvalidOperationException("No unity section defined");
-                    }
 
                     var defaultContainerSection = section.Containers["defaultContainer"];
                     if (defaultContainerSection == null)
-                    {
                         throw new InvalidOperationException("defaultContainer not configured");
-                    }
 
-                    defaultContainer = new UnityContainer();
-                    defaultContainerSection.Configure(defaultContainer);
+                    var newDefaultContainer = new UnityContainer();
+                    defaultContainerSection.Configure(newDefaultContainer);
+
+                    defaultContainer = newDefaultContainer;
                 }
             }
             return defaultContainer;
@@ -77,9 +78,7 @@ namespace Resto.Framework.Common
             if (!string.IsNullOrEmpty(configurationFilePath))
             {
                 if (!File.Exists(configurationFilePath))
-                {
                     throw new FileNotFoundException("Configuration file not found", configurationFilePath);
-                }
 
                 var configurationFileMap = new ExeConfigurationFileMap { ExeConfigFilename = configurationFilePath };
                 Configuration conf = ConfigurationManager.OpenMappedExeConfiguration(configurationFileMap, ConfigurationUserLevel.None);
