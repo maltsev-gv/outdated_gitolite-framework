@@ -586,6 +586,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
             Application.ThreadException += unhandledExceptionHandler;
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException, true);
 
+            Thread.CurrentThread.CurrentUICulture =
+                Thread.CurrentThread.CurrentCulture = ExcelHelper.CurrentCulture;
+
             try
             {
                 WindowsFormsSynchronizationContext.AutoInstall = false;

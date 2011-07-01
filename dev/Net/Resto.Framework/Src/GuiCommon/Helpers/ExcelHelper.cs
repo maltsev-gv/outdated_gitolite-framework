@@ -22,6 +22,23 @@ namespace Resto.Framework.UI.Common
         private const int SHEET_NAME_LENGTH = 28;
         public const int MAX_XLS_COLUMNS_COUNT = 256;
 
+        public ExcelHelper()
+        {
+        }
+
+        public ExcelHelper(bool connectToExistingObject)
+            : base(connectToExistingObject)
+        {
+        }
+
+        /// <summary>
+        /// Культура для потока.
+        /// </summary>
+        public static CultureInfo CurrentCulture
+        {
+            get; set; 
+        }
+
         /// <summary>
         /// Инсталлирован ли Excel?
         /// </summary>
@@ -44,15 +61,6 @@ namespace Resto.Framework.UI.Common
 
         // явное обозначение формата файла (XLS), актуально дя Office 2007
         private const int xlWorkbookNormal = -4143;
-
-        public ExcelHelper()
-        {
-        }
-
-        public ExcelHelper(bool connectToExistingObject)
-            : base(connectToExistingObject)
-        {
-        }
 
         private const string EXCEL_PROGID = "Excel.Application";
 
