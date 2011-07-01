@@ -503,6 +503,12 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\IValidator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\LongTaskDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\LongTaskDialog.Designer.cs">
+      <DependentUpon>LongTaskDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ByteArrayToBase64Converter.cs" />
     <Compile Include="Src\GuiCommon\Controls\PropertyGrid\ChildObjectConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoDataGridView.cs">
@@ -766,6 +772,14 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.en-US.resx">
       <DependentUpon>ExcelExportControl.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.resx">
+      <DependentUpon>LongTaskDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.en-US.resx">
+      <DependentUpon>LongTaskDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.resx">
