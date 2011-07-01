@@ -119,17 +119,22 @@
   </resheader>
   <data name="buttonCancel.Text" xml:space="preserve">
     <value>Cancel</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="buttonNext.Text" xml:space="preserve">
     <value>Next &gt;</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="buttonBack.Text" xml:space="preserve">
     <value>&lt; Back</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="lbPageDescription.Text" xml:space="preserve">
     <value>Select the network name of the computer, which is connected to the additional device from the list.  If you do not know the network name of the computer, contact your system administrator.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="lbPageCaption.Text" xml:space="preserve">
     <value>Computer selection</value>
+    <comment>auto-generated</comment>
   </data>
 </root>

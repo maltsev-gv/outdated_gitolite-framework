@@ -119,206 +119,274 @@
   </resheader>
   <data name="DefaultConfirmationDialogCaption" xml:space="preserve">
     <value>Confirmation</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="ErrorMessageCaption" xml:space="preserve">
     <value>Error</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Add" xml:space="preserve">
     <value>Add...</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Copy</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Cut" xml:space="preserve">
     <value>Consignment invoice: {0} ({1}/{2}), date: {3}, path: {4}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Delete...</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit...</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Field not found: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="DayForm1" xml:space="preserve">
     <value>Undefined type: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="DayForm2" xml:space="preserve">
     <value>Cannot set value for: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="DayForm3" xml:space="preserve">
     <value>days</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="HelpHelperShowPopupRestaurantSettings" xml:space="preserve">
     <value>Cannot set value for the type: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="RestoGridEmpty" xml:space="preserve">
     <value>List is empty</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Apply</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="Refresh" xml:space="preserve">
     <value>Update</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="GuiUtilWarningMessageCaption" xml:space="preserve">
     <value>Warning</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="GuiUtilInfoMessageCaption" xml:space="preserve">
     <value>Message</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="GuiUtilContinueWithUnsavedDataMessage" xml:space="preserve">
     <value>Unsaved changes will be lost. Continue?</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="GuiUtilSaveDataQuestionMessage" xml:space="preserve">
     <value>Save changes?</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="ExcelExportControlMaxColumnErrorMessage" xml:space="preserve">
     <value>Cannot export. Columns number exceeds the maximum allowed value - 256.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="ExcelExportControlDefaultExportErrorMessage" xml:space="preserve">
     <value>Cannot export. Columns number exceeds the maximum allowed value - 256.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CloseAction" xml:space="preserve">
     <value>Close</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="SelectAllAction" xml:space="preserve">
     <value>Select all</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="ClearAllAction" xml:space="preserve">
     <value>Clear all</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="All" xml:space="preserve">
     <value>All</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="HelpFileNameIsNull" xml:space="preserve">
     <value>{0} cannot be null.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="WizardControlLastNextText" xml:space="preserve">
     <value>Complete</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="WizardControlNextText" xml:space="preserve">
     <value>Next &gt;</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperInvalidFileFormatAttributeNotFound" xml:space="preserve">
     <value>Invalid file format: attribute '{0}' is not found.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperInvalidFileFormatCanNotInterpretValue" xml:space="preserve">
     <value>Invalid file format: Cannot interpret value '{0}'.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperInvalidFileFormat" xml:space="preserve">
     <value>Invalid file format.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperUnknownContainerVersion" xml:space="preserve">
     <value>Undefined container version '{0}'</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperUnsupportedAttributeValue" xml:space="preserve">
     <value>Unsupported value '{0}' for attribute '{1}'</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperDataSectionNotFound" xml:space="preserve">
     <value>Cannot find data section</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperInvalidXMLFormat" xml:space="preserve">
     <value>Invalid XML format:{0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="CryptoContainerHelperFileProcessingError" xml:space="preserve">
     <value>Error processing file: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="DbiEnvironmentBDELibraryNotFoundTryReinstallApplication" xml:space="preserve">
     <value>Cannot find BDE library. Try to reinstall the application.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="DbiEnvironmentParadoxDriverInitializationError" xml:space="preserve">
     <value>Paradox driver initialization error.{0}There may be other applications running that require this driver (e.g. UCS StoreHouse, ImportRK).{0}Close those applications and try again.{0}{0}Error code:</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="MsHtmlHelperPageSetup" xml:space="preserve">
     <value>Page parameters</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="MsHtmlHelperBook" xml:space="preserve">
     <value>Portrait</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="MsHtmlHelperBook1" xml:space="preserve">
     <value>P&amp;ortrait</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="MsHtmlHelperLandscape" xml:space="preserve">
     <value>Landscape</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="MsHtmlHelperLandscape1" xml:space="preserve">
     <value>Lan&amp;dscape</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="OlapHelperYes" xml:space="preserve">
     <value>Yes</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="OlapHelperNo" xml:space="preserve">
     <value>No</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="PCSCSmartCardReaderDeviceError" xml:space="preserve">
     <value>Device error. {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="XmlHelperImpossibleSaveFile" xml:space="preserve">
     <value>Cannot save file {0}:{1}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="XmlValidatorFileIsNotFound" xml:space="preserve">
     <value>File '{0}' is not found</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="XmlValidatorImpossibleDownloadXMLDocument" xml:space="preserve">
     <value>Cannot load XML document: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="SubscribedControlWrapAddControlMustBeInheritedFrom" xml:space="preserve">
     <value>Controls to be added must be inherited from BaseEdit, BaseCheckedListBoxControl from DevExpress.XtraEditors, or implement IChangeable interface from Resto.Framework.UI.Common.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="RestoDoubleListName" xml:space="preserve">
     <value>Name</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="FieldChooserDefault" xml:space="preserve">
     <value>Default</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="FieldChooserOptimalWidth" xml:space="preserve">
     <value>Optimal width</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="FieldChooserRename" xml:space="preserve">
     <value>Rename...</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="FieldChooserEnterNewColumnName" xml:space="preserve">
     <value>Enter new column name:</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="RestoGridClipboardDataCellFormerError" xml:space="preserve">
     <value>There are no common rule to implement this operation. Use BeforeCuttingObject event. Error: {0}</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="RestoGridViewDragColumnTitlesToGroupData" xml:space="preserve">
     <value>Drag the column titles, according to which the data should be classified here</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="RepositoryItemRestoTextEditInputError" xml:space="preserve">
     <value>Input error</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="RepositoryItemRestoTextEditEnteredIncorrectData" xml:space="preserve">
     <value>Invalid data input</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="BaseTabManagerNoRightsToViewInformation" xml:space="preserve">
     <value>You have no privileges to view this informaton.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="BaseTabManagerCloseAll" xml:space="preserve">
     <value>Close all</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="BaseTabManagerCloseAllExceptCurrent" xml:space="preserve">
     <value>Close all, except the current</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="ExcelFilesPostprocessorFailedOpenFile" xml:space="preserve">
     <value>Не удалось открыть файл(ы):</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="HelpHelperClassMustBeInitialize" xml:space="preserve">
     <value>Class must be initialized by Initialize() method call.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="OfficeHelperNoAnyApplicationAssociatedWithThatFileType" xml:space="preserve">
     <value>There might be no applications installed, that is associated with this file type.</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="OfficeHelperOpenFolderWithSavedFile" xml:space="preserve">
     <value>Open folder the file was saved to?</value>
+    <comment>auto-generated</comment>
   </data>
   <data name="OfficeHelperInformation" xml:space="preserve">
     <value>Information</value>
+    <comment>auto-generated</comment>
   </data>
 </root>
