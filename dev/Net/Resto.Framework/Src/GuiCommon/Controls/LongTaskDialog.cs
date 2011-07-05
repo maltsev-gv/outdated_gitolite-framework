@@ -113,8 +113,11 @@ namespace Resto.Framework.UI.Common
 
         private void OnDoWork(object sender, DoWorkEventArgs e)
         {
-            Thread.CurrentThread.CurrentUICulture = CurrentCulture;
-            Thread.CurrentThread.CurrentCulture = CurrentCulture;
+            if (CurrentCulture != null)
+            {
+                Thread.CurrentThread.CurrentUICulture = CurrentCulture;
+                Thread.CurrentThread.CurrentCulture = CurrentCulture;
+            }
 
             var handler = DoWork;
             if (handler != null)
