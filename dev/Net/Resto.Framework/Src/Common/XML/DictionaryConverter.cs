@@ -32,7 +32,7 @@ namespace Resto.Framework.Xml
             }
             if (!genericType.IsGenericType)
             {
-                throw new ArgumentException("Dictionary must be generic");    
+                throw new ArgumentException("Dictionary must be generic");
             }
 
             Type[] args = genericType.GetGenericArguments();
@@ -55,13 +55,10 @@ namespace Resto.Framework.Xml
 
         public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
-            IDictionary dict = (IDictionary)value;
-            IDictionaryEnumerator en = dict.GetEnumerator();
-
-            while (en.MoveNext())
+            foreach (DictionaryEntry item in (IDictionary)value)
             {
-                XMLConverter.WriteObjectElement(KEY_TAG, keysType, en.Key, writer, false, context);
-                XMLConverter.WriteObjectElement(VAL_TAG, valuesType, en.Value, writer, false, context);
+                XMLConverter.WriteObjectElement(KEY_TAG, keysType, item.Key, writer, false, context);
+                XMLConverter.WriteObjectElement(VAL_TAG, valuesType, item.Value, writer, false, context);
             }
         }
 
@@ -136,14 +133,12 @@ namespace Resto.Framework.Xml
             }
             StringBuilder builder = new StringBuilder();
 
-            IDictionaryEnumerator en = dict.GetEnumerator();
-
-            while (en.MoveNext())
+            foreach (DictionaryEntry item in dict)
             {
                 if (builder.Length > 0) builder.Append("; ");
-                builder.Append(XMLConverter.ObjectToString(en.Key, depth - 1));
+                builder.Append(XMLConverter.ObjectToString(item.Key, depth - 1));
                 builder.Append("=");
-                builder.Append(XMLConverter.ObjectToString(en.Value, depth - 1));
+                builder.Append(XMLConverter.ObjectToString(item.Value, depth - 1));
             }
 
             return "{" + builder + "}";

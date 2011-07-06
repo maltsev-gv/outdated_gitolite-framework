@@ -37,7 +37,7 @@ namespace Resto.Framework.Xml
             ConstructorInfo cons = collectionType.GetConstructor(new Type[0]);
             if (cons == null) throw new ArgumentException();
 
-            methodAdd = collectionType.GetMethod("Add", new [] { elementType });
+            methodAdd = collectionType.GetMethod("Add", new[] { elementType });
             if (methodAdd == null) throw new ArgumentException();
         }
 
@@ -78,12 +78,8 @@ namespace Resto.Framework.Xml
 
         public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
-            ICollection coll = (ICollection)value;
-            IEnumerator en = coll.GetEnumerator();
-
-            while (en.MoveNext())
+            foreach (var item in (ICollection)value)
             {
-                object item = en.Current;
                 XMLConverter.WriteObjectElement(itemTag, elementType, item, writer, isByValueList, context);
             }
         }
@@ -91,7 +87,7 @@ namespace Resto.Framework.Xml
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             object value = Activator.CreateInstance(collectionType, true);
-           
+
             IList list = value as IList;
             ICollection coll = list == null ? (ICollection)value : null;
 
@@ -116,11 +112,11 @@ namespace Resto.Framework.Xml
                             // если есть возможность - используем для добавления метод IList.Add, он быстрее, чем вызов через Reflection
                             if (list != null)
                             {
-                                list.Add(item);    
+                                list.Add(item);
                             }
                             else
                             {
-                                methodAdd.Invoke(coll, new [] {item});
+                                methodAdd.Invoke(coll, new[] { item });
                             }
                         }
                         break;
@@ -135,7 +131,7 @@ namespace Resto.Framework.Xml
 
         public string ObjectToString(object value, int depth)
         {
-            ICollection coll = (ICollection) value;
+            ICollection coll = (ICollection)value;
 
             if (depth == 0)
             {
@@ -143,11 +139,8 @@ namespace Resto.Framework.Xml
             }
             StringBuilder builder = new StringBuilder();
 
-            IEnumerator en = coll.GetEnumerator();
-
-            while (en.MoveNext())
+            foreach (var item in coll)
             {
-                object item = en.Current;
                 if (builder.Length > 0) builder.Append(", ");
                 builder.Append(XMLConverter.ObjectToString(item, depth - 1));
             }
