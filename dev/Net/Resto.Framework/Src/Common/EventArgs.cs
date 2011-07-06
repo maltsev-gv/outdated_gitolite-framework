@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace Resto.Framework.Common
 {
+    [DebuggerStepThrough]
     public class ErrorEventArgs<TValue> : EventArgs
     {
         public ErrorEventArgs(TValue value, bool result)
@@ -15,6 +17,7 @@ namespace Resto.Framework.Common
     }
 
     [Serializable]
+    [DebuggerStepThrough]
     public class EventArgs<TValue> : EventArgs
     {
         public EventArgs(TValue value)
@@ -25,6 +28,7 @@ namespace Resto.Framework.Common
         public TValue Value { get; private set; }
     }
 
+    [DebuggerStepThrough]
     public class EventArgsWithResult<TValue, TResult> : EventArgs
     {
         public EventArgsWithResult(TValue value)
@@ -36,6 +40,7 @@ namespace Resto.Framework.Common
         public TResult Result { get; set; }
     }
 
+    [DebuggerStepThrough]
     public class EventArgs<TSender, TValue> : EventArgs<TValue>
     {
         public EventArgs(TSender sender, TValue value)
@@ -47,6 +52,7 @@ namespace Resto.Framework.Common
         public TSender Sender { get; private set; }
     }
 
+    [DebuggerStepThrough]
     public class EmptyEventArgs<TSender> : EventArgs<TSender, object>
     {
         public EmptyEventArgs(TSender sender)
@@ -55,6 +61,7 @@ namespace Resto.Framework.Common
         }
     }
 
+    [DebuggerStepThrough]
     public class PropertyChangedEventArgs<T> : EventArgs<T>
     {
         public T OldValue { get; private set; }
@@ -63,8 +70,5 @@ namespace Resto.Framework.Common
         {
             OldValue = oldValue;
         }
-
-
-
     }
 }
