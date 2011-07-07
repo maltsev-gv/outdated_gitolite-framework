@@ -264,6 +264,7 @@ namespace System.Collections.Generic
         }
     }
 
+    [Obsolete("Use List.AsReadOnly() instead")]
     public class FixedList<T> : IList<T>, IList
     {
         private static readonly IList EMPTY_LIST = new List<object>();
