@@ -36,7 +36,7 @@ namespace Resto.Framework.Common
         {
             using (var zipFile = new ZipFile(zipFileName))
             {
-                zipFile.AddFile(sourceFile);
+                zipFile.AddFile(sourceFile, Path.DirectorySeparatorChar.ToString());
                 zipFile.Save();
             }
         }
@@ -50,7 +50,7 @@ namespace Resto.Framework.Common
         {
             using (var zipFile = new ZipFile())
             {
-                zipFile.AddFile(sourceFile);
+                zipFile.AddFile(sourceFile, Path.DirectorySeparatorChar.ToString());
 
                 var memoryStream = new MemoryStream();
                 zipFile.Save(memoryStream);
