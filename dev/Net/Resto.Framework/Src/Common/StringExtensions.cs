@@ -9,6 +9,8 @@ namespace Resto.Framework.Common
 {
     public static class StringExtensions
     {
+        public const string NewLineString = @"\n";
+
         public static bool IsNullOrEmpty(this string str)
         {
             return string.IsNullOrEmpty(str);
@@ -163,6 +165,11 @@ namespace Resto.Framework.Common
             return str == null
                        ? -1
                        : str.Length;
+        }
+
+        public static string FormatNewLine(this string str)
+        {
+            return string.IsNullOrEmpty(str) ? str : str.Replace(NewLineString, Environment.NewLine);
         }
     }
 }
