@@ -88,16 +88,19 @@ namespace Resto.Framework.UI.Common
                     _selectedData.AddRange(value.Cast<object>().Where(item => item != null));
 
 					if(!needUpdateMenuItems)
-						Menu.Items.OfType<ToolStripMenuItem>().Run(menuItem =>
-						                                          	{
-						                                          		if (_selectedData.Contains(menuItem.Tag))
-						                                          			menuItem.Checked = true;
-						                                          		else
-						                                          			menuItem.Checked = false;
-						                                          	}
-																);
+						using (Menu.WithoutLayout())
+						{
+							Menu.Items.OfType<ToolStripMenuItem>().Run(menuItem =>
+							                                           	{
+							                                           		if (_selectedData.Contains(menuItem.Tag))
+							                                           			menuItem.Checked = true;
+							                                           		else
+							                                           			menuItem.Checked = false;
+							                                           	}
+								);
+						}
 
-                    if (OnSelectionChanged != null)
+                	if (OnSelectionChanged != null)
                     {
                         OnSelectionChanged();
                     }
