@@ -32,7 +32,7 @@ namespace Resto.Framework.Testing.Aspects
             public abstract IReturnsResult MoqExpect(MockFactory mockery);
         }
 
-        public class ExpectGetContext<TObject, TProperty> : ExpectContext where TObject : class
+        protected sealed class ExpectGetContext<TObject, TProperty> : ExpectContext where TObject : class
         {
             private readonly Func<TObject> obj;
             private readonly Expression<Func<TObject, TProperty>> func;
