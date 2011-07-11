@@ -54,8 +54,8 @@ namespace Resto.Framework.UI.Common
             Button.ShowToolTips = true;
 
             Menu.Closed += Menu_Closed;
-            Menu.Opened += Menu_Opened;
-            Menu.Closing += Menu_Closing;
+			Menu.Closing += Menu_Closing;
+			Menu.Opened += Menu_Opened;
         }
 
         void chooseAllMenuItem_Click(object sender, EventArgs e)
@@ -86,7 +86,17 @@ namespace Resto.Framework.UI.Common
                 if (value != null)
                 {
                     _selectedData.AddRange(value.Cast<object>().Where(item => item != null));
-                    FillList();
+
+					if(!needUpdateMenuItems)
+						Menu.Items.OfType<ToolStripMenuItem>().Run(menuItem =>
+						                                          	{
+						                                          		if (_selectedData.Contains(menuItem.Tag))
+						                                          			menuItem.Checked = true;
+						                                          		else
+						                                          			menuItem.Checked = false;
+						                                          	}
+																);
+
                     if (OnSelectionChanged != null)
                     {
                         OnSelectionChanged();
@@ -95,6 +105,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+    	private bool needUpdateMenuItems;
         [DefaultValue(null)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IList Data
@@ -106,7 +117,11 @@ namespace Resto.Framework.UI.Common
                 if (value != null)
                 {
                     _data.AddRange(value.Cast<object>());
-                    FillList();
+
+					if (Menu.Visible)
+						FillList();
+					else
+						needUpdateMenuItems = true;
                 }
             }
         }
@@ -120,8 +135,8 @@ namespace Resto.Framework.UI.Common
             get { return _buttonCaptionHandler; }
             set
             {
+            	UpdateCaption();
                 _buttonCaptionHandler = value;
-                FillList();
             }
         }
 
@@ -135,7 +150,8 @@ namespace Resto.Framework.UI.Common
             set
             {
                 _listCaptionHandler = value;
-                FillList();
+				if(!needUpdateMenuItems)
+	                FillList();
             }
         }
 
@@ -173,11 +189,10 @@ namespace Resto.Framework.UI.Common
 
         private void chooseNoneMenuItem_Click(object sender, EventArgs e)
         {
-            foreach (var item in Menu.Items.OfType<ToolStripMenuItem>().Where(item => _data.Contains(item.Tag) && _selectedData.Contains(item.Tag)))
-            {
-                _selectedData.Remove(item.Tag);
-                item.Checked = false;
-            }
+			_selectedData.Clear();
+
+			Menu.Items.OfType<ToolStripMenuItem>().Where(menuItem => _data.Contains(menuItem.Tag)).Run(menuItem => menuItem.Checked = false);
+
             if (OnSelectionChanged != null)
             {
                 OnSelectionChanged();
@@ -198,9 +213,7 @@ namespace Resto.Framework.UI.Common
         {
             UpdateCaption();
             if (Changed != null)
-            {
                 Changed(this, new EventArgs());
-            }
         }
 
         private void UpdateCaption()
@@ -252,25 +265,33 @@ namespace Resto.Framework.UI.Common
         private void FillList()
         {
             using (this.WithoutLayout())
-            using (Menu.WithoutLayout())
+			using(Menu.WithoutLayout())
             {
-                Menu.Items.Clear();
+            	Menu.Items.OfType<ToolStripMenuItem>().Do(menuItem => menuItem.Click -= item_Click);
+				Menu.Items.Clear();
+
                 Menu.Items.Add(chooseAllMenuItem);
                 Menu.Items.Add(chooseNoneMenuItem);
                 Menu.Items.Add(new ToolStripSeparator());
 
-                var menuItems = _data
-                          .Select(dataItem => new ToolStripMenuItem(_listCaptionHandler(dataItem))
-                                                  {
-                                                      Tag = dataItem,
-                                                      Checked = _selectedData.Contains(dataItem)
-                                                  })
-                          .Do(menuItem => menuItem.Click += item_Click)
-                          .ToArray();
-                Menu.Items.AddRange(menuItems);
+            	var menuItems = _data
+            		.Select(dataItem => new ToolStripMenuItem(_listCaptionHandler(dataItem))
+            		                    	{
+            		                    		Tag = dataItem,
+            		                    		Checked = false
+                                            })
+                          .Do(menuItem => menuItem.Click += item_Click).ToArray();
 
+				// Проставляем Checked = true для выделенных. Не делаем это выше потому, что так быстрее.);)))
+				_selectedData.Run(selectedItem =>
+            		menuItems.OfType<ToolStripMenuItem>().Where(menuItem => menuItem.Tag == selectedItem).Run(
+            			item => item.Checked = true));
+
+				Menu.Items.AddRange(menuItems);
                 Menu.Items.Add(new ToolStripSeparator());
                 Menu.Items.Add(closeMenuItem);
+
+            	needUpdateMenuItems = false;
             }
         }
 
@@ -281,18 +302,13 @@ namespace Resto.Framework.UI.Common
                 return;
 
             if (item.Checked)
-            {
                 _selectedData.Remove(item.Tag);
-            }
             else
-            {
                 _selectedData.Add(item.Tag);
-            }
             item.Checked = !item.Checked;
-            if (OnSelectionChanged != null)
-            {
+
+			if (OnSelectionChanged != null)
                 OnSelectionChanged();
-            }
         }
 
         private void SelectAll()
@@ -300,11 +316,12 @@ namespace Resto.Framework.UI.Common
             using (this.WithoutLayout())
             using (Menu.WithoutLayout())
             {
-                foreach (var item in Menu.Items.OfType<ToolStripMenuItem>().Where(item => _data.Contains(item.Tag) && !_selectedData.Contains(item.Tag)))
-                {
-                    _selectedData.Add(item.Tag);
-                    item.Checked = true;
-                }
+				_selectedData.Clear();
+				_selectedData.AddRange(_data);
+
+				if(!needUpdateMenuItems)
+					Menu.Items.OfType<ToolStripMenuItem>().Where(menuItem => _data.Contains(menuItem.Tag)).Run(menuItem => menuItem.Checked = true);
+
             }
 
             if (OnSelectionChanged != null)
@@ -327,6 +344,9 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
+				if (needUpdateMenuItems)
+					FillList();
+
                 Menu.Show(this, 0, Height + 1);
             }
         }
