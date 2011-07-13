@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
@@ -97,6 +98,20 @@ namespace Resto.Framework.Common
 
             while (--index2 >= index1)
                 list.RemoveAt(index2);
+        }
+
+        /// <summary>
+        /// Альтернативная реализация специально для BindingList-а, чтобы формировались правильные event-ы модификации
+        /// </summary>
+        public static void RemoveAll<T>(this BindingList<T> list, Func<T, bool> filter)
+        {
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if (filter(list[i]))
+                {
+                    list.RemoveAt(i);
+                }
+            }
         }
     }
 }
