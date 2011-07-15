@@ -116,7 +116,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                 if (groupName.IsNullOrEmpty() || view == null)
                     return null;
 
-                return (INotifyCollectionChanged)view.SourceCollection;
+                return view.SourceCollection as INotifyCollectionChanged;
             }
             #endregion
         }
