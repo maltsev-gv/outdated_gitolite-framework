@@ -337,4 +337,7 @@
   <data name="OfficeHelperInformation" xml:space="preserve">
     <value>Информация</value>
   </data>
+  <data name="ExcelExportControlNoDataForExport" xml:space="preserve">
+    <value>Нет данных для экспорта</value>
+  </data>
 </root>

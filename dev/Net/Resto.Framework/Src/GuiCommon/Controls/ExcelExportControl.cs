@@ -319,7 +319,7 @@ namespace Resto.Framework.UI.Common
             }
             List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
             // .. вызываем механизм экпорта для гридов
-            bool showExcel = additionalViews.Count > 0 ? false : showProgressForm;
+            bool showExcel = !(additionalViews.Count > 0) && showProgressForm;
             ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
                 ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
 
@@ -336,11 +336,15 @@ namespace Resto.Framework.UI.Common
                 AdditionalProcessors
                 );
 
-            if (exportedFiles == null)
-                return; // нет информации о сгенерированых файлах - выходим без добавления
-
-            if (exportedFiles.Count == 0)
-                return; // нет информации о сгенерированых файлах - выходим без добавления
+            // нет информации о сгенерированых файлах - выходим без добавления
+            if ((exportedFiles == null) || (exportedFiles.Count == 0))
+            {
+                if (showExcel)
+                {
+                    GuiUtil.ShowErrorMessage(this, Resources.ExcelExportControlNoDataForExport);
+                }
+                return;                 
+            }
 
             if (additionalViews.Count == 0)
                 return; // нет дополнительных гридов - выходим
