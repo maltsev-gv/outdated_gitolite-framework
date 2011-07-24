@@ -22,8 +22,8 @@ public class HardwareIdHelper
     private static final List<String> MAC_ADDRESSES = Lists.newArrayList();
 
     static {
-        //Нельзя гарантировать, что LOG4J будет доступен, т.к. этот класс используется в LicenseGenerator
-        //и может запускаться без лишних зависимостей
+        //РќРµР»СЊР·СЏ РіР°СЂР°РЅС‚РёСЂРѕРІР°С‚СЊ, С‡С‚Рѕ LOG4J Р±СѓРґРµС‚ РґРѕСЃС‚СѓРїРµРЅ, С‚.Рє. СЌС‚РѕС‚ РєР»Р°СЃСЃ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РІ LicenseGenerator
+        //Рё РјРѕР¶РµС‚ Р·Р°РїСѓСЃРєР°С‚СЊСЃСЏ Р±РµР· Р»РёС€РЅРёС… Р·Р°РІРёСЃРёРјРѕСЃС‚РµР№
 
         Logger logger;
         try {
@@ -72,7 +72,7 @@ public class HardwareIdHelper
 
     public static List<String> getAvailableMacAddresses()
     {
-        //Определяем MAC адреса только один раз
+        //РћРїСЂРµРґРµР»СЏРµРј MAC Р°РґСЂРµСЃР° С‚РѕР»СЊРєРѕ РѕРґРёРЅ СЂР°Р·
         synchronized (MAC_ADDRESSES) {
             if (!MAC_ADDRESSES.isEmpty()) {
                 return MAC_ADDRESSES;
@@ -84,20 +84,20 @@ public class HardwareIdHelper
 
                     log("Acquiring address for '%s'", networkInterface.getDisplayName());
 
-                // Сетевой интерфейс не должен быть локальной петлей
+                // РЎРµС‚РµРІРѕР№ РёРЅС‚РµСЂС„РµР№СЃ РЅРµ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р»РѕРєР°Р»СЊРЅРѕР№ РїРµС‚Р»РµР№
                 if (networkInterface.isLoopback()){
                     log("Is loopback. Skipped.");
                     continue;
                 }
 
-                // .. не должен быть виртуальным
+                // .. РЅРµ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІРёСЂС‚СѓР°Р»СЊРЅС‹Рј
                 if (networkInterface.isVirtual()) {
                     log("Is virtual. Skipped.");
                     continue;
                 }
 
-                // .. должен содержать как минимум 1 адрес формата IPv4 (таким образом отсекаются скрытые
-                // служебные интерфейсы для IPv6)
+                // .. РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РєР°Рє РјРёРЅРёРјСѓРј 1 Р°РґСЂРµСЃ С„РѕСЂРјР°С‚Р° IPv4 (С‚Р°РєРёРј РѕР±СЂР°Р·РѕРј РѕС‚СЃРµРєР°СЋС‚СЃСЏ СЃРєСЂС‹С‚С‹Рµ
+                // СЃР»СѓР¶РµР±РЅС‹Рµ РёРЅС‚РµСЂС„РµР№СЃС‹ РґР»СЏ IPv6)
                 if (!hasAtLeastOneIPv4Address(networkInterface)) {
                     log("No IPv4 addresses found. Skipped.");
                     continue;

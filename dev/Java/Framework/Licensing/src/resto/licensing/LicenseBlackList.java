@@ -30,15 +30,15 @@ import java.util.Collection;
 import java.util.HashSet;
 
 /**
- * Черный список лицензий (отозванные лицензии).
+ * Р§РµСЂРЅС‹Р№ СЃРїРёСЃРѕРє Р»РёС†РµРЅР·РёР№ (РѕС‚РѕР·РІР°РЅРЅС‹Рµ Р»РёС†РµРЅР·РёРё).
  */
 public class LicenseBlackList
 {
-    /** Список ключей лицензий. */
+    /** РЎРїРёСЃРѕРє РєР»СЋС‡РµР№ Р»РёС†РµРЅР·РёР№. */
     private Collection<String> canceledLicenseKeys = new HashSet<String>();
-    /** Подпись для защиты списка лицензий от модификации. */
+    /** РџРѕРґРїРёСЃСЊ РґР»СЏ Р·Р°С‰РёС‚С‹ СЃРїРёСЃРєР° Р»РёС†РµРЅР·РёР№ РѕС‚ РјРѕРґРёС„РёРєР°С†РёРё. */
     private String signature;
-    /** Версия, для контроля подписи, привязаной к версии. */
+    /** Р’РµСЂСЃРёСЏ, РґР»СЏ РєРѕРЅС‚СЂРѕР»СЏ РїРѕРґРїРёСЃРё, РїСЂРёРІСЏР·Р°РЅРѕР№ Рє РІРµСЂСЃРёРё. */
     private String version = "";
 
     private static final String DIGEST_ALGORITHM = "SHA";
@@ -116,7 +116,7 @@ public class LicenseBlackList
         final String command = args[0];
         if (COMMAND_SIGN.equalsIgnoreCase(command)
                 || COMMAND_SIGNATURE.equalsIgnoreCase(command)) {
-            // подписываем чёрный список в spring-config-е
+            // РїРѕРґРїРёСЃС‹РІР°РµРј С‡С‘СЂРЅС‹Р№ СЃРїРёСЃРѕРє РІ spring-config-Рµ
             Preconditions.checkArgument(args.length == 3, "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)");
             final File xmlFile = new File(args[1]);
             final String version = args[2];
