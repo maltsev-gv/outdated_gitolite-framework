@@ -130,7 +130,7 @@ namespace Resto.Framework.UI.Common
         {
             Contract.Requires(gridView != null);
 
-            return GetRow<T>(gridView, gridView.FocusedRowHandle);
+            return (T)gridView.GetFocusedRow();
         }
 
         /// <summary>
