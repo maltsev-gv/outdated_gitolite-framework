@@ -37,6 +37,13 @@ namespace Resto.Framework.Data
             set { entity = value; }
         }
 
+        /// <summary>
+        /// Сущность физически удалена на сервере.
+        /// </summary>
+        /// <remarks>
+        /// Не путать с логическим удалением, когда свойство <see cref="Deleted"/> обёртки равно <c>false</c>,
+        /// но свойство <see cref="PersistedEntity.Deleted"/> сущности равно <c>true</c>.
+        /// </remarks>
         public bool Deleted
         {
             get { return deleted; }

@@ -480,7 +480,6 @@ namespace Resto.Framework.Data
                 return false;
             }
 
-
             // помещать события об изменении объектов будем в список - добавление в него быстрей, чем в коллекцию
             List<KeyValuePair<PersistedEntity, EntityEventType>> entityEvents;
 
