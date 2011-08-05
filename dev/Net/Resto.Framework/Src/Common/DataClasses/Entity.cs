@@ -63,7 +63,7 @@ namespace Resto.Framework.Data
     {
         public static readonly EqualityComparer<T> Default = new EntityEqualityComparerPrivate();
 
-        private class EntityEqualityComparerPrivate : EqualityComparer<T>
+        private sealed class EntityEqualityComparerPrivate : EqualityComparer<T>
         {
             public override bool Equals(T x, T y)
             {

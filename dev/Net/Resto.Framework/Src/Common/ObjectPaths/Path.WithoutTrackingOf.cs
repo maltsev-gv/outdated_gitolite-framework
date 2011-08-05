@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Disposables;
+using System.Reactive.Disposables;
 using System.Windows;
 using Resto.Framework.Common.ObjectPaths;
 

@@ -90,7 +90,7 @@ namespace Resto.Framework.UI.Common
 					if(!needUpdateMenuItems)
 						using (Menu.WithoutLayout())
 						{
-							Menu.Items.OfType<ToolStripMenuItem>().Run(menuItem =>
+                            Menu.Items.OfType<ToolStripMenuItem>().ForEach(menuItem =>
 							                                           	{
 							                                           		if (_selectedData.Contains(menuItem.Tag))
 							                                           			menuItem.Checked = true;
@@ -194,7 +194,7 @@ namespace Resto.Framework.UI.Common
         {
 			_selectedData.Clear();
 
-			Menu.Items.OfType<ToolStripMenuItem>().Where(menuItem => _data.Contains(menuItem.Tag)).Run(menuItem => menuItem.Checked = false);
+            Menu.Items.OfType<ToolStripMenuItem>().Where(menuItem => _data.Contains(menuItem.Tag)).ForEach(menuItem => menuItem.Checked = false);
 
             if (OnSelectionChanged != null)
             {
@@ -286,8 +286,8 @@ namespace Resto.Framework.UI.Common
                           .Do(menuItem => menuItem.Click += item_Click).ToArray();
 
 				// Проставляем Checked = true для выделенных. Не делаем это выше потому, что так быстрее.);)))
-				_selectedData.Run(selectedItem =>
-            		menuItems.OfType<ToolStripMenuItem>().Where(menuItem => menuItem.Tag == selectedItem).Run(
+                _selectedData.ForEach(selectedItem =>
+                    menuItems.OfType<ToolStripMenuItem>().Where(menuItem => menuItem.Tag == selectedItem).ForEach(
             			item => item.Checked = true));
 
 				Menu.Items.AddRange(menuItems);
@@ -323,7 +323,7 @@ namespace Resto.Framework.UI.Common
 				_selectedData.AddRange(_data);
 
 				if(!needUpdateMenuItems)
-					Menu.Items.OfType<ToolStripMenuItem>().Where(menuItem => _data.Contains(menuItem.Tag)).Run(menuItem => menuItem.Checked = true);
+                    Menu.Items.OfType<ToolStripMenuItem>().Where(menuItem => _data.Contains(menuItem.Tag)).ForEach(menuItem => menuItem.Checked = true);
 
             }
 

@@ -348,7 +348,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             const int count = 1000000;
             var list = new List<TestData>(count);
-            Enumerable.Range(0, count).Run(i => list.Add(new TestData { Bool = Rand.GetRandomBool() }));
+            Enumerable.Range(0, count).ForEach(i => list.Add(new TestData { Bool = Rand.GetRandomBool() }));
 
             var sw = Stopwatch.StartNew();
             list.BinaryOrderBy(i => i.Bool).ToList();
@@ -363,7 +363,7 @@ namespace Resto.UnitTests.Framework.Common
         public void BinaryOrderBy([Random(0, 100, 5)] int testDataLength)
         {
             var list = new List<TestData>(testDataLength);
-            Enumerable.Range(0, testDataLength).Run(i => list.Add(new TestData { Bool = Rand.GetRandomBool() }));
+            Enumerable.Range(0, testDataLength).ForEach(i => list.Add(new TestData { Bool = Rand.GetRandomBool() }));
 
             CheckBinaryOrderBy(list, data => data.Bool);
         }

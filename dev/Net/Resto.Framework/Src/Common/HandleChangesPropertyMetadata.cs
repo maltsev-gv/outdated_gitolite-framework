@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Disposables;
 using System.Linq;
+using System.Reactive;
+using System.Reactive.Disposables;
+using System.Reactive.Linq;
 using System.Windows;
 using System.Windows.Data;
 
@@ -83,7 +85,7 @@ namespace Resto.Framework.Common
         {
         }
 
-        public static IObservable<IEvent<DpChangedEventArgs>> Observe(DependencyProperty dp, Type type)
+        public static IObservable<EventPattern<DpChangedEventArgs>> Observe(DependencyProperty dp, Type type)
         {
             EventHandlerSet ehs;
             if (!AllPropertiesHandlers.TryGetValue(dp, out ehs))
@@ -113,10 +115,10 @@ namespace Resto.Framework.Common
                 handlersCache = new Cache<Type, Data>(HandlersCacheEvaluator);
             }
 
-            public IObservable<IEvent<DpChangedEventArgs>> Observe(Type type)
+            public IObservable<EventPattern<DpChangedEventArgs>> Observe(Type type)
             {
-                return Observable.CreateWithDisposable<IEvent<DpChangedEventArgs>>(
-                    observer => Subscribe(type, (o, e) => observer.OnNext(Event.Create(o, new DpChangedEventArgs(e)))));
+                return Observable.Create<EventPattern<DpChangedEventArgs>>(
+                    observer => Subscribe(type, (o, e) => observer.OnNext(new EventPattern<DpChangedEventArgs>(o, new DpChangedEventArgs(e)))));
             }
 
             public IDisposable Subscribe(Type type, DependencyPropertyChangedEventHandler handler)
@@ -152,7 +154,7 @@ namespace Resto.Framework.Common
                 }
             }
 
-            private class Data
+            private sealed class Data
             {
                 public readonly Data[] TypeHierarchy;
                 public readonly LinkedList<DependencyPropertyChangedEventHandler> TypeHandlers = new LinkedList<DependencyPropertyChangedEventHandler>();

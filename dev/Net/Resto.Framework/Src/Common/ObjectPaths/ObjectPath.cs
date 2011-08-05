@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Specialized;
 using System.Linq;
+using System.Reactive.Linq;
 using System.Windows;
 using JetBrains.Annotations;
 
@@ -129,7 +130,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 throw new ArgumentOutOfRangeException("trackingObject", trackingObject, "tracking object must be dependencyObject");
 
             return
-                Observable.FromEvent<PathDataChangedHandler, EventArgs<DependencyObject>>(
+                Observable.FromEventPattern<PathDataChangedHandler, EventArgs<DependencyObject>>(
                     handler => (sender, obj) => handler(sender, new EventArgs<DependencyObject>(obj)),
                     handler => { path.StartTrackingChanges(depObj); path.PathDataChanged += handler; },
                     handler => { path.StopTrackingChanges(depObj); path.PathDataChanged -= handler; })

@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Disposables;
-using System.Linq;
+using System.Reactive.Disposables;
+using System.Reactive.Linq;
+using System.Reactive.Subjects;
 using System.Runtime.Serialization;
 using JetBrains.Annotations;
 using log4net;
@@ -40,7 +41,7 @@ namespace Resto.Framework.Common
         
         public static IObservable<TSource> CatchToLog<TSource>(this IObservable<TSource> source, ILog log, string message)
         {
-            return Observable.CreateWithDisposable<TSource>(observer => source.Subscribe(
+            return Observable.Create<TSource>(observer => source.Subscribe(
                     x =>
                     {
                         try

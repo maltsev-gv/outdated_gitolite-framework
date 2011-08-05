@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Linq;
+using System.Reactive.Linq;
 using System.Windows;
 using JetBrains.Annotations;
 
@@ -20,7 +20,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
             this.path = path;
 
-            pathObservable = Observable.FromEvent<PathDataChangedHandler, EventArgs<DependencyObject>>(
+            pathObservable = Observable.FromEventPattern<PathDataChangedHandler, EventArgs<DependencyObject>>(
                     handler => (sender, obj) => handler(sender, new EventArgs<DependencyObject>(obj)),
                     handler => { path.PathDataChanged += handler; },
                     handler => { path.PathDataChanged -= handler; })

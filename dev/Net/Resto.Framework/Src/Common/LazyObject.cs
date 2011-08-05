@@ -27,7 +27,7 @@ namespace Resto.Framework.Common
         {
             lock (Refs.SyncRoot)
             {
-                Refs.Select(wr => wr.Target).OfType<LazyObject>().Run(t => t.Reset());
+                Refs.Select(wr => wr.Target).OfType<LazyObject>().ForEach(t => t.Reset());
             }
         }
     }

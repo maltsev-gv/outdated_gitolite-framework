@@ -27,7 +27,7 @@ namespace Resto.UnitTests.Framework
                 .Select(_ => Rand.GetRandomInt32(0, sourceCollection.Count))
                 .Distinct();
 
-            indexesToRemove.Run(i => sourceCollection[i].ToDelete = true);
+            indexesToRemove.ForEach(i => sourceCollection[i].ToDelete = true);
 
             var expectedAfterRemove = sourceCollection.Where(i => !i.ToDelete).ToList();
 
@@ -74,7 +74,7 @@ namespace Resto.UnitTests.Framework
                                                   .ToList();
 
             int countToRemove = Rand.GetRandomInt32(1, 4);
-            actual.Take(countToRemove).Run(i => i.ToDelete = true);
+            actual.Take(countToRemove).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
 
@@ -91,7 +91,7 @@ namespace Resto.UnitTests.Framework
                                                   .ToList();
 
             int countToRemove = Rand.GetRandomInt32(1, 4);
-            actual.TakeLast(countToRemove).Run(i => i.ToDelete = true);
+            actual.TakeLast(countToRemove).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
 
@@ -106,8 +106,8 @@ namespace Resto.UnitTests.Framework
             IList<ListElement> actual = Enumerable.Range(0, Rand.GetRandomInt32(6, 12))
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
-            
-            actual.Skip(actual.Count / 2).Take(3).Run(i => i.ToDelete = true);
+
+            actual.Skip(actual.Count / 2).Take(3).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
 
@@ -123,11 +123,11 @@ namespace Resto.UnitTests.Framework
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
 
-            actual.Skip(actual.Count / 2).Take(3).Run(i => i.ToDelete = true);
+            actual.Skip(actual.Count / 2).Take(3).ForEach(i => i.ToDelete = true);
 
             int removeFromBeginCount = Rand.GetRandomInt32(1, actual.Count / 2 - 1);
-            
-            actual.Take(removeFromBeginCount).Run(i => i.ToDelete = true);
+
+            actual.Take(removeFromBeginCount).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
 
@@ -142,12 +142,12 @@ namespace Resto.UnitTests.Framework
             IList<ListElement> actual = Enumerable.Range(0, Rand.GetRandomInt32(10, 20))
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
-            
-            actual.Skip(actual.Count / 2).Take(3).Run(i => i.ToDelete = true);
+
+            actual.Skip(actual.Count / 2).Take(3).ForEach(i => i.ToDelete = true);
 
             var removeFromEndCount = Rand.GetRandomInt32(1, 3);
 
-            actual.TakeLast(removeFromEndCount).Run(i => i.ToDelete = true);
+            actual.TakeLast(removeFromEndCount).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
 
@@ -166,10 +166,10 @@ namespace Resto.UnitTests.Framework
             var removeFromBeginCount = Rand.GetRandomInt32(1, 4);
             var removeFromEndCount = Rand.GetRandomInt32(1, 4);
             var removeFromCenterCount = Rand.GetRandomInt32(1, 4);
-            
-            actual.Take(removeFromBeginCount).Run(i => i.ToDelete = true);
-            actual.Skip(actual.Count / 2 - 1).Take(removeFromCenterCount).Run(i => i.ToDelete = true);
-            actual.TakeLast(removeFromEndCount).Run(i => i.ToDelete = true);
+
+            actual.Take(removeFromBeginCount).ForEach(i => i.ToDelete = true);
+            actual.Skip(actual.Count / 2 - 1).Take(removeFromCenterCount).ForEach(i => i.ToDelete = true);
+            actual.TakeLast(removeFromEndCount).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
 

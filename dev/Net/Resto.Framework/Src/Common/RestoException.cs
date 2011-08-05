@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using System.Runtime.Serialization;
 
 namespace Resto.Framework.Common
@@ -162,7 +163,7 @@ namespace Resto.Framework.Common
     public static class ExceptionHelper
     {
         /// <summary>
-        /// Получить исключение типа <T> из обычного исключения путем приведения или извлечения из InnerException. 
+        /// Получить исключение типа <typeparamref name="T"/> из обычного исключения путем приведения или извлечения из InnerException. 
         /// Может быть полезно для извлечения исключений из различных заверток, вроде TargetInvocationException. 
         /// </summary>
         /// <param name="ex">Корневое исключение</param>
@@ -179,6 +180,19 @@ namespace Resto.Framework.Common
                 return (T)ex;
             }
             return GetException<T>(ex.InnerException);
+        }
+
+        private static readonly MethodInfo prepForRemoting =
+            typeof(Exception).GetMethod("PrepForRemoting", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        public static Exception PrepareForRethrow(this Exception exception)
+        {
+            if (exception == null)
+            {
+                throw new ArgumentNullException("exception");
+            }
+            prepForRemoting.Invoke(exception, new object[0]);
+            return exception;
         }
     }
 }

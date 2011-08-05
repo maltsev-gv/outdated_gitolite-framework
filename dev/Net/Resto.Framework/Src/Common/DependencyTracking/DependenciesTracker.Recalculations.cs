@@ -65,14 +65,14 @@ namespace Resto.Framework.Common.DependencyTracking
             Debug.Assert(dependencyObject != null);
             Debug.Assert(path != null);
 
-            GetEvaluatorsFor(dependencyObject, path).Run(evaluator => evaluator(dependencyObject));
+            GetEvaluatorsFor(dependencyObject, path).ForEach(evaluator => evaluator(dependencyObject));
         }
 
         private void RecalculateDependentPropertiesValues([NotNull] T dependencyObject)
         {
             Debug.Assert(dependencyObject != null);
 
-            GetEvaluatorsFor(dependencyObject).Run(evaluator => evaluator(dependencyObject));
+            GetEvaluatorsFor(dependencyObject).ForEach(evaluator => evaluator(dependencyObject));
         }
 
         private static void FillCache([NotNull] ICollection<Action<T>> evaluators, [NotNull] InheritanceTree.TypeNode node,
@@ -95,7 +95,7 @@ namespace Resto.Framework.Common.DependencyTracking
             if (props.Count == 0)
                 return;
 
-            var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).MemoizeAll();
+            var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).Memoize();
 
             foreach (var dependentProperty in propsToProcess)
             {

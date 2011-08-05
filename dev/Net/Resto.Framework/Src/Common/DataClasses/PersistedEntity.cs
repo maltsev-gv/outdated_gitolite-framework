@@ -7,8 +7,8 @@ namespace Resto.Framework.Data
     {
         private bool deleted;
 
-        private DateTime created = DateTime.Now;
-        private DateTime modified = DateTime.Now;
+        private DateTime created;
+        private DateTime modified;
 
         private long localId = -1;
 
@@ -34,11 +34,17 @@ namespace Resto.Framework.Data
 
         public PersistedEntity()
         {
+            var now = DateTime.Now;
+            created = now;
+            modified = now;
         }
 
         public PersistedEntity(Guid id)
             : base(id)
         {
+            var now = DateTime.Now;
+            created = now;
+            modified = now;
         }
 
         public override string ToString()
@@ -71,5 +77,4 @@ namespace Resto.Framework.Data
         public virtual void AfterDeserialization()
         {}
     }
-
 }

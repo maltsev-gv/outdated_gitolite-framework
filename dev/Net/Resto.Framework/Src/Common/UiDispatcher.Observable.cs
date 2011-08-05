@@ -1,18 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics.Contracts;
-using System.Linq;
-using System.Text;
+using System.Reactive.Linq;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
     public static partial class UiDispatcher
     {
-        public static IObservable<TSource> ObserveOnUiDispatcher<TSource>(this IObservable<TSource> source)
+        public static IObservable<TSource> ObserveOnUiDispatcher<TSource>([NotNull] this IObservable<TSource> source)
         {
-            Contract.Requires(source != null);
+            if (source == null)
+                throw new ArgumentNullException("source");
 
-            return Observable.CreateWithDisposable<TSource>(observer => source.Subscribe(
+            return Observable.Create<TSource>(observer => source.Subscribe(
                 x => {
                     if (CheckAccess())
                         observer.OnNext(x);

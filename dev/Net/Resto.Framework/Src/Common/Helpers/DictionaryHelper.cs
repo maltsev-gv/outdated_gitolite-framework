@@ -18,7 +18,7 @@ namespace Resto.Framework.Common
         public static void AddRange<TKey, TValue>(this Dictionary<TKey, TValue> dic,
             IEnumerable<KeyValuePair<TKey, TValue>> pairs)
         {
-            pairs.Run(pair => dic.Add(pair.Key, pair.Value));
+            pairs.ForEach(pair => dic.Add(pair.Key, pair.Value));
         }
 
         public static void Remove<TKey, TValue>(this Dictionary<TKey, TValue> dic,
@@ -39,7 +39,7 @@ namespace Resto.Framework.Common
         /// <exception cref="T:System.NotSupportedException">The <see cref="T:System.Collections.Generic.IDictionary`2"/> is read-only.</exception>
         public static void RemoveRange<TKey, TValue>([NotNull] this IDictionary<TKey, TValue> dictionary, [NotNull] IEnumerable<TKey> keys)
         {
-            keys.Run(key => dictionary.Remove(key));
+            keys.ForEach(key => dictionary.Remove(key));
         }
 
         public static TValue GetOrAdd<TKey, TValue>(this IDictionary<TKey, TValue> dict, TKey key, Func<TKey, TValue> valueFactory)
@@ -95,8 +95,5 @@ namespace Resto.Framework.Common
             }
             return merged;
         }
-
-
-
     }
 }
