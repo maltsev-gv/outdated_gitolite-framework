@@ -95,7 +95,7 @@ namespace Resto.Framework.Common.DependencyTracking
             if (props.Count == 0)
                 return;
 
-            var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).Memoize();
+            var propsToProcess = props.Intersect(node.PropsDepsMapping.DependentProperties).ToList();
 
             foreach (var dependentProperty in propsToProcess)
             {

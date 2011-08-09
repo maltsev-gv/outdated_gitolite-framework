@@ -921,6 +921,7 @@
     </Compile>
     <Compile Include="Src\Common\ArrayExtensions.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
+    <Compile Include="Src\Common\ExceptionHelper.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Helpers\ImageHelper.cs" />

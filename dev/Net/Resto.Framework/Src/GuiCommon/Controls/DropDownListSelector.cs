@@ -90,14 +90,7 @@ namespace Resto.Framework.UI.Common
 					if(!needUpdateMenuItems)
 						using (Menu.WithoutLayout())
 						{
-                            Menu.Items.OfType<ToolStripMenuItem>().ForEach(menuItem =>
-							                                           	{
-							                                           		if (_selectedData.Contains(menuItem.Tag))
-							                                           			menuItem.Checked = true;
-							                                           		else
-							                                           			menuItem.Checked = false;
-							                                           	}
-								);
+                            Menu.Items.OfType<ToolStripMenuItem>().ForEach(menuItem => menuItem.Checked = _selectedData.Contains(menuItem.Tag));
 						}
 
                 	if (OnSelectionChanged != null)
