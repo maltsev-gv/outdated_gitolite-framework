@@ -689,8 +689,13 @@ namespace Resto.Framework.Common
         {
             if (first == null) throw new ArgumentNullException("first");
             if (getKey == null) throw new ArgumentNullException("getKey");
-            
+
             return first.Distinct(new EqualityComparerByKey<T, U>(getKey));
+        }
+
+        public static IEnumerable<U> UpCast<T, U>(this IEnumerable<T> sequence) where T : U
+        {
+            return sequence.Cast<U>();
         }
 
         private class EqualityComparerByKey<T, U> : IEqualityComparer<T>
@@ -701,7 +706,7 @@ namespace Resto.Framework.Common
             public EqualityComparerByKey([NotNull] Func<T, U> getKey)
             {
                 if (getKey == null) throw new ArgumentNullException("getKey");
-                
+
                 this.getKey = getKey;
             }
 
