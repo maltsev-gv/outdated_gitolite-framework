@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using JetBrains.Annotations;
 
@@ -112,6 +113,14 @@ namespace Resto.Framework.Common
                     list.RemoveAt(i);
                 }
             }
+        }
+
+        public static ReadOnlyCollection<T> AsReadOnly<T>([NotNull] this IList<T> list)
+        {
+            if (list == null)
+                throw new ArgumentNullException("list");
+
+            return new ReadOnlyCollection<T>(list);
         }
     }
 }

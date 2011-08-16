@@ -685,12 +685,13 @@ namespace Resto.Framework.Common
             return first.Union(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
-        public static IEnumerable<T> Distinct<T, U>([NotNull] this IEnumerable<T> first, [NotNull] Func<T, U> getKey)
+        public static IEnumerable<T> Except<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
             if (first == null) throw new ArgumentNullException("first");
+            if (second == null) throw new ArgumentNullException("second");
             if (getKey == null) throw new ArgumentNullException("getKey");
 
-            return first.Distinct(new EqualityComparerByKey<T, U>(getKey));
+            return first.Except(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
         public static IEnumerable<U> UpCast<T, U>(this IEnumerable<T> sequence) where T : U
