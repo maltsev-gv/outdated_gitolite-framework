@@ -12,5 +12,7 @@ namespace Resto.Framework.Common
         void ConfigureFromAppConfig(string logFilesDirectory);
         [NotNull]
         ILog GetLogger(Type type);
+        [NotNull]
+        ILog GetLogger<T>();
     }
 }

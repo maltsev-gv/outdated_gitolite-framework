@@ -169,5 +169,11 @@ namespace Resto.Framework.Common
                 throw new RestoException("Log factory not configured. Use LogFactory.Instance.Configure() method first");
             return LogManager.GetLogger(type);
         }
+
+        [NotNull]
+        ILog ILoggingFactory.GetLogger<T>()
+        {
+            return ((ILoggingFactory)this).GetLogger(typeof(T));
+        }
     }
 }
