@@ -1,5 +1,7 @@
 using System.IO;
+using System.Text;
 using Ionic.Zip;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
@@ -65,7 +67,18 @@ namespace Resto.Framework.Common
         /// <returns>Массив байт (содержимое zip-архива)</returns>
         public static byte[] ZipDirInMem(string sourceDir)
         {
-            using (var zipFile = new ZipFile())
+            return ZipDirInMem(sourceDir, null);
+        }
+
+        /// <summary>
+        /// Запаковать папку в zip и вернуть содержимое в виде массива
+        /// </summary>
+        /// <param name="sourceDir">Папка для упаковки</param>
+        /// <param name="encoding">кодировка</param>
+        /// <returns>Массив байт (содержимое zip-архива)</returns>
+        public static byte[] ZipDirInMem(string sourceDir, [CanBeNull] Encoding encoding)
+        {
+            using (var zipFile = (encoding != null) ? new ZipFile(encoding) : new ZipFile())
             {
                 zipFile.AddDirectory(sourceDir);
 
@@ -100,6 +113,20 @@ namespace Resto.Framework.Common
         public static void ExtractZipFile(byte[] zipData, string path)
         {
             using (var zipFile = Ionic.Zip.ZipFile.Read(zipData))
+            {
+                zipFile.ExtractAll(path);
+            }
+        }
+
+        /// <summary>
+        /// Распаковать zip-архив
+        /// </summary>
+        /// <param name="zipData">данные zip-архива в виде массива</param>
+        /// <param name="path">папка для распаковки</param>
+        /// <param name="encoding">кодировка</param>
+        public static void ExtractZipFile(byte[] zipData, string path, Encoding encoding)
+        {
+            using (var zipFile = Ionic.Zip.ZipFile.Read(zipData, null, encoding))
             {
                 zipFile.ExtractAll(path);
             }
