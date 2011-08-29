@@ -10,7 +10,7 @@ namespace Resto.UnitTests.Framework.Common.Search
 {
     [TestFixture]
     [UnityFactoryMock(typeof(ILogFactory))]
-    public class SearcherNeedleTest : TestFixtureBase
+    public sealed class SearcherNeedleTest : TestFixtureBase
     {
         protected override void SetUp()
         {

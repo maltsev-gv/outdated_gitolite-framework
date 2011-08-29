@@ -15,5 +15,10 @@ namespace Resto.CashServer.Services.Data
         /// Имя гостя (владельца карты)
         /// </summary>
         string Owner { get; }
+
+        /// <summary>
+        /// Платёжный лимит гостя. Если <c>null</c>, то ограничения нет.
+        /// </summary>
+        decimal? PaymentsLimit { get; }
     }
 }

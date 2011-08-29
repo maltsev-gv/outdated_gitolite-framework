@@ -630,6 +630,7 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
+        [NotNull]
         public static IEnumerable<int> IndexesOf<T>([NotNull] this IEnumerable<T> sequence, T element)
         {
             if (sequence == null)
@@ -676,6 +677,7 @@ namespace Resto.Framework.Common
                                    });
         }
 
+        [NotNull]
         public static IEnumerable<T> Union<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
             if (first == null) throw new ArgumentNullException("first");
@@ -685,6 +687,7 @@ namespace Resto.Framework.Common
             return first.Union(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
+        [NotNull]
         public static IEnumerable<T> Except<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
             if (first == null) throw new ArgumentNullException("first");
@@ -694,12 +697,19 @@ namespace Resto.Framework.Common
             return first.Except(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
-        public static IEnumerable<U> UpCast<T, U>(this IEnumerable<T> sequence) where T : U
+        [NotNull]
+        public static IEnumerable<U> UpCast<T, U>([NotNull] this IEnumerable<T> sequence) where T : U
         {
             return sequence.Cast<U>();
         }
 
-        private class EqualityComparerByKey<T, U> : IEqualityComparer<T>
+        public static void DisposeItems<T>([NotNull] this IEnumerable<T> items)
+            where T : IDisposable
+        {
+            items.ForEach(item => item.Dispose());
+        }
+
+        private sealed class EqualityComparerByKey<T, U> : IEqualityComparer<T>
         {
             private readonly Func<T, U> getKey;
             private static readonly EqualityComparer<U> keysComparer = EqualityComparer<U>.Default;

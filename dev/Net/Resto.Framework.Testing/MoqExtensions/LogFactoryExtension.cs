@@ -1,4 +1,5 @@
 ﻿using System;
+using JetBrains.Annotations;
 using log4net;
 using log4net.Core;
 using Moq;
@@ -8,7 +9,19 @@ namespace Resto.Framework.Testing.MoqExtensions
 {
     public static class LogFactoryExtension
     {
-        public static void MoqExpectGetLogger(this ILogFactory logFactory, Type type)
+        public static void MoqExpectGetLogger([NotNull] this ILogFactory logFactory, [NotNull] Type type)
+        {
+            var logMock = CreateLogMock();
+            logFactory.MoqExpect(f => f.GetLogger(type)).Returns(logMock.Object);
+        }
+
+        public static void MoqExpectGetLogger<T>([NotNull] this ILogFactory logFactory)
+        {
+            var logMock = CreateLogMock();
+            logFactory.MoqExpect(f => f.GetLogger<T>()).Returns(logMock.Object);
+        }
+
+        private static Mock<ILog> CreateLogMock()
         {
             var logMock = new Mock<ILog>();
             logMock.Expect(l => l.Debug(It.IsAny<string>()));
@@ -18,7 +31,7 @@ namespace Resto.Framework.Testing.MoqExtensions
             logMock.Expect(l => l.ErrorFormat(It.IsAny<string>()));
             logMock.Expect(l => l.WarnFormat(It.IsAny<string>()));
             logMock.Expect(l => l.Logger.Log(It.IsAny<Type>(), It.IsAny<Level>(), It.IsAny<object>(), It.IsAny<Exception>()));
-            logFactory.MoqExpect(f => f.GetLogger(type)).Returns(logMock.Object);
+            return logMock;
         }
     }
 }
