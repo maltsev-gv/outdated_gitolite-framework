@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace Resto.Framework.Common
 {
-    public class ReferenceEqualityComparer<T> : IEqualityComparer<T>
+    public sealed class ReferenceEqualityComparer<T> : IEqualityComparer<T>
     {
         public static readonly ReferenceEqualityComparer<T> Instance = new ReferenceEqualityComparer<T>();
         
