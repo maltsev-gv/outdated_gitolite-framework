@@ -109,7 +109,7 @@ namespace Resto.Framework.Testing
             if (minValue > maxValue)
                 throw new ArgumentException("Min value cannot be greater than max value.");
 
-            return WriteLog("Random date: ", new DateTime(minValue.Ticks + GetRandomInt32(0, (int)(maxValue.Ticks - minValue.Ticks))));
+            return WriteLog("Random date: ", new DateTime(minValue.Ticks + GetRandomInt32(0, Math.Abs((int)(maxValue.Ticks - minValue.Ticks)))));
         }
 
         public static string GetRandomString(int length)
