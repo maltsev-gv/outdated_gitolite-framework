@@ -1,3 +1,15 @@
-
+#directories
 dev/Net/Resto.Framework/bin/
 dev/Net/Resto.Framework/obj/
+dev/Net/Resto.Framework.Testing/bin/
+dev/Net/Resto.Framework.Testing/obj/
+dev/Net/Resto.Framework.Testing.NUnitAddin/bin/
+dev/Net/Resto.Framework.Testing.NUnitAddin/obj/
+dev/Net/Resto.UnitTests.Framework/bin/
+dev/Net/Resto.UnitTests.Framework/obj/
+/ThirdParty/Net/NUnit/addins/
+
+dev/Java/Framework/Licensing/build/
+
+#files
+*.[Rr]e[Ss]harper
