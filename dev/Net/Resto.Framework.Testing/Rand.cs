@@ -99,6 +99,19 @@ namespace Resto.Framework.Testing
             return WriteLog("Random date: ", new DateTime(DateTime.MinValue.Ticks + GetRandomInt32(0, Math.Abs((int)maxOffset.Ticks))));
         }
 
+        public static DateTime GetRandomDateTime(DateTime minValue)
+        {
+            return GetRandomDateTime(minValue, DateTime.MaxValue);
+        }
+
+        public static DateTime GetRandomDateTime(DateTime minValue, DateTime maxValue)
+        {
+            if (minValue > maxValue)
+                throw new ArgumentException("Min value cannot be greater than max value.");
+
+            return WriteLog("Random date: ", new DateTime(minValue.Ticks + GetRandomInt32(0, (int)(maxValue.Ticks - minValue.Ticks))));
+        }
+
         public static string GetRandomString(int length)
         {
             RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
