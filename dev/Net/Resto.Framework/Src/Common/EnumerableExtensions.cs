@@ -128,6 +128,12 @@ namespace Resto.Framework.Common
             return EnumerableEx.Return(item);
         }
 
+        public static IEnumerable<TTarget> AsSequence<TSource, TTarget>(this TSource item)
+            where TSource : TTarget
+        {
+            yield return item;
+        }
+
         /// <summary>
         /// Проверяет, что последовательность <paramref name="sequence"/> содержит
         /// не менее чем <paramref name="count"/> элементов.
