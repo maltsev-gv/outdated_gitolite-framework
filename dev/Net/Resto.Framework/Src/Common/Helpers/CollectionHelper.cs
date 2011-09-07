@@ -54,9 +54,7 @@ namespace Resto.Framework.Common
         public static void Remove<T>([NotNull] this ICollection<T> list, [NotNull] IEnumerable<T> items)
         {
             foreach (T item in items)
-            {
                 list.Remove(item);
-            }
         }
 
         /// <summary>

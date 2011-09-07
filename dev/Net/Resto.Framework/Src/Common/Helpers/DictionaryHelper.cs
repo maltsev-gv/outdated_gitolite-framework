@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
 using JetBrains.Annotations;
+using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -94,6 +95,14 @@ namespace Resto.Framework.Common
                 merged[value.Key] = value.Value;
             }
             return merged;
+        }
+
+        public static IDictionary<TKey, TValue> AsReadOnly<TKey, TValue>([NotNull] this  IDictionary<TKey, TValue> dictionary)
+        {
+            if (dictionary == null)
+                throw new ArgumentNullException("dictionary");
+
+            return Algorithms.ReadOnly(dictionary);
         }
     }
 }

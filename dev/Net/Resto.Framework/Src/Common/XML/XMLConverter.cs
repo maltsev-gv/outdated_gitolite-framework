@@ -118,10 +118,6 @@ namespace Resto.Framework.Xml
 
             using (XmlWriter writer = XmlWriter.Create(w, settings))
             {
-                if (writer == null)
-                {
-                    throw new RestoException("Can not create XmlWriter for serializing object of type '" + value.GetType() + "'");
-                }
                 writer.WriteStartDocument();
                 WriteObjectElement("r", value.GetType(), value, writer, true, context);
                 writer.WriteEndDocument();
