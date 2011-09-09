@@ -946,6 +946,7 @@
     <Compile Include="Src\Common\PropertyMetadataWithFeedback.cs" />
     <Compile Include="Src\Common\Search\ISearchable{T}.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
+    <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
     <Compile Include="Src\Common\XML\ByteConverter.cs" />
     <Compile Include="Src\Common\XML\EntitiesCacheExtensions.cs" />

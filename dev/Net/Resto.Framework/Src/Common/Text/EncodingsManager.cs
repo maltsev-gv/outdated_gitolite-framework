@@ -48,6 +48,12 @@ namespace Resto.Framework.Text
                 {                  
                     resultEncoding = new ArmSCII8Encoding();
                 }
+
+                // Пробуем создать кодировку 
+                if (String.Compare(codePage, "vietnam", true) == 0)
+                {
+                    resultEncoding = new VietnamEncoding();
+                }
                     // todo добавить тут другие нестандартные кодировки 
                 //else if (String.Compare(codePage, "chinese", true) == 0)
                 //{                    
