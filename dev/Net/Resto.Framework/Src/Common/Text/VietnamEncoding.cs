@@ -283,9 +283,7 @@ namespace Resto.Framework.Text
                 }
             }
 
-            // вот тут не уверен, возможно вместо source[i] правильнее кодировать через ASCII,
-            // но на тестовой строке работало и так...
-           return (index >= 0) ? ansiChars[index] : sChar;
+            return (index >= 0) ? ansiChars[index] : ASCII.GetChars(UTF8.GetBytes(new[] { sChar }))[0];
         }
     }
 }
