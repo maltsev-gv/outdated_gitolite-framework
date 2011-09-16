@@ -5,7 +5,7 @@ namespace Resto.Framework.Common.Helpers
 {
     public static class WebServiceHelper
     {
-        private static readonly ILog Log = LogFactory.Instance.GetLogger(typeof (WebServiceHelper));
+        private static readonly ILog Log = LogManager.GetLogger(typeof (WebServiceHelper));
 
         public static TResult CallWithClient<TResult, TClient, TService>(
             Func<TClient, TResult> func, string login, string password) 
