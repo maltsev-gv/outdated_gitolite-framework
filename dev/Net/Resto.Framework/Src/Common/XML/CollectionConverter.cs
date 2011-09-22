@@ -34,11 +34,15 @@ namespace Resto.Framework.Xml
             this.isByValueList = isByValueList;
             this.allowNulls = allowNulls;
 
-            ConstructorInfo cons = collectionType.GetConstructor(new Type[0]);
-            if (cons == null) throw new ArgumentException();
+            ConstructorInfo cons = collectionType.GetConstructor(Type.EmptyTypes);
+            if (cons == null)
+                throw new ArgumentException(string.Format("Collection {0} with elements of type {1} has no default public constructor.",
+                    collectionType, elementType), "colType");
 
             methodAdd = collectionType.GetMethod("Add", new[] { elementType });
-            if (methodAdd == null) throw new ArgumentException();
+            if (methodAdd == null)
+                throw new ArgumentException(string.Format("Collection {0} with elements of type {1} has no public Add(item) method",
+                    collectionType, elementType), "colType");
         }
 
         private static Type GetElementType(Type collectionType)
