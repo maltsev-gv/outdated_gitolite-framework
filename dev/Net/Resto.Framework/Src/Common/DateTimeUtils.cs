@@ -129,5 +129,19 @@ namespace Resto.Framework.Common
                 return Resources.DayForm1;
             return Resources.DayForm2;
         }
+
+        /// <summary>
+        /// Возраст (в годах) на текущую дату
+        /// </summary>
+        /// <param name="birthday">Дата рождения</param>
+        /// <returns>Возраст</returns>
+        public static int GetAgeForNow(this DateTime birthday)
+        {
+            DateTime now = DateTime.Today;
+            int age = now.Year - birthday.Year;
+            if (birthday.AddYears(age) > now)
+                age--;
+            return age;
+        }
     }
 }
