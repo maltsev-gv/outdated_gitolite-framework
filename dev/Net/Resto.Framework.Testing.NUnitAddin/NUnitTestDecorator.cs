@@ -67,9 +67,9 @@ namespace Resto.Framework.Testing.NUnitAddin
             }
         }
 
-        protected override void RecordException(Exception exception, TestResult testResult)
+        protected override void RecordException(Exception exception, TestResult testResult, FailureSite failureSite)
         {
-            base.RecordException(exception, testResult);
+            base.RecordException(exception, testResult, failureSite);
             OnException(testResult);
         }
 
