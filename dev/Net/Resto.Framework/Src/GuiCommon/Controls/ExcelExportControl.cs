@@ -484,6 +484,8 @@ namespace Resto.Framework.UI.Common
                     }
                     
                     OfficeHelper.SetObjectVisible(excelObj, true);
+
+                    hlp.SaveChanges(excelObj, workbook, exportFilePath);
                 }
                 finally
                 {
