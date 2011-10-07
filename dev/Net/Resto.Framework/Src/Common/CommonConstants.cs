@@ -152,6 +152,8 @@ namespace Resto.Framework.Common
 
         public const int StreetNameMaxLength = 60;
 
+        public const int MaxDeliveryProblemCommentLength = 1000;
+
         #endregion
 
         #region Diagnostics
