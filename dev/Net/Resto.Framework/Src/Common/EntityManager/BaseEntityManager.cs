@@ -361,27 +361,29 @@ namespace Resto.Framework.Data
             return GetAll(true, filter);
         }
 
-        private FixedList<TEntity> GetAll<TEntity>(bool notDeleted, Func<TEntity, bool> filter) where TEntity : PersistedEntity
+        [NotNull]
+        private FixedList<TEntity> GetAll<TEntity>(bool notDeleted, [CanBeNull] Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
             accessLock.EnterReadLock();
             try
             {
                 Type entityType = typeof(TEntity);
                 Type rootType = GetRootType(entityType);
-                if (!entitiesByType.ContainsKey(rootType)) return FixedList<TEntity>.Empty();
 
-                var entitiesForSearch = (entityType == rootType)
-                                        ? entitiesByType[rootType]
-                                        : entitiesByType[rootType].Where(e => e is TEntity);
+                EntityList<PersistedEntity> matchedRootEntities;
+                if (!entitiesByType.TryGetValue(rootType, out matchedRootEntities))
+                    return FixedList<TEntity>.Empty();
 
-                var result = entitiesForSearch
-                    .Where(e => !notDeleted || !e.Deleted)
-                    .Where(e => filter == null || filter((TEntity)e))
-                    .Cast<TEntity>()
-                    .ToList();
+                var entitiesForSearch = entityType == rootType
+                                        ? matchedRootEntities.Cast<TEntity>()
+                                        : matchedRootEntities.OfType<TEntity>();
 
-                return new FixedList<TEntity>(result);
+                if (notDeleted)
+                    entitiesForSearch = entitiesForSearch.Where(entity => !entity.Deleted);
+                if (filter != null)
+                    entitiesForSearch = entitiesForSearch.Where(filter);
 
+                return new FixedList<TEntity>(entitiesForSearch.ToList());
             }
             finally
             {
