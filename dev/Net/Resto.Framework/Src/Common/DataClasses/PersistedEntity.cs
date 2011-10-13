@@ -26,6 +26,7 @@ namespace Resto.Framework.Data
             set { localId = value; }
         }
 
+        [Obsolete("Hashcodes are not intended to use between machines and app executions. Hashcodes of the same object may differ, hashcodes of different objects may equal")]
         public int? LastModifiedHash
         {
             get { return lastModifiedHash; }
@@ -75,6 +76,6 @@ namespace Resto.Framework.Data
         }
 
         public virtual void AfterDeserialization()
-        {}
+        { }
     }
 }

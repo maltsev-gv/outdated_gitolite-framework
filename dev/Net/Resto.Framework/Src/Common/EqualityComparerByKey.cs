@@ -4,26 +4,36 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
-    public sealed class EqualityComparerByKey<T, U> : IEqualityComparer<T>
+    public sealed class EqualityComparerByKey<TObject, TKey> : IEqualityComparer<TObject>
     {
-        private readonly Func<T, U> getKey;
-        private static readonly EqualityComparer<U> keysComparer = EqualityComparer<U>.Default;
+        private readonly Func<TObject, TKey> getKey;
+        private static readonly EqualityComparer<TKey> KeysComparer = EqualityComparer<TKey>.Default;
 
-        public EqualityComparerByKey([NotNull] Func<T, U> getKey)
+        public EqualityComparerByKey([NotNull] Func<TObject, TKey> getKey)
         {
-            if (getKey == null) throw new ArgumentNullException("getKey");
+            if (getKey == null)
+                throw new ArgumentNullException("getKey");
 
             this.getKey = getKey;
         }
 
-        public bool Equals(T x, T y)
+        public bool Equals(TObject x, TObject y)
         {
-            return keysComparer.Equals(getKey(x), getKey(y));
+            return KeysComparer.Equals(getKey(x), getKey(y));
         }
 
-        public int GetHashCode(T obj)
+        public int GetHashCode(TObject obj)
         {
-            return keysComparer.GetHashCode(getKey(obj));
+            return KeysComparer.GetHashCode(getKey(obj));
+        }
+    }
+
+    public static class EqualityComparerByKey
+    {
+        [NotNull]
+        public static IEqualityComparer<TObject> Create<TObject, TKey>([NotNull] Func<TObject, TKey> getKey)
+        {
+            return new EqualityComparerByKey<TObject, TKey>(getKey);
         }
     }
 }
