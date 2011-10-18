@@ -53,7 +53,6 @@ namespace Resto.Framework.Common
             using (var zipFile = new ZipFile())
             {
                 zipFile.AddFile(sourceFile, Path.DirectorySeparatorChar.ToString());
-
                 var memoryStream = new MemoryStream();
                 zipFile.Save(memoryStream);
                 return memoryStream.GetBuffer();

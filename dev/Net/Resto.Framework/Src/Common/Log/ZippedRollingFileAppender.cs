@@ -1,15 +1,17 @@
-using System;
+п»їusing System;
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using log4net.Core;
 using Resto.Framework.Common;
 
 namespace log4net.Appender
 {
     /// <summary>
-    /// Наследник RollingFileAppender - выполняет сжатие старого лог-файла 
-    /// после переключения Appender'a на новый
+    /// РќР°СЃР»РµРґРЅРёРє RollingFileAppender - РІС‹РїРѕР»РЅСЏРµС‚ СЃР¶Р°С‚РёРµ СЃС‚Р°СЂРѕРіРѕ Р»РѕРі-С„Р°Р№Р»Р° 
+    /// РїРѕСЃР»Рµ РїРµСЂРµРєР»СЋС‡РµРЅРёСЏ Appender'a РЅР° РЅРѕРІС‹Р№
     /// </summary>
     public class ZippedRollingFileAppender : RollingFileAppender
     {
@@ -31,9 +33,9 @@ namespace log4net.Appender
         }
 
         /// <summary>
-        /// Конструктор класса
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєР»Р°СЃСЃР°
         /// </summary>
-        /// <param name="autoCompress">Выполнять ли автоархивацию</param>
+        /// <param name="autoCompress">Р’С‹РїРѕР»РЅСЏС‚СЊ Р»Рё Р°РІС‚РѕР°СЂС…РёРІР°С†РёСЋ</param>
         public ZippedRollingFileAppender(bool autoCompress)
         {
             this.autoCompress = autoCompress;
@@ -42,86 +44,87 @@ namespace log4net.Appender
 
         private void Init()
         {
-            // устанавливаем параметры appender'a
-            // ..тип - по дате 
+            // СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїР°СЂР°РјРµС‚СЂС‹ appender'a
+            // ..С‚РёРї - РїРѕ РґР°С‚Рµ 
             RollingStyle = RollingMode.Date;
-            // ..формат даты, приписываемой к имени файла "yyyy.MM.dd"
+            // ..С„РѕСЂРјР°С‚ РґР°С‚С‹, РїСЂРёРїРёСЃС‹РІР°РµРјРѕР№ Рє РёРјРµРЅРё С„Р°Р№Р»Р° "yyyy.MM.dd"
             DatePattern = DateSuffixPattern;
-            // .. максимально допустимый размер после которого будет выполнено переключение
+            // .. РјР°РєСЃРёРјР°Р»СЊРЅРѕ РґРѕРїСѓСЃС‚РёРјС‹Р№ СЂР°Р·РјРµСЂ РїРѕСЃР»Рµ РєРѕС‚РѕСЂРѕРіРѕ Р±СѓРґРµС‚ РІС‹РїРѕР»РЅРµРЅРѕ РїРµСЂРµРєР»СЋС‡РµРЅРёРµ
             //MaxFileSize = MAX_LOG_SIZE;
-            // запоминаем FieldInfo private поля базового класса.
-            // Оно будет использоваться для определения факта переключения на новый лог-файл
+            // Р·Р°РїРѕРјРёРЅР°РµРј FieldInfo private РїРѕР»СЏ Р±Р°Р·РѕРІРѕРіРѕ РєР»Р°СЃСЃР°.
+            // РћРЅРѕ Р±СѓРґРµС‚ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊСЃСЏ РґР»СЏ РѕРїСЂРµРґРµР»РµРЅРёСЏ С„Р°РєС‚Р° РїРµСЂРµРєР»СЋС‡РµРЅРёСЏ РЅР° РЅРѕРІС‹Р№ Р»РѕРі-С„Р°Р№Р»
             scheduledFileFieldInfo = GetType().BaseType.GetField(
-                "m_scheduledFilename", 
+                "m_scheduledFilename",
                 BindingFlags.NonPublic | BindingFlags.Instance);
         }
 
         /// <summary>
-        /// Получить имя файла, куда будет сброшен текущий лог при выполнении условий проверки
+        /// РџРѕР»СѓС‡РёС‚СЊ РёРјСЏ С„Р°Р№Р»Р°, РєСѓРґР° Р±СѓРґРµС‚ СЃР±СЂРѕС€РµРЅ С‚РµРєСѓС‰РёР№ Р»РѕРі РїСЂРё РІС‹РїРѕР»РЅРµРЅРёРё СѓСЃР»РѕРІРёР№ РїСЂРѕРІРµСЂРєРё
         /// </summary>
         /// <returns></returns>
         private string GetScheduledName()
         {
-            return (string)scheduledFileFieldInfo.GetValue(this);   
+            return (string)scheduledFileFieldInfo.GetValue(this);
         }
 
         /// <summary>
-        /// Перекрытый метод инициализации
+        /// РџРµСЂРµРєСЂС‹С‚С‹Р№ РјРµС‚РѕРґ РёРЅРёС†РёР°Р»РёР·Р°С†РёРё
         /// </summary>
         public override void ActivateOptions()
         {
-            //вызываем базовый метод - он может выполнить переключение LOG-файла
+            //РІС‹Р·С‹РІР°РµРј Р±Р°Р·РѕРІС‹Р№ РјРµС‚РѕРґ - РѕРЅ РјРѕР¶РµС‚ РІС‹РїРѕР»РЅРёС‚СЊ РїРµСЂРµРєР»СЋС‡РµРЅРёРµ LOG-С„Р°Р№Р»Р°
             base.ActivateOptions();
-            // если автосжатие не используется - ничего не делаем
+            // РµСЃР»Рё Р°РІС‚РѕСЃР¶Р°С‚РёРµ РЅРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ - РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
             if (!autoCompress)
                 return;
 
-            // получаем все файлы из текущего каталога лога, имя которых подобно имени лога
+            // РїРѕР»СѓС‡Р°РµРј РІСЃРµ С„Р°Р№Р»С‹ РёР· С‚РµРєСѓС‰РµРіРѕ РєР°С‚Р°Р»РѕРіР° Р»РѕРіР°, РёРјСЏ РєРѕС‚РѕСЂС‹С… РїРѕРґРѕР±РЅРѕ РёРјРµРЅРё Р»РѕРіР°
             string logDir = Path.GetDirectoryName(File);
             string curFile = Path.GetFileName(File);
             string logSearchMask = Path.GetFileName(File) + ".*";
             string[] files = Directory.GetFiles(logDir, logSearchMask);
-            // проверяем каждый - не нужно ли его сжать?
+            // РїСЂРѕРІРµСЂСЏРµРј РєР°Р¶РґС‹Р№ - РЅРµ РЅСѓР¶РЅРѕ Р»Рё РµРіРѕ СЃР¶Р°С‚СЊ?
             foreach (string file in files)
             {
-                // если это текущий лог - сжимать не нужно
+                // РµСЃР»Рё СЌС‚Рѕ С‚РµРєСѓС‰РёР№ Р»РѕРі - СЃР¶РёРјР°С‚СЊ РЅРµ РЅСѓР¶РЅРѕ
                 if (String.Compare(curFile, Path.GetFileName(file), true) == 0)
                     continue;
-                // если файл уже сжат - сжимать не нужно
+                // РµСЃР»Рё С„Р°Р№Р» СѓР¶Рµ СЃР¶Р°С‚ - СЃР¶РёРјР°С‚СЊ РЅРµ РЅСѓР¶РЅРѕ
                 string ext = Path.GetExtension(file);
                 if (ext.ToUpper() == ".ZIP")
                     continue;
-                // сжимаем файл
+                // СЃР¶РёРјР°РµРј С„Р°Р№Р»
                 ZipLog(file);
             }
         }
 
         private void ZipLog(string logName)
         {
-            try
-            {
-                // архивируем файл
-                ZipHelper.ZipFile(GetZipFileName(logName), logName);
-                // удаляем файл
-                System.IO.File.Delete(logName);
-            }
-            catch
-            {
-            }            
+            Task.Factory.StartNew(
+                state =>
+                {
+                    var fileName = (string)state;
+                    // Р°СЂС…РёРІРёСЂСѓРµРј С„Р°Р№Р»
+                    ZipHelper.ZipFile(GetZipFileName(fileName), fileName);
+                    // СѓРґР°Р»СЏРµРј С„Р°Р№Р»
+                    System.IO.File.Delete(fileName);
+                },
+                logName, TaskCreationOptions.LongRunning
+            ).ContinueWith(task => { }, TaskContinuationOptions.OnlyOnFaulted);
         }
 
         /// <summary>
-        /// Перекрытый метод добавления записи в лог
+        /// РџРµСЂРµРєСЂС‹С‚С‹Р№ РјРµС‚РѕРґ РґРѕР±Р°РІР»РµРЅРёСЏ Р·Р°РїРёСЃРё РІ Р»РѕРі
         /// </summary>
         /// <param name="loggingEvent"></param>
         protected override void Append(LoggingEvent loggingEvent)
         {
-            // запоминаем текущее имя файла (1), куда будет сброшен текущий лог
+            // Р·Р°РїРѕРјРёРЅР°РµРј С‚РµРєСѓС‰РµРµ РёРјСЏ С„Р°Р№Р»Р° (1), РєСѓРґР° Р±СѓРґРµС‚ СЃР±СЂРѕС€РµРЅ С‚РµРєСѓС‰РёР№ Р»РѕРі
             string curScheduledName = GetScheduledName();
-            // выполняем метод родительского класса
+            // РІС‹РїРѕР»РЅСЏРµРј РјРµС‚РѕРґ СЂРѕРґРёС‚РµР»СЊСЃРєРѕРіРѕ РєР»Р°СЃСЃР°
             base.Append(loggingEvent);
-            // если нужно - проверяем, был ли выполнен сброс текущего лога
-            // Признак - изменилось имя файла (1)
+            // РµСЃР»Рё РЅСѓР¶РЅРѕ - РїСЂРѕРІРµСЂСЏРµРј, Р±С‹Р» Р»Рё РІС‹РїРѕР»РЅРµРЅ СЃР±СЂРѕСЃ С‚РµРєСѓС‰РµРіРѕ Р»РѕРіР°
+            // РџСЂРёР·РЅР°Рє - РёР·РјРµРЅРёР»РѕСЃСЊ РёРјСЏ С„Р°Р№Р»Р° (1)
             if ((autoCompress) && (GetScheduledName() != curScheduledName))
             {
                 ZipLog(curScheduledName);
@@ -129,7 +132,7 @@ namespace log4net.Appender
         }
 
         /// <summary>
-        /// Делает из названия файла вида "*.yyyy-mm-dd", имя вида "yyyy-mm-dd.*" если возможно
+        /// Р”РµР»Р°РµС‚ РёР· РЅР°Р·РІР°РЅРёСЏ С„Р°Р№Р»Р° РІРёРґР° "*.yyyy-mm-dd", РёРјСЏ РІРёРґР° "yyyy-mm-dd.*" РµСЃР»Рё РІРѕР·РјРѕР¶РЅРѕ
         /// </summary>
         private string GetZipFileName(string logName)
         {
