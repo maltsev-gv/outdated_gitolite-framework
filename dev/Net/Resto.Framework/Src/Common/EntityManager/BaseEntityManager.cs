@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using JetBrains.Annotations;
+using Resto.Framework.Common.Helpers;
 using log4net;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
@@ -574,6 +575,9 @@ namespace Resto.Framework.Data
             {
                 CallEntityEvent(kvp.Key, kvp.Value);
             }
+
+            // см. RMS-25364
+            ClrHelper.FlushMemory();
 
             return true;
         }
