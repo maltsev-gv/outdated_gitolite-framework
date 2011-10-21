@@ -576,9 +576,6 @@ namespace Resto.Framework.Data
                 CallEntityEvent(kvp.Key, kvp.Value);
             }
 
-            // см. RMS-25364
-            ClrHelper.FlushMemory();
-
             return true;
         }
 
