@@ -88,12 +88,12 @@ namespace Resto.Framework.Common
             }
         }
 
-        private static DateTime Min(this DateTime d1, DateTime d2)
+        public static DateTime Min(this DateTime d1, DateTime d2)
         {
             return d1 < d2 ? d1 : d2;
         }
 
-        private static DateTime Max(this DateTime d1, DateTime d2)
+        public static DateTime Max(this DateTime d1, DateTime d2)
         {
             return d1 > d2 ? d1 : d2;
         }
