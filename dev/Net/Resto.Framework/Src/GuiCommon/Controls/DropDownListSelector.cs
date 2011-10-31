@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Text;
 using System.Windows.Forms;
+using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
 using Resto.Framework.GuiCommon.Controls;
@@ -214,43 +216,33 @@ namespace Resto.Framework.UI.Common
 
         private void UpdateCaption()
         {
-            Button.ToolTip = String.Empty;
-            visibleCaption = "";
-            foreach (object o in _selectedData)
+            using (Button.WithoutLayout())
             {
-                Button.ToolTip += Button.ToolTip != String.Empty ? ", " : String.Empty;
-                Button.ToolTip += _buttonCaptionHandler(o);
-                visibleCaption += visibleCaption != String.Empty ? ", " : String.Empty;
-                visibleCaption += _buttonCaptionHandler(o);
-            }
-            if (_selectedData.Count > 0)
-            {
-                // если оптимальный размер текста больше размера кнопки, то добавляется "окончание"
-                Button.Text = visibleCaption;
-                string str = (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width) ? string.Format("...({0})", _selectedData.Count) : string.Empty;
-                visibleCaption += str;
+                var newCaption = new StringBuilder(200);
 
-                int n = visibleCaption.Length - str.Length;
-                // если оптимальный размер текста больше размера кнопки, то текст уменьшается
-                while (Button.CalcBestFit(Button.CreateGraphics()).Width > Button.Size.Width && n > 0)
+                foreach (object o in _selectedData)
                 {
-                    // удаляется один символ из строки
-                    visibleCaption = visibleCaption.Remove(n - 1, visibleCaption.Length > 0 ? 1 : 0);
-                    Button.Text = visibleCaption;
-                    n--;
+                    if(newCaption.Length != 0)
+                        newCaption.Append(", ");
+
+                    newCaption.Append(_buttonCaptionHandler(o));
                 }
-            }
-            else
-            {
-                visibleCaption = Caption;
-            }
 
-            if (IsAllItemsSelected())
-            {
-                visibleCaption = Resources.All;
-            }
+                Button.ToolTip = newCaption.ToString();
 
-            Button.Text = Menu.Visible ? Resources.CloseAction : visibleCaption;
+                if (Menu.Visible)
+                {
+                    Button.Text = Resources.CloseAction;
+                }
+                else if (IsAllItemsSelected())
+                {
+                    Button.Text = Resources.All;
+                }
+                else if (_selectedData.Count == 0)
+                    Button.Text = Caption;
+                else
+                    Button.Text = newCaption.ToString();
+            }
         }
 
         public List<T> GetSelectedData<T>()

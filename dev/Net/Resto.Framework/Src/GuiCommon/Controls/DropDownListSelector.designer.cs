@@ -37,6 +37,9 @@ namespace Resto.Framework.UI.Common
             // 
             // Button
             // 
+            this.Button.Appearance.Options.UseTextOptions = true;
+            this.Button.Appearance.TextOptions.Trimming = DevExpress.Utils.Trimming.EllipsisCharacter;
+            this.Button.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.NoWrap;
             this.Button.Dock = System.Windows.Forms.DockStyle.Fill;
             this.Button.Image = global::Resto.Framework.Properties.Resources.Down;
             this.Button.ImageLocation = DevExpress.XtraEditors.ImageLocation.MiddleRight;
