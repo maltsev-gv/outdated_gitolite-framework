@@ -49,7 +49,49 @@ namespace Resto.Framework.Common.Helpers
                     client.Abort();
                 }
             }
-           
+        }
+
+        public static void RunWithClient<TClient, TService>(
+            Action<TClient> action, string login, string password)
+            where TService : class
+            where TClient : System.ServiceModel.ClientBase<TService>, new()
+        {
+            RunWithClient<TClient, TService>(new TClient(), action, login, password);
+        }
+
+        public static void RunWithClient<TClient, TService>(
+            TClient client, Action<TClient> action, string login, string password)
+            where TService : class
+            where TClient : System.ServiceModel.ClientBase<TService>
+        {
+            bool success = false;
+            try
+            {
+                Log.DebugFormat("Try call remote service: {0}", client.Endpoint.Address);
+                if ((login != null) && (client.ClientCredentials != null))
+                {
+                    client.ClientCredentials.UserName.UserName = login;
+                    client.ClientCredentials.UserName.Password = password;
+                }
+                action(client);
+                if (client.State != System.ServiceModel.CommunicationState.Faulted)
+                {
+                    client.Close();
+                    success = true;
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error("Remote call failed.", e);
+                throw;
+            }
+            finally
+            {
+                if (!success)
+                {
+                    client.Abort();
+                }
+            }
         }
     }
 }
