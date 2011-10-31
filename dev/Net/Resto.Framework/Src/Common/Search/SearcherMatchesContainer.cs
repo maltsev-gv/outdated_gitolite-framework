@@ -1,19 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace Resto.Framework.Common.Search
 {
-    public abstract class SearcherMatch
+    public abstract class SearcherMatchesContainer
     {
         public abstract object ObjectUntyped { get; }
     }
 
-    public class SearcherMatch<TObj> : SearcherMatch
+    public class SearcherMatchesContainer<TObj> : SearcherMatchesContainer
     {
         public TObj Object { get; private set; }
         public override object ObjectUntyped { get { return Object; } }
-        public List<SearcherMatchItem> Matches { get; private set; }
+        public List<SearcherMatchItem<TObj>> Matches { get; private set; }
 
         private string formattedMatchesStringView;
         public string FormattedMatchesStringView
@@ -27,23 +26,22 @@ namespace Resto.Framework.Common.Search
             formattedMatchesStringView = null;
         }
 
-
-        public SearcherMatch(TObj obj)
+        public SearcherMatchesContainer(TObj obj)
         {
             Object = obj;
         }
 
-        public SearcherMatch(TObj obj, bool emptyMatch)
+        public SearcherMatchesContainer(TObj obj, bool emptyMatch)
         {
             Object = obj;
             if (emptyMatch)
-                Matches = emptyMatches;
+                Matches = EmptyMatches;
         }
 
-        public void AddMatch(SearcherMatchItem match)
+        public void AddMatch(SearcherMatchItem<TObj> match)
         {
             if (Matches == null)
-                Matches = new List<SearcherMatchItem>();
+                Matches = new List<SearcherMatchItem<TObj>>();
             Matches.Add(match);
 
             InvalidateFormattedMatchesStringView();
@@ -73,7 +71,7 @@ namespace Resto.Framework.Common.Search
 
         public override bool Equals(object obj)
         {
-            return obj is SearcherMatch<TObj> && ReferenceEquals(((SearcherMatch<TObj>)obj).Object, Object);
+            return obj is SearcherMatchesContainer<TObj> && ReferenceEquals(((SearcherMatchesContainer<TObj>)obj).Object, Object);
         }
 
         public override int GetHashCode()
@@ -81,7 +79,7 @@ namespace Resto.Framework.Common.Search
             return ReferenceEquals(Object, null) ? 0 : Object.GetHashCode();
         }
 
-        public static readonly List<SearcherMatchItem> emptyMatches =
-            new List<SearcherMatchItem> { new SearcherMatchItem(null, null) };
+        public static readonly List<SearcherMatchItem<TObj>> EmptyMatches =
+            new List<SearcherMatchItem<TObj>> { new SearcherMatchItem<TObj>(null, null) };
     }
 }

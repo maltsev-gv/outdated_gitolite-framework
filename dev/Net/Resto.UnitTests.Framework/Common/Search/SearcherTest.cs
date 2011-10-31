@@ -28,7 +28,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringInclude)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "abc"));
             Assert.IsTrue(searcher.Check(obj, alg, "abcde"));
@@ -45,7 +45,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringStartsWith)
                 .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "abc"));
             Assert.IsTrue(searcher.Check(obj, alg, "abcde"));
@@ -63,7 +63,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringInclude)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "abc cd"));
             Assert.IsTrue(searcher.Check(obj, alg, "de zx a"));
@@ -77,7 +77,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var obj = new Obj { NameList = new List<string> { "abc", "def", "ghi", "cb", "fg" } };
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.NameList, SearcherPropertyMode.StringInclude | SearcherPropertyMode.List)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "abc"));
             Assert.IsTrue(searcher.Check(obj, alg, "fg"));
@@ -94,7 +94,7 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude, "1: {0}")
                 .AddProperty(o => o.Name1, SearcherPropertyMode.StringInclude, "2: {0}")
                 .AddProperty(o => o.Name2, SearcherPropertyMode.StringInclude)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             var m1 = searcher.CheckMatch(obj, alg, "bc");
             Assert.IsTrue(m1.IsMatched);
@@ -142,7 +142,7 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .AddProperty(o => o.NameList, SearcherPropertyMode.StringInclude | SearcherPropertyMode.List, "1: {0}")
                 .AddProperty(o => o.NameList1, SearcherPropertyMode.StringInclude | SearcherPropertyMode.List, "2: {0}")
                 .AddProperty(o => o.NameList2, SearcherPropertyMode.StringInclude | SearcherPropertyMode.List)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             var m1 = searcher.CheckMatch(obj, alg, "bc");
             Assert.IsTrue(m1.IsMatched);
@@ -186,7 +186,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             };
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.PriceList, SearcherPropertyMode.DecimalEquals | SearcherPropertyMode.List, "1: {0:00.000}")
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             var m1 = searcher.CheckMatch(obj, alg, "1.23");
             Assert.IsTrue(m1.IsMatched);
@@ -225,7 +225,7 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .AddProperty(o => o.PriceList, SearcherPropertyMode.DecimalStartsWith | SearcherPropertyMode.List, "5: {0}")
                 .AddProperty(o => o.Amount, SearcherPropertyMode.DecimalStartsWith, "6: {0}")
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith, "7: {0}")
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             var m1 = searcher.CheckMatch(obj, alg, "0");
             EnumerableAssert.AreEqual(new object[] { "ab0cd", "a0", "f000g00h0", "z0", 0.12m, 0, 0.123m }.OrderBy(s => s.ToString()), m1.Matches.Select(m => m.MatchedValue).OrderBy(s => s.ToString()));
@@ -239,7 +239,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringDigitsInclude)
                 .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringInclude)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "23456"));
             Assert.IsTrue(searcher.Check(obj, alg, "a12b3c456de7"));
@@ -257,7 +257,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringDigitsInclude)
                 .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringInclude)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1 2 3"));
             Assert.IsTrue(searcher.Check(obj, alg, "123de zx"));
@@ -272,7 +272,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalEquals)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1234.567"));
             Assert.IsTrue(searcher.Check(obj, alg, "+1234.567"));
@@ -291,7 +291,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalEquals)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsFalse(searcher.Check(obj, alg, "01"));
             Assert.IsFalse(searcher.Check(obj, alg, "111111111111111111111111111111111111111111111111111111"));
@@ -305,7 +305,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalEquals)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1234.567"));
             Assert.IsTrue(searcher.Check(obj, alg, "1234,567"));
@@ -318,7 +318,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Amount, SearcherPropertyMode.DecimalEquals)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "987"));
         }
@@ -330,7 +330,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1234"));
             Assert.IsTrue(searcher.Check(obj, alg, "1234.5"));
@@ -352,7 +352,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1234"));
             Assert.IsFalse(searcher.Check(obj, alg, "1234.5"));
@@ -367,7 +367,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "-1234"));
             Assert.IsTrue(searcher.Check(obj, alg, "-1234.5"));
@@ -392,7 +392,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "-1234"));
             Assert.IsFalse(searcher.Check(obj, alg, "-1234.5"));
@@ -411,7 +411,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsFalse(searcher.Check(obj, alg, ""));
             Assert.IsFalse(searcher.Check(obj, alg, " "));
@@ -425,7 +425,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsFalse(searcher.Check(new Obj { Name = null }, alg, "1"));
             Assert.IsFalse(searcher.Check(new Obj { Name = "" }, alg, "2"));
@@ -438,7 +438,7 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsFalse(searcher.Check(obj, alg, ""));
             Assert.IsFalse(searcher.Check(obj, alg, " "));
@@ -453,13 +453,18 @@ namespace Resto.UnitTests.Framework.Common.Search
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
+            
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1234.5"));
             obj.Price = 78.9m;
             Assert.IsTrue(searcher.Check(obj, alg, "1234.5"));
+
+            alg = new SearcherAlgorithm<Obj>()
+                .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
+                .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith);
             alg.Mode = SearcherMode.IgnoreStringPropertiesOnDecimalSearch;
-            alg.Compile();
+            alg.Freeze();
             Assert.IsFalse(searcher.Check(obj, alg, "1234.5"));
         }
 
@@ -467,7 +472,7 @@ namespace Resto.UnitTests.Framework.Common.Search
         public void Searcher_Check_NoProperties()
         {
             var obj = new Obj { Name = "123", Price = 123m };
-            var alg = new SearcherAlgorithm<Obj>().Compile();
+            var alg = new SearcherAlgorithm<Obj>().Freeze();
             var searcher = new Searcher<Obj>();
             Assert.IsFalse(searcher.Check(obj, alg, "123"));
         }
@@ -505,7 +510,7 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .AddProperty(o => o.Name4, mode)
                 .AddProperty(o => o.Name5, mode)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
-                .Compile();
+                .Freeze();
             var searcher = new Searcher<Obj>();
             string str = string.Format("{0} {1} {2} {3} {4}",
                 Rand.GetRandomStringLatin1AlphaNum(10), Rand.GetRandomStringLatin1AlphaNum(12),

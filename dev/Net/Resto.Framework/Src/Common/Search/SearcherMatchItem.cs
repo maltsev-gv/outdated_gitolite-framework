@@ -3,13 +3,13 @@ using System.Globalization;
 
 namespace Resto.Framework.Common.Search
 {
-    public class SearcherMatchItem : IEquatable<SearcherMatchItem>
+    public class SearcherMatchItem<TObj> : IEquatable<SearcherMatchItem<TObj>>
     {
-        private SearcherPropertyInfo Property { get; set; }
+        private SearcherPropertyInfo<TObj> Property { get; set; }
         public object MatchedValue { get; set; }
         public string SearchPropertyKey { get { return Property != null ? Property.SearchPropertyKey : null; } }
 
-        internal SearcherMatchItem(SearcherPropertyInfo property, object matchedValue)
+        internal SearcherMatchItem(SearcherPropertyInfo<TObj> property, object matchedValue)
         {
             Property = property;
             MatchedValue = matchedValue;
@@ -27,7 +27,7 @@ namespace Resto.Framework.Common.Search
             }
         }
 
-        bool IEquatable<SearcherMatchItem>.Equals(SearcherMatchItem other)
+        bool IEquatable<SearcherMatchItem<TObj>>.Equals(SearcherMatchItem<TObj> other)
         {
             return MatchedValue == other.MatchedValue;
         }

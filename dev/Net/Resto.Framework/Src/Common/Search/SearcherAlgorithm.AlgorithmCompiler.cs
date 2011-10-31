@@ -1,8 +1,7 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Reflection;
 
 // ReSharper disable AssignNullToNotNullAttribute
 // ReSharper disable InvokeAsExtensionMethod
@@ -11,143 +10,87 @@ namespace Resto.Framework.Common.Search
     public partial class SearcherAlgorithm<TObj>
     {
         /// <summary>
-        /// Компилятор части алгоритма, соответствующей обработке частей запросов <see cref="SearcherNeedle{TObj}"/> типа <typeparam name="TNeedle"/>.
-        /// В текущей реализации в зависимости от значения <see cref="SearcherNeedle{TObj}.IsDecimal"/> используются строковая или
+        /// Компилятор части алгоритма, соответствующей обработке частей запросов <see cref="SearcherToken"/>.
+        /// В текущей реализации в зависимости от значения <see cref="SearcherToken.IsDecimal"/> используются строковая или
         /// цифровая реализация.
         /// </summary>
-        private class AlgorithmCompiler<TNeedle> : IAlgorithmCompiler
+        private class SearchTokenProcessor : ISearchTokenProcessor
         {
             // ReSharper disable MemberCanBePrivate.Local
-            public Dictionary<SearcherPropertyMode, MethodInfo> SearchMethods { get; set; }
             public Func<SearcherMode, Type, bool> PropFilter { get; set; }
-            public Expression<Func<SearcherNeedle<TObj>, bool>> IsActive { get; set; }
             public List<Type> ConvertedTypes { get; set; }
             // ReSharper restore MemberCanBePrivate.Local
 
-            public Expression ConstructCheck(SearcherAlgorithm<TObj> alg)
+            public Dictionary<SearcherPropertyMode, Func<object, SearcherToken, bool>> SearchMethods { get; set; }
+            public Func<SearcherToken, bool> IsActiveOnToken { get; set; }
+
+            private bool CheckSingleProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck, SearcherToken searchToken)
             {
-                return alg.properties
-                    .Where(prop =>
-                        !prop.Mode.Contains(SearcherPropertyMode.List) && PropFilter(alg.Mode, prop.Type) ||
-                        prop.Mode.Contains(SearcherPropertyMode.List) && PropFilter(alg.Mode, GetIEnumerableTypeArgument(prop)))
-                    .Aggregate(
-                    (Expression)Expression.Constant(false),
-                    (expr, prop) => Expression.OrElse(
-                        expr,
-                        prop.Mode.Contains(SearcherPropertyMode.List)
-                            ? ConstructCheckListProperty(prop)
-                            : ConstructCheckSingleProperty(prop)
-                        )
-                    );
+                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
+                var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
+                return searchMethod(propertyValue, searchToken);
             }
 
-            private Expression ConstructCheckListProperty(SearcherPropertyInfo prop)
+            private bool CheckListProperty(TObj objectToCheck, SearcherPropertyInfo<TObj> propertyToCheck, SearcherToken searchToken)
             {
-                var paramItem = Expression.Parameter(GetIEnumerableTypeArgument(prop), "item");
-                var expression = CallEnumerableMethod(
-                    () => Enumerable.Any<object>(null, null),
-                    prop.Expression.CloneAndReplaceParam(paramObj),
-                    Expression.Lambda(
-                        Expression.Call(
-                            SearchMethods[prop.Mode & SearcherPropertyMode.AllModes],
-                            ConvertedTypes.Contains(paramItem.Type)
-                                ? Expression.Convert(paramItem, typeof(TNeedle))
-                                : (Expression)paramItem,
-                            paramNeedle
-                            ),
-                        paramItem
-                        )
-                    );
-                return expression;
+                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
+                var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objectToCheck)).Cast<object>();
+                return collection.Any(n => searchMethod(n, searchToken));
             }
 
-            private Expression ConstructCheckSingleProperty(SearcherPropertyInfo prop)
+            public bool Check(TObj objToCheck, SearcherToken searchToken)
             {
-                return Expression.Call(
-                    SearchMethods[prop.Mode & SearcherPropertyMode.AllModes],
-                    ConvertedTypes.Contains(prop.Expression.Body.Type)
-                        ? Expression.Convert(prop.Expression.CloneAndReplaceParam(paramObj), typeof(TNeedle))
-                        : prop.Expression.CloneAndReplaceParam(paramObj),
-                    paramNeedle
-                    );
+                CheckFreezed();
+
+                return activeProperties.Any(p => p.Mode.Contains(SearcherPropertyMode.List) ? CheckListProperty(objToCheck, p, searchToken)
+                                                                                          : CheckSingleProperty(objToCheck, p, searchToken));
             }
 
-            public Expression ConstructMatch(SearcherAlgorithm<TObj> alg)
+            public int Match(TObj objectToMatch, SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
-                return alg.properties
-                    .Where(prop =>
-                        !prop.Mode.Contains(SearcherPropertyMode.List) && PropFilter(alg.Mode, prop.Type) ||
-                        prop.Mode.Contains(SearcherPropertyMode.List) && PropFilter(alg.Mode, GetIEnumerableTypeArgument(prop)))
-                    .Aggregate(
-                    (Expression)Expression.Constant(0),
-                    (expr, prop) => Expression.Add(expr,
-                        prop.Mode.Contains(SearcherPropertyMode.List)
-                            ? ConstructMatchListProperty(prop)
-                            : ConstructMatchSingleProperty(prop)
-                        )
-                    );
+                CheckFreezed();
+
+                return activeProperties.Sum(ap => ap.Mode.Contains(SearcherPropertyMode.List)
+                                                        ? MatchListProperty(objectToMatch, ap, matchesContainer, searchToken)
+                                                        : MatchSingleProperty(objectToMatch, ap, matchesContainer, searchToken));
             }
 
-            private Expression ConstructMatchListProperty(SearcherPropertyInfo prop)
+            private SearcherPropertyInfo<TObj>[] activeProperties;
+
+            public void Freeze(SearcherAlgorithm<TObj> algorithm)
             {
-                var paramItem = Expression.Parameter(GetIEnumerableTypeArgument(prop), "item");
-                var expression = CallEnumerableMethod(
-                    () => Enumerable.Sum<object>(null, o => 0),
-                    prop.Expression.CloneAndReplaceParam(paramObj),
-                    Expression.Lambda(
-                        ConstructAddMatchIf(
-                            Expression.Call(
-                                SearchMethods[prop.Mode & SearcherPropertyMode.AllModes],
-                                ConvertedTypes.Contains(paramItem.Type)
-                                    ? Expression.Convert(paramItem, typeof(TNeedle))
-                                    : (Expression)paramItem,
-                                paramNeedle
-                                ),
-                            paramItem,
-                            prop
-                            ),
-                        paramItem
-                        )
-                    );
-                return expression;
+                activeProperties = algorithm.properties
+                    .Where(prop => PropFilter(algorithm.Mode, prop.Type))
+                    .ToArray();
+
             }
 
-            private Expression ConstructMatchSingleProperty(SearcherPropertyInfo prop)
+            private int MatchSingleProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
+                                            SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
-                return ConstructAddMatchIf(
-                    Expression.Call(
-                        SearchMethods[prop.Mode & SearcherPropertyMode.AllModes],
-                        ConvertedTypes.Contains(prop.Expression.Body.Type)
-                            ? Expression.Convert(prop.Expression.CloneAndReplaceParam(paramObj), typeof(TNeedle))
-                            : prop.Expression.CloneAndReplaceParam(paramObj),
-                        paramNeedle
-                        ),
-                    prop.Expression.CloneAndReplaceParam(paramObj),
-                    prop
-                    );
+                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
+                var property = propertyToCheck.PropertyGetter(objToCheck);
+                return searchMethod(property, searchToken) ? AddMatch(matchesContainer, propertyToCheck, property) : 0;
             }
 
-            private static Expression ConstructAddMatchIf(Expression exprCondition, Expression exprValue, SearcherPropertyInfo prop)
+            private int MatchListProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
+                                            SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
-                return Expression.Condition(
-                    exprCondition,
-                    Expression.Call(
-                        GetStaticMethodInfo(() => AddMatch(null, null, null)),
-                        paramMatch,
-                        Expression.Constant(prop),
-                        Expression.Convert(
-                            exprValue,
-                            typeof(object)
-                            )
-                        ),
-                    Expression.Constant(0)
-                    );
+                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
+                var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objToCheck)).Cast<object>();
+                return collection.Sum(c => searchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
             }
 
-            private static int AddMatch(SearcherMatch<TObj> match, SearcherPropertyInfo prop, object propValue)
+            private static int AddMatch(SearcherMatchesContainer<TObj> matchesContainer, SearcherPropertyInfo<TObj> prop, object propValue)
             {
-                match.AddMatch(new SearcherMatchItem(prop, propValue));
+                matchesContainer.AddMatch(new SearcherMatchItem<TObj>(prop, propValue));
                 return 1;
+            }
+
+            private void CheckFreezed()
+            {
+                if (activeProperties == null)
+                    throw new InvalidOperationException("Algorithm compiled should be freezed in search process.");
             }
         }
     }

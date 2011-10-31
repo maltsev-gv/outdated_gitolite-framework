@@ -8,13 +8,13 @@ namespace Resto.Framework.Common.Search
     /// Пара &lt;<see cref="Expression"/> свойство, <see cref="Mode"/> критерий поиска&gt;. Создаётся при
     /// вызове <see cref="SearcherAlgorithm{TObj}.AddProperty{TProp}(Expression{Func{TObj,TProp}},SearcherPropertyMode,DependencyProperty[])"/>.
     /// </summary>
-    internal class SearcherPropertyInfo
-    {
-        public LambdaExpression Expression { get; set; }
+    internal class SearcherPropertyInfo<TObj>
+    {   
+        public Func<TObj, object> PropertyGetter { get; set; }
         public string SearchPropertyKey { get; set; }
         public SearcherPropertyMode Mode { get; set; }
         public string Format { get; set; }
-        public Type Type { get { return Expression.Body.Type; } }
+        public Type Type { get; set; }
         public DependencyProperty[][] PropertyChains { get; set; }
     }
 }

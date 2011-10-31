@@ -475,8 +475,8 @@
     <Compile Include="Src\Common\Search\Searcher.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
     <Compile Include="Src\Common\Search\SearcherPropertyInfo.cs" />
-    <Compile Include="Src\Common\Search\SearcherMatch.cs" />
-    <Compile Include="Src\Common\Search\SearcherNeedle.cs" />
+    <Compile Include="Src\Common\Search\SearcherMatchesContainer.cs" />
+    <Compile Include="Src\Common\Search\SearcherToken.cs" />
     <Compile Include="Src\Common\Search\SearcherMode.cs" />
     <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
     <Compile Include="Src\Common\Search\SearcherUtils.cs" />
@@ -1009,7 +1009,7 @@
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\ITapePostProcessor.cs" />
     <Compile Include="Src\Common\Search\ISearchable.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.IAlgorithmCompiler.cs" />
+    <Compile Include="Src\Common\Search\SearcherAlgorithm.ISearchTokenProcessor.cs" />
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
     <Compile Include="Src\Common\WinApi.Credentials.cs" />

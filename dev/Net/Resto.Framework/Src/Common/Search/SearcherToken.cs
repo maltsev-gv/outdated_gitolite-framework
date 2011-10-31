@@ -4,10 +4,10 @@ using System.Globalization;
 namespace Resto.Framework.Common.Search
 {
     /// <summary>
-    /// "Иголка" — элемент строки поиска, подготовленный для проверки поддерживамемыми способами.
+    /// Поисковый токен — элемент строки поиска, подготовленный для проверки поддерживамемыми способами.
+    /// (Фактически, строка сплитится на токены по пробелам)
     /// </summary>
-    /// <typeparam name="TObj">Класс объектов, по которым производится поиск.</typeparam>
-    internal class SearcherNeedle<TObj>
+    internal class SearcherToken
     {
         public string String { get; private set; }
         public string StringOnlyDigits { get; private set; }
@@ -16,19 +16,20 @@ namespace Resto.Framework.Common.Search
         public decimal DecimalAbsUpper { get; private set; }
         public bool IsDecimal { get; private set; }
 
-        public SearcherNeedle(SearcherAlgorithm<TObj> alg, string s)
+        public SearcherToken(string s, bool needParseDecimal, bool needParseDigits)
         {
             if (s == null)
             {
                 s = string.Empty;
             }
             String = s;
-            if (alg.NeedParseDecimal)
+            if (needParseDecimal)
             {
                 try
                 {
                     if (s.Length == 0 || (s[0] == '0' && s.Length != 1 && (s[1] != '.' || s[1] != ',')))
                         throw new FormatException("Decimals beginning with '0' are treated as strings (0.123 and 0 are decimal, but 0123 is not).");
+                    
                     string sd = s.Replace(',', '.');
                     Decimal = decimal.Parse(sd,
                         NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
@@ -45,7 +46,7 @@ namespace Resto.Framework.Common.Search
                     IsDecimal = false;
                 }
             }
-            if (alg.NeedParseDigits)
+            if (needParseDigits)
             {
                 StringOnlyDigits = SearcherUtils.LeaveOnlyDigits(s);
             }

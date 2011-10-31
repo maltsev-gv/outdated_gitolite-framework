@@ -16,7 +16,7 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         public int MaxMatches { get; set; }
 
-        private List<SearcherNeedle<TObj>> Needles = new List<SearcherNeedle<TObj>>();
+        private List<SearcherToken> Needles = new List<SearcherToken>();
 
         public Searcher()
         {
@@ -69,8 +69,8 @@ namespace Resto.Framework.Common.Search
         /// <param name="obj">Проверяемый объект.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
         /// <param name="searchString">Поисковая строка.</param>
-        /// <returns>Результат <see cref="SearcherMatch{TObj}"/> со списком найденных значений.</returns>
-        public SearcherMatch<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg, string searchString)
+        /// <returns>Результат <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списком найденных значений.</returns>
+        public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg, string searchString)
         {
             Prepare(alg, searchString);
             return CheckMatch(obj, alg);
@@ -83,10 +83,10 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         /// <param name="obj">Проверяемый объект.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
-        /// <returns>Объект <see cref="SearcherMatch{TObj}"/> со списком найденных значений.</returns>
-        public SearcherMatch<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
+        /// <returns>Объект <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списком найденных значений.</returns>
+        public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
         {
-            var match = new SearcherMatch<TObj>(obj);
+            var match = new SearcherMatchesContainer<TObj>(obj);
             if (!Needles.All(needle => alg.CheckWithMatch(obj, needle, match)))
                 match.Clear();
             match.Unique();
@@ -127,8 +127,8 @@ namespace Resto.Framework.Common.Search
         /// <param name="source">Последовательность, в которой производится поиск.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
         /// <param name="searchString">Поисковая строка.</param>
-        /// <returns>Список результатов <see cref="SearcherMatch{TObj}"/> со списками найденных значений.</returns>
-        public IEnumerable<SearcherMatch<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg, string searchString)
+        /// <returns>Список результатов <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списками найденных значений.</returns>
+        public IEnumerable<SearcherMatchesContainer<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg, string searchString)
         {
             Prepare(alg, searchString);
             return FilterMatch(source, alg);
@@ -141,19 +141,19 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         /// <param name="source">Последовательность, в которой производится поиск.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
-        /// <returns>Список результатов <see cref="SearcherMatch{TObj}"/> со списками найденных значений.</returns>
-        public IEnumerable<SearcherMatch<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
+        /// <returns>Список результатов <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списками найденных значений.</returns>
+        public IEnumerable<SearcherMatchesContainer<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
             return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched).Take(MaxMatches);
         }
 
-        private static List<SearcherNeedle<TObj>> SplitSearchStringToNeedles(string searchString, SearcherAlgorithm<TObj> alg)
+        private static List<SearcherToken> SplitSearchStringToNeedles(string searchString, SearcherAlgorithm<TObj> alg)
         {
             return
                 (!string.IsNullOrEmpty(searchString)
                     ? searchString.Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
                     : new string[0])
-                .Select(search => new SearcherNeedle<TObj>(alg, search))
+                .Select(search => new SearcherToken(search, alg.NeedParseDecimal, alg.NeedParseDigits))
                 .ToList();
         }
     }
