@@ -143,5 +143,30 @@ namespace Resto.Framework.Common
                 age--;
             return age;
         }
+
+        /// <summary>
+        /// Является ли дата "високосной" (29 февраля)?
+        /// </summary>
+        /// <param name="date">Дата</param>
+        /// <returns>true/false</returns>
+        public static bool IsLeapDate(this DateTime date)
+        {
+            return (date.Month == 2) && (date.Day == 29);
+        }
+
+        /// <summary>
+        /// Получить дату для указанного года. Нормализация високосных дат (29.02) выполняется в сторону уменьшения (28.02)
+        /// </summary>
+        /// <param name="date">Дата</param>
+        /// <param name="year">Год</param>
+        /// <returns>Дата у указанном году</returns>
+        public static DateTime GetForYear(this DateTime date, int year)
+        {
+            if (IsLeapDate(date) && (!DateTime.IsLeapYear(year)))
+            {
+                date = date.AddDays(-1);
+            }
+            return new DateTime(year, date.Month, date.Day);
+        }
     }
 }
