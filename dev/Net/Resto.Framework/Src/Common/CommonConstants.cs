@@ -241,6 +241,11 @@ namespace Resto.Framework.Common
         /// </summary>
         public const decimal AllowedRecalculateTreshold = 0.1m; // 0 руб 10 коп
 
+        /// <summary>
+        /// Максимальная сумма при пересчете при закрытии смены.
+        /// </summary>
+        public const decimal MaxReculculateSum = 1000000000m;
+
         #endregion
     }
 }
