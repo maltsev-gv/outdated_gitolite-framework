@@ -16,7 +16,7 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         public int MaxMatches { get; set; }
 
-        private List<SearcherToken> Needles = new List<SearcherToken>();
+        private List<SearcherToken> tokens = new List<SearcherToken>();
 
         public Searcher()
         {
@@ -32,7 +32,7 @@ namespace Resto.Framework.Common.Search
         /// <param name="searchString">Поисковая строка.</param>
         public void Prepare(SearcherAlgorithm<TObj> alg, string searchString)
         {
-            Needles = SplitSearchStringToNeedles(searchString, alg);
+            tokens = SplitSearchStringToNeedles(searchString, alg);
         }
 
         /// <summary>
@@ -58,7 +58,7 @@ namespace Resto.Framework.Common.Search
         /// <returns><c>true</c>, если объект соответствует поисковой строке; <c>false</c> в противном случае.</returns>
         public bool Check(TObj obj, SearcherAlgorithm<TObj> alg)
         {
-            return Needles.Any() ? Needles.All(needle => alg.Check(obj, needle)) : false;
+            return tokens.Any() ? tokens.All(needle => alg.Check(obj, needle)) : false;
         }
 
         /// <summary>
@@ -87,7 +87,7 @@ namespace Resto.Framework.Common.Search
         public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
         {
             var match = new SearcherMatchesContainer<TObj>(obj);
-            if (!Needles.All(needle => alg.CheckWithMatch(obj, needle, match)))
+            if (!tokens.All(needle => alg.CheckWithMatch(obj, needle, match)))
                 match.Clear();
             match.Unique();
             return match;
@@ -116,7 +116,7 @@ namespace Resto.Framework.Common.Search
         /// <returns>Отфильтрованная последовательность.</returns>
         public IEnumerable<TObj> Filter(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return Needles.Any() ? source.Where(obj => Needles.All(needle => alg.Check(obj, needle))).Take(MaxMatches) : Enumerable.Empty<TObj>();
+            return tokens.Any() ? source.Where(obj => tokens.All(needle => alg.Check(obj, needle))).Take(MaxMatches) : Enumerable.Empty<TObj>();
         }
 
         /// <summary>

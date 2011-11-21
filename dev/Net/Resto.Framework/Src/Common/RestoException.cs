@@ -72,14 +72,14 @@ namespace Resto.Framework.Common
 
         public RestoRemoteCallException(string message, string originalMessage) : base(message)
         {
-            m_originalMessage = originalMessage;
+            this.originalMessage = originalMessage;
         }
 
 
         public RestoRemoteCallException(string message, Exception innerException, string originalMessage)
             : base(message, innerException)
         {
-            m_originalMessage = originalMessage;
+            this.originalMessage = originalMessage;
         }
 
         protected RestoRemoteCallException(SerializationInfo info, StreamingContext context)
@@ -93,7 +93,7 @@ namespace Resto.Framework.Common
 
         public string OriginalMessage
         {
-            get { return m_originalMessage; }
+            get { return originalMessage; }
         }
 
         public bool IsWarning{get; set;}
@@ -102,7 +102,7 @@ namespace Resto.Framework.Common
 
         #region Data Members
 
-        private string m_originalMessage;
+        private readonly string originalMessage;
 
         #endregion
     }
