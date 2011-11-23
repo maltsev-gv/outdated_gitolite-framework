@@ -32,7 +32,13 @@ namespace Resto.Framework.Common.Search
         /// <param name="searchString">Поисковая строка.</param>
         public void Prepare(SearcherAlgorithm<TObj> alg, string searchString)
         {
-            tokens = SplitSearchStringToNeedles(searchString, alg);
+            //Parse search string
+            tokens = (!string.IsNullOrEmpty(searchString)
+                          ? searchString.Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                          : new string[0])
+                .Distinct()
+                .Select(search => new SearcherToken(search, alg.NeedParseDecimal, alg.NeedParseDigits))
+                .ToList();
         }
 
         /// <summary>
@@ -58,7 +64,7 @@ namespace Resto.Framework.Common.Search
         /// <returns><c>true</c>, если объект соответствует поисковой строке; <c>false</c> в противном случае.</returns>
         public bool Check(TObj obj, SearcherAlgorithm<TObj> alg)
         {
-            return tokens.Any() ? tokens.All(needle => alg.Check(obj, needle)) : false;
+            return tokens.Any() ? tokens.All(token => alg.Check(obj, token)) : false;
         }
 
         /// <summary>
@@ -87,7 +93,7 @@ namespace Resto.Framework.Common.Search
         public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
         {
             var match = new SearcherMatchesContainer<TObj>(obj);
-            if (!tokens.All(needle => alg.CheckWithMatch(obj, needle, match)))
+            if (!tokens.All(token => alg.CheckWithMatch(obj, token, match)))
                 match.Clear();
             match.Unique();
             return match;
@@ -116,7 +122,7 @@ namespace Resto.Framework.Common.Search
         /// <returns>Отфильтрованная последовательность.</returns>
         public IEnumerable<TObj> Filter(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return tokens.Any() ? source.Where(obj => tokens.All(needle => alg.Check(obj, needle))).Take(MaxMatches) : Enumerable.Empty<TObj>();
+            return tokens.Any() ? source.Where(obj => tokens.All(token => alg.Check(obj, token))).Take(MaxMatches) : Enumerable.Empty<TObj>();
         }
 
         /// <summary>
@@ -145,16 +151,6 @@ namespace Resto.Framework.Common.Search
         public IEnumerable<SearcherMatchesContainer<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
             return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched).Take(MaxMatches);
-        }
-
-        private static List<SearcherToken> SplitSearchStringToNeedles(string searchString, SearcherAlgorithm<TObj> alg)
-        {
-            return
-                (!string.IsNullOrEmpty(searchString)
-                    ? searchString.Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
-                    : new string[0])
-                .Select(search => new SearcherToken(search, alg.NeedParseDecimal, alg.NeedParseDigits))
-                .ToList();
         }
     }
 }
