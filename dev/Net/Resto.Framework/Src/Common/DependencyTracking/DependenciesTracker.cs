@@ -136,9 +136,9 @@ namespace Resto.Framework.Common.DependencyTracking
             if (paths == null)
                 throw new ArgumentNullException("paths");
 
-            if (typeof(TProp) != dependentProperty.DependencyProperty.PropertyType)
+            if (!dependentProperty.DependencyProperty.PropertyType.IsAssignableFrom(typeof(TProp)))
             {
-                throw new ArgumentException(string.Format("Type of evaluator ('{0}') is not the same as the type of dependent property ('{1}').",
+                throw new ArgumentException(string.Format("Type of evaluator ('{0}') cannot be assigned to the type of dependent property ('{1}').",
                                                           typeof(TProp), dependentProperty.DependencyProperty.PropertyType), "evaluator");
             }
 

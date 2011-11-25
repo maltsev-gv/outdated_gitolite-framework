@@ -7,6 +7,7 @@ using System.Runtime.Remoting.Channels;
 using System.Runtime.Remoting.Channels.Ipc;
 using System.Security.Principal;
 using System.Threading;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
@@ -138,7 +139,7 @@ namespace Resto.Framework.Common
                 WellKnownObjectMode.Singleton);
 
             bool isNew;
-            Mutex mutex = new Mutex(false, Win32KernelObjectsHelper.GetKernelObjectName(channelName, true), out isNew, 
+            Mutex mutex = new Mutex(false, Win32KernelObjectsHelper.GetKernelObjectName(channelName, true), out isNew,
                 Win32KernelObjectsHelper.CreateFullAccessMutexSecurity());
 
             createdMutexes.Add(channelName, mutex);
@@ -147,13 +148,10 @@ namespace Resto.Framework.Common
                 objectType.Name, "", objectInterface.Name);
         }
 
-        public static IChannel RegisterSingetonObjectLight(Type objectType)
+        public static IChannel RegisterSingetonObjectLight([NotNull] Type objectType)
         {
-            // тип должен быть задан
             if (objectType == null)
-            {
-                throw new RestoException("Object type must be defined.");
-            }
+                throw new ArgumentNullException("objectType");
 
             string channelName = objectType.Name + "_" + Guid.NewGuid().GetHashCode();
             IChannel channel = CreateAndRegisterIpcChannel(channelName);
@@ -228,7 +226,7 @@ namespace Resto.Framework.Common
         {
             List<string> result = new List<string>();
 
-            for (int i = 0; i <= MAX_IDENTIFIER; i++ )
+            for (int i = 0; i <= MAX_IDENTIFIER; i++)
             {
                 string mutexName = GetChannelName(objectInterfaceName, i);
 
