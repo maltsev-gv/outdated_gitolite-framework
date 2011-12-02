@@ -531,11 +531,12 @@ namespace Resto.Framework.Common
         /// Сортирует элементы последовательности, в зависимости от порядка сортировки.
         /// </summary>
         /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип поля сортировки.</typeparam>
         /// <param name="list">Исходная последовательность.</param>
         /// <param name="func">Функция определяющая элементы сортировки.</param>
         /// <param name="ascending">Порядок сортировки.</param>
         /// <returns></returns>
-        public static IEnumerable<TSource> SortByOrder<TSource>([NotNull] this IEnumerable<TSource> list, [NotNull] Func<TSource, string> func, bool ascending)
+        public static IEnumerable<TSource> SortByOrder<TSource, TKey>([NotNull] this IEnumerable<TSource> list, [NotNull] Func<TSource, TKey> func, bool ascending)
         {
             return ascending ? list.OrderBy(func) : list.OrderByDescending(func);
         }
