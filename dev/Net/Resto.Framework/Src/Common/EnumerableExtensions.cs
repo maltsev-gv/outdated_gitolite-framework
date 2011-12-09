@@ -503,6 +503,25 @@ namespace Resto.Framework.Common
             }
         }
 
+        public static double AverageOrDefault([NotNull] this IEnumerable<double> source)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+
+            var sum = .0;
+            var count = 0L;
+            foreach (var item in source)
+            {
+                sum += item;
+                count += 1L;
+            }
+            if (count <= 0L)
+            {
+                return .0;
+            }
+            return (sum / count);
+        }
+
         public static decimal AverageOrDefault([NotNull] this IEnumerable<decimal> source)
         {
             if (source == null)
