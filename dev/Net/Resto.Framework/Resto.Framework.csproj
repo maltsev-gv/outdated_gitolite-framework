@@ -253,6 +253,7 @@
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Reactive.Windows.Threading.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel">
       <RequiredTargetFramework>3.0</RequiredTargetFramework>
     </Reference>
@@ -1045,6 +1046,9 @@
     <Compile Include="Src\Localization\Localizer.cs" />
     <Compile Include="Src\Localization\LocalizerSettings.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
+    <Compile Include="Src\WcfCommon\Compression\GZipMessageEncoderFactory.cs" />
+    <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
+    <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElementImporter.cs" />
     <Compile Include="Src\Web\UrlShortener.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />

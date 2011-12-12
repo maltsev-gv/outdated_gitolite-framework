@@ -111,7 +111,7 @@ namespace Resto.Framework.Common
         /// <param name="path">папка для распаковки</param>
         public static void ExtractZipFile(byte[] zipData, string path)
         {
-            using (var zipFile = Ionic.Zip.ZipFile.Read(zipData))
+            using (var zipFile = Ionic.Zip.ZipFile.Read(new MemoryStream(zipData)))
             {
                 zipFile.ExtractAll(path);
             }
@@ -125,7 +125,7 @@ namespace Resto.Framework.Common
         /// <param name="encoding">кодировка</param>
         public static void ExtractZipFile(byte[] zipData, string path, Encoding encoding)
         {
-            using (var zipFile = Ionic.Zip.ZipFile.Read(zipData, null, encoding))
+            using (var zipFile = Ionic.Zip.ZipFile.Read(new MemoryStream(zipData),  new ReadOptions {Encoding = encoding}))
             {
                 zipFile.ExtractAll(path);
             }
