@@ -85,6 +85,11 @@ namespace Resto.Framework.Common
         /// </summary>
         public const decimal MaxOrderSum = 100000000m;
 
+        /// <summary>
+        /// Номер подачи для непечатаемых позиций заказа (услуг, пополнений)
+        /// </summary>
+        public const int NonPrintableOrderItemsDefaultServeGroupNumber = 0;
+
         #endregion
 
         #region Banquet, Reserve, Delivery
