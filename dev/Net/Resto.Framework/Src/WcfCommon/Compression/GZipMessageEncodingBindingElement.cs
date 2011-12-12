@@ -24,7 +24,7 @@ namespace Resto.Framework.WcfCommon.Compression
 
     //This is the binding element that, when plugged into a custom binding, will enable the GZip encoder
     public sealed class GZipMessageEncodingBindingElement 
-                        : MessageEncodingBindingElement //BindingElement
+                        : MessageEncodingBindingElement 
                         , IPolicyExportExtension
     {
 

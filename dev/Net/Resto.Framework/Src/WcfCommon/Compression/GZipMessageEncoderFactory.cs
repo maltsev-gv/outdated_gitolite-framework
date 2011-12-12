@@ -2,7 +2,6 @@
 
 using System;
 using System.IO;
-//using System.IO.Compression;
 using System.ServiceModel.Channels;
 using Ionic.Zlib;
 
@@ -52,11 +51,6 @@ namespace Resto.Framework.WcfCommon.Compression
                     throw new ArgumentNullException("messageEncoder", "A valid message encoder must be passed to the GZipEncoder");
                 innerEncoder = messageEncoder;
             }
-
-            //public override string CharSet
-            //{
-            //    get { return ""; }
-            //}
 
             public override string ContentType
             {
