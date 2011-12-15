@@ -5,6 +5,7 @@ using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using DevExpress.Data;
 using DevExpress.XtraGrid.Views.Grid;
 using JetBrains.Annotations;
 
@@ -123,7 +124,8 @@ namespace Resto.Framework.UI.Common
                     {
                         continue;
                     }
-                    string fieldName = column.Column.FieldName;
+                    string fieldName = !string.IsNullOrEmpty(column.BoundedDataId) && column.Column.UnboundType != UnboundColumnType.Bound 
+                                        ? column.BoundedDataId : column.Column.FieldName;
                     if (column.AllowPaste)
                     {
                         SetValueToObject(result, element.Value, fieldName);
