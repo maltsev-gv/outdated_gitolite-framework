@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Reactive.Linq;
@@ -94,7 +95,8 @@ namespace Resto.Framework.Common.ObjectPaths
         /// Данный метод предназначен для объединения параллельных путей, начинающихся от одного и того же типа.<br/>
         /// Для построения последовательных путей используйте семейство методов <c>LinearPath.Combine</c>.
         /// </remarks>
-        /// <seealso cref="Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
+        /// <seealso cref="Merge{T}(IEnumerable{T})"/>
+        [NotNull]
         public static Path Merge([NotNull] this Path path1, [NotNull] Path path2, [NotNull] params Path[] paths)
         {
             if (paths == null)
@@ -112,10 +114,11 @@ namespace Resto.Framework.Common.ObjectPaths
         /// Данный метод предназначен для объединения параллельных путей, начинающихся от одного и того же типа.<br/>
         /// Для построения последовательных путей используйте семейство методов <c>LinearPath.Combine</c>.
         /// </remarks>
-        /// <seealso cref="Merge(Resto.Framework.Common.ObjectPaths.ObjectPath.Path,Resto.Framework.Common.ObjectPaths.ObjectPath.Path,Resto.Framework.Common.ObjectPaths.ObjectPath.Path[])"/>
-        public static Path Merge([NotNull] System.Collections.Generic.IEnumerable<Path> paths)
+        /// <seealso cref="Merge(Path,Path,Path[])"/>
+        [NotNull]
+        public static Path Merge<T>([NotNull] this IEnumerable<T> paths) where T : Path
         {
-            return PathsComposition.MergePaths(paths);
+            return PathsComposition.MergePaths(paths.UpCast<T, Path>());
         }
 
         public static IObservable<T> CreateObservableFor<T>([NotNull] this Path path, [NotNull] T trackingObject) where T : class

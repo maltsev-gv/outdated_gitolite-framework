@@ -27,7 +27,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #region Events
             public override event PathDataChangedHandler PathDataChanged
             {
-                add 
+                add
                 {
                     if (!Subscribe(value))
                         return;
@@ -80,6 +80,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 OnPathDataChanged(dependencyObject);
             }
 
+            [NotNull]
             internal static Path MergePaths([NotNull] IEnumerable<Path> paths)
             {
                 Debug.Assert(paths != null);

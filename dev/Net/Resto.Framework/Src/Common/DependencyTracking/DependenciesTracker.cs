@@ -105,7 +105,7 @@ namespace Resto.Framework.Common.DependencyTracking
         /// </param>
         /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
         /// <param name="paths">
-        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
+        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge{Path}(IEnumerable{Path})"/>
         /// </param>
         /// <returns>
         /// <see cref="DependenciesTracker{T}"/> для fluent-синтаксиса
@@ -145,7 +145,7 @@ namespace Resto.Framework.Common.DependencyTracking
             tree.VerifyCanAddDependency<TObj>(dependentProperty);
             InvalidateRecalculationCaches();
             tree.GetNodeFor<TObj>().PropsDepsMapping
-                .Add(dependentProperty, paths.Length == 0 ? path : ObjectPath.Merge(paths.StartWith(path)),
+                .Add(dependentProperty, paths.Length == 0 ? path : paths.StartWith(path).Merge(),
                      new DependentPropertyEvaluator(obj => evaluator((TObj)obj)));
         }
 

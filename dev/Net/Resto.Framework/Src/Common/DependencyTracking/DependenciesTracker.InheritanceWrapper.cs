@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows;
 using JetBrains.Annotations;
 using Resto.Framework.Common.ObjectPaths;
@@ -67,7 +68,7 @@ namespace Resto.Framework.Common.DependencyTracking
         /// </param>
         /// <param name="path">Путь, от изменения данных в котором зависит свойство</param>
         /// <param name="paths">
-        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
+        /// Дополнительные пути. Если заданы, объединяются с <paramref name="path"/> методом <see cref="ObjectPath.Merge{Path}(IEnumerable{Path})"/>
         /// </param>
         /// <returns>
         /// <see cref="IDependenciesTrackerInheritanceWrapper{TDerived}"/> для fluent-синтаксиса
@@ -87,7 +88,7 @@ namespace Resto.Framework.Common.DependencyTracking
         /// Функция, вычисляющая значение зависимого свойства
         /// </param>
         /// <param name="additionalPaths">
-        /// Дополнительные пути. Если их задано несколько, то они объединяются методом <see cref="ObjectPath.Merge(System.Collections.Generic.IEnumerable{Resto.Framework.Common.ObjectPaths.ObjectPath.Path})"/>
+        /// Дополнительные пути. Если их задано несколько, то они объединяются методом <see cref="ObjectPath.Merge{Path}(IEnumerable{Path})"/>
         /// </param>
         /// <returns>
         /// <see cref="IDependenciesTrackerInheritanceWrapper{TDerived}"/> для fluent-синтаксиса
@@ -220,10 +221,10 @@ namespace Resto.Framework.Common.DependencyTracking
                 tracker.tree.VerifyCanOverrideDependency<TDerived>(dependentProperty);
                 tracker.InvalidateRecalculationCaches();
                 var path = additionalPaths.Length == 0
-                    ? null 
-                    : additionalPaths.Length == 1 
+                    ? null
+                    : additionalPaths.Length == 1
                         ? additionalPaths[0]
-                        : ObjectPath.Merge(additionalPaths);
+                        : additionalPaths.Merge();
 
                 Node.PropsDepsMapping
                     .Add(dependentProperty, path,

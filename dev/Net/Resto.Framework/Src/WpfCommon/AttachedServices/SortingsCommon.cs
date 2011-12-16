@@ -357,7 +357,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                 chainObjectPaths.Add(chainObjectPath);
             }
 
-            return chainObjectPaths.Count == 1 ? chainObjectPaths[0] : ObjectPath.Merge(chainObjectPaths);
+            return chainObjectPaths.Count == 1 ? chainObjectPaths[0] : chainObjectPaths.Merge();
         }
 
         private static Type GetType(string typeName, string assemblyName, IEnumerable<string> possibleNamespaces)
