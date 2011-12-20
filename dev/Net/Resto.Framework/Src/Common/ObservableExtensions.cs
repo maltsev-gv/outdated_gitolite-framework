@@ -4,31 +4,12 @@ using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Runtime.Serialization;
-using JetBrains.Annotations;
 using log4net;
 
 namespace Resto.Framework.Common
 {
     public static partial class ObservableExtensions
     {
-        public static ISubject<T> IgnoreNext<T>([NotNull] this ISubject<T> subject)
-        {
-            if (subject == null)
-                throw new ArgumentNullException("subject");
-
-            var wrapper = new Subject<T>();
-            wrapper.Where(_ => false).Subscribe(subject);
-            return wrapper;
-        }
-
-        public static IObservable<List<T>> AggregateToList<T>([NotNull] this IObservable<T> observable)
-        {
-            if (observable == null)
-                throw new ArgumentNullException("observable");
-
-            return observable.Aggregate(new List<T>(), (lst, item) => { lst.Add(item); return lst; });
-        }
-
         public static IObservable<TSource> RemotableForever<TSource>(this IObservable<TSource> source)
         {
             return new SerializableObservable<TSource>(new RemotableForeverObservable<TSource>(source));
