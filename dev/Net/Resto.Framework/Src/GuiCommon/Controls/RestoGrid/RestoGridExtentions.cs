@@ -139,17 +139,12 @@ namespace Resto.Framework.UI.Common
         /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
         public static IEnumerable<T> GetSelectedRecords<T>(this GridView gridView) where T : class
         {
-            RestoGridView view = (RestoGridView)gridView;
-
-            if (view != null)
+            int[] handles = gridView.GetSelectedRows();
+            foreach (var rowHandle in handles)
             {
-                int[] handles = view.GetSelectedRows();
-                foreach (var rowHandle in handles)
+                if (gridView.IsValidRowHandle(rowHandle) && gridView.IsDataRow(rowHandle))
                 {
-                    if (view.IsValidDataRow(rowHandle))
-                    {
-                        yield return view.GetRow<T>(rowHandle);
-                    }
+                    yield return gridView.GetRow<T>(rowHandle);
                 }
             }
         }
