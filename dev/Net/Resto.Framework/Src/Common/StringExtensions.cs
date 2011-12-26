@@ -9,21 +9,13 @@ namespace Resto.Framework.Common
 {
     public static class StringExtensions
     {
-        public const string NewLineString = @"\n";
-
+        [Pure]
         public static bool IsNullOrEmpty(this string str)
         {
             return string.IsNullOrEmpty(str);
         }
 
-        public static bool IsNullOrEmpty(this string str, bool trim)
-        {
-            if (str == null)
-                return true;
-
-            return (trim ? str.Trim().Length : str.Length) == 0;
-        }
-
+        [Pure]
         public static bool Match([NotNull] this string str, [NotNull] string pattern)
         {
             if (pattern == null)
@@ -32,6 +24,7 @@ namespace Resto.Framework.Common
             return str.Match(new Regex(pattern));
         }
 
+        [Pure]
         public static bool Match([NotNull] this string str, [NotNull] Regex regex)
         {
             if (str == null)
@@ -46,6 +39,7 @@ namespace Resto.Framework.Common
                    match.Length == str.Length;
         }
 
+        [Pure]
         public static string Capitalize([NotNull] this string str)
         {
             if (str == null)
@@ -58,6 +52,7 @@ namespace Resto.Framework.Common
 
         private static readonly Regex WordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
 
+        [Pure]
         public static string CapitalizeWords(this string str)
         {
             if (str == null)
@@ -76,6 +71,7 @@ namespace Resto.Framework.Common
         /// <param name="str">Базовая строка.</param>
         /// <param name="length">Желаемая длинна строки.</param>
         /// <returns>Полученная строка.</returns>
+        [Pure]
         public static string FitEnd(this string str, int length)
         {
             return FitEnd(str, length, ' ');
@@ -92,12 +88,13 @@ namespace Resto.Framework.Common
         /// <param name="length">Желаемая длинна строки.</param>
         /// <param name="symbol">Символ для подстановки недостающих символов.</param>
         /// <returns>Полученная строка.</returns>
+        [Pure]
         public static string FitEnd(this string str, int length, char symbol)
         {
             return str.Length < length ? str.PadLeft(length, symbol) : str.Substring(str.Length - length, length);
         }
 
-        [CanBeNull]
+        [CanBeNull, Pure]
         public static string TrimSafe([CanBeNull] this string str)
         {
             return str == null ? null : str.Trim();
@@ -117,7 +114,8 @@ namespace Resto.Framework.Common
         /// <paramref name="items"/><c> == null</c> или
         /// <paramref name="separator"/><c> == null</c>
         /// </exception>
-        public static string Join([NotNull] this IEnumerable<string> items, [NotNull] string separator)
+        [Pure]
+        public static string Join([NotNull, InstantHandle] this IEnumerable<string> items, [NotNull] string separator)
         {
             if (items == null)
                 throw new ArgumentNullException("items");
@@ -147,9 +145,11 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Indicates whether a specified string is nullNothingnullptra null reference, empty, or consists only of white-space characters.
+        /// Indicates whether a specified string is null, empty, or consists only of white-space characters.
         /// </summary>
-        /// <param name="str"></param>
+        /// <param name="str">The string to test</param>
+        /// <returns>true if the value parameter is null or <see cref="string.Empty"/>, or if value consists exclusively of white-space characters.</returns>
+        [Pure]
         public static bool IsNullOrEmptyOrWhiteSpace(this string str)
         {
             if (string.IsNullOrEmpty(str))
@@ -161,6 +161,7 @@ namespace Resto.Framework.Common
             return true;
         }
 
+        [Pure]
         public static int NullSafeLength(this string str)
         {
             return str == null
@@ -168,9 +169,11 @@ namespace Resto.Framework.Common
                        : str.Length;
         }
 
+        [Pure]
         public static string FormatNewLine(this string str)
         {
-            return string.IsNullOrEmpty(str) ? str : str.Replace(NewLineString, Environment.NewLine);
+            const string newLineString = @"\n";
+            return string.IsNullOrEmpty(str) ? str : str.Replace(newLineString, Environment.NewLine);
         }
     }
 }

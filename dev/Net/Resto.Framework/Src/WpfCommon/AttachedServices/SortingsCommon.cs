@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Globalization;
+using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -16,27 +16,11 @@ using Expression = System.Linq.Expressions.Expression;
 
 namespace Resto.Framework.WpfCommon.AttachedServices
 {
-
-    #region Converters
-    internal sealed class ViewToListCollectionViewConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return value as ListCollectionView;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return value;
-        }
-    }
-    #endregion
-
     #region Comparers
     internal abstract class PropertyComparer
     {
         private readonly string propertyPath;
-        private Func<object, IComparable> Getter { get; set; }
+        private Func<object, IComparable> getter;
 
         protected PropertyComparer(string propertyPath)
         {
@@ -45,31 +29,41 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
         protected IComparable GetPropertyValue(object obj)
         {
-            if (Getter == null)
-            {
-                var parameterExpression = Expression.Parameter(typeof(object), "obj");
+            EnsureGetterCreated(obj);
+            return getter(obj);
+        }
 
-                var splittedProperties = propertyPath.Split('.');
-                var memberExpression = Expression.Property(Expression.Convert(parameterExpression, obj.GetType()), splittedProperties[0]);
+        private void EnsureGetterCreated(object obj)
+        {
+            if (getter != null)
+                return;
 
-                for (int i = 1; i < splittedProperties.Length; i++)
-                    memberExpression = Expression.Property(memberExpression, splittedProperties[i]);
+            Debug.Print("Sortings: property path - {0}, object type - {1}", propertyPath, obj.GetType());
 
-                var lambdaExpression = Expression.Lambda(Expression.Convert(memberExpression, typeof(IComparable)), parameterExpression);
-                Getter = (Func<object, IComparable>)lambdaExpression.Compile();
-            }
-            return Getter(obj);
+            var parameterExpression = Expression.Parameter(typeof(object), "obj");
+
+            var splittedProperties = propertyPath.Split('.');
+            var memberExpression = Expression.Property(Expression.Convert(parameterExpression, obj.GetType()), splittedProperties[0]);
+
+            for (var i = 1; i < splittedProperties.Length; i++)
+                memberExpression = Expression.Property(memberExpression, splittedProperties[i]);
+
+            var lambdaExpression = Expression.Lambda(Expression.Convert(memberExpression, typeof(IComparable)), parameterExpression);
+            getter = (Func<object, IComparable>)lambdaExpression.Compile();
         }
     }
 
     internal sealed class AscendingPropertyComparer : PropertyComparer, IComparer
     {
-        public AscendingPropertyComparer(string propertyName) : base(propertyName) { }
+        public AscendingPropertyComparer(string propertyName)
+            : base(propertyName)
+        {}
 
         public int Compare(object x, object y)
         {
             var valueX = GetPropertyValue(x);
             var valueY = GetPropertyValue(y);
+
             if (Equals(valueX, valueY))
                 return 0;
             if (!(valueY is ValueType) && valueY == null)
@@ -93,7 +87,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
         public int Compare(object x, object y)
         {
-            return -ascendingPropertyComparer.Compare(x, y);
+            return -Math.Sign(ascendingPropertyComparer.Compare(x, y));
         }
     }
 
@@ -123,7 +117,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
         public int Compare(object x, object y)
         {
-            return -comparer(x, y);
+            return -Math.Sign(comparer(x, y));
         }
     }
     #endregion
@@ -244,9 +238,6 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         {
             return GetObjectPath(GetAssemblyName(), GetNamespaces(), GetSortingDataPaths());
         }
-
-        protected abstract IComparer GetCustomComparer();
-        protected abstract INotifyCollectionChanged GetCollection();
         #endregion
 
         #region Property Changed Handlers
@@ -329,7 +320,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #region Methods
         private static ObjectPath.Path GetObjectPath(string assemblyNameString, string namespacesString, string sortingDataPathsString)
         {
-            if (assemblyNameString.IsNullOrEmpty(true) || namespacesString.IsNullOrEmpty(true) || sortingDataPathsString.IsNullOrEmpty(true))
+            if (assemblyNameString.IsNullOrEmptyOrWhiteSpace() || namespacesString.IsNullOrEmptyOrWhiteSpace() || sortingDataPathsString.IsNullOrEmptyOrWhiteSpace())
                 return null;
 
             assemblyNameString = assemblyNameString.Trim();
@@ -364,8 +355,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         {
             var type = possibleNamespaces
                 .Select(ns => GetTypeByName(ns + "." + typeName + ", " + assemblyName))
-                .Where(t => t != null)
-                .FirstOrDefault();
+                .FirstOrDefault(t => t != null);
 
             if (type == null)
                 throw new Exception(string.Format("Type '{0}' in namespaces {1} not exists", typeName,
@@ -388,14 +378,14 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         // Returns: ["Resto.Front.Model", "Resto.Front.Model.Reserves"]
         private static IEnumerable<string> GetNamespacesList(string namespaces)
         {
-            return namespaces.Split(';').Where(s => !s.IsNullOrEmpty(true)).Select(s => s.Trim());
+            return namespaces.Split(';').Where(s => !s.IsNullOrEmptyOrWhiteSpace()).Select(s => s.Trim());
         }
 
         // Input string syntax: "(Type1.DP1).(Type2.DP2);(Type3.DP3).(Type4.DP4)"
         // Returns: ["(Type1.DP1).(Type2.DP2)", "(Type3.DP3).(Type4.DP4)"]
         private static IEnumerable<string> GetChainPaths(string paths)
         {
-            return paths.Split(';').Where(s => !s.IsNullOrEmpty(true)).Select(s => s.Trim());
+            return paths.Split(';').Where(s => !s.IsNullOrEmptyOrWhiteSpace()).Select(s => s.Trim());
         }
 
         // Input string syntax: "(Type1.DP1).(Type2.DP2)"

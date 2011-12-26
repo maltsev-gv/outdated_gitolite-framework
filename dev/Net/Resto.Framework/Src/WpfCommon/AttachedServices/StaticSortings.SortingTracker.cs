@@ -69,7 +69,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                 return StaticSortings.GetSortingDataPaths(itemsControl);
             }
 
-            protected override IComparer GetCustomComparer()
+            private IComparer GetCustomComparer()
             {
                 var sortDirection = GetSortDirection(itemsControl);
                 var propertyName = GetPropertyName(itemsControl);
@@ -92,7 +92,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                            : new DescendingComparer(comparer);
             }
 
-            protected override INotifyCollectionChanged GetCollection()
+            private INotifyCollectionChanged GetCollection()
             {
                 if (Path == null || View == null)
                     return null;

@@ -79,7 +79,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                 return DynamicSortings.GetSortingDataPaths(button);
             }
 
-            protected override IComparer GetCustomComparer()
+            private IComparer GetCustomComparer()
             {
                 if (!button.IsChecked.HasValue)
                     return null;
@@ -105,7 +105,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                            : new DescendingComparer(comparer);
             }
 
-            protected override INotifyCollectionChanged GetCollection()
+            private INotifyCollectionChanged GetCollection()
             {
                 if (Path == null || !button.IsChecked.HasValue)
                     return null;
