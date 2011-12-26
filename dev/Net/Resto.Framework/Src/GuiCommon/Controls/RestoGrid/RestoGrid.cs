@@ -699,6 +699,11 @@ namespace Resto.Framework.UI.Common
 
             try
             {
+
+                if (val1 == null && val2 == null) return 0;
+                if (val1 == null) return -1;
+                if (val2 == null) return 1;
+
                 var num1String = val1.ToString();
                 var num2String = val2.ToString();
 
