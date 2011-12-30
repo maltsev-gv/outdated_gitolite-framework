@@ -248,6 +248,17 @@ namespace Resto.Framework.Common
                                       {{DialogResult.Yes, yesButtonCaption}, {DialogResult.No, noButtonCaption}});
         }
 
+        /// <summary>
+        /// Показывает модальный диалог с кнопками подтверждения, альтернативного выбора и отмены. 
+        /// Заголовок всех кнопок можно менять.
+        /// </summary>
+        public static DialogResult ShowExtraConfirmationDialog(IWin32Window owner, string text, string caption,
+                                                               string yesButtonCaption, string noButtonCaption, string cancelButtonCaption)
+        {
+            return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
+                                  MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                                  new Dictionary<DialogResult, string> { { DialogResult.Yes, yesButtonCaption }, { DialogResult.No, noButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
+        }
         #endregion
 
         #region Yes/No
