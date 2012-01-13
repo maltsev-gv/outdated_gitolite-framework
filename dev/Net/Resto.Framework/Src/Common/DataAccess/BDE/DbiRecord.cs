@@ -800,12 +800,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
                 Dbi.CheckError(uiRet);
 
-                DateTime dateTime = new DateTime();
-                dateTime.AddHours(hour);
-                dateTime.AddMinutes(minutes);
-                dateTime.AddMilliseconds(mseconds);
-
-                return dateTime;
+                var dateTime = new DateTime();
+                return dateTime
+                    .AddHours(hour)
+                    .AddMinutes(minutes)
+                    .AddMilliseconds(mseconds);
             }
         }
 
