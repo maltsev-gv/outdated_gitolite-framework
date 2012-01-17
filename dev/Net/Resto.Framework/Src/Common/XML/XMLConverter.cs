@@ -11,10 +11,10 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
-    public class XMLConverter
+    public static class XMLConverter
     {
         #region Nested types
-
+        [PublicAPI]
         public sealed class StringWriterWithEncoding : StringWriter
         {
             private readonly Encoding encoding;
@@ -35,67 +35,90 @@ namespace Resto.Framework.Xml
                 get { return encoding; }
             }
         }
-
         #endregion
 
-        private static readonly Dictionary<Type, ITypeConverter> converters = new Dictionary<Type, ITypeConverter>();
-        public static Dictionary<Type, ITypeConverter> Converters
-        {
-            get
-            {
-                return converters;
-            }
-        }
+        #region Consts
+        private const string AttrType = "cls";
+        #endregion
 
-        private const string ATTR_TYPE = "cls";
+        private static readonly object convertersLock = new object();
+        private static readonly Dictionary<Type, ITypeConverter> converters = new Dictionary<Type, ITypeConverter>();
 
         static XMLConverter()
         {
-            converters[typeof(int)] = new IntConverter();
-            converters[typeof(bool)] = new BooleanConverter();
-            converters[typeof(bool?)] = new BooleanConverter();
-            converters[typeof(Boolean)] = new BooleanConverter();
-            converters[typeof(Int32)] = new IntConverter();
-            converters[typeof(long)] = new LongConverter();
-            converters[typeof(Int64)] = new LongConverter();
-            converters[typeof(decimal)] = new DecimalConverter();
-            converters[typeof(float)] = new FloatConverter();
-            converters[typeof(double)] = new DoubleConverter();
-            converters[typeof(string)] = new StringConverter();
-            converters[typeof(Color)] = new RMSColorConverter();
-            converters[typeof(DateTime)] = new DateConverter();
-            converters[typeof(TimeSpan)] = new TimeSpanConverter();
-            converters[typeof(Guid)] = new GuidConverter();
-            converters[typeof(Type)] = new TypeByNameConverter();
-            converters[typeof(FieldInfo)] = new FieldByNameConverter();
-            converters[typeof(Byte)] = new ByteConverter();
+            lock (convertersLock)
+            {
+                converters[typeof(int)] = new IntConverter();
+                converters[typeof(bool)] = new BooleanConverter();
+                converters[typeof(bool?)] = new BooleanConverter();
+                converters[typeof(Boolean)] = new BooleanConverter();
+                converters[typeof(Int32)] = new IntConverter();
+                converters[typeof(long)] = new LongConverter();
+                converters[typeof(Int64)] = new LongConverter();
+                converters[typeof(decimal)] = new DecimalConverter();
+                converters[typeof(float)] = new FloatConverter();
+                converters[typeof(double)] = new DoubleConverter();
+                converters[typeof(string)] = new StringConverter();
+                converters[typeof(Color)] = new RMSColorConverter();
+                converters[typeof(DateTime)] = new DateConverter();
+                converters[typeof(TimeSpan)] = new TimeSpanConverter();
+                converters[typeof(Guid)] = new GuidConverter();
+                converters[typeof(Type)] = new TypeByNameConverter();
+                converters[typeof(FieldInfo)] = new FieldByNameConverter();
+                converters[typeof(Byte)] = new ByteConverter();
+            }
         }
 
-        public static ITypeConverter GetConverter(Type type)
+        public static void AddConverter([NotNull] Type type, [NotNull] ITypeConverter typeConverter)
         {
-            ITypeConverter result;
-            // сначала ищем в кеше конвертер для запрошенного типа
-            if (converters.TryGetValue(type, out result))
+            if (type == null)
+                throw new ArgumentNullException("type");
+            if (typeConverter == null)
+                throw new ArgumentNullException("typeConverter");
+
+            lock (convertersLock)
             {
+                converters[type] = typeConverter;
+            }
+        }
+
+        public static void RemoveConverter([NotNull] Type type)
+        {
+            if (type == null)
+                throw new ArgumentNullException("type");
+
+            lock (convertersLock)
+            {
+                converters.Remove(type);
+            }
+        }
+
+        [NotNull]
+        public static ITypeConverter GetConverter([NotNull] Type type)
+        {
+            if (type == null)
+                throw new ArgumentNullException("type");
+
+            lock (convertersLock)
+            {
+                ITypeConverter result;
+                // сначала ищем в кеше конвертер для запрошенного типа
+                if (converters.TryGetValue(type, out result))
+                    return result;
+
+                // если не находим - разворачиваем Nullable<T> в T (конвертер для них один и тот же)
+                if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+                    type = type.GetGenericArguments()[0];
+
+                // снова ищем в кеша
+                if (converters.TryGetValue(type, out result))
+                    return result;
+
+                // если не нашли до сих пор - создаем новый конвертер и помещаем в кеш
+                result = CreateConverter(type);
+                converters[type] = result;
                 return result;
             }
-
-            // если не находим - разворачиваем Nullable<T> в T (конвертер для них один и тот же)
-            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
-            {
-                type = type.GetGenericArguments()[0];
-            }
-
-            // снова ищем в кеша
-            if (converters.TryGetValue(type, out result))
-            {
-                return result;
-            }
-
-            // если не нашли до сих пор - создаем новый конвертер и помещаем в кеш
-            result = CreateConverter(type);
-            converters[type] = result;
-            return result;
         }
 
         public static string GetXmlText(object value)
@@ -105,18 +128,18 @@ namespace Resto.Framework.Xml
 
         public static string GetXmlText(object value, WriteContext context)
         {
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
             StringWriter w = new StringWriterWithEncoding(sb, Encoding.UTF8);
-            XmlWriterSettings settings = new XmlWriterSettings
-                                             {
-                                                 CheckCharacters = false,
-                                                 Encoding = Encoding.UTF8,
-                                                 OmitXmlDeclaration = context.OmitXmlDeclaration,
-                                                 Indent = context.FancyFormat,
-                                                 CloseOutput = true
-                                             };
+            var settings = new XmlWriterSettings
+                               {
+                                   CheckCharacters = false,
+                                   Encoding = Encoding.UTF8,
+                                   OmitXmlDeclaration = context.OmitXmlDeclaration,
+                                   Indent = context.FancyFormat,
+                                   CloseOutput = true
+                               };
 
-            using (XmlWriter writer = XmlWriter.Create(w, settings))
+            using (var writer = XmlWriter.Create(w, settings))
             {
                 writer.WriteStartDocument();
                 WriteObjectElement("r", value.GetType(), value, writer, true, context);
@@ -128,7 +151,7 @@ namespace Resto.Framework.Xml
 
         public static void WriteXml<T>(Stream stream, T data, string tagName)
         {
-            using (XmlTextWriter writer = new XmlTextWriter(stream, Encoding.UTF8))
+            using (var writer = new XmlTextWriter(stream, Encoding.UTF8))
             {
                 WriteObjectXml(data, writer, tagName);
             }
@@ -151,16 +174,16 @@ namespace Resto.Framework.Xml
             else
             {
                 if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
-                {
                     type = type.GetGenericArguments()[0];
-                }
-                Type actualType = value.GetType();
-                if (value is Type) actualType = typeof(Type);
-                if (value is FieldInfo) actualType = typeof(FieldInfo);
+
+                var actualType = value.GetType();
+                if (value is Type)
+                    actualType = typeof(Type);
+                if (value is FieldInfo)
+                    actualType = typeof(FieldInfo);
                 if (actualType != type)
-                {
-                    writer.WriteAttributeString(ATTR_TYPE, EntitiesRegistryBase.GetClassName(actualType));
-                }
+                    writer.WriteAttributeString(AttrType, EntitiesRegistryBase.GetClassName(actualType));
+
                 GetConverter(actualType).WriteElementContent(writer, value, byValue, context);
             }
         }
@@ -202,10 +225,9 @@ namespace Resto.Framework.Xml
             while (reader.Read())
             {
                 if (reader.NodeType == XmlNodeType.Element)
-                {
                     return ParseElement(type, reader, context, byValue);
-                }
             }
+
             throw new ConverterException("Root element not found");
         }
 
@@ -216,7 +238,7 @@ namespace Resto.Framework.Xml
                 if (!reader.IsEmptyElement)
                     while (reader.Read())
                     {
-                        XmlNodeType nodeType = reader.NodeType;
+                        var nodeType = reader.NodeType;
                         if (nodeType == XmlNodeType.EndElement)
                         {
                             break;
@@ -230,7 +252,7 @@ namespace Resto.Framework.Xml
             }
 
             Type actualType;
-            string typeName = reader.GetAttribute(ATTR_TYPE);
+            var typeName = reader.GetAttribute(AttrType);
             if (typeName != null && (!type.IsGenericType || !typeof(ByValue<>).IsAssignableFrom(type.GetGenericTypeDefinition())))
             {
                 actualType = EntitiesRegistryBase.GetType(typeName);
@@ -247,13 +269,14 @@ namespace Resto.Framework.Xml
             {
                 actualType = type;
             }
-            ITypeConverter converter = GetConverter(actualType);
+
+            var converter = GetConverter(actualType);
             return converter.ReadElementContent(reader, byValue, context);
         }
 
         public static T DeepClone<T>(T obj)
         {
-            string xml = GetXmlText(obj);
+            var xml = GetXmlText(obj);
             return (T)ParseXml(obj.GetType(), new XmlTextReader(new StringReader(xml)), new UpdateEntitiesCache(EntityManager.INSTANCE), true);
         }
 
@@ -261,8 +284,10 @@ namespace Resto.Framework.Xml
         {
             if (ReferenceEquals(from, to))
                 return;
-            if (from.GetType() != to.GetType()) throw new ConverterException("Cannot copy objects of different types: " + from.GetType() + " and " + to.GetType());
-            CompoundConverter converter = (CompoundConverter)GetConverter(from.GetType());
+            if (from.GetType() != to.GetType())
+                throw new ConverterException("Cannot copy objects of different types: " + from.GetType() + " and " + to.GetType());
+
+            var converter = (CompoundConverter)GetConverter(from.GetType());
             converter.ShallowCopy(from, to);
         }
 
@@ -277,57 +302,43 @@ namespace Resto.Framework.Xml
             where TFrom : class
             where TTo : TFrom
         {
-            CompoundConverter converter = (CompoundConverter)GetConverter(from.GetType());
+            var converter = (CompoundConverter)GetConverter(from.GetType());
             converter.FieldsCopy(from, to);
         }
 
         private static ITypeConverter CreateConverter(Type type)
         {
             if (type.Namespace == null)
-            {
                 throw new RestoException(string.Format("Please, don't use classes without namespace. Type - {0}", type));
-            }
-
             if (type.IsPrimitive)
-            {
                 throw new ArgumentException("Converters for primitive classes should be created manually");
-            }
+
             if (type.IsEnum)
-            {
                 return new EnumConverter(type);
-            }
+
             if (IsEnumClass(type))
-            {
                 return new EnumClassConverter(type);
-            }
+
             if (CollectionConverter.IsEntityContainer(type))
-            {
                 return new CollectionConverter(type, true, true);
-            }
+
             if (CollectionConverter.IsCollection(type))
-            {
                 return new CollectionConverter(type, false, CollectionConverter.IsNullsAllowed(type));
-            }
+
             if (DictionaryConverter.IsDictionary(type))
-            {
                 return new DictionaryConverter(type);
-            }
+
             if (ByValueConverter.IsEntityContainer(type))
-            {
                 return new ByValueConverter(type);
-            }
+
             if (typeof(Type).IsAssignableFrom(type))
-            {
                 return new TypeByNameConverter();
-            }
+
             if (typeof(FieldInfo).IsAssignableFrom(type))
-            {
                 return new FieldByNameConverter();
-            }
+
             if (!type.Namespace.StartsWith("System"))
-            {
                 return new CompoundConverter(type);
-            }
 
             throw new ArgumentException("Cannot create converter for " + type);
         }
@@ -349,23 +360,24 @@ namespace Resto.Framework.Xml
 
         public static string ObjectToString(object value, int depth)
         {
-            if (value == null) return "null";
+            if (value == null)
+                return "null";
 
-            ITypeConverter converter = GetConverter(value.GetType());
+            var converter = GetConverter(value.GetType());
             return converter.ObjectToString(value, depth);
         }
 
         public static bool ContentEquals(object o1, object o2)
         {
-            if (o1 == o2) return true;
-            if (o1 == null || o2 == null) return false;
+            if (o1 == o2)
+                return true;
+            if (o1 == null || o2 == null)
+                return false;
 
-            string xml1 = GetXmlText(o1);
-            string xml2 = GetXmlText(o2);
+            var xml1 = GetXmlText(o1);
+            var xml2 = GetXmlText(o2);
 
             return xml1 == xml2;
         }
-
     }
-
 }
