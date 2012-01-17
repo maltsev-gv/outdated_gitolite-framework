@@ -46,27 +46,24 @@ namespace Resto.Framework.Xml
 
         static XMLConverter()
         {
-            lock (convertersLock)
-            {
-                converters[typeof(int)] = new IntConverter();
-                converters[typeof(bool)] = new BooleanConverter();
-                converters[typeof(bool?)] = new BooleanConverter();
-                converters[typeof(Boolean)] = new BooleanConverter();
-                converters[typeof(Int32)] = new IntConverter();
-                converters[typeof(long)] = new LongConverter();
-                converters[typeof(Int64)] = new LongConverter();
-                converters[typeof(decimal)] = new DecimalConverter();
-                converters[typeof(float)] = new FloatConverter();
-                converters[typeof(double)] = new DoubleConverter();
-                converters[typeof(string)] = new StringConverter();
-                converters[typeof(Color)] = new RMSColorConverter();
-                converters[typeof(DateTime)] = new DateConverter();
-                converters[typeof(TimeSpan)] = new TimeSpanConverter();
-                converters[typeof(Guid)] = new GuidConverter();
-                converters[typeof(Type)] = new TypeByNameConverter();
-                converters[typeof(FieldInfo)] = new FieldByNameConverter();
-                converters[typeof(Byte)] = new ByteConverter();
-            }
+            converters[typeof(int)] = new IntConverter();
+            converters[typeof(bool)] = new BooleanConverter();
+            converters[typeof(bool?)] = new BooleanConverter();
+            converters[typeof(Boolean)] = new BooleanConverter();
+            converters[typeof(Int32)] = new IntConverter();
+            converters[typeof(long)] = new LongConverter();
+            converters[typeof(Int64)] = new LongConverter();
+            converters[typeof(decimal)] = new DecimalConverter();
+            converters[typeof(float)] = new FloatConverter();
+            converters[typeof(double)] = new DoubleConverter();
+            converters[typeof(string)] = new StringConverter();
+            converters[typeof(Color)] = new RMSColorConverter();
+            converters[typeof(DateTime)] = new DateConverter();
+            converters[typeof(TimeSpan)] = new TimeSpanConverter();
+            converters[typeof(Guid)] = new GuidConverter();
+            converters[typeof(Type)] = new TypeByNameConverter();
+            converters[typeof(FieldInfo)] = new FieldByNameConverter();
+            converters[typeof(Byte)] = new ByteConverter();
         }
 
         public static void AddConverter([NotNull] Type type, [NotNull] ITypeConverter typeConverter)
