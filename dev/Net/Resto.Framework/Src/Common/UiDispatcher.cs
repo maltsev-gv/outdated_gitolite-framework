@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
@@ -63,7 +64,6 @@ namespace Resto.Framework.Common
         }
 
         #region ExecuteInUiDispatcherAsync
-
         public static void ExecuteAsync(this Action action)
         {
             AppDispatcher.BeginInvoke(DispatcherPriority.Send, action);
@@ -102,62 +102,60 @@ namespace Resto.Framework.Common
                 operation.Completed += (o, e) => callback((TResult)operation.Result);
             }
         }
-
         #endregion
 
         #region ExecuteInUiDispatcher
-
-        public static void Execute(this Action action)
+        public static void Execute([InstantHandle] this Action action)
         {
             InvokeAction(action);
         }
 
-        public static void Execute(this Action action, DispatcherPriority priority)
+        public static void Execute([InstantHandle] this Action action, DispatcherPriority priority)
         {
             InvokeAction(priority, action);
         }
 
-        public static void Execute<T1>(this Action<T1> action, T1 arg1)
+        public static void Execute<T1>([InstantHandle] this Action<T1> action, T1 arg1)
         {
             InvokeAction(action, arg1);
         }
 
-        public static void Execute<T1, T2>(this Action<T1, T2> action, T1 arg1, T2 arg2)
+        public static void Execute<T1, T2>([InstantHandle] this Action<T1, T2> action, T1 arg1, T2 arg2)
         {
             InvokeAction(action, arg1, arg2);
         }
 
-        public static void Execute<T1, T2, T3>(this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
+        public static void Execute<T1, T2, T3>([InstantHandle] this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
         {
             InvokeAction(action, arg1, arg2, arg3);
         }
 
-        public static TResult Execute<TResult>(this Func<TResult> func)
+        public static TResult Execute<TResult>([InstantHandle] this Func<TResult> func)
         {
             return InvokeFunc<TResult>(func);
         }
 
-        public static TResult Execute<TResult>(this Func<TResult> func, DispatcherPriority priority)
+        public static TResult Execute<TResult>([InstantHandle] this Func<TResult> func, DispatcherPriority priority)
         {
             return InvokeFunc<TResult>(priority, func);
         }
 
-        public static TResult Execute<T1, TResult>(this Func<T1, TResult> func, T1 arg1)
+        public static TResult Execute<T1, TResult>([InstantHandle] this Func<T1, TResult> func, T1 arg1)
         {
             return InvokeFunc<TResult>(func, arg1);
         }
 
-        public static TResult Execute<T1, T2, TResult>(this Func<T1, T2, TResult> func, T1 arg1, T2 arg2)
+        public static TResult Execute<T1, T2, TResult>([InstantHandle] this Func<T1, T2, TResult> func, T1 arg1, T2 arg2)
         {
             return InvokeFunc<TResult>(func, arg1, arg2);
         }
 
-        public static TResult Execute<T1, T2, T3, TResult>(this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
+        public static TResult Execute<T1, T2, T3, TResult>([InstantHandle] this Func<T1, T2, T3, TResult> func, T1 arg1, T2 arg2, T3 arg3)
         {
             return InvokeFunc<TResult>(func, arg1, arg2, arg3);
         }
 
-        public static TResult Execute<T1, T2, T3, T4, TResult>(this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
+        public static TResult Execute<T1, T2, T3, T4, TResult>([InstantHandle] this Func<T1, T2, T3, T4, TResult> func, T1 arg1, T2 arg2, T3 arg3, T4 arg4)
         {
             return InvokeFunc<TResult>(func, arg1, arg2, arg3, arg4);
         }
@@ -263,8 +261,6 @@ namespace Resto.Framework.Common
                 get { return StackTraceString; }
             }
         }
-
         #endregion
-
     }
 }
