@@ -90,6 +90,11 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int NonPrintableOrderItemsDefaultServeGroupNumber = 0;
 
+        /// <summary>
+        /// Время, отведённое на подачу приготовленных блюда
+        /// </summary>
+        public static readonly TimeSpan DefaultServeDuration = TimeSpan.FromSeconds(90);
+
         #endregion
 
         #region Banquet, Reserve, Delivery
