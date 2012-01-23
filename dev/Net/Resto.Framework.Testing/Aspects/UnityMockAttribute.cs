@@ -23,7 +23,7 @@ namespace Resto.Framework.Testing.Aspects
         }
     }
 
-    public class UnityFactoryMockAttribute : UnityMockAttribute
+    public sealed class UnityFactoryMockAttribute : UnityMockAttribute
     {
         public UnityFactoryMockAttribute(Type type) : base(type) { }
 

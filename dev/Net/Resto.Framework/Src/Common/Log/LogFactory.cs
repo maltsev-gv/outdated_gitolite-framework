@@ -1,3 +1,5 @@
+using Microsoft.Practices.Unity;
+
 namespace Resto.Framework.Common
 {
     /// <summary>

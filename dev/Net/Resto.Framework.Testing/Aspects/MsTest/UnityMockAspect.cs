@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.Remoting.Messaging;
+using Microsoft.Practices.Unity;
 using Moq;
 using TestContext = Microsoft.VisualStudio.TestTools.UnitTesting.TestContext;
 

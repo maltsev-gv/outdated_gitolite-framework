@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using DevExpress.Utils.Controls;
 using DevExpress.XtraEditors;
 using JetBrains.Annotations;
+using Microsoft.Practices.Unity;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
