@@ -11,6 +11,7 @@ using DevExpress.Utils;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Registrator;
+using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
@@ -830,6 +831,14 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Вовзаращает true, если в панели заголовков колонок используется FieldChooser.
+        /// </summary>
+        protected bool IsUsedFieldChooserInColumnPanel(GridHitInfo hi)
+        {
+            return UseFieldChooser || hi.InColumnPanel;
+        }
+
         #endregion Implementation
 
         #region Event Handlers
@@ -1015,10 +1024,9 @@ namespace Resto.Framework.UI.Common
         {
             CheckInitilization();
 
-            GridColumn column = e.DragObject as GridColumn;
-            if (column != null &&
-                e.DropInfo.Index < 0 &&
-                !columnsRemovingAvailable)
+            //в случае перетаскивания BandedGridColumn, объектом является GridBand
+            bool isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
+            if (isColumn && e.DropInfo.Index < 0 && !columnsRemovingAvailable)
             {
                 e.DropInfo.Valid = false;
             }
@@ -1068,9 +1076,9 @@ namespace Resto.Framework.UI.Common
         private void view_MouseDown(object sender, MouseEventArgs e)
         {
             GridView view = MainView as GridView;
-
             GridHitInfo info = view.CalcHitInfo(e.Location);
-            if (useFieldChooser && info.InColumnPanel)
+
+            if (IsUsedFieldChooserInColumnPanel(info))
             {
                 return;
             }
