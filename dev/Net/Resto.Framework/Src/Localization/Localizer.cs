@@ -200,11 +200,13 @@ namespace Resto.Framework.Localization
         {
             lock (dataSync)
             {
-                var str = dataStringCache.ContainsKey(code) ? dataStringCache[code] : resourceManager.GetString(code);
+                string str;
+                if (!dataStringCache.TryGetValue(code, out str))
+                    str = resourceManager.GetString(code);
+
                 if (str == null)
-                {
                     throw new RestoException(String.Format("String resource with key \"{0}\" is not registered", code));
-                }
+
                 return str.Replace("\\n", "\n").Replace("\\t", "\t");
             }
         }

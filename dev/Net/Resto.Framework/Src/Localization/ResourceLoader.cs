@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Resources;
@@ -134,13 +135,13 @@ namespace Resto.Framework.Localization
                     if (resourceValue is string)
                     {
                         var customResourceString = (string)resourceValue;
-                        var stringFromInternalResources = resourceManager.GetString(resourceKey);
+                        var defaultResourceString = resourceManager.GetString(resourceKey, CultureInfo.InvariantCulture);
                         // Защита от падений при несовпадении параметров строки-шаблона
-                        if (stringFromInternalResources != null
-                            && GetMaxFormatParameterNumber(stringFromInternalResources)
+                        if (defaultResourceString != null
+                            && GetMaxFormatParameterNumber(defaultResourceString)
                             != GetMaxFormatParameterNumber(customResourceString))
                         {
-                            dataStringCache[resourceKey] = stringFromInternalResources;
+                            dataStringCache[resourceKey] = defaultResourceString;
                         }
                         else
                         {
