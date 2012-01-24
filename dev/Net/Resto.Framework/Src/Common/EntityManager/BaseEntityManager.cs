@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -12,68 +12,68 @@ namespace Resto.Framework.Data
     public interface IBaseEntityManager
     {
         /// <summary>
-        /// Текущая версия PE
+        /// РўРµРєСѓС‰Р°СЏ РІРµСЂСЃРёСЏ PE
         /// </summary>
         int EntitiesUpdateRevision { get; }
         /// <summary>
-        /// Очищает EM, выставляет ревизию в -1
+        /// РћС‡РёС‰Р°РµС‚ EM, РІС‹СЃС‚Р°РІР»СЏРµС‚ СЂРµРІРёР·РёСЋ РІ -1
         /// </summary>
         void Reset();
         /// <summary>
-        /// Сохраняте PE в кэш
+        /// РЎРѕС…СЂР°РЅСЏС‚Рµ PE РІ РєСЌС€
         /// </summary>
         void SaveEntities();
         /// <summary>
-        /// Загружает PE из кэша
+        /// Р—Р°РіСЂСѓР¶Р°РµС‚ PE РёР· РєСЌС€Р°
         /// </summary>
-        /// <returns>Весь кэш PE одним объектом</returns>
+        /// <returns>Р’РµСЃСЊ РєСЌС€ PE РѕРґРЅРёРј РѕР±СЉРµРєС‚РѕРј</returns>
         [CanBeNull]
         ParsedEntitiesUpdate LoadEntites();
         /// <summary>
-        /// Разбирает оновление пришедшее с сервера
+        /// Р Р°Р·Р±РёСЂР°РµС‚ РѕРЅРѕРІР»РµРЅРёРµ РїСЂРёС€РµРґС€РµРµ СЃ СЃРµСЂРІРµСЂР°
         /// </summary>
-        /// <param name="update">Апдейт</param>
-        /// <returns>Разобранные PE</returns>
+        /// <param name="update">РђРїРґРµР№С‚</param>
+        /// <returns>Р Р°Р·РѕР±СЂР°РЅРЅС‹Рµ PE</returns>
         [CanBeNull]
         ParsedEntitiesUpdate ParseUpdate(EntitiesUpdate update);
         /// <summary>
-        /// Обработка разробранного обновление пришедшего с сервера или загруженного из кэша
+        /// РћР±СЂР°Р±РѕС‚РєР° СЂР°Р·СЂРѕР±СЂР°РЅРЅРѕРіРѕ РѕР±РЅРѕРІР»РµРЅРёРµ РїСЂРёС€РµРґС€РµРіРѕ СЃ СЃРµСЂРІРµСЂР° РёР»Рё Р·Р°РіСЂСѓР¶РµРЅРЅРѕРіРѕ РёР· РєСЌС€Р°
         /// </summary>
-        /// <param name="update">Разобранный апдейт</param>
-        /// <returns>Успешно ли был обработан апдейт</returns>
+        /// <param name="update">Р Р°Р·РѕР±СЂР°РЅРЅС‹Р№ Р°РїРґРµР№С‚</param>
+        /// <returns>РЈСЃРїРµС€РЅРѕ Р»Рё Р±С‹Р» РѕР±СЂР°Р±РѕС‚Р°РЅ Р°РїРґРµР№С‚</returns>
         bool OnDataUpdate(ParsedEntitiesUpdate update);
         /// <summary>
-        /// Содержет ли EM PE c таким id
+        /// РЎРѕРґРµСЂР¶РµС‚ Р»Рё EM PE c С‚Р°РєРёРј id
         /// </summary>
         /// <param name="id">GUID PE</param>
         /// <returns></returns>
         bool Contains(Guid id);
         /// <summary>
-        /// Содержет ли EM PE c таким id типа T
+        /// РЎРѕРґРµСЂР¶РµС‚ Р»Рё EM PE c С‚Р°РєРёРј id С‚РёРїР° T
         /// </summary>
-        /// <typeparam name="T">Тип PE</typeparam>
+        /// <typeparam name="T">РўРёРї PE</typeparam>
         /// <param name="id">GUID PE</param>
         /// <returns></returns>
         bool Contains<T>(Guid id) where T : PersistedEntity;
         /// <summary>
-        /// Содежит ли PE этот объект
+        /// РЎРѕРґРµР¶РёС‚ Р»Рё PE СЌС‚РѕС‚ РѕР±СЉРµРєС‚
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
         bool Contains(PersistedEntity entity);
         /// <summary>
-        /// Получение не типизированного объекта из EM
+        /// РџРѕР»СѓС‡РµРЅРёРµ РЅРµ С‚РёРїРёР·РёСЂРѕРІР°РЅРЅРѕРіРѕ РѕР±СЉРµРєС‚Р° РёР· EM
         /// </summary>
         /// <param name="id"></param>
-        /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
+        /// <exception cref="KeyNotFoundException">Р•СЃР»Рё Р±С‹Р» РїРµСЂРµРґР°РЅ Id РѕР±СЉРµРєС‚Р°, РєРѕС‚РѕСЂС‹Р№ РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РІ РєСЌС€Рµ</exception>
         /// <returns></returns>
         [NotNull]
         PersistedEntity Get(Guid id);
         /// <summary>
-        /// Получение объекта из EM по идентификатору и типу
+        /// РџРѕР»СѓС‡РµРЅРёРµ РѕР±СЉРµРєС‚Р° РёР· EM РїРѕ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂСѓ Рё С‚РёРїСѓ
         /// </summary>
-        /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
-        /// <typeparam name="T">Тип PE</typeparam>
+        /// <exception cref="KeyNotFoundException">Р•СЃР»Рё Р±С‹Р» РїРµСЂРµРґР°РЅ Id РѕР±СЉРµРєС‚Р°, РєРѕС‚РѕСЂС‹Р№ РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РІ РєСЌС€Рµ</exception>
+        /// <typeparam name="T">РўРёРї PE</typeparam>
         /// <param name="id"></param>
         /// <returns></returns>
         T Get<T>(Guid id) where T : PersistedEntity;
@@ -90,29 +90,29 @@ namespace Resto.Framework.Data
         void CallEntityEvent(PersistedEntity entity, EntityEventType eventType);
 
         /// <summary>
-        /// Добавление подписки на события изменения всех объектов типа PersistedEntity
+        /// Р”РѕР±Р°РІР»РµРЅРёРµ РїРѕРґРїРёСЃРєРё РЅР° СЃРѕР±С‹С‚РёСЏ РёР·РјРµРЅРµРЅРёСЏ РІСЃРµС… РѕР±СЉРµРєС‚РѕРІ С‚РёРїР° PersistedEntity
         /// </summary>
         /// <param name="type"></param>
         /// <param name="listener"></param>
         void AddListener(Type type, EntityEventListener listener);
 
         /// <summary>
-        /// Удаление подписки на события изменения всех объектов типа PersistedEntity
+        /// РЈРґР°Р»РµРЅРёРµ РїРѕРґРїРёСЃРєРё РЅР° СЃРѕР±С‹С‚РёСЏ РёР·РјРµРЅРµРЅРёСЏ РІСЃРµС… РѕР±СЉРµРєС‚РѕРІ С‚РёРїР° PersistedEntity
         /// </summary>
         /// <param name="type"></param>
         /// <param name="listener"></param>
         void RemoveListener(Type type, EntityEventListener listener);
 
         /// <summary>
-        /// Добавление подписки на события изменения всех объектов типа
+        /// Р”РѕР±Р°РІР»РµРЅРёРµ РїРѕРґРїРёСЃРєРё РЅР° СЃРѕР±С‹С‚РёСЏ РёР·РјРµРЅРµРЅРёСЏ РІСЃРµС… РѕР±СЉРµРєС‚РѕРІ С‚РёРїР°
         /// </summary>
-        /// <typeparam name="T">Тип объектов</typeparam>
+        /// <typeparam name="T">РўРёРї РѕР±СЉРµРєС‚РѕРІ</typeparam>
         /// <param name="listener"></param>
         void AddListener<T>(EntityEventListener<T> listener) where T : PersistedEntity;
         /// <summary>
-        /// Удаление подписки на события изменения всех объектов типа
+        /// РЈРґР°Р»РµРЅРёРµ РїРѕРґРїРёСЃРєРё РЅР° СЃРѕР±С‹С‚РёСЏ РёР·РјРµРЅРµРЅРёСЏ РІСЃРµС… РѕР±СЉРµРєС‚РѕРІ С‚РёРїР°
         /// </summary>
-        /// <typeparam name="T">Тип объектов</typeparam>
+        /// <typeparam name="T">РўРёРї РѕР±СЉРµРєС‚РѕРІ</typeparam>
         /// <param name="listener"></param>
         void RemoveListener<T>(EntityEventListener<T> listener) where T : PersistedEntity;
     }
@@ -195,11 +195,11 @@ namespace Resto.Framework.Data
         #region Entities
 
         /// <summary>
-        /// Приходит ли entity в апдейтах с сервера или создается локально
+        /// РџСЂРёС…РѕРґРёС‚ Р»Рё entity РІ Р°РїРґРµР№С‚Р°С… СЃ СЃРµСЂРІРµСЂР° РёР»Рё СЃРѕР·РґР°РµС‚СЃСЏ Р»РѕРєР°Р»СЊРЅРѕ
         /// </summary>
         /// <param name="entity">Entity</param>
-        /// <returns>true - entity приходит в апдейтах с сервера / 
-        /// false - entity не приходит в апдейтах с сервера (создается локально)</returns>
+        /// <returns>true - entity РїСЂРёС…РѕРґРёС‚ РІ Р°РїРґРµР№С‚Р°С… СЃ СЃРµСЂРІРµСЂР° / 
+        /// false - entity РЅРµ РїСЂРёС…РѕРґРёС‚ РІ Р°РїРґРµР№С‚Р°С… СЃ СЃРµСЂРІРµСЂР° (СЃРѕР·РґР°РµС‚СЃСЏ Р»РѕРєР°Р»СЊРЅРѕ)</returns>
         protected virtual bool IsServerSideEntity(Entity entity)
         {
             return true;
@@ -322,7 +322,7 @@ namespace Resto.Framework.Data
                     throw new RestoException("Entity with same id already exists: " + entity.Id);
                 }
 
-                Type type = GetRootType(entity.GetType());
+                var type = GetRootType(entity.GetType());
 
                 EntityList<PersistedEntity> list;
                 if (!entitiesByType.TryGetValue(type, out list))
@@ -405,9 +405,7 @@ namespace Resto.Framework.Data
                 if (list.Count == 0) return null;
                 if ((raiseExceptionOnIncorrectState) && (list.Count > 1))
                 {
-                    string errorStr = String.Format(
-                        "Too many instances of '{0}': {1}. Must be only one.",
-                        typeof(TEntity).Name, list.Count);
+                    var errorStr = string.Format("Too many instances of '{0}': {1}. Must be only one.", typeof(TEntity).Name, list.Count);
                     Log.Error(errorStr);
                     throw new RestoException(errorStr);
                 }
@@ -420,8 +418,7 @@ namespace Resto.Framework.Data
         }
 
         protected virtual void RemoveInternal(PersistedEntity entity)
-        {
-        }
+        {}
 
         protected void Remove(PersistedEntity entity)
         {
@@ -433,7 +430,7 @@ namespace Resto.Framework.Data
                     throw new RestoException("Entity with give id does not exists: " + entity.Id);
                 }
 
-                EntityList<PersistedEntity> list = entitiesByType[GetRootType(entity.GetType())];
+                var list = entitiesByType[GetRootType(entity.GetType())];
                 list.Remove(entity);
                 entities.Remove(entity.Id);
                 RemoveInternal(entity);
@@ -453,7 +450,7 @@ namespace Resto.Framework.Data
         {
             if (Contains(entity.Id))
             {
-                TEntity mainEntity = (TEntity)Get(entity.Id);
+                var mainEntity = (TEntity)Get(entity.Id);
                 if (mainEntity == entity)
                 {
                     throw new RestoException("Merge can be called on copied entities only");
@@ -463,7 +460,7 @@ namespace Resto.Framework.Data
             }
             else
             {
-                TEntity mainEntity = XMLConverter.DeepClone(entity);
+                var mainEntity = XMLConverter.DeepClone(entity);
                 return mainEntity;
             }
         }
@@ -472,7 +469,7 @@ namespace Resto.Framework.Data
         {
             if (update.Revision == entitiesUpdateRevision && update.Items.Count == 0)
             {
-                //Если не изменилась ни ревизия, ни один объект, то это пустой update, просто выходим
+                //Р•СЃР»Рё РЅРµ РёР·РјРµРЅРёР»Р°СЃСЊ РЅРё СЂРµРІРёР·РёСЏ, РЅРё РѕРґРёРЅ РѕР±СЉРµРєС‚, С‚Рѕ СЌС‚Рѕ РїСѓСЃС‚РѕР№ update, РїСЂРѕСЃС‚Рѕ РІС‹С…РѕРґРёРј
                 return true;
             }
 
@@ -482,7 +479,7 @@ namespace Resto.Framework.Data
                 return false;
             }
 
-            // помещать события об изменении объектов будем в список - добавление в него быстрей, чем в коллекцию
+            // РїРѕРјРµС‰Р°С‚СЊ СЃРѕР±С‹С‚РёСЏ РѕР± РёР·РјРµРЅРµРЅРёРё РѕР±СЉРµРєС‚РѕРІ Р±СѓРґРµРј РІ СЃРїРёСЃРѕРє - РґРѕР±Р°РІР»РµРЅРёРµ РІ РЅРµРіРѕ Р±С‹СЃС‚СЂРµР№, С‡РµРј РІ РєРѕР»Р»РµРєС†РёСЋ
             List<KeyValuePair<PersistedEntity, EntityEventType>> entityEvents;
 
             accessLock.EnterWriteLock();
@@ -490,15 +487,15 @@ namespace Resto.Framework.Data
             {
                 entityEvents = new List<KeyValuePair<PersistedEntity, EntityEventType>>(update.Items.Count);
 
-                int updateCounter = 0;
-                int createCounter = 0;
-                int deleteCounter = 0;
+                var updateCounter = 0;
+                var createCounter = 0;
+                var deleteCounter = 0;
 
-                foreach (ParsedEntitiesUpdateItem item in update.Items)
+                foreach (var item in update.Items)
                 {
                     if (Contains(item.Id))
                     {
-                        PersistedEntity oldValue = Get(item.Id);
+                        var oldValue = Get(item.Id);
                         if (item.Deleted)
                         {
                             Remove(oldValue);
@@ -522,18 +519,19 @@ namespace Resto.Framework.Data
 
                 if (update.FullUpdate)
                 {
-                    // не создаем вспомогательных списков для вычисления разницы между сущесвующими и пришедшими объектами,
-                    // т.к. это чревато большим overhead'ом по памяти
-                    foreach (Guid id in entities.Keys.Except(update.Items.Select(entity => entity.Id)))
+                    // РЅРµ СЃРѕР·РґР°РµРј РІСЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹С… СЃРїРёСЃРєРѕРІ РґР»СЏ РІС‹С‡РёСЃР»РµРЅРёСЏ СЂР°Р·РЅРёС†С‹ РјРµР¶РґСѓ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёРјРё Рё РїСЂРёС€РµРґС€РёРјРё РѕР±СЉРµРєС‚Р°РјРё,
+                    // С‚.Рє. СЌС‚Рѕ С‡СЂРµРІР°С‚Рѕ Р±РѕР»СЊС€РёРј overhead'РѕРј РїРѕ РїР°РјСЏС‚Рё
+                    var entitiesToRemove = entities.Keys
+                        .Except(update.Items.Select(entity => entity.Id))
+                        .Select(id => Get(id))
+                        .Where(IsServerSideEntity) // СѓРґР°Р»СЏРµРј С‚РѕР»СЊРєРѕ Entity, РєРѕС‚РѕСЂС‹Рµ РїСЂРёСЃС‹Р»Р°СЋС‚СЃСЏ СЃ СЃРµСЂРІРµСЂР°
+                        .ToList();
+
+                    foreach (var entity in entitiesToRemove)
                     {
-                        PersistedEntity entity = Get(id);
-                        // удаляем только Entity, которые присылаются с сервера
-                        if (IsServerSideEntity(entity))
-                        {
-                            Remove(entity);
-                            entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(entity, EntityEventType.REMOVED));
-                            deleteCounter++;
-                        }
+                        Remove(entity);
+                        entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(entity, EntityEventType.REMOVED));
+                        deleteCounter++;
                     }
                 }
 
@@ -541,11 +539,11 @@ namespace Resto.Framework.Data
 
                 if (serverInstanceId != update.ServerInstanceId)
                 {
-                    /* TODO Кусок кода закоментирован, т.к. из-за него глючит номенклатура после перезагрузки сервера
-                                        //Если изменился сервер ID, то сервер сменился и нужно на всякий случай запросить полный update
+                    /* TODO РљСѓСЃРѕРє РєРѕРґР° Р·Р°РєРѕРјРµРЅС‚РёСЂРѕРІР°РЅ, С‚.Рє. РёР·-Р·Р° РЅРµРіРѕ РіР»СЋС‡РёС‚ РЅРѕРјРµРЅРєР»Р°С‚СѓСЂР° РїРѕСЃР»Рµ РїРµСЂРµР·Р°РіСЂСѓР·РєРё СЃРµСЂРІРµСЂР°
+                                        //Р•СЃР»Рё РёР·РјРµРЅРёР»СЃСЏ СЃРµСЂРІРµСЂ ID, С‚Рѕ СЃРµСЂРІРµСЂ СЃРјРµРЅРёР»СЃСЏ Рё РЅСѓР¶РЅРѕ РЅР° РІСЃСЏРєРёР№ СЃР»СѓС‡Р°Р№ Р·Р°РїСЂРѕСЃРёС‚СЊ РїРѕР»РЅС‹Р№ update
                                         if (serverInstanceId != null)
                                         {
-                                            //Чтобы запросить полный update, ставим ревизию в -1
+                                            //Р§С‚РѕР±С‹ Р·Р°РїСЂРѕСЃРёС‚СЊ РїРѕР»РЅС‹Р№ update, СЃС‚Р°РІРёРј СЂРµРІРёР·РёСЋ РІ -1
                                             entitiesUpdateRevision = -1;
                                             Log.Info("Server instance id was changed, resetting revision number");
                                         }
@@ -570,7 +568,7 @@ namespace Resto.Framework.Data
 
             Log.Info("Processing listeners");
 
-            foreach (KeyValuePair<PersistedEntity, EntityEventType> kvp in entityEvents)
+            foreach (var kvp in entityEvents)
             {
                 CallEntityEvent(kvp.Key, kvp.Value);
             }
@@ -584,8 +582,8 @@ namespace Resto.Framework.Data
             accessLock.EnterUpgradeableReadLock();
             try
             {
-                for (Type entityType = entity.GetType();
-                     entityType != null && !entityType.Equals(typeof(object));
+                for (var entityType = entity.GetType();
+                     entityType != null && entityType != typeof(object);
                      entityType = entityType.BaseType)
                 {
                     if (listenersByType.ContainsKey(entityType))
@@ -655,7 +653,7 @@ namespace Resto.Framework.Data
             accessLock.EnterWriteLock();
             try
             {
-                Type type = typeof(T);
+                var type = typeof(T);
                 if (!listenersByType.ContainsKey(type))
                 {
                     listenersByType[type] = new HashSet<IEntityEventListenersNoGen>();
@@ -673,7 +671,7 @@ namespace Resto.Framework.Data
             accessLock.EnterWriteLock();
             try
             {
-                Type type = typeof(T);
+                var type = typeof(T);
                 HashSet<IEntityEventListenersNoGen> listeners;
                 if (listenersByType.TryGetValue(type, out listeners))
                 {
