@@ -673,6 +673,12 @@ namespace Resto.Framework.Common
             return new HashSet<T>(sequence);
         }
 
+        [NotNull]
+        public static HashSet<TResult> ToHashSet<TSource, TResult>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TResult> resultSelector)
+        {
+            return source.Select(resultSelector).ToHashSet();
+        }
+
         /// <summary>
         /// Возвращает для каждого существующего в <paramref name="dictionary"/> ключа из <paramref name="keys"/>
         /// соответствующее значение.
