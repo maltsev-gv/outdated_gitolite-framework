@@ -62,7 +62,6 @@ namespace Resto.Framework.UI.Common
         private readonly CustomDrawEventHandler drawEmptyGrid;
         protected readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
-        private List<GridColumn> unChangableColumns;
         private RestoGridClipboard clipboard;
 
         private FieldChooser chooser;
@@ -189,17 +188,6 @@ namespace Resto.Framework.UI.Common
                 showClipboardMenu = value;
             }
 
-        }
-
-        /// <summary>
-        /// —писок колонок которые не управл€ютс€ через FieldChooser
-        /// </summary>
-        [DefaultValue(null)]
-        [Category("Resto properties")]
-        public List<GridColumn> UnChangableColumns
-        {
-            get { return unChangableColumns; }
-            set { unChangableColumns = value; }
         }
 
         [DefaultValue(null)]
@@ -360,7 +348,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (useFieldChooser)
                 {
-                    chooser = new FieldChooser(this, unChangableColumns, visibleOnly, null);
+                    chooser = new FieldChooser(this, null);
                     chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                 }
             }
@@ -410,7 +398,7 @@ namespace Resto.Framework.UI.Common
         {
             if (useFieldChooser)
             {
-                chooser = new FieldChooser(this, null, true, delegate { }, uniqueLayoutName);
+                chooser = new FieldChooser(this, delegate { }, uniqueLayoutName);
                 chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
@@ -440,7 +428,7 @@ namespace Resto.Framework.UI.Common
 
                     if (useFieldChooser)
                     {
-                        chooser = new FieldChooser(this, unChangableColumns, visibleOnly, null);
+                        chooser = new FieldChooser(this, null);
                         chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                     }
                 }
@@ -677,7 +665,7 @@ namespace Resto.Framework.UI.Common
 
             if (useFieldChooser)
             {
-                chooser = new FieldChooser(this, unChangableColumns, visibleOnly, null);
+                chooser = new FieldChooser(this, null);
             }
 
             if (useMultyColumnSortHelper)

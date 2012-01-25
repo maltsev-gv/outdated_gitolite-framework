@@ -41,36 +41,31 @@ namespace Resto.Framework.UI.Common
             InitializeComponent();
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback callback, string uniqueLayoutName)
-            : this(grid, unChangableColumns, visibleOnly, callback, true, uniqueLayoutName)
-        {
-        }
-
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, DefaultLayoutCallback callback, string uniqueLayoutName)
-            : this(grid, unChangableColumns, true, callback, true, uniqueLayoutName)
+        public FieldChooser(GridControl grid, DefaultLayoutCallback callback, string uniqueLayoutName)
+            : this(grid, callback, true, uniqueLayoutName)
         {
         }
 
         public FieldChooser(GridControl grid, bool restore, string uniqueLayoutName)
-            : this(grid, null, false, null, restore, uniqueLayoutName)
+            : this(grid, null, restore, uniqueLayoutName)
         {
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, DefaultLayoutCallback layoutcallback, bool restore,
+        public FieldChooser(GridControl grid, DefaultLayoutCallback layoutcallback, bool restore,
                             string uniqueLayoutName)
-            : this(grid, unChangableColumns, visibleOnly)
+            : this(grid)
         {
             lsh = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(grid, layoutcallback, restore, uniqueLayoutName);
         }
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly, BaseLayoutSaveHelper saveHelper)
-            : this(grid, unChangableColumns, visibleOnly)
+        public FieldChooser(GridControl grid, BaseLayoutSaveHelper saveHelper)
+            : this(grid)
         {
             lsh = saveHelper;
         }
 
 
-        public FieldChooser(GridControl grid, List<GridColumn> unChangableColumns, bool visibleOnly)
+        public FieldChooser(GridControl grid)
             : this()
         {
             savedGrid = grid;
@@ -81,8 +76,7 @@ namespace Resto.Framework.UI.Common
                     foreach (object column in (o as GridView).Columns)
                     {
                         GridColumn clmn = (GridColumn)column;
-                        if (unChangableColumns == null ||
-                            !unChangableColumns.Contains(clmn))
+                        if (clmn.OptionsColumn.ShowInCustomizationForm)
                         {
                             savedData[clmn] =
                                 new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
@@ -104,21 +98,8 @@ namespace Resto.Framework.UI.Common
             bestFitMenuItem.Click += bestFitMenuItem_Click;
 
             columns = new List<GridColumn>();
-            if (!visibleOnly)
-            {
-                columns.AddRange(savedData.Keys);
-            }
-            else
-            {
-                foreach (GridColumn key in savedData.Keys)
-                {
-                    // добавл€ютс€ видимые колонки
-                    if (key.Visible)
-                    {
-                        columns.Add(key);
-                    }
-                }
-            }
+
+            columns.AddRange(savedData.Keys);
 
             grid.MouseDown += grid_MouseDown;
 
