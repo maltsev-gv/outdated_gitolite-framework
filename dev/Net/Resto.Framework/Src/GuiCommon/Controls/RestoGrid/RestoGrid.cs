@@ -83,7 +83,6 @@ namespace Resto.Framework.UI.Common
         private MultiColumnSortHelper sortHelper;
         private bool useFieldChooser;
         private bool useMultyColumnSortHelper;
-        private bool visibleOnly = true;
         private bool showClipboardMenu;
         private ClipboardMode clipboardMode;
         private bool cacheVisualStateDuringUpdate;
@@ -196,13 +195,6 @@ namespace Resto.Framework.UI.Common
         {
             get { return layoutCallBack; }
             set { layoutCallBack = value; }
-        }
-
-        [Description("Определяет видны ли скрытые столбцы в списке FieldChooser."), Category("Resto properties")]
-        public bool VisibleOnly
-        {
-            get { return visibleOnly; }
-            set { visibleOnly = value; }
         }
 
         [Category("Resto properties"), Browsable(false)]

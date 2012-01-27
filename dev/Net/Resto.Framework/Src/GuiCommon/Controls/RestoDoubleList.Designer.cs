@@ -74,7 +74,6 @@ namespace Resto.Framework.UI.Common
             this.gridFrom.UseMultyColumnSortHelper = false;
             this.gridFrom.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvFirst});
-            this.gridFrom.VisibleOnly = true;
             this.gridFrom.DoubleClick += new System.EventHandler(this.gridFrom_DoubleClick);
             // 
             // gvFirst
@@ -155,7 +154,6 @@ namespace Resto.Framework.UI.Common
             this.gridTo.UseMultyColumnSortHelper = false;
             this.gridTo.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvSecond});
-            this.gridTo.VisibleOnly = true;
             this.gridTo.DoubleClick += new System.EventHandler(this.gridTo_DoubleClick);
             // 
             // gvSecond
