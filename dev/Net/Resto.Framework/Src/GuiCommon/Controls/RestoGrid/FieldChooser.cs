@@ -128,7 +128,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Обновление band-ов
+        /// РћР±РЅРѕРІР»РµРЅРёРµ band-РѕРІ
         /// </summary>
         private void UpdateBands()
         {
@@ -136,7 +136,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (band.Columns == null || band.Columns.VisibleColumnCount == 0)
                 {
-                    // колонок у band-а нету или кол-во видимых колонок равно нулю
+                    // РєРѕР»РѕРЅРѕРє Сѓ band-Р° РЅРµС‚Сѓ РёР»Рё РєРѕР»-РІРѕ РІРёРґРёРјС‹С… РєРѕР»РѕРЅРѕРє СЂР°РІРЅРѕ РЅСѓР»СЋ
                     band.Visible = false;
                 }
                 else
@@ -172,7 +172,7 @@ namespace Resto.Framework.UI.Common
             {
                 bool show = false;
 
-                // проверяется случай BandedGridView
+                // РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ СЃР»СѓС‡Р°Р№ BandedGridView
                 if (hitInfo is BandedGridHitInfo)
                 {
                     BandedGridHitInfo bandHitInfo = (BandedGridHitInfo)hitInfo;
@@ -181,7 +181,7 @@ namespace Resto.Framework.UI.Common
                         show = true;
                     }
                 }
-                // проверяется случай GridView
+                // РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ СЃР»СѓС‡Р°Р№ GridView
                 else if (hitInfo.InColumnPanel)
                 {
                     show = true;
@@ -196,7 +196,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Показываем диалог со списком колонок и доп функциями
+        /// РџРѕРєР°Р·С‹РІР°РµРј РґРёР°Р»РѕРі СЃРѕ СЃРїРёСЃРєРѕРј РєРѕР»РѕРЅРѕРє Рё РґРѕРї С„СѓРЅРєС†РёСЏРјРё
         /// </summary>
         public void ShowDialog(int x, int y)
         {
@@ -204,7 +204,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Показываем диалог со списком колонок и доп функциями
+        /// РџРѕРєР°Р·С‹РІР°РµРј РґРёР°Р»РѕРі СЃРѕ СЃРїРёСЃРєРѕРј РєРѕР»РѕРЅРѕРє Рё РґРѕРї С„СѓРЅРєС†РёСЏРјРё
         /// </summary>
         public void ShowDialog(int x, int y, GridView view)
         {
@@ -212,7 +212,7 @@ namespace Resto.Framework.UI.Common
 
             if (bands != null && bands.Count > 0)
             {
-                // строится меню в случае наличия band-ов
+                // СЃС‚СЂРѕРёС‚СЃСЏ РјРµРЅСЋ РІ СЃР»СѓС‡Р°Рµ РЅР°Р»РёС‡РёСЏ band-РѕРІ
                 foreach (GridBand band in bands)
                 {
                     ToolStripLabel item = new ToolStripLabel(band.Caption);
@@ -265,13 +265,13 @@ namespace Resto.Framework.UI.Common
                     cMenu.Items.Add(item);
 
                     item.Checked = column.Visible || view.GroupedColumns.Contains(column);
-                    // если колонка образует группу, галочку снять нельзя
+                    // РµСЃР»Рё РєРѕР»РѕРЅРєР° РѕР±СЂР°Р·СѓРµС‚ РіСЂСѓРїРїСѓ, РіР°Р»РѕС‡РєСѓ СЃРЅСЏС‚СЊ РЅРµР»СЊР·СЏ
                     item.Enabled = !view.GroupedColumns.Contains(column);
                 }
             }
         }
 
-        #region Обработчики событий нажатий кнопок
+        #region РћР±СЂР°Р±РѕС‚С‡РёРєРё СЃРѕР±С‹С‚РёР№ РЅР°Р¶Р°С‚РёР№ РєРЅРѕРїРѕРє
 
         private void item_Click(object sender, EventArgs e)
         {

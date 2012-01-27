@@ -31,7 +31,7 @@ namespace Resto.Framework.UI.Common
     #region ClipboardMode
 
     /// <summary>
-    /// Режим Copy-Paste данных в гриде.
+    /// Р РµР¶РёРј Copy-Paste РґР°РЅРЅС‹С… РІ РіСЂРёРґРµ.
     /// </summary>
     public enum ClipboardMode
     {
@@ -90,7 +90,7 @@ namespace Resto.Framework.UI.Common
         private DefaultMenuItemsFactory menuItemsFactory = new DefaultMenuItemsFactory();
 
         /// <summary>
-        /// Содержит визуальное состояние грид контрола.
+        /// РЎРѕРґРµСЂР¶РёС‚ РІРёР·СѓР°Р»СЊРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РіСЂРёРґ РєРѕРЅС‚СЂРѕР»Р°.
         /// </summary>
         private Bitmap graphicalState;
 
@@ -122,12 +122,12 @@ namespace Resto.Framework.UI.Common
         #region Properties
 
         /// <summary>
-        /// Сохранять визуальаное состояние контрола для отрисовки в OnPaint.
-        /// Требуется, если между view.BeginDataUpdate() и view.EndDataUpdate поверх грида
-        /// вызывается какой-нибудь контрол.
+        /// РЎРѕС…СЂР°РЅСЏС‚СЊ РІРёР·СѓР°Р»СЊР°РЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РєРѕРЅС‚СЂРѕР»Р° РґР»СЏ РѕС‚СЂРёСЃРѕРІРєРё РІ OnPaint.
+        /// РўСЂРµР±СѓРµС‚СЃСЏ, РµСЃР»Рё РјРµР¶РґСѓ view.BeginDataUpdate() Рё view.EndDataUpdate РїРѕРІРµСЂС… РіСЂРёРґР°
+        /// РІС‹Р·С‹РІР°РµС‚СЃСЏ РєР°РєРѕР№-РЅРёР±СѓРґСЊ РєРѕРЅС‚СЂРѕР».
         /// </summary>
         [DefaultValue(false)]
-        [Description("Сохранять визуальаное состояние контрола для отрисовки в OnPaint."), Category("Resto properties")]
+        [Description("РЎРѕС…СЂР°РЅСЏС‚СЊ РІРёР·СѓР°Р»СЊР°РЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ РєРѕРЅС‚СЂРѕР»Р° РґР»СЏ РѕС‚СЂРёСЃРѕРІРєРё РІ OnPaint."), Category("Resto properties")]
         public bool CacheVisualStateDuringUpdate
         {
             get { return cacheVisualStateDuringUpdate; }
@@ -136,10 +136,10 @@ namespace Resto.Framework.UI.Common
 
 
         /// <summary>
-        /// Режим Copy-Paste для Грида.
+        /// Р РµР¶РёРј Copy-Paste РґР»СЏ Р“СЂРёРґР°.
         /// </summary>
         [DefaultValue(ClipboardMode.Row)]
-        [Description("Режим Copy-Paste для Грида."), Browsable(true), Category("Resto properties")]
+        [Description("Р РµР¶РёРј Copy-Paste РґР»СЏ Р“СЂРёРґР°."), Browsable(true), Category("Resto properties")]
         public ClipboardMode ClipboardMode
         {
             get { return clipboardMode; }
@@ -198,7 +198,7 @@ namespace Resto.Framework.UI.Common
             set { layoutCallBack = value; }
         }
 
-        [Description("Определяет видны ли скрытые столбцы в списке FieldChooser."), Category("Resto properties")]
+        [Description("РћРїСЂРµРґРµР»СЏРµС‚ РІРёРґРЅС‹ Р»Рё СЃРєСЂС‹С‚С‹Рµ СЃС‚РѕР»Р±С†С‹ РІ СЃРїРёСЃРєРµ FieldChooser."), Category("Resto properties")]
         public bool VisibleOnly
         {
             get { return visibleOnly; }
@@ -212,7 +212,7 @@ namespace Resto.Framework.UI.Common
             set { restoreLayout = value; }
         }
 
-        [Description("Определяет можно ли удалять колонки таблицы их перетаскиванием."), Browsable(true),
+        [Description("РћРїСЂРµРґРµР»СЏРµС‚ РјРѕР¶РЅРѕ Р»Рё СѓРґР°Р»СЏС‚СЊ РєРѕР»РѕРЅРєРё С‚Р°Р±Р»РёС†С‹ РёС… РїРµСЂРµС‚Р°СЃРєРёРІР°РЅРёРµРј."), Browsable(true),
          Category("Resto properties")]
         public bool ColumnsRemovingAvailable
         {
@@ -267,7 +267,7 @@ namespace Resto.Framework.UI.Common
             get { return contextMenuItems; }
         }
 
-        [Description("Шрифт надписи в гриде, когда грид пустой."), Category("Resto properties")]
+        [Description("РЁСЂРёС„С‚ РЅР°РґРїРёСЃРё РІ РіСЂРёРґРµ, РєРѕРіРґР° РіСЂРёРґ РїСѓСЃС‚РѕР№."), Category("Resto properties")]
         [Localizable(true)]
         public Font EmptyGridLabelFont
         {
@@ -306,12 +306,12 @@ namespace Resto.Framework.UI.Common
         public event ContextActionDelegate ContextAction;
         public event GoToNextCell OnGoToNextCell;
         /// <summary>
-        /// Возникает перед заполнением контекстного меню элементами
-        /// (каждый раз перед тем как меню будет показано пользователю.)
+        /// Р’РѕР·РЅРёРєР°РµС‚ РїРµСЂРµРґ Р·Р°РїРѕР»РЅРµРЅРёРµРј РєРѕРЅС‚РµРєСЃС‚РЅРѕРіРѕ РјРµРЅСЋ СЌР»РµРјРµРЅС‚Р°РјРё
+        /// (РєР°Р¶РґС‹Р№ СЂР°Р· РїРµСЂРµРґ С‚РµРј РєР°Рє РјРµРЅСЋ Р±СѓРґРµС‚ РїРѕРєР°Р·Р°РЅРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЋ.)
         /// </summary>
         /// <remarks>
-        /// Позволяет повлиять на содержимое контекстного меню как с помощью свойств грида
-        /// (например AllowCopy), так и добавляя собственные элементы.
+        /// РџРѕР·РІРѕР»СЏРµС‚ РїРѕРІР»РёСЏС‚СЊ РЅР° СЃРѕРґРµСЂР¶РёРјРѕРµ РєРѕРЅС‚РµРєСЃС‚РЅРѕРіРѕ РјРµРЅСЋ РєР°Рє СЃ РїРѕРјРѕС‰СЊСЋ СЃРІРѕР№СЃС‚РІ РіСЂРёРґР°
+        /// (РЅР°РїСЂРёРјРµСЂ AllowCopy), С‚Р°Рє Рё РґРѕР±Р°РІР»СЏСЏ СЃРѕР±СЃС‚РІРµРЅРЅС‹Рµ СЌР»РµРјРµРЅС‚С‹.
         /// </remarks>
         public event ContexMenuShowedDelegate OnPopulateContextMenu;
         public event ContexMenuShowedDelegate OnShowContextMenu;
@@ -404,7 +404,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сей метод необходимо вызвать для сохранения лейаутов
+        /// РЎРµР№ РјРµС‚РѕРґ РЅРµРѕР±С…РѕРґРёРјРѕ РІС‹Р·РІР°С‚СЊ РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ Р»РµР№Р°СѓС‚РѕРІ
         /// </summary>
         public void UpdateSettings()
         {
@@ -436,10 +436,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Метод, проверяющий, что все значения в колонке == 0
-        /// Нечисловые данные игнорируются
+        /// РњРµС‚РѕРґ, РїСЂРѕРІРµСЂСЏСЋС‰РёР№, С‡С‚Рѕ РІСЃРµ Р·РЅР°С‡РµРЅРёСЏ РІ РєРѕР»РѕРЅРєРµ == 0
+        /// РќРµС‡РёСЃР»РѕРІС‹Рµ РґР°РЅРЅС‹Рµ РёРіРЅРѕСЂРёСЂСѓСЋС‚СЃСЏ
         /// </summary>
-        /// <param name="column">колонка для проверки</param>
+        /// <param name="column">РєРѕР»РѕРЅРєР° РґР»СЏ РїСЂРѕРІРµСЂРєРё</param>
         /// <returns></returns>
         public bool IsAllCellsEqZero(GridColumn column)
         {
@@ -461,9 +461,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Метод находящий первую строку в гриде, содержащую 0
+        /// РњРµС‚РѕРґ РЅР°С…РѕРґСЏС‰РёР№ РїРµСЂРІСѓСЋ СЃС‚СЂРѕРєСѓ РІ РіСЂРёРґРµ, СЃРѕРґРµСЂР¶Р°С‰СѓСЋ 0
         /// </summary>
-        /// <param name="column">колонка для проверки</param>
+        /// <param name="column">РєРѕР»РѕРЅРєР° РґР»СЏ РїСЂРѕРІРµСЂРєРё</param>
         /// <param name="notNullColumn"></param>
         /// <returns></returns>
         public int GetFirstZeroRow(GridColumn column, GridColumn notNullColumn)
@@ -494,7 +494,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Перегрузка OnPaint для отрисовки Грида.
+        /// РџРµСЂРµРіСЂСѓР·РєР° OnPaint РґР»СЏ РѕС‚СЂРёСЃРѕРІРєРё Р“СЂРёРґР°.
         /// </summary>
         /// <param name="e"></param>
         protected override void OnPaint(PaintEventArgs e)
@@ -514,7 +514,7 @@ namespace Resto.Framework.UI.Common
             }
             catch (NullReferenceException ex)
             {
-                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
+                //СЃРґРµР»Р°РЅРѕ РґР»СЏ РїСЂРµРґРѕС‚РІСЂР°С‰РµРЅРёСЏ РёСЃРєР»СЋС‡РµРЅРёСЏ РІ СЂРµРґР°РєС‚РѕСЂРµ С‚РѕРІР°СЂРѕРІ (РїРѕС…РѕР¶Рµ Р±Р°Рі DevExpress'a)
                 Debug.Write(ex);
                 return false;
             }
@@ -525,7 +525,7 @@ namespace Resto.Framework.UI.Common
         #region Implementation
 
         /// <summary>
-        /// Сохранение визуального состояния Грида.
+        /// РЎРѕС…СЂР°РЅРµРЅРёРµ РІРёР·СѓР°Р»СЊРЅРѕРіРѕ СЃРѕСЃС‚РѕСЏРЅРёСЏ Р“СЂРёРґР°.
         /// </summary>
         internal void SaveGraphicalState()
         {
@@ -537,7 +537,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Очистка визуального состояния Грида.
+        /// РћС‡РёСЃС‚РєР° РІРёР·СѓР°Р»СЊРЅРѕРіРѕ СЃРѕСЃС‚РѕСЏРЅРёСЏ Р“СЂРёРґР°.
         /// </summary>
         internal void ClearGraphicalState()
         {
@@ -677,7 +677,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сравнивает два объекта.
+        /// РЎСЂР°РІРЅРёРІР°РµС‚ РґРІР° РѕР±СЉРµРєС‚Р°.
         /// </summary>
         /// <param name="val1"></param>
         /// <param name="val2"></param>
@@ -699,22 +699,22 @@ namespace Resto.Framework.UI.Common
                 int num1, num2;
                 DateTime dt1, dt2;
 
-                // сравнение целых чисел
+                // СЃСЂР°РІРЅРµРЅРёРµ С†РµР»С‹С… С‡РёСЃРµР»
                 if (int.TryParse(num1String, out num1) && int.TryParse(num2String, out num2))
                 {
                     res = num1.CompareTo(num2);
                 }
-                // сравнение дат
+                // СЃСЂР°РІРЅРµРЅРёРµ РґР°С‚
                 else if (DateTime.TryParse(num1String, out dt1) && DateTime.TryParse(num2String, out dt2))
                 {
                     res = dt1.CompareTo(dt2);
                 }
-                // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
+                // СЃСЂР°РІРЅРµРЅРёРµ СЃС‚СЂРѕРє (РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РІ СЃР°РјРѕРј РєРѕРЅС†Рµ, РµСЃР»Рё РЅРµ СѓРґР°Р»РѕСЃСЊ РїСЂРёРІРµСЃС‚Рё Рє РґСЂСѓРіРёРј С‚РёРїР°Рј)
                 else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
                 {
                     res = num1String.CompareTo(num2String);
                 }
-                // если одно из значений равно null
+                // РµСЃР»Рё РѕРґРЅРѕ РёР· Р·РЅР°С‡РµРЅРёР№ СЂР°РІРЅРѕ null
                 else
                 {
                     res = string.IsNullOrEmpty(num1String) ? -1 : 1;
@@ -728,10 +728,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает заголовок и tooltip колонки, с учётом текущей настройки валюты в системе.
+        /// РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ Р·Р°РіРѕР»РѕРІРѕРє Рё tooltip РєРѕР»РѕРЅРєРё, СЃ СѓС‡С‘С‚РѕРј С‚РµРєСѓС‰РµР№ РЅР°СЃС‚СЂРѕР№РєРё РІР°Р»СЋС‚С‹ РІ СЃРёСЃС‚РµРјРµ.
         /// </summary>
-        /// <param name="fieldName">имя поля, текущей колонки</param>
-        /// <param name="mainUnit">имя валюты</param>
+        /// <param name="fieldName">РёРјСЏ РїРѕР»СЏ, С‚РµРєСѓС‰РµР№ РєРѕР»РѕРЅРєРё</param>
+        /// <param name="mainUnit">РёРјСЏ РІР°Р»СЋС‚С‹</param>
         public void SetCurrencyCaption(string fieldName, string mainUnit)
         {
             GridView view = MainView as GridView;
@@ -751,9 +751,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список записей грида в том порядке, в котором они отображаются на экране.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЃРїРёСЃРѕРє Р·Р°РїРёСЃРµР№ РіСЂРёРґР° РІ С‚РѕРј РїРѕСЂСЏРґРєРµ, РІ РєРѕС‚РѕСЂРѕРј РѕРЅРё РѕС‚РѕР±СЂР°Р¶Р°СЋС‚СЃСЏ РЅР° СЌРєСЂР°РЅРµ.
         /// </summary>
-        /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
+        /// <param name="visibleOnly">РµСЃР»Рё true, С‚Рѕ РІРѕР·РІСЂР°С‰Р°СЋС‚СЃСЏ С‚РѕР»СЊРєРѕ РІРёРґРёРјС‹Рµ (СЂР°СЃРєСЂС‹С‚С‹Рµ) СЌР»РµРјРµРЅС‚С‹</param>
         /// <returns></returns>
         public IEnumerable<T> GetRows<T>(bool visibleOnly)
         {
@@ -788,12 +788,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список всех child элементов по номеру хэндла. 
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЃРїРёСЃРѕРє РІСЃРµС… child СЌР»РµРјРµРЅС‚РѕРІ РїРѕ РЅРѕРјРµСЂСѓ С…СЌРЅРґР»Р°. 
         /// </summary>
         /// <param name="view"></param>
-        /// <param name="rowHandle">номер хэндла</param>
+        /// <param name="rowHandle">РЅРѕРјРµСЂ С…СЌРЅРґР»Р°</param>
         /// <remarks>
-        /// Учитываются скрытые и закрытые элементы.
+        /// РЈС‡РёС‚С‹РІР°СЋС‚СЃСЏ СЃРєСЂС‹С‚С‹Рµ Рё Р·Р°РєСЂС‹С‚С‹Рµ СЌР»РµРјРµРЅС‚С‹.
         /// </remarks>
         private static IEnumerable<T> GetChildRows<T>(GridView view, int rowHandle)
         {
@@ -820,7 +820,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Вовзаращает true, если в панели заголовков колонок используется FieldChooser.
+        /// Р’РѕРІР·Р°СЂР°С‰Р°РµС‚ true, РµСЃР»Рё РІ РїР°РЅРµР»Рё Р·Р°РіРѕР»РѕРІРєРѕРІ РєРѕР»РѕРЅРѕРє РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ FieldChooser.
         /// </summary>
         protected bool IsUsedFieldChooserInColumnPanel(GridHitInfo hi)
         {
@@ -1012,7 +1012,7 @@ namespace Resto.Framework.UI.Common
         {
             CheckInitilization();
 
-            //в случае перетаскивания BandedGridColumn, объектом является GridBand
+            //РІ СЃР»СѓС‡Р°Рµ РїРµСЂРµС‚Р°СЃРєРёРІР°РЅРёСЏ BandedGridColumn, РѕР±СЉРµРєС‚РѕРј СЏРІР»СЏРµС‚СЃСЏ GridBand
             bool isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
             if (isColumn && e.DropInfo.Index < 0 && !columnsRemovingAvailable)
             {
@@ -1160,7 +1160,7 @@ namespace Resto.Framework.UI.Common
 
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
-                    // Добавляем сепаратор.
+                    // Р”РѕР±Р°РІР»СЏРµРј СЃРµРїР°СЂР°С‚РѕСЂ.
                     if (!showAddMenuItem &&
                         menu.Items.Count > 0 &&
                         (showEditMenuItem || showDeleteMenuItem))
@@ -1219,7 +1219,7 @@ namespace Resto.Framework.UI.Common
 
         protected void RaisePopulateContextMenu(MouseEventArgs e)
         {
-            // Позволяем пользователю повлиять на содержание контекстного меню.
+            // РџРѕР·РІРѕР»СЏРµРј РїРѕР»СЊР·РѕРІР°С‚РµР»СЋ РїРѕРІР»РёСЏС‚СЊ РЅР° СЃРѕРґРµСЂР¶Р°РЅРёРµ РєРѕРЅС‚РµРєСЃС‚РЅРѕРіРѕ РјРµРЅСЋ.
             if (OnPopulateContextMenu != null)
             {
                 OnPopulateContextMenu(this, e, menu.Items);
@@ -1227,7 +1227,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Небольшой хелпер для обработки двойного клика по гриду
+        /// РќРµР±РѕР»СЊС€РѕР№ С…РµР»РїРµСЂ РґР»СЏ РѕР±СЂР°Р±РѕС‚РєРё РґРІРѕР№РЅРѕРіРѕ РєР»РёРєР° РїРѕ РіСЂРёРґСѓ
         /// </summary>
         private void view_DoubleClick(object sender, EventArgs e)
         {
@@ -1308,7 +1308,7 @@ namespace Resto.Framework.UI.Common
     }
 
     /// <summary>
-    /// Аргумент события проверяющего можно ли перейти на следующую ячйку
+    /// РђСЂРіСѓРјРµРЅС‚ СЃРѕР±С‹С‚РёСЏ РїСЂРѕРІРµСЂСЏСЋС‰РµРіРѕ РјРѕР¶РЅРѕ Р»Рё РїРµСЂРµР№С‚Рё РЅР° СЃР»РµРґСѓСЋС‰СѓСЋ СЏС‡Р№РєСѓ
     /// </summary>
     public class GoToNextCellArgs : EventArgs
     {
