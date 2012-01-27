@@ -816,7 +816,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         protected bool IsUsedFieldChooserInColumnPanel(GridHitInfo hi)
         {
-            return UseFieldChooser || hi.InColumnPanel;
+            return UseFieldChooser && hi.InColumnPanel;
         }
 
         #endregion Implementation
