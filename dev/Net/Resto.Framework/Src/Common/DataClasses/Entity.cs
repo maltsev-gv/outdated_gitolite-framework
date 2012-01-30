@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Xml;
 
@@ -53,7 +54,7 @@ namespace Resto.Framework.Data
 
     public static class EntityExtensions
     {
-        public static Guid IdOrDefault(this IEntity entity)
+        public static Guid IdOrDefault([CanBeNull] this IEntity entity)
         {
             return entity != null ? entity.Id : Guid.Empty;
         }
