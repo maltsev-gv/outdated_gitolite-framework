@@ -1,11 +1,10 @@
 ﻿using System;
-using log4net;
+using System.Diagnostics;
 
 namespace Resto.Framework.Common.Helpers
 {
     public static class WebServiceHelper
     {
-        private static readonly ILog Log = LogManager.GetLogger(typeof (WebServiceHelper));
 
         public static TResult CallWithClient<TResult, TClient, TService>(
             Func<TClient, TResult> func, string login, string password) 
@@ -23,7 +22,10 @@ namespace Resto.Framework.Common.Helpers
             bool success = false;
             try
             {
-                Log.DebugFormat("Try call remote service: {0}", client.Endpoint.Address);
+                // Этот класс используется и в RMS и в iikoNet. Но в iikoNet более новая версия log4net, в которой авторы, 
+                // по странным причинам изменили public key token в подписи. Поэтому фокусы с биндингом сборок и AppDomain.AssemblyResolver
+                // не работают. Устраняем зависимость от общего log4net путем отказа от него в этом классе.
+                Trace.TraceInformation("Try call remote service: {0}", client.Endpoint.Address);
                 if ((login != null) && (client.ClientCredentials != null))
                 {
                     client.ClientCredentials.UserName.UserName = login;
@@ -39,7 +41,7 @@ namespace Resto.Framework.Common.Helpers
             }
             catch (Exception e)
             {
-                Log.Error("Remote call failed.", e);
+                Trace.TraceError("Remote call failed. {0}", e);
                 throw;
             }
             finally
@@ -67,7 +69,7 @@ namespace Resto.Framework.Common.Helpers
             bool success = false;
             try
             {
-                Log.DebugFormat("Try call remote service: {0}", client.Endpoint.Address);
+                Trace.TraceInformation("Try call remote service: {0}", client.Endpoint.Address);
                 if ((login != null) && (client.ClientCredentials != null))
                 {
                     client.ClientCredentials.UserName.UserName = login;
@@ -82,7 +84,7 @@ namespace Resto.Framework.Common.Helpers
             }
             catch (Exception e)
             {
-                Log.Error("Remote call failed.", e);
+                Trace.TraceError("Remote call failed. {0}", e);
                 throw;
             }
             finally
