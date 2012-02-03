@@ -80,7 +80,6 @@
     <Compile Include="Common\CardProcessor\MaskMatcherTest.cs" />
     <Compile Include="Common\Print\TableFunctionalTest.cs" />
     <Compile Include="Common\ObjectPaths\ObjectPathObservableTests.cs" />
-    <Compile Include="Common\PropertyMetadataWithFeedbackTest.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />
     <Compile Include="Common\MoneyUtilsTest.cs" />

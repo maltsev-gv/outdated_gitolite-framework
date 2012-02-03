@@ -951,7 +951,6 @@
     <Compile Include="Src\Common\Print\VirtualTape\Tape.SchemaValidation.cs">
       <DependentUpon>Tape.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\Common\PropertyMetadataWithFeedback.cs" />
     <Compile Include="Src\Common\Search\ISearchable{T}.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
