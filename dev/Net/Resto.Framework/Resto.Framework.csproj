@@ -591,7 +591,6 @@
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
-    <Compile Include="Src\Common\RestoException.cs" />
     <Compile Include="Src\Common\Set.cs" />
     <Compile Include="Src\Common\XML\AggregateEntitiesCache.cs" />
     <Compile Include="Src\Common\XML\AtomConverter.cs" />
@@ -931,6 +930,12 @@
     <Compile Include="Src\Common\DataClasses\SerializableTimeSpan.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
     <Compile Include="Src\Common\ExceptionHelper.cs" />
+    <Compile Include="Src\Common\Exceptions\CookingPlaceTypeNotConfiguredException.cs" />
+    <Compile Include="Src\Common\Exceptions\IllegalStateException.cs" />
+    <Compile Include="Src\Common\Exceptions\RestoException.cs" />
+    <Compile Include="Src\Common\Exceptions\RestoRemoteCallException.cs" />
+    <Compile Include="Src\Common\Exceptions\RestoServerException.cs" />
+    <Compile Include="Src\Common\Exceptions\ScaleException.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
     <Compile Include="Src\Common\Helpers\WebServiceHelper.cs" />
     <Compile Include="Src\Common\Helpers\IPv4Helper.cs" />
