@@ -5,7 +5,7 @@ using System.Windows.Data;
 
 namespace Resto.Framework.WpfCommon.Converters
 {
-    public class NotEqualToParameterToVisibilityConverter : IValueConverter
+    public sealed class NotEqualToParameterToVisibilityConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
