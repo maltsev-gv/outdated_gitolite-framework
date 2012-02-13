@@ -26,7 +26,10 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// »м€ таба отображаемое на закладке
         /// </summary>
-        public abstract string GetTabPageName();
+        public virtual string GetTabPageName()
+        {
+            return tabBaseName;
+        }
 
         /// <summary>
         /// ”никальный Id данного контрола, чтобы нельз€ было открыть второй раз.
