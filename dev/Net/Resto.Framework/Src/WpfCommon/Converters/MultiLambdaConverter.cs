@@ -4,7 +4,7 @@ using System.Windows.Data;
 
 namespace Resto.Framework.WpfCommon.Converters
 {
-    public class MultiLambdaConverter : IMultiValueConverter
+    public sealed class MultiLambdaConverter : IMultiValueConverter
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {

@@ -5,15 +5,17 @@ using System.Windows;
 
 namespace Resto.Framework.WpfCommon.Converters
 {
-    public class NotNullConverter : IValueConverter
+    public sealed class NotNullConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return Equals(value, DependencyProperty.UnsetValue)
-                ? DependencyProperty.UnsetValue
-                : value is Guid
-                ? (Guid)value != Guid.Empty
-                : value != null;
+            if (Equals(value, DependencyProperty.UnsetValue))
+                return DependencyProperty.UnsetValue;
+
+            if (value is Guid)
+                return ((Guid)value != Guid.Empty).ToBoxedBool();
+
+            return (value != null).ToBoxedBool();
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
@@ -22,4 +24,3 @@ namespace Resto.Framework.WpfCommon.Converters
         }
     }
 }
-

@@ -5,7 +5,7 @@ using System.Windows.Data;
 
 namespace Resto.Framework.WpfCommon.Converters
 {
-    public class EnumIntersectionToBoolConverter : IValueConverter, IMultiValueConverter
+    public sealed class EnumIntersectionToBoolConverter : IValueConverter, IMultiValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
@@ -35,7 +35,7 @@ namespace Resto.Framework.WpfCommon.Converters
             if (!(enum1 is Enum && enum2 is Enum))
                 return DependencyProperty.UnsetValue;
 
-            return ((int)enum1 & (int)enum2) > 0;
+            return (((int)enum1 & (int)enum2) > 0).ToBoxedBool();
         }
     }
 }

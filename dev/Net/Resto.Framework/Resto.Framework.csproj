@@ -1087,6 +1087,7 @@
     <Compile Include="Src\WpfCommon\Converters\NotNullConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\TypeMatchingConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ValueConverterInfo.cs" />
+    <Compile Include="Src\WpfCommon\Converters\ValueConvertersExtensions.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\BooleanExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\DataContextHook.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\DateTimeExtension.cs" />

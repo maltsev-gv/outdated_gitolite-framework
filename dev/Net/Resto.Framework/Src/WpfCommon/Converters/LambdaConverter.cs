@@ -10,9 +10,9 @@ using Expression = System.Linq.Expressions.Expression;
 
 namespace Resto.Framework.WpfCommon.Converters
 {
-    public class LambdaConverter : IValueConverter
+    public sealed class LambdaConverter : IValueConverter
     {
-        public static char ExpressionsSeparator = ';';
+        private const char ExpressionsSeparator = ';';
         private static readonly Dictionary<Key, Delegate> Converters = new Dictionary<Key, Delegate>();
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -35,19 +35,19 @@ namespace Resto.Framework.WpfCommon.Converters
         {
             var exprStrings = parameter.ToString().Split(ExpressionsSeparator);
             if (exprStrings.Length < 2)
-            {
                 throw new NotSupportedException();
-            }
 
             return Invoke(exprStrings[1], value);
         }
 
-        public static object Invoke(string exprString, object value)
+        private static object Invoke(string exprString, object value)
         {
-            if (Equals(value, DependencyProperty.UnsetValue)) { return DependencyProperty.UnsetValue; }
+            if (Equals(value, DependencyProperty.UnsetValue))
+                return DependencyProperty.UnsetValue;
 
             var key = GetKey(exprString, value);
-            if (Converters.ContainsKey(key)) { return Converters[key].DynamicInvoke(value); }
+            if (Converters.ContainsKey(key))
+                return Converters[key].DynamicInvoke(value);
 
             var expr = DynamicExpression.ParseLambda(GetType(value), typeof(object), exprString);
             var dlg = expr.Compile();
@@ -57,10 +57,12 @@ namespace Resto.Framework.WpfCommon.Converters
 
         public static object Invoke(string exprString, object[] values)
         {
-            if (values.Contains(DependencyProperty.UnsetValue)) { return DependencyProperty.UnsetValue; }
+            if (values.Contains(DependencyProperty.UnsetValue))
+                return DependencyProperty.UnsetValue;
 
             var key = GetKey(exprString, values);
-            if (Converters.ContainsKey(key)) { return Converters[key].DynamicInvoke(values); }
+            if (Converters.ContainsKey(key))
+                return Converters[key].DynamicInvoke(values);
 
             var parameters = values.Select((v, i) => Expression.Parameter(GetType(v), GetName(i))).ToArray();
             var expr = DynamicExpression.ParseLambda(parameters, typeof(object), exprString);
@@ -88,13 +90,13 @@ namespace Resto.Framework.WpfCommon.Converters
 
         private struct Key
         {
-            private readonly string Expression;
-            private readonly Type[] ParameterTypes;
+            private readonly string expression;
+            private readonly Type[] parameterTypes;
 
             public Key(string expression, Type[] parameterTypes)
             {
-                Expression = expression;
-                ParameterTypes = parameterTypes;
+                this.expression = expression;
+                this.parameterTypes = parameterTypes;
             }
 
             public override bool Equals(object obj)
@@ -106,7 +108,7 @@ namespace Resto.Framework.WpfCommon.Converters
 
             private bool Equals(Key other)
             {
-                return Equals(other.Expression, Expression) && EqualParameters(other.ParameterTypes, ParameterTypes);
+                return Equals(other.expression, expression) && EqualParameters(other.parameterTypes, parameterTypes);
             }
 
             private static bool EqualParameters(Type[] otherParameterTypes, Type[] types)
@@ -123,14 +125,14 @@ namespace Resto.Framework.WpfCommon.Converters
             {
                 unchecked
                 {
-                    return ((Expression != null ? Expression.GetHashCode() : 0) * 397) ^ (ParameterTypes != null ? GetParameterTypesHashCode() : 0);
+                    return ((expression != null ? expression.GetHashCode() : 0) * 397) ^ (parameterTypes != null ? GetParameterTypesHashCode() : 0);
                 }
             }
 
             private int GetParameterTypesHashCode()
             {
                 var hashCode = 0;
-                foreach (var type in ParameterTypes)
+                foreach (var type in parameterTypes)
                 {
                     hashCode ^= type.GetHashCode();
                     hashCode *= 397;

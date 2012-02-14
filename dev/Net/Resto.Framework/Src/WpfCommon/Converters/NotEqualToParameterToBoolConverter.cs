@@ -6,17 +6,18 @@ using System.Windows.Data;
 namespace Resto.Framework.WpfCommon.Converters
 {
     [ValueConversion(typeof(Enum), typeof(bool))]
-    public class NotEqualToParameterToBoolConverter : IValueConverter
+    public sealed class NotEqualToParameterToBoolConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return value == null ? DependencyProperty.UnsetValue : !value.Equals(parameter);
+            return value == null ? DependencyProperty.UnsetValue : (!value.Equals(parameter)).ToBoxedBool();
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value == null)
                 return null;
+
             return (bool)value ? Binding.DoNothing : parameter;
         }
     }
