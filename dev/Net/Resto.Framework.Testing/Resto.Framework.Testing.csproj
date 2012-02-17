@@ -88,6 +88,7 @@
     <Compile Include="Aspects\UnityMockAttribute.cs" />
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />
+    <Compile Include="EnumValuesAttribute.cs" />
     <Compile Include="Extensions\TestListExtensions.cs" />
     <Compile Include="Moq.cs" />
     <Compile Include="Moq.OrderedExpect.cs" />
