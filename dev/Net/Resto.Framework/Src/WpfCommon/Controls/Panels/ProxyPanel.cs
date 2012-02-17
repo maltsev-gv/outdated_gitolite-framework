@@ -12,16 +12,19 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
 {
     public sealed class ProxyPanel : Panel, IScrollInfo
     {
-        public static DependencyProperty IsChildScrollInfoProperty =
+        public static readonly DependencyProperty IsChildScrollInfoProperty =
             DependencyProperty.RegisterAttached("IsChildScrollInfo", typeof(bool), typeof(ProxyPanel), new HandleChangesPropertyMetadata(false, IsChildScrollInfoChanged));
 
         private static void IsChildScrollInfoChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var proxyPanel = GetParentProxyPanel(d);
-            proxyPanel.UnsubscribeGenerator();
+            
+            if ((bool)e.OldValue)
+                proxyPanel.UnsubscribeGenerator();
+
             if ((bool)e.NewValue)
             {
-                proxyPanel.childScrollInfo = (IScrollInfo) d;
+                proxyPanel.childScrollInfo = (IScrollInfo)d;
                 proxyPanel.SubscribeGenerator();
                 proxyPanel.InvalidateMeasure();
             }
@@ -46,6 +49,7 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
         {
             if (ChildPanel == null)
                 return null;
+
             var itemsOwner = ItemsControl.GetItemsOwner(ChildPanel);
             return itemsOwner == null ? null : itemsOwner.ItemContainerGenerator;
         }
@@ -60,8 +64,6 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
                     break;
                 case NotifyCollectionChangedAction.Reset:
                     InvalidateMeasure();
-                    break;
-                default:
                     break;
             }
         }
@@ -90,9 +92,8 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
         protected override Size MeasureOverride(Size availableSize)
         {
             foreach (var child in InternalChildren.OfType<FrameworkElement>())
-            {
                 child.Measure(availableSize);
-            }
+
             return availableSize;
         }
 
@@ -102,9 +103,8 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
             var finalRect = new Rect(-childScrollInfo.HorizontalOffset, -childScrollInfo.VerticalOffset, childScrollInfo.ExtentWidth, childScrollInfo.ExtentHeight);
 
             foreach (var child in InternalChildren.OfType<FrameworkElement>().Where(fe => fe != childScrollInfo))
-            {
                 child.Arrange(finalRect);
-            }
+
             return finalSize;
         }
 
@@ -115,6 +115,7 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
             get { return childScrollInfo as Panel; }
         }
 
+        #region IScrollInfo Implementation
         public void LineUp()
         {
             childScrollInfo.LineUp();
@@ -257,64 +258,51 @@ namespace Resto.Framework.WpfCommon.Controls.Panels
                 InvalidateMeasure();
             }
         }
+        #endregion
 
-        private class NullScrollInfo : IScrollInfo
+        private sealed class NullScrollInfo : IScrollInfo
         {
             public void LineUp()
-            {
-            }
+            {}
 
             public void LineDown()
-            {
-            }
+            {}
 
             public void LineLeft()
-            {
-            }
+            {}
 
             public void LineRight()
-            {
-            }
+            {}
 
             public void PageUp()
-            {
-            }
+            {}
 
             public void PageDown()
-            {
-            }
+            {}
 
             public void PageLeft()
-            {
-            }
+            {}
 
             public void PageRight()
-            {
-            }
+            {}
 
             public void MouseWheelUp()
-            {
-            }
+            {}
 
             public void MouseWheelDown()
-            {
-            }
+            {}
 
             public void MouseWheelLeft()
-            {
-            }
+            {}
 
             public void MouseWheelRight()
-            {
-            }
+            {}
 
             public void SetHorizontalOffset(double offset)
-            {
-            }
+            {}
 
             public void SetVerticalOffset(double offset)
-            {
-            }
+            {}
 
             public Rect MakeVisible(Visual visual, Rect rectangle)
             {
