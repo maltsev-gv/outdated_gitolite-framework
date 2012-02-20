@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
@@ -12,10 +13,10 @@ namespace Resto.Framework.Common
     {
         private static readonly object syncObj = new object();
 
-        // Экземпяр мьютекса. Уничтожается системой после закрытия процесса
+        // Экземпяр мьютекса. Уничтожается системой после закрытия процесса.
         private static Mutex mutex;
 
-        // Имя экземпляра мьютекса, созданного для данной копии приложения
+        // Имя экземпляра мьютекса, созданного для данной копии приложения.
         private static string mutexName;
 
         /// <summary>
@@ -74,6 +75,31 @@ namespace Resto.Framework.Common
         public static bool IsFirstInstance(string uniqueInstanceName)
         {
             return IsFirstInstance(uniqueInstanceName, true);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="uniqueInstanceName"></param>
+        public static void Wait([NotNull] string uniqueInstanceName)
+        {
+            if (uniqueInstanceName == null)
+                throw new ArgumentNullException("uniqueInstanceName");
+
+            try
+            {
+                using (var waitingMutex = new Mutex(true, Win32KernelObjectsHelper.GetKernelObjectName(uniqueInstanceName, true)))
+                {
+                    WaitHandle.WaitAll(new WaitHandle[] { waitingMutex });
+                }
+            }
+            catch (AbandonedMutexException)
+            {
+                // исключение генерируется, когда предыдущий владелец ресурса завершает работу, не освободив ресурс явно
+                // игнорируем исключение, поскольку:
+                // - предыдущий экземпляр при завершении работы не заботится о «потерянном» ресурсе
+                // - предыдущий экземпляр мог завершить работу аварийно
+            }
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using JetBrains.Annotations;
 using Microsoft.Win32.SafeHandles;
 
 namespace Resto.Framework.Common
@@ -11,7 +12,8 @@ namespace Resto.Framework.Common
     {
         private const string GlobalNamespacePrefix = "Global\\";
 
-        public static string GetKernelObjectName(string name, bool visibleForAllTerminalSessions)
+        [NotNull]
+        public static string GetKernelObjectName([NotNull] string name, bool visibleForAllTerminalSessions)
         {
             if (name.Contains("\\"))
             {
