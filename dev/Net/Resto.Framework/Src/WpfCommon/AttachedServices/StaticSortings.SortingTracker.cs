@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls;
 using JetBrains.Annotations;
 using Resto.Framework.Common.DependencyPropertyWrappers;
@@ -31,7 +32,11 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                                       pathToItemsControl.Combine(PropertyNameProperty),
                                       pathToItemsControl.Combine(ComparerProperty));
 
+                tracker.AddDependency(TrackChangesPropertyKey, st => st.itemsControl.IsVisible,
+                                      ObjectPath.Create<SortingTracker>(st => st.itemsControl).Combine(UIElement.IsVisibleProperty));
+
                 tracker.AddDependency(CollectionPropertyKey, st => st.GetCollection(),
+                                      TrackChangesProperty.CreatePath(),
                                       PathProperty.CreatePath(),
                                       ViewProperty.CreatePath());
             }
@@ -94,7 +99,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
             private INotifyCollectionChanged GetCollection()
             {
-                if (Path == null || View == null)
+                if (Path == null || View == null || !TrackChanges)
                     return null;
 
                 return (INotifyCollectionChanged)View.SourceCollection;

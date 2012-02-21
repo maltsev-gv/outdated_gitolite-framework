@@ -130,7 +130,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             DependencyPropertyHelper<T>.RegisterReadOnly(st => st.Path, null, PathPropertyChanged);
         protected static readonly DependencyProperty PathProperty = PathPropertyKey.DependencyProperty;
 
-        protected static readonly DependencyPropertyKey ViewPropertyKey =
+        private static readonly DependencyPropertyKey ViewPropertyKey =
             DependencyPropertyHelper<T>.RegisterReadOnly(st => st.View, null, ViewPropertyChanged);
         protected static readonly DependencyProperty ViewProperty = ViewPropertyKey.DependencyProperty;
 
@@ -139,8 +139,12 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         protected static readonly DependencyProperty CollectionProperty = CollectionPropertyKey.DependencyProperty;
 
         protected static readonly DependencyPropertyKey CustomComparerPropertyKey =
-            DependencyPropertyHelper<T>.RegisterReadOnly(st => st.CustomComparer, null, CustomComparerPropertyChanged);
+            DependencyPropertyHelper<T>.RegisterReadOnly(st => st.CustomComparer, null, CustomComparerOrTrackChangesPropertyChanged);
         protected static readonly DependencyProperty CustomComparerProperty = CustomComparerPropertyKey.DependencyProperty;
+
+        protected static readonly DependencyPropertyKey TrackChangesPropertyKey =
+            DependencyPropertyHelper<T>.RegisterReadOnly(st => st.TrackChanges, false, CustomComparerOrTrackChangesPropertyChanged);
+        protected static readonly DependencyProperty TrackChangesProperty = TrackChangesPropertyKey.DependencyProperty;
         #endregion
 
         #region Dependency Tracking
@@ -227,6 +231,11 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         {
             get { return (IComparer)GetValue(CustomComparerProperty); }
         }
+
+        protected bool TrackChanges
+        {
+            get { return (bool)GetValue(TrackChangesProperty); }
+        }
         #endregion
 
         #region Methods
@@ -241,12 +250,15 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #endregion
 
         #region Property Changed Handlers
-        private static void CustomComparerPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+        private static void CustomComparerOrTrackChangesPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
         {
             var sortingTracker = (T)dependencyObject;
 
-            if (sortingTracker.View != null && sortingTracker.CustomComparer != null)
-                sortingTracker.View.CustomSort = sortingTracker.CustomComparer;
+            if (sortingTracker.View == null)
+                return;
+
+            if (sortingTracker.CustomComparer != null)
+                sortingTracker.View.CustomSort = sortingTracker.TrackChanges ? sortingTracker.CustomComparer : null;
         }
 
         private static void ViewPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)

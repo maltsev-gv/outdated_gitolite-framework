@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls.Primitives;
 using JetBrains.Annotations;
 using Resto.Framework.Common;
@@ -32,8 +33,12 @@ namespace Resto.Framework.WpfCommon.AttachedServices
                                       pathToButton.Combine(PropertyPathProperty),
                                       pathToButton.Combine(ComparerProperty));
 
+                tracker.AddDependency(TrackChangesPropertyKey, st => st.button.IsVisible,
+                                      pathToButton.Combine(UIElement.IsVisibleProperty));
+
                 tracker.AddDependency(CollectionPropertyKey, st => st.GetCollection(),
                                       PathProperty.CreatePath(),
+                                      TrackChangesProperty.CreatePath(),
                                       pathToButton.Combine(ToggleButton.IsCheckedProperty),
                                       pathToButton.Combine(GroupNameProperty),
                                       ViewProperty.CreatePath());
@@ -107,7 +112,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
 
             private INotifyCollectionChanged GetCollection()
             {
-                if (Path == null || !button.IsChecked.HasValue)
+                if (Path == null || !button.IsChecked.HasValue || !TrackChanges)
                     return null;
 
                 var groupName = GetGroupName(button);
