@@ -219,6 +219,28 @@ namespace Resto.Framework.Testing
             return objects[GetRandomInt32(0, objects.Length - 1)];
         }
 
+        public static ICollection<T> GetRandomObjects<T>([NotNull] ICollection<T> objects)
+        {
+            if (objects == null)
+                throw new ArgumentNullException("objects");
+
+            var objectsCount = objects.Count;
+            var randomCount = GetRandomInt32(0, objectsCount + 1);
+            if (randomCount == objects.Count)
+                return Shuffle(objects);
+
+            var indexes = new HashSet<int>();
+            var resultObjects = new List<T>();
+            while (randomCount-- > 0)
+            {
+                var randomIndex = GetRandomInt32(0, objectsCount);
+                if (indexes.Add(randomIndex))
+                    resultObjects.Add(objects.ElementAt(randomCount));
+            }
+
+            return resultObjects;
+        }
+
         /// <summary>
         /// Перемешивает элементы на месте.
         /// </summary>        
