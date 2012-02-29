@@ -78,9 +78,9 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// 
+        /// Заблокировать текущий поток до освобождения семафора с указанным именем.
         /// </summary>
-        /// <param name="uniqueInstanceName"></param>
+        /// <param name="uniqueInstanceName">Имя семафора.</param>
         public static void Wait([NotNull] string uniqueInstanceName)
         {
             if (uniqueInstanceName == null)
@@ -90,7 +90,7 @@ namespace Resto.Framework.Common
             {
                 using (var waitingMutex = new Mutex(true, Win32KernelObjectsHelper.GetKernelObjectName(uniqueInstanceName, true)))
                 {
-                    WaitHandle.WaitAll(new WaitHandle[] { waitingMutex });
+                    waitingMutex.WaitOne();
                 }
             }
             catch (AbandonedMutexException)

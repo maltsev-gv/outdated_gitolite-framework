@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using JetBrains.Annotations;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Moq.Language.Flow;
@@ -42,6 +43,20 @@ namespace Resto.Framework.Testing
         public static IExpectSetter<TProperty> MoqExpectSet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func) where T : class
         {
             return Mock.Get(obj).ExpectSet(func);
+        }
+
+        [NotNull]
+        public static MockedEvent<TEventArgs> MoqCreateEventHandler<T, TEventArgs>([NotNull] this T obj)
+            where T : class
+            where TEventArgs : EventArgs
+        {
+            return ((Mock<T>)Mock.Get(obj)).CreateEventHandler<TEventArgs>();
+        }
+
+        [NotNull]
+        public static MockedEvent<EventArgs> MoqCreateEventHandler<T>([NotNull] this T obj) where T : class
+        {
+            return ((Mock<T>)Mock.Get(obj)).CreateEventHandler();
         }
 
         public static void MoqVerifyAll<T>(this T obj) where T : class
