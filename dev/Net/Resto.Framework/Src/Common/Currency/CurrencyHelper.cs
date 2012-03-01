@@ -150,6 +150,11 @@ namespace Resto.Framework.Common.Currency
             return GetCurrencyNameType(CurrencyProvider.Currency, type);
         }
 
+        public static string GetFullName(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, null);
+        }
+
         public static string GetCurrencyNameType(ICurrency currency, CurrencyNameType? type)
         {
             var isoName = currency.IsoName;

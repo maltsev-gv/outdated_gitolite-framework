@@ -26,8 +26,8 @@ namespace Resto.Framework.Common.Currency
             public string Code { get; set; }
         }
 
-        private static readonly ICurrency tempCurrency = new DummyCurrencyImpl {Code = "Rub", IsoName = "Рубль"};
-        private static readonly ICurrency tempBonus = new DummyCurrencyImpl {Code = "iikoNetBonus", IsoName = "Бонус iiko.NET"};
+        private static readonly ICurrency tempCurrency = new DummyCurrencyImpl {IsoName = "RUB"};
+        private static readonly ICurrency tempBonus = new DummyCurrencyImpl { IsoName = "iikoNetBonus" };
 
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
@@ -35,9 +35,9 @@ namespace Resto.Framework.Common.Currency
 
         static IikoNetCurrencyHelper()
         {
-            availableCurrencies = new Dictionary<string, ICurrency> { { tempCurrency.Code, tempCurrency } };
-            availableBonusCurrencies = new Dictionary<string, ICurrency> { { tempBonus.Code, tempBonus } };
-            currenciesToBonusCurrenciesMapping = new Dictionary<string, string> { { tempCurrency.Code, tempBonus.Code } };
+            availableCurrencies = new Dictionary<string, ICurrency> { { tempCurrency.IsoName, tempCurrency } };
+            availableBonusCurrencies = new Dictionary<string, ICurrency> { { tempBonus.IsoName, tempBonus } };
+            currenciesToBonusCurrenciesMapping = new Dictionary<string, string> { { tempCurrency.IsoName, tempBonus.IsoName } };
         }
 
         /// <summary>
