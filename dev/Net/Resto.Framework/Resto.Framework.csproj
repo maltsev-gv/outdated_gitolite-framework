@@ -942,7 +942,6 @@
     </Compile>
     <Compile Include="Src\Common\Currency\CurrencyHelper.cs" />
     <Compile Include="Src\Common\Currency\CurrencySettings.cs" />
-    <Compile Include="Src\Common\Currency\DecimalExtensions.cs" />
     <Compile Include="Src\Common\Currency\ICurrency.cs" />
     <Compile Include="Src\Common\Currency\ICurrencyProvider.cs" />
     <Compile Include="Src\Common\DataClasses\Pair.cs" />
