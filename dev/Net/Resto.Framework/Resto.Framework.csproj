@@ -736,6 +736,11 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Properties\CurrencyResources.resx">
+      <SubType>Designer</SubType>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CurrencyResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.en-US.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -904,7 +909,18 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Src\Common\Currency\Currencies.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Currencies.xml</DependentUpon>
+      <LastGenOutput>Currencies.g.cs</LastGenOutput>
+    </None>
+    <None Include="Src\Common\Currency\Currencies.xsd" />
     <EmbeddedResource Include="Src\Common\Print\Doc.xsd" />
+    <Compile Include="Properties\CurrencyResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CurrencyResources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -919,6 +935,16 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ExceptionMessage.resx</DependentUpon>
     </Compile>
+    <Compile Include="Src\Common\Currency\Currencies.g.cs">
+      <DependentUpon>Currencies.tt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Src\Common\Currency\CurrencyHelper.cs" />
+    <Compile Include="Src\Common\Currency\CurrencySettings.cs" />
+    <Compile Include="Src\Common\Currency\DecimalExtensions.cs" />
+    <Compile Include="Src\Common\Currency\ICurrency.cs" />
+    <Compile Include="Src\Common\Currency\ICurrencyProvider.cs" />
     <Compile Include="Src\Common\DataClasses\Pair.cs" />
     <Compile Include="Src\Common\DataClasses\SerializableDictionary.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -1104,6 +1130,7 @@
     <Compile Include="Src\WpfCommon\Selectors\TypeStyleSelector.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Src\Common\Currency\Currencies.xml" />
     <Content Include="Src\Common\Print\VirtualTape\DocPreprocess.xslt" />
     <Content Include="Src\Common\Print\VirtualTape\VirtualTape Usage.txt" />
   </ItemGroup>
