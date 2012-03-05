@@ -115,6 +115,7 @@ namespace Resto.Framework.Common
         /// <paramref name="separator"/><c> == null</c>
         /// </exception>
         [Pure]
+        [NotNull]
         public static string Join([NotNull, InstantHandle] this IEnumerable<string> items, [NotNull] string separator)
         {
             if (items == null)

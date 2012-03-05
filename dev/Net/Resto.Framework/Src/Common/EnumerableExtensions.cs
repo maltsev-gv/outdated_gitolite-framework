@@ -679,6 +679,17 @@ namespace Resto.Framework.Common
             return source.Select(resultSelector).ToHashSet();
         }
 
+        [NotNull]
+        public static TResult[] ToArray<TSource, TResult>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TResult> resultSelector)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (resultSelector == null)
+                throw new ArgumentNullException("resultSelector");
+
+            return source.Select(resultSelector).ToArray();
+        }
+
         /// <summary>
         /// Возвращает для каждого существующего в <paramref name="dictionary"/> ключа из <paramref name="keys"/>
         /// соответствующее значение.
