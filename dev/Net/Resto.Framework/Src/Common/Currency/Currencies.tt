@@ -24,28 +24,52 @@ namespace Resto.Framework.Common.Currency
 
 
     public static partial class CurrencyHelper
-    {        
+    {
+		private static string GetResourceStringIfExists(string resourceName)
+        {
+            return CurrencyResources.ResourceManager.GetString(resourceName, CurrencyResources.Culture);
+        }
+
         static CurrencyHelper()
         {
 <# 
             foreach(Currency cur in currencies){
 #>
-            Register(<#= cur.Name #>Number.IsoName, <#= cur.FracPart #>, <#= cur.MaxPayInOut #>, <#= cur.Recalc ? "true" : "false" #>, CurrencyResources.<#=cur.Name#>Number, <#= cur.Male ? "true" : "false" #>,
-                <#= GetResName(cur, false, 1) #>, <#= GetResName(cur, false, 2)#>, <#= GetResName(cur, false, 3)#>, 
-                <#= GetResName(cur, false, 4)#>, <#=GetResName(cur, false, 5) #>,
-                <#= GetResName(cur, true, 1)#>,  <#= GetResName(cur, true, 2)#>, <#= GetResName(cur, true, 3)#>);
-
+			//<#= cur.IsoName #> - <#= cur.Comment #>
+            Register(<#= cur.Name #>Number.IsoName, 
+				<#= cur.FracPart #>, 
+				<#= cur.MaxPayInOut #>, 
+				<#= cur.Recalc ? "true" : "false" #>, 
+				CurrencyResources.<#=cur.Name#>Number, 
+				<#= cur.Male ? "true" : "false" #>,
+                <#= GetResName(cur, false, "1") #>, 
+                <#= GetResName(cur, false, "2") #>, 
+                <#= GetResName(cur, false, "3") #>, 
+                <#= GetResName(cur, false, "4") #>, 
+                <#= GetResName(cur, false, "5") #>,
+                <#= GetResName(cur, true, "1") #>,  
+                <#= GetResName(cur, true, "2") #>, 
+                <#= GetResName(cur, true, "3") #>,
+                
+                <#= GetResName(cur, false, "DativeOne") #>,
+                <#= GetResName(cur, false, "DativeMany") #>,
+                <#= GetResName(cur, false, "AccusativeOne") #>,
+                <#= GetResName(cur, false, "AccusativeMany") #>,
+                <#= GetResName(cur, false, "InstrumentalOne") #>,
+                <#= GetResName(cur, false, "InstrumentalMany") #>,
+                <#= GetResName(cur, false, "PrepositionalOne") #>);
+                
 <# } #>
             ConfigurationManager.GetSection("currency-names");
         }
     }
 }
 <#+ 
-    static string GetResName(Currency cur, bool forKop, int num) 
+    static string GetResName(Currency cur, bool forKop, string suffix) 
     {
         if (forKop && cur.FracPart <= 0)
             return "string.Empty";
-        return string.Format("CurrencyResources.CurrencyConverter{0}{1}{2}", GetResName(cur, forKop), forKop ? "Kop" : "", num);
+        return string.Format("GetResourceStringIfExists(\"CurrencyConverter{0}{1}{2}\")", GetResName(cur, forKop), forKop ? "Kop" : "", suffix);
     } 
 
     static string GetResName(Currency cur, bool forKop) 

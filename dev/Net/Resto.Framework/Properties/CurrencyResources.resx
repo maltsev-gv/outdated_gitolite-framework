@@ -282,6 +282,27 @@
   <data name="CurrencyConverterRub5" xml:space="preserve">
     <value>рубли</value>
   </data>
+  <data name="CurrencyConverterRubAccusativeMany" xml:space="preserve">
+    <value>рубли</value>
+  </data>
+  <data name="CurrencyConverterRubAccusativeOne" xml:space="preserve">
+    <value>рубль</value>
+  </data>
+  <data name="CurrencyConverterRubDativeMany" xml:space="preserve">
+    <value>рублям</value>
+  </data>
+  <data name="CurrencyConverterRubDativeOne" xml:space="preserve">
+    <value>рублю</value>
+  </data>
+  <data name="CurrencyConverterRubInstrumentalMany" xml:space="preserve">
+    <value>рублями</value>
+  </data>
+  <data name="CurrencyConverterRubInstrumentalOne" xml:space="preserve">
+    <value>рублем</value>
+  </data>
+  <data name="CurrencyConverterRubPrepositionalOne" xml:space="preserve">
+    <value>рубле</value>
+  </data>  
   <data name="CurrencyConverterRubKop1" xml:space="preserve">
     <value>копейка</value>
   </data>
@@ -289,6 +310,54 @@
     <value>копейки</value>
   </data>
   <data name="CurrencyConverterRubKop3" xml:space="preserve">
+    <value>копеек</value>
+  </data>
+  <data name="RusRubIikoNetNumber" xml:space="preserve">
+    <value>Рубль iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNet1" xml:space="preserve">
+    <value>рубль iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNet2" xml:space="preserve">
+    <value>рубля iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNet3" xml:space="preserve">
+    <value>рублей iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNet4" xml:space="preserve">
+    <value>рублях iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNet5" xml:space="preserve">
+    <value>рубли iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetAccusativeMany" xml:space="preserve">
+    <value>рубли iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetAccusativeOne" xml:space="preserve">
+    <value>рубль iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetDativeMany" xml:space="preserve">
+    <value>рублям iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetDativeOne" xml:space="preserve">
+    <value>рублю iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetInstrumentalMany" xml:space="preserve">
+    <value>рублями iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetInstrumentalOne" xml:space="preserve">
+    <value>рублем iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetPrepositionalOne" xml:space="preserve">
+    <value>рубле iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetKop1" xml:space="preserve">
+    <value>копейка</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetKop2" xml:space="preserve">
+    <value>копейки</value>
+  </data>
+  <data name="CurrencyConverterRubIikoNetKop3" xml:space="preserve">
     <value>копеек</value>
   </data>
   <data name="CurrencyConverterEur1" xml:space="preserve">

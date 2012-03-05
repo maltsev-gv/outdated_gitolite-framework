@@ -5,29 +5,45 @@ namespace Resto.Framework.Common.Currency
 {
     public static class IikoNetCurrencyHelper
     {
-        internal sealed class DummyCurrencyImpl : ICurrency
+        /// <summary>
+        /// Заглушка для хардкода валют iiko.NET
+        /// </summary>
+        internal sealed class SimpleCurrencyImpl : ICurrency
         {
             public string IsoName { get; set; }
-
             public string ShortNameForGui { get; set; }
-
             public string ShortName { get; set; }
-
             public string CentName { get; set; }
-
             public bool ShowFractionalPart { get; set; }
-
             public bool ShowCurrency { get; set; }
-
             public bool ShowCurrencyAfterSum { get; set; }
-
             public List<int> Denominations { get; set; }
-
             public string Code { get; set; }
         }
 
-        private static readonly ICurrency tempCurrency = new DummyCurrencyImpl {IsoName = "RUB"};
-        private static readonly ICurrency tempBonus = new DummyCurrencyImpl { IsoName = "iikoNetBonus" };
+        public static readonly ICurrency DefaultCurrency
+            = new SimpleCurrencyImpl
+                  {
+                      IsoName = "RUB",
+                      CentName = "коп.",
+                      ShortName = "руб.",
+                      ShortNameForGui = "р.",
+                      ShowCurrency = true,
+                      ShowCurrencyAfterSum = true,
+                      ShowFractionalPart = true,
+                  };
+
+        public static readonly ICurrency DefaultBonusCurrency
+            = new SimpleCurrencyImpl
+                  {
+                      IsoName = "RUBIIKONET",
+                      CentName = "коп.",
+                      ShortName = "руб. iiko.NET",
+                      ShortNameForGui = "р. iiko.NET",
+                      ShowCurrency = true,
+                      ShowCurrencyAfterSum = true,
+                      ShowFractionalPart = true,
+                  };
 
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
@@ -35,15 +51,22 @@ namespace Resto.Framework.Common.Currency
 
         static IikoNetCurrencyHelper()
         {
-            availableCurrencies = new Dictionary<string, ICurrency> { { tempCurrency.IsoName, tempCurrency } };
-            availableBonusCurrencies = new Dictionary<string, ICurrency> { { tempBonus.IsoName, tempBonus } };
-            currenciesToBonusCurrenciesMapping = new Dictionary<string, string> { { tempCurrency.IsoName, tempBonus.IsoName } };
+            // Валюты, поддерживаемые iiko.NET
+            availableCurrencies 
+                = new Dictionary<string, ICurrency> { { DefaultCurrency.IsoName, DefaultCurrency } };
+
+            // "Бонусные" валюты, поддерживаемые iiko.NET
+            availableBonusCurrencies 
+                = new Dictionary<string, ICurrency> { { DefaultBonusCurrency.IsoName, DefaultBonusCurrency } };
+
+            // Маппинг Валюта - Бонусная валюта
+            currenciesToBonusCurrenciesMapping 
+                = new Dictionary<string, string> { { DefaultCurrency.IsoName, DefaultBonusCurrency.IsoName } };
         }
 
         /// <summary>
         /// Список доступных валют
         /// </summary>
-        /// <returns></returns>
         public static ICurrency[] GetAvailableCurrencies()
         {
             return availableCurrencies.Values.ToArray();
@@ -52,21 +75,17 @@ namespace Resto.Framework.Common.Currency
         /// <summary>
         /// Валюта по коду
         /// </summary>
-        /// <param name="code"></param>
-        /// <returns></returns>
-        public static ICurrency GetCurrencyByCode(string code)
+        public static ICurrency GetCurrencyByIsoName(string isoName)
         {
-            return availableCurrencies[code];
+            return availableCurrencies[isoName];
         }
 
         /// <summary>
         /// Бонусная "валюта" по коду соответствующей валюты
         /// </summary>
-        /// <param name="code"></param>
-        /// <returns></returns>
-        public static ICurrency GetBonusCurrencyByCurrencyCode(string code)
+        public static ICurrency GetBonusCurrencyByCurrencyIsoName(string isoName)
         {
-            return availableBonusCurrencies[currenciesToBonusCurrenciesMapping[code]];
+            return availableBonusCurrencies[currenciesToBonusCurrenciesMapping[isoName]];
         }
     }
 }

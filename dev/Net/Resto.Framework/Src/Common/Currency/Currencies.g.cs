@@ -474,796 +474,3811 @@ namespace Resto.Framework.Common.Currency
     ///<summary>Тунисский динар</summary>
     public sealed class TndNumber { public static string IsoName = "TND"; }
 
+    ///<summary>Рубль iiko.NET</summary>
+    public sealed class RusRubIikoNetNumber { public static string IsoName = "RUBIIKONET"; }
+
 
     public static partial class CurrencyHelper
-    {        
+    {
+		private static string GetResourceStringIfExists(string resourceName)
+        {
+            return CurrencyResources.ResourceManager.GetString(resourceName, CurrencyResources.Culture);
+        }
+
         static CurrencyHelper()
         {
-            Register(RusNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.RusNumber, true,
-                CurrencyResources.CurrencyConverterRub1, CurrencyResources.CurrencyConverterRub2, CurrencyResources.CurrencyConverterRub3, 
-                CurrencyResources.CurrencyConverterRub4, CurrencyResources.CurrencyConverterRub5,
-                CurrencyResources.CurrencyConverterRubKop1,  CurrencyResources.CurrencyConverterRubKop2, CurrencyResources.CurrencyConverterRubKop3);
-
-            Register(ArmeniaNumber.IsoName, 0, 999999999m, true, CurrencyResources.ArmeniaNumber, true,
-                CurrencyResources.CurrencyConverterAmd1, CurrencyResources.CurrencyConverterAmd2, CurrencyResources.CurrencyConverterAmd3, 
-                CurrencyResources.CurrencyConverterAmd4, CurrencyResources.CurrencyConverterAmd5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(EuroNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.EuroNumber, true,
-                CurrencyResources.CurrencyConverterEur1, CurrencyResources.CurrencyConverterEur2, CurrencyResources.CurrencyConverterEur3, 
-                CurrencyResources.CurrencyConverterEur4, CurrencyResources.CurrencyConverterEur5,
-                CurrencyResources.CurrencyConverterEurKop1,  CurrencyResources.CurrencyConverterEurKop2, CurrencyResources.CurrencyConverterEurKop3);
-
-            Register(RusWoKopNumber.IsoName, 0, 99999999m, false, CurrencyResources.RusWoKopNumber, true,
-                CurrencyResources.CurrencyConverterRub1, CurrencyResources.CurrencyConverterRub2, CurrencyResources.CurrencyConverterRub3, 
-                CurrencyResources.CurrencyConverterRub4, CurrencyResources.CurrencyConverterRub5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(BelarusNumber.IsoName, -1, 99999999m, false, CurrencyResources.BelarusNumber, true,
-                CurrencyResources.CurrencyConverterRub1, CurrencyResources.CurrencyConverterRub2, CurrencyResources.CurrencyConverterRub3, 
-                CurrencyResources.CurrencyConverterRub4, CurrencyResources.CurrencyConverterRub5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(USANumber.IsoName, 2, 99999999.99m, true, CurrencyResources.USANumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(UzbekistanNumber.IsoName, 0, 99999999m, true, CurrencyResources.UzbekistanNumber, true,
-                CurrencyResources.CurrencyConverterUzs1, CurrencyResources.CurrencyConverterUzs2, CurrencyResources.CurrencyConverterUzs3, 
-                CurrencyResources.CurrencyConverterUzs4, CurrencyResources.CurrencyConverterUzs5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(MoldovaNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MoldovaNumber, true,
-                CurrencyResources.CurrencyConverterMdl1, CurrencyResources.CurrencyConverterMdl2, CurrencyResources.CurrencyConverterMdl3, 
-                CurrencyResources.CurrencyConverterMdl4, CurrencyResources.CurrencyConverterMdl5,
-                CurrencyResources.CurrencyConverterMdlKop1,  CurrencyResources.CurrencyConverterMdlKop2, CurrencyResources.CurrencyConverterMdlKop3);
-
-            Register(UkrainianNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.UkrainianNumber, false,
-                CurrencyResources.CurrencyConverterUah1, CurrencyResources.CurrencyConverterUah2, CurrencyResources.CurrencyConverterUah3, 
-                CurrencyResources.CurrencyConverterUah4, CurrencyResources.CurrencyConverterUah5,
-                CurrencyResources.CurrencyConverterRubKop1,  CurrencyResources.CurrencyConverterRubKop2, CurrencyResources.CurrencyConverterRubKop3);
-
-            Register(ChineseNumber.IsoName, 1, 99999999.9m, true, CurrencyResources.ChineseNumber, true,
-                CurrencyResources.CurrencyConverterCny1, CurrencyResources.CurrencyConverterCny2, CurrencyResources.CurrencyConverterCny3, 
-                CurrencyResources.CurrencyConverterCny4, CurrencyResources.CurrencyConverterCny5,
-                CurrencyResources.CurrencyConverterCnyKop1,  CurrencyResources.CurrencyConverterCnyKop2, CurrencyResources.CurrencyConverterCnyKop3);
-
-            Register(BifNumber.IsoName, 0, 99999999m, true, CurrencyResources.BifNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(ClpNumber.IsoName, 0, 99999999m, true, CurrencyResources.ClpNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(KmfNumber.IsoName, 0, 99999999m, true, CurrencyResources.KmfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(DjfNumber.IsoName, 0, 99999999m, true, CurrencyResources.DjfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(GnfNumber.IsoName, 0, 99999999m, true, CurrencyResources.GnfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(JpyNumber.IsoName, 0, 99999999m, true, CurrencyResources.JpyNumber, false,
-                CurrencyResources.CurrencyConverterJpy1, CurrencyResources.CurrencyConverterJpy2, CurrencyResources.CurrencyConverterJpy3, 
-                CurrencyResources.CurrencyConverterJpy4, CurrencyResources.CurrencyConverterJpy5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(KrwNumber.IsoName, 0, 99999999m, true, CurrencyResources.KrwNumber, true,
-                CurrencyResources.CurrencyConverterKpw1, CurrencyResources.CurrencyConverterKpw2, CurrencyResources.CurrencyConverterKpw3, 
-                CurrencyResources.CurrencyConverterKpw4, CurrencyResources.CurrencyConverterKpw5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(VuvNumber.IsoName, 0, 99999999m, true, CurrencyResources.VuvNumber, true,
-                CurrencyResources.CurrencyConverterVuv1, CurrencyResources.CurrencyConverterVuv2, CurrencyResources.CurrencyConverterVuv3, 
-                CurrencyResources.CurrencyConverterVuv4, CurrencyResources.CurrencyConverterVuv5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(PygNumber.IsoName, 0, 99999999m, true, CurrencyResources.PygNumber, true,
-                CurrencyResources.CurrencyConverterPyg1, CurrencyResources.CurrencyConverterPyg2, CurrencyResources.CurrencyConverterPyg3, 
-                CurrencyResources.CurrencyConverterPyg4, CurrencyResources.CurrencyConverterPyg5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(RwfNumber.IsoName, 0, 99999999m, true, CurrencyResources.RwfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(XafNumber.IsoName, 0, 99999999m, true, CurrencyResources.XafNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(XofNumber.IsoName, 0, 99999999m, true, CurrencyResources.XofNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(XpfNumber.IsoName, 0, 99999999m, true, CurrencyResources.XpfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(MgaNumber.IsoName, 0, 99999999m, true, CurrencyResources.MgaNumber, true,
-                CurrencyResources.CurrencyConverterMga1, CurrencyResources.CurrencyConverterMga2, CurrencyResources.CurrencyConverterMga3, 
-                CurrencyResources.CurrencyConverterMga4, CurrencyResources.CurrencyConverterMga5,
-                string.Empty,  string.Empty, string.Empty);
-
-            Register(AllNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AllNumber, true,
-                CurrencyResources.CurrencyConverterAll1, CurrencyResources.CurrencyConverterAll2, CurrencyResources.CurrencyConverterAll3, 
-                CurrencyResources.CurrencyConverterAll4, CurrencyResources.CurrencyConverterAll5,
-                CurrencyResources.CurrencyConverterAllKop1,  CurrencyResources.CurrencyConverterAllKop2, CurrencyResources.CurrencyConverterAllKop3);
-
-            Register(DzdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.DzdNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterRwfKop1,  CurrencyResources.CurrencyConverterRwfKop2, CurrencyResources.CurrencyConverterRwfKop3);
-
-            Register(ArsNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ArsNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(AudNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AudNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(BsdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BsdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(BdtNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BdtNumber, false,
-                CurrencyResources.CurrencyConverterBdt1, CurrencyResources.CurrencyConverterBdt2, CurrencyResources.CurrencyConverterBdt3, 
-                CurrencyResources.CurrencyConverterBdt4, CurrencyResources.CurrencyConverterBdt5,
-                CurrencyResources.CurrencyConverterInrKop1,  CurrencyResources.CurrencyConverterInrKop2, CurrencyResources.CurrencyConverterInrKop3);
-
-            Register(BbdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BbdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(BmdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BmdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(BtnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BtnNumber, true,
-                CurrencyResources.CurrencyConverterBtn1, CurrencyResources.CurrencyConverterBtn2, CurrencyResources.CurrencyConverterBtn3, 
-                CurrencyResources.CurrencyConverterBtn4, CurrencyResources.CurrencyConverterBtn5,
-                CurrencyResources.CurrencyConverterBtnKop1,  CurrencyResources.CurrencyConverterBtnKop2, CurrencyResources.CurrencyConverterBtnKop3);
-
-            Register(BobNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BobNumber, true,
-                CurrencyResources.CurrencyConverterBob1, CurrencyResources.CurrencyConverterBob2, CurrencyResources.CurrencyConverterBob3, 
-                CurrencyResources.CurrencyConverterBob4, CurrencyResources.CurrencyConverterBob5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(BwpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BwpNumber, false,
-                CurrencyResources.CurrencyConverterBwp1, CurrencyResources.CurrencyConverterBwp2, CurrencyResources.CurrencyConverterBwp3, 
-                CurrencyResources.CurrencyConverterBwp4, CurrencyResources.CurrencyConverterBwp5,
-                CurrencyResources.CurrencyConverterBwpKop1,  CurrencyResources.CurrencyConverterBwpKop2, CurrencyResources.CurrencyConverterBwpKop3);
-
-            Register(BzdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BzdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(SbdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SbdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(BndNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BndNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterIdrKop1,  CurrencyResources.CurrencyConverterIdrKop2, CurrencyResources.CurrencyConverterIdrKop3);
-
-            Register(MmkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MmkNumber, true,
-                CurrencyResources.CurrencyConverterMmk1, CurrencyResources.CurrencyConverterMmk2, CurrencyResources.CurrencyConverterMmk3, 
-                CurrencyResources.CurrencyConverterMmk4, CurrencyResources.CurrencyConverterMmk5,
-                CurrencyResources.CurrencyConverterMmkKop1,  CurrencyResources.CurrencyConverterMmkKop2, CurrencyResources.CurrencyConverterMmkKop3);
-
-            Register(KhrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.KhrNumber, true,
-                CurrencyResources.CurrencyConverterKhr1, CurrencyResources.CurrencyConverterKhr2, CurrencyResources.CurrencyConverterKhr3, 
-                CurrencyResources.CurrencyConverterKhr4, CurrencyResources.CurrencyConverterKhr5,
-                CurrencyResources.CurrencyConverterIdrKop1,  CurrencyResources.CurrencyConverterIdrKop2, CurrencyResources.CurrencyConverterIdrKop3);
-
-            Register(CadNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CadNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(CveNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CveNumber, true,
-                CurrencyResources.CurrencyConverterCve1, CurrencyResources.CurrencyConverterCve2, CurrencyResources.CurrencyConverterCve3, 
-                CurrencyResources.CurrencyConverterCve4, CurrencyResources.CurrencyConverterCve5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(KydNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.KydNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(LkrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LkrNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(CopNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CopNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(CrcNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CrcNumber, true,
-                CurrencyResources.CurrencyConverterCrc1, CurrencyResources.CurrencyConverterCrc2, CurrencyResources.CurrencyConverterCrc3, 
-                CurrencyResources.CurrencyConverterCrc4, CurrencyResources.CurrencyConverterCrc5,
-                CurrencyResources.CurrencyConverterAoaKop1,  CurrencyResources.CurrencyConverterAoaKop2, CurrencyResources.CurrencyConverterAoaKop3);
-
-            Register(HrkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.HrkNumber, false,
-                CurrencyResources.CurrencyConverterHrk1, CurrencyResources.CurrencyConverterHrk2, CurrencyResources.CurrencyConverterHrk3, 
-                CurrencyResources.CurrencyConverterHrk4, CurrencyResources.CurrencyConverterHrk5,
-                CurrencyResources.CurrencyConverterHrkKop1,  CurrencyResources.CurrencyConverterHrkKop2, CurrencyResources.CurrencyConverterHrkKop3);
-
-            Register(CupNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CupNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(CzkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CzkNumber, false,
-                CurrencyResources.CurrencyConverterDkk1, CurrencyResources.CurrencyConverterDkk2, CurrencyResources.CurrencyConverterDkk3, 
-                CurrencyResources.CurrencyConverterDkk4, CurrencyResources.CurrencyConverterDkk5,
-                CurrencyResources.CurrencyConverterCzkKop1,  CurrencyResources.CurrencyConverterCzkKop2, CurrencyResources.CurrencyConverterCzkKop3);
-
-            Register(DkkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.DkkNumber, false,
-                CurrencyResources.CurrencyConverterDkk1, CurrencyResources.CurrencyConverterDkk2, CurrencyResources.CurrencyConverterDkk3, 
-                CurrencyResources.CurrencyConverterDkk4, CurrencyResources.CurrencyConverterDkk5,
-                CurrencyResources.CurrencyConverterDkkKop1,  CurrencyResources.CurrencyConverterDkkKop2, CurrencyResources.CurrencyConverterDkkKop3);
-
-            Register(DopNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.DopNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(EtbNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.EtbNumber, true,
-                CurrencyResources.CurrencyConverterEtb1, CurrencyResources.CurrencyConverterEtb2, CurrencyResources.CurrencyConverterEtb3, 
-                CurrencyResources.CurrencyConverterEtb4, CurrencyResources.CurrencyConverterEtb5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(ErnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ErnNumber, false,
-                CurrencyResources.CurrencyConverterErn1, CurrencyResources.CurrencyConverterErn2, CurrencyResources.CurrencyConverterErn3, 
-                CurrencyResources.CurrencyConverterErn4, CurrencyResources.CurrencyConverterErn5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(FkpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.FkpNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterSgdKop1,  CurrencyResources.CurrencyConverterSgdKop2, CurrencyResources.CurrencyConverterSgdKop3);
-
-            Register(FjdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.FjdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(GmdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GmdNumber, true,
-                CurrencyResources.CurrencyConverterGmd1, CurrencyResources.CurrencyConverterGmd2, CurrencyResources.CurrencyConverterGmd3, 
-                CurrencyResources.CurrencyConverterGmd4, CurrencyResources.CurrencyConverterGmd5,
-                CurrencyResources.CurrencyConverterGmdKop1,  CurrencyResources.CurrencyConverterGmdKop2, CurrencyResources.CurrencyConverterGmdKop3);
-
-            Register(GipNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GipNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterSgdKop1,  CurrencyResources.CurrencyConverterSgdKop2, CurrencyResources.CurrencyConverterSgdKop3);
-
-            Register(GtqNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GtqNumber, true,
-                CurrencyResources.CurrencyConverterGtq1, CurrencyResources.CurrencyConverterGtq2, CurrencyResources.CurrencyConverterGtq3, 
-                CurrencyResources.CurrencyConverterGtq4, CurrencyResources.CurrencyConverterGtq5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(GydNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GydNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(HtgNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.HtgNumber, true,
-                CurrencyResources.CurrencyConverterHtg1, CurrencyResources.CurrencyConverterHtg2, CurrencyResources.CurrencyConverterHtg3, 
-                CurrencyResources.CurrencyConverterHtg4, CurrencyResources.CurrencyConverterHtg5,
-                CurrencyResources.CurrencyConverterRwfKop1,  CurrencyResources.CurrencyConverterRwfKop2, CurrencyResources.CurrencyConverterRwfKop3);
-
-            Register(HnlNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.HnlNumber, false,
-                CurrencyResources.CurrencyConverterHnl1, CurrencyResources.CurrencyConverterHnl2, CurrencyResources.CurrencyConverterHnl3, 
-                CurrencyResources.CurrencyConverterHnl4, CurrencyResources.CurrencyConverterHnl5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(HkdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.HkdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterVndKop1,  CurrencyResources.CurrencyConverterVndKop2, CurrencyResources.CurrencyConverterVndKop3);
-
-            Register(HufNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.HufNumber, true,
-                CurrencyResources.CurrencyConverterHuf1, CurrencyResources.CurrencyConverterHuf2, CurrencyResources.CurrencyConverterHuf3, 
-                CurrencyResources.CurrencyConverterHuf4, CurrencyResources.CurrencyConverterHuf5,
-                CurrencyResources.CurrencyConverterHufKop1,  CurrencyResources.CurrencyConverterHufKop2, CurrencyResources.CurrencyConverterHufKop3);
-
-            Register(IskNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.IskNumber, false,
-                CurrencyResources.CurrencyConverterDkk1, CurrencyResources.CurrencyConverterDkk2, CurrencyResources.CurrencyConverterDkk3, 
-                CurrencyResources.CurrencyConverterDkk4, CurrencyResources.CurrencyConverterDkk5,
-                CurrencyResources.CurrencyConverterDkkKop1,  CurrencyResources.CurrencyConverterDkkKop2, CurrencyResources.CurrencyConverterDkkKop3);
-
-            Register(InrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.InrNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterInrKop1,  CurrencyResources.CurrencyConverterInrKop2, CurrencyResources.CurrencyConverterInrKop3);
-
-            Register(IdrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.IdrNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterIdrKop1,  CurrencyResources.CurrencyConverterIdrKop2, CurrencyResources.CurrencyConverterIdrKop3);
-
-            Register(IrrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.IrrNumber, true,
-                CurrencyResources.CurrencyConverterIrr1, CurrencyResources.CurrencyConverterIrr2, CurrencyResources.CurrencyConverterIrr3, 
-                CurrencyResources.CurrencyConverterIrr4, CurrencyResources.CurrencyConverterIrr5,
-                CurrencyResources.CurrencyConverterIrrKop1,  CurrencyResources.CurrencyConverterIrrKop2, CurrencyResources.CurrencyConverterIrrKop3);
-
-            Register(IlsNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.IlsNumber, true,
-                CurrencyResources.CurrencyConverterIls1, CurrencyResources.CurrencyConverterIls2, CurrencyResources.CurrencyConverterIls3, 
-                CurrencyResources.CurrencyConverterIls4, CurrencyResources.CurrencyConverterIls5,
-                CurrencyResources.CurrencyConverterIlsKop1,  CurrencyResources.CurrencyConverterIlsKop2, CurrencyResources.CurrencyConverterIlsKop3);
-
-            Register(JmdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.JmdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(KztNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.KztNumber, true,
-                CurrencyResources.CurrencyConverterKzt1, CurrencyResources.CurrencyConverterKzt2, CurrencyResources.CurrencyConverterKzt3, 
-                CurrencyResources.CurrencyConverterKzt4, CurrencyResources.CurrencyConverterKzt5,
-                CurrencyResources.CurrencyConverterKztKop1,  CurrencyResources.CurrencyConverterKztKop2, CurrencyResources.CurrencyConverterKztKop3);
-
-            Register(KesNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.KesNumber, true,
-                CurrencyResources.CurrencyConverterSos1, CurrencyResources.CurrencyConverterSos2, CurrencyResources.CurrencyConverterSos3, 
-                CurrencyResources.CurrencyConverterSos4, CurrencyResources.CurrencyConverterSos5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(KpwNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.KpwNumber, false,
-                CurrencyResources.CurrencyConverterKpw1, CurrencyResources.CurrencyConverterKpw2, CurrencyResources.CurrencyConverterKpw3, 
-                CurrencyResources.CurrencyConverterKpw4, CurrencyResources.CurrencyConverterKpw5,
-                CurrencyResources.CurrencyConverterKpwKop1,  CurrencyResources.CurrencyConverterKpwKop2, CurrencyResources.CurrencyConverterKpwKop3);
-
-            Register(KgsNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.KgsNumber, true,
-                CurrencyResources.CurrencyConverterKgs1, CurrencyResources.CurrencyConverterKgs2, CurrencyResources.CurrencyConverterKgs3, 
-                CurrencyResources.CurrencyConverterKgs4, CurrencyResources.CurrencyConverterKgs5,
-                CurrencyResources.CurrencyConverterKgsKop1,  CurrencyResources.CurrencyConverterKgsKop2, CurrencyResources.CurrencyConverterKgsKop3);
-
-            Register(LakNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LakNumber, true,
-                CurrencyResources.CurrencyConverterLak1, CurrencyResources.CurrencyConverterLak2, CurrencyResources.CurrencyConverterLak3, 
-                CurrencyResources.CurrencyConverterLak4, CurrencyResources.CurrencyConverterLak5,
-                CurrencyResources.CurrencyConverterLakKop1,  CurrencyResources.CurrencyConverterLakKop2, CurrencyResources.CurrencyConverterLakKop3);
-
-            Register(LbpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LbpNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterEgpKop1,  CurrencyResources.CurrencyConverterEgpKop2, CurrencyResources.CurrencyConverterEgpKop3);
-
-            Register(LslNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LslNumber, true,
-                CurrencyResources.CurrencyConverterLsl1, CurrencyResources.CurrencyConverterLsl2, CurrencyResources.CurrencyConverterLsl3, 
-                CurrencyResources.CurrencyConverterLsl4, CurrencyResources.CurrencyConverterLsl5,
-                CurrencyResources.CurrencyConverterLslKop1,  CurrencyResources.CurrencyConverterLslKop2, CurrencyResources.CurrencyConverterLslKop3);
-
-            Register(LvlNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LvlNumber, true,
-                CurrencyResources.CurrencyConverterLvl1, CurrencyResources.CurrencyConverterLvl2, CurrencyResources.CurrencyConverterLvl3, 
-                CurrencyResources.CurrencyConverterLvl4, CurrencyResources.CurrencyConverterLvl5,
-                CurrencyResources.CurrencyConverterRwfKop1,  CurrencyResources.CurrencyConverterRwfKop2, CurrencyResources.CurrencyConverterRwfKop3);
-
-            Register(LrdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LrdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(LtlNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.LtlNumber, true,
-                CurrencyResources.CurrencyConverterLtl1, CurrencyResources.CurrencyConverterLtl2, CurrencyResources.CurrencyConverterLtl3, 
-                CurrencyResources.CurrencyConverterLtl4, CurrencyResources.CurrencyConverterLtl5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(MopNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MopNumber, false,
-                CurrencyResources.CurrencyConverterMop1, CurrencyResources.CurrencyConverterMop2, CurrencyResources.CurrencyConverterMop3, 
-                CurrencyResources.CurrencyConverterMop4, CurrencyResources.CurrencyConverterMop5,
-                CurrencyResources.CurrencyConverterMopKop1,  CurrencyResources.CurrencyConverterMopKop2, CurrencyResources.CurrencyConverterMopKop3);
-
-            Register(MwkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MwkNumber, false,
-                CurrencyResources.CurrencyConverterMwk1, CurrencyResources.CurrencyConverterMwk2, CurrencyResources.CurrencyConverterMwk3, 
-                CurrencyResources.CurrencyConverterMwk4, CurrencyResources.CurrencyConverterMwk5,
-                CurrencyResources.CurrencyConverterMwkKop1,  CurrencyResources.CurrencyConverterMwkKop2, CurrencyResources.CurrencyConverterMwkKop3);
-
-            Register(MyrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MyrNumber, true,
-                CurrencyResources.CurrencyConverterMyr1, CurrencyResources.CurrencyConverterMyr2, CurrencyResources.CurrencyConverterMyr3, 
-                CurrencyResources.CurrencyConverterMyr4, CurrencyResources.CurrencyConverterMyr5,
-                CurrencyResources.CurrencyConverterIdrKop1,  CurrencyResources.CurrencyConverterIdrKop2, CurrencyResources.CurrencyConverterIdrKop3);
-
-            Register(MvrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MvrNumber, false,
-                CurrencyResources.CurrencyConverterMvr1, CurrencyResources.CurrencyConverterMvr2, CurrencyResources.CurrencyConverterMvr3, 
-                CurrencyResources.CurrencyConverterMvr4, CurrencyResources.CurrencyConverterMvr5,
-                CurrencyResources.CurrencyConverterMvrKop1,  CurrencyResources.CurrencyConverterMvrKop2, CurrencyResources.CurrencyConverterMvrKop3);
-
-            Register(MroNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MroNumber, false,
-                CurrencyResources.CurrencyConverterMro1, CurrencyResources.CurrencyConverterMro2, CurrencyResources.CurrencyConverterMro3, 
-                CurrencyResources.CurrencyConverterMro4, CurrencyResources.CurrencyConverterMro5,
-                CurrencyResources.CurrencyConverterMroKop1,  CurrencyResources.CurrencyConverterMroKop2, CurrencyResources.CurrencyConverterMroKop3);
-
-            Register(MurNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MurNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(MxnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MxnNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(MntNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MntNumber, true,
-                CurrencyResources.CurrencyConverterMnt1, CurrencyResources.CurrencyConverterMnt2, CurrencyResources.CurrencyConverterMnt3, 
-                CurrencyResources.CurrencyConverterMnt4, CurrencyResources.CurrencyConverterMnt5,
-                CurrencyResources.CurrencyConverterMntKop1,  CurrencyResources.CurrencyConverterMntKop2, CurrencyResources.CurrencyConverterMntKop3);
-
-            Register(MadNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MadNumber, true,
-                CurrencyResources.CurrencyConverterMad1, CurrencyResources.CurrencyConverterMad2, CurrencyResources.CurrencyConverterMad3, 
-                CurrencyResources.CurrencyConverterMad4, CurrencyResources.CurrencyConverterMad5,
-                CurrencyResources.CurrencyConverterRwfKop1,  CurrencyResources.CurrencyConverterRwfKop2, CurrencyResources.CurrencyConverterRwfKop3);
-
-            Register(NadNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.NadNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(NprNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.NprNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterInrKop1,  CurrencyResources.CurrencyConverterInrKop2, CurrencyResources.CurrencyConverterInrKop3);
-
-            Register(AngNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AngNumber, true,
-                CurrencyResources.CurrencyConverterAwg1, CurrencyResources.CurrencyConverterAwg2, CurrencyResources.CurrencyConverterAwg3, 
-                CurrencyResources.CurrencyConverterAwg4, CurrencyResources.CurrencyConverterAwg5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(AwgNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AwgNumber, true,
-                CurrencyResources.CurrencyConverterAwg1, CurrencyResources.CurrencyConverterAwg2, CurrencyResources.CurrencyConverterAwg3, 
-                CurrencyResources.CurrencyConverterAwg4, CurrencyResources.CurrencyConverterAwg5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(NzdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.NzdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(NioNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.NioNumber, false,
-                CurrencyResources.CurrencyConverterNio1, CurrencyResources.CurrencyConverterNio2, CurrencyResources.CurrencyConverterNio3, 
-                CurrencyResources.CurrencyConverterNio4, CurrencyResources.CurrencyConverterNio5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(NgnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.NgnNumber, false,
-                CurrencyResources.CurrencyConverterNgn1, CurrencyResources.CurrencyConverterNgn2, CurrencyResources.CurrencyConverterNgn3, 
-                CurrencyResources.CurrencyConverterNgn4, CurrencyResources.CurrencyConverterNgn5,
-                CurrencyResources.CurrencyConverterNgnKop1,  CurrencyResources.CurrencyConverterNgnKop2, CurrencyResources.CurrencyConverterNgnKop3);
-
-            Register(NokNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.NokNumber, false,
-                CurrencyResources.CurrencyConverterDkk1, CurrencyResources.CurrencyConverterDkk2, CurrencyResources.CurrencyConverterDkk3, 
-                CurrencyResources.CurrencyConverterDkk4, CurrencyResources.CurrencyConverterDkk5,
-                CurrencyResources.CurrencyConverterDkkKop1,  CurrencyResources.CurrencyConverterDkkKop2, CurrencyResources.CurrencyConverterDkkKop3);
-
-            Register(PkrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.PkrNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterInrKop1,  CurrencyResources.CurrencyConverterInrKop2, CurrencyResources.CurrencyConverterInrKop3);
-
-            Register(PabNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.PabNumber, true,
-                CurrencyResources.CurrencyConverterPab1, CurrencyResources.CurrencyConverterPab2, CurrencyResources.CurrencyConverterPab3, 
-                CurrencyResources.CurrencyConverterPab4, CurrencyResources.CurrencyConverterPab5,
-                CurrencyResources.CurrencyConverterPabKop1,  CurrencyResources.CurrencyConverterPabKop2, CurrencyResources.CurrencyConverterPabKop3);
-
-            Register(PgkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.PgkNumber, false,
-                CurrencyResources.CurrencyConverterPgk1, CurrencyResources.CurrencyConverterPgk2, CurrencyResources.CurrencyConverterPgk3, 
-                CurrencyResources.CurrencyConverterPgk4, CurrencyResources.CurrencyConverterPgk5,
-                CurrencyResources.CurrencyConverterPgkKop1,  CurrencyResources.CurrencyConverterPgkKop2, CurrencyResources.CurrencyConverterPgkKop3);
-
-            Register(PenNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.PenNumber, true,
-                CurrencyResources.CurrencyConverterPen1, CurrencyResources.CurrencyConverterPen2, CurrencyResources.CurrencyConverterPen3, 
-                CurrencyResources.CurrencyConverterPen4, CurrencyResources.CurrencyConverterPen5,
-                CurrencyResources.CurrencyConverterAoaKop1,  CurrencyResources.CurrencyConverterAoaKop2, CurrencyResources.CurrencyConverterAoaKop3);
-
-            Register(PhpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.PhpNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(QarNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.QarNumber, true,
-                CurrencyResources.CurrencyConverterIrr1, CurrencyResources.CurrencyConverterIrr2, CurrencyResources.CurrencyConverterIrr3, 
-                CurrencyResources.CurrencyConverterIrr4, CurrencyResources.CurrencyConverterIrr5,
-                CurrencyResources.CurrencyConverterLydKop1,  CurrencyResources.CurrencyConverterLydKop2, CurrencyResources.CurrencyConverterLydKop3);
-
-            Register(ShpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ShpNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterCzkKop1,  CurrencyResources.CurrencyConverterCzkKop2, CurrencyResources.CurrencyConverterCzkKop3);
-
-            Register(StdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.StdNumber, false,
-                CurrencyResources.CurrencyConverterStd1, CurrencyResources.CurrencyConverterStd2, CurrencyResources.CurrencyConverterStd3, 
-                CurrencyResources.CurrencyConverterStd4, CurrencyResources.CurrencyConverterStd5,
-                CurrencyResources.CurrencyConverterAoaKop1,  CurrencyResources.CurrencyConverterAoaKop2, CurrencyResources.CurrencyConverterAoaKop3);
-
-            Register(SarNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SarNumber, true,
-                CurrencyResources.CurrencyConverterSar1, CurrencyResources.CurrencyConverterSar2, CurrencyResources.CurrencyConverterSar3, 
-                CurrencyResources.CurrencyConverterSar4, CurrencyResources.CurrencyConverterSar5,
-                CurrencyResources.CurrencyConverterSarKop1,  CurrencyResources.CurrencyConverterSarKop2, CurrencyResources.CurrencyConverterSarKop3);
-
-            Register(ScrNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ScrNumber, false,
-                CurrencyResources.CurrencyConverterInr1, CurrencyResources.CurrencyConverterInr2, CurrencyResources.CurrencyConverterInr3, 
-                CurrencyResources.CurrencyConverterInr4, CurrencyResources.CurrencyConverterInr5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(SllNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SllNumber, true,
-                CurrencyResources.CurrencyConverterSll1, CurrencyResources.CurrencyConverterSll2, CurrencyResources.CurrencyConverterSll3, 
-                CurrencyResources.CurrencyConverterSll4, CurrencyResources.CurrencyConverterSll5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(SgdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SgdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterSgdKop1,  CurrencyResources.CurrencyConverterSgdKop2, CurrencyResources.CurrencyConverterSgdKop3);
-
-            Register(VndNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.VndNumber, true,
-                CurrencyResources.CurrencyConverterVnd1, CurrencyResources.CurrencyConverterVnd2, CurrencyResources.CurrencyConverterVnd3, 
-                CurrencyResources.CurrencyConverterVnd4, CurrencyResources.CurrencyConverterVnd5,
-                CurrencyResources.CurrencyConverterVndKop1,  CurrencyResources.CurrencyConverterVndKop2, CurrencyResources.CurrencyConverterVndKop3);
-
-            Register(SosNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SosNumber, true,
-                CurrencyResources.CurrencyConverterSos1, CurrencyResources.CurrencyConverterSos2, CurrencyResources.CurrencyConverterSos3, 
-                CurrencyResources.CurrencyConverterSos4, CurrencyResources.CurrencyConverterSos5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(ZarNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ZarNumber, true,
-                CurrencyResources.CurrencyConverterZar1, CurrencyResources.CurrencyConverterZar2, CurrencyResources.CurrencyConverterZar3, 
-                CurrencyResources.CurrencyConverterZar4, CurrencyResources.CurrencyConverterZar5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(SzlNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SzlNumber, true,
-                CurrencyResources.CurrencyConverterSzl1, CurrencyResources.CurrencyConverterSzl2, CurrencyResources.CurrencyConverterSzl3, 
-                CurrencyResources.CurrencyConverterSzl4, CurrencyResources.CurrencyConverterSzl5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(SekNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SekNumber, false,
-                CurrencyResources.CurrencyConverterDkk1, CurrencyResources.CurrencyConverterDkk2, CurrencyResources.CurrencyConverterDkk3, 
-                CurrencyResources.CurrencyConverterDkk4, CurrencyResources.CurrencyConverterDkk5,
-                CurrencyResources.CurrencyConverterDkkKop1,  CurrencyResources.CurrencyConverterDkkKop2, CurrencyResources.CurrencyConverterDkkKop3);
-
-            Register(ChfNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ChfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                CurrencyResources.CurrencyConverterRwfKop1,  CurrencyResources.CurrencyConverterRwfKop2, CurrencyResources.CurrencyConverterRwfKop3);
-
-            Register(SypNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SypNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterEgpKop1,  CurrencyResources.CurrencyConverterEgpKop2, CurrencyResources.CurrencyConverterEgpKop3);
-
-            Register(ThbNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ThbNumber, true,
-                CurrencyResources.CurrencyConverterThb1, CurrencyResources.CurrencyConverterThb2, CurrencyResources.CurrencyConverterThb3, 
-                CurrencyResources.CurrencyConverterThb4, CurrencyResources.CurrencyConverterThb5,
-                CurrencyResources.CurrencyConverterThbKop1,  CurrencyResources.CurrencyConverterThbKop2, CurrencyResources.CurrencyConverterThbKop3);
-
-            Register(TopNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TopNumber, false,
-                CurrencyResources.CurrencyConverterTop1, CurrencyResources.CurrencyConverterTop2, CurrencyResources.CurrencyConverterTop3, 
-                CurrencyResources.CurrencyConverterTop4, CurrencyResources.CurrencyConverterTop5,
-                CurrencyResources.CurrencyConverterTopKop1,  CurrencyResources.CurrencyConverterTopKop2, CurrencyResources.CurrencyConverterTopKop3);
-
-            Register(TtdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TtdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(AedNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AedNumber, true,
-                CurrencyResources.CurrencyConverterMad1, CurrencyResources.CurrencyConverterMad2, CurrencyResources.CurrencyConverterMad3, 
-                CurrencyResources.CurrencyConverterMad4, CurrencyResources.CurrencyConverterMad5,
-                CurrencyResources.CurrencyConverterBhdKop1,  CurrencyResources.CurrencyConverterBhdKop2, CurrencyResources.CurrencyConverterBhdKop3);
-
-            Register(UgxNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.UgxNumber, true,
-                CurrencyResources.CurrencyConverterSos1, CurrencyResources.CurrencyConverterSos2, CurrencyResources.CurrencyConverterSos3, 
-                CurrencyResources.CurrencyConverterSos4, CurrencyResources.CurrencyConverterSos5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(MkdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MkdNumber, true,
-                CurrencyResources.CurrencyConverterMkd1, CurrencyResources.CurrencyConverterMkd2, CurrencyResources.CurrencyConverterMkd3, 
-                CurrencyResources.CurrencyConverterMkd4, CurrencyResources.CurrencyConverterMkd5,
-                CurrencyResources.CurrencyConverterMkdKop1,  CurrencyResources.CurrencyConverterMkdKop2, CurrencyResources.CurrencyConverterMkdKop3);
-
-            Register(EgpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.EgpNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterEgpKop1,  CurrencyResources.CurrencyConverterEgpKop2, CurrencyResources.CurrencyConverterEgpKop3);
-
-            Register(GbpNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GbpNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterSgdKop1,  CurrencyResources.CurrencyConverterSgdKop2, CurrencyResources.CurrencyConverterSgdKop3);
-
-            Register(TzsNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TzsNumber, true,
-                CurrencyResources.CurrencyConverterSos1, CurrencyResources.CurrencyConverterSos2, CurrencyResources.CurrencyConverterSos3, 
-                CurrencyResources.CurrencyConverterSos4, CurrencyResources.CurrencyConverterSos5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(UyuNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.UyuNumber, true,
-                CurrencyResources.CurrencyConverterPhp1, CurrencyResources.CurrencyConverterPhp2, CurrencyResources.CurrencyConverterPhp3, 
-                CurrencyResources.CurrencyConverterPhp4, CurrencyResources.CurrencyConverterPhp5,
-                CurrencyResources.CurrencyConverterPabKop1,  CurrencyResources.CurrencyConverterPabKop2, CurrencyResources.CurrencyConverterPabKop3);
-
-            Register(WstNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.WstNumber, false,
-                CurrencyResources.CurrencyConverterWst1, CurrencyResources.CurrencyConverterWst2, CurrencyResources.CurrencyConverterWst3, 
-                CurrencyResources.CurrencyConverterWst4, CurrencyResources.CurrencyConverterWst5,
-                CurrencyResources.CurrencyConverterWstKop1,  CurrencyResources.CurrencyConverterWstKop2, CurrencyResources.CurrencyConverterWstKop3);
-
-            Register(YerNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.YerNumber, true,
-                CurrencyResources.CurrencyConverterIrr1, CurrencyResources.CurrencyConverterIrr2, CurrencyResources.CurrencyConverterIrr3, 
-                CurrencyResources.CurrencyConverterIrr4, CurrencyResources.CurrencyConverterIrr5,
-                CurrencyResources.CurrencyConverterBhdKop1,  CurrencyResources.CurrencyConverterBhdKop2, CurrencyResources.CurrencyConverterBhdKop3);
-
-            Register(ZmkNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ZmkNumber, true,
-                CurrencyResources.CurrencyConverterMwk1, CurrencyResources.CurrencyConverterMwk2, CurrencyResources.CurrencyConverterMwk3, 
-                CurrencyResources.CurrencyConverterMwk4, CurrencyResources.CurrencyConverterMwk5,
-                CurrencyResources.CurrencyConverterZmkKop1,  CurrencyResources.CurrencyConverterZmkKop2, CurrencyResources.CurrencyConverterZmkKop3);
-
-            Register(TwdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TwdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(ZwlNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ZwlNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(TmtNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TmtNumber, true,
-                CurrencyResources.CurrencyConverterAzn1, CurrencyResources.CurrencyConverterAzn2, CurrencyResources.CurrencyConverterAzn3, 
-                CurrencyResources.CurrencyConverterAzn4, CurrencyResources.CurrencyConverterAzn5,
-                CurrencyResources.CurrencyConverterTmtKop1,  CurrencyResources.CurrencyConverterTmtKop2, CurrencyResources.CurrencyConverterTmtKop3);
-
-            Register(GhsNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GhsNumber, true,
-                CurrencyResources.CurrencyConverterGhs1, CurrencyResources.CurrencyConverterGhs2, CurrencyResources.CurrencyConverterGhs3, 
-                CurrencyResources.CurrencyConverterGhs4, CurrencyResources.CurrencyConverterGhs5,
-                CurrencyResources.CurrencyConverterGhsKop1,  CurrencyResources.CurrencyConverterGhsKop2, CurrencyResources.CurrencyConverterGhsKop3);
-
-            Register(VefNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.VefNumber, true,
-                CurrencyResources.CurrencyConverterVef1, CurrencyResources.CurrencyConverterVef2, CurrencyResources.CurrencyConverterVef3, 
-                CurrencyResources.CurrencyConverterVef4, CurrencyResources.CurrencyConverterVef5,
-                CurrencyResources.CurrencyConverterAoaKop1,  CurrencyResources.CurrencyConverterAoaKop2, CurrencyResources.CurrencyConverterAoaKop3);
-
-            Register(SdgNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SdgNumber, true,
-                CurrencyResources.CurrencyConverterEgp1, CurrencyResources.CurrencyConverterEgp2, CurrencyResources.CurrencyConverterEgp3, 
-                CurrencyResources.CurrencyConverterEgp4, CurrencyResources.CurrencyConverterEgp5,
-                CurrencyResources.CurrencyConverterEgpKop1,  CurrencyResources.CurrencyConverterEgpKop2, CurrencyResources.CurrencyConverterEgpKop3);
-
-            Register(RsdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.RsdNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterRsdKop1,  CurrencyResources.CurrencyConverterRsdKop2, CurrencyResources.CurrencyConverterRsdKop3);
-
-            Register(MznNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.MznNumber, true,
-                CurrencyResources.CurrencyConverterMzn1, CurrencyResources.CurrencyConverterMzn2, CurrencyResources.CurrencyConverterMzn3, 
-                CurrencyResources.CurrencyConverterMzn4, CurrencyResources.CurrencyConverterMzn5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(AznNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AznNumber, true,
-                CurrencyResources.CurrencyConverterAzn1, CurrencyResources.CurrencyConverterAzn2, CurrencyResources.CurrencyConverterAzn3, 
-                CurrencyResources.CurrencyConverterAzn4, CurrencyResources.CurrencyConverterAzn5,
-                CurrencyResources.CurrencyConverterAznKop1,  CurrencyResources.CurrencyConverterAznKop2, CurrencyResources.CurrencyConverterAznKop3);
-
-            Register(RonNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.RonNumber, true,
-                CurrencyResources.CurrencyConverterMdl1, CurrencyResources.CurrencyConverterMdl2, CurrencyResources.CurrencyConverterMdl3, 
-                CurrencyResources.CurrencyConverterMdl4, CurrencyResources.CurrencyConverterMdl5,
-                CurrencyResources.CurrencyConverterMdlKop1,  CurrencyResources.CurrencyConverterMdlKop2, CurrencyResources.CurrencyConverterMdlKop3);
-
-            Register(TryNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TryNumber, false,
-                CurrencyResources.CurrencyConverterTry1, CurrencyResources.CurrencyConverterTry2, CurrencyResources.CurrencyConverterTry3, 
-                CurrencyResources.CurrencyConverterTry4, CurrencyResources.CurrencyConverterTry5,
-                CurrencyResources.CurrencyConverterTryKop1,  CurrencyResources.CurrencyConverterTryKop2, CurrencyResources.CurrencyConverterTryKop3);
-
-            Register(XcdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.XcdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(SrdNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.SrdNumber, true,
-                CurrencyResources.CurrencyConverterUsd1, CurrencyResources.CurrencyConverterUsd2, CurrencyResources.CurrencyConverterUsd3, 
-                CurrencyResources.CurrencyConverterUsd4, CurrencyResources.CurrencyConverterUsd5,
-                CurrencyResources.CurrencyConverterUsdKop1,  CurrencyResources.CurrencyConverterUsdKop2, CurrencyResources.CurrencyConverterUsdKop3);
-
-            Register(AfnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AfnNumber, false,
-                CurrencyResources.CurrencyConverterAfn1, CurrencyResources.CurrencyConverterAfn2, CurrencyResources.CurrencyConverterAfn3, 
-                CurrencyResources.CurrencyConverterAfn4, CurrencyResources.CurrencyConverterAfn5,
-                CurrencyResources.CurrencyConverterAfnKop1,  CurrencyResources.CurrencyConverterAfnKop2, CurrencyResources.CurrencyConverterAfnKop3);
-
-            Register(TjsNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.TjsNumber, false,
-                CurrencyResources.CurrencyConverterTjs1, CurrencyResources.CurrencyConverterTjs2, CurrencyResources.CurrencyConverterTjs3, 
-                CurrencyResources.CurrencyConverterTjs4, CurrencyResources.CurrencyConverterTjs5,
-                CurrencyResources.CurrencyConverterTjsKop1,  CurrencyResources.CurrencyConverterTjsKop2, CurrencyResources.CurrencyConverterTjsKop3);
-
-            Register(AoaNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.AoaNumber, false,
-                CurrencyResources.CurrencyConverterAoa1, CurrencyResources.CurrencyConverterAoa2, CurrencyResources.CurrencyConverterAoa3, 
-                CurrencyResources.CurrencyConverterAoa4, CurrencyResources.CurrencyConverterAoa5,
-                CurrencyResources.CurrencyConverterAoaKop1,  CurrencyResources.CurrencyConverterAoaKop2, CurrencyResources.CurrencyConverterAoaKop3);
-
-            Register(BgnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BgnNumber, true,
-                CurrencyResources.CurrencyConverterBgn1, CurrencyResources.CurrencyConverterBgn2, CurrencyResources.CurrencyConverterBgn3, 
-                CurrencyResources.CurrencyConverterBgn4, CurrencyResources.CurrencyConverterBgn5,
-                CurrencyResources.CurrencyConverterBgnKop1,  CurrencyResources.CurrencyConverterBgnKop2, CurrencyResources.CurrencyConverterBgnKop3);
-
-            Register(CdfNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.CdfNumber, true,
-                CurrencyResources.CurrencyConverterRwf1, CurrencyResources.CurrencyConverterRwf2, CurrencyResources.CurrencyConverterRwf3, 
-                CurrencyResources.CurrencyConverterRwf4, CurrencyResources.CurrencyConverterRwf5,
-                CurrencyResources.CurrencyConverterRwfKop1,  CurrencyResources.CurrencyConverterRwfKop2, CurrencyResources.CurrencyConverterRwfKop3);
-
-            Register(ВамNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.ВамNumber, false,
-                CurrencyResources.CurrencyConverterВам1, CurrencyResources.CurrencyConverterВам2, CurrencyResources.CurrencyConverterВам3, 
-                CurrencyResources.CurrencyConverterВам4, CurrencyResources.CurrencyConverterВам5,
-                CurrencyResources.CurrencyConverterВамKop1,  CurrencyResources.CurrencyConverterВамKop2, CurrencyResources.CurrencyConverterВамKop3);
-
-            Register(GelNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.GelNumber, true,
-                CurrencyResources.CurrencyConverterGel1, CurrencyResources.CurrencyConverterGel2, CurrencyResources.CurrencyConverterGel3, 
-                CurrencyResources.CurrencyConverterGel4, CurrencyResources.CurrencyConverterGel5,
-                CurrencyResources.CurrencyConverterGelKop1,  CurrencyResources.CurrencyConverterGelKop2, CurrencyResources.CurrencyConverterGelKop3);
-
-            Register(PlnNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.PlnNumber, true,
-                CurrencyResources.CurrencyConverterPln1, CurrencyResources.CurrencyConverterPln2, CurrencyResources.CurrencyConverterPln3, 
-                CurrencyResources.CurrencyConverterPln4, CurrencyResources.CurrencyConverterPln5,
-                CurrencyResources.CurrencyConverterPlnKop1,  CurrencyResources.CurrencyConverterPlnKop2, CurrencyResources.CurrencyConverterPlnKop3);
-
-            Register(BrlNumber.IsoName, 2, 99999999.99m, true, CurrencyResources.BrlNumber, true,
-                CurrencyResources.CurrencyConverterBrl1, CurrencyResources.CurrencyConverterBrl2, CurrencyResources.CurrencyConverterBrl3, 
-                CurrencyResources.CurrencyConverterBrl4, CurrencyResources.CurrencyConverterBrl5,
-                CurrencyResources.CurrencyConverterPhpKop1,  CurrencyResources.CurrencyConverterPhpKop2, CurrencyResources.CurrencyConverterPhpKop3);
-
-            Register(BhdNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.BhdNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterBhdKop1,  CurrencyResources.CurrencyConverterBhdKop2, CurrencyResources.CurrencyConverterBhdKop3);
-
-            Register(IqdNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.IqdNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterBhdKop1,  CurrencyResources.CurrencyConverterBhdKop2, CurrencyResources.CurrencyConverterBhdKop3);
-
-            Register(JodNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.JodNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterEgpKop1,  CurrencyResources.CurrencyConverterEgpKop2, CurrencyResources.CurrencyConverterEgpKop3);
-
-            Register(KwdNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.KwdNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterBhdKop1,  CurrencyResources.CurrencyConverterBhdKop2, CurrencyResources.CurrencyConverterBhdKop3);
-
-            Register(LydNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.LydNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterLydKop1,  CurrencyResources.CurrencyConverterLydKop2, CurrencyResources.CurrencyConverterLydKop3);
-
-            Register(OmrNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.OmrNumber, true,
-                CurrencyResources.CurrencyConverterIrr1, CurrencyResources.CurrencyConverterIrr2, CurrencyResources.CurrencyConverterIrr3, 
-                CurrencyResources.CurrencyConverterIrr4, CurrencyResources.CurrencyConverterIrr5,
-                CurrencyResources.CurrencyConverterOmrKop1,  CurrencyResources.CurrencyConverterOmrKop2, CurrencyResources.CurrencyConverterOmrKop3);
-
-            Register(TndNumber.IsoName, 3, 99999999.999m, true, CurrencyResources.TndNumber, true,
-                CurrencyResources.CurrencyConverterBhd1, CurrencyResources.CurrencyConverterBhd2, CurrencyResources.CurrencyConverterBhd3, 
-                CurrencyResources.CurrencyConverterBhd4, CurrencyResources.CurrencyConverterBhd5,
-                CurrencyResources.CurrencyConverterTndKop1,  CurrencyResources.CurrencyConverterTndKop2, CurrencyResources.CurrencyConverterTndKop3);
-
+			//RUB - Российский рубль
+            Register(RusNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.RusNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRub1"), 
+                GetResourceStringIfExists("CurrencyConverterRub2"), 
+                GetResourceStringIfExists("CurrencyConverterRub3"), 
+                GetResourceStringIfExists("CurrencyConverterRub4"), 
+                GetResourceStringIfExists("CurrencyConverterRub5"),
+                GetResourceStringIfExists("CurrencyConverterRubKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRubKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRubKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterRubDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRubInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRubPrepositionalOne"));
+                
+			//AMD - Армянский драм
+            Register(ArmeniaNumber.IsoName, 
+				0, 
+				999999999m, 
+				true, 
+				CurrencyResources.ArmeniaNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterAmd1"), 
+                GetResourceStringIfExists("CurrencyConverterAmd2"), 
+                GetResourceStringIfExists("CurrencyConverterAmd3"), 
+                GetResourceStringIfExists("CurrencyConverterAmd4"), 
+                GetResourceStringIfExists("CurrencyConverterAmd5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterAmdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAmdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAmdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAmdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAmdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAmdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAmdPrepositionalOne"));
+                
+			//EUR - Евро
+            Register(EuroNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.EuroNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEur1"), 
+                GetResourceStringIfExists("CurrencyConverterEur2"), 
+                GetResourceStringIfExists("CurrencyConverterEur3"), 
+                GetResourceStringIfExists("CurrencyConverterEur4"), 
+                GetResourceStringIfExists("CurrencyConverterEur5"),
+                GetResourceStringIfExists("CurrencyConverterEurKop1"),  
+                GetResourceStringIfExists("CurrencyConverterEurKop2"), 
+                GetResourceStringIfExists("CurrencyConverterEurKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEurDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEurDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEurAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEurAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEurInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEurInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEurPrepositionalOne"));
+                
+			//RUB_wo_KOP - Российский рубль без копеек
+            Register(RusWoKopNumber.IsoName, 
+				0, 
+				99999999m, 
+				false, 
+				CurrencyResources.RusWoKopNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRub1"), 
+                GetResourceStringIfExists("CurrencyConverterRub2"), 
+                GetResourceStringIfExists("CurrencyConverterRub3"), 
+                GetResourceStringIfExists("CurrencyConverterRub4"), 
+                GetResourceStringIfExists("CurrencyConverterRub5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRubDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRubInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRubPrepositionalOne"));
+                
+			//BYR - Белорусский рубль
+            Register(BelarusNumber.IsoName, 
+				-1, 
+				99999999m, 
+				false, 
+				CurrencyResources.BelarusNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRub1"), 
+                GetResourceStringIfExists("CurrencyConverterRub2"), 
+                GetResourceStringIfExists("CurrencyConverterRub3"), 
+                GetResourceStringIfExists("CurrencyConverterRub4"), 
+                GetResourceStringIfExists("CurrencyConverterRub5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRubDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRubInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRubPrepositionalOne"));
+                
+			//USD - Американский доллар
+            Register(USANumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.USANumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//UZS - Узбекский сум
+            Register(UzbekistanNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.UzbekistanNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUzs1"), 
+                GetResourceStringIfExists("CurrencyConverterUzs2"), 
+                GetResourceStringIfExists("CurrencyConverterUzs3"), 
+                GetResourceStringIfExists("CurrencyConverterUzs4"), 
+                GetResourceStringIfExists("CurrencyConverterUzs5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterUzsDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUzsDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUzsAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUzsAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUzsInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUzsInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUzsPrepositionalOne"));
+                
+			//MDL - Молдавский лей
+            Register(MoldovaNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MoldovaNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMdl1"), 
+                GetResourceStringIfExists("CurrencyConverterMdl2"), 
+                GetResourceStringIfExists("CurrencyConverterMdl3"), 
+                GetResourceStringIfExists("CurrencyConverterMdl4"), 
+                GetResourceStringIfExists("CurrencyConverterMdl5"),
+                GetResourceStringIfExists("CurrencyConverterMdlKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMdlKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMdlKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMdlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMdlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMdlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMdlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMdlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMdlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMdlPrepositionalOne"));
+                
+			//UAH - Украинская гривна
+            Register(UkrainianNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.UkrainianNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterUah1"), 
+                GetResourceStringIfExists("CurrencyConverterUah2"), 
+                GetResourceStringIfExists("CurrencyConverterUah3"), 
+                GetResourceStringIfExists("CurrencyConverterUah4"), 
+                GetResourceStringIfExists("CurrencyConverterUah5"),
+                GetResourceStringIfExists("CurrencyConverterRubKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRubKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRubKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUahDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUahDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUahAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUahAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUahInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUahInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUahPrepositionalOne"));
+                
+			//CNY - Китайский юань
+            Register(ChineseNumber.IsoName, 
+				1, 
+				99999999.9m, 
+				true, 
+				CurrencyResources.ChineseNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterCny1"), 
+                GetResourceStringIfExists("CurrencyConverterCny2"), 
+                GetResourceStringIfExists("CurrencyConverterCny3"), 
+                GetResourceStringIfExists("CurrencyConverterCny4"), 
+                GetResourceStringIfExists("CurrencyConverterCny5"),
+                GetResourceStringIfExists("CurrencyConverterCnyKop1"),  
+                GetResourceStringIfExists("CurrencyConverterCnyKop2"), 
+                GetResourceStringIfExists("CurrencyConverterCnyKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterCnyDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterCnyDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterCnyAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterCnyAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterCnyInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterCnyInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterCnyPrepositionalOne"));
+                
+			//BIF - Бурундийский франк
+            Register(BifNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.BifNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//CLP - Чилийское песо
+            Register(ClpNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.ClpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//KMF - Франк Комор
+            Register(KmfNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.KmfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//DJF - Франк Джибути
+            Register(DjfNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.DjfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//GNF - Гвинейский франк
+            Register(GnfNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.GnfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//JPY - Иена
+            Register(JpyNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.JpyNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterJpy1"), 
+                GetResourceStringIfExists("CurrencyConverterJpy2"), 
+                GetResourceStringIfExists("CurrencyConverterJpy3"), 
+                GetResourceStringIfExists("CurrencyConverterJpy4"), 
+                GetResourceStringIfExists("CurrencyConverterJpy5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterJpyDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterJpyDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterJpyAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterJpyAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterJpyInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterJpyInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterJpyPrepositionalOne"));
+                
+			//KRW - Вона
+            Register(KrwNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.KrwNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterKpw1"), 
+                GetResourceStringIfExists("CurrencyConverterKpw2"), 
+                GetResourceStringIfExists("CurrencyConverterKpw3"), 
+                GetResourceStringIfExists("CurrencyConverterKpw4"), 
+                GetResourceStringIfExists("CurrencyConverterKpw5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterKpwDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKpwDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKpwAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKpwAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKpwInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterKpwInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterKpwPrepositionalOne"));
+                
+			//VUV - Вату
+            Register(VuvNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.VuvNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterVuv1"), 
+                GetResourceStringIfExists("CurrencyConverterVuv2"), 
+                GetResourceStringIfExists("CurrencyConverterVuv3"), 
+                GetResourceStringIfExists("CurrencyConverterVuv4"), 
+                GetResourceStringIfExists("CurrencyConverterVuv5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterVuvDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterVuvDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterVuvAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterVuvAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterVuvInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterVuvInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterVuvPrepositionalOne"));
+                
+			//PYG - Гуарани
+            Register(PygNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.PygNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPyg1"), 
+                GetResourceStringIfExists("CurrencyConverterPyg2"), 
+                GetResourceStringIfExists("CurrencyConverterPyg3"), 
+                GetResourceStringIfExists("CurrencyConverterPyg4"), 
+                GetResourceStringIfExists("CurrencyConverterPyg5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterPygDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPygDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPygAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPygAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPygInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPygInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPygPrepositionalOne"));
+                
+			//RWF - Франк Руанды
+            Register(RwfNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.RwfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//XAF - Франк КФА ВЕАС
+            Register(XafNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.XafNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//XOF - Франк КФА ВСЕАО
+            Register(XofNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.XofNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//XPF - Франк КФП
+            Register(XpfNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.XpfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//MGA - Малагасийский ариари
+            Register(MgaNumber.IsoName, 
+				0, 
+				99999999m, 
+				true, 
+				CurrencyResources.MgaNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMga1"), 
+                GetResourceStringIfExists("CurrencyConverterMga2"), 
+                GetResourceStringIfExists("CurrencyConverterMga3"), 
+                GetResourceStringIfExists("CurrencyConverterMga4"), 
+                GetResourceStringIfExists("CurrencyConverterMga5"),
+                string.Empty,  
+                string.Empty, 
+                string.Empty,
+                
+                GetResourceStringIfExists("CurrencyConverterMgaDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMgaDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMgaAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMgaAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMgaInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMgaInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMgaPrepositionalOne"));
+                
+			//ALL - Лек
+            Register(AllNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AllNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterAll1"), 
+                GetResourceStringIfExists("CurrencyConverterAll2"), 
+                GetResourceStringIfExists("CurrencyConverterAll3"), 
+                GetResourceStringIfExists("CurrencyConverterAll4"), 
+                GetResourceStringIfExists("CurrencyConverterAll5"),
+                GetResourceStringIfExists("CurrencyConverterAllKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAllKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAllKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAllDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAllDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAllAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAllAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAllInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAllInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAllPrepositionalOne"));
+                
+			//DZD - Алжирский динар
+            Register(DzdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.DzdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterRwfKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRwfKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRwfKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//ARS - Аргентинское песо
+            Register(ArsNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ArsNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//AUD - Австралийский доллар
+            Register(AudNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AudNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//BSD - Багамский доллар
+            Register(BsdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BsdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//BDT - Така
+            Register(BdtNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BdtNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterBdt1"), 
+                GetResourceStringIfExists("CurrencyConverterBdt2"), 
+                GetResourceStringIfExists("CurrencyConverterBdt3"), 
+                GetResourceStringIfExists("CurrencyConverterBdt4"), 
+                GetResourceStringIfExists("CurrencyConverterBdt5"),
+                GetResourceStringIfExists("CurrencyConverterInrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterInrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterInrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBdtDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBdtDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBdtAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBdtAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBdtInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBdtInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBdtPrepositionalOne"));
+                
+			//BBD - Барбадосский доллар
+            Register(BbdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BbdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//BMD - Бермудский доллар
+            Register(BmdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BmdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//BTN - Нгултрум
+            Register(BtnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BtnNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBtn1"), 
+                GetResourceStringIfExists("CurrencyConverterBtn2"), 
+                GetResourceStringIfExists("CurrencyConverterBtn3"), 
+                GetResourceStringIfExists("CurrencyConverterBtn4"), 
+                GetResourceStringIfExists("CurrencyConverterBtn5"),
+                GetResourceStringIfExists("CurrencyConverterBtnKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBtnKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBtnKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBtnDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBtnDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBtnAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBtnAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBtnInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBtnInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBtnPrepositionalOne"));
+                
+			//BOB - Боливиано
+            Register(BobNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BobNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBob1"), 
+                GetResourceStringIfExists("CurrencyConverterBob2"), 
+                GetResourceStringIfExists("CurrencyConverterBob3"), 
+                GetResourceStringIfExists("CurrencyConverterBob4"), 
+                GetResourceStringIfExists("CurrencyConverterBob5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBobDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBobDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBobAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBobAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBobInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBobInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBobPrepositionalOne"));
+                
+			//BWP - Пула
+            Register(BwpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BwpNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterBwp1"), 
+                GetResourceStringIfExists("CurrencyConverterBwp2"), 
+                GetResourceStringIfExists("CurrencyConverterBwp3"), 
+                GetResourceStringIfExists("CurrencyConverterBwp4"), 
+                GetResourceStringIfExists("CurrencyConverterBwp5"),
+                GetResourceStringIfExists("CurrencyConverterBwpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBwpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBwpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBwpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBwpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBwpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBwpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBwpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBwpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBwpPrepositionalOne"));
+                
+			//BZD - Белизский доллар
+            Register(BzdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BzdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//SBD - Доллар Соломоновых Островов
+            Register(SbdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SbdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//BND - Брунейский доллар
+            Register(BndNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BndNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterIdrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterIdrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterIdrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//MMK - Кьят
+            Register(MmkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MmkNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMmk1"), 
+                GetResourceStringIfExists("CurrencyConverterMmk2"), 
+                GetResourceStringIfExists("CurrencyConverterMmk3"), 
+                GetResourceStringIfExists("CurrencyConverterMmk4"), 
+                GetResourceStringIfExists("CurrencyConverterMmk5"),
+                GetResourceStringIfExists("CurrencyConverterMmkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMmkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMmkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMmkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMmkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMmkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMmkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMmkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMmkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMmkPrepositionalOne"));
+                
+			//KHR - Риель
+            Register(KhrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.KhrNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterKhr1"), 
+                GetResourceStringIfExists("CurrencyConverterKhr2"), 
+                GetResourceStringIfExists("CurrencyConverterKhr3"), 
+                GetResourceStringIfExists("CurrencyConverterKhr4"), 
+                GetResourceStringIfExists("CurrencyConverterKhr5"),
+                GetResourceStringIfExists("CurrencyConverterIdrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterIdrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterIdrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterKhrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKhrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKhrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKhrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKhrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterKhrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterKhrPrepositionalOne"));
+                
+			//CAD - Канадский доллар
+            Register(CadNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CadNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//CVE - Эскудо Кабо-Верде
+            Register(CveNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CveNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterCve1"), 
+                GetResourceStringIfExists("CurrencyConverterCve2"), 
+                GetResourceStringIfExists("CurrencyConverterCve3"), 
+                GetResourceStringIfExists("CurrencyConverterCve4"), 
+                GetResourceStringIfExists("CurrencyConverterCve5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterCveDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterCveDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterCveAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterCveAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterCveInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterCveInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterCvePrepositionalOne"));
+                
+			//KYD - Доллар Островов Кайман
+            Register(KydNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.KydNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//LKR - Шри-Ланкийская рупия
+            Register(LkrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LkrNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//COP - Колумбийское песо
+            Register(CopNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CopNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//CRC - Костариканский колон
+            Register(CrcNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CrcNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterCrc1"), 
+                GetResourceStringIfExists("CurrencyConverterCrc2"), 
+                GetResourceStringIfExists("CurrencyConverterCrc3"), 
+                GetResourceStringIfExists("CurrencyConverterCrc4"), 
+                GetResourceStringIfExists("CurrencyConverterCrc5"),
+                GetResourceStringIfExists("CurrencyConverterAoaKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAoaKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAoaKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterCrcDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterCrcDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterCrcAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterCrcAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterCrcInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterCrcInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterCrcPrepositionalOne"));
+                
+			//HRK - Хорватская куна
+            Register(HrkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.HrkNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterHrk1"), 
+                GetResourceStringIfExists("CurrencyConverterHrk2"), 
+                GetResourceStringIfExists("CurrencyConverterHrk3"), 
+                GetResourceStringIfExists("CurrencyConverterHrk4"), 
+                GetResourceStringIfExists("CurrencyConverterHrk5"),
+                GetResourceStringIfExists("CurrencyConverterHrkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterHrkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterHrkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterHrkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHrkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHrkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHrkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHrkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterHrkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterHrkPrepositionalOne"));
+                
+			//CUP - Кубинское песо
+            Register(CupNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CupNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//CZK - Чешская крона
+            Register(CzkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CzkNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterDkk1"), 
+                GetResourceStringIfExists("CurrencyConverterDkk2"), 
+                GetResourceStringIfExists("CurrencyConverterDkk3"), 
+                GetResourceStringIfExists("CurrencyConverterDkk4"), 
+                GetResourceStringIfExists("CurrencyConverterDkk5"),
+                GetResourceStringIfExists("CurrencyConverterCzkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterCzkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterCzkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterDkkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkPrepositionalOne"));
+                
+			//DKK - Датская крона
+            Register(DkkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.DkkNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterDkk1"), 
+                GetResourceStringIfExists("CurrencyConverterDkk2"), 
+                GetResourceStringIfExists("CurrencyConverterDkk3"), 
+                GetResourceStringIfExists("CurrencyConverterDkk4"), 
+                GetResourceStringIfExists("CurrencyConverterDkk5"),
+                GetResourceStringIfExists("CurrencyConverterDkkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterDkkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterDkkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterDkkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkPrepositionalOne"));
+                
+			//DOP - Доминиканское песо
+            Register(DopNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.DopNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//ETB - Эфиопский быр
+            Register(EtbNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.EtbNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEtb1"), 
+                GetResourceStringIfExists("CurrencyConverterEtb2"), 
+                GetResourceStringIfExists("CurrencyConverterEtb3"), 
+                GetResourceStringIfExists("CurrencyConverterEtb4"), 
+                GetResourceStringIfExists("CurrencyConverterEtb5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEtbDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEtbDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEtbAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEtbAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEtbInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEtbInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEtbPrepositionalOne"));
+                
+			//ERN - Накфа
+            Register(ErnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ErnNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterErn1"), 
+                GetResourceStringIfExists("CurrencyConverterErn2"), 
+                GetResourceStringIfExists("CurrencyConverterErn3"), 
+                GetResourceStringIfExists("CurrencyConverterErn4"), 
+                GetResourceStringIfExists("CurrencyConverterErn5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterErnDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterErnDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterErnAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterErnAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterErnInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterErnInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterErnPrepositionalOne"));
+                
+			//FKP - Фунт Фолклендских островов
+            Register(FkpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.FkpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterSgdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterSgdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterSgdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//FJD - Доллар Фиджи
+            Register(FjdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.FjdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//GMD - Даласи
+            Register(GmdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GmdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterGmd1"), 
+                GetResourceStringIfExists("CurrencyConverterGmd2"), 
+                GetResourceStringIfExists("CurrencyConverterGmd3"), 
+                GetResourceStringIfExists("CurrencyConverterGmd4"), 
+                GetResourceStringIfExists("CurrencyConverterGmd5"),
+                GetResourceStringIfExists("CurrencyConverterGmdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterGmdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterGmdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterGmdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGmdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGmdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGmdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGmdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterGmdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterGmdPrepositionalOne"));
+                
+			//GIP - Гибралтарский фунт
+            Register(GipNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GipNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterSgdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterSgdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterSgdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//GTQ - Кетсаль
+            Register(GtqNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GtqNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterGtq1"), 
+                GetResourceStringIfExists("CurrencyConverterGtq2"), 
+                GetResourceStringIfExists("CurrencyConverterGtq3"), 
+                GetResourceStringIfExists("CurrencyConverterGtq4"), 
+                GetResourceStringIfExists("CurrencyConverterGtq5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterGtqDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGtqDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGtqAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGtqAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGtqInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterGtqInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterGtqPrepositionalOne"));
+                
+			//GYD - Гайанский доллар
+            Register(GydNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GydNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//HTG - Гурд
+            Register(HtgNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.HtgNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterHtg1"), 
+                GetResourceStringIfExists("CurrencyConverterHtg2"), 
+                GetResourceStringIfExists("CurrencyConverterHtg3"), 
+                GetResourceStringIfExists("CurrencyConverterHtg4"), 
+                GetResourceStringIfExists("CurrencyConverterHtg5"),
+                GetResourceStringIfExists("CurrencyConverterRwfKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRwfKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRwfKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterHtgDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHtgDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHtgAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHtgAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHtgInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterHtgInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterHtgPrepositionalOne"));
+                
+			//HNL - Лемпира
+            Register(HnlNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.HnlNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterHnl1"), 
+                GetResourceStringIfExists("CurrencyConverterHnl2"), 
+                GetResourceStringIfExists("CurrencyConverterHnl3"), 
+                GetResourceStringIfExists("CurrencyConverterHnl4"), 
+                GetResourceStringIfExists("CurrencyConverterHnl5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterHnlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHnlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHnlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHnlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHnlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterHnlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterHnlPrepositionalOne"));
+                
+			//HKD - Гонконгский доллар
+            Register(HkdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.HkdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterVndKop1"),  
+                GetResourceStringIfExists("CurrencyConverterVndKop2"), 
+                GetResourceStringIfExists("CurrencyConverterVndKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//HUF - Форинт
+            Register(HufNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.HufNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterHuf1"), 
+                GetResourceStringIfExists("CurrencyConverterHuf2"), 
+                GetResourceStringIfExists("CurrencyConverterHuf3"), 
+                GetResourceStringIfExists("CurrencyConverterHuf4"), 
+                GetResourceStringIfExists("CurrencyConverterHuf5"),
+                GetResourceStringIfExists("CurrencyConverterHufKop1"),  
+                GetResourceStringIfExists("CurrencyConverterHufKop2"), 
+                GetResourceStringIfExists("CurrencyConverterHufKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterHufDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHufDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHufAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterHufAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterHufInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterHufInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterHufPrepositionalOne"));
+                
+			//ISK - Исландская крона
+            Register(IskNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.IskNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterDkk1"), 
+                GetResourceStringIfExists("CurrencyConverterDkk2"), 
+                GetResourceStringIfExists("CurrencyConverterDkk3"), 
+                GetResourceStringIfExists("CurrencyConverterDkk4"), 
+                GetResourceStringIfExists("CurrencyConverterDkk5"),
+                GetResourceStringIfExists("CurrencyConverterDkkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterDkkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterDkkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterDkkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkPrepositionalOne"));
+                
+			//INR - Индийская рупия
+            Register(InrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.InrNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterInrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterInrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterInrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//IDR - Рупия
+            Register(IdrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.IdrNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterIdrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterIdrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterIdrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//IRR - Иранский риал
+            Register(IrrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.IrrNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterIrr1"), 
+                GetResourceStringIfExists("CurrencyConverterIrr2"), 
+                GetResourceStringIfExists("CurrencyConverterIrr3"), 
+                GetResourceStringIfExists("CurrencyConverterIrr4"), 
+                GetResourceStringIfExists("CurrencyConverterIrr5"),
+                GetResourceStringIfExists("CurrencyConverterIrrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterIrrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterIrrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterIrrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrPrepositionalOne"));
+                
+			//ILS - Новый израильский шекель
+            Register(IlsNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.IlsNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterIls1"), 
+                GetResourceStringIfExists("CurrencyConverterIls2"), 
+                GetResourceStringIfExists("CurrencyConverterIls3"), 
+                GetResourceStringIfExists("CurrencyConverterIls4"), 
+                GetResourceStringIfExists("CurrencyConverterIls5"),
+                GetResourceStringIfExists("CurrencyConverterIlsKop1"),  
+                GetResourceStringIfExists("CurrencyConverterIlsKop2"), 
+                GetResourceStringIfExists("CurrencyConverterIlsKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterIlsDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIlsDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIlsAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIlsAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIlsInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterIlsInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterIlsPrepositionalOne"));
+                
+			//JMD - Ямайский доллар
+            Register(JmdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.JmdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//KZT - Тенге
+            Register(KztNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.KztNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterKzt1"), 
+                GetResourceStringIfExists("CurrencyConverterKzt2"), 
+                GetResourceStringIfExists("CurrencyConverterKzt3"), 
+                GetResourceStringIfExists("CurrencyConverterKzt4"), 
+                GetResourceStringIfExists("CurrencyConverterKzt5"),
+                GetResourceStringIfExists("CurrencyConverterKztKop1"),  
+                GetResourceStringIfExists("CurrencyConverterKztKop2"), 
+                GetResourceStringIfExists("CurrencyConverterKztKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterKztDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKztDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKztAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKztAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKztInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterKztInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterKztPrepositionalOne"));
+                
+			//KES - Кенийский шиллинг
+            Register(KesNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.KesNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSos1"), 
+                GetResourceStringIfExists("CurrencyConverterSos2"), 
+                GetResourceStringIfExists("CurrencyConverterSos3"), 
+                GetResourceStringIfExists("CurrencyConverterSos4"), 
+                GetResourceStringIfExists("CurrencyConverterSos5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSosDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSosPrepositionalOne"));
+                
+			//KPW - Северокорейская вона
+            Register(KpwNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.KpwNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterKpw1"), 
+                GetResourceStringIfExists("CurrencyConverterKpw2"), 
+                GetResourceStringIfExists("CurrencyConverterKpw3"), 
+                GetResourceStringIfExists("CurrencyConverterKpw4"), 
+                GetResourceStringIfExists("CurrencyConverterKpw5"),
+                GetResourceStringIfExists("CurrencyConverterKpwKop1"),  
+                GetResourceStringIfExists("CurrencyConverterKpwKop2"), 
+                GetResourceStringIfExists("CurrencyConverterKpwKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterKpwDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKpwDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKpwAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKpwAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKpwInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterKpwInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterKpwPrepositionalOne"));
+                
+			//KGS - Сом
+            Register(KgsNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.KgsNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterKgs1"), 
+                GetResourceStringIfExists("CurrencyConverterKgs2"), 
+                GetResourceStringIfExists("CurrencyConverterKgs3"), 
+                GetResourceStringIfExists("CurrencyConverterKgs4"), 
+                GetResourceStringIfExists("CurrencyConverterKgs5"),
+                GetResourceStringIfExists("CurrencyConverterKgsKop1"),  
+                GetResourceStringIfExists("CurrencyConverterKgsKop2"), 
+                GetResourceStringIfExists("CurrencyConverterKgsKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterKgsDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKgsDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKgsAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterKgsAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterKgsInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterKgsInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterKgsPrepositionalOne"));
+                
+			//LAK - Кип
+            Register(LakNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LakNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterLak1"), 
+                GetResourceStringIfExists("CurrencyConverterLak2"), 
+                GetResourceStringIfExists("CurrencyConverterLak3"), 
+                GetResourceStringIfExists("CurrencyConverterLak4"), 
+                GetResourceStringIfExists("CurrencyConverterLak5"),
+                GetResourceStringIfExists("CurrencyConverterLakKop1"),  
+                GetResourceStringIfExists("CurrencyConverterLakKop2"), 
+                GetResourceStringIfExists("CurrencyConverterLakKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterLakDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLakDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLakAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLakAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLakInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterLakInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterLakPrepositionalOne"));
+                
+			//LBP - Ливанский фунт
+            Register(LbpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LbpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterEgpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterEgpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterEgpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//LSL - Лоти
+            Register(LslNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LslNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterLsl1"), 
+                GetResourceStringIfExists("CurrencyConverterLsl2"), 
+                GetResourceStringIfExists("CurrencyConverterLsl3"), 
+                GetResourceStringIfExists("CurrencyConverterLsl4"), 
+                GetResourceStringIfExists("CurrencyConverterLsl5"),
+                GetResourceStringIfExists("CurrencyConverterLslKop1"),  
+                GetResourceStringIfExists("CurrencyConverterLslKop2"), 
+                GetResourceStringIfExists("CurrencyConverterLslKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterLslDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLslDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLslAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLslAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLslInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterLslInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterLslPrepositionalOne"));
+                
+			//LVL - Латвийский лат
+            Register(LvlNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LvlNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterLvl1"), 
+                GetResourceStringIfExists("CurrencyConverterLvl2"), 
+                GetResourceStringIfExists("CurrencyConverterLvl3"), 
+                GetResourceStringIfExists("CurrencyConverterLvl4"), 
+                GetResourceStringIfExists("CurrencyConverterLvl5"),
+                GetResourceStringIfExists("CurrencyConverterRwfKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRwfKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRwfKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterLvlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLvlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLvlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLvlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLvlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterLvlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterLvlPrepositionalOne"));
+                
+			//LRD - Либерийский доллар
+            Register(LrdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LrdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//LTL - Литовский лит
+            Register(LtlNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.LtlNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterLtl1"), 
+                GetResourceStringIfExists("CurrencyConverterLtl2"), 
+                GetResourceStringIfExists("CurrencyConverterLtl3"), 
+                GetResourceStringIfExists("CurrencyConverterLtl4"), 
+                GetResourceStringIfExists("CurrencyConverterLtl5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterLtlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLtlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLtlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterLtlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterLtlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterLtlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterLtlPrepositionalOne"));
+                
+			//MOP - Патака
+            Register(MopNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MopNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterMop1"), 
+                GetResourceStringIfExists("CurrencyConverterMop2"), 
+                GetResourceStringIfExists("CurrencyConverterMop3"), 
+                GetResourceStringIfExists("CurrencyConverterMop4"), 
+                GetResourceStringIfExists("CurrencyConverterMop5"),
+                GetResourceStringIfExists("CurrencyConverterMopKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMopKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMopKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMopDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMopDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMopAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMopAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMopInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMopInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMopPrepositionalOne"));
+                
+			//MWK - Квача
+            Register(MwkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MwkNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterMwk1"), 
+                GetResourceStringIfExists("CurrencyConverterMwk2"), 
+                GetResourceStringIfExists("CurrencyConverterMwk3"), 
+                GetResourceStringIfExists("CurrencyConverterMwk4"), 
+                GetResourceStringIfExists("CurrencyConverterMwk5"),
+                GetResourceStringIfExists("CurrencyConverterMwkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMwkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMwkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMwkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMwkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMwkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMwkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMwkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMwkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMwkPrepositionalOne"));
+                
+			//MYR - Малайзийский ринггит
+            Register(MyrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MyrNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMyr1"), 
+                GetResourceStringIfExists("CurrencyConverterMyr2"), 
+                GetResourceStringIfExists("CurrencyConverterMyr3"), 
+                GetResourceStringIfExists("CurrencyConverterMyr4"), 
+                GetResourceStringIfExists("CurrencyConverterMyr5"),
+                GetResourceStringIfExists("CurrencyConverterIdrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterIdrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterIdrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMyrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMyrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMyrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMyrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMyrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMyrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMyrPrepositionalOne"));
+                
+			//MVR - Руфия
+            Register(MvrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MvrNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterMvr1"), 
+                GetResourceStringIfExists("CurrencyConverterMvr2"), 
+                GetResourceStringIfExists("CurrencyConverterMvr3"), 
+                GetResourceStringIfExists("CurrencyConverterMvr4"), 
+                GetResourceStringIfExists("CurrencyConverterMvr5"),
+                GetResourceStringIfExists("CurrencyConverterMvrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMvrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMvrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMvrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMvrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMvrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMvrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMvrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMvrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMvrPrepositionalOne"));
+                
+			//MRO - Угия
+            Register(MroNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MroNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterMro1"), 
+                GetResourceStringIfExists("CurrencyConverterMro2"), 
+                GetResourceStringIfExists("CurrencyConverterMro3"), 
+                GetResourceStringIfExists("CurrencyConverterMro4"), 
+                GetResourceStringIfExists("CurrencyConverterMro5"),
+                GetResourceStringIfExists("CurrencyConverterMroKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMroKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMroKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMroDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMroDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMroAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMroAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMroInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMroInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMroPrepositionalOne"));
+                
+			//MUR - Маврикийская рупия
+            Register(MurNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MurNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//MXN - Мексиканское песо
+            Register(MxnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MxnNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//MNT - Тугрик
+            Register(MntNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MntNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMnt1"), 
+                GetResourceStringIfExists("CurrencyConverterMnt2"), 
+                GetResourceStringIfExists("CurrencyConverterMnt3"), 
+                GetResourceStringIfExists("CurrencyConverterMnt4"), 
+                GetResourceStringIfExists("CurrencyConverterMnt5"),
+                GetResourceStringIfExists("CurrencyConverterMntKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMntKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMntKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMntDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMntDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMntAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMntAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMntInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMntInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMntPrepositionalOne"));
+                
+			//MAD - Марокканский дирхам
+            Register(MadNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MadNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMad1"), 
+                GetResourceStringIfExists("CurrencyConverterMad2"), 
+                GetResourceStringIfExists("CurrencyConverterMad3"), 
+                GetResourceStringIfExists("CurrencyConverterMad4"), 
+                GetResourceStringIfExists("CurrencyConverterMad5"),
+                GetResourceStringIfExists("CurrencyConverterRwfKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRwfKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRwfKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMadDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMadDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMadAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMadAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMadInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMadInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMadPrepositionalOne"));
+                
+			//NAD - Доллар Намибии
+            Register(NadNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.NadNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//NPR - Непальская рупия
+            Register(NprNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.NprNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterInrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterInrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterInrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//ANG - Нидерландский антильский гульден
+            Register(AngNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AngNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterAwg1"), 
+                GetResourceStringIfExists("CurrencyConverterAwg2"), 
+                GetResourceStringIfExists("CurrencyConverterAwg3"), 
+                GetResourceStringIfExists("CurrencyConverterAwg4"), 
+                GetResourceStringIfExists("CurrencyConverterAwg5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAwgDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAwgDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAwgAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAwgAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAwgInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAwgInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAwgPrepositionalOne"));
+                
+			//AWG - Арубанский гульден
+            Register(AwgNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AwgNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterAwg1"), 
+                GetResourceStringIfExists("CurrencyConverterAwg2"), 
+                GetResourceStringIfExists("CurrencyConverterAwg3"), 
+                GetResourceStringIfExists("CurrencyConverterAwg4"), 
+                GetResourceStringIfExists("CurrencyConverterAwg5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAwgDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAwgDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAwgAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAwgAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAwgInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAwgInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAwgPrepositionalOne"));
+                
+			//NZD - Новозеландский доллар
+            Register(NzdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.NzdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//NIO - Золотая кордоба
+            Register(NioNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.NioNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterNio1"), 
+                GetResourceStringIfExists("CurrencyConverterNio2"), 
+                GetResourceStringIfExists("CurrencyConverterNio3"), 
+                GetResourceStringIfExists("CurrencyConverterNio4"), 
+                GetResourceStringIfExists("CurrencyConverterNio5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterNioDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterNioDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterNioAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterNioAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterNioInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterNioInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterNioPrepositionalOne"));
+                
+			//NGN - Найра
+            Register(NgnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.NgnNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterNgn1"), 
+                GetResourceStringIfExists("CurrencyConverterNgn2"), 
+                GetResourceStringIfExists("CurrencyConverterNgn3"), 
+                GetResourceStringIfExists("CurrencyConverterNgn4"), 
+                GetResourceStringIfExists("CurrencyConverterNgn5"),
+                GetResourceStringIfExists("CurrencyConverterNgnKop1"),  
+                GetResourceStringIfExists("CurrencyConverterNgnKop2"), 
+                GetResourceStringIfExists("CurrencyConverterNgnKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterNgnDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterNgnDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterNgnAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterNgnAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterNgnInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterNgnInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterNgnPrepositionalOne"));
+                
+			//NOK - Норвежская крона
+            Register(NokNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.NokNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterDkk1"), 
+                GetResourceStringIfExists("CurrencyConverterDkk2"), 
+                GetResourceStringIfExists("CurrencyConverterDkk3"), 
+                GetResourceStringIfExists("CurrencyConverterDkk4"), 
+                GetResourceStringIfExists("CurrencyConverterDkk5"),
+                GetResourceStringIfExists("CurrencyConverterDkkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterDkkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterDkkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterDkkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkPrepositionalOne"));
+                
+			//PKR - Пакистанская рупия
+            Register(PkrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.PkrNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterInrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterInrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterInrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//PAB - Бальбоа
+            Register(PabNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.PabNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPab1"), 
+                GetResourceStringIfExists("CurrencyConverterPab2"), 
+                GetResourceStringIfExists("CurrencyConverterPab3"), 
+                GetResourceStringIfExists("CurrencyConverterPab4"), 
+                GetResourceStringIfExists("CurrencyConverterPab5"),
+                GetResourceStringIfExists("CurrencyConverterPabKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPabKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPabKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPabDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPabDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPabAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPabAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPabInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPabInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPabPrepositionalOne"));
+                
+			//PGK - Кина
+            Register(PgkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.PgkNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterPgk1"), 
+                GetResourceStringIfExists("CurrencyConverterPgk2"), 
+                GetResourceStringIfExists("CurrencyConverterPgk3"), 
+                GetResourceStringIfExists("CurrencyConverterPgk4"), 
+                GetResourceStringIfExists("CurrencyConverterPgk5"),
+                GetResourceStringIfExists("CurrencyConverterPgkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPgkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPgkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPgkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPgkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPgkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPgkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPgkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPgkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPgkPrepositionalOne"));
+                
+			//PEN - Новый соль
+            Register(PenNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.PenNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPen1"), 
+                GetResourceStringIfExists("CurrencyConverterPen2"), 
+                GetResourceStringIfExists("CurrencyConverterPen3"), 
+                GetResourceStringIfExists("CurrencyConverterPen4"), 
+                GetResourceStringIfExists("CurrencyConverterPen5"),
+                GetResourceStringIfExists("CurrencyConverterAoaKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAoaKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAoaKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPenDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPenDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPenAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPenAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPenInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPenInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPenPrepositionalOne"));
+                
+			//PHP - Филиппинское песо
+            Register(PhpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.PhpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//QAR - Катарский риал
+            Register(QarNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.QarNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterIrr1"), 
+                GetResourceStringIfExists("CurrencyConverterIrr2"), 
+                GetResourceStringIfExists("CurrencyConverterIrr3"), 
+                GetResourceStringIfExists("CurrencyConverterIrr4"), 
+                GetResourceStringIfExists("CurrencyConverterIrr5"),
+                GetResourceStringIfExists("CurrencyConverterLydKop1"),  
+                GetResourceStringIfExists("CurrencyConverterLydKop2"), 
+                GetResourceStringIfExists("CurrencyConverterLydKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterIrrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrPrepositionalOne"));
+                
+			//SHP - Фунт Святой Елены
+            Register(ShpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ShpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterCzkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterCzkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterCzkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//STD - Добра
+            Register(StdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.StdNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterStd1"), 
+                GetResourceStringIfExists("CurrencyConverterStd2"), 
+                GetResourceStringIfExists("CurrencyConverterStd3"), 
+                GetResourceStringIfExists("CurrencyConverterStd4"), 
+                GetResourceStringIfExists("CurrencyConverterStd5"),
+                GetResourceStringIfExists("CurrencyConverterAoaKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAoaKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAoaKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterStdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterStdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterStdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterStdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterStdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterStdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterStdPrepositionalOne"));
+                
+			//SAR - Саудовский риял
+            Register(SarNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SarNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSar1"), 
+                GetResourceStringIfExists("CurrencyConverterSar2"), 
+                GetResourceStringIfExists("CurrencyConverterSar3"), 
+                GetResourceStringIfExists("CurrencyConverterSar4"), 
+                GetResourceStringIfExists("CurrencyConverterSar5"),
+                GetResourceStringIfExists("CurrencyConverterSarKop1"),  
+                GetResourceStringIfExists("CurrencyConverterSarKop2"), 
+                GetResourceStringIfExists("CurrencyConverterSarKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSarDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSarDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSarAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSarAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSarInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSarInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSarPrepositionalOne"));
+                
+			//SCR - Сейшельская рупия
+            Register(ScrNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ScrNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterInr1"), 
+                GetResourceStringIfExists("CurrencyConverterInr2"), 
+                GetResourceStringIfExists("CurrencyConverterInr3"), 
+                GetResourceStringIfExists("CurrencyConverterInr4"), 
+                GetResourceStringIfExists("CurrencyConverterInr5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterInrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterInrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterInrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterInrPrepositionalOne"));
+                
+			//SLL - Леоне
+            Register(SllNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SllNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSll1"), 
+                GetResourceStringIfExists("CurrencyConverterSll2"), 
+                GetResourceStringIfExists("CurrencyConverterSll3"), 
+                GetResourceStringIfExists("CurrencyConverterSll4"), 
+                GetResourceStringIfExists("CurrencyConverterSll5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSllDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSllDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSllAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSllAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSllInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSllInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSllPrepositionalOne"));
+                
+			//SGD - Сингапурский доллар
+            Register(SgdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SgdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterSgdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterSgdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterSgdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//VND - Донг
+            Register(VndNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.VndNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterVnd1"), 
+                GetResourceStringIfExists("CurrencyConverterVnd2"), 
+                GetResourceStringIfExists("CurrencyConverterVnd3"), 
+                GetResourceStringIfExists("CurrencyConverterVnd4"), 
+                GetResourceStringIfExists("CurrencyConverterVnd5"),
+                GetResourceStringIfExists("CurrencyConverterVndKop1"),  
+                GetResourceStringIfExists("CurrencyConverterVndKop2"), 
+                GetResourceStringIfExists("CurrencyConverterVndKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterVndDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterVndDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterVndAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterVndAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterVndInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterVndInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterVndPrepositionalOne"));
+                
+			//SOS - Сомалийский шиллинг
+            Register(SosNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SosNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSos1"), 
+                GetResourceStringIfExists("CurrencyConverterSos2"), 
+                GetResourceStringIfExists("CurrencyConverterSos3"), 
+                GetResourceStringIfExists("CurrencyConverterSos4"), 
+                GetResourceStringIfExists("CurrencyConverterSos5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSosDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSosPrepositionalOne"));
+                
+			//ZAR - Рэнд
+            Register(ZarNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ZarNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterZar1"), 
+                GetResourceStringIfExists("CurrencyConverterZar2"), 
+                GetResourceStringIfExists("CurrencyConverterZar3"), 
+                GetResourceStringIfExists("CurrencyConverterZar4"), 
+                GetResourceStringIfExists("CurrencyConverterZar5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterZarDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterZarDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterZarAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterZarAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterZarInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterZarInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterZarPrepositionalOne"));
+                
+			//SZL - Лилангени
+            Register(SzlNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SzlNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSzl1"), 
+                GetResourceStringIfExists("CurrencyConverterSzl2"), 
+                GetResourceStringIfExists("CurrencyConverterSzl3"), 
+                GetResourceStringIfExists("CurrencyConverterSzl4"), 
+                GetResourceStringIfExists("CurrencyConverterSzl5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSzlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSzlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSzlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSzlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSzlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSzlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSzlPrepositionalOne"));
+                
+			//SEK - Шведская крона
+            Register(SekNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SekNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterDkk1"), 
+                GetResourceStringIfExists("CurrencyConverterDkk2"), 
+                GetResourceStringIfExists("CurrencyConverterDkk3"), 
+                GetResourceStringIfExists("CurrencyConverterDkk4"), 
+                GetResourceStringIfExists("CurrencyConverterDkk5"),
+                GetResourceStringIfExists("CurrencyConverterDkkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterDkkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterDkkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterDkkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterDkkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterDkkPrepositionalOne"));
+                
+			//CHF - Швейцарский франк
+            Register(ChfNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ChfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                GetResourceStringIfExists("CurrencyConverterRwfKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRwfKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRwfKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//SYP - Сирийский фунт
+            Register(SypNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SypNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterEgpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterEgpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterEgpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//THB - Бат
+            Register(ThbNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ThbNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterThb1"), 
+                GetResourceStringIfExists("CurrencyConverterThb2"), 
+                GetResourceStringIfExists("CurrencyConverterThb3"), 
+                GetResourceStringIfExists("CurrencyConverterThb4"), 
+                GetResourceStringIfExists("CurrencyConverterThb5"),
+                GetResourceStringIfExists("CurrencyConverterThbKop1"),  
+                GetResourceStringIfExists("CurrencyConverterThbKop2"), 
+                GetResourceStringIfExists("CurrencyConverterThbKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterThbDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterThbDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterThbAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterThbAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterThbInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterThbInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterThbPrepositionalOne"));
+                
+			//TOP - Паанга
+            Register(TopNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TopNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterTop1"), 
+                GetResourceStringIfExists("CurrencyConverterTop2"), 
+                GetResourceStringIfExists("CurrencyConverterTop3"), 
+                GetResourceStringIfExists("CurrencyConverterTop4"), 
+                GetResourceStringIfExists("CurrencyConverterTop5"),
+                GetResourceStringIfExists("CurrencyConverterTopKop1"),  
+                GetResourceStringIfExists("CurrencyConverterTopKop2"), 
+                GetResourceStringIfExists("CurrencyConverterTopKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterTopDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterTopDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterTopAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterTopAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterTopInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterTopInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterTopPrepositionalOne"));
+                
+			//TTD - Доллар Тринидада и Тобаго
+            Register(TtdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TtdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//AED - Дирхам (ОАЭ)
+            Register(AedNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AedNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMad1"), 
+                GetResourceStringIfExists("CurrencyConverterMad2"), 
+                GetResourceStringIfExists("CurrencyConverterMad3"), 
+                GetResourceStringIfExists("CurrencyConverterMad4"), 
+                GetResourceStringIfExists("CurrencyConverterMad5"),
+                GetResourceStringIfExists("CurrencyConverterBhdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBhdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBhdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMadDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMadDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMadAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMadAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMadInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMadInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMadPrepositionalOne"));
+                
+			//UGX - Угандийский шиллинг
+            Register(UgxNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.UgxNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSos1"), 
+                GetResourceStringIfExists("CurrencyConverterSos2"), 
+                GetResourceStringIfExists("CurrencyConverterSos3"), 
+                GetResourceStringIfExists("CurrencyConverterSos4"), 
+                GetResourceStringIfExists("CurrencyConverterSos5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSosDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSosPrepositionalOne"));
+                
+			//MKD - Денар
+            Register(MkdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MkdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMkd1"), 
+                GetResourceStringIfExists("CurrencyConverterMkd2"), 
+                GetResourceStringIfExists("CurrencyConverterMkd3"), 
+                GetResourceStringIfExists("CurrencyConverterMkd4"), 
+                GetResourceStringIfExists("CurrencyConverterMkd5"),
+                GetResourceStringIfExists("CurrencyConverterMkdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMkdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMkdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMkdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMkdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMkdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMkdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMkdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMkdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMkdPrepositionalOne"));
+                
+			//EGP - Египетский фунт
+            Register(EgpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.EgpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterEgpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterEgpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterEgpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//GBP - Фунт стерлингов
+            Register(GbpNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GbpNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterSgdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterSgdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterSgdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//TZS - Танзанийский шиллинг
+            Register(TzsNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TzsNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterSos1"), 
+                GetResourceStringIfExists("CurrencyConverterSos2"), 
+                GetResourceStringIfExists("CurrencyConverterSos3"), 
+                GetResourceStringIfExists("CurrencyConverterSos4"), 
+                GetResourceStringIfExists("CurrencyConverterSos5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterSosDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterSosAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterSosInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterSosPrepositionalOne"));
+                
+			//UYU - Уругвайское песо
+            Register(UyuNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.UyuNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPhp1"), 
+                GetResourceStringIfExists("CurrencyConverterPhp2"), 
+                GetResourceStringIfExists("CurrencyConverterPhp3"), 
+                GetResourceStringIfExists("CurrencyConverterPhp4"), 
+                GetResourceStringIfExists("CurrencyConverterPhp5"),
+                GetResourceStringIfExists("CurrencyConverterPabKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPabKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPabKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPhpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPhpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPhpPrepositionalOne"));
+                
+			//WST - Тала
+            Register(WstNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.WstNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterWst1"), 
+                GetResourceStringIfExists("CurrencyConverterWst2"), 
+                GetResourceStringIfExists("CurrencyConverterWst3"), 
+                GetResourceStringIfExists("CurrencyConverterWst4"), 
+                GetResourceStringIfExists("CurrencyConverterWst5"),
+                GetResourceStringIfExists("CurrencyConverterWstKop1"),  
+                GetResourceStringIfExists("CurrencyConverterWstKop2"), 
+                GetResourceStringIfExists("CurrencyConverterWstKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterWstDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterWstDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterWstAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterWstAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterWstInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterWstInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterWstPrepositionalOne"));
+                
+			//YER - Йеменский риал
+            Register(YerNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.YerNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterIrr1"), 
+                GetResourceStringIfExists("CurrencyConverterIrr2"), 
+                GetResourceStringIfExists("CurrencyConverterIrr3"), 
+                GetResourceStringIfExists("CurrencyConverterIrr4"), 
+                GetResourceStringIfExists("CurrencyConverterIrr5"),
+                GetResourceStringIfExists("CurrencyConverterBhdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBhdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBhdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterIrrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrPrepositionalOne"));
+                
+			//ZMK - Замбийская квача
+            Register(ZmkNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ZmkNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMwk1"), 
+                GetResourceStringIfExists("CurrencyConverterMwk2"), 
+                GetResourceStringIfExists("CurrencyConverterMwk3"), 
+                GetResourceStringIfExists("CurrencyConverterMwk4"), 
+                GetResourceStringIfExists("CurrencyConverterMwk5"),
+                GetResourceStringIfExists("CurrencyConverterZmkKop1"),  
+                GetResourceStringIfExists("CurrencyConverterZmkKop2"), 
+                GetResourceStringIfExists("CurrencyConverterZmkKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMwkDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMwkDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMwkAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMwkAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMwkInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMwkInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMwkPrepositionalOne"));
+                
+			//TWD - Новый тайваньский доллар
+            Register(TwdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TwdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//ZWL - Доллар Зимбабве
+            Register(ZwlNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ZwlNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//TMT - Новый манат
+            Register(TmtNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TmtNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterAzn1"), 
+                GetResourceStringIfExists("CurrencyConverterAzn2"), 
+                GetResourceStringIfExists("CurrencyConverterAzn3"), 
+                GetResourceStringIfExists("CurrencyConverterAzn4"), 
+                GetResourceStringIfExists("CurrencyConverterAzn5"),
+                GetResourceStringIfExists("CurrencyConverterTmtKop1"),  
+                GetResourceStringIfExists("CurrencyConverterTmtKop2"), 
+                GetResourceStringIfExists("CurrencyConverterTmtKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAznDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAznDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAznAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAznAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAznInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAznInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAznPrepositionalOne"));
+                
+			//GHS - Седи
+            Register(GhsNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GhsNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterGhs1"), 
+                GetResourceStringIfExists("CurrencyConverterGhs2"), 
+                GetResourceStringIfExists("CurrencyConverterGhs3"), 
+                GetResourceStringIfExists("CurrencyConverterGhs4"), 
+                GetResourceStringIfExists("CurrencyConverterGhs5"),
+                GetResourceStringIfExists("CurrencyConverterGhsKop1"),  
+                GetResourceStringIfExists("CurrencyConverterGhsKop2"), 
+                GetResourceStringIfExists("CurrencyConverterGhsKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterGhsDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGhsDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGhsAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGhsAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGhsInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterGhsInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterGhsPrepositionalOne"));
+                
+			//VEF - Боливар фуэрте
+            Register(VefNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.VefNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterVef1"), 
+                GetResourceStringIfExists("CurrencyConverterVef2"), 
+                GetResourceStringIfExists("CurrencyConverterVef3"), 
+                GetResourceStringIfExists("CurrencyConverterVef4"), 
+                GetResourceStringIfExists("CurrencyConverterVef5"),
+                GetResourceStringIfExists("CurrencyConverterAoaKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAoaKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAoaKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterVefDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterVefDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterVefAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterVefAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterVefInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterVefInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterVefPrepositionalOne"));
+                
+			//SDG - Суданский фунт
+            Register(SdgNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SdgNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterEgp1"), 
+                GetResourceStringIfExists("CurrencyConverterEgp2"), 
+                GetResourceStringIfExists("CurrencyConverterEgp3"), 
+                GetResourceStringIfExists("CurrencyConverterEgp4"), 
+                GetResourceStringIfExists("CurrencyConverterEgp5"),
+                GetResourceStringIfExists("CurrencyConverterEgpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterEgpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterEgpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterEgpDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterEgpInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterEgpPrepositionalOne"));
+                
+			//RSD - Сербский динар
+            Register(RsdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.RsdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterRsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//MZN - Метикал
+            Register(MznNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.MznNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMzn1"), 
+                GetResourceStringIfExists("CurrencyConverterMzn2"), 
+                GetResourceStringIfExists("CurrencyConverterMzn3"), 
+                GetResourceStringIfExists("CurrencyConverterMzn4"), 
+                GetResourceStringIfExists("CurrencyConverterMzn5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMznDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMznDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMznAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMznAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMznInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMznInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMznPrepositionalOne"));
+                
+			//AZN - Азербайджанский манат
+            Register(AznNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AznNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterAzn1"), 
+                GetResourceStringIfExists("CurrencyConverterAzn2"), 
+                GetResourceStringIfExists("CurrencyConverterAzn3"), 
+                GetResourceStringIfExists("CurrencyConverterAzn4"), 
+                GetResourceStringIfExists("CurrencyConverterAzn5"),
+                GetResourceStringIfExists("CurrencyConverterAznKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAznKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAznKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAznDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAznDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAznAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAznAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAznInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAznInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAznPrepositionalOne"));
+                
+			//RON - Новый лей
+            Register(RonNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.RonNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterMdl1"), 
+                GetResourceStringIfExists("CurrencyConverterMdl2"), 
+                GetResourceStringIfExists("CurrencyConverterMdl3"), 
+                GetResourceStringIfExists("CurrencyConverterMdl4"), 
+                GetResourceStringIfExists("CurrencyConverterMdl5"),
+                GetResourceStringIfExists("CurrencyConverterMdlKop1"),  
+                GetResourceStringIfExists("CurrencyConverterMdlKop2"), 
+                GetResourceStringIfExists("CurrencyConverterMdlKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterMdlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMdlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMdlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterMdlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterMdlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterMdlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterMdlPrepositionalOne"));
+                
+			//TRY - Турецкая лира
+            Register(TryNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TryNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterTry1"), 
+                GetResourceStringIfExists("CurrencyConverterTry2"), 
+                GetResourceStringIfExists("CurrencyConverterTry3"), 
+                GetResourceStringIfExists("CurrencyConverterTry4"), 
+                GetResourceStringIfExists("CurrencyConverterTry5"),
+                GetResourceStringIfExists("CurrencyConverterTryKop1"),  
+                GetResourceStringIfExists("CurrencyConverterTryKop2"), 
+                GetResourceStringIfExists("CurrencyConverterTryKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterTryDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterTryDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterTryAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterTryAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterTryInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterTryInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterTryPrepositionalOne"));
+                
+			//XCD - Восточно-карибский доллар
+            Register(XcdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.XcdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//SRD - Суринамский доллар
+            Register(SrdNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.SrdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterUsd1"), 
+                GetResourceStringIfExists("CurrencyConverterUsd2"), 
+                GetResourceStringIfExists("CurrencyConverterUsd3"), 
+                GetResourceStringIfExists("CurrencyConverterUsd4"), 
+                GetResourceStringIfExists("CurrencyConverterUsd5"),
+                GetResourceStringIfExists("CurrencyConverterUsdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUsdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUsdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUsdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUsdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUsdPrepositionalOne"));
+                
+			//AFN - Афгани
+            Register(AfnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AfnNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterAfn1"), 
+                GetResourceStringIfExists("CurrencyConverterAfn2"), 
+                GetResourceStringIfExists("CurrencyConverterAfn3"), 
+                GetResourceStringIfExists("CurrencyConverterAfn4"), 
+                GetResourceStringIfExists("CurrencyConverterAfn5"),
+                GetResourceStringIfExists("CurrencyConverterAfnKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAfnKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAfnKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAfnDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAfnDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAfnAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAfnAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAfnInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAfnInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAfnPrepositionalOne"));
+                
+			//TJS - Сомони
+            Register(TjsNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.TjsNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterTjs1"), 
+                GetResourceStringIfExists("CurrencyConverterTjs2"), 
+                GetResourceStringIfExists("CurrencyConverterTjs3"), 
+                GetResourceStringIfExists("CurrencyConverterTjs4"), 
+                GetResourceStringIfExists("CurrencyConverterTjs5"),
+                GetResourceStringIfExists("CurrencyConverterTjsKop1"),  
+                GetResourceStringIfExists("CurrencyConverterTjsKop2"), 
+                GetResourceStringIfExists("CurrencyConverterTjsKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterTjsDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterTjsDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterTjsAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterTjsAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterTjsInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterTjsInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterTjsPrepositionalOne"));
+                
+			//AOA - Кванза
+            Register(AoaNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.AoaNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterAoa1"), 
+                GetResourceStringIfExists("CurrencyConverterAoa2"), 
+                GetResourceStringIfExists("CurrencyConverterAoa3"), 
+                GetResourceStringIfExists("CurrencyConverterAoa4"), 
+                GetResourceStringIfExists("CurrencyConverterAoa5"),
+                GetResourceStringIfExists("CurrencyConverterAoaKop1"),  
+                GetResourceStringIfExists("CurrencyConverterAoaKop2"), 
+                GetResourceStringIfExists("CurrencyConverterAoaKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterAoaDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAoaDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAoaAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterAoaAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterAoaInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterAoaInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterAoaPrepositionalOne"));
+                
+			//BGN - Болгарский лев
+            Register(BgnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BgnNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBgn1"), 
+                GetResourceStringIfExists("CurrencyConverterBgn2"), 
+                GetResourceStringIfExists("CurrencyConverterBgn3"), 
+                GetResourceStringIfExists("CurrencyConverterBgn4"), 
+                GetResourceStringIfExists("CurrencyConverterBgn5"),
+                GetResourceStringIfExists("CurrencyConverterBgnKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBgnKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBgnKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBgnDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBgnDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBgnAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBgnAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBgnInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBgnInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBgnPrepositionalOne"));
+                
+			//CDF - Конголезский франк
+            Register(CdfNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.CdfNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRwf1"), 
+                GetResourceStringIfExists("CurrencyConverterRwf2"), 
+                GetResourceStringIfExists("CurrencyConverterRwf3"), 
+                GetResourceStringIfExists("CurrencyConverterRwf4"), 
+                GetResourceStringIfExists("CurrencyConverterRwf5"),
+                GetResourceStringIfExists("CurrencyConverterRwfKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRwfKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRwfKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterRwfDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRwfInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRwfPrepositionalOne"));
+                
+			//ВАМ - Конвертируемая марка
+            Register(ВамNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.ВамNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterВам1"), 
+                GetResourceStringIfExists("CurrencyConverterВам2"), 
+                GetResourceStringIfExists("CurrencyConverterВам3"), 
+                GetResourceStringIfExists("CurrencyConverterВам4"), 
+                GetResourceStringIfExists("CurrencyConverterВам5"),
+                GetResourceStringIfExists("CurrencyConverterВамKop1"),  
+                GetResourceStringIfExists("CurrencyConverterВамKop2"), 
+                GetResourceStringIfExists("CurrencyConverterВамKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterВамDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterВамDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterВамAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterВамAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterВамInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterВамInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterВамPrepositionalOne"));
+                
+			//GEL - Лари
+            Register(GelNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.GelNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterGel1"), 
+                GetResourceStringIfExists("CurrencyConverterGel2"), 
+                GetResourceStringIfExists("CurrencyConverterGel3"), 
+                GetResourceStringIfExists("CurrencyConverterGel4"), 
+                GetResourceStringIfExists("CurrencyConverterGel5"),
+                GetResourceStringIfExists("CurrencyConverterGelKop1"),  
+                GetResourceStringIfExists("CurrencyConverterGelKop2"), 
+                GetResourceStringIfExists("CurrencyConverterGelKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterGelDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGelDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGelAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterGelAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterGelInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterGelInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterGelPrepositionalOne"));
+                
+			//PLN - Злотый
+            Register(PlnNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.PlnNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterPln1"), 
+                GetResourceStringIfExists("CurrencyConverterPln2"), 
+                GetResourceStringIfExists("CurrencyConverterPln3"), 
+                GetResourceStringIfExists("CurrencyConverterPln4"), 
+                GetResourceStringIfExists("CurrencyConverterPln5"),
+                GetResourceStringIfExists("CurrencyConverterPlnKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPlnKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPlnKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterPlnDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPlnDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPlnAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterPlnAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterPlnInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterPlnInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterPlnPrepositionalOne"));
+                
+			//BRL - Бразильский реал
+            Register(BrlNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.BrlNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBrl1"), 
+                GetResourceStringIfExists("CurrencyConverterBrl2"), 
+                GetResourceStringIfExists("CurrencyConverterBrl3"), 
+                GetResourceStringIfExists("CurrencyConverterBrl4"), 
+                GetResourceStringIfExists("CurrencyConverterBrl5"),
+                GetResourceStringIfExists("CurrencyConverterPhpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterPhpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterPhpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBrlDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBrlDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBrlAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBrlAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBrlInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBrlInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBrlPrepositionalOne"));
+                
+			//BHD - Бахрейнский динар
+            Register(BhdNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.BhdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterBhdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBhdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBhdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//IQD - Иракский динар
+            Register(IqdNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.IqdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterBhdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBhdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBhdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//JOD - Иорданский динар
+            Register(JodNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.JodNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterEgpKop1"),  
+                GetResourceStringIfExists("CurrencyConverterEgpKop2"), 
+                GetResourceStringIfExists("CurrencyConverterEgpKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//KWD - Кувейтский динар
+            Register(KwdNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.KwdNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterBhdKop1"),  
+                GetResourceStringIfExists("CurrencyConverterBhdKop2"), 
+                GetResourceStringIfExists("CurrencyConverterBhdKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//LYD - Ливийский динар
+            Register(LydNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.LydNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterLydKop1"),  
+                GetResourceStringIfExists("CurrencyConverterLydKop2"), 
+                GetResourceStringIfExists("CurrencyConverterLydKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//OMR - Оманский риал
+            Register(OmrNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.OmrNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterIrr1"), 
+                GetResourceStringIfExists("CurrencyConverterIrr2"), 
+                GetResourceStringIfExists("CurrencyConverterIrr3"), 
+                GetResourceStringIfExists("CurrencyConverterIrr4"), 
+                GetResourceStringIfExists("CurrencyConverterIrr5"),
+                GetResourceStringIfExists("CurrencyConverterOmrKop1"),  
+                GetResourceStringIfExists("CurrencyConverterOmrKop2"), 
+                GetResourceStringIfExists("CurrencyConverterOmrKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterIrrDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterIrrInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterIrrPrepositionalOne"));
+                
+			//TND - Тунисский динар
+            Register(TndNumber.IsoName, 
+				3, 
+				99999999.999m, 
+				true, 
+				CurrencyResources.TndNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterBhd1"), 
+                GetResourceStringIfExists("CurrencyConverterBhd2"), 
+                GetResourceStringIfExists("CurrencyConverterBhd3"), 
+                GetResourceStringIfExists("CurrencyConverterBhd4"), 
+                GetResourceStringIfExists("CurrencyConverterBhd5"),
+                GetResourceStringIfExists("CurrencyConverterTndKop1"),  
+                GetResourceStringIfExists("CurrencyConverterTndKop2"), 
+                GetResourceStringIfExists("CurrencyConverterTndKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterBhdDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterBhdInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterBhdPrepositionalOne"));
+                
+			//RUBIIKONET - Рубль iiko.NET
+            Register(RusRubIikoNetNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.RusRubIikoNetNumber, 
+				true,
+                GetResourceStringIfExists("CurrencyConverterRubIikoNet1"), 
+                GetResourceStringIfExists("CurrencyConverterRubIikoNet2"), 
+                GetResourceStringIfExists("CurrencyConverterRubIikoNet3"), 
+                GetResourceStringIfExists("CurrencyConverterRubIikoNet4"), 
+                GetResourceStringIfExists("CurrencyConverterRubIikoNet5"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetKop1"),  
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetKop2"), 
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterRubIikoNetPrepositionalOne"));
+                
             ConfigurationManager.GetSection("currency-names");
         }
     }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Contracts;
 using System.Text;
 using System.Collections.Specialized;
 using System.Linq;
@@ -36,14 +35,27 @@ namespace Resto.Framework.Common.Currency
     /// </summary>
     public enum CurrencyNameType
     {
-        /// единственное число
-        One = 0,
-        /// множественное число
-        Many,
+        /// именительный падеж (Кто? Что?) единственное число
+        NominativeOne = 0,      // рубль
+        /// именительный падеж (Кто? Что?) множественное число
+        NominativeMany,         // рубли
         /// для чеков
         Forcheck,
-        /// родительный падеж
-        Genetiv
+        /// родительный падеж (Кого? Чего?)
+        GenetiveOne,            // рубля
+        GenetiveMany,           // рублей
+        /// дательный падеж (Кому? Чему?)
+        DativeOne,              // рублю
+        DativeMany,             // рублям
+        // винительный падеж (Кого? Что?)
+        AccusativeOne,          // рубль
+        AccusativeMany,         // рубли
+        // творительный падеж (Кем? Чем?)
+        InstrumentalOne,        // рублем
+        InstrumentalMany,       // рублями
+        // предложный падеж (О ком? О чем?)
+        PrepositionalOne,       // рубле
+        PrepositionalMany       // рублях
     }
 
     /// <summary>
@@ -107,20 +119,38 @@ namespace Resto.Framework.Common.Currency
         /// <param name="juniorOne">Название типа "одна копейка"</param>
         /// <param name="juniorTwo">Название типа "две копейки"</param>
         /// <param name="juniorFive">Название типа "пять копеек"</param>
-        public static void Register(string isoName, int fractionalPartLength,
+        /// <param name="dativeOne"> </param>
+        /// <param name="dativeMany"> </param>
+        /// <param name="accusativeOne"> </param>
+        /// <param name="accusativeMany"> </param>
+        /// <param name="instrumentalOne"> </param>
+        /// <param name="instrumentalMany"> </param>
+        /// <param name="prepositionalOne"> </param>
+        private static void Register(string isoName, int fractionalPartLength,
           decimal maxPayInOutSum, bool calculateSumOnCashRegister,
-            string description, bool male, string seniorOne, string seniorTwo, string seniorFive, string seniorForCheck, string seniorMany,
-            string juniorOne, string juniorTwo, string juniorFive)
+            string description, bool male, 
+            string seniorOne, string seniorTwo, string seniorFive, string seniorForCheck, string seniorMany,
+            string juniorOne, string juniorTwo, string juniorFive,
+
+            string dativeOne, string dativeMany, string accusativeOne, string accusativeMany,
+            string instrumentalOne, string instrumentalMany, string prepositionalOne)
         {
-            var types =
-                new HybridDictionary
-                    {
-                        {CurrencyNameType.One, seniorOne},
-                        {CurrencyNameType.Many, seniorMany},
-                        {CurrencyNameType.Forcheck, seniorForCheck},
-                        {CurrencyNameType.Genetiv, seniorFive}
-                    };
+            var types = new HybridDictionary();
+            if (!string.IsNullOrEmpty(seniorOne)) types.Add(CurrencyNameType.NominativeOne, seniorOne);
+            if (!string.IsNullOrEmpty(seniorMany)) types.Add(CurrencyNameType.NominativeMany, seniorMany);
+            if (!string.IsNullOrEmpty(seniorForCheck)) types.Add(CurrencyNameType.Forcheck, seniorForCheck);
+            if (!string.IsNullOrEmpty(seniorTwo)) types.Add(CurrencyNameType.GenetiveOne, seniorTwo);
+            if (!string.IsNullOrEmpty(seniorFive)) types.Add(CurrencyNameType.GenetiveMany, seniorFive);
+            if (!string.IsNullOrEmpty(dativeOne)) types.Add(CurrencyNameType.DativeOne, dativeOne);
+            if (!string.IsNullOrEmpty(dativeMany)) types.Add(CurrencyNameType.DativeMany, dativeMany);
+            if (!string.IsNullOrEmpty(accusativeOne)) types.Add(CurrencyNameType.AccusativeOne, accusativeOne);
+            if (!string.IsNullOrEmpty(accusativeMany)) types.Add(CurrencyNameType.AccusativeMany, accusativeMany);
+            if (!string.IsNullOrEmpty(instrumentalOne)) types.Add(CurrencyNameType.InstrumentalOne, instrumentalOne);
+            if (!string.IsNullOrEmpty(instrumentalMany)) types.Add(CurrencyNameType.InstrumentalMany, instrumentalMany);
+            if (!string.IsNullOrEmpty(prepositionalOne)) types.Add(CurrencyNameType.PrepositionalOne, prepositionalOne);
+            if (!string.IsNullOrEmpty(seniorForCheck)) types.Add(CurrencyNameType.PrepositionalMany, seniorForCheck);
             currencyTypes.Add(isoName, types);
+
             currencyToFractionalPartLength.Add(isoName, fractionalPartLength);
             currencyToMaxPayInOutSum.Add(isoName, maxPayInOutSum);
             calculateSumOnCashRegisterDictionary[isoName] = calculateSumOnCashRegister;
@@ -142,11 +172,8 @@ namespace Resto.Framework.Common.Currency
         /// Возвращает наименование основной ед. изм. валюты с учётом запрашиваемого типа, если тип не указан
         /// возвращает полное наименование валюты.
         /// </summary>
-        public static string GetCurrencyNameType(CurrencyNameType? type)
+        private static string GetCurrencyNameType(CurrencyNameType? type)
         {
-            Contract.Ensures(CurrencyProvider != null);
-            Contract.Ensures(CurrencyProvider.Currency != null);
-
             return GetCurrencyNameType(CurrencyProvider.Currency, type);
         }
 
@@ -155,7 +182,7 @@ namespace Resto.Framework.Common.Currency
             return GetCurrencyNameType(currency, null);
         }
 
-        public static string GetCurrencyNameType(ICurrency currency, CurrencyNameType? type)
+        private static string GetCurrencyNameType(this ICurrency currency, CurrencyNameType? type)
         {
             var isoName = currency.IsoName;
 
@@ -169,6 +196,106 @@ namespace Resto.Framework.Common.Currency
             return currencies.Contains(isoName) ? ((CurrencyCasesInfo)currencies[isoName]).Description : string.Empty;            
         }
 
+        #region Падежи
+
+        /// <summary>
+        /// Именительный падеж единственное число (Кто? Что?) [рубль]
+        /// </summary>
+        public static string GetNominativeOne(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.NominativeOne);
+        }
+
+        /// <summary>
+        /// Именительный падеж, множественное число (Кто? Что?) [рубли]
+        /// </summary>
+        public static string GetNominativeMany(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.NominativeMany);
+        }
+
+        /// <summary>
+        /// Родительный падеж, единственное число (Кого? Чего?) [рубля]
+        /// </summary>
+        public static string GetGenetiveOne(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.GenetiveOne);
+        }
+
+        /// <summary>
+        /// Родительный падеж, множественное число (Кого? Чего?) [рублей]
+        /// </summary>
+        public static string GetGenetiveMany(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.GenetiveMany);
+        }
+
+        /// <summary>
+        /// Дательный падеж, единственное число (Кому? Чему?) [рублю]
+        /// </summary>
+        public static string GetDativeOne(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.DativeOne);
+        }
+
+        /// <summary>
+        /// Дательный падеж, множественное число (Кому? Чему?) [рублям]
+        /// </summary>
+        public static string GetDativeMany(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.DativeMany);
+        }
+
+        /// <summary>
+        /// Винительный падеж, единственное число (Кого? Что?) [рубль]
+        /// </summary>
+        public static string GetAccusativeOne(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.AccusativeOne);
+        }
+
+        /// <summary>
+        /// Винительный падеж, множественное число (Кого? Что?) [рубли]
+        /// </summary>
+        public static string GetAccusativeMany(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.AccusativeMany);
+        }
+
+        /// <summary>
+        /// Творительный падеж, единственное число (Кем? Чем?) [рублем]
+        /// </summary>
+        public static string GetInstrumentalOne(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.InstrumentalOne);
+        }
+
+        /// <summary>
+        /// Творительный падеж, множественное число (Кем? Чем?) [рублями]
+        /// </summary>
+        public static string GetInstrumentalMany(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.InstrumentalMany);
+        }
+
+        /// <summary>
+        /// Предложный падеж, единственное число (О ком? О чем?) [рубле]
+        /// </summary>
+        public static string GetPrepositionalOne(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.PrepositionalOne);
+        }
+
+        /// <summary>
+        /// Предложный падеж, множественное число (О ком? О чем?) [рублях]
+        /// </summary>
+        public static string GetPrepositionalMany(this ICurrency currency)
+        {
+            return GetCurrencyNameType(currency, CurrencyNameType.PrepositionalMany);
+        }
+
+        #endregion
+
         /// <summary>
         /// Преобразует число и возвращает его в строковой(печатной) форме.
         /// Эта функция используется при оформлении печатных форм для которых в нормативной документации
@@ -179,10 +306,10 @@ namespace Resto.Framework.Common.Currency
         /// <returns></returns>
         public static string CreateCurrencyStr(this decimal value)
         {
-            return CreateCurrencyStr(CurrencyProvider.Currency, value);
+            return CreateCurrencyStr(value, CurrencyProvider.Currency);
         }
 
-        public static string CreateCurrencyStr(ICurrency currency, decimal value)
+        public static string CreateCurrencyStr(this decimal value, ICurrency currency)
         {
             var isoName = currency.IsoName;
             if (!currencies.Contains(isoName))
@@ -267,7 +394,7 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyRound(CurrentCurrencyFractionalPartLength);
         }
 
-        public static decimal CurrencySpecificMoneyRound(ICurrency currency, decimal money)
+        public static decimal CurrencySpecificMoneyRound(this decimal money, ICurrency currency)
         {
             return money.MoneyRound(currency.FractionalPartLength());
         }
@@ -294,14 +421,14 @@ namespace Resto.Framework.Common.Currency
             return value.CurrencySpecificMoneyRound() - value == 0;
         }
 
-        public static bool IsValidMoneyValue(ICurrency currency, decimal value)
+        public static bool IsValidMoneyValue(this decimal value, ICurrency currency)
         {
-            return CurrencySpecificMoneyRound(currency, value) - value == 0;
+            return CurrencySpecificMoneyRound(value, currency) - value == 0;
         }
 
         /// <summary>
         /// Преобразует денежную величину <paramref name="money"/> в строку с учётом настроек текущей валюты.
-        /// Учитываются настройки <see cref="System.Currency.ShowCurrency"/> и <see cref="System.Currency.ShowFractionalPart"/>
+        /// Учитываются настройки <see cref="Resto.Framework.Common.Currency.ICurrency.ShowCurrency"/> и <see cref="Resto.Framework.Common.Currency.ICurrency.ShowFractionalPart"/>
         /// </summary>
         /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
         /// <returns>
@@ -309,7 +436,12 @@ namespace Resto.Framework.Common.Currency
         /// </returns>
         public static string MoneyToString(this decimal money)
         {
-            return money.MoneyToString(null, null);
+            return money.MoneyToString((bool?)null, null);
+        }
+
+        public static string MoneyToString(this decimal money, ICurrency currency)
+        {
+            return money.MoneyToString(currency, null, null);
         }
 
         /// <summary>
@@ -318,7 +450,7 @@ namespace Resto.Framework.Common.Currency
         /// </summary>
         /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
         /// <param name="showCurrency">
-        /// Параметр, определяющий нужно ли использовать символ текущей валюты (<see cref="System.Currency.ShortNameForGui"/>):
+        /// Параметр, определяющий нужно ли использовать символ текущей валюты (<see cref="Resto.Framework.Common.Currency.ICurrency.ShortNameForGui"/>):
         /// <list type="table">
         ///     <listheader>
         ///         <term>Значение</term>
@@ -334,7 +466,7 @@ namespace Resto.Framework.Common.Currency
         ///     </item>
         ///     <item>
         ///         <term><c>null</c></term>
-        ///         <description>Использование символа валюты определяется настройкой <see cref="System.Currency.ShowCurrency"/> текущей валюты</description>
+        ///         <description>Использование символа валюты определяется настройкой <see cref="Resto.Framework.Common.Currency.ICurrency.ShowCurrency"/> текущей валюты</description>
         ///     </item>
         /// </list>
         /// </param>
@@ -346,13 +478,19 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyToString(showCurrency, null);
         }
 
+        public static string MoneyToString(this decimal money, ICurrency currency, bool? showCurrency)
+        {
+            return money.MoneyToString(currency, showCurrency, null);
+        }
+
+
         /// <summary>
         /// Преобразует денежную величину <paramref name="money"/> в строку
         /// с учётом параметров <paramref name="showCurrency"/> и <paramref name="showFractionalPart"/>.
         /// </summary>
         /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
         /// <param name="showCurrency">
-        /// Параметр, определяющий нужно ли использовать символ текущей валюты (<see cref="System.Currency.ShortNameForGui"/>):
+        /// Параметр, определяющий нужно ли использовать символ текущей валюты (<see cref="Resto.Framework.Common.Currency.ICurrency.ShortNameForGui"/>):
         /// <list type="table">
         ///     <listheader>
         ///         <term>Значение</term>
@@ -368,7 +506,7 @@ namespace Resto.Framework.Common.Currency
         ///     </item>
         ///     <item>
         ///         <term><c>null</c></term>
-        ///         <description>Использование символа валюты определяется настройкой <see cref="System.Currency.ShowCurrency"/> текущей валюты</description>
+        ///         <description>Использование символа валюты определяется настройкой <see cref="Resto.Framework.Common.Currency.ICurrency.ShowCurrency"/> текущей валюты</description>
         ///     </item>
         /// </list>
         /// </param>
@@ -390,7 +528,7 @@ namespace Resto.Framework.Common.Currency
         ///     </item>
         ///     <item>
         ///         <term><c>null</c></term>
-        ///         <description>Необходимость округления определяется настройкой <see cref="System.Currency.ShowFractionalPart"/> текущей валюты</description>
+        ///         <description>Необходимость округления определяется настройкой <see cref="Resto.Framework.Common.Currency.ICurrency.ShowFractionalPart"/> текущей валюты</description>
         ///     </item>
         /// </list>
         /// </param>
@@ -399,10 +537,10 @@ namespace Resto.Framework.Common.Currency
         /// </returns>
         public static string MoneyToString(this decimal money, bool? showCurrency, bool? showFractionalPart)
         {
-            return MoneyToString(CurrencyProvider.Currency, money, showCurrency, showFractionalPart);
+            return MoneyToString(money, CurrencyProvider.Currency, showCurrency, showFractionalPart);
         }
 
-        public static string MoneyToString(ICurrency currency, decimal money, bool? showCurrency, bool? showFractionalPart)
+        public static string MoneyToString(this decimal money, ICurrency currency, bool? showCurrency, bool? showFractionalPart)
         {
             var fractionalPartLength = showFractionalPart ?? currency.ShowFractionalPart
                                            ? currency.FractionalPartLength()
@@ -417,7 +555,6 @@ namespace Resto.Framework.Common.Currency
         /// Возвращает строковое представление денежной величины.
         /// </summary>
         /// <param name="money">Числовое значение денежной величины.</param>
-        /// <param name="currency">Валюта денежной величины.</param>
         /// <returns>Строковое представление денежной величины.</returns>
         /// <example>
         /// Пример возвращаемого значения (для величины 146.20 рублей):
@@ -431,10 +568,10 @@ namespace Resto.Framework.Common.Currency
         /// </example>
         public static string MoneyToStringFull(this decimal money)
         {
-            return MoneyToStringFull(CurrencyProvider.Currency, money);
+            return MoneyToStringFull(money, CurrencyProvider.Currency);
         }
 
-        public static string MoneyToStringFull(ICurrency currency, decimal money)
+        public static string MoneyToStringFull(this decimal money, ICurrency currency)
         {
             var valueOfMainCurrencyUnit = Math.Floor(money);
 
@@ -470,7 +607,7 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength);
         }
 
-        public static string MoneyToStringForPrint(ICurrency currency, decimal money)
+        public static string MoneyToStringForPrint(this decimal money, ICurrency currency)
         {
             return money.MoneyToStringForPrint(currency.FractionalPartLength());
         }
@@ -481,10 +618,10 @@ namespace Resto.Framework.Common.Currency
         /// </summary>
         public static string MoneyToShortString(this decimal value)
         {
-            return MoneyToShortString(CurrencyProvider.Currency, value);
+            return MoneyToShortString(value, CurrencyProvider.Currency);
         }
 
-        public static string MoneyToShortString(ICurrency currency, decimal value)
+        public static string MoneyToShortString(this decimal value, ICurrency currency)
         {
             var n = (long)value;
             return string.Format(@"{0} {1} {2:00} {3}", n,

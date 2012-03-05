@@ -16,7 +16,7 @@ namespace Resto.Framework.Common.Currency
             additionalUnit = CurrencyHelper.CurrencyProvider.Currency.CentName;
             currencyCombined = string.Format("{0} {1}", mainUnit, additionalUnit);
             code = CurrencyHelper.CurrencyProvider.Currency.Code;
-            name = CurrencyHelper.GetCurrencyNameType(null);
+            name = CurrencyHelper.CurrencyProvider.Currency.GetFullName();
         }
 
         /// <summary>

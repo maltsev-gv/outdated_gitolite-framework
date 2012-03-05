@@ -4624,6 +4624,195 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to рубли.
+        /// </summary>
+        public static string CurrencyConverterRubAccusativeMany {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubAccusativeMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубль.
+        /// </summary>
+        public static string CurrencyConverterRubAccusativeOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubAccusativeOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублям.
+        /// </summary>
+        public static string CurrencyConverterRubDativeMany {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubDativeMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублю.
+        /// </summary>
+        public static string CurrencyConverterRubDativeOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubDativeOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубль iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNet1 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNet1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубля iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNet2 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNet2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублей iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNet3 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNet3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублях iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNet4 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNet4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубли iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNet5 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNet5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубли iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetAccusativeMany {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetAccusativeMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубль iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetAccusativeOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetAccusativeOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублям iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetDativeMany {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetDativeMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублю iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetDativeOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetDativeOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублями iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetInstrumentalMany {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetInstrumentalMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублем iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetInstrumentalOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetInstrumentalOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to копейка.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetKop1 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetKop1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to копейки.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetKop2 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetKop2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to копеек.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetKop3 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetKop3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубле iiko.NET.
+        /// </summary>
+        public static string CurrencyConverterRubIikoNetPrepositionalOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubIikoNetPrepositionalOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублями.
+        /// </summary>
+        public static string CurrencyConverterRubInstrumentalMany {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubInstrumentalMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рублем.
+        /// </summary>
+        public static string CurrencyConverterRubInstrumentalOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubInstrumentalOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to копейка.
         /// </summary>
         public static string CurrencyConverterRubKop1 {
@@ -4647,6 +4836,15 @@ namespace Resto.Framework.Properties {
         public static string CurrencyConverterRubKop3 {
             get {
                 return ResourceManager.GetString("CurrencyConverterRubKop3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to рубле.
+        /// </summary>
+        public static string CurrencyConverterRubPrepositionalOne {
+            get {
+                return ResourceManager.GetString("CurrencyConverterRubPrepositionalOne", resourceCulture);
             }
         }
         
@@ -7104,6 +7302,15 @@ namespace Resto.Framework.Properties {
         public static string RusNumber {
             get {
                 return ResourceManager.GetString("RusNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Рубль iiko.NET.
+        /// </summary>
+        public static string RusRubIikoNetNumber {
+            get {
+                return ResourceManager.GetString("RusRubIikoNetNumber", resourceCulture);
             }
         }
         
