@@ -55,6 +55,12 @@ namespace Resto.Framework.Common.Barcodes
         #endregion
 
         #region Props
+
+        public string BarcodeString
+        {
+            get { return barcodeString; }
+        }
+
         /// <summary>
         /// Является ли штрихкод внутренним штрихкодом
         /// (внутренние штрихкоды начинаются с «2»)

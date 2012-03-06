@@ -19,6 +19,11 @@ namespace Resto.Framework.Common.Barcodes
             this.value = value;
         }
 
+        public string BarcodeString
+        {
+            get { return value; }
+        }
+
         [NotNull]
         public string Value
         {
