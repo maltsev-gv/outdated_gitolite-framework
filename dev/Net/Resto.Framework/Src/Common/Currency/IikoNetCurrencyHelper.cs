@@ -33,6 +33,17 @@ namespace Resto.Framework.Common.Currency
                       ShowFractionalPart = true,
                   };
 
+        private static readonly ICurrency VietnameseDong = new SimpleCurrencyImpl()
+                                                               {
+                                                                   IsoName = "VND",
+                                                                   CentName = "xu",
+                                                                   ShortName = "Đồng",
+                                                                   ShortNameForGui = "Đồng",
+                                                                   ShowCurrency = true,
+                                                                   ShowCurrencyAfterSum = true,
+                                                                   ShowFractionalPart = false
+                                                               };
+
         public static readonly ICurrency DefaultBonusCurrency
             = new SimpleCurrencyImpl
                   {
@@ -45,6 +56,17 @@ namespace Resto.Framework.Common.Currency
                       ShowFractionalPart = true,
                   };
 
+        private static readonly ICurrency VietnameseBonusDong = new SimpleCurrencyImpl()
+                                                                    {
+                                                                        IsoName = "VND",
+                                                                        CentName = "xu",
+                                                                        ShortName = "thưởng",
+                                                                        ShortNameForGui = "thưởng",
+                                                                        ShowCurrency = true,
+                                                                        ShowCurrencyAfterSum = true,
+                                                                        ShowFractionalPart = false
+                                                                    };
+
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
         private static readonly Dictionary<string, string> currenciesToBonusCurrenciesMapping;
@@ -52,16 +74,25 @@ namespace Resto.Framework.Common.Currency
         static IikoNetCurrencyHelper()
         {
             // Валюты, поддерживаемые iiko.NET
-            availableCurrencies 
-                = new Dictionary<string, ICurrency> { { DefaultCurrency.IsoName, DefaultCurrency } };
+            availableCurrencies
+                = new Dictionary<string, ICurrency>
+                      {{DefaultCurrency.IsoName, DefaultCurrency}, {VietnameseDong.IsoName, VietnameseDong}};
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
-            availableBonusCurrencies 
-                = new Dictionary<string, ICurrency> { { DefaultBonusCurrency.IsoName, DefaultBonusCurrency } };
+            availableBonusCurrencies
+                = new Dictionary<string, ICurrency>
+                      {
+                          {DefaultBonusCurrency.IsoName, DefaultBonusCurrency},
+                          {VietnameseBonusDong.IsoName, VietnameseBonusDong}
+                      };
 
             // Маппинг Валюта - Бонусная валюта
-            currenciesToBonusCurrenciesMapping 
-                = new Dictionary<string, string> { { DefaultCurrency.IsoName, DefaultBonusCurrency.IsoName } };
+            currenciesToBonusCurrenciesMapping
+                = new Dictionary<string, string>
+                      {
+                          {DefaultCurrency.IsoName, DefaultBonusCurrency.IsoName},
+                          {VietnameseDong.IsoName, VietnameseBonusDong.IsoName}
+                      };
         }
 
         /// <summary>
