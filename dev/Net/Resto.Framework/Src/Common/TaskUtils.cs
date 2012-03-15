@@ -186,5 +186,20 @@ namespace Resto.Framework.Common
                 : aggregateException;
             UiDispatcher.Execute(() => { throw exception.PrepareForRethrow(); });
         }
+
+        /// <summary>
+        /// Обёртывает <paramref name="result"/> в <see cref="Task{TResult}"/>.
+        /// </summary>
+        /// <typeparam name="T">Тип результата</typeparam>
+        /// <param name="result">Результат возвращаемой задачи</param>
+        /// <returns>Завершённая задача c <see cref="Task{TResult}.Result"/> равным <paramref name="result"/>.</returns>
+        [NotNull]
+        [Pure]
+        public static Task<T> ToCompletedTask<T>(this T result)
+        {
+            var tcs = new TaskCompletionSource<T>();
+            tcs.SetResult(result);
+            return tcs.Task;
+        }
     }
 }

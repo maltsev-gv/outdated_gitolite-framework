@@ -986,13 +986,13 @@
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
+    <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs" />
     <Compile Include="Src\Common\XML\ByteConverter.cs" />
     <Compile Include="Src\Common\XML\EntitiesCacheExtensions.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\SubCardHandlerInfo.cs" />
-    <Compile Include="Src\Common\CallbackDispatcherFrameInjection.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceTree.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.InheritanceWrapper.cs" />
     <Compile Include="Src\Common\Helpers\CommandSourceExtensions.cs" />
