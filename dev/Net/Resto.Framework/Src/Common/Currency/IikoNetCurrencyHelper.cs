@@ -112,6 +112,16 @@ namespace Resto.Framework.Common.Currency
         }
 
         /// <summary>
+        /// Валюта по коду, если валюта не найдена, то валюта по умолчанию.
+        /// </summary>
+        /// <param name="isoName">Код валюты</param>
+        /// <returns>Валюта</returns>
+        public static ICurrency GetCurrencyByIsoNameOrDefault(string isoName)
+        {
+            return !string.IsNullOrEmpty(isoName) && availableCurrencies.ContainsKey(isoName) ? GetCurrencyByIsoName(isoName) : DefaultCurrency;
+        }
+
+        /// <summary>
         /// Бонусная "валюта" по коду соответствующей валюты
         /// </summary>
         public static ICurrency GetBonusCurrencyByCurrencyIsoName(string isoName)
