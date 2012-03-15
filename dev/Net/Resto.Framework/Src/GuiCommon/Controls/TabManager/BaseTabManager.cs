@@ -76,7 +76,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Список id всех табов
+        /// РЎРїРёСЃРѕРє id РІСЃРµС… С‚Р°Р±РѕРІ
         /// </summary>
         public List<string> AllTabIds
         {
@@ -103,10 +103,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Изменят id таба на новый.
+        /// РР·РјРµРЅСЏС‚ id С‚Р°Р±Р° РЅР° РЅРѕРІС‹Р№.
         /// </summary>
-        /// <param name="lastId">Id таба для у которого меняют</param>
-        /// <param name="newId">новый id</param>
+        /// <param name="lastId">Id С‚Р°Р±Р° РґР»СЏ Сѓ РєРѕС‚РѕСЂРѕРіРѕ РјРµРЅСЏСЋС‚</param>
+        /// <param name="newId">РЅРѕРІС‹Р№ id</param>
         public void ChangeId(string lastId, string newId)
         {
             if (tabMap.ContainsKey(lastId))
@@ -135,7 +135,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Определяет существует ли таб с таким id.
+        /// РћРїСЂРµРґРµР»СЏРµС‚ СЃСѓС‰РµСЃС‚РІСѓРµС‚ Р»Рё С‚Р°Р± СЃ С‚Р°РєРёРј id.
         /// </summary>
         public bool ContainsTab(string id)
         {
@@ -143,7 +143,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Переходит на таб с заданным id.
+        /// РџРµСЂРµС…РѕРґРёС‚ РЅР° С‚Р°Р± СЃ Р·Р°РґР°РЅРЅС‹Рј id.
         /// </summary>
         public bool SelectTabById(string id)
         {
@@ -156,7 +156,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает экземпляр таба по его идентификатору.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЌРєР·РµРјРїР»СЏСЂ С‚Р°Р±Р° РїРѕ РµРіРѕ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂСѓ.
         /// </summary>
         public RestoTabPage GetTabById(string id)
         {
@@ -168,7 +168,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает  контрол текущего таба.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚  РєРѕРЅС‚СЂРѕР» С‚РµРєСѓС‰РµРіРѕ С‚Р°Р±Р°.
         /// </summary>
         public UserControl GetCurrentControl()
         {
@@ -176,7 +176,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает идентификатор текущего таба.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ С‚РµРєСѓС‰РµРіРѕ С‚Р°Р±Р°.
         /// </summary>
         public string GetCurrentTabId()
         {
@@ -184,7 +184,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает контрол по id таба.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РєРѕРЅС‚СЂРѕР» РїРѕ id С‚Р°Р±Р°.
         /// </summary>
         public UserControl GetControlById(string id)
         {
@@ -196,7 +196,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Вызывает асинхронное обновление данных у контролов реализующих интерфейс ISupportAsyncUpdate.
+        /// Р’С‹Р·С‹РІР°РµС‚ Р°СЃРёРЅС…СЂРѕРЅРЅРѕРµ РѕР±РЅРѕРІР»РµРЅРёРµ РґР°РЅРЅС‹С… Сѓ РєРѕРЅС‚СЂРѕР»РѕРІ СЂРµР°Р»РёР·СѓСЋС‰РёС… РёРЅС‚РµСЂС„РµР№СЃ ISupportAsyncUpdate.
         /// </summary>
         public void AsyncUpdateTabPages()
         {
@@ -210,7 +210,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет текущий таб.
+        /// РЈРґР°Р»СЏРµС‚ С‚РµРєСѓС‰РёР№ С‚Р°Р±.
         /// </summary>
         public void DeleteCurrentTab()
         {
@@ -219,7 +219,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет текущий таб.
+        /// РЈРґР°Р»СЏРµС‚ С‚РµРєСѓС‰РёР№ С‚Р°Р±.
         /// </summary>
         public void DeleteCurrentTabWithNoCheck()
         {
@@ -247,7 +247,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет таб, если он открыт
+        /// РЈРґР°Р»СЏРµС‚ С‚Р°Р±, РµСЃР»Рё РѕРЅ РѕС‚РєСЂС‹С‚
         /// </summary>
         public bool DeleteTabIfExists([NotNull]string id)
         {
@@ -255,7 +255,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Удаляет таб по идентификатору.
+        /// РЈРґР°Р»СЏРµС‚ С‚Р°Р± РїРѕ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂСѓ.
         /// </summary>
         public bool DeleteTab(string id)
         {
@@ -294,7 +294,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает заголовок таба с данным id.
+        /// РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ Р·Р°РіРѕР»РѕРІРѕРє С‚Р°Р±Р° СЃ РґР°РЅРЅС‹Рј id.
         /// </summary>
         public void SetTabCaption(string id, string caption)
         {
@@ -305,7 +305,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает заголовок таба с данным id.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ Р·Р°РіРѕР»РѕРІРѕРє С‚Р°Р±Р° СЃ РґР°РЅРЅС‹Рј id.
         /// </summary>
         public string GetTabCaption(string id)
         {
@@ -313,7 +313,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Хэлп
+        /// РҐСЌР»Рї
         /// </summary>
         public int? GetTabHelpIndex(string id)
         {
@@ -321,7 +321,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает заголовок текущего таба.
+        /// РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ Р·Р°РіРѕР»РѕРІРѕРє С‚РµРєСѓС‰РµРіРѕ С‚Р°Р±Р°.
         /// </summary>
         public void SetCurrentTabCaption(string caption)
         {
@@ -358,7 +358,7 @@ namespace Resto.Framework.UI.Common
                 return;
 
             string name = page.GetTabPageName();
-            id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
+            id = page.GetTabPageId(); //РґР»СЏ РїРѕРґРґРµСЂР¶РєРё С‚РѕРіРѕ РµСЃР»Рё id РёР·РІРµСЃС‚РµРЅ С‚РѕР»СЊРєРѕ РїРѕСЃР»Рµ СЃРѕР·РґР°РЅРёСЏ РєРѕРЅС‚СЂРѕР»Р°
 
             if (CheckPermissionForPage(id))
             {
@@ -386,7 +386,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// Р”РѕР±Р°РІР»СЏРµС‚ С‚Р°Р±, РёР»Рё РµСЃР»Рё СѓР¶Рµ РµСЃС‚СЊ С‚Р°Р± СЃ С‚Р°РєРёРј  Id С‚Рѕ РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ.
         /// </summary>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler)
         {
@@ -394,7 +394,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// Р”РѕР±Р°РІР»СЏРµС‚ С‚Р°Р±, РёР»Рё РµСЃР»Рё СѓР¶Рµ РµСЃС‚СЊ С‚Р°Р± СЃ С‚Р°РєРёРј  Id С‚Рѕ РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ.
         /// </summary>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
                                     FocusTabHandler focusTabHandler)
@@ -403,7 +403,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// Р”РѕР±Р°РІР»СЏРµС‚ С‚Р°Р±, РёР»Рё РµСЃР»Рё СѓР¶Рµ РµСЃС‚СЊ С‚Р°Р± СЃ С‚Р°РєРёРј  Id С‚Рѕ РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ.
         /// </summary>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
                                     FocusTabHandler focusTabHandler, Action<UserControl> lostFocusHandler, int? helpIndex)
@@ -413,7 +413,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Добавляет таб, или если уже есть таб с таким  Id то показывает его.
+        /// Р”РѕР±Р°РІР»СЏРµС‚ С‚Р°Р±, РёР»Рё РµСЃР»Рё СѓР¶Рµ РµСЃС‚СЊ С‚Р°Р± СЃ С‚Р°РєРёРј  Id С‚Рѕ РїРѕРєР°Р·С‹РІР°РµС‚ РµРіРѕ.
         /// </summary>
         public void AddOrSelectPage(UserControl userControl, string name, string id, CloseTabHandler closeTabHandler,
                                     FocusTabHandler focusTabHandler, int? helpIndex)
@@ -454,7 +454,7 @@ namespace Resto.Framework.UI.Common
 
             AfterTabLoadDate(userControl);
 
-            //TODO : изучить некорректный переход по TAB в CashBook
+            //TODO : РёР·СѓС‡РёС‚СЊ РЅРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РїРµСЂРµС…РѕРґ РїРѕ TAB РІ CashBook
             //AddPanelToControl(userControl);
         }
 
@@ -464,7 +464,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Переходит на таб с указанным Id.
+        /// РџРµСЂРµС…РѕРґРёС‚ РЅР° С‚Р°Р± СЃ СѓРєР°Р·Р°РЅРЅС‹Рј Id.
         /// </summary>
         /// <param name="id"></param>
         public void SelectPageById(String id)
@@ -533,7 +533,7 @@ namespace Resto.Framework.UI.Common
             helpMap.Remove(id);
             focusHandlersMap.Remove(id);
             tabPage.Dispose();
-            //а соберем-ка мы мусор
+            //Р° СЃРѕР±РµСЂРµРј-РєР° РјС‹ РјСѓСЃРѕСЂ
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
@@ -634,7 +634,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Используется для закрытия таба по нажатию средней клавиши мыши в заголовке
+        /// РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ Р·Р°РєСЂС‹С‚РёСЏ С‚Р°Р±Р° РїРѕ РЅР°Р¶Р°С‚РёСЋ СЃСЂРµРґРЅРµР№ РєР»Р°РІРёС€Рё РјС‹С€Рё РІ Р·Р°РіРѕР»РѕРІРєРµ
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
