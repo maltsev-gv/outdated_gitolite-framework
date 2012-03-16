@@ -137,18 +137,18 @@ namespace Resto.Framework.Testing
 
         public static string GetRandomStringLatin1(int length)
         {
-            const int MIN_VALUE_UPPER = (int)'A';
-            const int MAX_VALUE_UPPER = (int)'Z';
-            const int MIN_VALUE_LOWER = (int)'a';
-            const int MAX_VALUE_LOWER = (int)'z';
+            const int minValueUpper = (int)'A';
+            const int maxValueUpper = (int)'Z';
+            const int minValueLower = (int)'a';
+            const int maxValueLower = (int)'z';
 
             RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
 
             for (var i = 0; i < length; i++)
             {
                 RandomStringBuilder.Append(GetRandomBoolInternal()
-                    ? GetRandomCharInternal(MIN_VALUE_UPPER, MAX_VALUE_UPPER)
-                    : GetRandomCharInternal(MIN_VALUE_LOWER, MAX_VALUE_LOWER));
+                    ? GetRandomCharInternal(minValueUpper, maxValueUpper)
+                    : GetRandomCharInternal(minValueLower, maxValueLower));
             }
             return WriteLog("Random Latin1 string: ", RandomStringBuilder.ToString());
         }
@@ -224,21 +224,7 @@ namespace Resto.Framework.Testing
             if (objects == null)
                 throw new ArgumentNullException("objects");
 
-            var objectsCount = objects.Count;
-            var randomCount = GetRandomInt32(0, objectsCount + 1);
-            if (randomCount == objects.Count)
-                return Shuffle(objects);
-
-            var indexes = new HashSet<int>();
-            var resultObjects = new List<T>();
-            while (randomCount-- > 0)
-            {
-                var randomIndex = GetRandomInt32(0, objectsCount);
-                if (indexes.Add(randomIndex))
-                    resultObjects.Add(objects.ElementAt(randomCount));
-            }
-
-            return resultObjects;
+            return Shuffle(objects.Where(_ => GetRandomBool()));
         }
 
         /// <summary>
