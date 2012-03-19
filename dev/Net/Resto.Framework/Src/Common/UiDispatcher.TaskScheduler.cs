@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -17,18 +16,9 @@ namespace Resto.Framework.Common
 
         private sealed class UiDispatcherTaskScheduler : TaskScheduler
         {
-            private readonly ConcurrentQueue<Task> tasks = new ConcurrentQueue<Task>(); 
-
             protected override void QueueTask(Task task)
             {
-                tasks.Enqueue(task);
-
-                ExecuteAsync(() =>
-                {
-                    Task nextTask;
-                    if (tasks.TryDequeue(out nextTask))
-                        TryExecuteTask(nextTask);
-                });
+                ExecuteAsync(() => TryExecuteTask(task));
             }
 
             protected override bool TryExecuteTaskInline(Task task, bool taskWasPreviouslyQueued)
@@ -38,7 +28,7 @@ namespace Resto.Framework.Common
 
             protected override IEnumerable<Task> GetScheduledTasks()
             {
-                return tasks.ToArray();
+                throw new NotSupportedException();
             }
 
             public override int MaximumConcurrencyLevel
