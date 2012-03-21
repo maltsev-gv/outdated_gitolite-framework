@@ -941,6 +941,7 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Src\Common\Currency\CurrencyHelper.Cases.cs" />
     <Compile Include="Src\Common\Currency\CurrencyHelper.cs" />
     <Compile Include="Src\Common\Currency\CurrencySettings.cs" />
     <Compile Include="Src\Common\Currency\ICurrency.cs" />

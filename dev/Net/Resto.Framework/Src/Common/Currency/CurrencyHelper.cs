@@ -172,7 +172,7 @@ namespace Resto.Framework.Common.Currency
         /// Возвращает наименование основной ед. изм. валюты с учётом запрашиваемого типа, если тип не указан
         /// возвращает полное наименование валюты.
         /// </summary>
-        private static string GetCurrencyNameType(CurrencyNameType? type)
+        public static string GetCurrencyNameType(CurrencyNameType? type)
         {
             return GetCurrencyNameType(CurrencyProvider.Currency, type);
         }
@@ -196,105 +196,6 @@ namespace Resto.Framework.Common.Currency
             return currencies.Contains(isoName) ? ((CurrencyCasesInfo)currencies[isoName]).Description : string.Empty;            
         }
 
-        #region Падежи
-
-        /// <summary>
-        /// Именительный падеж единственное число (Кто? Что?) [рубль]
-        /// </summary>
-        public static string GetNominativeOne(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.NominativeOne);
-        }
-
-        /// <summary>
-        /// Именительный падеж, множественное число (Кто? Что?) [рубли]
-        /// </summary>
-        public static string GetNominativeMany(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.NominativeMany);
-        }
-
-        /// <summary>
-        /// Родительный падеж, единственное число (Кого? Чего?) [рубля]
-        /// </summary>
-        public static string GetGenetiveOne(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.GenetiveOne);
-        }
-
-        /// <summary>
-        /// Родительный падеж, множественное число (Кого? Чего?) [рублей]
-        /// </summary>
-        public static string GetGenetiveMany(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.GenetiveMany);
-        }
-
-        /// <summary>
-        /// Дательный падеж, единственное число (Кому? Чему?) [рублю]
-        /// </summary>
-        public static string GetDativeOne(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.DativeOne);
-        }
-
-        /// <summary>
-        /// Дательный падеж, множественное число (Кому? Чему?) [рублям]
-        /// </summary>
-        public static string GetDativeMany(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.DativeMany);
-        }
-
-        /// <summary>
-        /// Винительный падеж, единственное число (Кого? Что?) [рубль]
-        /// </summary>
-        public static string GetAccusativeOne(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.AccusativeOne);
-        }
-
-        /// <summary>
-        /// Винительный падеж, множественное число (Кого? Что?) [рубли]
-        /// </summary>
-        public static string GetAccusativeMany(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.AccusativeMany);
-        }
-
-        /// <summary>
-        /// Творительный падеж, единственное число (Кем? Чем?) [рублем]
-        /// </summary>
-        public static string GetInstrumentalOne(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.InstrumentalOne);
-        }
-
-        /// <summary>
-        /// Творительный падеж, множественное число (Кем? Чем?) [рублями]
-        /// </summary>
-        public static string GetInstrumentalMany(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.InstrumentalMany);
-        }
-
-        /// <summary>
-        /// Предложный падеж, единственное число (О ком? О чем?) [рубле]
-        /// </summary>
-        public static string GetPrepositionalOne(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.PrepositionalOne);
-        }
-
-        /// <summary>
-        /// Предложный падеж, множественное число (О ком? О чем?) [рублях]
-        /// </summary>
-        public static string GetPrepositionalMany(this ICurrency currency)
-        {
-            return GetCurrencyNameType(currency, CurrencyNameType.PrepositionalMany);
-        }
-
-        #endregion
 
         /// <summary>
         /// Преобразует число и возвращает его в строковой(печатной) форме.
