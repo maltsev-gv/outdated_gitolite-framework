@@ -2,14 +2,14 @@
 
 namespace Resto.Framework.Xml
 {
-    public class RMSColorConverter : AtomConverter
+    public sealed class RMSColorConverter : AtomConverter
     {
-        public override string Format(object value)
+        protected override string Format(object value)
         {
-            return ((Color) value).ToArgb().ToString();
+            return ((Color)value).ToArgb().ToString();
         }
 
-        public override object Parse(string text)
+        protected override object Parse(string text)
         {
             return Color.FromArgb(int.Parse(text));
         }

@@ -6,7 +6,7 @@ using log4net.Core;
 
 namespace Resto.Framework.Xml
 {
-    public class XmlCompoundHelper
+    public sealed class XmlCompoundHelper
     {
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(XmlCompoundHelper));
 
@@ -48,30 +48,23 @@ namespace Resto.Framework.Xml
         public void Write(XmlWriter writer, object[] values, bool byValue, WriteContext context)
         {
             if (Count != values.Length)
-            {
                 throw new ConverterException("Illegal count of values: " + Count + " != " + values.Length + ". " + description);
-            }
 
-            for (int i = 0; i < Count; i++)
+            for (var i = 0; i < Count; i++)
             {
-                object value = values[i];
-                Type type = types[i];
-                string name = names[i];
+                var value = values[i];
+                var type = types[i];
+                var name = names[i];
+                
                 if (value != null)
-                {
                     XMLConverter.WriteObjectElement(name, type, value, writer, false, context);
-                }
             }
         }
 
         public void Read(XmlReader reader, EntitiesCache context, object[] values)
         {
-            //bool[] valuesRead = new bool[Count];
-
             if (reader.IsEmptyElement)
-            {
                 return;
-            }
 
             reader.Read();
             while (reader.NodeType != XmlNodeType.None)
@@ -80,21 +73,20 @@ namespace Resto.Framework.Xml
                 {
                     case XmlNodeType.Element:
                         //parsing field value
-                        string elementName = reader.Name;
+                        var elementName = reader.Name;
                         if (!nameToIndex.ContainsKey(elementName))
                         {
                             //Для обратной совместимости игнорируем незнакомые поля
                             if (logWrapper.Log.Logger.IsEnabledFor(Level.Trace))
-                            {
                                 logWrapper.Log.Logger.Log(typeof(XmlCompoundHelper), Level.Trace, "Unknown field " + elementName + ". " + description, null);
-                            }
+
                             reader.Skip();
                             continue;
                         }
-                        int index = nameToIndex[elementName];
-                        Type type = types[index];
+                        var index = nameToIndex[elementName];
+                        var type = types[index];
 
-                        object value = XMLConverter.ParseElement(type, reader, context, false);
+                        var value = XMLConverter.ParseElement(type, reader, context, false);
                         if (value != null || !notNullElements.Contains(elementName))
                         {
                             values[index] = value;
@@ -104,7 +96,6 @@ namespace Resto.Framework.Xml
                             //Should be exception here, but current DB has some incorrect data
                             logWrapper.Log.Warn("Null value in not-null field: " + reader.Name + ". " + description);
                         }
-                        //valuesRead[index] = true;
                         reader.Read();
                         break;
 
@@ -119,5 +110,4 @@ namespace Resto.Framework.Xml
             throw new ConverterException("Unexpected end of data. " + description);
         }
     }
-
 }

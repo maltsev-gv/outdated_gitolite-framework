@@ -2,28 +2,16 @@ using System;
 
 namespace Resto.Framework.Xml
 {
-    public class DoubleConverter : AtomConverter
+    public sealed class DoubleConverter : AtomConverter
     {
-        public static readonly System.Globalization.NumberFormatInfo NUMBER_INFO;
-
-        static DoubleConverter()
+        protected override string Format(object value)
         {
-            System.Globalization.CultureInfo ci =
-               System.Globalization.CultureInfo.InstalledUICulture;
-            NUMBER_INFO = (System.Globalization.NumberFormatInfo)
-               ci.NumberFormat.Clone();
-            NUMBER_INFO.NumberDecimalSeparator = ".";
+            return Convert.ToString((double)value, NumberFormatInfo);
         }
 
-        public override string Format(object value)
+        protected override object Parse(string text)
         {
-            return Convert.ToString((double)value, NUMBER_INFO);
-        }
-
-        public override object Parse(string text)
-        {
-            return Double.Parse(text, NUMBER_INFO);
+            return double.Parse(text, NumberFormatInfo);
         }
     }
-
 }

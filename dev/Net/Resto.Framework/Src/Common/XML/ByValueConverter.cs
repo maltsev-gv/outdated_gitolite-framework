@@ -5,7 +5,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
-    public class ByValueConverter : ITypeConverter
+    public sealed class ByValueConverter : ITypeConverter
     {
         public static bool IsEntityContainer(Type type)
         {
@@ -19,9 +19,7 @@ namespace Resto.Framework.Xml
         public ByValueConverter(Type entityContainerType)
         {
             if (!IsEntityContainer(entityContainerType))
-            {
                 throw new ConverterException("Type is not EntityContainer: " + entityContainerType);
-            }
 
             entityType = entityContainerType.GetGenericArguments()[0];
             cons = entityContainerType.GetConstructor(new [] { entityType });
@@ -30,21 +28,20 @@ namespace Resto.Framework.Xml
 
         public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
         {
-            object entity = valueGetter.Invoke(value, new object[0]);
+            var entity = valueGetter.Invoke(value, new object[0]);
             XMLConverter.WriteObjectElementContent(entityType, entity, writer, true, context);
         }
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            object entity = XMLConverter.ParseElement(entityType, reader, context, true);
+            var entity = XMLConverter.ParseElement(entityType, reader, context, true);
             return cons.Invoke(new [] { entity });
         }
 
         public string ObjectToString(object value, int depth)
         {
-            object entity = valueGetter.Invoke(value, new object[0]);
+            var entity = valueGetter.Invoke(value, new object[0]);
             return XMLConverter.ObjectToString(entity, depth);
         }
     }
-
 }

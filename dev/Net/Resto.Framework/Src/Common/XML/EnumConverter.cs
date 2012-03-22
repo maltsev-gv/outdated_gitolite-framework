@@ -3,11 +3,11 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Xml
 {
-    public class EnumConverter : AtomConverter
+    public sealed class EnumConverter : AtomConverter
     {
-        private const string oldSeparator = "|";
-        
-        protected readonly Type enumType;
+        private const string OldSeparator = "|";
+
+        private readonly Type enumType;
 
         public EnumConverter([NotNull] Type enumType)
         {
@@ -15,32 +15,31 @@ namespace Resto.Framework.Xml
                 throw new ArgumentNullException("enumType");
 
             if (!enumType.IsEnum)
-                throw new ArgumentNullException("parameter enumType is not Enum Type");
+                throw new ArgumentException("parameter enumType is not Enum Type", "enumType");
 
             this.enumType = enumType;
         }
 
-        public override string Format([NotNull] object value)
+        protected override string Format([NotNull] object value)
         {
             if (value == null)
                 throw new ArgumentNullException("value");
 
-            if (!value.GetType().Equals(enumType))
+            if (value.GetType() != enumType)
                 throw new ArgumentException("value is not enum", "value");
 
             return Enum.Format(enumType, value, "f");
         }
 
-        public override object Parse([NotNull] string text)
+        protected override object Parse([NotNull] string text)
         {
             if (text == null)
                 throw new ArgumentNullException("text");
 
             //ƒл€ совместимости со старыми данными кеш-сервера, которые использовали | в качестве разделител€
-            text = text.Replace(oldSeparator, ",");
+            text = text.Replace(OldSeparator, ",");
 
             return Enum.Parse(enumType, text);
         }
     }
-
 }

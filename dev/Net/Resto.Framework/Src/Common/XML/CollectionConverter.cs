@@ -9,14 +9,14 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
-    public class CollectionConverter : ITypeConverter
+    public sealed class CollectionConverter : ITypeConverter
     {
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(CollectionConverter));
 
-        private const string itemTag = "i";
+        private const string ItemTag = "i";
 
         private readonly Type collectionType;
-        protected readonly Type elementType;
+        private readonly Type elementType;
         private readonly MethodInfo methodAdd;
         private readonly bool isByValueList;
         private readonly bool allowNulls;
@@ -24,9 +24,7 @@ namespace Resto.Framework.Xml
         public CollectionConverter(Type colType, bool isByValueList, bool allowNulls)
         {
             if (!IsCollection(colType))
-            {
                 throw new ArgumentException("Type is not collection: " + colType);
-            }
 
             collectionType = Normalize(colType);
 
@@ -34,7 +32,7 @@ namespace Resto.Framework.Xml
             this.isByValueList = isByValueList;
             this.allowNulls = allowNulls;
 
-            ConstructorInfo cons = collectionType.GetConstructor(Type.EmptyTypes);
+            var cons = collectionType.GetConstructor(Type.EmptyTypes);
             if (cons == null)
                 throw new ArgumentException(string.Format("Collection {0} with elements of type {1} has no default public constructor.",
                     collectionType, elementType), "colType");
@@ -47,13 +45,16 @@ namespace Resto.Framework.Xml
 
         private static Type GetElementType(Type collectionType)
         {
-            Type genericType = collectionType;
+            var genericType = collectionType;
             while (!genericType.IsGenericType && genericType.BaseType != null)
             {
                 genericType = genericType.BaseType;
             }
-            Type[] args = genericType.GetGenericArguments();
-            if (args.Length == 0) throw new ArgumentException("Collection type is not generic");
+
+            var args = genericType.GetGenericArguments();
+            if (args.Length == 0)
+                throw new ArgumentException("Collection type is not generic");
+
             return args[0];
         }
 
@@ -61,6 +62,7 @@ namespace Resto.Framework.Xml
         {
             if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>))
                 return typeof(List<>).MakeGenericType(type.GetGenericArguments());
+
             return type;
         }
 
@@ -84,29 +86,29 @@ namespace Resto.Framework.Xml
         {
             foreach (var item in (ICollection)value)
             {
-                XMLConverter.WriteObjectElement(itemTag, elementType, item, writer, isByValueList, context);
+                XMLConverter.WriteObjectElement(ItemTag, elementType, item, writer, isByValueList, context);
             }
         }
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            object value = Activator.CreateInstance(collectionType, true);
+            var value = Activator.CreateInstance(collectionType, true);
 
-            IList list = value as IList;
-            ICollection coll = list == null ? (ICollection)value : null;
+            var list = value as IList;
+            var coll = list == null ? (ICollection)value : null;
 
-            if (reader.IsEmptyElement) return list ?? coll;
+            if (reader.IsEmptyElement)
+                return list ?? coll;
 
             while (reader.Read())
             {
                 switch (reader.NodeType)
                 {
                     case XmlNodeType.Element:
-                        if (!itemTag.Equals(reader.Name))
-                        {
-                            throw new ConverterException("Collection item element must be named <" + itemTag + ">, not " + reader.Name);
-                        }
-                        object item = XMLConverter.ParseElement(elementType, reader, context, isByValueList);
+                        if (!ItemTag.Equals(reader.Name))
+                            throw new ConverterException("Collection item element must be named <" + ItemTag + ">, not " + reader.Name);
+
+                        var item = XMLConverter.ParseElement(elementType, reader, context, isByValueList);
                         if (!allowNulls && item == null)
                         {
                             logWrapper.Log.Warn("Null element in collection which does not supports nulls: " + elementType);
@@ -115,13 +117,9 @@ namespace Resto.Framework.Xml
                         {
                             // если есть возможность - используем для добавления метод IList.Add, он быстрее, чем вызов через Reflection
                             if (list != null)
-                            {
                                 list.Add(item);
-                            }
                             else
-                            {
                                 methodAdd.Invoke(coll, new[] { item });
-                            }
                         }
                         break;
 
@@ -135,22 +133,21 @@ namespace Resto.Framework.Xml
 
         public string ObjectToString(object value, int depth)
         {
-            ICollection coll = (ICollection)value;
+            var coll = (ICollection)value;
 
             if (depth == 0)
-            {
                 return "[..." + coll.Count + "]";
-            }
-            StringBuilder builder = new StringBuilder();
+
+            var builder = new StringBuilder();
 
             foreach (var item in coll)
             {
-                if (builder.Length > 0) builder.Append(", ");
+                if (builder.Length > 0)
+                    builder.Append(", ");
                 builder.Append(XMLConverter.ObjectToString(item, depth - 1));
             }
 
             return "[" + builder + "]";
         }
     }
-
 }

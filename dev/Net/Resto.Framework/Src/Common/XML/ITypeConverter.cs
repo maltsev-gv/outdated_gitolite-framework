@@ -10,5 +10,4 @@ namespace Resto.Framework.Xml
 
         string ObjectToString(object value, int depth);
     }
-
 }

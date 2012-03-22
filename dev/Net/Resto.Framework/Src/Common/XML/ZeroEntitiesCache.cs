@@ -2,12 +2,11 @@
 
 namespace Resto.Framework.Xml
 {
-    class ZeroEntitiesCache : SimpleEntitiesCache
+    internal sealed class ZeroEntitiesCache : SimpleEntitiesCache
     {
         public ZeroEntitiesCache(IBaseEntityManager em)
             : base(em)
-        {
-        }
+        {}
 
         public override bool SaveZeroChildEntities
         {

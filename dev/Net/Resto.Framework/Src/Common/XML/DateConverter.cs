@@ -3,29 +3,21 @@ using System.Globalization;
 
 namespace Resto.Framework.Xml
 {
-    public class DateConverter : AtomConverter
+    public sealed class DateConverter : AtomConverter
     {
-        private readonly DateTimeFormatInfo writeFormatInfo;
-        private readonly DateTimeFormatInfo readFormatInfo;
+        private static readonly DateTimeFormatInfo writeFormatInfo = new DateTimeFormatInfo { FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fffzzz" };
+        private static readonly DateTimeFormatInfo readFormatInfo = new DateTimeFormatInfo { FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fff" };
 
-        public DateConverter()
-        {
-            writeFormatInfo = new DateTimeFormatInfo();
-            writeFormatInfo.FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fffzzz";
-            readFormatInfo = new DateTimeFormatInfo();
-            readFormatInfo.FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fff";
-        }
-
-        public override object Parse(string text)
+        protected override object Parse(string text)
         {
             //отрезаем временную зону
             text = text.Substring(0, text.Length - 6);
             return DateTime.Parse(text, readFormatInfo, DateTimeStyles.AssumeLocal);
         }
 
-        public override string Format(object value)
+        protected override string Format(object value)
         {
-            DateTime dateTime = (DateTime)value;
+            var dateTime = (DateTime)value;
             return dateTime.ToString("F", writeFormatInfo);
         }
 

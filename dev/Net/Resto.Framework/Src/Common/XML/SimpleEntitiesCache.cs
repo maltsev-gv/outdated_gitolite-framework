@@ -14,7 +14,7 @@ namespace Resto.Framework.Xml
 
         public override PersistedEntity CreatePersistedEntity(Guid id, Type type)
         {
-            throw new NotImplementedException();
+            throw new NotSupportedException();
         }
 
         public override PersistedEntity GetPersistedEntity(Guid id, Type type)
@@ -24,8 +24,7 @@ namespace Resto.Framework.Xml
 
         public override void OnDeserialized(PersistedEntity entity)
         {
-            throw new NotImplementedException();
+            throw new NotSupportedException();
         }
     }
-
 }

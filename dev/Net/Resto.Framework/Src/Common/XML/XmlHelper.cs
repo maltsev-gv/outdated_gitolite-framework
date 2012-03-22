@@ -24,7 +24,7 @@ namespace Resto.Framework.Xml
         /// </param>
         public static XmlNode AddChildNode(XmlNode xmlRootNode, string tagName, string value, params string[][] attributes)
         {
-            XmlNode xmlNode = AddChildNode(xmlRootNode, tagName, attributes);
+            var xmlNode = AddChildNode(xmlRootNode, tagName, attributes);
             xmlNode.InnerText = value;
             return xmlNode;
         }
@@ -44,9 +44,9 @@ namespace Resto.Framework.Xml
             XmlNode xmlNode = xmlRootNode.OwnerDocument.CreateElement(tagName);
             if (attributes != null)
             {
-                foreach (string[] attribute in attributes)
+                foreach (var attribute in attributes)
                 {
-                    XmlAttribute xmlAttribute = xmlRootNode.OwnerDocument.CreateAttribute(attribute[0]);
+                    var xmlAttribute = xmlRootNode.OwnerDocument.CreateAttribute(attribute[0]);
                     xmlAttribute.Value = attribute[1];
                     xmlNode.Attributes.Append(xmlAttribute);
                 }
@@ -63,7 +63,7 @@ namespace Resto.Framework.Xml
         /// <param name="value">Значение CDATA</param>
         public static void AppendCDataSection(XmlNode xmlParentNode, string value)
         {
-            XmlCDataSection cdata = xmlParentNode.OwnerDocument.CreateCDataSection(value);
+            var cdata = xmlParentNode.OwnerDocument.CreateCDataSection(value);
             xmlParentNode.AppendChild(cdata);
         }
 
@@ -77,15 +77,12 @@ namespace Resto.Framework.Xml
             try
             {
                 if (doc.DocumentElement == null)
-                {
                     throw new RestoException("Invalid XmlDocument: DocumentElement is null");
-                }
 
                 if (doc.DocumentElement.HasAttribute("xmlns"))
-                {
                     doc.DocumentElement.RemoveAttribute("xmlns");
-                }
-                using (XmlTextWriter writer = new XmlTextWriter(fileName, Encoding.UTF8))
+
+                using (var writer = new XmlTextWriter(fileName, Encoding.UTF8))
                 {
                     writer.IndentChar = '\t';
                     writer.Indentation = 1;
@@ -107,6 +104,7 @@ namespace Resto.Framework.Xml
         {
             if (doc == null)
                 return;
+
             doc.LoadXml("<xml></xml>");
             doc = null;
         }
@@ -120,14 +118,9 @@ namespace Resto.Framework.Xml
         public static bool CheckAttr(XmlNode xn, string attrName)
         {
             if (xn == null)
-            {
                 return false;
-            }
-            if (xn.Attributes.GetNamedItem(attrName) == null)
-            {
-                return false;
-            }
-            return true;
+
+            return xn.Attributes.GetNamedItem(attrName) != null;
         }
 
         /// <summary>
@@ -142,31 +135,25 @@ namespace Resto.Framework.Xml
             try
             {
                 if (!CheckAttr(xn, attrName))
-                {
                     return defaultValue;
-                }
-                
-                string value = xn.Attributes[attrName].Value;
-                if (String.IsNullOrEmpty(value))
-                {
+
+                var value = xn.Attributes[attrName].Value;
+                if (string.IsNullOrEmpty(value))
                     return defaultValue;
-                }
 
                 if (typeof(T).IsEnum)
-                {
                     return (T)Enum.Parse(typeof(T), value);
-                }
 
                 switch (defaultValue.GetTypeCode())
                 {
                     case TypeCode.Boolean:
                         bool resBool;
-                        if (Boolean.TryParse(value, out resBool))
+                        if (bool.TryParse(value, out resBool))
                             return (T)(object)resBool;
                         break;
                     case TypeCode.Int32:
                         int resInt;
-                        if (Int32.TryParse(value, out resInt))
+                        if (int.TryParse(value, out resInt))
                             return (T)(object)resInt;
                         break;
                     case TypeCode.String:
@@ -188,7 +175,7 @@ namespace Resto.Framework.Xml
         /// <param name="value">Значение</param>
         public static XmlAttribute SetAttribute(XmlNode node, string attributeName, string value)
         {
-            XmlAttribute attribute = node.Attributes[attributeName];
+            var attribute = node.Attributes[attributeName];
 
             if (attribute == null)
             {
@@ -208,9 +195,7 @@ namespace Resto.Framework.Xml
         public static void RemoveAttribute(XmlNode xn, string attrName)
         {
             if (xn.Attributes[attrName] != null)
-            {
                 xn.Attributes.Remove(xn.Attributes[attrName]);
-            }
         }
 
         /// <summary>
@@ -222,16 +207,17 @@ namespace Resto.Framework.Xml
         /// <returns>Найденный/добавленный узел</returns>
         public static XmlNode SetNode(XmlNode parentNode, string nodeName, string nodeValue)
         {
-            XmlNode result = parentNode.SelectSingleNode(nodeName);
+            var result = parentNode.SelectSingleNode(nodeName);
             if (result == null)
             {
                 result = parentNode.OwnerDocument.CreateNode(XmlNodeType.Element, nodeName, String.Empty);
                 parentNode.AppendChild(result);
             }
-            if (!String.IsNullOrEmpty(nodeValue))
+
+            if (!string.IsNullOrEmpty(nodeValue))
                 result.Value = nodeValue;
+
             return result;
         }
     }
- 
 }

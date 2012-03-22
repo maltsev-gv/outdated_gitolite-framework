@@ -61,7 +61,6 @@ namespace Resto.Framework.Xml
         }
 
         #region Сохранение
-        
         /// <summary>
         /// Сохранить состояние объекта в файл
         /// </summary>
@@ -98,7 +97,7 @@ namespace Resto.Framework.Xml
         {
             try
             {
-                XmlSerializer serializer = CheckType(savedObject.GetType());
+                var serializer = CheckType(savedObject.GetType());
                 serializer.Serialize(writer, savedObject);
                 return true;
             }
@@ -120,7 +119,7 @@ namespace Resto.Framework.Xml
         {
             try
             {
-                XmlSerializer serializer = CheckType(savedObject.GetType());
+                var serializer = CheckType(savedObject.GetType());
                 serializer.Serialize(writer, savedObject);
                 return true;
             }
@@ -131,8 +130,6 @@ namespace Resto.Framework.Xml
             }
         }
 
-
-
         /// <summary>
         /// Сохранить состояние объекта в StringBuilder (для отладки)
         /// </summary>
@@ -140,23 +137,19 @@ namespace Resto.Framework.Xml
         /// <param name="savedObject">Объект для сохранения</param>
         public static void SaveObjectState(StringBuilder sb, object savedObject)
         {
-            Type type = savedObject.GetType();
-            PropertyInfo[] propInfos = type.GetProperties(
+            var type = savedObject.GetType();
+            var propInfos = type.GetProperties(
                 BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
-            foreach (PropertyInfo pi in propInfos)
+            foreach (var pi in propInfos)
             {
-                sb.AppendFormat(
-                    "{0,-30}: {1,-30}{2}", 
-                    pi.Name, pi.GetValue(savedObject, null), Environment.NewLine);
+                sb.AppendFormat("{0,-30}: {1,-30}{2}", pi.Name, pi.GetValue(savedObject, null), Environment.NewLine);
             }
         }
-
         #endregion
 
         #region Загрузка
 
         #region Obsolete
-
         public static bool LoadObjectState<T>(string fileName, out T restoredObject)
         {
             return LoadObject(fileName, typeof(T), out restoredObject) == LoadState.Normal;
@@ -173,9 +166,7 @@ namespace Resto.Framework.Xml
         {
             return LoadObject(reader, restoredObjectType, out restoredObject) == LoadState.Normal;
         }
-
         #endregion
-
 
         /// <summary>
         /// Загрузить объект из файла
@@ -207,7 +198,7 @@ namespace Resto.Framework.Xml
             FileStream fs = null;
             try
             {
-                XmlSerializer serializer = CheckType(restoredObjectType);
+                var serializer = CheckType(restoredObjectType);
                 fs = new FileStream(fileName, FileMode.Open, FileAccess.Read);
                 restoredObject = (T)serializer.Deserialize(fs);
                 return LoadState.Normal;
@@ -238,7 +229,7 @@ namespace Resto.Framework.Xml
             restoredObject = default(T);
             try
             {
-                XmlSerializer serializer = CheckType(restoredObjectType);
+                var serializer = CheckType(restoredObjectType);
                 restoredObject = (T)serializer.Deserialize(reader);
                 return LoadState.Normal;
             }
@@ -263,7 +254,7 @@ namespace Resto.Framework.Xml
             restoredObject = default(T);
             try
             {
-                XmlSerializer serializer = CheckType(restoredObjectType);
+                var serializer = CheckType(restoredObjectType);
                 restoredObject = (T)serializer.Deserialize(reader);
             }
             catch (InvalidOperationException e)
@@ -272,9 +263,6 @@ namespace Resto.Framework.Xml
             }
             return restoredObject == null ? LoadState.Corrupt : LoadState.Normal;
         }
-
-
         #endregion
-
     }
 }

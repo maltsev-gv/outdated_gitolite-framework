@@ -2,17 +2,16 @@
 
 namespace Resto.Framework.Xml
 {
-    public class FloatConverter : AtomConverter
+    public sealed class FloatConverter : AtomConverter
     {
-        public override string Format(object value)
+        protected override string Format(object value)
         {
-            return Convert.ToString((float)value, DoubleConverter.NUMBER_INFO);
+            return Convert.ToString((float)value, NumberFormatInfo);
         }
 
-        public override object Parse(string text)
+        protected override object Parse(string text)
         {
-            return float.Parse(text, DoubleConverter.NUMBER_INFO);
+            return float.Parse(text, NumberFormatInfo);
         }
     }
-
 }

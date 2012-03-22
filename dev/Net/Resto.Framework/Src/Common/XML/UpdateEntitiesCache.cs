@@ -4,7 +4,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
-    public class UpdateEntitiesCache : EntitiesCache
+    public sealed class UpdateEntitiesCache : EntitiesCache
     {
         /** Entities which were created during deserialization. */
         private readonly IBaseEntityManager em;
@@ -33,12 +33,10 @@ namespace Resto.Framework.Xml
         {
             PersistedEntity result;
             if (persistedEntities.TryGetValue(id, out result))
-            {
                 return result;
-            }
 
-            var converter = (CompoundConverter) XMLConverter.GetConverter(type);
-            result = (PersistedEntity) converter.ConstructObject();
+            var converter = (CompoundConverter)XMLConverter.GetConverter(type);
+            result = (PersistedEntity)converter.ConstructObject();
             CompoundConverter.idField.SetValue(result, id);
             persistedEntities[id] = result;
             uninitializedEntities[id] = result;
@@ -49,10 +47,10 @@ namespace Resto.Framework.Xml
         {
             if (type.IsInterface)
                 throw new ArgumentException("Interfaces are not supported, use class type.");
-            if ((em != null) && (em.Contains(id)))
-            {
+
+            if (em != null && em.Contains(id))
                 return em.Get(id);
-            }
+
             return CreatePersistedEntity(id, type);
         }
 

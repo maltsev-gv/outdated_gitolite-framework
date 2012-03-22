@@ -4,9 +4,18 @@ namespace Resto.Framework.Xml
 {
     public abstract class AtomConverter : ITypeConverter
     {
-        public abstract object Parse(string text);
+        protected static readonly System.Globalization.NumberFormatInfo NumberFormatInfo;
 
-        public virtual string Format(object value)
+        static AtomConverter()
+        {
+            var ci = System.Globalization.CultureInfo.InstalledUICulture;
+            NumberFormatInfo = (System.Globalization.NumberFormatInfo)ci.NumberFormat.Clone();
+            NumberFormatInfo.NumberDecimalSeparator = ".";
+        }
+
+        protected abstract object Parse(string text);
+
+        protected virtual string Format(object value)
         {
             return value.ToString();
         }
@@ -25,8 +34,9 @@ namespace Resto.Framework.Xml
             string value = null;
             while (reader.Read())
             {
-                XmlNodeType nodeType = reader.NodeType;
-                if (nodeType == XmlNodeType.EndElement) break;
+                var nodeType = reader.NodeType;
+                if (nodeType == XmlNodeType.EndElement)
+                    break;
 
                 switch (nodeType)
                 {
@@ -46,5 +56,4 @@ namespace Resto.Framework.Xml
             return Format(value);
         }
     }
-
 }

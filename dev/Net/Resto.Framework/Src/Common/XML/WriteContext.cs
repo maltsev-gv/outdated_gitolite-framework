@@ -32,5 +32,4 @@ namespace Resto.Framework.Xml
             return new WriteContext();
         }
     }
-
 }

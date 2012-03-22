@@ -8,7 +8,6 @@ using System.Xml;
 using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Data;
-using Resto.Framework.Properties;
 
 namespace Resto.Framework.Xml
 {
@@ -17,23 +16,20 @@ namespace Resto.Framework.Xml
     public class CompoundConverter : ITypeConverter
     {
         #region Делегаты для проверки PersistedEntity.
-
         // Делегат по умолчанию для проверки PersistedEntity.
         private static readonly Action<PersistedEntity> defaultPersistedEntityCheck = entity => { };
 
         // Перегруженный делегат для проверки PersistedEntity.
         private static Action<PersistedEntity> overridedPersistedEntityCheck;
-
         #endregion Делегаты для проверки PersistedEntity.
 
         #region Оптимизация чтения/записи данных в объекты
-
         // Делегат для доступа к RtFieldInfo.GetValue
-        internal delegate object GetValueDelegate(object obj, bool doVisibilityCheck,
+        private delegate object GetValueDelegate(object obj, bool doVisibilityCheck,
             bool doCheckConsistency);
 
         // Делегат для доступа к RtFieldInfo.SetValue
-        internal delegate void SetValueDelegate(
+        private delegate void SetValueDelegate(
             object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture,
             bool doVisibilityCheck, bool doCheckConsistency);
 
@@ -43,7 +39,7 @@ namespace Resto.Framework.Xml
         /// отключает проверки видимости поля для вызывающего поля и консистентного состояния объекта, 
         /// что дает прирост скорости ~25..30%
         /// </summary>
-        public class FieldInfoEx
+        public sealed class FieldInfoEx
         {
             // Исходное MemberInfo 
             private readonly FieldInfo fieldInfo;
@@ -97,7 +93,6 @@ namespace Resto.Framework.Xml
             {
                 get { return fieldInfo.Name; }
             }
-
         }
         #endregion
 
@@ -157,9 +152,8 @@ namespace Resto.Framework.Xml
         public static void RegisterIgnoredFieldForType(Type type, FieldInfo field)
         {
             if (!typesWithIgnoredFields.ContainsKey(type))
-            {
                 typesWithIgnoredFields[type] = new List<FieldInfo>();
-            }
+
             typesWithIgnoredFields[type].Add(field);
         }
 
@@ -196,19 +190,19 @@ namespace Resto.Framework.Xml
 
             helper = new XmlCompoundHelper(type.ToString());
 
-            List<FieldInfo> ignoredFields = typesWithIgnoredFields.ContainsKey(type)
-                                                ? typesWithIgnoredFields[type]
-                                                : null;
+            var ignoredFields = typesWithIgnoredFields.ContainsKey(type)
+                                    ? typesWithIgnoredFields[type]
+                                    : null;
 
-            for (Type baseType = type; baseType != typeof(object); baseType = baseType.BaseType)
+            for (var baseType = type; baseType != typeof(object); baseType = baseType.BaseType)
             {
-                FieldInfo[] baseFields = baseType.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                foreach (FieldInfo field in baseFields)
+                var baseFields = baseType.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                foreach (var field in baseFields)
                 {
                     if (field.IsStatic)
                         continue;
 
-                    if ((ignoredFields != null) && (ignoredFields.Contains(field)))
+                    if (ignoredFields != null && ignoredFields.Contains(field))
                         continue;
 
                     if (field.FieldType.IsSubclassOf(typeof(Delegate)))
@@ -220,13 +214,11 @@ namespace Resto.Framework.Xml
                     fields.Add(new FieldInfoEx(field));
 
                     if (field.IsDefined(typeof(HasDefaultValue), true))
-                    {
                         helper.AddOptionalElement(field.Name);
-                    }
+
                     if (field.IsDefined(typeof(NotNullAttribute), true))
-                    {
                         helper.AddNotNullElement(field.Name);
-                    }
+
                     helper.AddElement(field.Name, field.FieldType);
                 }
             }
@@ -235,7 +227,7 @@ namespace Resto.Framework.Xml
             isEntity = typeof(Entity).IsAssignableFrom(type);
 
             valuesPrototype = new object[helper.Count];
-            for (int i = 0; i < valuesPrototype.Length; i++)
+            for (var i = 0; i < valuesPrototype.Length; i++)
                 valuesPrototype[i] = notFoundValue;
         }
 
@@ -243,19 +235,19 @@ namespace Resto.Framework.Xml
         {
             if (isPersistedEntity && !byValue)
             {
-                PersistedEntity entity = (PersistedEntity)value;
+                var entity = (PersistedEntity)value;
                 // проверяется, содержится ли объект в кэше
                 PersistedEntityCheck(entity);
-                String idStr = GuidGenerator.FormatGuid(entity.Id);
+                var idStr = GuidGenerator.FormatGuid(entity.Id);
                 writer.WriteString(idStr);
             }
             else
             {
                 if (isEntity)
                 {
-                    Entity entity = (Entity)value;
-                    Guid id = entity.Id;
-                    String idStr = GuidGenerator.FormatGuid(id);
+                    var entity = (Entity)value;
+                    var id = entity.Id;
+                    var idStr = GuidGenerator.FormatGuid(id);
                     writer.WriteAttributeString("eid", idStr);
 
                     if (!isPersistedEntity && (id != Guid.Empty || !context.SaveZeroChildEntities))
@@ -268,12 +260,13 @@ namespace Resto.Framework.Xml
                         context.SetChildEntity(id, entity);
                     }
                 }
-                WriteContext childContext = isPersistedEntity ? context.CreateNew() : context;
 
-                object[] values = new object[fields.Count];
-                for (int i = 0; i < fields.Count; i++)
+                var childContext = isPersistedEntity ? context.CreateNew() : context;
+
+                var values = new object[fields.Count];
+                for (var i = 0; i < fields.Count; i++)
                 {
-                    FieldInfoEx field = fields[i];
+                    var field = fields[i];
                     values[i] = field.GetValue(value);
                 }
 
@@ -285,18 +278,19 @@ namespace Resto.Framework.Xml
         {
             if (!byValue && isPersistedEntity)
             {
-                string idStr = (string)stringConverter.ReadElementContent(reader, false, context);
-                Guid id = GuidGenerator.ParseGuid(idStr);
+                var idStr = (string)stringConverter.ReadElementContent(reader, false, context);
+                var id = GuidGenerator.ParseGuid(idStr);
                 return context.GetPersistedEntity(id, type);
             }
             else
             {
                 object obj;
-                Guid id = Guid.Empty;
+                var id = Guid.Empty;
                 if (isEntity)
                 {
-                    string idStr = reader.GetAttribute("eid");
-                    if (idStr == null) throw new ConverterException("Attribute eid not specified for entity. Type: " + type);
+                    var idStr = reader.GetAttribute("eid");
+                    if (idStr == null)
+                        throw new ConverterException("Attribute eid not specified for entity. Type: " + type);
                     id = GuidGenerator.ParseGuid(idStr);
                 }
                 if (isPersistedEntity)
@@ -314,7 +308,7 @@ namespace Resto.Framework.Xml
 
                             while (reader.Read())
                             {
-                                XmlNodeType nodeType = reader.NodeType;
+                                var nodeType = reader.NodeType;
                                 if (nodeType == XmlNodeType.EndElement) break;
                                 switch (nodeType)
                                 {
@@ -332,22 +326,21 @@ namespace Resto.Framework.Xml
                     }
                     //Creating child entity and saving it in context
                     obj = ConstructObject();
-                    Entity e = (Entity)obj;
+                    var e = (Entity)obj;
                     idField.SetValue(e, id);
                     if (id != Guid.Empty || !context.SaveZeroChildEntities)
-                    {
                         context.SetChildEntity(id, e);
-                    }
                 }
                 else
                 {
                     obj = ConstructObject();
                 }
-                EntitiesCache childContext = isPersistedEntity ? new AggregateEntitiesCache(context) : context;
+
+                var childContext = isPersistedEntity ? new AggregateEntitiesCache(context) : context;
                 ReadObject(childContext, obj, reader);
                 if (isPersistedEntity)
                 {
-                    PersistedEntity entity = (PersistedEntity)obj;
+                    var entity = (PersistedEntity)obj;
                     context.OnDeserialized(entity);
                     entity.AfterDeserialization();
                 }
@@ -357,26 +350,30 @@ namespace Resto.Framework.Xml
 
         public void ReadObject(EntitiesCache context, object obj, XmlReader reader)
         {
-            object[] values = (object[])valuesPrototype.Clone();
+            var values = (object[])valuesPrototype.Clone();
 
             helper.Read(reader, context, values);
 
-            for (int i = 0; i < fields.Count; i++)
+            for (var i = 0; i < fields.Count; i++)
             {
-                FieldInfoEx field = fields[i];
-                object value = values[i];
-                if (value == notFoundValue) continue;
+                var field = fields[i];
+                var value = values[i];
+                if (value == notFoundValue)
+                    continue;
                 field.SetValue(obj, value);
             }
         }
 
         public void ShallowCopy(object from, object to)
         {
-            if (from.GetType() != type) throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
-            if (to.GetType() != type) throw new ConverterException("Invalid object type: " + to.GetType() + ". Expected: " + type);
-            foreach (FieldInfoEx field in fields)
+            if (from.GetType() != type)
+                throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
+            if (to.GetType() != type)
+                throw new ConverterException("Invalid object type: " + to.GetType() + ". Expected: " + type);
+
+            foreach (var field in fields)
             {
-                object fieldValue = field.GetValue(from);
+                var fieldValue = field.GetValue(from);
                 field.SetValue(to, fieldValue);
             }
         }
@@ -393,9 +390,9 @@ namespace Resto.Framework.Xml
             if (from.GetType() != type) throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
             if (to.GetType() != type && !type.IsAssignableFrom(to.GetType()))
                 throw new ConverterException(string.Format("Invalid object type: {0}. Expected: {1} or it inheritor.", to.GetType(), type));
-            foreach (FieldInfoEx field in fields)
+            foreach (var field in fields)
             {
-                object fieldValue = field.GetValue(from);
+                var fieldValue = field.GetValue(from);
                 field.SetValue(to, fieldValue);
             }
         }
@@ -405,30 +402,28 @@ namespace Resto.Framework.Xml
             if (depth == 0)
             {
                 if (value is Entity)
-                {
                     return GuidGenerator.FormatGuid(((Entity)value).Id);
-                }
+
                 return value.GetType().Name + "@" + value.GetHashCode();
             }
-            StringBuilder builder = new StringBuilder();
+            var builder = new StringBuilder();
             builder.Append("{");
 
-            for (int i = 0; i < fields.Count; i++)
+            for (var i = 0; i < fields.Count; i++)
             {
-                FieldInfoEx field = fields[i];
-                object fieldValue = field.GetValue(value);
-                if (i > 0) builder.Append(", ");
+                var field = fields[i];
+                var fieldValue = field.GetValue(value);
+                if (i > 0)
+                    builder.Append(", ");
+
                 builder.Append(field.Name);
                 builder.Append(": ");
                 string fieldStr;
                 if (fieldValue is Entity)
-                {
                     fieldStr = GuidGenerator.FormatGuid(((Entity)fieldValue).Id);
-                }
                 else
-                {
                     fieldStr = XMLConverter.ObjectToString(fieldValue, depth - 1);
-                }
+
                 builder.Append(fieldStr);
                 builder.Append("}");
             }
@@ -441,5 +436,4 @@ namespace Resto.Framework.Xml
             return createInstance(type);
         }
     }
-
 }

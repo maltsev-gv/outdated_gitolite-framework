@@ -40,10 +40,9 @@ namespace Resto.Framework.Xml
         {
             error = String.Empty;
             if (!File.Exists(filePath))
-            {
-                error = String.Format(Resources.XmlValidatorFileIsNotFound, filePath);
-            }
-            return String.IsNullOrEmpty(error);
+                error = string.Format(Resources.XmlValidatorFileIsNotFound, filePath);
+
+            return string.IsNullOrEmpty(error);
         }
 
         /// <summary>
@@ -58,15 +57,16 @@ namespace Resto.Framework.Xml
         {
             xmlData = null;
             // проверяем наличие файлов
-            if ((!CheckFile(schemaPath, out message)) ||
-                (!CheckFile(xmlPath, out message)))
+            if (!CheckFile(schemaPath, out message) || !CheckFile(xmlPath, out message))
                 return false;
+
             // загружаем схему
             XmlSchema sch;
-            using (FileStream fs = new FileStream(schemaPath, FileMode.Open, FileAccess.Read))
+            using (var fs = new FileStream(schemaPath, FileMode.Open, FileAccess.Read))
             {
                 sch = XmlSchema.Read(fs, null);
             }
+
             // создаем и загружаем XML документ
             xmlData = new XmlDocument();
             try
@@ -75,42 +75,48 @@ namespace Resto.Framework.Xml
             }
             catch (XmlException exp)
             {
-                message = String.Format(Resources.XmlValidatorImpossibleDownloadXMLDocument, exp.Message);
+                message = string.Format(Resources.XmlValidatorImpossibleDownloadXMLDocument, exp.Message);
                 return false;
             }
+
             // на всякий случай устанавлиаваем namespace такой же как и у схемы
-            XmlAttribute attr = xmlData.DocumentElement.SetAttributeNode("xmlns", "http://www.w3.org/2000/xmlns/");
+            var attr = xmlData.DocumentElement.SetAttributeNode("xmlns", "http://www.w3.org/2000/xmlns/");
             attr.Value = sch.TargetNamespace;
+
             // создаем накопитель ошибок
             errors = new StringBuilder();
+
             // создаем StringReader для данных XML
-            using (StringReader sr = new StringReader(xmlData.InnerXml))
+            using (var sr = new StringReader(xmlData.InnerXml))
             {
                 // создаем XmlReader с настройками, необходимыми для валидации
-                XmlReaderSettings stt = new XmlReaderSettings();
-                stt.CheckCharacters = false;
+                var stt = new XmlReaderSettings { CheckCharacters = false };
                 stt.Schemas.Add(sch);
                 stt.ValidationType = ValidationType.Schema;
                 stt.ValidationEventHandler += ValidationCallBack;
+
                 // читаем и проверяем все данные XML
-                using (XmlReader rdr = XmlReader.Create(sr, stt))
+                using (var rdr = XmlReader.Create(sr, stt))
                 {
                     while (rdr.Read()) { }
                 }
+
                 stt.ValidationEventHandler -= ValidationCallBack;
             }
+
             // формируем сообщение об ошибке
             message = errors.ToString();
             errors = null;
+
             // если оно не пустое - освобождаем XML документ и возвращаем false
-            if (!String.IsNullOrEmpty(message))
+            if (!string.IsNullOrEmpty(message))
             {
                 XmlHelper.ClearDomDocument(ref xmlData);
                 return false;
             }
+
             // иначе - true
             return true;
         }
-
     }
 }

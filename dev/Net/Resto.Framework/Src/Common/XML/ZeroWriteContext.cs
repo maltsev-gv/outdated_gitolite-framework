@@ -1,6 +1,6 @@
 ﻿namespace Resto.Framework.Xml
 {
-    class ZeroWriteContext : WriteContext
+    internal sealed class ZeroWriteContext : WriteContext
     {
         public override WriteContext CreateNew()
         {

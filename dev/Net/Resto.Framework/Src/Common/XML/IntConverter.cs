@@ -1,13 +1,12 @@
-using System;
 using System.Globalization;
 
 namespace Resto.Framework.Xml
 {
-    public class IntConverter : AtomConverter
+    public sealed class IntConverter : AtomConverter
     {
-        public override object Parse(string text)
+        protected override object Parse(string text)
         {
-            return Int32.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
+            return int.Parse(text, NumberStyles.Integer, CultureInfo.InvariantCulture);
         }
     }
 }

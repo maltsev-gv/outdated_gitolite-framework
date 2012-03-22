@@ -1,18 +1,17 @@
 using System;
 using System.Collections;
-using System.Reflection;
 using System.Text;
 using System.Xml;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Xml
 {
-    public class DictionaryConverter : ITypeConverter
+    public sealed class DictionaryConverter : ITypeConverter
     {
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(DictionaryConverter));
 
-        private const string KEY_TAG = "k";
-        private const string VAL_TAG = "v";
+        private const string KeyTag = "k";
+        private const string ValTag = "v";
 
         private readonly Type dictionaryType;
         private readonly Type keysType;
@@ -21,31 +20,28 @@ namespace Resto.Framework.Xml
         public DictionaryConverter(Type dictionaryType)
         {
             if (!IsDictionary(dictionaryType))
-            {
                 throw new ArgumentException("Type is not a dictionary");
-            }
 
-            Type genericType = dictionaryType;
+            var genericType = dictionaryType;
             while (!genericType.IsGenericType && genericType.BaseType != null)
             {
                 genericType = genericType.BaseType;
             }
-            if (!genericType.IsGenericType)
-            {
-                throw new ArgumentException("Dictionary must be generic");
-            }
 
-            Type[] args = genericType.GetGenericArguments();
+            if (!genericType.IsGenericType)
+                throw new ArgumentException("Dictionary must be generic");
+
+            var args = genericType.GetGenericArguments();
             if (args.Length < 2)
-            {
                 throw new ArgumentException("Not enough type arguments");
-            }
+
             this.dictionaryType = dictionaryType;
             keysType = args[0];
             valuesType = args[1];
 
-            ConstructorInfo cons = dictionaryType.GetConstructor(new Type[0]);
-            if (cons == null) throw new ArgumentException();
+            var cons = dictionaryType.GetConstructor(new Type[0]);
+            if (cons == null)
+                throw new ArgumentException();
         }
 
         public static bool IsDictionary(Type type)
@@ -57,27 +53,29 @@ namespace Resto.Framework.Xml
         {
             foreach (DictionaryEntry item in (IDictionary)value)
             {
-                XMLConverter.WriteObjectElement(KEY_TAG, keysType, item.Key, writer, false, context);
-                XMLConverter.WriteObjectElement(VAL_TAG, valuesType, item.Value, writer, false, context);
+                XMLConverter.WriteObjectElement(KeyTag, keysType, item.Key, writer, false, context);
+                XMLConverter.WriteObjectElement(ValTag, valuesType, item.Value, writer, false, context);
             }
         }
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            object value = Activator.CreateInstance(dictionaryType, true);
-            IDictionary dict = (IDictionary)value;
+            var value = Activator.CreateInstance(dictionaryType, true);
+            var dict = (IDictionary)value;
 
-            if (reader.IsEmptyElement) return dict;
+            if (reader.IsEmptyElement)
+                return dict;
 
             while (reader.Read())
             {
                 switch (reader.NodeType)
                 {
                     case XmlNodeType.Element:
-                        if (reader.Name != KEY_TAG)
-                            throw new ConverterException("Dictionary key element should be named <" + KEY_TAG + ">, not " + reader.Name);
-                        object keyItem = XMLConverter.ParseElement(keysType, reader, context, false);
-                        object valueItem = ReadValue(reader, context);
+                        if (reader.Name != KeyTag)
+                            throw new ConverterException("Dictionary key element should be named <" + KeyTag + ">, not " + reader.Name);
+
+                        var keyItem = XMLConverter.ParseElement(keysType, reader, context, false);
+                        var valueItem = ReadValue(reader, context);
                         if (keyItem != null)
                         {
                             if (dict.Contains(keyItem))
@@ -95,10 +93,12 @@ namespace Resto.Framework.Xml
                         else
                             logWrapper.Log.Warn("Null key in dictionary: " + keysType);
                         break;
+
                     case XmlNodeType.EndElement:
                         return dict;
                 }
             }
+
             throw new ConverterException("Unexpected end of data");
         }
 
@@ -109,10 +109,8 @@ namespace Resto.Framework.Xml
                 switch (reader.NodeType)
                 {
                     case XmlNodeType.Element:
-                        if (reader.Name != VAL_TAG)
-                        {
-                            throw new ConverterException("Dictionary value element should be named <" + VAL_TAG + ">, not " + reader.Name);
-                        }
+                        if (reader.Name != ValTag)
+                            throw new ConverterException("Dictionary value element should be named <" + ValTag + ">, not " + reader.Name);
 
                         return XMLConverter.ParseElement(valuesType, reader, context, false);
 
@@ -120,22 +118,24 @@ namespace Resto.Framework.Xml
                         throw new ConverterException("Cannot read dictionary value: unexpected close tag");
                 }
             }
+
             throw new ConverterException("Unexpected end of data");
         }
 
         public string ObjectToString(object value, int depth)
         {
-            IDictionary dict = (IDictionary)value;
+            var dict = (IDictionary)value;
 
             if (depth == 0)
-            {
                 return "{..." + dict.Count + "}";
-            }
-            StringBuilder builder = new StringBuilder();
+
+            var builder = new StringBuilder();
 
             foreach (DictionaryEntry item in dict)
             {
-                if (builder.Length > 0) builder.Append("; ");
+                if (builder.Length > 0)
+                    builder.Append("; ");
+
                 builder.Append(XMLConverter.ObjectToString(item.Key, depth - 1));
                 builder.Append("=");
                 builder.Append(XMLConverter.ObjectToString(item.Value, depth - 1));
@@ -144,5 +144,4 @@ namespace Resto.Framework.Xml
             return "{" + builder + "}";
         }
     }
-
 }

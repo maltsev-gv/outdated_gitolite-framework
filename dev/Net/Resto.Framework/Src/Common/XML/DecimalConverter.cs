@@ -2,15 +2,16 @@ using System;
 
 namespace Resto.Framework.Xml
 {
-    public class DecimalConverter : AtomConverter
+    public sealed class DecimalConverter : AtomConverter
     {
-        public override string Format(object value)
+        protected override string Format(object value)
         {
-            return Convert.ToString((decimal)value, DoubleConverter.NUMBER_INFO);
+            return Convert.ToString((decimal)value, NumberFormatInfo);
         }
-        public override object Parse(string text)
+
+        protected override object Parse(string text)
         {
-            return new Decimal(Double.Parse(text, DoubleConverter.NUMBER_INFO));
+            return new decimal(double.Parse(text, NumberFormatInfo));
         }
     }
 }
