@@ -1,4 +1,6 @@
-using System;
+п»їusing System;
+using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Xml
@@ -8,6 +10,8 @@ namespace Resto.Framework.Xml
         private const string OldSeparator = "|";
 
         private readonly Type enumType;
+        private readonly Dictionary<object, string> valueToString;
+        private readonly Dictionary<string, object> stringToValue;
 
         public EnumConverter([NotNull] Type enumType)
         {
@@ -18,6 +22,9 @@ namespace Resto.Framework.Xml
                 throw new ArgumentException("parameter enumType is not Enum Type", "enumType");
 
             this.enumType = enumType;
+
+            valueToString = Enum.GetValues(enumType).Cast<object>().ToDictionary(value => value, value => Enum.Format(enumType, value, "f"));
+            stringToValue = valueToString.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
         }
 
         protected override string Format([NotNull] object value)
@@ -28,7 +35,8 @@ namespace Resto.Framework.Xml
             if (value.GetType() != enumType)
                 throw new ArgumentException("value is not enum", "value");
 
-            return Enum.Format(enumType, value, "f");
+            string result;
+            return valueToString.TryGetValue(value, out result) ? result : Enum.Format(enumType, value, "f");
         }
 
         protected override object Parse([NotNull] string text)
@@ -36,10 +44,11 @@ namespace Resto.Framework.Xml
             if (text == null)
                 throw new ArgumentNullException("text");
 
-            //Для совместимости со старыми данными кеш-сервера, которые использовали | в качестве разделителя
+            //Р”Р»СЏ СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚Рё СЃРѕ СЃС‚Р°СЂС‹РјРё РґР°РЅРЅС‹РјРё РєРµС€-СЃРµСЂРІРµСЂР°, РєРѕС‚РѕСЂС‹Рµ РёСЃРїРѕР»СЊР·РѕРІР°Р»Рё В«|В» РІ РєР°С‡РµСЃС‚РІРµ СЂР°Р·РґРµР»РёС‚РµР»СЏ
             text = text.Replace(OldSeparator, ",");
 
-            return Enum.Parse(enumType, text);
+            object result;
+            return stringToValue.TryGetValue(text, out result) ? result : Enum.Parse(enumType, text);
         }
     }
 }
