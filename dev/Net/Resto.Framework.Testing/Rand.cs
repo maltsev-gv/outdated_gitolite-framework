@@ -34,52 +34,61 @@ namespace Resto.Framework.Testing
             return value;
         }
 
-
+        [Pure]
         public static bool GetRandomBool()
         {
             return WriteLog("Random bool: ", GetRandomBoolInternal());
         }
 
+        [Pure]
         public static char GetRandomChar()
         {
             return WriteLog("Random char: ", GetRandomCharInternal());
         }
 
+        [Pure]
         public static char GetRandomChar(int minValue, int maxValue)
         {
             return WriteLog("Random char: ", GetRandomCharInternal(minValue, maxValue));
         }
 
+        [Pure]
         public static decimal GetRandomDecimal(int maxIntSize, int maxFractSize)
         {
             return WriteLog("Random decimal: ", (decimal)GetRandomDoubleInternal(maxIntSize, maxFractSize));
         }
 
+        [Pure]
         public static decimal GetRandomPrice()
         {
             return WriteLog("Random price: ", (decimal)GetRandomDoubleInternal(5, 2));
         }
 
+        [Pure]
         public static decimal GetRandomAmount()
         {
             return WriteLog("Random amount: ", Math.Max((decimal)GetRandomDoubleInternal(3, 3), 0.001m));
         }
 
+        [Pure]
         public static double GetRandomDouble(int maxIntSize, int maxFractSize)
         {
             return WriteLog("Random double: ", GetRandomDoubleInternal(maxIntSize, maxFractSize));
         }
 
+        [Pure]
         public static int GetRandomInt32()
         {
             return WriteLog("Random int: ", GetRandomInt32Internal(Int32.MinValue, Int32.MaxValue));
         }
 
+        [Pure]
         public static int GetRandomInt32(int minValue, int maxValue)
         {
             return WriteLog("Random int: ", GetRandomInt32Internal(minValue, maxValue));
         }
 
+        [Pure]
         public static long GetRandomInt64()
         {
             var bytes = new byte[8];
@@ -87,6 +96,7 @@ namespace Resto.Framework.Testing
             return BitConverter.ToInt64(bytes, 0);
         }
 
+        [Pure]
         public static TimeSpan GetRandomTimeSpan()
         {
             return TimeSpan.FromTicks(GetRandomInt64());
@@ -94,16 +104,19 @@ namespace Resto.Framework.Testing
 
         private static TimeSpan maxOffset = DateTime.MaxValue - DateTime.MinValue;
 
+        [Pure]
         public static DateTime GetRandomDateTime()
         {
             return WriteLog("Random date: ", new DateTime(DateTime.MinValue.Ticks + GetRandomInt32(0, Math.Abs((int)maxOffset.Ticks))));
         }
 
+        [Pure]
         public static DateTime GetRandomDateTime(DateTime minValue)
         {
             return GetRandomDateTime(minValue, DateTime.MaxValue);
         }
 
+        [Pure]
         public static DateTime GetRandomDateTime(DateTime minValue, DateTime maxValue)
         {
             if (minValue > maxValue)
@@ -112,6 +125,7 @@ namespace Resto.Framework.Testing
             return WriteLog("Random date: ", new DateTime(minValue.Ticks + GetRandomInt32(0, Math.Abs((int)(maxValue.Ticks - minValue.Ticks)))));
         }
 
+        [Pure]
         public static string GetRandomString(int length)
         {
             RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
@@ -122,6 +136,7 @@ namespace Resto.Framework.Testing
             return WriteLog("Random string: ", RandomStringBuilder.ToString());
         }
 
+        [Pure]
         public static string GetRandomStringWithoutSpaces(int length)
         {
             RandomStringBuilder.Remove(0, RandomStringBuilder.Length);
@@ -135,6 +150,7 @@ namespace Resto.Framework.Testing
             return WriteLog("Random string: ", RandomStringBuilder.ToString());
         }
 
+        [Pure]
         public static string GetRandomStringLatin1(int length)
         {
             const int minValueUpper = (int)'A';
@@ -153,6 +169,7 @@ namespace Resto.Framework.Testing
             return WriteLog("Random Latin1 string: ", RandomStringBuilder.ToString());
         }
 
+        [Pure]
         public static string GetRandomStringNumber(int length)
         {
             RandomStringBuilder.Length = 0;
@@ -164,6 +181,7 @@ namespace Resto.Framework.Testing
             return WriteLog("Random Latin1 alphanumeric string: ", RandomStringBuilder.ToString());
         }
 
+        [Pure]
         public static string GetRandomStringLatin1AlphaNum(int length)
         {
             // ReSharper disable CharImplicitlyConvertedToNumeric
@@ -184,6 +202,7 @@ namespace Resto.Framework.Testing
             return WriteLog("Random Latin1 alphanumeric string: ", RandomStringBuilder.ToString());
         }
 
+        [Pure]
         private static double GetRandomDoubleInternal(int maxIntSize, int maxFractSize)
         {
             var intSize = GetRandomInt32Internal(0, maxIntSize + 1);
@@ -194,37 +213,57 @@ namespace Resto.Framework.Testing
             return fractPart * Math.Pow(0.1, fractSize) + intPart;
         }
 
+        [Pure]
         private static bool GetRandomBoolInternal()
         {
             return GetRandomInt32Internal(0, 2) == 1;
         }
 
+        [Pure]
         private static char GetRandomCharInternal()
         {
             return (char)GetRandomInt32Internal(0x0000, 0xFFFF);
         }
 
+        [Pure]
         private static char GetRandomCharInternal(int minValue, int maxValue)
         {
             return (char)GetRandomInt32Internal(minValue, maxValue);
         }
 
+        [Pure]
         private static int GetRandomInt32Internal(int minValue, int maxValue)
         {
             return RandomNumbers.Next(minValue, maxValue);
         }
 
+        [Pure]
         public static T GetRandomObject<T>(params T[] objects)
         {
             return objects[GetRandomInt32(0, objects.Length - 1)];
         }
 
+        [Pure]
+        [NotNull]
         public static ICollection<T> GetRandomObjects<T>([NotNull] ICollection<T> objects)
         {
             if (objects == null)
                 throw new ArgumentNullException("objects");
 
             return Shuffle(objects.Where(_ => GetRandomBool()));
+        }
+
+        [Pure]
+        [NotNull]
+        public static ICollection<T> GetRandomObjects<T>([NotNull] ICollection<T> objects, int minCount)
+        {
+            if (objects == null)
+                throw new ArgumentNullException("objects");
+            if (minCount > objects.Count)
+                throw new ArgumentException("source objects count is less than minCount", "minCount");
+
+            var randomIndices = Shuffle(Enumerable.Range(0, objects.Count - minCount).Select(_ => GetRandomBool()).Concat(Enumerable.Repeat(true, minCount)));
+            return Shuffle(objects.Where((_, i) => randomIndices[i]));
         }
 
         /// <summary>
@@ -247,6 +286,7 @@ namespace Resto.Framework.Testing
         /// Возвращает исходные элементы в перемешанном виде.
         /// </summary>        
         [NotNull]
+        [Pure]
         public static IList<T> Shuffle<T>([NotNull] IEnumerable<T> items)
         {
             var result = new List<T>(items);
@@ -258,7 +298,7 @@ namespace Resto.Framework.Testing
         /// Выполнить указанное действие несколько (1..10) раз.
         /// </summary>
         /// <param name="action"></param>
-        public static void ExecuteSeveralTimes([NotNull] Action action)
+        public static void ExecuteSeveralTimes([NotNull, InstantHandle] Action action)
         {
             ExecuteSeveralTimes(action, 1, 10);
         }
@@ -269,7 +309,7 @@ namespace Resto.Framework.Testing
         /// <param name="action"></param>
         /// <param name="minTimes"></param>
         /// <param name="maxTimes"></param>
-        public static void ExecuteSeveralTimes([NotNull] Action action, int minTimes, int maxTimes)
+        public static void ExecuteSeveralTimes([NotNull, InstantHandle] Action action, int minTimes, int maxTimes)
         {
             ExecuteSeveralTimes(action, GetRandomInt32(minTimes, maxTimes));
         }
@@ -279,7 +319,7 @@ namespace Resto.Framework.Testing
         /// </summary>
         /// <param name="action"></param>
         /// <param name="times"></param>
-        public static void ExecuteSeveralTimes([NotNull] Action action, int times)
+        public static void ExecuteSeveralTimes([NotNull, InstantHandle] Action action, int times)
         {
             for (var i = 0; i < times; i++)
                 action();
