@@ -30,17 +30,41 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Запаковать файл в zip-архив
+        /// Запаковать файл в zip-архив. Если архив уже существует, то файл добавляется в архив.
         /// </summary>
         /// <param name="zipFileName">Название целевого zip-файла</param>
         /// <param name="sourceFile">Файл для упаковки</param>
         public static void ZipFile(string zipFileName, string sourceFile)
         {
-            using (var zipFile = new ZipFile(zipFileName))
+            if(File.Exists(zipFileName))
             {
-                zipFile.AddFile(sourceFile, Path.DirectorySeparatorChar.ToString());
-                zipFile.Save();
+                ZipFileInExistingArchive(zipFileName, sourceFile);
             }
+            else
+            {
+                using (var zipFile = new ZipFile(zipFileName))
+                {
+                    zipFile.AddFile(sourceFile, Path.DirectorySeparatorChar.ToString());
+                    zipFile.Save();
+                }                
+            }
+        }
+
+        /// <summary>
+        /// Запаковать файл в существующий zip-архив.
+        /// </summary>
+        /// <param name="zipFileName">Название целевого zip-файла</param>
+        /// <param name="sourceFile">Файл для упаковки</param>
+        private static void ZipFileInExistingArchive(string zipFileName, string sourceFile)
+        {
+            using (var zipFile = Ionic.Zip.ZipFile.Read(zipFileName))
+            {
+                string newSourceFile = string.Format("{0}({1})", sourceFile, zipFile.Entries.Count + 1);
+                File.Copy(sourceFile, newSourceFile);
+                zipFile.AddFile(newSourceFile, Path.DirectorySeparatorChar.ToString());
+                zipFile.Save();
+                File.Delete(newSourceFile);
+            }            
         }
 
         /// <summary>
