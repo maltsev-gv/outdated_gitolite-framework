@@ -11,11 +11,11 @@ namespace Resto.Framework.Xml
 {
     public sealed class CollectionConverter : ITypeConverter
     {
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(CollectionConverter));
+        private static readonly LogWrapper LogWrapper = new LogWrapper(typeof(CollectionConverter));
 
         private const string ItemTag = "i";
 
-        private readonly Type collectionType;
+        private readonly Func<object> createInstance;
         private readonly Type elementType;
         private readonly MethodInfo methodAdd;
         private readonly bool isByValueList;
@@ -26,7 +26,7 @@ namespace Resto.Framework.Xml
             if (!IsCollection(colType))
                 throw new ArgumentException("Type is not collection: " + colType);
 
-            collectionType = Normalize(colType);
+            var collectionType = Normalize(colType);
 
             elementType = GetElementType(collectionType);
             this.isByValueList = isByValueList;
@@ -41,6 +41,8 @@ namespace Resto.Framework.Xml
             if (methodAdd == null)
                 throw new ArgumentException(string.Format("Collection {0} with elements of type {1} has no public Add(item) method",
                     collectionType, elementType), "colType");
+
+            createInstance = ExpressionHelper.GetParameterlessCtorCall(cons);
         }
 
         private static Type GetElementType(Type collectionType)
@@ -92,10 +94,8 @@ namespace Resto.Framework.Xml
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            var value = Activator.CreateInstance(collectionType, true);
-
-            var list = value as IList;
-            var coll = list == null ? (ICollection)value : null;
+            var coll = (ICollection)createInstance();
+            var list = coll as IList;
 
             if (reader.IsEmptyElement)
                 return list ?? coll;
@@ -111,7 +111,7 @@ namespace Resto.Framework.Xml
                         var item = XMLConverter.ParseElement(elementType, reader, context, isByValueList);
                         if (!allowNulls && item == null)
                         {
-                            logWrapper.Log.Warn("Null element in collection which does not supports nulls: " + elementType);
+                            LogWrapper.Log.Warn("Null element in collection which does not supports nulls: " + elementType);
                         }
                         else
                         {

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
-using System.Runtime.Serialization;
 using System.Text;
 using System.Xml;
 using JetBrains.Annotations;
@@ -11,8 +10,6 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
-    public delegate object CreateInstanceDelegate(Type type);
-
     public class CompoundConverter : ITypeConverter
     {
         #region Делегаты для проверки PersistedEntity.
@@ -96,14 +93,6 @@ namespace Resto.Framework.Xml
         }
         #endregion
 
-        #region consts
-
-        private static CreateInstanceDelegate defaultCreateInstance = type => Activator.CreateInstance(type, true);
-
-        public static readonly CreateInstanceDelegate CreateUninitializedInstance = FormatterServices.GetUninitializedObject;
-
-        #endregion
-
         private static readonly object notFoundValue = new object();
 
         private readonly Type type;
@@ -113,13 +102,12 @@ namespace Resto.Framework.Xml
         private readonly bool isEntity;
         private readonly bool isPersistedEntity;
 
-        private readonly CreateInstanceDelegate createInstance;
+        private readonly Func<object> createInstance; 
 
         public static readonly FieldInfoEx idField;
         private static readonly ITypeConverter stringConverter;
 
         private static readonly Dictionary<Type, List<FieldInfo>> typesWithIgnoredFields = new Dictionary<Type, List<FieldInfo>>();
-        private static readonly Dictionary<Type, CreateInstanceDelegate> typesWithOverridedCreateInstance = new Dictionary<Type, CreateInstanceDelegate>();
 
         static CompoundConverter()
         {
@@ -157,36 +145,17 @@ namespace Resto.Framework.Xml
             typesWithIgnoredFields[type].Add(field);
         }
 
-        /// <summary>
-        /// Установить метод для создания экземпляров всех типов
-        /// </summary>
-        /// <param name="createInstanceDelegate">Метод создания экземпляра</param>
-        public static void SetDefaultCreateInstanceDelegate(CreateInstanceDelegate createInstanceDelegate)
-        {
-            defaultCreateInstance = createInstanceDelegate;
-        }
-
-        /// <summary>
-        /// Устновить метод, для создания экземпляров конкретного типа
-        /// </summary>
-        /// <param name="type">Тип</param>
-        /// <param name="createInstanceDelegate">Метод создания экземпляра</param>
-        public static void SetCreateInstanceDelegateForType(Type type, CreateInstanceDelegate createInstanceDelegate)
-        {
-            typesWithOverridedCreateInstance[type] = createInstanceDelegate;
-        }
-
         public CompoundConverter(Type type)
         {
             this.type = type;
 
             fields = new List<FieldInfoEx>();
 
+            var ctorInfo = type.GetConstructor(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, new ParameterModifier[0]);
+            if (ctorInfo == null)
+                throw new ArgumentException("Type " + type + " doesn't contain ctor without parameters", "type");
 
-            // сразу определяем, какой метод будет использоваться для создания экземпляров
-            createInstance = typesWithOverridedCreateInstance.ContainsKey(type)
-                ? typesWithOverridedCreateInstance[type]
-                : defaultCreateInstance;
+            createInstance = (Func<object>)ExpressionHelper.GetParameterlessCtorCall(ctorInfo);
 
             helper = new XmlCompoundHelper(type.ToString());
 
@@ -270,7 +239,7 @@ namespace Resto.Framework.Xml
                     values[i] = field.GetValue(value);
                 }
 
-                helper.Write(writer, values, byValue, childContext);
+                helper.Write(writer, values, childContext);
             }
         }
 
@@ -348,7 +317,7 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public void ReadObject(EntitiesCache context, object obj, XmlReader reader)
+        private void ReadObject(EntitiesCache context, object obj, XmlReader reader)
         {
             var values = (object[])valuesPrototype.Clone();
 
@@ -387,9 +356,11 @@ namespace Resto.Framework.Xml
         /// "присваиваемым" из него (например быть предком).</remarks>
         public void FieldsCopy(object from, object to)
         {
-            if (from.GetType() != type) throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
-            if (to.GetType() != type && !type.IsAssignableFrom(to.GetType()))
+            if (from.GetType() != type)
+                throw new ConverterException("Invalid object type: " + from.GetType() + ". Expected: " + type);
+            if (to.GetType() != type && !type.IsInstanceOfType(to))
                 throw new ConverterException(string.Format("Invalid object type: {0}. Expected: {1} or it inheritor.", to.GetType(), type));
+
             foreach (var field in fields)
             {
                 var fieldValue = field.GetValue(from);
@@ -433,7 +404,7 @@ namespace Resto.Framework.Xml
 
         public object ConstructObject()
         {
-            return createInstance(type);
+            return createInstance();
         }
     }
 }

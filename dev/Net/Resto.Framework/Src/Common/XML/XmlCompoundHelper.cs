@@ -8,7 +8,7 @@ namespace Resto.Framework.Xml
 {
     public sealed class XmlCompoundHelper
     {
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(XmlCompoundHelper));
+        private static readonly LogWrapper LogWrapper = new LogWrapper(typeof(XmlCompoundHelper));
 
         private readonly string description;
         private readonly List<string> names = new List<string>();
@@ -45,7 +45,7 @@ namespace Resto.Framework.Xml
             get { return names.Count; }
         }
 
-        public void Write(XmlWriter writer, object[] values, bool byValue, WriteContext context)
+        public void Write(XmlWriter writer, object[] values, WriteContext context)
         {
             if (Count != values.Length)
                 throw new ConverterException("Illegal count of values: " + Count + " != " + values.Length + ". " + description);
@@ -77,8 +77,8 @@ namespace Resto.Framework.Xml
                         if (!nameToIndex.ContainsKey(elementName))
                         {
                             //Для обратной совместимости игнорируем незнакомые поля
-                            if (logWrapper.Log.Logger.IsEnabledFor(Level.Trace))
-                                logWrapper.Log.Logger.Log(typeof(XmlCompoundHelper), Level.Trace, "Unknown field " + elementName + ". " + description, null);
+                            if (LogWrapper.Log.Logger.IsEnabledFor(Level.Trace))
+                                LogWrapper.Log.Logger.Log(typeof(XmlCompoundHelper), Level.Trace, "Unknown field " + elementName + ". " + description, null);
 
                             reader.Skip();
                             continue;
@@ -94,7 +94,7 @@ namespace Resto.Framework.Xml
                         else if (!optionalElements.Contains(elementName))
                         {
                             //Should be exception here, but current DB has some incorrect data
-                            logWrapper.Log.Warn("Null value in not-null field: " + reader.Name + ". " + description);
+                            LogWrapper.Log.Warn("Null value in not-null field: " + reader.Name + ". " + description);
                         }
                         reader.Read();
                         break;

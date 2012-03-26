@@ -6,6 +6,7 @@ using System.Reflection.Emit;
 using System.Windows;
 using System.Windows.Input;
 using BLToolkit.Reflection.Emit;
+using JetBrains.Annotations;
 using Expression = System.Linq.Expressions.Expression;
 
 namespace Resto.Framework.Common
@@ -14,6 +15,19 @@ namespace Resto.Framework.Common
     {
         private const string CommandSuffix = "Command";
         private const string EventSuffix = "Event";
+
+        public static Func<object> GetParameterlessCtorCall([NotNull] ConstructorInfo ctorInfo)
+        {
+            if (ctorInfo == null)
+                throw new ArgumentNullException("ctorInfo");
+            if (ctorInfo.GetParameters().Length > 0)
+                throw new ArgumentException("ctorInfo has parameters", "ctorInfo");
+
+            var ctor = Expression.New(ctorInfo);
+            var cast = Expression.ConvertChecked(ctor, typeof(object));
+            var lambda = Expression.Lambda(cast);
+            return (Func<object>)lambda.Compile();
+        }
 
         public static Func<T, TResult> GetFieldGetter<T, TResult>(string fieldName)
         {

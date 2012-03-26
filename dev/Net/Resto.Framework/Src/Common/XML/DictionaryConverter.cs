@@ -8,12 +8,12 @@ namespace Resto.Framework.Xml
 {
     public sealed class DictionaryConverter : ITypeConverter
     {
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(DictionaryConverter));
+        private static readonly LogWrapper LogWrapper = new LogWrapper(typeof(DictionaryConverter));
 
         private const string KeyTag = "k";
         private const string ValTag = "v";
 
-        private readonly Type dictionaryType;
+        private readonly Func<object> createInstance;
         private readonly Type keysType;
         private readonly Type valuesType;
 
@@ -35,13 +35,14 @@ namespace Resto.Framework.Xml
             if (args.Length < 2)
                 throw new ArgumentException("Not enough type arguments");
 
-            this.dictionaryType = dictionaryType;
             keysType = args[0];
             valuesType = args[1];
 
-            var cons = dictionaryType.GetConstructor(new Type[0]);
-            if (cons == null)
+            var ctorInfo = dictionaryType.GetConstructor(Type.EmptyTypes);
+            if (ctorInfo == null)
                 throw new ArgumentException();
+
+            createInstance = ExpressionHelper.GetParameterlessCtorCall(ctorInfo);
         }
 
         public static bool IsDictionary(Type type)
@@ -60,8 +61,7 @@ namespace Resto.Framework.Xml
 
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
-            var value = Activator.CreateInstance(dictionaryType, true);
-            var dict = (IDictionary)value;
+            var dict = (IDictionary)createInstance();
 
             if (reader.IsEmptyElement)
                 return dict;
@@ -80,7 +80,7 @@ namespace Resto.Framework.Xml
                         {
                             if (dict.Contains(keyItem))
                             {
-                                logWrapper.Log.WarnFormat(
+                                LogWrapper.Log.WarnFormat(
                                     "Key already exists. Can not add item with key '{0}' and value '{1}'",
                                     XMLConverter.ObjectToString(keyItem),
                                     XMLConverter.ObjectToString(valueItem));
@@ -91,7 +91,7 @@ namespace Resto.Framework.Xml
                             }
                         }
                         else
-                            logWrapper.Log.Warn("Null key in dictionary: " + keysType);
+                            LogWrapper.Log.Warn("Null key in dictionary: " + keysType);
                         break;
 
                     case XmlNodeType.EndElement:
