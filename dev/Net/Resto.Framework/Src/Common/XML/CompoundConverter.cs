@@ -104,7 +104,6 @@ namespace Resto.Framework.Xml
 
         private readonly Func<object> createInstance; 
 
-        public static readonly FieldInfoEx idField;
         private static readonly ITypeConverter stringConverter;
 
         private static readonly Dictionary<Type, List<FieldInfo>> typesWithIgnoredFields = new Dictionary<Type, List<FieldInfo>>();
@@ -112,7 +111,6 @@ namespace Resto.Framework.Xml
         static CompoundConverter()
         {
             stringConverter = XMLConverter.GetConverter(typeof(string));
-            idField = new FieldInfoEx(typeof(Entity).GetField("id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic));
         }
 
         /// <summary>
@@ -155,7 +153,7 @@ namespace Resto.Framework.Xml
             if (ctorInfo == null)
                 throw new ArgumentException("Type " + type + " doesn't contain ctor without parameters", "type");
 
-            createInstance = (Func<object>)ExpressionHelper.GetParameterlessCtorCall(ctorInfo);
+            createInstance = ExpressionHelper.GetParameterlessCtorCall(ctorInfo);
 
             helper = new XmlCompoundHelper(type.ToString());
 
@@ -296,7 +294,7 @@ namespace Resto.Framework.Xml
                     //Creating child entity and saving it in context
                     obj = ConstructObject();
                     var e = (Entity)obj;
-                    idField.SetValue(e, id);
+                    e.Id = id;
                     if (id != Guid.Empty || !context.SaveZeroChildEntities)
                         context.SetChildEntity(id, e);
                 }

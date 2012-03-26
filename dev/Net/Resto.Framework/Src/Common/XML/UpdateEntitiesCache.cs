@@ -37,7 +37,7 @@ namespace Resto.Framework.Xml
 
             var converter = (CompoundConverter)XMLConverter.GetConverter(type);
             result = (PersistedEntity)converter.ConstructObject();
-            CompoundConverter.idField.SetValue(result, id);
+            result.Id = id;
             persistedEntities[id] = result;
             uninitializedEntities[id] = result;
             return result;
