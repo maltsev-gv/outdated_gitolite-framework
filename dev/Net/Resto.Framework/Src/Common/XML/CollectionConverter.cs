@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Text;
 using System.Xml;
@@ -17,7 +18,8 @@ namespace Resto.Framework.Xml
 
         private readonly Func<object> createInstance;
         private readonly Type elementType;
-        private readonly MethodInfo methodAdd;
+        private readonly Action<ICollection, object> methodAdd; 
+        private readonly MethodInfo methodAddInfo;
         private readonly bool isByValueList;
         private readonly bool allowNulls;
 
@@ -37,10 +39,21 @@ namespace Resto.Framework.Xml
                 throw new ArgumentException(string.Format("Collection {0} with elements of type {1} has no default public constructor.",
                     collectionType, elementType), "colType");
 
-            methodAdd = collectionType.GetMethod("Add", new[] { elementType });
-            if (methodAdd == null)
+            methodAddInfo = collectionType.GetMethod("Add", new[] { elementType });
+            if (methodAddInfo == null)
                 throw new ArgumentException(string.Format("Collection {0} with elements of type {1} has no public Add(item) method",
                     collectionType, elementType), "colType");
+
+
+            var collectionParam = Expression.Parameter(typeof(ICollection), "collection");
+            var itemParam = Expression.Parameter(typeof(object), "item");
+            var collectionCast = Expression.ConvertChecked(collectionParam, collectionType);
+            var itemCast = Expression.ConvertChecked(itemParam, elementType);
+            var addCall = Expression.Call(collectionCast, methodAddInfo, itemCast);
+
+            var lambda = Expression.Lambda(typeof(Action<ICollection, object>), addCall, collectionParam, itemParam);
+            methodAdd = (Action<ICollection, object>)lambda.Compile();
+
 
             createInstance = ExpressionHelper.GetParameterlessCtorCall(cons);
         }
@@ -95,10 +108,11 @@ namespace Resto.Framework.Xml
         public object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context)
         {
             var coll = (ICollection)createInstance();
-            var list = coll as IList;
 
             if (reader.IsEmptyElement)
-                return list ?? coll;
+                return coll;
+
+            var list = coll as IList;
 
             while (reader.Read())
             {
@@ -115,11 +129,26 @@ namespace Resto.Framework.Xml
                         }
                         else
                         {
-                            // если есть возможность - используем для добавления метод IList.Add, он быстрее, чем вызов через Reflection
+                            // если есть возможность - используем для добавления метод IList.Add
                             if (list != null)
+                            {
                                 list.Add(item);
+                            }
                             else
-                                methodAdd.Invoke(coll, new[] { item });
+                            {
+                                try
+                                {
+                                    methodAdd(coll, item);
+                                }
+                                catch (NullReferenceException e)
+                                {
+                                    throw new ArgumentNullException(string.Format("Cannot add null value to collection of type '{0}'", coll.GetType()), e);
+                                }
+                                catch (InvalidCastException e)
+                                {
+                                    throw new ArgumentException(string.Format("Cannot add value of type '{0}' to collection of type '{1}'", item.GetType(), coll.GetType()), e);
+                                }
+                            }
                         }
                         break;
 
