@@ -1,35 +1,41 @@
 using System;
 using System.Collections.Generic;
-using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
-    public class WriteContext
+    public sealed class WriteContext : IWriteContext
     {
-        private readonly Dictionary<Guid, Entity> childEntities = new Dictionary<Guid, Entity>();
+        private readonly bool supportDifferentEntitiesWithEmptyId;
+        private readonly HashSet<Guid> childEntities = new HashSet<Guid>();
 
-        public virtual bool ContainsChildEntity(Guid entityId)
+        public WriteContext()
+            : this (false)
+        {}
+
+        public WriteContext(bool supportDifferentEntitiesWithEmptyId)
         {
-            return childEntities.ContainsKey(entityId);
+            this.supportDifferentEntitiesWithEmptyId = supportDifferentEntitiesWithEmptyId;
         }
 
-        public virtual void SetChildEntity(Guid entityId, Entity entity)
+        public bool IsChildEntityRegistered(Guid entityId)
         {
-            childEntities[entityId] = entity;
+            if (supportDifferentEntitiesWithEmptyId && entityId == Guid.Empty)
+                return false;
+
+            return childEntities.Contains(entityId);
         }
 
-        public virtual bool SaveZeroChildEntities
+        public void RegisterChildEntity(Guid entityId)
         {
-            get { return false; }
+            if (supportDifferentEntitiesWithEmptyId && entityId == Guid.Empty)
+                return;
+
+            childEntities.Add(entityId);
         }
 
-        public bool FancyFormat { get; set; }
-
-        public bool OmitXmlDeclaration { get; set; }
-
-        public virtual WriteContext CreateNew()
+        public IWriteContext CreateNew()
         {
-            return new WriteContext();
+            return new WriteContext(supportDifferentEntitiesWithEmptyId);
         }
     }
 }

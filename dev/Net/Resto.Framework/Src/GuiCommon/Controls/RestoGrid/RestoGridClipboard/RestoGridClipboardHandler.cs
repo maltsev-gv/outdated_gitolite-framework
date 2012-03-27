@@ -23,28 +23,26 @@ namespace Resto.Framework.UI.Common
     public class RestoGridClipboardHandler : IRestoClipboard
     {
         #region IRestoClipboard Members
-
         public void CopyToClipboard(RestoClipboardData data)
         {
-            string xmlText = XMLConverter.GetXmlText(data, new ZeroWriteContext());
-            RestoGridXMLClipBoard xmlData = new RestoGridXMLClipBoard(xmlText);
+            var xmlText = XMLConverter.GetXmlText(data, new WriteContext(true), XmlFormatSettings.Default);
+            var xmlData = new RestoGridXMLClipBoard(xmlText);
             Clipboard.SetDataObject(xmlData);
         }
 
         public RestoClipboardData LoadFromClipboard()
         {
-            IDataObject clipboardData = Clipboard.GetDataObject();
+            var clipboardData = Clipboard.GetDataObject();
             if (clipboardData.GetDataPresent(typeof(RestoGridXMLClipBoard)))
             {
-                RestoGridXMLClipBoard xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
+                var xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
                 return XMLConverter.ParseXml<RestoClipboardData>(
                     new XmlTextReader(new StringReader(xmlString.XmlString)),
-                    new ZeroEntitiesCache(EntityManager.INSTANCE),
+                    new SimpleEntitiesCache(EntityManager.INSTANCE, true),
                     true);
             }
             return null;
         }
-
         #endregion
     }
 }

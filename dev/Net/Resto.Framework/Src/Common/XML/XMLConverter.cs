@@ -120,10 +120,10 @@ namespace Resto.Framework.Xml
 
         public static string GetXmlText(object value)
         {
-            return GetXmlText(value, new WriteContext());
+            return GetXmlText(value, new WriteContext(), XmlFormatSettings.Default);
         }
 
-        public static string GetXmlText(object value, WriteContext context)
+        public static string GetXmlText(object value, IWriteContext context, XmlFormatSettings xmlFormatSettings)
         {
             var sb = new StringBuilder();
             StringWriter w = new StringWriterWithEncoding(sb, Encoding.UTF8);
@@ -131,8 +131,8 @@ namespace Resto.Framework.Xml
                                {
                                    CheckCharacters = false,
                                    Encoding = Encoding.UTF8,
-                                   OmitXmlDeclaration = context.OmitXmlDeclaration,
-                                   Indent = context.FancyFormat,
+                                   OmitXmlDeclaration = xmlFormatSettings.OmitXmlDeclaration,
+                                   Indent = xmlFormatSettings.FancyFormat,
                                    CloseOutput = true
                                };
 
@@ -154,14 +154,14 @@ namespace Resto.Framework.Xml
             }
         }
 
-        public static void WriteObjectElement(string name, Type type, object value, XmlWriter writer, bool byValue, WriteContext context)
+        public static void WriteObjectElement(string name, Type type, object value, XmlWriter writer, bool byValue, IWriteContext context)
         {
             writer.WriteStartElement(name);
             WriteObjectElementContent(type, value, writer, byValue, context);
             writer.WriteEndElement();
         }
 
-        internal static void WriteObjectElementContent(Type type, object value, XmlWriter writer, bool byValue, WriteContext context)
+        internal static void WriteObjectElementContent(Type type, object value, XmlWriter writer, bool byValue, IWriteContext context)
         {
             if (value == null)
             {

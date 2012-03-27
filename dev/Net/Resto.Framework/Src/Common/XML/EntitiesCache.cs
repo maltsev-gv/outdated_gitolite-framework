@@ -28,10 +28,5 @@ namespace Resto.Framework.Xml
         {
             childEntities[entityId] = entity;
         }
-
-        public virtual bool SaveZeroChildEntities
-        {
-            get { return false; }
-        }
     }
 }

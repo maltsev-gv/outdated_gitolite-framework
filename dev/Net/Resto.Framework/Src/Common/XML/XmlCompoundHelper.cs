@@ -45,7 +45,7 @@ namespace Resto.Framework.Xml
             get { return names.Count; }
         }
 
-        public void Write(XmlWriter writer, object[] values, WriteContext context)
+        public void Write(XmlWriter writer, object[] values, IWriteContext context)
         {
             if (Count != values.Length)
                 throw new ConverterException("Illegal count of values: " + Count + " != " + values.Length + ". " + description);

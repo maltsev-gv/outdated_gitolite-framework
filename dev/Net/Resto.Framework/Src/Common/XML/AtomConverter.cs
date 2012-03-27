@@ -20,7 +20,7 @@ namespace Resto.Framework.Xml
             return value.ToString();
         }
 
-        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, IWriteContext context)
         {
             writer.WriteString(Format(value));
         }

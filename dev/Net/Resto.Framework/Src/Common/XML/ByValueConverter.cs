@@ -26,7 +26,7 @@ namespace Resto.Framework.Xml
             valueGetter = entityContainerType.GetProperty("Value").GetGetMethod();
         }
 
-        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, IWriteContext context)
         {
             var entity = valueGetter.Invoke(value, new object[0]);
             XMLConverter.WriteObjectElementContent(entityType, entity, writer, true, context);

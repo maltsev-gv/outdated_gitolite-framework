@@ -4,7 +4,7 @@ namespace Resto.Framework.Xml
 {
     public interface ITypeConverter
     {
-        void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context);
+        void WriteElementContent(XmlWriter writer, object value, bool byValue, IWriteContext context);
 
         object ReadElementContent(XmlReader reader, bool byValue, EntitiesCache context);
 

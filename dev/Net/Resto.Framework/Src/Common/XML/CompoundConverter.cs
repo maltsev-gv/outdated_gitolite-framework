@@ -198,7 +198,7 @@ namespace Resto.Framework.Xml
                 valuesPrototype[i] = notFoundValue;
         }
 
-        public virtual void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
+        public virtual void WriteElementContent(XmlWriter writer, object value, bool byValue, IWriteContext context)
         {
             if (isPersistedEntity && !byValue)
             {
@@ -217,14 +217,14 @@ namespace Resto.Framework.Xml
                     var idStr = GuidGenerator.FormatGuid(id);
                     writer.WriteAttributeString("eid", idStr);
 
-                    if (!isPersistedEntity && (id != Guid.Empty || !context.SaveZeroChildEntities))
+                    if (!isPersistedEntity)
                     {
-                        if (context.ContainsChildEntity(id))
+                        if (context.IsChildEntityRegistered(id))
                         {
                             //Do not save child entity content twice
                             return;
                         }
-                        context.SetChildEntity(id, entity);
+                        context.RegisterChildEntity(id);
                     }
                 }
 
@@ -295,8 +295,7 @@ namespace Resto.Framework.Xml
                     obj = ConstructObject();
                     var e = (Entity)obj;
                     e.Id = id;
-                    if (id != Guid.Empty || !context.SaveZeroChildEntities)
-                        context.SetChildEntity(id, e);
+                    context.SetChildEntity(id, e);
                 }
                 else
                 {

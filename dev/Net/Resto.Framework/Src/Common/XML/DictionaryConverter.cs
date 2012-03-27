@@ -50,7 +50,7 @@ namespace Resto.Framework.Xml
             return typeof(IDictionary).IsAssignableFrom(type);
         }
 
-        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, IWriteContext context)
         {
             foreach (DictionaryEntry item in (IDictionary)value)
             {

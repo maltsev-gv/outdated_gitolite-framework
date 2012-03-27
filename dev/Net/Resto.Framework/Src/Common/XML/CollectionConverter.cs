@@ -97,7 +97,7 @@ namespace Resto.Framework.Xml
             return type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ByValueList<>);
         }
 
-        public void WriteElementContent(XmlWriter writer, object value, bool byValue, WriteContext context)
+        public void WriteElementContent(XmlWriter writer, object value, bool byValue, IWriteContext context)
         {
             foreach (var item in (ICollection)value)
             {

@@ -499,8 +499,6 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
-    <Compile Include="Src\Common\XML\ZeroEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\ZeroWriteContext.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -990,6 +988,8 @@
     <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs" />
     <Compile Include="Src\Common\XML\ByteConverter.cs" />
     <Compile Include="Src\Common\XML\EntitiesCacheExtensions.cs" />
+    <Compile Include="Src\Common\XML\IWriteContext.cs" />
+    <Compile Include="Src\Common\XML\XmlFormatSettings.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
