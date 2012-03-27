@@ -6,20 +6,20 @@ using JetBrains.Annotations;
 namespace Resto.Framework.Common
 {
     /// <summary>
-    /// Хэлпер для работы с zip-архивами
+    /// РҐСЌР»РїРµСЂ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ zip-Р°СЂС…РёРІР°РјРё
     /// </summary>
     public static class ZipHelper
     {
-        // дефолтное расширение для файлов
+        // РґРµС„РѕР»С‚РЅРѕРµ СЂР°СЃС€РёСЂРµРЅРёРµ РґР»СЏ С„Р°Р№Р»РѕРІ
         public const string ZipExtension = ".zip";
 
-        #region Упаковка
+        #region РЈРїР°РєРѕРІРєР°
 
         /// <summary>
-        /// Запаковать папку в zip-архив
+        /// Р—Р°РїР°РєРѕРІР°С‚СЊ РїР°РїРєСѓ РІ zip-Р°СЂС…РёРІ
         /// </summary>
-        /// <param name="zipFileName">Название целевого zip-файла</param>
-        /// <param name="sourceDir">Папка для упаковки</param>
+        /// <param name="zipFileName">РќР°Р·РІР°РЅРёРµ С†РµР»РµРІРѕРіРѕ zip-С„Р°Р№Р»Р°</param>
+        /// <param name="sourceDir">РџР°РїРєР° РґР»СЏ СѓРїР°РєРѕРІРєРё</param>
         public static void ZipDir(string zipFileName, string sourceDir)
         {
             using (var zipFile = new ZipFile(zipFileName))
@@ -30,10 +30,10 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Запаковать файл в zip-архив. Если архив уже существует, то файл добавляется в архив.
+        /// Р—Р°РїР°РєРѕРІР°С‚СЊ С„Р°Р№Р» РІ zip-Р°СЂС…РёРІ. Р•СЃР»Рё Р°СЂС…РёРІ СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓРµС‚, С‚Рѕ С„Р°Р№Р» РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РІ Р°СЂС…РёРІ.
         /// </summary>
-        /// <param name="zipFileName">Название целевого zip-файла</param>
-        /// <param name="sourceFile">Файл для упаковки</param>
+        /// <param name="zipFileName">РќР°Р·РІР°РЅРёРµ С†РµР»РµРІРѕРіРѕ zip-С„Р°Р№Р»Р°</param>
+        /// <param name="sourceFile">Р¤Р°Р№Р» РґР»СЏ СѓРїР°РєРѕРІРєРё</param>
         public static void ZipFile(string zipFileName, string sourceFile)
         {
             if(File.Exists(zipFileName))
@@ -51,10 +51,10 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Запаковать файл в существующий zip-архив.
+        /// Р—Р°РїР°РєРѕРІР°С‚СЊ С„Р°Р№Р» РІ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ zip-Р°СЂС…РёРІ.
         /// </summary>
-        /// <param name="zipFileName">Название целевого zip-файла</param>
-        /// <param name="sourceFile">Файл для упаковки</param>
+        /// <param name="zipFileName">РќР°Р·РІР°РЅРёРµ С†РµР»РµРІРѕРіРѕ zip-С„Р°Р№Р»Р°</param>
+        /// <param name="sourceFile">Р¤Р°Р№Р» РґР»СЏ СѓРїР°РєРѕРІРєРё</param>
         private static void ZipFileInExistingArchive(string zipFileName, string sourceFile)
         {
             using (var zipFile = Ionic.Zip.ZipFile.Read(zipFileName))
@@ -68,10 +68,10 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Запаковать файл в zip и вернуть содержимое в виде массива
+        /// Р—Р°РїР°РєРѕРІР°С‚СЊ С„Р°Р№Р» РІ zip Рё РІРµСЂРЅСѓС‚СЊ СЃРѕРґРµСЂР¶РёРјРѕРµ РІ РІРёРґРµ РјР°СЃСЃРёРІР°
         /// </summary>
-        /// <param name="sourceFile">Файл для упаковки</param>
-        /// <returns>Массив байт (содержимое zip-архива)</returns>
+        /// <param name="sourceFile">Р¤Р°Р№Р» РґР»СЏ СѓРїР°РєРѕРІРєРё</param>
+        /// <returns>РњР°СЃСЃРёРІ Р±Р°Р№С‚ (СЃРѕРґРµСЂР¶РёРјРѕРµ zip-Р°СЂС…РёРІР°)</returns>
         public static byte[] ZipFileInMem(string sourceFile)
         {
             using (var zipFile = new ZipFile())
@@ -84,21 +84,21 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Запаковать папку в zip и вернуть содержимое в виде массива
+        /// Р—Р°РїР°РєРѕРІР°С‚СЊ РїР°РїРєСѓ РІ zip Рё РІРµСЂРЅСѓС‚СЊ СЃРѕРґРµСЂР¶РёРјРѕРµ РІ РІРёРґРµ РјР°СЃСЃРёРІР°
         /// </summary>
-        /// <param name="sourceDir">Папка для упаковки</param>
-        /// <returns>Массив байт (содержимое zip-архива)</returns>
+        /// <param name="sourceDir">РџР°РїРєР° РґР»СЏ СѓРїР°РєРѕРІРєРё</param>
+        /// <returns>РњР°СЃСЃРёРІ Р±Р°Р№С‚ (СЃРѕРґРµСЂР¶РёРјРѕРµ zip-Р°СЂС…РёРІР°)</returns>
         public static byte[] ZipDirInMem(string sourceDir)
         {
             return ZipDirInMem(sourceDir, null);
         }
 
         /// <summary>
-        /// Запаковать папку в zip и вернуть содержимое в виде массива
+        /// Р—Р°РїР°РєРѕРІР°С‚СЊ РїР°РїРєСѓ РІ zip Рё РІРµСЂРЅСѓС‚СЊ СЃРѕРґРµСЂР¶РёРјРѕРµ РІ РІРёРґРµ РјР°СЃСЃРёРІР°
         /// </summary>
-        /// <param name="sourceDir">Папка для упаковки</param>
-        /// <param name="encoding">кодировка</param>
-        /// <returns>Массив байт (содержимое zip-архива)</returns>
+        /// <param name="sourceDir">РџР°РїРєР° РґР»СЏ СѓРїР°РєРѕРІРєРё</param>
+        /// <param name="encoding">РєРѕРґРёСЂРѕРІРєР°</param>
+        /// <returns>РњР°СЃСЃРёРІ Р±Р°Р№С‚ (СЃРѕРґРµСЂР¶РёРјРѕРµ zip-Р°СЂС…РёРІР°)</returns>
         public static byte[] ZipDirInMem(string sourceDir, [CanBeNull] Encoding encoding)
         {
             using (var zipFile = (encoding != null) ? new ZipFile(encoding) : new ZipFile())
@@ -113,13 +113,13 @@ namespace Resto.Framework.Common
 
         #endregion
 
-        #region Распаковка
+        #region Р Р°СЃРїР°РєРѕРІРєР°
 
         /// <summary>
-        /// Распаковать zip-архив
+        /// Р Р°СЃРїР°РєРѕРІР°С‚СЊ zip-Р°СЂС…РёРІ
         /// </summary>
-        /// <param name="zipFileName">путь к zip-архиву</param>
-        /// <param name="path">папка для распаковки</param>
+        /// <param name="zipFileName">РїСѓС‚СЊ Рє zip-Р°СЂС…РёРІСѓ</param>
+        /// <param name="path">РїР°РїРєР° РґР»СЏ СЂР°СЃРїР°РєРѕРІРєРё</param>
         public static void ExtractZipFile(string zipFileName, string path)
         {
             using (var zipFile = Ionic.Zip.ZipFile.Read(zipFileName))
@@ -129,10 +129,10 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Распаковать zip-архив
+        /// Р Р°СЃРїР°РєРѕРІР°С‚СЊ zip-Р°СЂС…РёРІ
         /// </summary>
-        /// <param name="zipData">данные zip-архива в виде массива</param>
-        /// <param name="path">папка для распаковки</param>
+        /// <param name="zipData">РґР°РЅРЅС‹Рµ zip-Р°СЂС…РёРІР° РІ РІРёРґРµ РјР°СЃСЃРёРІР°</param>
+        /// <param name="path">РїР°РїРєР° РґР»СЏ СЂР°СЃРїР°РєРѕРІРєРё</param>
         public static void ExtractZipFile(byte[] zipData, string path)
         {
             using (var zipFile = Ionic.Zip.ZipFile.Read(new MemoryStream(zipData)))
@@ -142,11 +142,11 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Распаковать zip-архив
+        /// Р Р°СЃРїР°РєРѕРІР°С‚СЊ zip-Р°СЂС…РёРІ
         /// </summary>
-        /// <param name="zipData">данные zip-архива в виде массива</param>
-        /// <param name="path">папка для распаковки</param>
-        /// <param name="encoding">кодировка</param>
+        /// <param name="zipData">РґР°РЅРЅС‹Рµ zip-Р°СЂС…РёРІР° РІ РІРёРґРµ РјР°СЃСЃРёРІР°</param>
+        /// <param name="path">РїР°РїРєР° РґР»СЏ СЂР°СЃРїР°РєРѕРІРєРё</param>
+        /// <param name="encoding">РєРѕРґРёСЂРѕРІРєР°</param>
         public static void ExtractZipFile(byte[] zipData, string path, Encoding encoding)
         {
             using (var zipFile = Ionic.Zip.ZipFile.Read(new MemoryStream(zipData),  new ReadOptions {Encoding = encoding}))
