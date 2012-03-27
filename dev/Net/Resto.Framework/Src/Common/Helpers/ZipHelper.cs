@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text;
 using Ionic.Zip;
@@ -36,17 +37,15 @@ namespace Resto.Framework.Common
         /// <param name="sourceFile">Файл для упаковки</param>
         public static void ZipFile(string zipFileName, string sourceFile)
         {
-            if(File.Exists(zipFileName))
+            var fileExists = File.Exists(zipFileName);
+            using (var zipFile = fileExists ? Ionic.Zip.ZipFile.Read(zipFileName) : new ZipFile(zipFileName))
             {
-                ZipFileInExistingArchive(zipFileName, sourceFile);
-            }
-            else
-            {
-                using (var zipFile = new ZipFile(zipFileName))
-                {
-                    zipFile.AddFile(sourceFile, Path.DirectorySeparatorChar.ToString());
-                    zipFile.Save();
-                }                
+                var separator = Path.DirectorySeparatorChar.ToString(CultureInfo.InvariantCulture);
+                var directoryPathInArchive = fileExists
+                                        ?  string.Format("{0}{1}{0}", separator, zipFile.Entries.Count + 1) 
+                                        :  separator;
+                zipFile.AddFile(sourceFile, directoryPathInArchive);
+                zipFile.Save();
             }
         }
 
