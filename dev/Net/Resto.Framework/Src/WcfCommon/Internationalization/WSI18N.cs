@@ -1,4 +1,4 @@
-namespace Resto.Framework.Src.WcfCommon.Internationalization
+namespace Resto.Framework.WcfCommon.Internationalization
 {
     internal static class WSI18N
     {

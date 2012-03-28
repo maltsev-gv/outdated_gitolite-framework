@@ -1080,6 +1080,7 @@
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncoderFactory.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElementImporter.cs" />
+    <Compile Include="Src\WcfCommon\Internationalization\InternationalizationBehaviorAttribute.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\International.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\InternationalizationAttribute.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\InternationalizationBehavior.cs" />

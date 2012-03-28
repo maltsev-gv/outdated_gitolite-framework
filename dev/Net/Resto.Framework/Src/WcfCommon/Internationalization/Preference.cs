@@ -2,7 +2,7 @@ using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Serialization;
 
-namespace Resto.Framework.Src.WcfCommon.Internationalization
+namespace Resto.Framework.WcfCommon.Internationalization
 {
     public sealed class Preferences : IXmlSerializable
     {

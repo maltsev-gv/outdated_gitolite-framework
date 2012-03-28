@@ -3,7 +3,7 @@ using System.Linq;
 using System.ServiceModel;
 using System.Runtime.Serialization;
 
-namespace Resto.Framework.Src.WcfCommon.Internationalization
+namespace Resto.Framework.WcfCommon.Internationalization
 {
     [DataContract(Name=WSI18N.ElementNames.International, Namespace=WSI18N.NamespaceURI)]  
     public class International

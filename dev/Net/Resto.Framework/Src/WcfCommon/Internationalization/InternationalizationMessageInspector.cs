@@ -4,7 +4,7 @@ using System.ServiceModel.Channels;
 using System.ServiceModel.Dispatcher;
 using System.Threading;
 
-namespace Resto.Framework.Src.WcfCommon.Internationalization
+namespace Resto.Framework.WcfCommon.Internationalization
 {
     public sealed class InternationalizationMessageInspector : IClientMessageInspector, IDispatchMessageInspector
     {

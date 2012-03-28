@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ServiceModel.Configuration;
 
-namespace Resto.Framework.Src.WcfCommon.Internationalization
+namespace Resto.Framework.WcfCommon.Internationalization
 {
     public sealed class InternationalizationElement : BehaviorExtensionElement
     {

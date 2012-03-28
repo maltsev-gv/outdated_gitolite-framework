@@ -6,7 +6,7 @@ using System.ServiceModel.Description;
 using System.ServiceModel.Dispatcher;
 using System.Threading;
 
-namespace Resto.Framework.Src.WcfCommon.Internationalization
+namespace Resto.Framework.WcfCommon.Internationalization
 {
     public sealed class InternationalizationBehavior : IServiceBehavior, IEndpointBehavior
     {
@@ -34,7 +34,14 @@ namespace Resto.Framework.Src.WcfCommon.Internationalization
 
         public void ApplyDispatchBehavior(ServiceDescription serviceDescription, ServiceHostBase serviceHostBase)
         {
-            foreach (var endpointDispatcher in serviceHostBase.ChannelDispatchers.OfType<ChannelDispatcher>().SelectMany(channelDispatcher => channelDispatcher.Endpoints))
+            ApplyInternationalizationMessageInspector(serviceHostBase);
+        }
+
+        public static void ApplyInternationalizationMessageInspector(ServiceHostBase serviceHostBase)
+        {
+            foreach (var endpointDispatcher in serviceHostBase.ChannelDispatchers
+                .OfType<ChannelDispatcher>()
+                .SelectMany(channelDispatcher => channelDispatcher.Endpoints))
             {
                 endpointDispatcher.DispatchRuntime.MessageInspectors.Add(new InternationalizationMessageInspector());
             }
