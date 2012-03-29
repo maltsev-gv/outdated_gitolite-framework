@@ -259,11 +259,31 @@ namespace Resto.Framework.Testing
         {
             if (objects == null)
                 throw new ArgumentNullException("objects");
+
+            return GetRandomObjects(objects, minCount, objects.Count);
+        }
+
+        [Pure]
+        [NotNull]
+        public static ICollection<T> GetRandomObjects<T>([NotNull] ICollection<T> objects, int minCount, int maxCount)
+        {
+            if (objects == null)
+                throw new ArgumentNullException("objects");
+            if (minCount < 0)
+                throw new ArgumentOutOfRangeException("minCount", minCount, "Minimum count must be non-negative");
             if (minCount > objects.Count)
                 throw new ArgumentException("source objects count is less than minCount", "minCount");
+            if (maxCount > objects.Count)
+                throw new ArgumentException("source objects count is less than maxCount", "maxCount");
+            if (minCount > maxCount)
+                throw new ArgumentException(string.Format("minCount is greater than maxCount ({0} > {1})", minCount, maxCount));
 
-            var randomIndices = Shuffle(Enumerable.Range(0, objects.Count - minCount).Select(_ => GetRandomBool()).Concat(Enumerable.Repeat(true, minCount)));
-            return Shuffle(objects.Where((_, i) => randomIndices[i]));
+            var randomIndices = Enumerable.Range(0, maxCount - minCount)
+                .Select(_ => GetRandomBool())
+                .Concat(Enumerable.Repeat(true, minCount))
+                .Concat(Enumerable.Repeat(false, objects.Count - maxCount));
+            var shuffledIndices = Shuffle(randomIndices);
+            return Shuffle(objects.Where((_, i) => shuffledIndices[i]));
         }
 
         /// <summary>
