@@ -37,6 +37,11 @@ namespace Resto.Framework.Common.Helpers
             return new DateTime(dt.Year, dt.Month, 1);
         }
 
+        public static DateTime MonthEnd(this DateTime dateTime)
+        {
+            return dateTime.MonthBegin().AddMonths(1).NudgeDown();
+        }
+
         public static DateTime MonthBegin(this DateTime dt, Calendar calendar)
         {
             return new DateTime(dt.Year, dt.Month, 1, calendar);
@@ -68,7 +73,7 @@ namespace Resto.Framework.Common.Helpers
         /// <param name="current">Время, которое нужно округлить</param>
         /// <param name="minutesRoundValue">Точность в минутах</param>
         /// <returns>Округленное значение</returns>
-        public static  DateTime RoundToMinutes(DateTime current, int minutesRoundValue)
+        public static DateTime RoundToMinutes(DateTime current, int minutesRoundValue)
         {
             int addMinutes = CalculateMinutesToAddForRound(current.Minute, minutesRoundValue);
             return current.AddMinutes(addMinutes);
