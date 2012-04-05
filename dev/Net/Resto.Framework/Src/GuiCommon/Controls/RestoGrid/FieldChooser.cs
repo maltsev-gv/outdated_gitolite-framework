@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 
 using DevExpress.XtraEditors;
@@ -78,8 +79,7 @@ namespace Resto.Framework.UI.Common
                         GridColumn clmn = (GridColumn)column;
                         if (clmn.OptionsColumn.ShowInCustomizationForm)
                         {
-                            savedData[clmn] =
-                                new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
+                            savedData[clmn] = new SaveColumnData(clmn.VisibleIndex, clmn.Visible);
                         }
                     }
                 }
@@ -99,7 +99,7 @@ namespace Resto.Framework.UI.Common
 
             columns = new List<GridColumn>();
 
-            columns.AddRange(savedData.Keys);
+            columns.AddRange(savedData.Keys.Where(k => k.Visible));
 
             grid.MouseDown += grid_MouseDown;
 
