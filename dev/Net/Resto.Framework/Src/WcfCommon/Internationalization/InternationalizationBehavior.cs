@@ -4,7 +4,6 @@ using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.ServiceModel.Description;
 using System.ServiceModel.Dispatcher;
-using System.Threading;
 
 namespace Resto.Framework.WcfCommon.Internationalization
 {
@@ -14,7 +13,6 @@ namespace Resto.Framework.WcfCommon.Internationalization
 
         public InternationalizationBehavior()
         {
-            locale = Thread.CurrentThread.CurrentUICulture.Name;
         }
 
         public InternationalizationBehavior(string locale)

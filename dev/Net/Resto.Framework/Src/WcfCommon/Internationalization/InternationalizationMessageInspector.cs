@@ -34,10 +34,13 @@ namespace Resto.Framework.WcfCommon.Internationalization
 
         public object BeforeSendRequest(ref Message request, IClientChannel channel)
         {
-            var internationalHeader = new International();
-            
-            if(!string.IsNullOrEmpty(locale))
-                internationalHeader.Locale = locale;
+            var internationalHeader = new International
+                                          {
+                                              Locale = !string.IsNullOrEmpty(locale) 
+                                                ? locale
+                                                : Thread.CurrentThread.CurrentUICulture.Name,
+                                          };
+
 
             if (!string.IsNullOrEmpty(timeZone))
                 internationalHeader.Tz = timeZone;
