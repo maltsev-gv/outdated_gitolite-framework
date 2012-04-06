@@ -99,7 +99,7 @@ namespace Resto.Framework.UI.Common
 
             columns = new List<GridColumn>();
 
-            columns.AddRange(savedData.Keys.Where(k => k.Visible));
+            columns.AddRange(savedData.Keys);
 
             grid.MouseDown += grid_MouseDown;
 
