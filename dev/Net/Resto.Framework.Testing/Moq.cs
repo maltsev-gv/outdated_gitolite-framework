@@ -6,6 +6,7 @@ using System.Reflection;
 using JetBrains.Annotations;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Moq.Stub;
 using Moq.Language.Flow;
 
 namespace Resto.Framework.Testing
@@ -43,6 +44,16 @@ namespace Resto.Framework.Testing
         public static IExpectSetter<TProperty> MoqExpectSet<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func) where T : class
         {
             return Mock.Get(obj).ExpectSet(func);
+        }
+
+        public static void MoqStub<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func) where T : class
+        {
+            ((Mock<T>)Mock.Get(obj)).Stub(func);
+        }
+
+        public static void MoqStub<T, TProperty>(this T obj, Expression<Func<T, TProperty>> func, TProperty initialValue) where T : class
+        {
+            ((Mock<T>)Mock.Get(obj)).Stub(func, initialValue);
         }
 
         [NotNull]
