@@ -1,7 +1,9 @@
+using System;
 using System.Xml;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public abstract class AtomConverter : ITypeConverter
     {
         protected static readonly System.Globalization.NumberFormatInfo NumberFormatInfo;

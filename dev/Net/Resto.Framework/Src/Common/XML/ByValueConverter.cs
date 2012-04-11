@@ -5,6 +5,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class ByValueConverter : ITypeConverter
     {
         public static bool IsEntityContainer(Type type)

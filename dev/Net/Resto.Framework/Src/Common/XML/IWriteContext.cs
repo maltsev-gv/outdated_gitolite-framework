@@ -2,6 +2,7 @@
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public interface IWriteContext
     {
         bool IsChildEntityRegistered(Guid entityId);

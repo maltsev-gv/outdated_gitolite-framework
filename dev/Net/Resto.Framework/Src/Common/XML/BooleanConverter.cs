@@ -1,5 +1,8 @@
+using System;
+
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class BooleanConverter : AtomConverter
     {
         private static readonly object TrueValue = true;

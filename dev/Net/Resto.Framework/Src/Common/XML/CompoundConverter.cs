@@ -10,6 +10,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public class CompoundConverter : ITypeConverter
     {
         #region Делегаты для проверки PersistedEntity.

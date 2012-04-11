@@ -4,6 +4,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class FieldByNameConverter : AtomConverter
     {
         protected override object Parse(string val)

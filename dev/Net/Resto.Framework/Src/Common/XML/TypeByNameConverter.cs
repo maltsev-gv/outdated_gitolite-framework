@@ -3,6 +3,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class TypeByNameConverter : AtomConverter
     {
         protected override object Parse(string text)

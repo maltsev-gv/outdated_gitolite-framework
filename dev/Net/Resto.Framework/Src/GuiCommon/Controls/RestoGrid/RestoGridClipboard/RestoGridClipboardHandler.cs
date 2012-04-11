@@ -1,7 +1,9 @@
 ﻿using System;
 using System.IO;
+using Resto.Framework.Common.XmlSerialization;
+using Resto.Framework.Common.XmlSerialization.DeserializationContexts;
+using Resto.Framework.Common.XmlSerialization.SerializationContexts;
 using Resto.Framework.Data;
-using Resto.Framework.Xml;
 using System.Windows.Forms;
 using System.Xml;
 
@@ -25,7 +27,7 @@ namespace Resto.Framework.UI.Common
         #region IRestoClipboard Members
         public void CopyToClipboard(RestoClipboardData data)
         {
-            var xmlText = XMLConverter.GetXmlText(data, new WriteContext(true), XmlFormatSettings.Default);
+            var xmlText = Serializer.GetXmlText(data, new DefaultSerializationContext(true), SerializationFormatSettings.Default);
             var xmlData = new RestoGridXMLClipBoard(xmlText);
             Clipboard.SetDataObject(xmlData);
         }
@@ -36,9 +38,9 @@ namespace Resto.Framework.UI.Common
             if (clipboardData.GetDataPresent(typeof(RestoGridXMLClipBoard)))
             {
                 var xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
-                return XMLConverter.ParseXml<RestoClipboardData>(
+                return Serializer.Deserialize<RestoClipboardData>(
                     new XmlTextReader(new StringReader(xmlString.XmlString)),
-                    new SimpleEntitiesCache(EntityManager.INSTANCE, true),
+                    new SimpleDeserializationContext(EntityManager.INSTANCE, true),
                     true);
             }
             return null;

@@ -3,6 +3,7 @@ using System.Globalization;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class DateConverter : AtomConverter
     {
         private static readonly DateTimeFormatInfo writeFormatInfo = new DateTimeFormatInfo { FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fffzzz" };

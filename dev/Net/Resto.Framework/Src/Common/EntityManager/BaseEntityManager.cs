@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using JetBrains.Annotations;
+using Resto.Framework.Common.XmlSerialization;
 using log4net;
 using Resto.Framework.Common;
-using Resto.Framework.Xml;
 
 namespace Resto.Framework.Data
 {
@@ -443,7 +443,7 @@ namespace Resto.Framework.Data
 
         public TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity
         {
-            return XMLConverter.DeepClone(mainEntity);
+            return Serializer.DeepClone(mainEntity);
         }
 
         public TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity
@@ -455,12 +455,12 @@ namespace Resto.Framework.Data
                 {
                     throw new RestoException("Merge can be called on copied entities only");
                 }
-                XMLConverter.ShallowCopy(entity, mainEntity);
+                Serializer.ShallowCopy(entity, mainEntity);
                 return mainEntity;
             }
             else
             {
-                var mainEntity = XMLConverter.DeepClone(entity);
+                var mainEntity = Serializer.DeepClone(entity);
                 return mainEntity;
             }
         }
@@ -504,7 +504,7 @@ namespace Resto.Framework.Data
                         }
                         else
                         {
-                            XMLConverter.ShallowCopy(item.Entity, oldValue);
+                            Serializer.ShallowCopy(item.Entity, oldValue);
                             entityEvents.Add(new KeyValuePair<PersistedEntity, EntityEventType>(oldValue, EntityEventType.UPDATED));
                             updateCounter++;
                         }

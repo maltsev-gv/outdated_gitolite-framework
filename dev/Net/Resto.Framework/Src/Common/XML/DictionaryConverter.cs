@@ -6,6 +6,7 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class DictionaryConverter : ITypeConverter
     {
         private static readonly LogWrapper LogWrapper = new LogWrapper(typeof(DictionaryConverter));

@@ -2,6 +2,7 @@ using System;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class StringConverter : AtomConverter
     {
         protected override object Parse(string text)

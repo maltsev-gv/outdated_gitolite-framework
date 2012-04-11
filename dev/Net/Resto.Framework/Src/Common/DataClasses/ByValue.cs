@@ -1,15 +1,17 @@
 using System;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
     //This class is used to serialize entity by value
-    public class ByValue<T> where T : CachedEntity
+    public sealed class ByValue<T> where T : CachedEntity
     {
         private readonly T value;
 
-        public ByValue(T value)
+        public ByValue([NotNull] T value)
         {
-            if (value == null) throw new NullReferenceException("value == null");
+            if (value == null)
+                throw new ArgumentNullException("value");
 
             this.value = value;
         }
@@ -19,5 +21,4 @@ namespace Resto.Framework.Data
             get { return value; }
         }
     }
-
 }

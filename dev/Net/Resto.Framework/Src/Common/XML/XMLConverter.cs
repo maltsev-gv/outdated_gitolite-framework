@@ -11,10 +11,12 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public static class XMLConverter
     {
         #region Nested types
         [PublicAPI]
+        [Obsolete]
         public sealed class StringWriterWithEncoding : StringWriter
         {
             private readonly Encoding encoding;

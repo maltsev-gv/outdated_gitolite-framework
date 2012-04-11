@@ -5,6 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public class EnumConverter : AtomConverter
     {
         private const string OldSeparator = "|";

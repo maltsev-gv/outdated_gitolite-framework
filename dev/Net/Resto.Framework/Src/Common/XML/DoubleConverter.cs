@@ -2,6 +2,7 @@ using System;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class DoubleConverter : AtomConverter
     {
         protected override string Format(object value)

@@ -1,0 +1,44 @@
+﻿using System.Collections.Generic;
+using Resto.Framework.Data;
+
+namespace Resto.Framework.Common.XmlSerialization.Serializers
+{
+    public sealed class SetSerializer<T> : BaseCollectionSerializer<Set<T>, T>
+    {
+        protected override bool ByValue
+        {
+            get { return false; }
+        }
+
+        protected override bool AllowNullItems
+        {
+            get { return false; }
+        }
+    }
+
+    public sealed class ByValueListSerializer<T> : BaseCollectionSerializer<ByValueList<T>, T> where T : PersistedEntity
+    {
+        protected override bool ByValue
+        {
+            get { return true; }
+        }
+
+        protected override bool AllowNullItems
+        {
+            get { return true; }
+        }
+    }
+
+    public sealed class ArbitraryGenericCollectionSerializer<T, TItem> : BaseCollectionSerializer<T, TItem> where T : class, ICollection<TItem>, new()
+    {
+        protected override bool ByValue
+        {
+            get { return false; }
+        }
+
+        protected override bool AllowNullItems
+        {
+            get { return true; }
+        }
+    }
+}

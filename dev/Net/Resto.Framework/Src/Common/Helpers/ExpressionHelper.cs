@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -29,6 +30,23 @@ namespace Resto.Framework.Common
             return (Func<object>)lambda.Compile();
         }
 
+        public static Func<T> GetParameterlessCtorCall<T>([NotNull] ConstructorInfo ctorInfo)
+        {
+            if (ctorInfo == null)
+                throw new ArgumentNullException("ctorInfo");
+            if (ctorInfo.GetParameters().Length > 0)
+                throw new ArgumentException("ctorInfo has parameters", "ctorInfo");
+
+
+            var m = new DynamicMethod("Create_" + typeof(T), typeof(T), Type.EmptyTypes, typeof(T));
+            var emit = new EmitHelper(m.GetILGenerator());
+            emit
+                .newobj(ctorInfo)
+                .ret();
+
+            return (Func<T>)m.CreateDelegate(typeof(Func<T>));
+        }
+
         public static Func<T, TResult> GetFieldGetter<T, TResult>(string fieldName)
         {
             var param = Expression.Parameter(typeof(T), "");
@@ -37,6 +55,20 @@ namespace Resto.Framework.Common
             var lambda = Expression.Lambda(typeof(Func<T, TResult>), member, param);
             var compiled = (Func<T, TResult>)lambda.Compile();
             return compiled;
+        }
+
+        public static Func<T, TResult> GetFieldGetter<T, TResult>(FieldInfo fieldInfo)
+        {
+            Debug.Assert(fieldInfo.DeclaringType != null);
+
+            var m = new DynamicMethod("Get_" + fieldInfo.Name, typeof(TResult), new[] { typeof(T) }, fieldInfo.DeclaringType);
+            var emit = new EmitHelper(m.GetILGenerator());
+            emit
+                .ldarg_0
+                .ldfld(fieldInfo)
+                .ret();
+
+            return (Func<T, TResult>)m.CreateDelegate(typeof(Func<T, TResult>));
         }
 
         public static Action<T, TValue> GetFieldSetter<T, TValue>(string fieldName)
@@ -50,6 +82,20 @@ namespace Resto.Framework.Common
                 .ldarg_0
                 .ldarg_1
                 .stfld(field)
+                .ret();
+            return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
+        }
+
+        public static Action<T, TValue> GetFieldSetter<T, TValue>(FieldInfo fieldInfo)
+        {
+            Debug.Assert(fieldInfo.DeclaringType != null);
+
+            var m = new DynamicMethod("Set_" + fieldInfo.Name, typeof(void), new[] { typeof(T), typeof(TValue) }, fieldInfo.DeclaringType);
+            var emit = new EmitHelper(m.GetILGenerator());
+            emit
+                .ldarg_0
+                .ldarg_1
+                .stfld(fieldInfo)
                 .ret();
             return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
         }

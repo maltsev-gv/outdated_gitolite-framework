@@ -3,6 +3,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class AggregateEntitiesCache : EntitiesCache
     {
         private readonly EntitiesCache parent;

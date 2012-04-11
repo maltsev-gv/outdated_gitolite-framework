@@ -4,6 +4,7 @@ using Resto.Framework.Xml;
 
 namespace Resto.Framework.Src.Common.XML
 {
+    [Obsolete]
     public static class EntitiesCacheExtensions
     {
         public static T TryGetPersistedEntity<T>(this EntitiesCache cache, Guid id) where T : PersistedEntity

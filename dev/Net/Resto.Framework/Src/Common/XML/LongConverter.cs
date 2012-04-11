@@ -3,6 +3,7 @@ using System.Globalization;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class LongConverter : AtomConverter
     {
         protected override object Parse(string text)

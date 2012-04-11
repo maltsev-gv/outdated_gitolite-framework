@@ -1,7 +1,9 @@
-﻿using System.Drawing;
+﻿using System;
+using System.Drawing;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class RMSColorConverter : AtomConverter
     {
         protected override string Format(object value)

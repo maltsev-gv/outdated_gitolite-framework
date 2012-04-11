@@ -5,10 +5,11 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class EnumClassConverter : AtomConverter
     {
         private readonly Func<string, object> parse;
-        private readonly Func<object, string> getValue; 
+        private readonly Func<object, string> getValue;
 
         public EnumClassConverter([NotNull] Type enumClassType)
         {

@@ -1,5 +1,8 @@
-﻿namespace Resto.Framework.Xml
+﻿using System;
+
+namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class XmlFormatSettings
     {
         #region Instances

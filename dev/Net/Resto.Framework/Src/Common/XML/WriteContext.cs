@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class WriteContext : IWriteContext
     {
         private readonly bool supportDifferentEntitiesWithEmptyId;

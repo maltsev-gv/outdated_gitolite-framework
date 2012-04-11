@@ -10,6 +10,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class CollectionConverter : ITypeConverter
     {
         private static readonly LogWrapper LogWrapper = new LogWrapper(typeof(CollectionConverter));

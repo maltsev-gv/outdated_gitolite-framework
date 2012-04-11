@@ -2,6 +2,7 @@ using System;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class ConverterException : Exception
     {
         public ConverterException()

@@ -4,6 +4,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class UpdateEntitiesCache : EntitiesCache
     {
         /** Entities which were created during deserialization. */

@@ -1,5 +1,5 @@
 using System;
-using Resto.Framework.Xml;
+using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
 {
@@ -50,7 +50,7 @@ namespace Resto.Framework.Data
 
         public override string ToString()
         {
-            return XMLConverter.ObjectToString(this);
+            return Serializer.ObjectToString(this);
         }
 
         public bool IsSavedEntity

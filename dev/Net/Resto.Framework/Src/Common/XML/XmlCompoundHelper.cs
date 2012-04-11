@@ -6,6 +6,7 @@ using log4net.Core;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class XmlCompoundHelper
     {
         private static readonly LogWrapper LogWrapper = new LogWrapper(typeof(XmlCompoundHelper));

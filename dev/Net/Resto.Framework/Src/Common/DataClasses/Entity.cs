@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using Resto.Framework.Common;
-using Resto.Framework.Xml;
+using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
 {
@@ -46,7 +46,7 @@ namespace Resto.Framework.Data
 
         public Entity DeepClone(Guid newId)
         {
-            Entity newEntity = XMLConverter.DeepClone(this);
+            var newEntity = Serializer.DeepClone(this);
             newEntity.id = newId;
             return newEntity;
         }

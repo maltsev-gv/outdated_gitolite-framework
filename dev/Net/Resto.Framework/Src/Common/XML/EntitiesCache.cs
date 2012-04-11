@@ -4,6 +4,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public abstract class EntitiesCache
     {
         private readonly Dictionary<Guid, Entity> childEntities = new Dictionary<Guid, Entity>();

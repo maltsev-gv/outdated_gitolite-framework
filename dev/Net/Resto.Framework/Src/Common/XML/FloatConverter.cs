@@ -2,6 +2,7 @@
 
 namespace Resto.Framework.Xml
 {
+    [Obsolete]
     public sealed class FloatConverter : AtomConverter
     {
         protected override string Format(object value)
