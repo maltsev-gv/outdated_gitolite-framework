@@ -32,15 +32,6 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 SetValue = ExpressionHelper.GetFieldSetter<T, TField>(fieldInfo);
             }
 
-            internal sealed override void SerializeField([NotNull] T obj, [NotNull] XmlWriter writer, [NotNull] ISerializationContext context)
-            {
-                Debug.Assert(obj != null);
-                Debug.Assert(writer != null);
-                Debug.Assert(context != null);
-
-                Serializer.WriteElement(Name, writer, GetValue(obj), false, context);
-            }
-
             internal sealed override void ShallowCopy([NotNull] T from, [NotNull] T to)
             {
                 Debug.Assert(from != null);
@@ -68,6 +59,15 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(default(TField) != null);
                 // ReSharper restore CompareNonConstrainedGenericWithNull
                 Debug.Assert(fieldInfo.FieldType.IsSealed);
+            }
+
+            internal override void SerializeField([NotNull] T obj, [NotNull] XmlWriter writer, [NotNull] ISerializationContext context)
+            {
+                Debug.Assert(obj != null);
+                Debug.Assert(writer != null);
+                Debug.Assert(context != null);
+
+                Serializer.WriteElement(Name, writer, GetValue(obj), false, context);
             }
 
             internal override void DeserializeField([NotNull] T obj, [NotNull] XmlReader reader, [NotNull] IDeserializationContext context)
@@ -102,6 +102,19 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
 
                 withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValue), true);
                 withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), true);
+            }
+
+            internal override void SerializeField([NotNull] T obj, [NotNull] XmlWriter writer, [NotNull] ISerializationContext context)
+            {
+                Debug.Assert(obj != null);
+                Debug.Assert(writer != null);
+                Debug.Assert(context != null);
+
+                var value = GetValue(obj);
+                if (value == null)
+                    return;
+
+                Serializer.WriteElement(Name, writer, value, false, context);
             }
 
             internal override void DeserializeField([NotNull] T obj, [NotNull] XmlReader reader, [NotNull] IDeserializationContext context)
