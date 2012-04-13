@@ -267,13 +267,13 @@ namespace Resto.UnitTests.Framework.Common.Barcodes
         public void BarcodeTest_ProductAmount_InternalBarcode()
         {
             var barcode = BarcodeEan13.CreateBarcodeForProduct(1, "12345", 12m);
-            Assert.AreEqual(12m, barcode.ProductAmount);
+            Assert.AreEqual(12m, barcode.ProductWeight);
 
             barcode = BarcodeEan13.CreateBarcodeForProduct(1, "12345", 0.33m);
-            Assert.AreEqual(0.33m, barcode.ProductAmount);
+            Assert.AreEqual(0.33m, barcode.ProductWeight);
 
             barcode = BarcodeEan13.CreateBarcodeForProduct(1, "12345", 10.9999m);
-            Assert.AreEqual(11m, barcode.ProductAmount);
+            Assert.AreEqual(11m, barcode.ProductWeight);
         }
     }
 }
