@@ -119,20 +119,6 @@ namespace Resto.Framework.Common.XmlSerialization
         }
 
         [NotNull]
-        public static string GetXmlText([NotNull] object value, [NotNull] string name, [NotNull] SerializationFormatSettings formatSettings)
-        {
-            if (value == null)
-                throw new ArgumentNullException("value");
-            if (name == null)
-                throw new ArgumentNullException("name");
-            if (formatSettings == null)
-                throw new ArgumentNullException("formatSettings");
-
-
-            return GetXmlText(value, name, formatSettings.XmlWriterSettings, new DefaultSerializationContext());
-        }
-
-        [NotNull]
         public static string GetXmlText([NotNull] object value, [NotNull] ISerializationContext context, [NotNull] SerializationFormatSettings formatSettings)
         {
             if (value == null)

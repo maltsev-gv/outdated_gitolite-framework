@@ -7,7 +7,6 @@ namespace Resto.Framework.Common.XmlSerialization
     {
         #region Instances
         private static readonly SerializationFormatSettings @default = new SerializationFormatSettings(false, false);
-        private static readonly SerializationFormatSettings withoutXmlDeclarationAndWithIndentation = new SerializationFormatSettings(true, true);
         private static readonly SerializationFormatSettings withXmlDeclarationAndIndentation = new SerializationFormatSettings(true, false);
         private static readonly SerializationFormatSettings withoutXmlDeclarationAndIndentation = new SerializationFormatSettings(false, true);
 
@@ -36,15 +35,6 @@ namespace Resto.Framework.Common.XmlSerialization
         public static SerializationFormatSettings WithXmlDeclarationAndIndentation
         {
             get { return withXmlDeclarationAndIndentation; }
-        }
-
-        /// <summary>
-        /// С отступами, без xml декларации
-        /// </summary>
-        [NotNull]
-        public static SerializationFormatSettings WithoutXmlDeclarationAndWithIndentation
-        {
-            get { return withoutXmlDeclarationAndWithIndentation; }
         }
         #endregion
 
