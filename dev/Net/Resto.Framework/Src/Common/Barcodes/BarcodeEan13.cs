@@ -133,7 +133,7 @@ namespace Resto.Framework.Common.Barcodes
         /// Штрихкод не является внутренним (см. <see cref="IsInternal"/>)
         /// </exception>
         /// <seealso cref="IsInternal"/>
-        public decimal ProductAmount
+        public decimal ProductWeight
         {
             get
             {
@@ -143,6 +143,26 @@ namespace Resto.Framework.Common.Barcodes
                 return decimal.Parse(barcodeString.Substring(7, 5)) / 1000m;
             }
         }
+
+        /// <summary>
+        /// Количество товара во внутреннем штрихкоде (5 цифр начиная с восьмой)
+        /// в штуках
+        /// </summary>
+        /// <exception cref="InvalidOperationException">
+        /// Штрихкод не является внутренним (см. <see cref="IsInternal"/>)
+        /// </exception>
+        /// <seealso cref="IsInternal"/>
+        public decimal ProductAmount
+        {
+            get
+            {
+                if (!IsInternal)
+                    throw new InvalidOperationException();
+
+                return decimal.Parse(barcodeString.Substring(7, 5));
+            }
+        }
+
         #endregion
 
         #region Methods
