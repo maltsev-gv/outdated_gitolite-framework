@@ -170,6 +170,19 @@ namespace Resto.Framework.Testing
         }
 
         [Pure]
+        public static string GetRandomStringLatin1(int minLength, int maxLength)
+        {
+            if (minLength < 0)
+                throw new ArgumentOutOfRangeException("minLength", minLength, "minLength should be greater than or equal to zero");
+
+            if (minLength > maxLength)
+                throw new ArgumentOutOfRangeException("minLength", minLength, "minLength should be less than or equal to maxLength");
+
+            var length = GetRandomInt32(minLength, maxLength + 1);
+            return GetRandomStringLatin1(length);
+        }
+
+        [Pure]
         public static string GetRandomStringNumber(int length)
         {
             RandomStringBuilder.Length = 0;
@@ -185,7 +198,7 @@ namespace Resto.Framework.Testing
         public static string GetRandomStringLatin1AlphaNum(int length)
         {
             // ReSharper disable CharImplicitlyConvertedToNumeric
-            var MIN_MAX_VALUES = new[] {
+            var minMaxValues = new[] {
                 new int[] {'A', 'Z' },
                 new int[] {'a', 'z' },
                 new int[] {'0', '9' }
@@ -197,10 +210,11 @@ namespace Resto.Framework.Testing
             for (var i = 0; i < length; i++)
             {
                 int charType = GetRandomInt32Internal(0, 3);
-                RandomStringBuilder.Append(GetRandomCharInternal(MIN_MAX_VALUES[charType][0], MIN_MAX_VALUES[charType][1]));
+                RandomStringBuilder.Append(GetRandomCharInternal(minMaxValues[charType][0], minMaxValues[charType][1]));
             }
             return WriteLog("Random Latin1 alphanumeric string: ", RandomStringBuilder.ToString());
         }
+
 
         [Pure]
         private static double GetRandomDoubleInternal(int maxIntSize, int maxFractSize)
@@ -242,7 +256,7 @@ namespace Resto.Framework.Testing
         {
             return objects[GetRandomInt32(0, objects.Length - 1)];
         }
-
+       
         [Pure]
         [NotNull]
         public static ICollection<T> GetRandomObjects<T>([NotNull] ICollection<T> objects)

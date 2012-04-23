@@ -150,11 +150,6 @@ namespace Resto.Framework.Common
         public const int ReservesRequiredForBatchUpdate = 4;
 
         /// <summary>
-        /// Количество доставок, после которого эффективнее обновлять доставки пачкой
-        /// </summary>
-        public const int DeliveriesRequiredForBatchUpdate = 4;
-
-        /// <summary>
         /// Точность до которой нужно округлить стартовое время банкета, 
         /// в случае если дефолтное время начала банкета прошло
         /// </summary>
@@ -163,6 +158,30 @@ namespace Resto.Framework.Common
         public const int StreetNameMaxLength = 60;
 
         public const int MaxDeliveryProblemCommentLength = 1000;
+
+        public const int MaxAddressAdditionalInfoLength = 500;
+
+        public const int MaxCustomerCommentLength = 500;
+
+        public const int MaxDeliveryCommentLength = 500;
+
+        public const int MaxCustomerNameLength = 60;
+
+        public const int MaxCustomerSurnameLength = 60;
+
+        public const int MaxCustomerNickLength = 60;
+
+        public const int MaxPhoneLength = 40;
+
+        public const int MaxEmailLength = 60;
+
+        public const int MaxCustomerCardNumberLength = 60;
+
+        public const int AddressHouseMaxLength = 10;
+
+        public const int AddressBuildingMaxLength = 10;
+
+        public const int AddressFlatMaxLength = 10;
 
         #endregion
 
