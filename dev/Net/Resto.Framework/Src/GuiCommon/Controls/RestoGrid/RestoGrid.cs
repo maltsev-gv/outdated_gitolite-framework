@@ -747,7 +747,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
         /// <returns></returns>
-        public IEnumerable<T> GetRows<T>(bool visibleOnly)
+        public IEnumerable<T> GetRows<T>(bool visibleOnly) where T : class
         {
             GridView view = (GridView)MainView;
 
@@ -769,43 +769,11 @@ namespace Resto.Framework.UI.Common
                         }
                         else if (!visibleOnly && !view.GetRowExpanded(rowHandle))
                         {
-                            foreach (var r in GetChildRows<T>(view, rowHandle))
+                            foreach (var r in view.GetChildRowsInGroup<T>(rowHandle))
                             {
                                 yield return r;
                             }
                         }
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Возвращает список всех child элементов по номеру хэндла. 
-        /// </summary>
-        /// <param name="view"></param>
-        /// <param name="rowHandle">номер хэндла</param>
-        /// <remarks>
-        /// Учитываются скрытые и закрытые элементы.
-        /// </remarks>
-        private static IEnumerable<T> GetChildRows<T>(GridView view, int rowHandle)
-        {
-            if (view != null)
-            {
-                int childCount = view.GetChildRowCount(rowHandle);
-                for (int i = 0; i < childCount; i++)
-                {
-                    int childHandle = view.GetChildRowHandle(rowHandle, i);
-
-                    if (view.IsGroupRow(childHandle))
-                    {
-                        foreach (var r in GetChildRows<T>(view, childHandle))
-                        {
-                            yield return r;
-                        }
-                    }
-                    else
-                    {
-                        yield return (T)view.GetRow(childHandle);
                     }
                 }
             }

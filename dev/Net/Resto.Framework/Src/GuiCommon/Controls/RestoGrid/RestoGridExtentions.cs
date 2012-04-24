@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
@@ -77,27 +78,32 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="gridView"></param>
         /// <param name="groupRowHandle">хэндл строки-группы</param>
-        public static IEnumerable<T> GetChildRowsInGroup<T>(this GridView gridView, int groupRowHandle)
+        public static IEnumerable<T> GetChildRowsInGroup<T>(this GridView gridView, int groupRowHandle) where T : class
         {
             Contract.Requires(gridView != null);
             Contract.Requires(gridView.IsGroupRow(groupRowHandle));
 
+            return gridView.GetChildHandlesInGroup(groupRowHandle).Select(h => gridView.GetRow<T>(h));
+        }
+
+        private static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
+        {
             int childCount = gridView.GetChildRowCount(groupRowHandle);
             for (int i = 0; i < childCount; i++)
             {
                 int childHandle = gridView.GetChildRowHandle(groupRowHandle, i);
                 if (!gridView.IsGroupRow(childHandle))
                 {
-                    yield return (T)gridView.GetRow(childHandle);
+                    yield return childHandle;
                 }
                 else
                 {
-                    foreach (T record in gridView.GetChildRowsInGroup<T>(childHandle))
+                    foreach (int handle in gridView.GetChildHandlesInGroup(childHandle))
                     {
-                        yield return record;
+                        yield return handle;
                     }
                 }
-            }
+            }            
         }
 
         /// <summary>
@@ -139,14 +145,28 @@ namespace Resto.Framework.UI.Common
         /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
         public static IEnumerable<T> GetSelectedRecords<T>(this GridView gridView) where T : class
         {
-            int[] handles = gridView.GetSelectedRows();
-            foreach (var rowHandle in handles)
+            var handlesSet = new HashSet<int>();
+            foreach (var rowHandle in gridView.GetSelectedGroups())
             {
+                handlesSet.UnionWith(gridView.GetChildHandlesInGroup(rowHandle)); 
+            }
+
+            List<T> records = handlesSet.Select(h => gridView.GetRow<T>(h)).ToList();
+            
+            IEnumerable<int> handles = gridView.GetSelectedRows().Except(handlesSet);
+            foreach (var rowHandle in handles)
+            {                
                 if (gridView.IsValidRowHandle(rowHandle) && gridView.IsDataRow(rowHandle))
                 {
-                    yield return gridView.GetRow<T>(rowHandle);
+                    records.Add(gridView.GetRow<T>(rowHandle));
                 }
             }
+            return records;
+        }
+
+        private static IEnumerable<int> GetSelectedGroups(this GridView gridView)
+        {
+            return gridView.GetSelectedRows().Where(gridView.IsGroupRow);
         }
 
         /// <summary>
