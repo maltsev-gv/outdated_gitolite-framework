@@ -4,6 +4,7 @@ using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Runtime.Serialization;
+using JetBrains.Annotations;
 using log4net;
 
 namespace Resto.Framework.Common
@@ -19,7 +20,7 @@ namespace Resto.Framework.Common
         {
             return new SerializableObservableWithFeedback<TSource>(new RemotableForeverObservable<TSource>(source));
         }
-        
+
         public static IObservable<TSource> CatchToLog<TSource>(this IObservable<TSource> source, ILog log, string message)
         {
             return Observable.Create<TSource>(observer => source.Subscribe(
@@ -58,6 +59,14 @@ namespace Resto.Framework.Common
                     }
                 ));
         }
+
+        [NotNull]
+        public static IObservable<TDest> OfType<TSource, TDest>([NotNull] this IObservable<TSource> source)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            return source.Where(item => item is TDest).Select(item => (TDest)(object)item);
+        }
     }
 
     /// <summary>
@@ -68,7 +77,7 @@ namespace Resto.Framework.Common
     public sealed class LinkedListSubject<T> : ISubject<T>
     {
         private readonly LinkedList<IObserver<T>> observers = new LinkedList<IObserver<T>>();
-        
+
         public void OnNext(T value)
         {
             var local = GetLocalCopy();
@@ -76,7 +85,7 @@ namespace Resto.Framework.Common
                 t.OnNext(value);
         }
 
-        public void OnError(Exception exception) 
+        public void OnError(Exception exception)
         {
             var local = GetLocalCopy();
             foreach (var t in local)
@@ -97,7 +106,8 @@ namespace Resto.Framework.Common
             {
                 node = observers.AddLast(observer);
             }
-            return Disposable.Create(() => {
+            return Disposable.Create(() =>
+            {
                 lock (observers)
                     observers.Remove(node);
             });
