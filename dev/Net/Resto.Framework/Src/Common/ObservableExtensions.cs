@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
@@ -66,6 +67,21 @@ namespace Resto.Framework.Common
             if (source == null)
                 throw new ArgumentNullException("source");
             return source.Where(item => item is TDest).Select(item => (TDest)(object)item);
+        }
+
+        public static IObservable<T> CreateObservableForPropertyChanged<T>([NotNull] this T trackingObject, [NotNull] string propertyName) where T : class, INotifyPropertyChanged
+        {
+            if (trackingObject == null)
+                throw new ArgumentNullException("trackingObject");
+            if (propertyName == null)
+                throw new ArgumentNullException("propertyName");
+
+            return Observable
+                .FromEvent<PropertyChangedEventHandler, PropertyChangedEventArgs>(handler => (_, args) => handler(args),
+                                                                                  handler => trackingObject.PropertyChanged += handler,
+                                                                                  handler => trackingObject.PropertyChanged -= handler)
+                .Where(args => args.PropertyName == propertyName)
+                .Select(_ => trackingObject);
         }
     }
 
