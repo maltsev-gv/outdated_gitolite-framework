@@ -163,6 +163,20 @@ namespace Resto.Framework.Common
         }
 
         [Pure]
+        public static bool IsWhiteSpace(this string str)
+        {
+            //Не убрал дублирование, т.к метод IsNullOrEmptyOrWhiteSpace 
+            //используется повсеместно, следовательно две проверки на string.IsNullOrEmpty(str) не есть гуд
+            if (string.IsNullOrEmpty(str))
+                return false;
+
+            for (int i = 0; i < str.Length; i++)
+                if (!char.IsWhiteSpace(str, i))
+                    return false;
+            return true;
+        }
+
+        [Pure]
         public static int NullSafeLength(this string str)
         {
             return str == null
