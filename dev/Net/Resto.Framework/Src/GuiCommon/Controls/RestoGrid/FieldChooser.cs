@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 
 using DevExpress.XtraEditors;
@@ -16,6 +15,9 @@ using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
+    /// <summary>
+    /// Используется для настройки видимости колонок в <see cref="GridView"/>.
+    /// </summary>
     public partial class FieldChooser : XtraUserControl
     {
         #region Variables
@@ -319,11 +321,6 @@ namespace Resto.Framework.UI.Common
         {
             if (DefaultLayoutClicked != null)
                 DefaultLayoutClicked(sender, e);
-            //            foreach (KeyValuePair<GridColumn, SaveColumnData> pair in savedData)
-            //            {
-            //                pair.Key.Visible = pair.Value.Visible;
-            //                pair.Key.VisibleIndex = pair.Value.VisibleIndex;
-            //            }
             cMenu.Close(ToolStripDropDownCloseReason.CloseCalled);
             if (lsh != null)
                 lsh.SaveLayout();

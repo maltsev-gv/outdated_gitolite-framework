@@ -15,6 +15,7 @@ using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using Resto.Framework.Common;
 using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
@@ -308,7 +309,6 @@ namespace Resto.Framework.UI.Common
         public event ContexMenuShowedDelegate OnPopulateContextMenu;
         public event ContexMenuShowedDelegate OnShowContextMenu;
         public event CancelEventHandler OnShowingContextMenu;
-        //public event Action<ToolStripItemCollection> OnShowContextMenu;
         public event EventHandler DefaultLayoutClicked;
 
         #endregion Events
@@ -363,17 +363,13 @@ namespace Resto.Framework.UI.Common
 
             if (view.OptionsCustomization.AllowGroup)
             {
-                foreach (GridColumn column in view.Columns.OfType<GridColumn>())
-                {
-                    if (column.OptionsColumn.AllowGroup == DefaultBoolean.True && column.Caption != String.Empty)
-                    {
-                        view.GroupPanelText += column.Caption + @", ";
-                    }
-                }
+                view.GroupPanelText = view.Columns.OfType<GridColumn>().
+                    Where(c => c.OptionsColumn.AllowGroup == DefaultBoolean.True && c.Caption != String.Empty).Select(
+                        c => c.Caption).Join(", ");
 
                 if (view.GroupPanelText != String.Empty)
                 {
-                    view.GroupPanelText = @"(" + view.GroupPanelText.Substring(0, view.GroupPanelText.Length - 2) + @")";
+                    view.GroupPanelText = string.Format("({0})", view.GroupPanelText);
                 }
             }
 
