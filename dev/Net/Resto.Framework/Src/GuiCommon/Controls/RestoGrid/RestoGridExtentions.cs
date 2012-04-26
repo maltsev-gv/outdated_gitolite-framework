@@ -140,33 +140,51 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Возвращает список выделенных строк.
+        /// Если выделена группа, возвращаются все записи из неё.
+        /// </summary>
+        /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
+        public static IEnumerable<T> GetSelectedData<T>(this GridView gridView) where T : class
+        {
+            IEnumerable<int> handles = gridView.GetSelectedRowHandles(true);
+
+            foreach (var rowHandle in handles)
+            {
+                yield return gridView.GetRow<T>(rowHandle);
+            }            
+        }
+
+        /// <summary>
         /// Возвращает список список записей, выделенных строк.
         /// </summary>
         /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
         public static IEnumerable<T> GetSelectedRecords<T>(this GridView gridView) where T : class
         {
-            var handlesSet = new HashSet<int>();
-            foreach (var rowHandle in gridView.GetSelectedGroups())
-            {
-                handlesSet.UnionWith(gridView.GetChildHandlesInGroup(rowHandle)); 
-            }
+            IEnumerable<int> handles = gridView.GetSelectedRowHandles(false);
 
-            List<T> records = handlesSet.Select(h => gridView.GetRow<T>(h)).ToList();
-            
-            IEnumerable<int> handles = gridView.GetSelectedRows().Except(handlesSet);
             foreach (var rowHandle in handles)
-            {                
-                if (gridView.IsValidRowHandle(rowHandle) && gridView.IsDataRow(rowHandle))
-                {
-                    records.Add(gridView.GetRow<T>(rowHandle));
-                }
-            }
-            return records;
+            {
+                yield return gridView.GetRow<T>(rowHandle);
+            }            
+
         }
 
-        private static IEnumerable<int> GetSelectedGroups(this GridView gridView)
+        private static IEnumerable<int> GetSelectedRowHandles(this GridView gridView, bool useRecordsFromSelectedGroups)
         {
-            return gridView.GetSelectedRows().Where(gridView.IsGroupRow);
+            var handlesSet = new HashSet<int>();
+
+            foreach (var rowHandle in gridView.GetSelectedRows().Where(gridView.IsValidRowHandle))
+            {
+                if (gridView.IsDataRow(rowHandle))
+                {
+                    handlesSet.Add(rowHandle);
+                }
+                else if (gridView.IsGroupRow(rowHandle) && useRecordsFromSelectedGroups)
+                {
+                    handlesSet.UnionWith(gridView.GetChildHandlesInGroup(rowHandle));
+                }
+            }
+            return handlesSet;            
         }
 
         /// <summary>
