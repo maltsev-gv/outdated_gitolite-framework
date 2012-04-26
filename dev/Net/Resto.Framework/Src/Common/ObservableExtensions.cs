@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq.Expressions;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
@@ -69,12 +70,16 @@ namespace Resto.Framework.Common
             return source.Where(item => item is TDest).Select(item => (TDest)(object)item);
         }
 
-        public static IObservable<T> CreateObservableForPropertyChanged<T>([NotNull] this T trackingObject, [NotNull] string propertyName) where T : class, INotifyPropertyChanged
+        public static IObservable<TObject> CreateObservableForPropertyChanged<TObject, TProperty>(
+            [NotNull] this TObject trackingObject, [NotNull] Expression<Func<TObject, TProperty>> propertyGetterExpression)
+            where TObject : class, INotifyPropertyChanged
         {
             if (trackingObject == null)
                 throw new ArgumentNullException("trackingObject");
-            if (propertyName == null)
-                throw new ArgumentNullException("propertyName");
+            if (propertyGetterExpression == null)
+                throw new ArgumentNullException("propertyGetterExpression");
+
+            var propertyName = ExpressionHelper.GetPropertyName(propertyGetterExpression);
 
             return Observable
                 .FromEvent<PropertyChangedEventHandler, PropertyChangedEventArgs>(handler => (_, args) => handler(args),
