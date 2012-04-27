@@ -140,11 +140,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список выделенных строк.
-        /// Если выделена группа, возвращаются все записи из неё.
+        /// Возвращает список записей выделенных строк.
+        /// Если выделена группа, возвращаются все её дочерние записи.
         /// </summary>
         /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
-        public static IEnumerable<T> GetSelectedData<T>(this GridView gridView) where T : class
+        public static IEnumerable<T> GetSelectedRecordsHierarchy<T>(this GridView gridView) where T : class
         {
             IEnumerable<int> handles = gridView.GetSelectedRowHandles(true);
 
@@ -155,7 +155,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список список записей, выделенных строк.
+        /// Возвращает список записей, выделенных строк.
         /// </summary>
         /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
         public static IEnumerable<T> GetSelectedRecords<T>(this GridView gridView) where T : class
@@ -166,7 +166,6 @@ namespace Resto.Framework.UI.Common
             {
                 yield return gridView.GetRow<T>(rowHandle);
             }            
-
         }
 
         private static IEnumerable<int> GetSelectedRowHandles(this GridView gridView, bool useRecordsFromSelectedGroups)
