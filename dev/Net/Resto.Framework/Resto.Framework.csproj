@@ -962,7 +962,7 @@
     <Compile Include="Src\Common\Exceptions\RestoServerException.cs" />
     <Compile Include="Src\Common\Exceptions\ScaleException.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
-    <Compile Include="Src\Common\Helpers\PhoneUtil.cs" />
+    <Compile Include="Src\Common\Helpers\PhoneUtils.cs" />
     <Compile Include="Src\Common\Helpers\WebServiceHelper.cs" />
     <Compile Include="Src\Common\Helpers\IPv4Helper.cs" />
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />

@@ -7,7 +7,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Helpers
 {
-    public class PhoneUtil
+    public class PhoneUtils
     {
         public const string PhoneRegexString =
             @"^(8|\+?\d{1,3})? ?\(?(\d{3})\)? ?(\d{3})[ -]?(\d{2})[ -]?(\d{2})$";
