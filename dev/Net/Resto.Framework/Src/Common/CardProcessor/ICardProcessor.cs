@@ -62,5 +62,15 @@ namespace Resto.Framework.Common.CardProcessor
         void RemoveCardRollCompletedHandler(EventHandler cardRollCompletedHandler);
 
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler failedHandler, string type, int priority);
+
+        /// <summary>
+        /// Устанавливает верхний попрог по приоритету для парсеров и процессоров.
+        /// </summary>
+        /// <remarks>
+        /// Парсеры и процессоры приоритет которых выше <paramref name="priorityThreshold"/>, 
+        /// не будут вызываться, пока не будет уничтожен объект, который возвращает функция.
+        /// </remarks>
+        /// <param name="priorityThreshold">Порог приоритета.</param>
+        IDisposable CreateProcessorPriorityThresholdHolder(int priorityThreshold);
     }
 }

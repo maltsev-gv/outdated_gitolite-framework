@@ -200,5 +200,7 @@ namespace Resto.Framework.Common.CardProcessor
                 }
             }
         }
+
+        public abstract IDisposable CreateProcessorPriorityThresholdHolder(int priorityThreshold);
     }
 }
