@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -21,14 +21,14 @@ namespace Resto.Framework.Common.CardProcessor
         private readonly List<EventHandler> completedHandlers = new List<EventHandler>();
 
         ///<summary>
-        /// Загружает из плагина все доступные процессоры,
-        /// проверяет включены ли они в конфигурации и если да - подключает
+        /// Р—Р°РіСЂСѓР¶Р°РµС‚ РёР· РїР»Р°РіРёРЅР° РІСЃРµ РґРѕСЃС‚СѓРїРЅС‹Рµ РїСЂРѕС†РµСЃСЃРѕСЂС‹,
+        /// РїСЂРѕРІРµСЂСЏРµС‚ РІРєР»СЋС‡РµРЅС‹ Р»Рё РѕРЅРё РІ РєРѕРЅС„РёРіСѓСЂР°С†РёРё Рё РµСЃР»Рё РґР° - РїРѕРґРєР»СЋС‡Р°РµС‚
         ///</summary>
         ///<param name="config"></param>
         public virtual void CreateKeyProcessor(ICardReaderConfig config)
         {
             Log.DebugFormat("CreateKeyProcessor called. Configured=[{0}]", config.Configured);
-            // WORKAROUND - не работал сканер штрихкодов
+            // WORKAROUND - РЅРµ СЂР°Р±РѕС‚Р°Р» СЃРєР°РЅРµСЂ С€С‚СЂРёС…РєРѕРґРѕРІ
             /*if (!config.Configured)
             {
                 return;

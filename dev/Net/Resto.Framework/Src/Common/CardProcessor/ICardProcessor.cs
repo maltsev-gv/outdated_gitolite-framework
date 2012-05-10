@@ -12,7 +12,7 @@ namespace Resto.Framework.Common.CardProcessor
         void RemoveCardRollStartedHandler(EventHandler onCardRollStartedHandler);
 
         /// <summary>
-        /// Подписыться на событие прокатки карты.
+        /// Подписаться на событие прокатки карты.
         /// </summary>
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type);
 
@@ -27,17 +27,17 @@ namespace Resto.Framework.Common.CardProcessor
         void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler);
 
         /// <summary>
-        /// Подписаться на событие прокатки карты, приводящей к обработке несколькими парсерами.
+        /// Подписаться на событие прокатки карты, приводящее к обработке несколькими парсерами.
         /// </summary>
         void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, IEnumerable<SubCardHandlerInfo> types);
 
         /// <summary>
-        /// Подписаться на событие прокатки карты, приводящей к обработке несколькими парсерами.
+        /// Подписаться на событие прокатки карты, приводящее к обработке несколькими парсерами.
         /// </summary>
         void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, EventHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
 
         /// <summary>
-        /// Отписаться от события прокатки карты, приводящей к обработке несколькими парсерами.
+        /// Отписаться от события прокатки карты, приводящее к обработке несколькими парсерами.
         /// </summary>
         void RemoveMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler);
 
