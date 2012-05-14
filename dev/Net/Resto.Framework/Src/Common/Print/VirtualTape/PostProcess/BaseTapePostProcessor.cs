@@ -29,6 +29,12 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// </summary>
         //bool ITapePostProcessor.RingBell { get; set; }
         public virtual bool RingBell { get; set; }
+
+        /// <summary>
+        /// Установить/получить значение говорящее о том что необходимо 
+        /// добавить в результат Esc-последовательности 
+        /// </summary>
+        public virtual bool UsePageEsc { get; set; }
                 
         /// <summary>
         /// Вернуть/установить esc-код обрыва страницы

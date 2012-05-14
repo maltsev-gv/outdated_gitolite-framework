@@ -65,7 +65,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private string FormatTextNormal(List<string> lines, StringBuilder sb)
         {
             lines.ForEach(line => sb.AppendLine(line));
-            sb.Append(base.PagecutEsc);
+            if (base.UsePageEsc)
+                sb.Append(base.PagecutEsc);
 
             return sb.ToString();
         }
@@ -81,7 +82,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             while (i < lines.Count)
             {
                 // Освобождаем бумагу на новой странице
-                if (i > 0)
+                if (i > 0 && base.UsePageEsc)
                 {
                     sb.Append(base.PagecutEsc);
                 }
@@ -103,7 +104,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     // Если вдруг строки закончились, прерываем цикл
                     if (i >= lines.Count)
                     {
-                        sb.Append(base.PagecutEsc);
+                        if (base.UsePageEsc)
+                            sb.Append(base.PagecutEsc);
                         break;
                     }
                     sb.Append('\n');
