@@ -26,6 +26,7 @@ namespace Resto.Framework.Testing.MoqExtensions
             var logMock = new Mock<ILog>();
             logMock.Expect(l => l.Debug(It.IsAny<string>()));
             logMock.Expect(l => l.Error(It.IsAny<string>()));
+            logMock.Expect(l => l.Error(It.IsAny<string>(), It.IsAny<Exception>()));
             logMock.Expect(l => l.Warn(It.IsAny<string>()));
             logMock.Expect(l => l.DebugFormat(It.IsAny<string>()));
             logMock.Expect(l => l.ErrorFormat(It.IsAny<string>()));

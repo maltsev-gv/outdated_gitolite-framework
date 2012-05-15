@@ -6,7 +6,7 @@ namespace Resto.Framework.Common
 {
     public static class DecimalUtils
     {
-        private const decimal MIN_WEIGHT = 0.001m;
+        private const decimal MinWeight = 0.001m;
 
         private static CultureInfo FormatCulture
         {
@@ -37,7 +37,7 @@ namespace Resto.Framework.Common
         public static decimal WeightCeiling(this decimal amount)
         {
             decimal rounded = WeightRound(amount);
-            return rounded >= amount ? rounded : rounded + MIN_WEIGHT;
+            return rounded >= amount ? rounded : rounded + MinWeight;
         }
 
         public static decimal Pow(this decimal value, int power)
@@ -57,7 +57,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("parts", parts, "Parts must be greater or equal than 1.");
             if (value < 0)
                 throw new ArgumentOutOfRangeException("value", value, "Value must greater than zero.");
-            if (value < MIN_WEIGHT * parts)
+            if (value < MinWeight * parts)
                 throw new ArgumentOutOfRangeException("value", value, "Value is too small.");
 
 
@@ -68,7 +68,7 @@ namespace Resto.Framework.Common
 
             var part = (val / parts).WeightRound();
             var rest = val - part * parts;
-            var count = (int)Math.Abs(rest / MIN_WEIGHT);
+            var count = (int)Math.Abs(rest / MinWeight);
 
             var result = Enumerable.Repeat(part, parts - count);
             if (count > 0)
@@ -93,11 +93,21 @@ namespace Resto.Framework.Common
 
         public static string GetFormattedIntegerAmountPart(decimal amount)
         {
+            return GetFormattedIntegerAmountPart(amount, NumberFormatInfo.CurrentInfo);
+        }
+
+        public static string GetFormattedIntegerAmountPart(decimal amount, IFormatProvider formatProvider)
+        {
             var intAmount = (int)amount;
-            return intAmount.ToString();
+            return intAmount.ToString(formatProvider);
         }
 
         public static string GetFormattedFractionalAmountPart(decimal amount)
+        {
+            return GetFormattedFractionalAmountPart(amount, FormatCulture);
+        }
+
+        public static string GetFormattedFractionalAmountPart(decimal amount, CultureInfo culture)
         {
             amount = amount.WeightRound();
             var fract = amount - Math.Floor(amount);
@@ -113,7 +123,7 @@ namespace Resto.Framework.Common
 
                 // Создаем format-строку вида {0}{1:Dn}, где n - длина дробной части
                 var formatString = string.Format("{{0}}{{1:D{0}}}", fractPartLength);
-                return string.Format(formatString, FormatCulture.NumberFormat.NumberDecimalSeparator, fractAmount);
+                return string.Format(formatString, culture.NumberFormat.NumberDecimalSeparator, fractAmount);
             }
             return string.Empty;
         }
