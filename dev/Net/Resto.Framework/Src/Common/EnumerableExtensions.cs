@@ -674,6 +674,15 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
+        public static HashSet<T> ToHashSet<T>([NotNull] this IEnumerable<T> sequence, IEqualityComparer<T> equalityComparer)
+        {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+
+            return new HashSet<T>(sequence, equalityComparer);
+        }
+
+        [NotNull]
         public static HashSet<TResult> ToHashSet<TSource, TResult>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TResult> resultSelector)
         {
             return source.Select(resultSelector).ToHashSet();

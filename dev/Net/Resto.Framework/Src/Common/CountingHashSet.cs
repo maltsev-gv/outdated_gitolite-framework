@@ -42,13 +42,24 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="items"/><c> == null</c>
         /// </exception>
-        public CountingHashSet([NotNull] IEnumerable<T> items)
+        public CountingHashSet([NotNull] IEnumerable<T> items) : this(items, null) { }
+
+        /// <summary>
+        /// Создаёт набор элементов и заполняет его элементами из <paramref name="items"/>
+        /// </summary>
+        /// <param name="items">Элементы, которыми заполняется создаваемый набор</param>
+        /// <param name="comparer">Comparer для сравнения значений ключей. Если <c>null</c>, то используется <c>EqualityComparer&lt;T&gt;.Default</c></param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="items"/><c> == null</c>
+        /// </exception>
+        public CountingHashSet([NotNull] IEnumerable<T> items, [CanBeNull] IEqualityComparer<T> comparer)
         {
             if (items == null)
                 throw new ArgumentNullException("items");
 
-            dict = items.GroupBy(i => i).ToDictionary(group => group.Key, group => group.Count());
+            dict = items.GroupBy(i => i, comparer).ToDictionary(group => group.Key, group => group.Count(), comparer);
         }
+
         #endregion
 
         #region Methods
