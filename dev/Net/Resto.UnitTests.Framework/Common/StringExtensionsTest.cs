@@ -99,5 +99,22 @@ namespace Resto.UnitTests.Framework.Common
         {
             Assert.AreEqual("HeLLo, WORLd!", "heLLo, WORLd!".CapitalizeWords());
         }
+
+        [TestCase(null, 10, null)]
+        [TestCase("", 5, "")]
+        [TestCase("aaeeww", 1, ".")]
+        [TestCase("WERdfhrf", 2, "..")]
+        [TestCase("r4kjsfjkg", 3, "...")]
+        [TestCase("yxc", 3, "yxc")]
+        [TestCase("aaee3", 4, "a...")]
+        [TestCase("ase434e", 5, "as...")]
+        [TestCase("jksfoid", 6, "jks...")]
+        [TestCase("aaeeecdsressswr", 10, "aaeeecd...")]
+        [TestCase("srsrsggrsadggsg4", 30, "srsrsggrsadggsg4")]
+        public void StringExtensions_TrimWithEllipsis(string strToTrim, int trimLength, string expected)
+        {
+            var actual = strToTrim.TrimWithEllipsis(trimLength);
+            Assert.AreEqual(expected, actual);
+        }
     }
 }

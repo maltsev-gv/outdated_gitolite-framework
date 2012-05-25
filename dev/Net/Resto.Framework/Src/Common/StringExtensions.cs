@@ -190,5 +190,27 @@ namespace Resto.Framework.Common
             const string newLineString = @"\n";
             return string.IsNullOrEmpty(str) ? str : str.Replace(newLineString, Environment.NewLine);
         }
+
+        [Pure]
+        public static string TrimWithEllipsis([CanBeNull] this string str, int length)
+        {
+            if (length < 0)
+                throw new ArgumentOutOfRangeException("length", length, "length should be greater or equal to zero");
+
+            if (str == null)
+                return null;
+
+            if (str.Length <= length)
+                return str;
+
+            //TODO: Должно быть локализуемо?
+            const char ellipsis = '.';
+            const string ellipsisString = "...";
+
+            if (length < ellipsisString.Length)
+                return new string(ellipsis, length);
+
+            return str.Substring(0, length - ellipsisString.Length) + ellipsisString;
+        }
     }
 }
