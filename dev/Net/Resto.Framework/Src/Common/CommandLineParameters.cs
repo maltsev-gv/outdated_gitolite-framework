@@ -51,6 +51,11 @@ namespace Resto.Framework.Common
             }
         }
 
+        public bool Contains([NotNull] string key)
+        {
+            return parameters.ContainsKey(key);
+        }
+
         public override string ToString()
         {
             var sb = new StringBuilder();
