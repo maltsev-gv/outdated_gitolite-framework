@@ -58,6 +58,18 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
         }
 
+        private LogoFont logo;
+        public LogoFont Logo
+        {
+            get { return logo; }
+            set
+            {
+                logo = value;
+                if (logo != null)
+                    logo.Id = TagLogo.TagName;
+            }
+        }
+
         public Font this[string id]
         {
             get

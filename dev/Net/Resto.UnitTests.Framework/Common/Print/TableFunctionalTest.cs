@@ -260,7 +260,8 @@ namespace Resto.UnitTests.Framework.Common.Print
             var font1 = new Font { Esc = "<f1>", Width = font1Width };
             var font2 = new Font { Esc = "<f2>", Width = font2Width };
             var barcodeFont = new BarCodeFont { Esc = "<barcode>", IsSupported = true };
-            return new FontPack(font0, font1, font2) { BarCode = barcodeFont };
+            var logoFont = new LogoFont { Esc = "<logo>", IsSupported = true };
+            return new FontPack(font0, font1, font2) { BarCode = barcodeFont, Logo = logoFont};
         }
     }
 }
