@@ -173,7 +173,11 @@ namespace Resto.Framework.Common
 
         public const int MaxPhoneLength = 40;
 
+        public const int MaxPhoneCommentLength = 255;
+
         public const int MaxEmailLength = 60;
+
+        public const int MaxEmailCommentLength = 255;
 
         public const int MaxCustomerCardNumberLength = 60;
 
