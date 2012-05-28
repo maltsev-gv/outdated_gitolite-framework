@@ -673,8 +673,12 @@ namespace Resto.Framework.Common
             return new HashSet<T>(sequence);
         }
 
-        [NotNull]
-        public static HashSet<T> ToHashSet<T>([NotNull] this IEnumerable<T> sequence, IEqualityComparer<T> equalityComparer)
+        /// <param name="sequence">Последовательность, элементы которой будут добавлены в множество</param>
+        /// <param name="equalityComparer">Comparer для элементов, будет использован  в качестве Comparer в созданном множестве.
+        /// Если <c>null</c> - будет использован <see cref="Comparer&lt;T&gt;.Default"/>.  
+        /// </param>
+        [NotNull, Pure]
+        public static HashSet<T> ToHashSet<T>([NotNull, InstantHandle] this IEnumerable<T> sequence, [CanBeNull]IEqualityComparer<T> equalityComparer)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
