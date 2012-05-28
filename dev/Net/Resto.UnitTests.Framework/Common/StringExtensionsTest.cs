@@ -111,6 +111,8 @@ namespace Resto.UnitTests.Framework.Common
         [TestCase("jksfoid", 6, "jks...")]
         [TestCase("aaeeecdsressswr", 10, "aaeeecd...")]
         [TestCase("srsrsggrsadggsg4", 30, "srsrsggrsadggsg4")]
+        [TestCase("srsrs...", 5, "sr...")]
+        [TestCase("srsrs......", 8, "srsrs...")]
         public void StringExtensions_TrimWithEllipsis(string strToTrim, int trimLength, string expected)
         {
             var actual = strToTrim.TrimWithEllipsis(trimLength);
