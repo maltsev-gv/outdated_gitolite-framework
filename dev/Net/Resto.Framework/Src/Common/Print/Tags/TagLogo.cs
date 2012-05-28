@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
@@ -32,7 +33,8 @@ namespace Resto.CashServer.Agent.Print.Tags
                 return;
             var oldFont = tape.CurrentFont;
             tape.SetFont(logoFont);
-            tape.AppendLineWithoutFormatting(node.ChildNodes[0].Value + logoFont.EndEsc);
+            var logoId = Convert.ToInt32(node.ChildNodes[0].Value);
+            tape.AppendLineWithoutFormatting(Convert.ToChar(logoId) + logoFont.EndEsc);
             tape.SetFont(oldFont);
         }
     }
