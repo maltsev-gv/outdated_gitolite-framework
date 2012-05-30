@@ -34,6 +34,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             var oldFont = tape.CurrentFont;
             tape.SetFont(logoFont);
             var logoId = Convert.ToInt32(node.ChildNodes[0].Value);
+            //допустимо число от 1 до 255, поэтому не используем Encoding
             tape.AppendLineWithoutFormatting(Convert.ToChar(logoId) + logoFont.EndEsc);
             tape.SetFont(oldFont);
         }
