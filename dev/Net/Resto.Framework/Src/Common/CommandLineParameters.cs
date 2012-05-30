@@ -51,8 +51,9 @@ namespace Resto.Framework.Common
             }
         }
 
-        public bool Contains([NotNull] string key)
+        public bool TryGet([NotNull]string key, out string val)
         {
+            val = parameters.ContainsKey(key) ? parameters[key] : string.Empty;
             return parameters.ContainsKey(key);
         }
 
