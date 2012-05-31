@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Text;
 using BLToolkit.Reflection.Emit;
 using JetBrains.Annotations;
 using Moq;
@@ -16,7 +15,7 @@ namespace Resto.Framework.Testing.NUnitAddin
     {
         private readonly Dictionary<Type, Context> contexts = new Dictionary<Type, Context>();
         private static readonly Context NullContext = new Context();
-        private static readonly Context InvalidFixtureTypeExceptionContext = new Context(GetInvalidFixtureTypeException, _ => {});
+        private static readonly Context InvalidFixtureTypeExceptionContext = new Context(GetInvalidFixtureTypeException, _ => { });
         private static readonly MethodInfo GetFixtureMethodInfo;
         private static readonly FieldInfo MockeryFieldInfo;
         private static readonly MethodInfo MockeryCreateMethodInfo;
@@ -25,7 +24,7 @@ namespace Resto.Framework.Testing.NUnitAddin
         {
             GetFixtureMethodInfo = ((PropertyInfo)ExpressionHelper.GetMemberInfo((NUnitTestDecorator t) => t.Fixture)).GetGetMethod();
             MockeryFieldInfo = ((FieldInfo)ExpressionHelper.GetMemberInfo((TestFixtureBase t) => t.Mockery));
-            MockeryCreateMethodInfo = typeof (MockFactory).GetMethods().Single(m => m.Name == "Create" && !m.GetParameters().Any());
+            MockeryCreateMethodInfo = typeof(MockFactory).GetMethods().Single(m => m.Name == "Create" && !m.GetParameters().Any());
         }
 
         public void Decorate(NUnitTestDecorator test)
@@ -36,21 +35,34 @@ namespace Resto.Framework.Testing.NUnitAddin
             test.AddBeforeSetUpAfterTearDown(() => ctx.SetUp(test), _ => ctx.TearDown(test));
         }
 
-        private Context GetOrCreateContext(Type fixtureType)
+        private Context GetOrCreateContext([NotNull] Type fixtureType)
         {
-            Context ctx;
-            if (!contexts.TryGetValue(fixtureType, out ctx))
-            {
-                var fields = fixtureType.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
-                    .Where(fi => fi.GetCustomAttributes(typeof (MockFieldAttribute), true).Any()).ToArray();
-                ctx = fields.Length > 0
-                    ? typeof(TestFixtureBase).IsAssignableFrom(fixtureType) 
-                        ? new Context(EmitSetUp(fields, fixtureType), EmitTearDown(fields, fixtureType))
-                        : InvalidFixtureTypeExceptionContext
-                    : NullContext;
-                contexts[fixtureType] = ctx;
-            }
-            return ctx;
+            Context context;
+            if (contexts.TryGetValue(fixtureType, out context))
+                return context;
+
+            var fields = GetFlattenHierarchyFields(fixtureType, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Where(fieldInfo => fieldInfo.IsDefined(typeof(MockFieldAttribute), true))
+                .ToArray();
+
+            context = fields.Length > 0
+                      ? fixtureType.IsSubclassOf(typeof(TestFixtureBase))
+                            ? new Context(EmitSetUp(fields, fixtureType), EmitTearDown(fields, fixtureType))
+                            : InvalidFixtureTypeExceptionContext
+                      : NullContext;
+            contexts[fixtureType] = context;
+            return context;
+        }
+
+        /// <summary>
+        /// Получить метаданные обо всех полях указанного типа, включая поля базовых типов.
+        /// Стандартная реализация <see cref="Type.GetFields()"/> не выполняет поиск по базовым типам, даже если указать флаг <see cref="BindingFlags.FlattenHierarchy"/>.
+        /// </summary>
+        [NotNull, Pure]
+        private IEnumerable<FieldInfo> GetFlattenHierarchyFields([NotNull] Type type, BindingFlags bindingFlags)
+        {
+            IEnumerable<FieldInfo> result = type.GetFields(bindingFlags);
+            return type.BaseType != null ? result.Concat(GetFlattenHierarchyFields(type.BaseType, bindingFlags)) : result;
         }
 
         private static void GetInvalidFixtureTypeException(NUnitTestDecorator obj)
@@ -60,7 +72,7 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         private static Action<NUnitTestDecorator> EmitSetUp(IEnumerable<FieldInfo> fields, Type fixtureType)
         {
-            var m = new DynamicMethod("SetMockFields", typeof(void), new[] { typeof(NUnitTestDecorator) }, fixtureType);
+            var m = new DynamicMethod("SetMockFields", typeof(void), new[] { typeof(NUnitTestDecorator) }, fixtureType, true);
             var emit = new EmitHelper(m.GetILGenerator());
 
             emit.DeclareLocal(fixtureType);
@@ -90,7 +102,7 @@ namespace Resto.Framework.Testing.NUnitAddin
 
         private static Action<NUnitTestDecorator> EmitTearDown(IEnumerable<FieldInfo> fields, Type fixtureType)
         {
-            var m = new DynamicMethod("ClearMockFields", typeof(void), new[] { typeof(NUnitTestDecorator) }, fixtureType);
+            var m = new DynamicMethod("ClearMockFields", typeof(void), new[] { typeof(NUnitTestDecorator) }, fixtureType, true);
             var emit = new EmitHelper(m.GetILGenerator());
 
             emit.DeclareLocal(fixtureType);
@@ -126,7 +138,7 @@ namespace Resto.Framework.Testing.NUnitAddin
 
             public Context()
             {
-                
+
             }
 
             public Context(Action<NUnitTestDecorator> setUp, Action<NUnitTestDecorator> tearDown)
