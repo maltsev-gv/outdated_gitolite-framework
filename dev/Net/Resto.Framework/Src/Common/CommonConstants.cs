@@ -86,14 +86,19 @@ namespace Resto.Framework.Common
         public const decimal MaxOrderSum = 100000000m;
 
         /// <summary>
-        /// Номер подачи для непечатаемых позиций заказа (услуг, пополнений)
+        /// Номер подачи для непечатаемых позиций заказа (услуг, пополнений).
         /// </summary>
         public const int NonPrintableOrderItemsDefaultServeGroupNumber = 0;
 
         /// <summary>
-        /// Время, отведённое на подачу приготовленных блюда
+        /// Время, отведённое на подачу приготовленных блюда.
         /// </summary>
         public static readonly TimeSpan DefaultServeDuration = TimeSpan.FromSeconds(90);
+
+        /// <summary>
+        /// Максимальная длина комментария к элементу заказа.
+        /// </summary>
+        public const int MaxOrderItemCommentLength = 255;
 
         #endregion
 
