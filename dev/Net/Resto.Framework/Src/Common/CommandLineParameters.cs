@@ -52,9 +52,8 @@ namespace Resto.Framework.Common
         }
 
         public bool TryGet([NotNull]string key, out string val)
-        {
-            val = parameters.ContainsKey(key) ? parameters[key] : string.Empty;
-            return parameters.ContainsKey(key);
+        {            
+            return parameters.TryGetValue(key, out val);
         }
 
         public override string ToString()
