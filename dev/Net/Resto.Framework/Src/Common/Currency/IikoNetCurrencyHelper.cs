@@ -43,6 +43,17 @@ namespace Resto.Framework.Common.Currency
                                                                    ShowCurrencyAfterSum = true,
                                                                    ShowFractionalPart = false
                                                                };
+        private static readonly ICurrency UkrainianHryvnia = new SimpleCurrencyImpl()
+        {
+            IsoName = "UAH",
+            CentName = "",
+            ShortName = "Đồng",
+            ShortNameForGui = "Đồng",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
 
         public static readonly ICurrency DefaultBonusCurrency
             = new SimpleCurrencyImpl
@@ -67,6 +78,18 @@ namespace Resto.Framework.Common.Currency
                                                                         ShowFractionalPart = false
                                                                     };
 
+        private static readonly ICurrency UkrainianBonusHryvnia = new SimpleCurrencyImpl()
+        {
+            IsoName = "UAHIIKONET",
+            CentName = "",
+            ShortName = "Đồng",
+            ShortNameForGui = "Đồng",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
+
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
         private static readonly Dictionary<string, string> currenciesToBonusCurrenciesMapping;
@@ -75,15 +98,15 @@ namespace Resto.Framework.Common.Currency
         {
             // Валюты, поддерживаемые iiko.NET
             availableCurrencies
-                = new Dictionary<string, ICurrency>
-                      {{DefaultCurrency.IsoName, DefaultCurrency}, {VietnameseDong.IsoName, VietnameseDong}};
+                = new Dictionary<string, ICurrency> { { DefaultCurrency.IsoName, DefaultCurrency }, { VietnameseDong.IsoName, VietnameseDong }, { UkrainianHryvnia.IsoName, UkrainianHryvnia } };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
             availableBonusCurrencies
                 = new Dictionary<string, ICurrency>
                       {
                           {DefaultBonusCurrency.IsoName, DefaultBonusCurrency},
-                          {VietnameseBonusDong.IsoName, VietnameseBonusDong}
+                          {VietnameseBonusDong.IsoName, VietnameseBonusDong},
+                          {UkrainianBonusHryvnia.IsoName, UkrainianBonusHryvnia }
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -91,7 +114,8 @@ namespace Resto.Framework.Common.Currency
                 = new Dictionary<string, string>
                       {
                           {DefaultCurrency.IsoName, DefaultBonusCurrency.IsoName},
-                          {VietnameseDong.IsoName, VietnameseBonusDong.IsoName}
+                          {VietnameseDong.IsoName, VietnameseBonusDong.IsoName},
+                          {UkrainianHryvnia.IsoName, UkrainianBonusHryvnia.IsoName }
                       };
         }
 

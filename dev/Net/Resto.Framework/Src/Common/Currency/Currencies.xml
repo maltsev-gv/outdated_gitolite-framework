@@ -166,4 +166,5 @@
   <Currency Name="Tnd" ResName="Bhd" ResKopName="Tnd" IsoName="TND" Comment="Тунисский динар" Male="true" FracPart="3" MaxPayInOut="99999999.999m" />
 
   <Currency Name="RusRubIikoNet" ResName="RubIikoNet" IsoName="RUBIIKONET" Comment="Рубль iiko.NET" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
+  <Currency Name="UkrainianHryvniaIikoNet" ResName="UahIikoNet" IsoName="UAHIIKONET" Comment="Украинская гривна iiko.NET" Male="false" FracPart="2" MaxPayInOut="99999999.99m" />
 </CurrenciesList>
