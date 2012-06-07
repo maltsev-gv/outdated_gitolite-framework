@@ -167,7 +167,7 @@
     <value>дней</value>
   </data>
   <data name="HelpHelperShowPopupRestaurantSettings" xml:space="preserve">
-    <value>Настройка конфигурации ресторана</value>
+    <value>Настройка конфигурации</value>
   </data>
   <data name="RestoGridEmpty" xml:space="preserve">
     <value>Список пуст</value>

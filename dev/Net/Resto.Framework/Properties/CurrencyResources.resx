@@ -360,6 +360,54 @@
   <data name="CurrencyConverterRubIikoNetKop3" xml:space="preserve">
     <value>копеек</value>
   </data>
+  <data name="UahIikoNetNumber" xml:space="preserve">
+    <value>Гривна iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNet1" xml:space="preserve">
+    <value>гривна iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNet2" xml:space="preserve">
+    <value>гривни iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNet3" xml:space="preserve">
+    <value>гривней iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNet4" xml:space="preserve">
+    <value>гривнах iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNet5" xml:space="preserve">
+    <value>гривны iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetAccusativeMany" xml:space="preserve">
+    <value>гривны iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetAccusativeOne" xml:space="preserve">
+    <value>гривна iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetDativeMany" xml:space="preserve">
+    <value>гривнам iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetDativeOne" xml:space="preserve">
+    <value>гривне iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetInstrumentalMany" xml:space="preserve">
+    <value>гривнами iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetInstrumentalOne" xml:space="preserve">
+    <value>гривной iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetPrepositionalOne" xml:space="preserve">
+    <value>гривне iiko.NET</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetKop1" xml:space="preserve">
+    <value>копейка</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetKop2" xml:space="preserve">
+    <value>копейки</value>
+  </data>
+  <data name="CurrencyConverterUahIikoNetKop3" xml:space="preserve">
+    <value>копеек</value>
+  </data>  
   <data name="CurrencyConverterEur1" xml:space="preserve">
     <value>евро</value>
   </data>
