@@ -46,9 +46,9 @@ namespace Resto.Framework.Common.Currency
         private static readonly ICurrency UkrainianHryvnia = new SimpleCurrencyImpl()
         {
             IsoName = "UAH",
-            CentName = "",
-            ShortName = "Đồng",
-            ShortNameForGui = "Đồng",
+            CentName = "коп.",
+            ShortName = "грн.",
+            ShortNameForGui = "грн.",
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
@@ -81,9 +81,9 @@ namespace Resto.Framework.Common.Currency
         private static readonly ICurrency UkrainianBonusHryvnia = new SimpleCurrencyImpl()
         {
             IsoName = "UAHIIKONET",
-            CentName = "",
-            ShortName = "Đồng",
-            ShortNameForGui = "Đồng",
+            CentName = "коп.",
+            ShortName = "грн. iiko.NET",
+            ShortNameForGui = "грн. iiko.NET",
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
