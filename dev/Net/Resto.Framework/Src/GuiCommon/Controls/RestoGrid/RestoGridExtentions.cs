@@ -187,7 +187,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает результат сравнения двух объектов для двух строк Грида.
+        /// Возвращает результат сравнения двух объектов для двух видимых строк Грида.
         /// Для объектов унаследованных от IComparable, вызывается соответсвующий метод CompareTo.
         /// </summary>
         public static int CustomCompareValues(this GridView gridView, CustomColumnSortEventArgs e)
@@ -197,29 +197,57 @@ namespace Resto.Framework.UI.Common
             IRestoGridRow record1 = gridView.GetRow<IRestoGridRow>(e.RowHandle1);
             IRestoGridRow record2 = gridView.GetRow<IRestoGridRow>(e.RowHandle2);
 
+            if (TryCustomCompareValues(record1, record2, e.Value1, e.Value2, e.SortOrder, out result))
+            {
+                return result;
+            }
+            string s1 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value1);
+            string s2 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value2);
+            return s1.CompareTo(s2);
+        }
+
+        /// <summary>
+        /// Возвращает результат сравнения двух объектов для двух строк Грида.
+        /// Для объектов унаследованных от IComparable, вызывается соответсвующий метод CompareTo.
+        /// </summary>
+        public static int CustomCompareValues(this GridView gridView, IRestoGridRow record1, IRestoGridRow record2, object value1, object value2, ColumnSortOrder order)
+        {
+            int result;
+
+            if (TryCustomCompareValues(record1, record2, value1, value2, order, out result))
+            {
+                return result;
+            }
+            string s1 = value1.ToString();
+            string s2 = value2.ToString();
+            return s1.CompareTo(s2);
+        }
+
+        private static bool TryCustomCompareValues(IRestoGridRow record1, IRestoGridRow record2, object value1, object value2, ColumnSortOrder order, out int result)
+        {
+            bool success = true;
+            result = 0;
+
             if (record1 == null || record1.IsEmptyRecord)
             {
-                result = e.SortOrder == ColumnSortOrder.Ascending ? 1 : -1;
+                result = order == ColumnSortOrder.Ascending ? 1 : -1;
             }
             else if (record2 == null || record2.IsEmptyRecord)
             {
-                result = e.SortOrder == ColumnSortOrder.Ascending ? -1 : 1;
+                result = order == ColumnSortOrder.Ascending ? -1 : 1;
             }
             else
             {
-                if ((e.Value1 is IComparable) && (e.Value2 is IComparable))
+                if ((value1 is IComparable) && (value2 is IComparable))
                 {
-                    result = ((e.Value1 as IComparable).CompareTo(e.Value2));
+                    result = ((value1 as IComparable).CompareTo(value2));
                 }
                 else
                 {
-                    string s1 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value1);
-                    string s2 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value2);
-                    result = s1.CompareTo(s2);
+                    success = false;
                 }
             }
-
-            return result;
+            return success;
         }
     }
 }
