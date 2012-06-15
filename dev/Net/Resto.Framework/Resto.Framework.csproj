@@ -978,9 +978,12 @@
     <Compile Include="Src\Common\Plugin\INavBarPlugin.cs" />
     <Compile Include="Src\Common\Print\Tags\TagLogo.cs" />
     <Compile Include="Src\Common\Print\Tags\TagPagecut.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagQRCode.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Logo.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Pagecut.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\QRCode.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\LogoFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\QRCodeFont.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.SchemaValidation.cs">
       <DependentUpon>Tape.cs</DependentUpon>
     </Compile>

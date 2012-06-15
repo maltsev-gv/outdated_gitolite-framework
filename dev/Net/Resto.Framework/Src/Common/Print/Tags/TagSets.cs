@@ -26,7 +26,8 @@ namespace Resto.CashServer.Agent.Print.Tags
              TagTable.Instance,
              TagBarCode.Instance,
              TagPagecut.Instance,
-             TagLogo.Instance
+             TagLogo.Instance,
+             TagQRCode.Instance
         };
 
         public static Dictionary<string, ITag> Full

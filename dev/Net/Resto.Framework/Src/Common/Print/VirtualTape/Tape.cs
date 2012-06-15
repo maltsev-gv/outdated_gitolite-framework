@@ -183,7 +183,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     .AppendFormat("    Font1: {0}", Fonts.Font1.Width).AppendLine()
                     .AppendFormat("    Font2: {0}", Fonts.Font2.Width).AppendLine()
                     .AppendFormat("    BarCode: {0}", Fonts.BarCode == null ? false : Fonts.BarCode.IsSupported).AppendLine()
-                    .AppendFormat("    Logo: {0}", Fonts.Logo == null ? false : Fonts.Logo.IsSupported).AppendLine();
+                    .AppendFormat("    Logo: {0}", Fonts.Logo == null ? false : Fonts.Logo.IsSupported).AppendLine()
+                    .AppendFormat("    QRCode: {0}", Fonts.QRCode == null ? false : Fonts.QRCode.IsSupported).AppendLine();
 
                 exsb.AppendLine("Formatted lines: ");
                 foreach (var line in lines)
@@ -322,7 +323,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         private void SetFontInternal(Font font)
         {
-            if (font != Fonts.Font0 && font != Fonts.Font1 && font != Fonts.Font2 && font != Fonts.BarCode && font != Fonts.Logo)
+            if (font != Fonts.Font0 && font != Fonts.Font1 && font != Fonts.Font2 && font != Fonts.BarCode && font != Fonts.Logo && font != Fonts.QRCode)
             {
                 throw new ArgumentOutOfRangeException(FontOutOfRange);
             }

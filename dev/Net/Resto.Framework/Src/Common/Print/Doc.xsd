@@ -74,7 +74,36 @@
         <xs:element name="f2" type="anyInput"/>
         <xs:element name="barcode" type="xs:string"/>
         <xs:element name="logo" type="xs:positiveInteger"/>
-		
+        <xs:element name="qrcode">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="size">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:enumeration value="tiny"/>
+                      <xs:enumeration value="small"/>
+                      <xs:enumeration value="normal"/>
+                      <xs:enumeration value="large"/>
+                      <xs:enumeration value="extralarge"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+                <xs:attribute name="correction">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:enumeration value="low"/>
+                      <xs:enumeration value="medium"/>
+                      <xs:enumeration value="high"/>
+                      <xs:enumeration value="ultra"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+        
         <xs:element name="split" type="anyInput"/>
         <xs:element name="cut" type="anyInput"/>
         <xs:element name="wrap" type="anyInput"/>

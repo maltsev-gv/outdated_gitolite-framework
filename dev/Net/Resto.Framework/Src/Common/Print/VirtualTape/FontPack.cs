@@ -70,6 +70,18 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
         }
 
+        private QRCodeFont qrCode;
+        public QRCodeFont QRCode
+        {
+            get { return qrCode; }
+            set
+            {
+                qrCode = value;
+                if (qrCode != null)
+                    qrCode.Id = TagQRCode.TagName;
+            }
+        }
+
         public Font this[string id]
         {
             get
