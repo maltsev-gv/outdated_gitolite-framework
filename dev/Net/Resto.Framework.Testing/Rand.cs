@@ -41,6 +41,12 @@ namespace Resto.Framework.Testing
         }
 
         [Pure]
+        public static int GetRandomSignum()
+        {
+            return WriteLog("Random signum: ", GetRandomBoolInternal() ? 1 : -1);
+        }
+
+        [Pure]
         public static char GetRandomChar()
         {
             return WriteLog("Random char: ", GetRandomCharInternal());
