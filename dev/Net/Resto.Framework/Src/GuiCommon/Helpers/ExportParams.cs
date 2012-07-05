@@ -115,6 +115,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         public Dictionary<string, object> ColumnsTags { get; set; }
 
+        public Dictionary<string, IFormatProvider> ColumnsFormatProviders { get; set; }
+
         public IList<string> ReportsCaptions { get; set;}
 
         public IList<IList<string>> ReportsCaptionDetails { get; set; }
