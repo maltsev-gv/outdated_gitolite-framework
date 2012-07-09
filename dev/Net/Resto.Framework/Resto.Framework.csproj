@@ -969,6 +969,7 @@
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
     <Compile Include="Src\Common\LazyObject.cs" />
     <Compile Include="Src\Common\ListMultiDictionary.cs" />
+    <Compile Include="Src\Common\Log\ILogFactoryExtensions.cs" />
     <Compile Include="Src\Common\Log\ILoggingFactory.cs" />
     <Compile Include="Src\Common\MoneyUtils.cs" />
     <Compile Include="Src\Common\ObjectPaths\ObjectPathObservable.cs" />
