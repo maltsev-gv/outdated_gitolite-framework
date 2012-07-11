@@ -477,6 +477,9 @@ namespace Resto.Framework.Common.Currency
     ///<summary>Рубль iiko.NET</summary>
     public sealed class RusRubIikoNetNumber { public static string IsoName = "RUBIIKONET"; }
 
+    ///<summary>Украинская гривна iiko.NET</summary>
+    public sealed class UkrainianHryvniaIikoNetNumber { public static string IsoName = "UAHIIKONET"; }
+
 
     public static partial class CurrencyHelper
     {
@@ -4278,6 +4281,30 @@ namespace Resto.Framework.Common.Currency
                 GetResourceStringIfExists("CurrencyConverterRubIikoNetInstrumentalOne"),
                 GetResourceStringIfExists("CurrencyConverterRubIikoNetInstrumentalMany"),
                 GetResourceStringIfExists("CurrencyConverterRubIikoNetPrepositionalOne"));
+                
+			//UAHIIKONET - Украинская гривна iiko.NET
+            Register(UkrainianHryvniaIikoNetNumber.IsoName, 
+				2, 
+				99999999.99m, 
+				true, 
+				CurrencyResources.UkrainianHryvniaIikoNetNumber, 
+				false,
+                GetResourceStringIfExists("CurrencyConverterUahIikoNet1"), 
+                GetResourceStringIfExists("CurrencyConverterUahIikoNet2"), 
+                GetResourceStringIfExists("CurrencyConverterUahIikoNet3"), 
+                GetResourceStringIfExists("CurrencyConverterUahIikoNet4"), 
+                GetResourceStringIfExists("CurrencyConverterUahIikoNet5"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetKop1"),  
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetKop2"), 
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetKop3"),
+                
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetDativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetDativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetAccusativeOne"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetAccusativeMany"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetInstrumentalOne"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetInstrumentalMany"),
+                GetResourceStringIfExists("CurrencyConverterUahIikoNetPrepositionalOne"));
                 
             ConfigurationManager.GetSection("currency-names");
         }
