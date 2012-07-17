@@ -991,6 +991,7 @@
     <Compile Include="Src\Common\Search\ISearchable{T}.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
+    <Compile Include="Src\Common\UiDispatcher.DispatcherScheduler.cs" />
     <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
     <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs" />
     <Compile Include="Src\Common\XmlSerialization\ArgumentsSerializer.cs" />

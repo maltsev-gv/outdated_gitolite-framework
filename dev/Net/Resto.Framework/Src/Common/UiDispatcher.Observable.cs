@@ -6,6 +6,13 @@ namespace Resto.Framework.Common
 {
     public static partial class UiDispatcher
     {
+        /// <summary>
+        /// Уведомляет наблюдателей в потоке диспетчера.
+        /// </summary>
+        /// <remarks>
+        /// Если входящее уведомление приходит из потока диспетчера, наблюдатели уведомляются синхронно.
+        /// Если входящее уведомление приходит не из потока диспетчера, наблюдатели уведомляются асинхронно.
+        /// </remarks>
         public static IObservable<TSource> ObserveOnUiDispatcher<TSource>([NotNull] this IObservable<TSource> source)
         {
             if (source == null)
