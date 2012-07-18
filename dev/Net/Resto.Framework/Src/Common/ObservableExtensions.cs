@@ -65,6 +65,7 @@ namespace Resto.Framework.Common
         [NotNull]
         [Pure]
         public static IObservable<TDest> OfType<TSource, TDest>([NotNull] this IObservable<TSource> source)
+            where TDest : TSource
         {
             if (source == null)
                 throw new ArgumentNullException("source");
