@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -69,7 +69,7 @@ namespace Resto.Framework.Common
 
         #endregion
 
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof (GuiUtil));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(GuiUtil));
         public static ShowErrorFormDelegate ShowErrorForm;
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, CallingConvention = CallingConvention.Winapi)]
@@ -93,7 +93,7 @@ namespace Resto.Framework.Common
             {
                 if (control is Form)
                 {
-                    form = (Form) control;
+                    form = (Form)control;
                     break;
                 }
             }
@@ -101,7 +101,7 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Выполняет runnable в GUI-потоке после всех событий в очереди.
+        /// Р’С‹РїРѕР»РЅСЏРµС‚ runnable РІ GUI-РїРѕС‚РѕРєРµ РїРѕСЃР»Рµ РІСЃРµС… СЃРѕР±С‹С‚РёР№ РІ РѕС‡РµСЂРµРґРё.
         /// </summary>
         /// <param name="runnable"></param>
         public static void InvokeLater(Runnable runnable)
@@ -113,21 +113,21 @@ namespace Resto.Framework.Common
             }
             else
             {
-                //TODO: придумать способ получше
+                //TODO: РїСЂРёРґСѓРјР°С‚СЊ СЃРїРѕСЃРѕР± РїРѕР»СѓС‡С€Рµ
                 ThreadPool.QueueUserWorkItem(
                     delegate
+                    {
+                        try
                         {
-                            try
-                            {
-                                form.Invoke(runnable);
-                            }
-                            catch (Exception e)
-                            {
-                                logWrapper.Log.Error(
-                                    string.Format("GuiUtil.ExecLater failed for {0}:{1}", runnable.Target,
-                                                  runnable.Method), e);
-                            }
-                        });
+                            form.Invoke(runnable);
+                        }
+                        catch (Exception e)
+                        {
+                            logWrapper.Log.Error(
+                                string.Format("GuiUtil.ExecLater failed for {0}:{1}", runnable.Target,
+                                              runnable.Method), e);
+                        }
+                    });
             }
         }
 
@@ -144,18 +144,18 @@ namespace Resto.Framework.Common
         #region General
 
         /// <summary>
-        /// Выводит модальный диалог.
+        /// Р’С‹РІРѕРґРёС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі.
         /// </summary>
-        /// <param name="owner">Родительская форма.</param>
-        /// <param name="text">Сообщение.</param>
-        /// <param name="caption">Заголовок.</param>
-        /// <param name="buttons">Кнопки.</param>
-        /// <param name="icon">Иконка</param>
-        /// <param name="defaultButton">Кнопка по умолчанию. Срабатывает по Enter.</param>
-        /// <param name="cancelButton">Кнопка отмены. Срабатывает по Esc.</param>
-        /// <param name="buttonCaptions">Текст для кнопок. Может содержать только кнопки для замены, для тех,
-        /// которые не будут перечислены будет использован текст по умолчанию.</param>
-        /// <returns>Результат, нажатой кнопки.</returns>
+        /// <param name="owner">Р РѕРґРёС‚РµР»СЊСЃРєР°СЏ С„РѕСЂРјР°.</param>
+        /// <param name="text">РЎРѕРѕР±С‰РµРЅРёРµ.</param>
+        /// <param name="caption">Р—Р°РіРѕР»РѕРІРѕРє.</param>
+        /// <param name="buttons">РљРЅРѕРїРєРё.</param>
+        /// <param name="icon">РРєРѕРЅРєР°</param>
+        /// <param name="defaultButton">РљРЅРѕРїРєР° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ. РЎСЂР°Р±Р°С‚С‹РІР°РµС‚ РїРѕ Enter.</param>
+        /// <param name="cancelButton">РљРЅРѕРїРєР° РѕС‚РјРµРЅС‹. РЎСЂР°Р±Р°С‚С‹РІР°РµС‚ РїРѕ Esc.</param>
+        /// <param name="buttonCaptions">РўРµРєСЃС‚ РґР»СЏ РєРЅРѕРїРѕРє. РњРѕР¶РµС‚ СЃРѕРґРµСЂР¶Р°С‚СЊ С‚РѕР»СЊРєРѕ РєРЅРѕРїРєРё РґР»СЏ Р·Р°РјРµРЅС‹, РґР»СЏ С‚РµС…,
+        /// РєРѕС‚РѕСЂС‹Рµ РЅРµ Р±СѓРґСѓС‚ РїРµСЂРµС‡РёСЃР»РµРЅС‹ Р±СѓРґРµС‚ РёСЃРїРѕР»СЊР·РѕРІР°РЅ С‚РµРєСЃС‚ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.</param>
+        /// <returns>Р РµР·СѓР»СЊС‚Р°С‚, РЅР°Р¶Р°С‚РѕР№ РєРЅРѕРїРєРё.</returns>
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
                                                   [NotNull] DialogResult[] buttons,
                                                   MessageBoxIcon icon, DialogResult defaultButton,
@@ -168,27 +168,27 @@ namespace Resto.Framework.Common
                 {
                     dialog.KeyDown +=
                         (sender, e) =>
+                        {
+                            if (e.KeyCode == Keys.Escape)
                             {
-                                if (e.KeyCode == Keys.Escape)
-                                {
-                                    dialog.DialogResult = cancelButton;
-                                    dialog.Close();
-                                }
-                            };
+                                dialog.DialogResult = cancelButton;
+                                dialog.Close();
+                            }
+                        };
                 }
                 if (buttonCaptions.Any())
                 {
                     dialog.ControlAdded +=
                         (sender, e) =>
+                        {
+                            var button = e.Control as SimpleButton;
+                            if (button != null && buttonCaptions.ContainsKey(button.DialogResult))
                             {
-                                var button = e.Control as SimpleButton;
-                                if (button != null && buttonCaptions.ContainsKey(button.DialogResult))
-                                {
-                                    button.MinimumSize = button.Size;
-                                    button.Text = buttonCaptions[button.DialogResult];
-                                    button.Width = ((IXtraResizableControl) button).MinSize.Width;
-                                }
-                            };
+                                button.MinimumSize = button.Size;
+                                button.Text = buttonCaptions[button.DialogResult];
+                                button.Width = ((IXtraResizableControl)button).MinSize.Width;
+                            }
+                        };
                 }
                 return
                     dialog.ShowMessageBoxDialog(new XtraMessageBoxArgs(owner, text, caption, buttons,
@@ -202,11 +202,11 @@ namespace Resto.Framework.Common
         #region Confirmation
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками подтверждения и отмены с заголовком диалога по умолчанию.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ Рё РѕС‚РјРµРЅС‹ СЃ Р·Р°РіРѕР»РѕРІРєРѕРј РґРёР°Р»РѕРіР° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.
         /// </summary>
         /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
-        /// <param name="message">Текст для отображения в диалоге.</param>
-        /// <param name="confirmButtonCaption">Текст для отображения в кнопке подтверждения.</param>
+        /// <param name="message">РўРµРєСЃС‚ РґР»СЏ РѕС‚РѕР±СЂР°Р¶РµРЅРёСЏ РІ РґРёР°Р»РѕРіРµ.</param>
+        /// <param name="confirmButtonCaption">РўРµРєСЃС‚ РґР»СЏ РѕС‚РѕР±СЂР°Р¶РµРЅРёСЏ РІ РєРЅРѕРїРєРµ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ.</param>
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string message,
                                                           string confirmButtonCaption)
         {
@@ -215,7 +215,7 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения можно менять.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ Рё РѕС‚РјРµРЅС‹. Р—Р°РіРѕР»РѕРІРѕРє РєРЅРѕРїРєРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ РјРѕР¶РЅРѕ РјРµРЅСЏС‚СЊ.
         /// </summary>
         /// <param name="owner"></param>
         /// <param name="text"></param>
@@ -225,14 +225,14 @@ namespace Resto.Framework.Common
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string text, string caption,
                                                           string confirmButtonCaption)
         {
-            return ShowMessageBox(owner, text, caption, new[] {DialogResult.Yes, DialogResult.Cancel},
+            return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.Cancel },
                                   MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                                  new Dictionary<DialogResult, string> {{DialogResult.Yes, confirmButtonCaption}});
+                                  new Dictionary<DialogResult, string> { { DialogResult.Yes, confirmButtonCaption } });
         }
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками подтверждения, альтернативного выбора и отмены. 
-        /// Заголовок кнопки подтверждения и альтернативного выбора можно менять.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ, Р°Р»СЊС‚РµСЂРЅР°С‚РёРІРЅРѕРіРѕ РІС‹Р±РѕСЂР° Рё РѕС‚РјРµРЅС‹. 
+        /// Р—Р°РіРѕР»РѕРІРѕРє РєРЅРѕРїРєРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ Рё Р°Р»СЊС‚РµСЂРЅР°С‚РёРІРЅРѕРіРѕ РІС‹Р±РѕСЂР° РјРѕР¶РЅРѕ РјРµРЅСЏС‚СЊ.
         /// </summary>
         /// <param name="owner"></param>
         /// <param name="text"></param>
@@ -243,15 +243,14 @@ namespace Resto.Framework.Common
         public static DialogResult ShowExtraConfirmationDialog(IWin32Window owner, string text, string caption,
                                                                string yesButtonCaption, string noButtonCaption)
         {
-            return ShowMessageBox(owner, text, caption, new[] {DialogResult.Yes, DialogResult.No, DialogResult.Cancel},
+            return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
                                   MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                                  new Dictionary<DialogResult, string>
-                                      {{DialogResult.Yes, yesButtonCaption}, {DialogResult.No, noButtonCaption}});
+                                  new Dictionary<DialogResult, string> { { DialogResult.Yes, yesButtonCaption }, { DialogResult.No, noButtonCaption } });
         }
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками подтверждения, альтернативного выбора и отмены. 
-        /// Заголовок всех кнопок можно менять.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ, Р°Р»СЊС‚РµСЂРЅР°С‚РёРІРЅРѕРіРѕ РІС‹Р±РѕСЂР° Рё РѕС‚РјРµРЅС‹. 
+        /// Р—Р°РіРѕР»РѕРІРѕРє РІСЃРµС… РєРЅРѕРїРѕРє РјРѕР¶РЅРѕ РјРµРЅСЏС‚СЊ.
         /// </summary>
         public static DialogResult ShowExtraConfirmationDialog(IWin32Window owner, string text, string caption,
                                                                string yesButtonCaption, string noButtonCaption, string cancelButtonCaption)
@@ -265,8 +264,8 @@ namespace Resto.Framework.Common
         #region Yes/No
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
-        /// клавиша Escape работает как нажатие кнопки "Нет"
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё "Р”Р°" Рё "РќРµС‚", РІ РєРѕС‚РѕСЂРѕРј
+        /// РєР»Р°РІРёС€Р° Escape СЂР°Р±РѕС‚Р°РµС‚ РєР°Рє РЅР°Р¶Р°С‚РёРµ РєРЅРѕРїРєРё "РќРµС‚"
         /// </summary>
         public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message)
         {
@@ -274,8 +273,8 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
-        /// клавиша Escape работает как нажатие кнопки "Нет"
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё "Р”Р°" Рё "РќРµС‚", РІ РєРѕС‚РѕСЂРѕРј
+        /// РєР»Р°РІРёС€Р° Escape СЂР°Р±РѕС‚Р°РµС‚ РєР°Рє РЅР°Р¶Р°С‚РёРµ РєРЅРѕРїРєРё "РќРµС‚"
         /// </summary>
         /// <param name="owner"></param>
         /// <param name="message"></param>
@@ -284,8 +283,32 @@ namespace Resto.Framework.Common
         public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message, string caption)
         {
             return
-                ShowMessageBox(owner, message, caption, new[] {DialogResult.Yes, DialogResult.No},
+                ShowMessageBox(owner, message, caption, new[] { DialogResult.Yes, DialogResult.No },
                                MessageBoxIcon.Question, DialogResult.Yes, DialogResult.No,
+                               new Dictionary<DialogResult, string>());
+        }
+
+        /// <summary>
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё "Р”Р°" Рё "РћС‚РјРµРЅР°"
+        /// </summary>
+        public static DialogResult ShowYesCancelMessageBox(IWin32Window owner, string message)
+        {
+            return
+                ShowMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption,
+                               new[] { DialogResult.Yes, DialogResult.Cancel },
+                               MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                               new Dictionary<DialogResult, string>());
+        }
+
+        /// <summary>
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃ РєРЅРѕРїРєР°РјРё "Р”Р°", "РќРµС‚" Рё "РћС‚РјРµРЅР°"
+        /// </summary>
+        public static DialogResult ShowYesNРѕCancelMessageBox(IWin32Window owner, string message)
+        {
+            return
+                ShowMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption,
+                               new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
+                               MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
                                new Dictionary<DialogResult, string>());
         }
 
@@ -298,13 +321,13 @@ namespace Resto.Framework.Common
             var form = new XtraMessageBoxForm();
             form.KeyDown +=
                 (sender, e) =>
+                {
+                    if (e.KeyCode == Keys.Escape)
                     {
-                        if (e.KeyCode == Keys.Escape)
-                        {
-                            form.DialogResult = DialogResult.No;
-                            form.Close();
-                        }
-                    };
+                        form.DialogResult = DialogResult.No;
+                        form.Close();
+                    }
+                };
             form.FormBorderStyle = FormBorderStyle.FixedSingle;
             form.StartPosition = FormStartPosition.CenterParent;
             form.ControlBox = true;
@@ -345,19 +368,19 @@ namespace Resto.Framework.Common
             switch (buttons)
             {
                 case MessageBoxButtons.OK:
-                    return new[] {DialogResult.OK};
+                    return new[] { DialogResult.OK };
                 case MessageBoxButtons.OKCancel:
-                    return new[] {DialogResult.OK, DialogResult.Cancel};
+                    return new[] { DialogResult.OK, DialogResult.Cancel };
                 case MessageBoxButtons.YesNo:
-                    return new[] {DialogResult.Yes, DialogResult.No};
+                    return new[] { DialogResult.Yes, DialogResult.No };
                 case MessageBoxButtons.RetryCancel:
-                    return new[] {DialogResult.Retry, DialogResult.Cancel};
+                    return new[] { DialogResult.Retry, DialogResult.Cancel };
                 case MessageBoxButtons.YesNoCancel:
-                    return new[] {DialogResult.Yes, DialogResult.No, DialogResult.Cancel};
+                    return new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel };
                 case MessageBoxButtons.AbortRetryIgnore:
-                    return new[] {DialogResult.Abort, DialogResult.Retry, DialogResult.Ignore};
+                    return new[] { DialogResult.Abort, DialogResult.Retry, DialogResult.Ignore };
                 default:
-                    return new[] {DialogResult.OK};
+                    return new[] { DialogResult.OK };
             }
         }
 
@@ -380,60 +403,60 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Показывает модальный диалог сообщения об ошибке с данным текстом сообщения 
-        /// и данным заголовком.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃРѕРѕР±С‰РµРЅРёСЏ РѕР± РѕС€РёР±РєРµ СЃ РґР°РЅРЅС‹Рј С‚РµРєСЃС‚РѕРј СЃРѕРѕР±С‰РµРЅРёСЏ 
+        /// Рё РґР°РЅРЅС‹Рј Р·Р°РіРѕР»РѕРІРєРѕРј.
         /// </summary>
         /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
-        /// <param name="text">Текст сообщения об ошибке.</param>
-        /// <param name="caption">Заголовок окна сообщения.</param>
+        /// <param name="text">РўРµРєСЃС‚ СЃРѕРѕР±С‰РµРЅРёСЏ РѕР± РѕС€РёР±РєРµ.</param>
+        /// <param name="caption">Р—Р°РіРѕР»РѕРІРѕРє РѕРєРЅР° СЃРѕРѕР±С‰РµРЅРёСЏ.</param>
         public static void ShowErrorMessage(IWin32Window owner, string text, string caption)
         {
-            ShowMessageBox(owner, text, caption, new[] {DialogResult.OK},
+            ShowMessageBox(owner, text, caption, new[] { DialogResult.OK },
                            SystemIcons.Error, 0, MessageBoxIcon.Error);
         }
 
         /// <summary>
-        /// Показывает модальный диалог сообщения об ошибке с данным текстом сообщения и с заголовком по умолчанию.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃРѕРѕР±С‰РµРЅРёСЏ РѕР± РѕС€РёР±РєРµ СЃ РґР°РЅРЅС‹Рј С‚РµРєСЃС‚РѕРј СЃРѕРѕР±С‰РµРЅРёСЏ Рё СЃ Р·Р°РіРѕР»РѕРІРєРѕРј РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.
         /// </summary>
         /// <param name="owner">An object that serves as a dialog box's top-level window and owner. </param>
-        /// <param name="text">Текст сообщения об ошибке.</param>
+        /// <param name="text">РўРµРєСЃС‚ СЃРѕРѕР±С‰РµРЅРёСЏ РѕР± РѕС€РёР±РєРµ.</param>
         public static void ShowErrorMessage(IWin32Window owner, string text)
         {
             ShowErrorMessage(owner, text, Resources.ErrorMessageCaption);
         }
 
         /// <summary>
-        /// Показывает модальный диалог сообщения предупреждения с кнопками "Да", "Отмена".
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі СЃРѕРѕР±С‰РµРЅРёСЏ РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёСЏ СЃ РєРЅРѕРїРєР°РјРё "Р”Р°", "РћС‚РјРµРЅР°".
         /// </summary>
         /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
-        /// <param name="text">Текст предупреждающего сообщения.</param>
+        /// <param name="text">РўРµРєСЃС‚ РїСЂРµРґСѓРїСЂРµР¶РґР°СЋС‰РµРіРѕ СЃРѕРѕР±С‰РµРЅРёСЏ.</param>
         public static DialogResult ShowWarningMessage(IWin32Window owner, string text)
         {
             return ShowMessageBox(owner, text, Resources.GuiUtilWarningMessageCaption,
-                                  new[] {DialogResult.Yes, DialogResult.Cancel},
+                                  new[] { DialogResult.Yes, DialogResult.Cancel },
                                   SystemIcons.Warning, 0, MessageBoxIcon.Warning);
         }
 
         /// <summary>
-        /// Показывает модальный диалог информационного сообщения.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅРѕРіРѕ СЃРѕРѕР±С‰РµРЅРёСЏ.
         /// </summary>
         /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
-        /// <param name="text">Текст информационного сообщения.</param>
-        /// <param name="caption">Заголовок сообщения.</param>
+        /// <param name="text">РўРµРєСЃС‚ РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅРѕРіРѕ СЃРѕРѕР±С‰РµРЅРёСЏ.</param>
+        /// <param name="caption">Р—Р°РіРѕР»РѕРІРѕРє СЃРѕРѕР±С‰РµРЅРёСЏ.</param>
         public static void ShowInfoMessage(IWin32Window owner, string text, string caption)
         {
-            ShowMessageBox(owner, text, caption, new[] {DialogResult.OK},
+            ShowMessageBox(owner, text, caption, new[] { DialogResult.OK },
                            SystemIcons.Information, 0, MessageBoxIcon.Information);
         }
 
         /// <summary>
-        /// Показывает модальный диалог информационного сообщения с заголовком по умолчанию.
+        /// РџРѕРєР°Р·С‹РІР°РµС‚ РјРѕРґР°Р»СЊРЅС‹Р№ РґРёР°Р»РѕРі РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅРѕРіРѕ СЃРѕРѕР±С‰РµРЅРёСЏ СЃ Р·Р°РіРѕР»РѕРІРєРѕРј РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.
         /// </summary>
         /// <param name="owner">An object that serves as a dialog box's top-level window and owner.</param>
-        /// <param name="text">Текст информационного сообщения.</param>
+        /// <param name="text">РўРµРєСЃС‚ РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅРѕРіРѕ СЃРѕРѕР±С‰РµРЅРёСЏ.</param>
         public static void ShowInfoMessage(IWin32Window owner, string text)
         {
-            ShowMessageBox(owner, text, Resources.GuiUtilInfoMessageCaption, new[] {DialogResult.OK},
+            ShowMessageBox(owner, text, Resources.GuiUtilInfoMessageCaption, new[] { DialogResult.OK },
                            SystemIcons.Information, 0, MessageBoxIcon.Information);
         }
 
@@ -452,7 +475,7 @@ namespace Resto.Framework.Common
 
         #endregion
 
-        #region Работа с Color
+        #region Р Р°Р±РѕС‚Р° СЃ Color
 
         public static Color ErrorBackColor
         {
@@ -462,20 +485,20 @@ namespace Resto.Framework.Common
         public static Color MakeDarker(Color color)
         {
             const double factor = 0.7;
-            int a = Math.Max(0, (int) (color.A*factor));
-            int r = Math.Max(0, (int) (color.R*factor));
-            int g = Math.Max(0, (int) (color.G*factor));
-            int b = Math.Max(0, (int) (color.B*factor));
+            int a = Math.Max(0, (int)(color.A * factor));
+            int r = Math.Max(0, (int)(color.R * factor));
+            int g = Math.Max(0, (int)(color.G * factor));
+            int b = Math.Max(0, (int)(color.B * factor));
             return Color.FromArgb(a, r, g, b);
         }
 
         public static Color MakeBrighter(Color color)
         {
             const double factor = 0.7;
-            int a = Math.Min(255, (int) (color.A/factor));
-            int r = Math.Min(255, (int) (color.R/factor));
-            int g = Math.Min(255, (int) (color.G/factor));
-            int b = Math.Min(255, (int) (color.B/factor));
+            int a = Math.Min(255, (int)(color.A / factor));
+            int r = Math.Min(255, (int)(color.R / factor));
+            int g = Math.Min(255, (int)(color.G / factor));
+            int b = Math.Min(255, (int)(color.B / factor));
             return Color.FromArgb(a, r, g, b);
         }
 
