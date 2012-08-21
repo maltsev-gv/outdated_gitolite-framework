@@ -182,9 +182,9 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     .AppendFormat("    Font0: {0}", Fonts.Font0.Width).AppendLine()
                     .AppendFormat("    Font1: {0}", Fonts.Font1.Width).AppendLine()
                     .AppendFormat("    Font2: {0}", Fonts.Font2.Width).AppendLine()
-                    .AppendFormat("    BarCode: {0}", Fonts.BarCode == null ? false : Fonts.BarCode.IsSupported).AppendLine()
-                    .AppendFormat("    Logo: {0}", Fonts.Logo == null ? false : Fonts.Logo.IsSupported).AppendLine()
-                    .AppendFormat("    QRCode: {0}", Fonts.QRCode == null ? false : Fonts.QRCode.IsSupported).AppendLine();
+                    .AppendFormat("    BarCode: {0}", Fonts.BarCode != null && Fonts.BarCode.IsSupported).AppendLine()
+                    .AppendFormat("    Logo: {0}", Fonts.Logo != null && Fonts.Logo.IsSupported).AppendLine()
+                    .AppendFormat("    QRCode: {0}", Fonts.QRCode != null && Fonts.QRCode.IsSupported).AppendLine();
 
                 exsb.AppendLine("Formatted lines: ");
                 foreach (var line in lines)
@@ -199,7 +199,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
         }
 
-        private XmlNode PreProcessDocument(XmlNode node)
+        private static XmlNode PreProcessDocument(XmlNode node)
         {
             var doc = new XmlDocument();
             using (var writer = doc.CreateNavigator().AppendChild())
@@ -209,7 +209,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         public void Print(XNode node, Dictionary<string, ITag> tags)
         {
-            XmlReader reader = node.CreateReader();
+            var reader = node.CreateReader();
             var doc = new XmlDocument();
             doc.Load(reader);
             Print(doc.DocumentElement, tags);
