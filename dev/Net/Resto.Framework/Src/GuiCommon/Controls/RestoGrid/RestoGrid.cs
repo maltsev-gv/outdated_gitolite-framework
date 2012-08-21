@@ -1107,9 +1107,7 @@ namespace Resto.Framework.UI.Common
                     addItem.Click += delegate
                     {
                         if (ContextAction != null)
-                            ContextAction(this,
-                                          new ContextMenuActionArgs(info.RowHandle,
-                                                                    ActionType.ADD));
+                            ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.ADD));
                     };
                     menu.Items.Add(addItem);
                 }
@@ -1298,6 +1296,9 @@ namespace Resto.Framework.UI.Common
     {
         ADD,
         EDIT,
-        REMOVE
+        REMOVE,
+        COPY,
+        CUT,
+        PASTE
     }
 }
