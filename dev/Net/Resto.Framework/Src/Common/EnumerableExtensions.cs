@@ -748,6 +748,16 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
+        public static IEnumerable<T> Intersect<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
+        {
+            if (first == null) throw new ArgumentNullException("first");
+            if (second == null) throw new ArgumentNullException("second");
+            if (getKey == null) throw new ArgumentNullException("getKey");
+
+            return first.Intersect(second, new EqualityComparerByKey<T, U>(getKey));
+        }
+
+        [NotNull]
         public static IEnumerable<U> UpCast<T, U>([NotNull] this IEnumerable<T> sequence) where T : U
         {
             return sequence.Cast<U>();
