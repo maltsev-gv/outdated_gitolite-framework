@@ -1,37 +1,38 @@
 using System.Windows.Forms;
 using Resto.Framework.Properties;
+
 namespace Resto.Framework.UI.Common
 {
     public class DefaultMenuItemsFactory
     {
         public virtual ToolStripMenuItem CreateCopyItem()
         {
-            return new ToolStripMenuItem(Resources.Copy);
+            return new RestoGridToolStripMenuItem(Resources.Copy, ActionType.COPY);
         }
 
         public virtual ToolStripMenuItem CreateCutItem()
         {
-            return new ToolStripMenuItem(Resources.Cut);
+            return new RestoGridToolStripMenuItem(Resources.Cut, ActionType.CUT);
         }
 
         public virtual ToolStripMenuItem CreatePasteItem()
         {
-            return new ToolStripMenuItem(Resources.Paste);
+            return new RestoGridToolStripMenuItem(Resources.Paste, ActionType.PASTE);
         }
 
         public virtual ToolStripMenuItem CreateAddItem()
         {
-            return new ToolStripMenuItem(Resources.Add);
+            return new RestoGridToolStripMenuItem(Resources.Add, ActionType.ADD);
         }
 
         public virtual ToolStripMenuItem CreateEditItem()
         {
-            return new ToolStripMenuItem(Resources.Edit);
+            return new RestoGridToolStripMenuItem(Resources.Edit, ActionType.EDIT);
         }
 
         public virtual ToolStripMenuItem CreateDeleteItem()
         {
-            return new ToolStripMenuItem(Resources.Delete);
+            return new RestoGridToolStripMenuItem(Resources.Delete, ActionType.REMOVE);
         }
     }
 }

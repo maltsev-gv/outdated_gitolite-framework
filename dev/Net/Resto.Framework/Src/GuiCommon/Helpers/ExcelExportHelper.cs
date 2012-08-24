@@ -226,7 +226,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     link.ExpandAll = true;
                     link.ExportDetails = true;
                     link.ExportAll = (mode == ExportMode.Simple);
-                    link.ExportCellsAsDisplayText = (ExportParams.Modes | ExportModes.ExportAsText) == ExportModes.ExportAsText;
+                    link.ExportCellsAsDisplayText = (ExportParams.Modes & ExportModes.ExportAsText) == ExportModes.ExportAsText;
                     // 6) экспортируем
                     link.ExportTo(true);
                 }
@@ -284,6 +284,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     {
                         clmn.Tag = tag;
                     }
+
+                    IFormatProvider formatProvider;
+                    if (ExportParams.ColumnsFormatProviders.TryGetValue(clmn.Name, out formatProvider))
+                        clmn.DisplayFormat.Format = formatProvider;
                 }
 
                 List<string> generatedFilesNames = new List<string>();
@@ -484,6 +488,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // копируем настройки исходного грида 
             MemoryStream viewSettings = null;
             Dictionary<string, object> columnsTags = new Dictionary<string, object>();
+            var columnsFormatProviders = new Dictionary<string, IFormatProvider>();
             if (view != null)
             {
                 viewSettings = new MemoryStream(1024);
@@ -493,6 +498,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 foreach (GridColumn clmn in view.Columns)
                 {
                     columnsTags[clmn.Name] = clmn.Tag;
+                    columnsFormatProviders[clmn.Name] = clmn.DisplayFormat.Format;
                 }
             }
 
@@ -534,6 +540,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     CustomSummaryDelegate = GetEventDelegate(view, "customSummaryCalculate") as CustomSummaryEventHandler,
                     CustomColumnDisplayTextDelegate = GetEventDelegate(view, "customColumnDisplayText") as CustomColumnDisplayTextEventHandler,
                     ColumnsTags = columnsTags,
+                    ColumnsFormatProviders = columnsFormatProviders,
                     AdditionalProcessors = additionalProcessors
                 };
 

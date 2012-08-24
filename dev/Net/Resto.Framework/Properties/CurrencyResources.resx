@@ -302,7 +302,7 @@
   </data>
   <data name="CurrencyConverterRubPrepositionalOne" xml:space="preserve">
     <value>рубле</value>
-  </data>  
+  </data>
   <data name="CurrencyConverterRubKop1" xml:space="preserve">
     <value>копейка</value>
   </data>
@@ -360,7 +360,7 @@
   <data name="CurrencyConverterRubIikoNetKop3" xml:space="preserve">
     <value>копеек</value>
   </data>
-  <data name="UahIikoNetNumber" xml:space="preserve">
+  <data name="UkrainianHryvniaIikoNetNumber" xml:space="preserve">
     <value>Гривна iiko.NET</value>
   </data>
   <data name="CurrencyConverterUahIikoNet1" xml:space="preserve">
@@ -407,7 +407,7 @@
   </data>
   <data name="CurrencyConverterUahIikoNetKop3" xml:space="preserve">
     <value>копеек</value>
-  </data>  
+  </data>
   <data name="CurrencyConverterEur1" xml:space="preserve">
     <value>евро</value>
   </data>

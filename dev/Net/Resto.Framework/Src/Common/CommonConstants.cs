@@ -170,6 +170,8 @@ namespace Resto.Framework.Common
 
         public const int MaxDeliveryCommentLength = 500;
 
+        public const int MaxDeliverySourceKeyLength = 20;
+
         public const int MaxCustomerNameLength = 60;
 
         public const int MaxCustomerSurnameLength = 60;

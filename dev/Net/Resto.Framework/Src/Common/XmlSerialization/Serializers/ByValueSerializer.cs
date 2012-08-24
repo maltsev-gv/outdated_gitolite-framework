@@ -115,7 +115,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             }
 
             var converter = SerializersManager.GetSerializer(actualType);
-            return new ByValue<T>((T)converter.ReadObjectContentFromElement(reader, byValue, context));
+            return new ByValue<T>((T)converter.ReadObjectContentFromElement(reader, true, context));
         }
 
         [NotNull]

@@ -4,6 +4,7 @@ using System.Text;
 using System.Collections.Specialized;
 using System.Linq;
 using Resto.Framework.Properties;
+using System.Globalization;
 
 namespace Resto.Framework.Common.Currency
 {
@@ -485,13 +486,13 @@ namespace Resto.Framework.Common.Currency
                 var additionalCurrencyFormat = "D" + currency.FractionalPartLength();
                 var valueOfAdditionalCurrencyUnitString = valueOfAdditionalCurrencyUnit.ToString(additionalCurrencyFormat);
                 return string.Format("{0} {1} {2} {3}",
-                    valueOfMainCurrencyUnit,
+                    valueOfMainCurrencyUnit.ToString(CultureInfo.CurrentUICulture),
                     currency.ShortName,
-                    valueOfAdditionalCurrencyUnitString,
+                    valueOfAdditionalCurrencyUnitString.ToString(CultureInfo.CurrentUICulture),
                     currency.CentName);
 
             }
-            return string.Format("{0} {1}", valueOfMainCurrencyUnit, CurrencyProvider.Currency.ShortName);            
+            return string.Format("{0} {1}", valueOfMainCurrencyUnit.ToString(CultureInfo.CurrentUICulture), CurrencyProvider.Currency.ShortName);            
         }
 
         /// <summary>
@@ -525,7 +526,7 @@ namespace Resto.Framework.Common.Currency
         public static string MoneyToShortString(this decimal value, ICurrency currency)
         {
             var n = (long)value;
-            return string.Format(@"{0} {1} {2:00} {3}", n,
+            return string.Format(@"{0} {1} {2:00} {3}", n.ToString(CultureInfo.CurrentUICulture),
                 currency.ShortName,
                 GetReminder(value),
                 currency.CentName);            
