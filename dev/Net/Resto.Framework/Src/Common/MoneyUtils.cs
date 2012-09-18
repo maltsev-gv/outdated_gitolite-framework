@@ -11,7 +11,7 @@ namespace Resto.Framework.Common
 
         private static CultureInfo FormatCulture
         {
-            get { return CultureInfo.CurrentCulture; }
+            get { return CultureInfo.CurrentUICulture; }
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace Resto.Framework.Common
         /// </exception>
         public static string MoneyToStringForPrint(this decimal value, int decimals)
         {
-            return value.MoneyRound(decimals).ToString("f" + Math.Max(decimals, 0), FormatCulture);
+            return value.MoneyRound(decimals).ToString("n" + Math.Max(decimals, 0), FormatCulture);
         }
     }
 }
