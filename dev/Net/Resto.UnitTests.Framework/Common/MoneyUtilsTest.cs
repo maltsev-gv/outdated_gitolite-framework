@@ -33,40 +33,38 @@ namespace Resto.UnitTests.Framework.Common
         public void MoneyToStringForPrint()
         {
             var sum = 0m;
-            Assert.AreEqual("0,00", sum.MoneyToStringForPrint(2));
-            Assert.AreEqual("0,0", sum.MoneyToStringForPrint(1));
+            Assert.AreEqual(string.Format("0{0}00", DecimalSeparator), sum.MoneyToStringForPrint(2));
+            Assert.AreEqual(string.Format("0{0}0", DecimalSeparator), sum.MoneyToStringForPrint(1));
             Assert.AreEqual("0", sum.MoneyToStringForPrint(0));
             Assert.AreEqual("0", sum.MoneyToStringForPrint(-1));
             Assert.AreEqual("0", sum.MoneyToStringForPrint(-2));
 
             sum = 2345.561m;
-            Assert.AreEqual("2345,56", sum.MoneyToStringForPrint(2));
-            Assert.AreEqual("2345,6", sum.MoneyToStringForPrint(1));
-            Assert.AreEqual("2346", sum.MoneyToStringForPrint(0));
-            Assert.AreEqual("2350", sum.MoneyToStringForPrint(-1));
-            Assert.AreEqual("2300", sum.MoneyToStringForPrint(-2));
-            Assert.AreEqual("2000", sum.MoneyToStringForPrint(-3));
+            Assert.AreEqual(string.Format("2{0}345{1}56", GroupSeparator, DecimalSeparator), sum.MoneyToStringForPrint(2));
+            Assert.AreEqual(string.Format("2{0}345{1}6", GroupSeparator, DecimalSeparator), sum.MoneyToStringForPrint(1));
+            Assert.AreEqual(string.Format("2{0}346", GroupSeparator), sum.MoneyToStringForPrint(0));
+            Assert.AreEqual(string.Format("2{0}350", GroupSeparator), sum.MoneyToStringForPrint(-1));
+            Assert.AreEqual(string.Format("2{0}300", GroupSeparator), sum.MoneyToStringForPrint(-2));
+            Assert.AreEqual(string.Format("2{0}000", GroupSeparator), sum.MoneyToStringForPrint(-3));
         }
 
         [Test]
         public void MoneyToString_WithoutCurrencySign()
         {
             var sum = 0m;
-            Assert.AreEqual("0,00", sum.MoneyToString(2));
-            Assert.AreEqual("0,0", sum.MoneyToString(1));
+            Assert.AreEqual(string.Format("0{0}00", DecimalSeparator), sum.MoneyToString(2));
+            Assert.AreEqual(string.Format("0{0}0", DecimalSeparator), sum.MoneyToString(1));
             Assert.AreEqual("0", sum.MoneyToString(0));
             Assert.AreEqual("0", sum.MoneyToString(-1));
             Assert.AreEqual("0", sum.MoneyToString(-2));
 
             sum = 2345.561m;
-            Assert.AreEqual("2\u00A0345,56", sum.MoneyToString(2));
-            Assert.AreEqual("2\u00A0345,6", sum.MoneyToString(1));
-            Assert.AreEqual("2\u00A0346", sum.MoneyToString(0));
-            Assert.AreEqual("2\u00A0350", sum.MoneyToString(-1));
-            Assert.AreEqual("2\u00A0300", sum.MoneyToString(-2));
-            Assert.AreEqual("2\u00A0000", sum.MoneyToString(-3));
-
-            // \u00A0 — неразрывный пробел
+            Assert.AreEqual(string.Format("2{0}345{1}56", GroupSeparator, DecimalSeparator), sum.MoneyToString(2));
+            Assert.AreEqual(string.Format("2{0}345{1}6", GroupSeparator, DecimalSeparator), sum.MoneyToString(1));
+            Assert.AreEqual(string.Format("2{0}346", GroupSeparator), sum.MoneyToString(0));
+            Assert.AreEqual(string.Format("2{0}350", GroupSeparator), sum.MoneyToString(-1));
+            Assert.AreEqual(string.Format("2{0}300", GroupSeparator), sum.MoneyToString(-2));
+            Assert.AreEqual(string.Format("2{0}000", GroupSeparator), sum.MoneyToString(-3));
         }
 
         [Test]
@@ -88,22 +86,39 @@ namespace Resto.UnitTests.Framework.Common
         {
             var sum = 0m;
             var currency = "р.";
-            Assert.AreEqual("0,00\u00A0р.", sum.MoneyToString(2, currency, true));
-            Assert.AreEqual("0,0\u00A0р.", sum.MoneyToString(1, currency, true));
+            Assert.AreEqual(string.Format("0{0}00\u00A0р.", DecimalSeparator), sum.MoneyToString(2, currency, true));
+            Assert.AreEqual(string.Format("0{0}0\u00A0р.", DecimalSeparator), sum.MoneyToString(1, currency, true));
             Assert.AreEqual("0\u00A0р.", sum.MoneyToString(0, currency, true));
             Assert.AreEqual("0\u00A0р.", sum.MoneyToString(-1, currency, true));
             Assert.AreEqual("0\u00A0р.", sum.MoneyToString(-2, currency, true));
 
             sum = 2345.561m;
             currency = "$";
-            Assert.AreEqual("$\u00A02\u00A0345,56", sum.MoneyToString(2, currency, false));
-            Assert.AreEqual("$\u00A02\u00A0345,6", sum.MoneyToString(1, currency, false));
-            Assert.AreEqual("$\u00A02\u00A0346", sum.MoneyToString(0, currency, false));
-            Assert.AreEqual("$\u00A02\u00A0350", sum.MoneyToString(-1, currency, false));
-            Assert.AreEqual("$\u00A02\u00A0300", sum.MoneyToString(-2, currency, false));
-            Assert.AreEqual("$\u00A02\u00A0000", sum.MoneyToString(-3, currency, false));
+            Assert.AreEqual(string.Format("$\u00A02{0}345{1}56", GroupSeparator, DecimalSeparator), sum.MoneyToString(2, currency, false));
+            Assert.AreEqual(string.Format("$\u00A02{0}345{1}6", GroupSeparator, DecimalSeparator), sum.MoneyToString(1, currency, false));
+            Assert.AreEqual(string.Format("$\u00A02{0}346", GroupSeparator), sum.MoneyToString(0, currency, false));
+            Assert.AreEqual(string.Format("$\u00A02{0}350", GroupSeparator), sum.MoneyToString(-1, currency, false));
+            Assert.AreEqual(string.Format("$\u00A02{0}300", GroupSeparator), sum.MoneyToString(-2, currency, false));
+            Assert.AreEqual(string.Format("$\u00A02{0}000", GroupSeparator), sum.MoneyToString(-3, currency, false));
 
             // \u00A0 — неразрывный пробел
         }
+
+        #region Helpers
+        private static CultureInfo CurrentCulture
+        {
+            get { return Thread.CurrentThread.CurrentUICulture; }
+        }
+
+        private static string DecimalSeparator
+        {
+            get { return CurrentCulture.NumberFormat.NumberDecimalSeparator; }
+        }
+
+        private static string GroupSeparator
+        {
+            get { return CurrentCulture.NumberFormat.NumberGroupSeparator; }
+        }
+        #endregion
     }
 }
