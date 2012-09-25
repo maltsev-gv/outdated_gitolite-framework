@@ -14,7 +14,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             public int GetHashCode(List<int> obj)
             {
-                return obj[0].GetHashCode();
+                return obj.Count == 0 ? 0 : obj[0].GetHashCode();
             }
         }
     }

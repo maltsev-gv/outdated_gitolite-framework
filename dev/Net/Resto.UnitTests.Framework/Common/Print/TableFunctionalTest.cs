@@ -115,7 +115,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             var doc = new Doc(
                 new Table(
                     new Columns(
-                        new Column(new WidthAttr("10")),
+                        new Column(new WidthAttr(10)),
                         new Column()
                         ),
                     new Cells(
@@ -234,7 +234,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             var doc = new Doc(
                 new Table(
                     new Columns(
-                        new Column(new WidthAttr("10")),
+                        new Column(new WidthAttr(10)),
                         new Column()
                         ),
                     new Cells(

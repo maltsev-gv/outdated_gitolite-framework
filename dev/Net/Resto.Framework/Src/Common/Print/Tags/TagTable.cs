@@ -5,6 +5,7 @@ using System.Text;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
@@ -22,6 +23,7 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string MINWIDTH_ATTR = "minwidth";
         internal const string MAXWIDTH_ATTR = "maxwidth";
         internal const string AUTOWIDTH_ATTR = "autowidth";
+        internal const string SpaceColumnTagName = "spacecolumn";
 
         public static readonly TagTable Instance;
 
@@ -34,21 +36,22 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
-            var columns = ((XmlElement)node).GetElementsByTagName(COLUMNS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
+            var allColumns = ((XmlElement)node).GetElementsByTagName(COLUMNS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
+            var regularColumnsCount = allColumns.Count(c => c.Name == COLUMN_TAG);
             var cells = ((XmlElement)node).GetElementsByTagName(CELLS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
 
             if (cells.Count == 0)
                 return;
 
             // Preprocess tags
-            PreProcessZeroColSpans(columns, cells);
+            PreProcessZeroColSpans(regularColumnsCount, cells);
             int cellSpacing = GetIntAttr(node, CELLSPACING_ATTR, 1);
-            if (cellSpacing != 0)
-                PreProcessCellSpacing(node.OwnerDocument, columns, cells, cellSpacing);
-            PreProcessAutoWidthColumns(node.OwnerDocument, columns, cells);
+            if (cellSpacing != 0 || allColumns.Count != regularColumnsCount)
+                PreProcessCellSpacing(node.OwnerDocument, allColumns, cells, regularColumnsCount, cellSpacing);
+            PreProcessAutoWidthColumns(node.OwnerDocument, allColumns, cells);
 
             // Prepare formatting
-            List<TableColumnTape> columnTapes = GetColumns(columns, tape);
+            List<TableColumnTape> columnTapes = GetColumns(allColumns, tape);
             CalculateAllWidths(columnTapes, tape);
             var rowSpanConfigs = new Dictionary<List<int>, List<TableColumnTape>>(new IntArrayComparer());
             // Format table

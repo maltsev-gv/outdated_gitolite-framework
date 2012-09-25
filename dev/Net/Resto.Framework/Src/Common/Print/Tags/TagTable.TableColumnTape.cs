@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Alignment;
@@ -61,7 +60,8 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             private static FontPack Copy(FontPack fonts)
             {
-                return new FontPack(fonts.Font0.Clone(), fonts.Font1.Clone(), fonts.Font2.Clone()) {
+                return new FontPack(fonts.Font0.Clone(), fonts.Font1.Clone(), fonts.Font2.Clone())
+                {
                     BarCode = fonts.BarCode
                 };
             }

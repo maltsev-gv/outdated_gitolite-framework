@@ -980,6 +980,8 @@
     <Compile Include="Src\Common\Print\Tags\TagLogo.cs" />
     <Compile Include="Src\Common\Print\Tags\TagPagecut.cs" />
     <Compile Include="Src\Common\Print\Tags\TagQRCode.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\ColumnBase.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\SpaceColumn.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Logo.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Pagecut.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\QRCode.cs" />

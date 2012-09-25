@@ -3,7 +3,7 @@
 namespace Resto.CashServer.Agent.Print.Tags.Xml
 {
     /// <summary>Вертикальное выравнивание текста в ячейке или столбце таблицы.</summary>
-    public class VAlignAttr : XAttribute
+    public sealed class VAlignAttr : XAttribute
     {
         private VAlignAttr(VAlignAttrValue value) : base(TagTable.VALIGN_ATTRIBUTE, value.GetName()) { }
 

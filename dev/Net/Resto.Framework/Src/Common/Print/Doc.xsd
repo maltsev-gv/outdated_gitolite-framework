@@ -103,7 +103,7 @@
             </xs:simpleContent>
           </xs:complexType>
         </xs:element>
-        
+
         <xs:element name="split" type="anyInput"/>
         <xs:element name="cut" type="anyInput"/>
         <xs:element name="wrap" type="anyInput"/>
@@ -176,7 +176,7 @@
             <xs:sequence>
               <xs:element name="columns">
                 <xs:complexType>
-                  <xs:sequence maxOccurs="unbounded">
+                  <xs:choice maxOccurs="unbounded">
                     <xs:element name="column">
                       <xs:complexType>
                         <xs:attribute name="align">
@@ -219,7 +219,18 @@
                         <xs:attribute name="autowidth" type="xs:string"/>
                       </xs:complexType>
                     </xs:element>
-                  </xs:sequence>
+                    <xs:element name="spacecolumn">
+                      <xs:complexType>
+                        <xs:attribute name="width">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:pattern value="[0-9]+%?"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:choice>
                 </xs:complexType>
               </xs:element>
               <xs:element name="cells">
@@ -353,7 +364,7 @@
             <xs:sequence>
               <xs:element name="columns">
                 <xs:complexType>
-                  <xs:sequence maxOccurs="unbounded">
+                  <xs:choice maxOccurs="unbounded">
                     <xs:element name="column">
                       <xs:complexType>
                         <xs:attribute name="align">
@@ -396,7 +407,18 @@
                         <xs:attribute name="autowidth" type="xs:string"/>
                       </xs:complexType>
                     </xs:element>
-                  </xs:sequence>
+                    <xs:element name="spacecolumn">
+                      <xs:complexType>
+                        <xs:attribute name="width">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:pattern value="[0-9]+%?"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:choice>
                 </xs:complexType>
               </xs:element>
               <xs:element name="cells">
