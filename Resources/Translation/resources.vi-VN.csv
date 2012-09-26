@@ -1,4 +1,4 @@
-Key;Revision;Value;Comment
+﻿Key;Revision;Value;Comment
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusNumber;0;Rúp Nga;
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusWoKopNumber;0;Rúp Nga không copếc;
 Net\Resto.Framework\Properties\CurrencyResources.resx|ArmeniaNumber;0;Armenian dram;
@@ -921,3 +921,19 @@ Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonNext.Text;0;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonBack.Text;0;< Back;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageDescription.Text;0;Hãy chọn tên mạng máy tính từ danh sách, tên mà sẽ kết nối thiết bị bổ sung. Nếu bạn không biết tên mạng máy tính thì hãy liên hệ với administrator hệ thống;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageCaption.Text;0;Chọn máy tính;
+Net\Resto.Framework\Properties\CurrencyResources.resx|UkrainianHryvniaIikoNetNumber;0;Гривна iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet1;0;гривна iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet2;0;гривни iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet3;0;гривней iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet4;0;гривнах iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet5;0;гривны iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeMany;0;гривны iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeOne;0;гривна iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeMany;0;гривнам iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeOne;0;гривне iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalMany;0;гривнами iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalOne;0;гривной iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetPrepositionalOne;0;гривне iiko.NET;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;копейка;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop2;0;копейки;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;копеек;
