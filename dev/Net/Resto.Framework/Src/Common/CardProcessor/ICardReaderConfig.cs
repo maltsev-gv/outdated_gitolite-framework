@@ -17,5 +17,6 @@ namespace Resto.Framework.Common.CardProcessor
 
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
+        string RFIDRWM600PortName { get; set; }
     }
 }
