@@ -190,8 +190,7 @@ namespace Resto.Framework.Common.Search
         private static bool SearchStringInclude(string searchingPropertyStringRep, SearcherToken token)
         {
             return
-                token.String.Length > 0 &&
-                searchingPropertyStringRep != null &&
+                searchingPropertyStringRep != null && token.String.Length > 0 &&
                 //searchingPropertyStringRep.IndexOf(token.String, StringComparison.CurrentCultureIgnoreCase) != -1;
                 Comparer.IndexOf(searchingPropertyStringRep, token.String, CompareOptions.IgnoreCase) != -1;
         }

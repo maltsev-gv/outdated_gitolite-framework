@@ -26,16 +26,14 @@ namespace Resto.Framework.Common.Search
 
             private bool CheckSingleProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
-                return searchMethod(propertyValue, searchToken);
+                return propertyToCheck.SearchMethod(propertyValue, searchToken);
             }
 
             private bool CheckListProperty(TObj objectToCheck, SearcherPropertyInfo<TObj> propertyToCheck, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objectToCheck)).Cast<object>();
-                return collection.Any(n => searchMethod(n, searchToken));
+                return collection.Any(n => propertyToCheck.SearchMethod(n, searchToken));
             }
 
             public bool Check(TObj objToCheck, SearcherToken searchToken)
@@ -54,9 +52,7 @@ namespace Resto.Framework.Common.Search
                 for (var i = 0; i < activeProperties.Length; i++)
                 {
                     var activeProperty = activeProperties[i];
-                    sum += activeProperty.Mode.Contains(SearcherPropertyMode.List)
-                               ? MatchListProperty(objectToMatch, activeProperty, matchesContainer, searchToken)
-                               : MatchSingleProperty(objectToMatch, activeProperty, matchesContainer, searchToken);
+                    sum += activeProperty.MatchMethod(objectToMatch, activeProperty, matchesContainer, searchToken);
                 }
                 return sum;
             }
@@ -67,23 +63,27 @@ namespace Resto.Framework.Common.Search
             {
                 activeProperties = algorithm.properties
                     .Where(prop => PropFilter(algorithm.Mode, prop.Type))
+                    .Do(prop =>
+                        {
+                            prop.SearchMethod = SearchMethods[prop.Mode & SearcherPropertyMode.AllModes];
+                            prop.MatchMethod = prop.Mode.Contains(SearcherPropertyMode.List)
+                                ? MatchListProperty
+                                : (Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int>)MatchSingleProperty;
+                        })
                     .ToArray();
-
             }
 
             private int MatchSingleProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
                                             SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 var property = propertyToCheck.PropertyGetter(objToCheck);
-                return searchMethod(property, searchToken) ? AddMatch(matchesContainer, propertyToCheck, property) : 0;
+                return propertyToCheck.SearchMethod(property, searchToken) ? AddMatch(matchesContainer, propertyToCheck, property) : 0;
             }
 
             private int MatchListProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
                                             SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
                 var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 if (propertyToCheck.ListItemPropertyGetter != null)
                 {
                     var itemsList = (IList)propertyValue; // полагаем, что тип свойства реализует и IList<T>, и IList
@@ -91,7 +91,7 @@ namespace Resto.Framework.Common.Search
                     for (var i = 0; i < itemsList.Count; i++)
                     {
                         var listItem = propertyToCheck.ListItemPropertyGetter(itemsList[i]);
-                        if (searchMethod(listItem, searchToken))
+                        if (propertyToCheck.SearchMethod(listItem, searchToken))
                             sum += AddMatch(matchesContainer, propertyToCheck, listItem);
                     }
                     return sum;
@@ -104,7 +104,7 @@ namespace Resto.Framework.Common.Search
                     for (var i = 0; i < valuesList.Count; i++)
                     {
                         var listItem = valuesList[i];
-                        if (searchMethod(listItem, searchToken))
+                        if (propertyToCheck.SearchMethod(listItem, searchToken))
                             sum += AddMatch(matchesContainer, propertyToCheck, listItem);
                     }
                     return sum;
@@ -112,7 +112,7 @@ namespace Resto.Framework.Common.Search
 
                 // NOTE: searching on enumerable property may cause performance issues, consider using IList type instead
                 var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objToCheck)).Cast<object>();
-                return collection.Sum(c => searchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
+                return collection.Sum(c => propertyToCheck.SearchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
             }
 
             private static int AddMatch(SearcherMatchesContainer<TObj> matchesContainer, SearcherPropertyInfo<TObj> prop, object propValue)
