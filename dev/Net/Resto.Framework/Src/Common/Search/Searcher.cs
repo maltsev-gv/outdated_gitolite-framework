@@ -9,8 +9,10 @@ namespace Resto.Framework.Common.Search
     /// алгоритму <see cref="SearcherAlgorithm{TObj}"/>.
     /// </summary>
     /// <typeparam name="TObj">Класс объектов, по которым производится поиск.</typeparam>
-    public class Searcher<TObj>
+    public sealed class Searcher<TObj>
     {
+        private static readonly SearcherMatchesContainer<TObj> EmptyMatchesContainer = new SearcherMatchesContainer<TObj>(default(TObj));
+
         /// <summary>
         /// Максимальное количество результатов в последовательности. По умолчанию количество не ограничено (равно <see cref="int.MaxValue"/>).
         /// </summary>
@@ -100,10 +102,7 @@ namespace Resto.Framework.Common.Search
             for (var i = 0; i < tokens.Count; i++)
             {
                 if (!alg.CheckWithMatch(obj, tokens[i], match))
-                {
-                    match.Clear();
-                    break;
-                }
+                    return EmptyMatchesContainer;
             }
             match.Unique();
             return match;

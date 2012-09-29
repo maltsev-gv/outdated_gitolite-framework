@@ -123,10 +123,8 @@ namespace Resto.UnitTests.Framework.Common.Search
             EnumerableAssert.AreEqual(new[] { "1: abc", "2: cde", "xyz" }, m5.Matches.Select(m => m.FormattedValue));
             var m6 = searcher.CheckMatch(obj, alg, "q");
             Assert.IsFalse(m6.IsMatched);
-            Assert.AreEqual(obj, m6.Object);
             var m7 = searcher.CheckMatch(obj, alg, "a q");
             Assert.IsFalse(m7.IsMatched);
-            Assert.AreEqual(obj, m7.Object);
         }
 
         [Test]
@@ -171,10 +169,8 @@ namespace Resto.UnitTests.Framework.Common.Search
             EnumerableAssert.AreEqual(new[] { "1: abc", "1: cde", "1: xyz", "2: fgh", "2: hija", "z" }.OrderBy(s => s), m5.Matches.Select(m => m.FormattedValue).OrderBy(s => s));
             var m6 = searcher.CheckMatch(obj, alg, "q");
             Assert.IsFalse(m6.IsMatched);
-            Assert.AreEqual(obj, m6.Object);
             var m7 = searcher.CheckMatch(obj, alg, "a q");
             Assert.IsFalse(m7.IsMatched);
-            Assert.AreEqual(obj, m7.Object);
         }
 
         [Test]
