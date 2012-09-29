@@ -68,7 +68,7 @@ namespace Resto.Framework.Common
             list.Sort(new StringPropertyComparer<T>(propertySelector));
         }
 
-        public static void RemoveAll<T>(this IList<T> list, IList<T> itemsToRemove)
+        public static void RemoveAll<T>(this ICollection<T> list, IList<T> itemsToRemove)
         {
             foreach (var item in itemsToRemove)
                 list.Remove(item);

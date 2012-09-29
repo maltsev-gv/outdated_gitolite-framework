@@ -9,8 +9,9 @@ namespace Resto.Framework.Common.Search
     /// вызове <see cref="SearcherAlgorithm{TObj}.AddProperty{TProp}(Expression{Func{TObj,TProp}},SearcherPropertyMode,DependencyProperty[])"/>.
     /// </summary>
     internal class SearcherPropertyInfo<TObj>
-    {   
+    {
         public Func<TObj, object> PropertyGetter { get; set; }
+        public Func<object, object> ListItemPropertyGetter { get; set; }
         public string SearchPropertyKey { get; set; }
         public SearcherPropertyMode Mode { get; set; }
         public string Format { get; set; }

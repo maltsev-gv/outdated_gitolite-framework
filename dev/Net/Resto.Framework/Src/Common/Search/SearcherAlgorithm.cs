@@ -14,7 +14,7 @@ namespace Resto.Framework.Common.Search
     /// Алгоритм, определяющий критерии соответствия объектов класса <typeparamref name="TObj"/> поисковой строке.
     /// </summary>
     /// <typeparam name="TObj"></typeparam>
-    public partial class SearcherAlgorithm<TObj>
+    public sealed partial class SearcherAlgorithm<TObj>
     {
         private static readonly CompareInfo Comparer = CultureInfo.CurrentCulture.CompareInfo;
 
@@ -112,6 +112,21 @@ namespace Resto.Framework.Common.Search
             return this;
         }
 
+        public SearcherAlgorithm<TObj> AddProperty<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr, string propertyKey, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
+        {
+            properties.Add(new SearcherPropertyInfo<TObj>
+                               {
+                                   PropertyGetter = obj => propertyExpr(obj),
+                                   ListItemPropertyGetter = obj => listItemPropertyExpr((TItem)obj),
+                                   SearchPropertyKey = propertyKey,
+                                   Mode = mode | SearcherPropertyMode.List,
+                                   Format = format,
+                                   Type = typeof(TValue),
+                                   PropertyChains = new[] { depProp }
+                               });
+            return this;
+        }
+
         /// <summary>
         /// Скомпилировать алгоритм. Должен быть вызван после добавления критериев для
         /// свойств (<see cref="AddProperty{TProp}"/>) или изменения параметров поиска (<see cref="Mode"/>).
@@ -143,7 +158,16 @@ namespace Resto.Framework.Common.Search
         internal bool CheckWithMatch(TObj obj, SearcherToken token, SearcherMatchesContainer<TObj> matchesContainer)
         {
             CheckFreezed();
-            return algorithmCompilers.Where(c => c.IsActiveOnToken(token)).Sum(c => c.Match(obj, matchesContainer, token)) > 0;
+
+            var sum = 0;
+            for (var i = 0; i < algorithmCompilers.Count; i++)
+            {
+                var algorithmCompiler = algorithmCompilers[i];
+                if (algorithmCompiler.IsActiveOnToken(token))
+                    sum += algorithmCompiler.Match(obj, matchesContainer, token);
+            }
+
+            return sum > 0;
         }
 
         private void CheckFreezed()

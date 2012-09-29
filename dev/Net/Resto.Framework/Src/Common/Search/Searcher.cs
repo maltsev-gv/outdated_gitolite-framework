@@ -97,8 +97,14 @@ namespace Resto.Framework.Common.Search
         public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
         {
             var match = new SearcherMatchesContainer<TObj>(obj);
-            if (!tokens.All(token => alg.CheckWithMatch(obj, token, match)))
-                match.Clear();
+            for (var i = 0; i < tokens.Count; i++)
+            {
+                if (!alg.CheckWithMatch(obj, tokens[i], match))
+                {
+                    match.Clear();
+                    break;
+                }
+            }
             match.Unique();
             return match;
         }
