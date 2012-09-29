@@ -199,18 +199,14 @@ namespace Resto.Framework.Common.Search
 
         #region Helper methods
 
-        private static Type GetIEnumerableType(Type type)
-        {
-            return type
-                .GetInterfaces()
-                .StartWith(type)
-                .Where(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
-                .First();
-        }
-
         private static Type GetIEnumerableTypeArgument(Type propertyEnumerableType)
         {
-            return GetIEnumerableType(propertyEnumerableType).GetGenericArguments().Single();
+            return propertyEnumerableType
+                .GetInterfaces()
+                .StartWith(propertyEnumerableType)
+                .First(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+                .GetGenericArguments()
+                .Single();
         }
 
         #endregion
