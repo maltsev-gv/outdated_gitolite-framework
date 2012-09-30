@@ -1,13 +1,14 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
     /// <summary>
-    /// Класс-расширитель для <see cref="IList{T}"/> и <see cref="List{T}"/>.
+    /// РљР»Р°СЃСЃ-СЂР°СЃС€РёСЂРёС‚РµР»СЊ РґР»СЏ <see cref="IList{T}"/> Рё <see cref="List{T}"/>.
     /// </summary>
     public static class ListExtensions
     {
@@ -33,16 +34,16 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сортирует список объектов по значению некоторого свойства (или выражения, полученного на основе объекта).
+        /// РЎРѕСЂС‚РёСЂСѓРµС‚ СЃРїРёСЃРѕРє РѕР±СЉРµРєС‚РѕРІ РїРѕ Р·РЅР°С‡РµРЅРёСЋ РЅРµРєРѕС‚РѕСЂРѕРіРѕ СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ, РїРѕР»СѓС‡РµРЅРЅРѕРіРѕ РЅР° РѕСЃРЅРѕРІРµ РѕР±СЉРµРєС‚Р°).
         /// </summary>
-        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
-        /// <typeparam name="U">Тип свойства (или выражения), по которому сравниваются объекты списка.</typeparam>
-        /// <param name="list">Список сортируемых объектов.</param>
-        /// <param name="propertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
+        /// <typeparam name="T">РўРёРї СЃСЂР°РІРЅРёРІР°РµРјС‹С… РѕР±СЉРµРєС‚РѕРІ.</typeparam>
+        /// <typeparam name="U">РўРёРї СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ), РїРѕ РєРѕС‚РѕСЂРѕРјСѓ СЃСЂР°РІРЅРёРІР°СЋС‚СЃСЏ РѕР±СЉРµРєС‚С‹ СЃРїРёСЃРєР°.</typeparam>
+        /// <param name="list">РЎРїРёСЃРѕРє СЃРѕСЂС‚РёСЂСѓРµРјС‹С… РѕР±СЉРµРєС‚РѕРІ.</param>
+        /// <param name="propertySelector">Р”РµР»РµРіР°С‚ РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ Р·РЅР°С‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ) РѕР±СЉРµРєС‚Р°, РїРѕ РєРѕС‚РѕСЂРѕРјСѓ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ СЃСЂР°РІРЅРµРЅРёРµ.</param>
         /// <remarks>
-        /// Работа метода напоминает <see cref="System.Linq.Enumerable.OrderBy"/> за исключением того, что сортируется непосредственно сам список.
-        /// Это удобно при использовании <c>readonly</c> списков.
-        /// Для сортировки значений используется <see cref="PropertyComparer{T, U}"/>.
+        /// Р Р°Р±РѕС‚Р° РјРµС‚РѕРґР° РЅР°РїРѕРјРёРЅР°РµС‚ <see cref="System.Linq.Enumerable.OrderBy"/> Р·Р° РёСЃРєР»СЋС‡РµРЅРёРµРј С‚РѕРіРѕ, С‡С‚Рѕ СЃРѕСЂС‚РёСЂСѓРµС‚СЃСЏ РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ СЃР°Рј СЃРїРёСЃРѕРє.
+        /// Р­С‚Рѕ СѓРґРѕР±РЅРѕ РїСЂРё РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРё <c>readonly</c> СЃРїРёСЃРєРѕРІ.
+        /// Р”Р»СЏ СЃРѕСЂС‚РёСЂРѕРІРєРё Р·РЅР°С‡РµРЅРёР№ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ <see cref="PropertyComparer{T, U}"/>.
         /// </remarks>
         public static void Sort<T, U>([NotNull]this List<T> list, [NotNull]Func<T, U> propertySelector)
             where T : class
@@ -52,15 +53,15 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сортирует список объектов по значению некоторого строкового свойства (или выражения, полученного на основе объекта).
+        /// РЎРѕСЂС‚РёСЂСѓРµС‚ СЃРїРёСЃРѕРє РѕР±СЉРµРєС‚РѕРІ РїРѕ Р·РЅР°С‡РµРЅРёСЋ РЅРµРєРѕС‚РѕСЂРѕРіРѕ СЃС‚СЂРѕРєРѕРІРѕРіРѕ СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ, РїРѕР»СѓС‡РµРЅРЅРѕРіРѕ РЅР° РѕСЃРЅРѕРІРµ РѕР±СЉРµРєС‚Р°).
         /// </summary>
-        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
-        /// <param name="list">Список сортируемых объектов.</param>
-        /// <param name="propertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
+        /// <typeparam name="T">РўРёРї СЃСЂР°РІРЅРёРІР°РµРјС‹С… РѕР±СЉРµРєС‚РѕРІ.</typeparam>
+        /// <param name="list">РЎРїРёСЃРѕРє СЃРѕСЂС‚РёСЂСѓРµРјС‹С… РѕР±СЉРµРєС‚РѕРІ.</param>
+        /// <param name="propertySelector">Р”РµР»РµРіР°С‚ РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ Р·РЅР°С‡РµРЅРёСЏ СЃРІРѕР№СЃС‚РІР° (РёР»Рё РІС‹СЂР°Р¶РµРЅРёСЏ) РѕР±СЉРµРєС‚Р°, РїРѕ РєРѕС‚РѕСЂРѕРјСѓ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ СЃСЂР°РІРЅРµРЅРёРµ.</param>
         /// <remarks>
-        /// Работа метода напоминает <see cref="System.Linq.Enumerable.OrderBy"/> за исключением того, что сортируется непосредственно сам список.
-        /// Это удобно при использовании <c>readonly</c> списков.
-        /// Для сортировки значений используется <see cref="StringPropertyComparer{T}"/>.
+        /// Р Р°Р±РѕС‚Р° РјРµС‚РѕРґР° РЅР°РїРѕРјРёРЅР°РµС‚ <see cref="System.Linq.Enumerable.OrderBy"/> Р·Р° РёСЃРєР»СЋС‡РµРЅРёРµРј С‚РѕРіРѕ, С‡С‚Рѕ СЃРѕСЂС‚РёСЂСѓРµС‚СЃСЏ РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ СЃР°Рј СЃРїРёСЃРѕРє.
+        /// Р­С‚Рѕ СѓРґРѕР±РЅРѕ РїСЂРё РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРё <c>readonly</c> СЃРїРёСЃРєРѕРІ.
+        /// Р”Р»СЏ СЃРѕСЂС‚РёСЂРѕРІРєРё Р·РЅР°С‡РµРЅРёР№ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ <see cref="StringPropertyComparer{T}"/>.
         /// </remarks>
         public static void Sort<T>([NotNull]this List<T> list, [NotNull]Func<T, string> propertySelector)
             where T : class
@@ -95,14 +96,14 @@ namespace Resto.Framework.Common
                     list[index1++] = list[index2++];
             }
 
-            //Инвариант: index2 = list.Count
+            //РРЅРІР°СЂРёР°РЅС‚: index2 = list.Count
 
             while (--index2 >= index1)
                 list.RemoveAt(index2);
         }
 
         /// <summary>
-        /// Альтернативная реализация специально для BindingList-а, чтобы формировались правильные event-ы модификации
+        /// РђР»СЊС‚РµСЂРЅР°С‚РёРІРЅР°СЏ СЂРµР°Р»РёР·Р°С†РёСЏ СЃРїРµС†РёР°Р»СЊРЅРѕ РґР»СЏ BindingList-Р°, С‡С‚РѕР±С‹ С„РѕСЂРјРёСЂРѕРІР°Р»РёСЃСЊ РїСЂР°РІРёР»СЊРЅС‹Рµ event-С‹ РјРѕРґРёС„РёРєР°С†РёРё
         /// </summary>
         public static void RemoveAll<T>(this BindingList<T> list, Func<T, bool> filter)
         {
@@ -121,6 +122,26 @@ namespace Resto.Framework.Common
                 throw new ArgumentNullException("list");
 
             return new ReadOnlyCollection<T>(list);
+        }
+
+        /// <summary>
+        /// Р”РµР»РёС‚ СЌР»РµРјРµРЅС‚С‹ РёСЃС…РѕРґРЅРѕРіРѕ СЃРїРёСЃРєР° РЅР° СѓРєР°Р·Р°РЅРЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРёРјРµСЂРЅРѕ СЂР°РІРЅС‹С… РїРѕ СЂР°Р·РјРµСЂСѓ РіСЂСѓРїРї (РїРѕСЃР»РµРґРЅСЏСЏ РіСЂСѓРїРїР° РјРѕР¶РµС‚ РѕРєР°Р·Р°С‚СЊСЃСЏ Р±РѕР»СЊС€Рµ РѕСЃС‚Р°Р»СЊРЅС‹С…).
+        /// </summary>
+        /// <param name="items">РСЃС…РѕРґРЅС‹Р№ СЃРїРёСЃРѕРє</param>
+        /// <param name="chunksCount">РўСЂРµР±СѓРµРјРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РіСЂСѓРїРї.</param>
+        [NotNull]
+        public static IEnumerable<List<T>> Split<T>([NotNull] this List<T> items, int chunksCount)
+        {
+            if (items == null)
+                throw new ArgumentNullException("items");
+            if (chunksCount <= 0)
+                throw new ArgumentOutOfRangeException("chunksCount", chunksCount, "Chunks count must be greater than zero.");
+            if (chunksCount > items.Count)
+                throw new ArgumentOutOfRangeException("chunksCount", chunksCount, "Chunks count must be less or equal to items count.");
+
+            var chunkSize = items.Count / chunksCount;
+            return Enumerable.Range(0, chunksCount)
+                .Select(i => items.GetRange(i * chunkSize, i < chunksCount - 1 ? chunkSize : items.Count - i * chunkSize));
         }
     }
 }

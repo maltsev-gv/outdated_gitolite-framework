@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using Resto.Framework.Common;
@@ -35,7 +36,7 @@ namespace Resto.UnitTests.Framework
 
             CollectionAssert.AreEqual(expectedAfterRemove, sourceCollection);
         }
-        
+
         [Test]
         public void RemoveAllOnEmptyList()
         {
@@ -44,7 +45,7 @@ namespace Resto.UnitTests.Framework
 
             CollectionAssert.AreEqual(new List<int>(), empty);
         }
-        
+
         [Test]
         public void RemoveAll_NoElementsMatchesPredicate()
         {
@@ -176,6 +177,20 @@ namespace Resto.UnitTests.Framework
             actual.RemoveAll(i => i.ToDelete);
 
             CollectionAssert.AreEqual(expected, actual);
+        }
+
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 1, new[] { 1, 2, 3, 4, 5 })]
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 2, new[] { 1, 2 }, new[] { 3, 4, 5 })]
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 3, new[] { 1 }, new[] { 2 }, new[] { 3, 4, 5 })]
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 4, new[] { 1 }, new[] { 2 }, new[] { 3 }, new[] { 4, 5 })]
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 5, new[] { 1 }, new[] { 2 }, new[] { 3 }, new[] { 4 }, new[] { 5 })]
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 6, new int[] { }, ExpectedException = typeof(ArgumentOutOfRangeException))]
+        [TestCase(new[] { 1, 2, 3, 4, 5 }, 0, new int[] { }, ExpectedException = typeof(ArgumentOutOfRangeException))]
+        [Test]
+        public void Split(int[] source, int chunksCount, params int[][] expected)
+        {
+            var actual = source.ToList().Split(chunksCount);
+            EnumerableAssert.AreEqual(expected, actual, (x, y) => x.SequenceEqual(y));
         }
     }
 }
