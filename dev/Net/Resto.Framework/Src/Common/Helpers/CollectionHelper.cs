@@ -23,10 +23,12 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Заменить содержимое коллекции перечислением элементов.
         /// </summary>
-        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
+        /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
+        /// <typeparam name="TAddedItem">Тип добавляемых элементов - подтип типа элементов коллекции</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
         /// <param name="items">Элементы.</param>
-        public static void Set<T>([NotNull] this ICollection<T> list, [NotNull] IEnumerable<T> items)
+        public static void Set<TItem, TAddedItem>([NotNull] this ICollection<TItem> list, [NotNull] IEnumerable<TAddedItem> items)
+            where TAddedItem : TItem
         {
             list.Clear();
             list.AddRange(items);
