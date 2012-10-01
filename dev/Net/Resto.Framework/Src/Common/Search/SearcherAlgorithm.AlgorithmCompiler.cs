@@ -110,9 +110,16 @@ namespace Resto.Framework.Common.Search
                     return sum;
                 }
 
-                // NOTE: searching on enumerable property may cause performance issues, consider using IList type instead
-                var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objToCheck)).Cast<object>();
-                return collection.Sum(c => propertyToCheck.SearchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
+                var collection = propertyValue as ICollection;
+                if (collection != null && collection.Count == 0)
+                    return 0;
+
+                // NOTE: Поиск по IEnumerable может сильно сказаться на производительности 
+                //       при переборе коротких последовательностей (в среднем по 0 или 1 элементу)
+                //       из-за накладных расходов на GetEnumerator/MoveNext/Dispose.
+                //       Желательно использовать списки с поддержкой перебора по индексу (IList).
+                var enumerable = ((IEnumerable)propertyValue).Cast<object>();
+                return enumerable.Sum(c => propertyToCheck.SearchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
             }
 
             private static int AddMatch(SearcherMatchesContainer<TObj> matchesContainer, SearcherPropertyInfo<TObj> prop, object propValue)
