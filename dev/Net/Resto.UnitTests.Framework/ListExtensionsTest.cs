@@ -179,17 +179,20 @@ namespace Resto.UnitTests.Framework
             CollectionAssert.AreEqual(expected, actual);
         }
 
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 1, new[] { 1, 2, 3, 4, 5 })]
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 2, new[] { 1, 2 }, new[] { 3, 4, 5 })]
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 3, new[] { 1 }, new[] { 2 }, new[] { 3, 4, 5 })]
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 4, new[] { 1 }, new[] { 2 }, new[] { 3 }, new[] { 4, 5 })]
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 5, new[] { 1 }, new[] { 2 }, new[] { 3 }, new[] { 4 }, new[] { 5 })]
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 6, new int[] { }, ExpectedException = typeof(ArgumentOutOfRangeException))]
-        [TestCase(new[] { 1, 2, 3, 4, 5 }, 0, new int[] { }, ExpectedException = typeof(ArgumentOutOfRangeException))]
+        [TestCase("12345", 1, "12345")]
+        [TestCase("12345", 2, "12 345")]
+        [TestCase("12345", 3, "1 2 345")]
+        [TestCase("12345", 4, "1 2 3 45")]
+        [TestCase("12345", 5, "1 2 3 4 5")]
+        [TestCase("12345", 6, "", ExpectedException = typeof(ArgumentOutOfRangeException))]
+        [TestCase("12345", 0, "", ExpectedException = typeof(ArgumentOutOfRangeException))]
         [Test]
-        public void Split(int[] source, int chunksCount, params int[][] expected)
+        public void Split(string sourceString, int chunksCount, string expectedString)
         {
-            var actual = source.ToList().Split(chunksCount);
+            var source = sourceString.Select(c => Convert.ToInt32(c)).ToList();
+            var expected = expectedString.Split(' ').Select(s => s.Select(c => Convert.ToInt32(c)));
+
+            var actual = source.Split(chunksCount);
             EnumerableAssert.AreEqual(expected, actual, (x, y) => x.SequenceEqual(y));
         }
     }
