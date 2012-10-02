@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using Resto.Framework.Common;
@@ -35,7 +36,7 @@ namespace Resto.UnitTests.Framework
 
             CollectionAssert.AreEqual(expectedAfterRemove, sourceCollection);
         }
-        
+
         [Test]
         public void RemoveAllOnEmptyList()
         {
@@ -44,7 +45,7 @@ namespace Resto.UnitTests.Framework
 
             CollectionAssert.AreEqual(new List<int>(), empty);
         }
-        
+
         [Test]
         public void RemoveAll_NoElementsMatchesPredicate()
         {
@@ -176,6 +177,23 @@ namespace Resto.UnitTests.Framework
             actual.RemoveAll(i => i.ToDelete);
 
             CollectionAssert.AreEqual(expected, actual);
+        }
+
+        [TestCase("12345", 1, "12345")]
+        [TestCase("12345", 2, "12 345")]
+        [TestCase("12345", 3, "1 2 345")]
+        [TestCase("12345", 4, "1 2 3 45")]
+        [TestCase("12345", 5, "1 2 3 4 5")]
+        [TestCase("12345", 6, "", ExpectedException = typeof(ArgumentOutOfRangeException))]
+        [TestCase("12345", 0, "", ExpectedException = typeof(ArgumentOutOfRangeException))]
+        [Test]
+        public void Split(string sourceString, int chunksCount, string expectedString)
+        {
+            var source = sourceString.Select(c => Convert.ToInt32(c)).ToList();
+            var expected = expectedString.Split(' ').Select(s => s.Select(c => Convert.ToInt32(c)));
+
+            var actual = source.Split(chunksCount);
+            EnumerableAssert.AreEqual(expected, actual, (x, y) => x.SequenceEqual(y));
         }
     }
 }

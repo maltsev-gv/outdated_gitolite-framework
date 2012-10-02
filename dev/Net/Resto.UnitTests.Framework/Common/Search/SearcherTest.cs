@@ -123,10 +123,8 @@ namespace Resto.UnitTests.Framework.Common.Search
             EnumerableAssert.AreEqual(new[] { "1: abc", "2: cde", "xyz" }, m5.Matches.Select(m => m.FormattedValue));
             var m6 = searcher.CheckMatch(obj, alg, "q");
             Assert.IsFalse(m6.IsMatched);
-            Assert.AreEqual(obj, m6.Object);
             var m7 = searcher.CheckMatch(obj, alg, "a q");
             Assert.IsFalse(m7.IsMatched);
-            Assert.AreEqual(obj, m7.Object);
         }
 
         [Test]
@@ -171,10 +169,8 @@ namespace Resto.UnitTests.Framework.Common.Search
             EnumerableAssert.AreEqual(new[] { "1: abc", "1: cde", "1: xyz", "2: fgh", "2: hija", "z" }.OrderBy(s => s), m5.Matches.Select(m => m.FormattedValue).OrderBy(s => s));
             var m6 = searcher.CheckMatch(obj, alg, "q");
             Assert.IsFalse(m6.IsMatched);
-            Assert.AreEqual(obj, m6.Object);
             var m7 = searcher.CheckMatch(obj, alg, "a q");
             Assert.IsFalse(m7.IsMatched);
-            Assert.AreEqual(obj, m7.Object);
         }
 
         [Test]
@@ -232,22 +228,26 @@ namespace Resto.UnitTests.Framework.Common.Search
             EnumerableAssert.AreEqual(new[] { "1: ab0cd", "a0", "4: f000g00h0", "4: z0", FormatDecimal("5: {0}", 0.12m), "6: 0", FormatDecimal("7: {0}", 0.123m) }.OrderBy(s => s.ToString()), m1.Matches.Select(m => m.FormattedValue).OrderBy(s => s));
         }
 
+        [TestCase("a12b3c456de7", "zxcvb", "23456", true)]
+        [TestCase("a12b3c456de7", "zxcvb", "a12b3c456de7", true)]
+        [TestCase("a12b3c456de7", "zxcvb", "123cd", true)]
+        [TestCase("a12b3c456de7", "zxcvb", "abc", false)]
+        [TestCase("a12b3c456de7", "zxcvb", "134", false)]
+        [TestCase("a12b3c456de7", "zxcvb", "cv", true)]
+        [TestCase("a12b3c456de7", "zxcvb", "", false)]
+        [TestCase("1214", "zxcvb", "14", true)]
+        [TestCase("1214ee", "zxcvb", "14ee", true)]
         [Test]
-        public void Searcher_Check_StringDigitsInclude()
+        public void Searcher_Check_StringDigitsInclude(string digits, string name, string token, bool expectedResult)
         {
-            var obj = new Obj { Name = "a12b3c456de7", Sub = new Obj { Name = "zxcvb" } };
+            var obj = new Obj { Name = digits, Sub = new Obj { Name = name } };
             var alg = new SearcherAlgorithm<Obj>()
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringDigitsInclude)
                 .AddProperty(o => o.Sub.Name, SearcherPropertyMode.StringInclude)
                 .Freeze();
             var searcher = new Searcher<Obj>();
-            Assert.IsTrue(searcher.Check(obj, alg, "23456"));
-            Assert.IsTrue(searcher.Check(obj, alg, "a12b3c456de7"));
-            Assert.IsTrue(searcher.Check(obj, alg, "123cd"));
-            Assert.IsFalse(searcher.Check(obj, alg, "abc"));
-            Assert.IsFalse(searcher.Check(obj, alg, "134"));
-            Assert.IsTrue(searcher.Check(obj, alg, "cv"));
-            Assert.IsFalse(searcher.Check(obj, alg, ""));
+            var actualResult = searcher.Check(obj, alg, token);
+            Assert.AreEqual(expectedResult, actualResult, "Failed to search {0} in {1} and {2}", token, digits, name);
         }
 
         [Test]
@@ -454,7 +454,7 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .AddProperty(o => o.Name, SearcherPropertyMode.StringInclude)
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
                 .Freeze();
-            
+
             var searcher = new Searcher<Obj>();
             Assert.IsTrue(searcher.Check(obj, alg, "1234.5"));
             obj.Price = 78.9m;

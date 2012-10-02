@@ -14,7 +14,7 @@ namespace Resto.Framework.Common.Search
         /// В текущей реализации в зависимости от значения <see cref="SearcherToken.IsDecimal"/> используются строковая или
         /// цифровая реализация.
         /// </summary>
-        private class SearchTokenProcessor : ISearchTokenProcessor
+        private sealed class SearchTokenProcessor : ISearchTokenProcessor
         {
             // ReSharper disable MemberCanBePrivate.Local
             public Func<SearcherMode, Type, bool> PropFilter { get; set; }
@@ -26,16 +26,14 @@ namespace Resto.Framework.Common.Search
 
             private bool CheckSingleProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
-                return searchMethod(propertyValue, searchToken);
+                return propertyToCheck.SearchMethod(propertyValue, searchToken);
             }
 
             private bool CheckListProperty(TObj objectToCheck, SearcherPropertyInfo<TObj> propertyToCheck, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objectToCheck)).Cast<object>();
-                return collection.Any(n => searchMethod(n, searchToken));
+                return collection.Any(n => propertyToCheck.SearchMethod(n, searchToken));
             }
 
             public bool Check(TObj objToCheck, SearcherToken searchToken)
@@ -50,9 +48,13 @@ namespace Resto.Framework.Common.Search
             {
                 CheckFreezed();
 
-                return activeProperties.Sum(ap => ap.Mode.Contains(SearcherPropertyMode.List)
-                                                        ? MatchListProperty(objectToMatch, ap, matchesContainer, searchToken)
-                                                        : MatchSingleProperty(objectToMatch, ap, matchesContainer, searchToken));
+                var sum = 0;
+                for (var i = 0; i < activeProperties.Length; i++)
+                {
+                    var activeProperty = activeProperties[i];
+                    sum += activeProperty.MatchMethod(objectToMatch, activeProperty, matchesContainer, searchToken);
+                }
+                return sum;
             }
 
             private SearcherPropertyInfo<TObj>[] activeProperties;
@@ -61,24 +63,70 @@ namespace Resto.Framework.Common.Search
             {
                 activeProperties = algorithm.properties
                     .Where(prop => PropFilter(algorithm.Mode, prop.Type))
+                    .Do(prop =>
+                        {
+                            prop.SearchMethod = SearchMethods[prop.Mode & SearcherPropertyMode.AllModes];
+                            prop.MatchMethod = prop.Mode.Contains(SearcherPropertyMode.List)
+                                ? MatchListProperty
+                                : (Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int>)MatchSingleProperty;
+                        })
                     .ToArray();
-
             }
 
             private int MatchSingleProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
                                             SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
                 var property = propertyToCheck.PropertyGetter(objToCheck);
-                return searchMethod(property, searchToken) ? AddMatch(matchesContainer, propertyToCheck, property) : 0;
+                return propertyToCheck.SearchMethod(property, searchToken) ? AddMatch(matchesContainer, propertyToCheck, property) : 0;
             }
 
             private int MatchListProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
                                             SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
-                var searchMethod = SearchMethods[propertyToCheck.Mode & SearcherPropertyMode.AllModes];
-                var collection = ((IEnumerable)propertyToCheck.PropertyGetter(objToCheck)).Cast<object>();
-                return collection.Sum(c => searchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
+                // TODO: Выполнить рефакторинг, заменив все возможные виды доступа к данным для поиска 
+                //       из методов MatchListProperty и MatchSingleProperty на набор обобщённых классов с общим интерфейсом.
+                //       Это позволит избавиться от лишних приведений типов, от требования реализовывать IList и от условной логики
+
+                // 1. Поиск по свойствам элементов коллекции
+                var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
+                if (propertyToCheck.ListItemPropertyGetter != null)
+                {
+                    // NOTE: Полагаем, что тип свойства реализует и IList<T>, и IList, хотя формально требуем только IList<T>                    
+                    var itemsList = (IList)propertyValue;
+                    int sum = 0;
+                    for (var i = 0; i < itemsList.Count; i++)
+                    {
+                        var listItem = propertyToCheck.ListItemPropertyGetter(itemsList[i]);
+                        if (propertyToCheck.SearchMethod(listItem, searchToken))
+                            sum += AddMatch(matchesContainer, propertyToCheck, listItem);
+                    }
+                    return sum;
+                }
+
+                // 2. Поиск по коллекции (содержит непосредственно данные для поиска)
+                var valuesList = propertyValue as IList;
+                if (valuesList != null)
+                {
+                    int sum = 0;
+                    for (var i = 0; i < valuesList.Count; i++)
+                    {
+                        var listItem = valuesList[i];
+                        if (propertyToCheck.SearchMethod(listItem, searchToken))
+                            sum += AddMatch(matchesContainer, propertyToCheck, listItem);
+                    }
+                    return sum;
+                }
+
+                var collection = propertyValue as ICollection;
+                if (collection != null && collection.Count == 0)
+                    return 0;
+
+                // NOTE: Поиск по IEnumerable может сильно сказаться на производительности 
+                //       при переборе коротких последовательностей (в среднем по 0 или 1 элементу)
+                //       из-за накладных расходов на GetEnumerator/MoveNext/Dispose.
+                //       Желательно использовать списки с поддержкой перебора по индексу (IList).
+                var enumerable = ((IEnumerable)propertyValue).Cast<object>();
+                return enumerable.Sum(c => propertyToCheck.SearchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
             }
 
             private static int AddMatch(SearcherMatchesContainer<TObj> matchesContainer, SearcherPropertyInfo<TObj> prop, object propValue)

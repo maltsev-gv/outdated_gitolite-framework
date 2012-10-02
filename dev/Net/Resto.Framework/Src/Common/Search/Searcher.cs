@@ -9,18 +9,24 @@ namespace Resto.Framework.Common.Search
     /// алгоритму <see cref="SearcherAlgorithm{TObj}"/>.
     /// </summary>
     /// <typeparam name="TObj">Класс объектов, по которым производится поиск.</typeparam>
-    public class Searcher<TObj>
+    public sealed class Searcher<TObj>
     {
+        private static readonly SearcherMatchesContainer<TObj> EmptyMatchesContainer = new SearcherMatchesContainer<TObj>(default(TObj));
+
         /// <summary>
         /// Максимальное количество результатов в последовательности. По умолчанию количество не ограничено (равно <see cref="int.MaxValue"/>).
         /// </summary>
-        public int MaxMatches { get; set; }
+        private readonly int maxMatches;
 
         private List<SearcherToken> tokens = new List<SearcherToken>();
 
         public Searcher()
+            : this(int.MaxValue)
+        { }
+
+        public Searcher(int maxMatches)
         {
-            MaxMatches = int.MaxValue;
+            this.maxMatches = maxMatches;
         }
 
         /// <summary>
@@ -64,7 +70,7 @@ namespace Resto.Framework.Common.Search
         /// <returns><c>true</c>, если объект соответствует поисковой строке; <c>false</c> в противном случае.</returns>
         public bool Check(TObj obj, SearcherAlgorithm<TObj> alg)
         {
-            return tokens.Any() ? tokens.All(token => alg.Check(obj, token)) : false;
+            return tokens.Any() && tokens.All(token => alg.Check(obj, token));
         }
 
         /// <summary>
@@ -75,7 +81,7 @@ namespace Resto.Framework.Common.Search
         /// <param name="obj">Проверяемый объект.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
         /// <param name="searchString">Поисковая строка.</param>
-        /// <returns>Результат <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списком найденных значений.</returns>
+        /// <returns>Результат <see cref="SearcherMatchesContainer{TObj}"/> со списком найденных значений.</returns>
         public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg, string searchString)
         {
             Prepare(alg, searchString);
@@ -89,12 +95,15 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         /// <param name="obj">Проверяемый объект.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
-        /// <returns>Объект <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списком найденных значений.</returns>
+        /// <returns>Объект <see cref="SearcherMatchesContainer{TObj}"/> со списком найденных значений.</returns>
         public SearcherMatchesContainer<TObj> CheckMatch(TObj obj, SearcherAlgorithm<TObj> alg)
         {
             var match = new SearcherMatchesContainer<TObj>(obj);
-            if (!tokens.All(token => alg.CheckWithMatch(obj, token, match)))
-                match.Clear();
+            for (var i = 0; i < tokens.Count; i++)
+            {
+                if (!alg.CheckWithMatch(obj, tokens[i], match))
+                    return EmptyMatchesContainer;
+            }
             match.Unique();
             return match;
         }
@@ -122,7 +131,7 @@ namespace Resto.Framework.Common.Search
         /// <returns>Отфильтрованная последовательность.</returns>
         public IEnumerable<TObj> Filter(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return tokens.Any() ? source.Where(obj => tokens.All(token => alg.Check(obj, token))).Take(MaxMatches) : Enumerable.Empty<TObj>();
+            return tokens.Any() ? source.Where(obj => tokens.All(token => alg.Check(obj, token))).Take(maxMatches) : Enumerable.Empty<TObj>();
         }
 
         /// <summary>
@@ -133,7 +142,7 @@ namespace Resto.Framework.Common.Search
         /// <param name="source">Последовательность, в которой производится поиск.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
         /// <param name="searchString">Поисковая строка.</param>
-        /// <returns>Список результатов <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списками найденных значений.</returns>
+        /// <returns>Список результатов <see cref="SearcherMatchesContainer{TObj}"/> со списками найденных значений.</returns>
         public IEnumerable<SearcherMatchesContainer<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg, string searchString)
         {
             Prepare(alg, searchString);
@@ -147,10 +156,10 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         /// <param name="source">Последовательность, в которой производится поиск.</param>
         /// <param name="alg">Алгоритм, по которому проверяется соответствие.</param>
-        /// <returns>Список результатов <see cref="SearcherMatchesContaineresContainer{TObj}"/> со списками найденных значений.</returns>
+        /// <returns>Список результатов <see cref="SearcherMatchesContainer{TObj}"/> со списками найденных значений.</returns>
         public IEnumerable<SearcherMatchesContainer<TObj>> FilterMatch(IEnumerable<TObj> source, SearcherAlgorithm<TObj> alg)
         {
-            return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched).Take(MaxMatches);
+            return source.Select(obj => CheckMatch(obj, alg)).Where(match => match.IsMatched).Take(maxMatches);
         }
     }
 }

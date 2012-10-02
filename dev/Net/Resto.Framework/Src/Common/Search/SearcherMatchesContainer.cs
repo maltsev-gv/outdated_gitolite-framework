@@ -3,24 +3,32 @@ using System.Linq;
 
 namespace Resto.Framework.Common.Search
 {
-    public abstract class SearcherMatchesContainer
+    public interface ISearcherMatchesContainer
     {
-        public abstract object ObjectUntyped { get; }
+        object ObjectUntyped { get; }
     }
 
-    public class SearcherMatchesContainer<TObj> : SearcherMatchesContainer
+    public sealed class SearcherMatchesContainer<TObj> : ISearcherMatchesContainer
     {
+        private static readonly List<SearcherMatchItem<TObj>> EmptyMatches =
+            new List<SearcherMatchItem<TObj>> { new SearcherMatchItem<TObj>(null, null) };
+
         public TObj Object { get; private set; }
-        public override object ObjectUntyped { get { return Object; } }
+        public object ObjectUntyped { get { return Object; } }
         public List<SearcherMatchItem<TObj>> Matches { get; private set; }
 
         private string formattedMatchesStringView;
         public string FormattedMatchesStringView
         {
-            get { return formattedMatchesStringView ?? (formattedMatchesStringView = Matches == null ? string.Empty :
-                                                                                                        Matches.Select(m => m.FormattedValue).Join(", ")); }
+            get
+            {
+                return formattedMatchesStringView
+                    ?? (formattedMatchesStringView = Matches == null
+                            ? string.Empty
+                            : Matches.Select(m => m.FormattedValue).Join(", "));
+            }
         }
-        
+
         private void InvalidateFormattedMatchesStringView()
         {
             formattedMatchesStringView = null;
@@ -47,20 +55,13 @@ namespace Resto.Framework.Common.Search
             InvalidateFormattedMatchesStringView();
         }
 
-
-        public void Clear()
-        {
-            Matches = null;
-            InvalidateFormattedMatchesStringView();
-        }
-
         internal void Unique()
         {
             if (Matches == null)
                 return;
-            
+
             Matches.Set(Matches.Distinct().ToList());
-        
+
             InvalidateFormattedMatchesStringView();
         }
 
@@ -78,8 +79,5 @@ namespace Resto.Framework.Common.Search
         {
             return ReferenceEquals(Object, null) ? 0 : Object.GetHashCode();
         }
-
-        public static readonly List<SearcherMatchItem<TObj>> EmptyMatches =
-            new List<SearcherMatchItem<TObj>> { new SearcherMatchItem<TObj>(null, null) };
     }
 }

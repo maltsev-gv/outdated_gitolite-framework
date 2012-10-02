@@ -14,7 +14,7 @@ namespace Resto.Framework.Common.Search
     /// Алгоритм, определяющий критерии соответствия объектов класса <typeparamref name="TObj"/> поисковой строке.
     /// </summary>
     /// <typeparam name="TObj"></typeparam>
-    public partial class SearcherAlgorithm<TObj>
+    public sealed partial class SearcherAlgorithm<TObj>
     {
         private static readonly CompareInfo Comparer = CultureInfo.CurrentCulture.CompareInfo;
 
@@ -112,6 +112,21 @@ namespace Resto.Framework.Common.Search
             return this;
         }
 
+        public SearcherAlgorithm<TObj> AddProperty<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr, string propertyKey, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
+        {
+            properties.Add(new SearcherPropertyInfo<TObj>
+                               {
+                                   PropertyGetter = obj => propertyExpr(obj),
+                                   ListItemPropertyGetter = obj => listItemPropertyExpr((TItem)obj),
+                                   SearchPropertyKey = propertyKey,
+                                   Mode = mode | SearcherPropertyMode.List,
+                                   Format = format,
+                                   Type = typeof(TValue),
+                                   PropertyChains = new[] { depProp }
+                               });
+            return this;
+        }
+
         /// <summary>
         /// Скомпилировать алгоритм. Должен быть вызван после добавления критериев для
         /// свойств (<see cref="AddProperty{TProp}"/>) или изменения параметров поиска (<see cref="Mode"/>).
@@ -143,7 +158,16 @@ namespace Resto.Framework.Common.Search
         internal bool CheckWithMatch(TObj obj, SearcherToken token, SearcherMatchesContainer<TObj> matchesContainer)
         {
             CheckFreezed();
-            return algorithmCompilers.Where(c => c.IsActiveOnToken(token)).Sum(c => c.Match(obj, matchesContainer, token)) > 0;
+
+            var sum = 0;
+            for (var i = 0; i < algorithmCompilers.Count; i++)
+            {
+                var algorithmCompiler = algorithmCompilers[i];
+                if (algorithmCompiler.IsActiveOnToken(token))
+                    sum += algorithmCompiler.Match(obj, matchesContainer, token);
+            }
+
+            return sum > 0;
         }
 
         private void CheckFreezed()
@@ -166,8 +190,7 @@ namespace Resto.Framework.Common.Search
         private static bool SearchStringInclude(string searchingPropertyStringRep, SearcherToken token)
         {
             return
-                token.String.Length > 0 &&
-                searchingPropertyStringRep != null &&
+                searchingPropertyStringRep != null && token.String.Length > 0 &&
                 //searchingPropertyStringRep.IndexOf(token.String, StringComparison.CurrentCultureIgnoreCase) != -1;
                 Comparer.IndexOf(searchingPropertyStringRep, token.String, CompareOptions.IgnoreCase) != -1;
         }
@@ -175,11 +198,38 @@ namespace Resto.Framework.Common.Search
         // TODO <ap> parse searchingPropertyStringRep only once depending on token (create preparsed new{propparsed=prop} object and pass its props?)
         private static bool SearchStringDigitsInclude(string searchingPropertyStringRep, SearcherToken token)
         {
-            return
-                token.StringOnlyDigits.Length > 0 &&
-                searchingPropertyStringRep != null &&
-                //SearcherUtils.LeaveOnlyDigits(searchingPropertyStringRep).IndexOf(token.StringOnlyDigits, StringComparison.Ordinal) != -1;
-                Comparer.IndexOf(SearcherUtils.LeaveOnlyDigits(searchingPropertyStringRep), token.StringOnlyDigits, CompareOptions.Ordinal) != -1;
+            var digits = token.StringOnlyDigits;
+            if (searchingPropertyStringRep == null || digits.Length == 0)
+                return false;
+
+            var firstDigit = digits[0];
+            if (digits.Length == 1)
+            {
+                for (var i = 0; i < searchingPropertyStringRep.Length; i++)
+                {
+                    if (searchingPropertyStringRep[i] == firstDigit)
+                        return true;
+                }
+                return false;
+            }
+
+            var maxStartIndex = searchingPropertyStringRep.Length - digits.Length;
+            for (var startIndex = 0; startIndex <= maxStartIndex; startIndex++)
+            {
+                if (searchingPropertyStringRep[startIndex] != firstDigit)
+                    continue;
+                for (int i = startIndex + 1, j = 1; i < searchingPropertyStringRep.Length; i++)
+                {
+                    var c = searchingPropertyStringRep[i];
+                    if (!char.IsDigit(c))
+                        continue;
+                    if (c != digits[j])
+                        break;
+                    if (++j == digits.Length)
+                        return true;
+                }
+            }
+            return false;
         }
 
         private static bool SearchDecimalEquals(decimal searchingPropertyDecimalRep, SearcherToken token)
@@ -199,18 +249,14 @@ namespace Resto.Framework.Common.Search
 
         #region Helper methods
 
-        private static Type GetIEnumerableType(Type type)
-        {
-            return type
-                .GetInterfaces()
-                .StartWith(type)
-                .Where(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
-                .First();
-        }
-
         private static Type GetIEnumerableTypeArgument(Type propertyEnumerableType)
         {
-            return GetIEnumerableType(propertyEnumerableType).GetGenericArguments().Single();
+            return propertyEnumerableType
+                .GetInterfaces()
+                .StartWith(propertyEnumerableType)
+                .First(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+                .GetGenericArguments()
+                .Single();
         }
 
         #endregion

@@ -3,7 +3,7 @@ using System.Globalization;
 
 namespace Resto.Framework.Common.Search
 {
-    public class SearcherMatchItem<TObj> : IEquatable<SearcherMatchItem<TObj>>
+    public sealed class SearcherMatchItem<TObj> : IEquatable<SearcherMatchItem<TObj>>
     {
         private SearcherPropertyInfo<TObj> Property { get; set; }
         public object MatchedValue { get; set; }

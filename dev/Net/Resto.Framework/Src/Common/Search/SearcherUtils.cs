@@ -1,19 +1,19 @@
 ﻿using System.Text;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Search
 {
     internal static class SearcherUtils
     {
-        private static readonly StringBuilder sb = new StringBuilder();
-
         /// <summary>
         /// Отфильтровать строку, оставив в ней только цифры.
         /// </summary>
         /// <param name="s">Исходная строка.</param>
         /// <returns>Отфильтрованная строка.</returns>
+        [Pure]
         public static string LeaveOnlyDigits(string s)
         {
-            sb.Length = 0;
+            var sb = new StringBuilder();
             for (int i = 0; i < s.Length; ++i)
                 if (char.IsDigit(s[i]))
                     sb.Append(s[i]);

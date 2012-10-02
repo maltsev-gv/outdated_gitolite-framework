@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -52,12 +53,45 @@ namespace Resto.Framework.Common
                 }
                 catch (AggregateException ae)
                 {
-                    if (ae.Flatten().InnerExceptions.All(ex => ex is TaskCanceledException))
+                    if (ae.Flatten().InnerExceptions.All(ex => ex is TaskCanceledException || ex is OperationCanceledException))
                         tcs.SetCanceled();
                     else
                         tcs.SetException(ae);
                 }
 
+            });
+
+            return tcs.Task;
+        }
+
+        [NotNull]
+        public static Task<TResult> Consolidate<TSource, TResult>([NotNull] this TaskFactory factory, [NotNull] Func<IEnumerable<TSource>, TResult> continuationFunction, [NotNull] params Task<TSource>[] tasks)
+        {
+            if (factory == null)
+                throw new ArgumentNullException("factory");
+            if (tasks == null)
+                throw new ArgumentNullException("tasks");
+            if (tasks.Length == 0)
+                throw new ArgumentException("Tasks is empty", "tasks");
+
+            var tcs = new TaskCompletionSource<TResult>();
+            Task.Factory.ContinueWhenAll(tasks, results =>
+            {
+                try
+                {
+                    Task.WaitAll(tasks);
+                    tcs.SetResult(continuationFunction(results.Select(x => x.Result)));
+                }
+                catch (AggregateException)
+                {
+                    var flattenedExceptions = results
+                        .Where(result => result.Exception != null)
+                        .SelectMany(result => result.Exception.Flatten().InnerExceptions);
+                    if (flattenedExceptions.All(ex => ex is TaskCanceledException || ex is OperationCanceledException))
+                        tcs.SetCanceled();
+                    else
+                        tcs.SetException(flattenedExceptions);
+                }
             });
 
             return tcs.Task;
