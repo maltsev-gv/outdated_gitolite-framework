@@ -83,10 +83,16 @@ namespace Resto.Framework.Common.Search
             private int MatchListProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
                                             SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
+                // TODO: Выполнить рефакторинг, заменив все возможные виды доступа к данным для поиска 
+                //       из методов MatchListProperty и MatchSingleProperty на набор обобщённых классов с общим интерфейсом.
+                //       Это позволит избавиться от лишних приведений типов, от требования реализовывать IList и от условной логики
+
+                // 1. Поиск по свойствам элементов коллекции
                 var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
                 if (propertyToCheck.ListItemPropertyGetter != null)
                 {
-                    var itemsList = (IList)propertyValue; // полагаем, что тип свойства реализует и IList<T>, и IList
+                    // NOTE: Полагаем, что тип свойства реализует и IList<T>, и IList, хотя формально требуем только IList<T>                    
+                    var itemsList = (IList)propertyValue;
                     int sum = 0;
                     for (var i = 0; i < itemsList.Count; i++)
                     {
@@ -97,6 +103,7 @@ namespace Resto.Framework.Common.Search
                     return sum;
                 }
 
+                // 2. Поиск по коллекции (содержит непосредственно данные для поиска)
                 var valuesList = propertyValue as IList;
                 if (valuesList != null)
                 {

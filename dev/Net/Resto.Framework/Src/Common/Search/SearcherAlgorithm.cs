@@ -224,7 +224,7 @@ namespace Resto.Framework.Common.Search
                     if (!char.IsDigit(c))
                         continue;
                     if (c != digits[j])
-                        return false;
+                        break;
                     if (++j == digits.Length)
                         return true;
                 }
