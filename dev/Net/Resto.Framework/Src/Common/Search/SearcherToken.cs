@@ -4,10 +4,10 @@ using System.Globalization;
 namespace Resto.Framework.Common.Search
 {
     /// <summary>
-    /// Поисковый токен — элемент строки поиска, подготовленный для проверки поддерживамемыми способами.
-    /// (Фактически, строка сплитится на токены по пробелам)
+    /// Поисковый токен — элемент строки поиска, подготовленный для проверки поддерживаемыми способами.
+    /// (Фактически, строка сплитится на токены по пробелам).
     /// </summary>
-    internal class SearcherToken
+    internal sealed class SearcherToken
     {
         public string String { get; private set; }
         public string StringOnlyDigits { get; private set; }
@@ -29,7 +29,7 @@ namespace Resto.Framework.Common.Search
                 {
                     if (s.Length == 0 || (s[0] == '0' && s.Length != 1 && (s[1] != '.' || s[1] != ',')))
                         throw new FormatException("Decimals beginning with '0' are treated as strings (0.123 and 0 are decimal, but 0123 is not).");
-                    
+
                     string sd = s.Replace(',', '.');
                     Decimal = decimal.Parse(sd,
                         NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,

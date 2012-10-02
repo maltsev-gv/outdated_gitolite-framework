@@ -198,11 +198,38 @@ namespace Resto.Framework.Common.Search
         // TODO <ap> parse searchingPropertyStringRep only once depending on token (create preparsed new{propparsed=prop} object and pass its props?)
         private static bool SearchStringDigitsInclude(string searchingPropertyStringRep, SearcherToken token)
         {
-            return
-                token.StringOnlyDigits.Length > 0 &&
-                searchingPropertyStringRep != null &&
-                //SearcherUtils.LeaveOnlyDigits(searchingPropertyStringRep).IndexOf(token.StringOnlyDigits, StringComparison.Ordinal) != -1;
-                Comparer.IndexOf(SearcherUtils.LeaveOnlyDigits(searchingPropertyStringRep), token.StringOnlyDigits, CompareOptions.Ordinal) != -1;
+            var digits = token.StringOnlyDigits;
+            if (searchingPropertyStringRep == null || digits.Length == 0)
+                return false;
+
+            var firstDigit = digits[0];
+            if (digits.Length == 1)
+            {
+                for (var i = 0; i < searchingPropertyStringRep.Length; i++)
+                {
+                    if (searchingPropertyStringRep[i] == firstDigit)
+                        return true;
+                }
+                return false;
+            }
+
+            var maxStartIndex = searchingPropertyStringRep.Length - digits.Length;
+            for (var startIndex = 0; startIndex <= maxStartIndex; startIndex++)
+            {
+                if (searchingPropertyStringRep[startIndex] != firstDigit)
+                    continue;
+                for (int i = startIndex + 1, j = 1; i < searchingPropertyStringRep.Length; i++)
+                {
+                    var c = searchingPropertyStringRep[i];
+                    if (!char.IsDigit(c))
+                        continue;
+                    if (c != digits[j])
+                        return false;
+                    if (++j == digits.Length)
+                        return true;
+                }
+            }
+            return false;
         }
 
         private static bool SearchDecimalEquals(decimal searchingPropertyDecimalRep, SearcherToken token)
