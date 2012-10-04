@@ -21,7 +21,7 @@ namespace Resto.Framework.Testing
             return (Mock)CreateMethodInfo.MakeGenericMethod(type).Invoke(mockery, new object[0]);
         }
 
-        public static IExpect MoqExpect<T>(this T obj, Expression<Action<T>> action) where T : class
+        public static IExpect MoqExpect<T>(this T obj, [InstantHandle] Expression<Action<T>> action) where T : class
         {
             return Mock.Get(obj).Expect(action);
         }
