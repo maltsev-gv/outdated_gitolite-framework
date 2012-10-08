@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using NUnit.Framework;
 using Moq;
 using Resto.CashServer.Agent.Print.Alignment;
 using Resto.CashServer.Agent.Print.Tags;
+using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using Resto.CashServer.Agent.Print.VirtualTape;
 using Resto.Framework.Common.Print.VirtualTape;
@@ -440,7 +442,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                     (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4])),
                 // spans 4
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 4,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(40), t, sbs[5])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(40), t, sbs[5]))
             };
 
             TagTable.Instance.Format(tapeMock.Object, table, tags);
@@ -449,7 +451,25 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 tagMock.VerifyAll();
             Assert.AreEqual(sbs.Count, lines.Count);
             for (int i = 0; i < sbs.Count; ++i)
-                Assert.AreEqual(tapeMock.Object.CurrentFont.Esc + sbs[i].ToString(), lines[i]);
+                Assert.AreEqual(tapeMock.Object.CurrentFont.Esc + sbs[i], lines[i]);
+        }
+
+        [Test]
+        [Ignore("RMS-28825")]
+        public void TagTable_OnlyAutoWidthColumns()
+        {
+            var autoWidthColumnsTable = new Doc(new Table(
+                new Columns(new Column(new AutoWidthAttr()), new Column(new AutoWidthAttr())),
+                new Cells(new Cell(), new Cell())));
+            tapeMock.ExpectGet(o => o.Align).Returns(GetRandomAlign());
+            tapeMock.ExpectGet(o => o.TextBlockFormatter).Returns(GetRandomFormatter());
+            tapeMock.ExpectGet(o => o.CurrentFont).Returns(GetRandomFont());
+
+            using (var reader = autoWidthColumnsTable.CreateReader())
+            {
+                doc.Load(reader);
+                TagTable.Instance.Format(tapeMock.Object, doc.DocumentElement, tags);
+            }
         }
 
         private void FormatWithAttribute(string attrName, string attrValue,
@@ -535,7 +555,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
 
             cells.AppendChild(cell);
             cell.AppendChild(child);
-            colAttr.Value = colSpan.ToString();
+            colAttr.Value = colSpan.ToString(CultureInfo.InvariantCulture);
             cell.Attributes.Append(colAttr);
 
             var mock = Mockery.Create<ITag>();
