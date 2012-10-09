@@ -104,6 +104,81 @@ namespace JetBrains.Annotations
     public sealed class InvokerParameterNameAttribute : Attribute { }
 
     /// <summary>
+    /// Indicates that the marked method is assertion method, i.e. it halts control flow if one of the conditions is satisfied. 
+    /// To set the condition, mark one of the parameters with <see cref="AssertionConditionAttribute"/> attribute
+    /// </summary>
+    /// <seealso cref="AssertionConditionAttribute"/>
+    [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+    public sealed class AssertionMethodAttribute : Attribute
+    {
+    }
+
+    /// <summary>
+    /// Indicates the condition parameter of the assertion method. 
+    /// The method itself should be marked by <see cref="AssertionMethodAttribute"/> attribute.
+    /// The mandatory argument of the attribute is the assertion type.
+    /// </summary>
+    /// <seealso cref="AssertionConditionType"/>
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = true)]
+    public sealed class AssertionConditionAttribute : Attribute
+    {
+        private readonly AssertionConditionType myConditionType;
+
+        /// <summary>
+        /// Initializes new instance of AssertionConditionAttribute
+        /// </summary>
+        /// <param name="conditionType">Specifies condition type</param>
+        public AssertionConditionAttribute(AssertionConditionType conditionType)
+        {
+            myConditionType = conditionType;
+        }
+
+        /// <summary>
+        /// Gets condition type
+        /// </summary>
+        public AssertionConditionType ConditionType
+        {
+            get { return myConditionType; }
+        }
+    }
+
+    /// <summary>
+    /// Specifies assertion type. If the assertion method argument satisifes the condition, then the execution continues. 
+    /// Otherwise, execution is assumed to be halted
+    /// </summary>
+    public enum AssertionConditionType
+    {
+        /// <summary>
+        /// Indicates that the marked parameter should be evaluated to true
+        /// </summary>
+        IS_TRUE = 0,
+
+        /// <summary>
+        /// Indicates that the marked parameter should be evaluated to false
+        /// </summary>
+        IS_FALSE = 1,
+
+        /// <summary>
+        /// Indicates that the marked parameter should be evaluated to null value
+        /// </summary>
+        IS_NULL = 2,
+
+        /// <summary>
+        /// Indicates that the marked parameter should be evaluated to not null value
+        /// </summary>
+        IS_NOT_NULL = 3,
+    }
+
+    /// <summary>
+    /// Indicates that the marked method unconditionally terminates control flow execution.
+    /// For example, it could unconditionally throw exception
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+    public sealed class TerminatesProgramAttribute : Attribute
+    {
+    }
+
+    /// <summary>
     /// Indicates that the function is used to notify class type property value is changed.
     /// </summary>
     [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
@@ -376,4 +451,78 @@ namespace JetBrains.Annotations
         [UsedImplicitly]
         public string BasePath { get; private set; }
     }
+
+    // ASP.NET MVC attributes
+
+    [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Method)]
+    public sealed class AspMvcActionAttribute : Attribute
+    {
+        [UsedImplicitly]
+        public string AnonymousProperty { get; private set; }
+
+        public AspMvcActionAttribute() { }
+
+        public AspMvcActionAttribute(string anonymousProperty)
+        {
+            AnonymousProperty = anonymousProperty;
+        }
+    }
+
+    [AttributeUsage(AttributeTargets.Parameter)]
+    public sealed class AspMvcAreaAttribute : PathReferenceAttribute
+    {
+        [UsedImplicitly]
+        public string AnonymousProperty { get; private set; }
+
+        [UsedImplicitly]
+        public AspMvcAreaAttribute() { }
+
+        public AspMvcAreaAttribute(string anonymousProperty)
+        {
+            AnonymousProperty = anonymousProperty;
+        }
+    }
+
+    [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Method)]
+    public sealed class AspMvcControllerAttribute : Attribute
+    {
+        [UsedImplicitly]
+        public string AnonymousProperty { get; private set; }
+
+        public AspMvcControllerAttribute() { }
+
+        public AspMvcControllerAttribute(string anonymousProperty)
+        {
+            AnonymousProperty = anonymousProperty;
+        }
+    }
+
+    [AttributeUsage(AttributeTargets.Parameter)]
+    public sealed class AspMvcMasterAttribute : Attribute { }
+
+    [AttributeUsage(AttributeTargets.Parameter)]
+    public sealed class AspMvcModelTypeAttribute : Attribute { }
+
+    [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Method)]
+    public sealed class AspMvcPartialViewAttribute : PathReferenceAttribute { }
+
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+    public sealed class AspMvcSupressViewErrorAttribute : Attribute { }
+
+    [AttributeUsage(AttributeTargets.Parameter)]
+    public sealed class AspMvcDisplayTemplateAttribute : Attribute { }
+
+    [AttributeUsage(AttributeTargets.Parameter)]
+    public sealed class AspMvcEditorTemplateAttribute : Attribute { }
+
+    [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Method)]
+    public sealed class AspMvcViewAttribute : PathReferenceAttribute { }
+
+    [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Property)]
+    public sealed class AspMvcActionSelectorAttribute : Attribute { }
+
+    // Razor attributes
+
+    [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Method, Inherited = true)]
+    public sealed class RazorSectionAttribute : Attribute { }
 }
