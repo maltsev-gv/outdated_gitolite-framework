@@ -5,7 +5,6 @@ using System.Text;
 using System.Xml;
 using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
-using Resto.Framework.Common;
 
 namespace Resto.CashServer.Agent.Print.Tags
 {
@@ -148,8 +147,8 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             if (columnsWithUndefinedWidth.Count > 0)
             {
-                int width = (totalWidth - totalDefinedWidth) / columnsWithUndefinedWidth.Count;
-                int rest = totalWidth - totalDefinedWidth - columnsWithUndefinedWidth.Count * width;
+                int width = Math.Max((totalWidth - totalDefinedWidth) / columnsWithUndefinedWidth.Count, 0);
+                int rest = Math.Max(totalWidth - totalDefinedWidth - columnsWithUndefinedWidth.Count * width, 0);
 
                 for (int i = 0; i < columnsWithUndefinedWidth.Count - rest; i++)
                 {

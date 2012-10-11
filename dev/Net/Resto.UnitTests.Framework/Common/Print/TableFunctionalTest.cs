@@ -1,4 +1,5 @@
 ﻿using System.Text.RegularExpressions;
+
 using NUnit.Framework;
 using Moq;
 using Resto.CashServer.Agent.Print.Tags;
@@ -22,6 +23,21 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultCharWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             defaultCharWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
             defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty);
+        }
+
+        [Test]
+        public void Tape_Table_CellsContentWiderThanTape()
+        {
+            var doc = new Doc(new Table(
+                                  new Columns(
+                                      new Column(new AutoWidthAttr()),
+                                      new Column(),
+                                      new Column()),
+                                  new Cells(
+                                      new TextCell(new string('0', 99)),
+                                      new Cell(""),
+                                      new Cell(""))));
+            defaultTape.Print(doc, TagSets.Full);
         }
 
         [Test]
