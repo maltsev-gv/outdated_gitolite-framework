@@ -47,7 +47,19 @@ namespace Resto.Framework.Src.WcfCommon
             return channelFactory.CreateChannel();
         }
 
-        public static TResult Call<TServiceContract, TResult>(Func<TServiceContract, TResult> serviceCall, UserNamePasswordClientCredential credentials = null, TimeSpan? timeout = null)
+        public static TResult Call<TServiceContract, TResult>(Func<TServiceContract, TResult> serviceCall, UserNamePasswordClientCredential credentials)
+            where TServiceContract : class
+        {
+            return Call(serviceCall, credentials, null);
+        }
+
+        public static TResult Call<TServiceContract, TResult>(Func<TServiceContract, TResult> serviceCall)
+            where TServiceContract : class
+        {
+            return Call(serviceCall, null, null);
+        }
+
+        public static TResult Call<TServiceContract, TResult>(Func<TServiceContract, TResult> serviceCall, UserNamePasswordClientCredential credentials, TimeSpan? timeout)
             where TServiceContract : class
         {
             var service = GetService<TServiceContract>(credentials);
