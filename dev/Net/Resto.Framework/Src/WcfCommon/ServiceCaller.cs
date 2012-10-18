@@ -99,9 +99,14 @@ namespace Resto.Framework.Src.WcfCommon
                     // replace host name in service url
                     if (!string.IsNullOrEmpty(connectionInfo.HostName))
                     {
-                        var address = channelFactory.Endpoint.Address;
-                        var uriBuilder = new UriBuilder(address.Uri) { Host = connectionInfo.HostName };
-                        channelFactory.Endpoint.Address = new EndpointAddress(uriBuilder.Uri);
+                        Uri actualUri;
+                        if (!Uri.TryCreate(connectionInfo.HostName, UriKind.RelativeOrAbsolute, out actualUri))
+                            throw new ArgumentException("Invalid Uri format: " + connectionInfo.HostName);
+
+                        var defaultAddress = channelFactory.Endpoint.Address;
+                        var actualUriBuilder = new UriBuilder(defaultAddress.Uri) { Host = actualUri.Host };
+                        var builder = new EndpointAddressBuilder(defaultAddress) { Uri = actualUriBuilder.Uri };
+                        channelFactory.Endpoint.Address = builder.ToEndpointAddress();
                     }
                     channelFactory.Open();
                     return channelFactory;
