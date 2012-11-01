@@ -169,34 +169,18 @@ namespace Resto.Framework.Common
 
         private static void FromAsyncCoreLogic(IAsyncResult iar, Action<IAsyncResult> endMethod, TaskCompletionSource<object> tcs)
         {
-            Exception exception = null;
-            OperationCanceledException canceledException = null;
             try
             {
                 endMethod(iar);
+                tcs.TrySetResult(null);
             }
             catch (OperationCanceledException oce)
             {
-                canceledException = oce;
+                tcs.TrySetCanceled();
             }
             catch (Exception e)
             {
-                exception = e;
-            }
-            finally
-            {
-                if (canceledException != null)
-                {
-                    tcs.TrySetCanceled();
-                }
-                else if (exception != null)
-                {
-                    tcs.TrySetException(exception);
-                }
-                else
-                {
-                    tcs.TrySetResult(null);
-                }
+                tcs.TrySetException(e);
             }
         }
 
