@@ -148,17 +148,19 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <returns>Высота шрифта в точках</returns>
         protected int GetSpanHeight(int fontIndex)
         {
-            return (fontIndex == 1 ? this.Font1Height :
-                        (fontIndex == 2 ? this.Font2Height :
-                                    // Так как в мы выводим штрихкод (EAN-13) вместе с текстом то 
-                                    // получается что высота штрихкода чуть выше заданной так как текст 
-                                    // рисуется утопленным в штрихкод. и торчит его часть.                 
-                                    // 7 - баров(narrow) на символ
-                                    // *1.6 - среднее отношение ширины символа к высоте шрифтов Epl2
-                                    // /2   - выпирает примерно половина символа                             
-                            //(fontIndex == 3 ? (this.BarCodeHeight + (int)(((7.0 * (double)this.NarrowBarWidth) * 1.6) / 2.0)):
-                                (fontIndex == 3 ? (this.BarCodeHeight) :
-                                this.Font0Height)));
+            switch (fontIndex)
+            {
+                case 1:
+                    return this.Font1Height;
+                case 2:
+                    return this.Font2Height;
+                case 3:
+                    return this.BarCodeHeight;
+                case 4:
+                    return this.BarCodeHeight;
+                default:
+                    return this.Font0Height;
+            }
         }
         
         /// <summary>
@@ -211,6 +213,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 else if (symbol == fonts.BarCode.Esc)
                 {
                     currSpanType = 3;
+                }
+                else if (symbol == fonts.QRCode.Esc)
+                {
+                    currSpanType = 4;
                 }
                 // TODO: учесть что бывает еще EmptyLinesEsc 
                 else if (symbol == fonts.BarCode.EndEsc ||
@@ -311,6 +317,14 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 //#endif // DEBUG
                     
                 }
+                else if (span.IsQrCodeSpan)
+                {
+                    // Добавляем 2D-штрихкод (QR)
+                    printCmd = String.Format(formatCulture,
+                                    "b{0},{1},Q{2}\n",
+                                    leftPos, topPos, span.Data);
+                    eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
+                }
                 else
                 {
                     // Добавляем текст 
@@ -373,6 +387,14 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 this.spanType = spanType;
                 this.spanHeight = spanHeight;
                 this.spanData = spanData;
+                if (spanType == 4) //QR код - корректировать высоту
+                {
+                    string delim = ",";
+                    string size = spanData.Split(delim.ToCharArray(), 4).Select(x => x.Trim()).First(y => y.StartsWith("s"));
+                    int val = 1;
+                    if (!string.IsNullOrEmpty(size) && Int32.TryParse(size.Substring(1), out val) && val > 4)
+                        this.spanHeight = (spanHeight * val) / 4;
+                }
             }
             /// <summary>
             /// Вернуть тип интревала (0-2 номер шрифта,3 - штрихкод)
@@ -389,7 +411,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 get { return spanHeight; }
             }
             /// <summary>
-            /// Вернуть текст интревала или значение штрихкода (для spanType = 3)
+            /// Вернуть текст интревала или значение штрихкода (для spanType = 3&4)
             /// </summary>
             public string Data
             {
@@ -409,11 +431,18 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 get { return spanType == 3; }
             }
+            /// <summary>
+            /// Определить является ли интервал 2D-штрихкодом
+            /// </summary>
+            public bool IsQrCodeSpan
+            {
+                get { return spanType == 4; }
+            }
             public override string ToString()
             {
                 return spanType + ":" + spanData;
             }
-            readonly int spanType; // 0 - font0,1 - font1,2 - font2,3 - barCode
+            readonly int spanType; // 0 - font0, 1 - font1, 2 - font2, 3 - barCode, 4 - 2D barCode
             readonly int spanHeight;
             readonly string spanData; // строка для текста или штрихкод
         }
@@ -482,7 +511,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 get 
                 {                    
                     return (spans != null)?
-                        (spans.Find(span => span.IsBarCodeSpan) != null):false;
+                        (spans.Find(span => span.IsBarCodeSpan || span.IsQrCodeSpan) != null):false;
                 }
             }
 
