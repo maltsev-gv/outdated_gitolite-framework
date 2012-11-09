@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Threading;
 using System.Xml;
 using JetBrains.Annotations;
 using Resto.Framework.Common.XmlSerialization.DeserializationContexts;
@@ -97,11 +98,11 @@ namespace Resto.Framework.Common.XmlSerialization
         internal static readonly LogWrapper LogWrapper = new LogWrapper(typeof(Serializer));
 
         [NotNull]
-        protected static readonly ISerializer<string> StringSerializer;
+        protected static readonly Lazy<ISerializer<string>> StringSerializer;
 
         static Serializer()
         {
-            StringSerializer = SerializersManager.GetSerializer<string>();
+            StringSerializer = new Lazy<ISerializer<string>>(SerializersManager.GetSerializer<string>, LazyThreadSafetyMode.PublicationOnly);
         }
         #endregion
 
