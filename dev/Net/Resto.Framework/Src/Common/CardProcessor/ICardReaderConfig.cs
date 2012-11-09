@@ -21,6 +21,7 @@ namespace Resto.Framework.Common.CardProcessor
         string WebCamName { get; set; }
         bool UseWebCamBarcodeScaner { get; set; }
         int WebCamBarcodeScanerPeriod { get; set; }
+	string WebCamBarcodes { get; set; }
 
     }
 }
