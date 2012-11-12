@@ -65,7 +65,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             if (!byValue)
             {
-                var entityIdString = StringSerializer.ReadElementContent(reader, false, context);
+                var entityIdString = StringSerializer.Value.ReadElementContent(reader, false, context);
                 var entityId = GuidGenerator.ParseGuid(entityIdString);
                 return (T)context.GetPersistedEntity(entityId, typeof(T));
             }

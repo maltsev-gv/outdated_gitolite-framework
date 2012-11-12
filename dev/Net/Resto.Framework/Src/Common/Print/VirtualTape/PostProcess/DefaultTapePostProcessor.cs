@@ -65,7 +65,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private string FormatTextNormal(List<string> lines, StringBuilder sb)
         {
             lines.ForEach(line => sb.AppendLine(line));
-            if (base.UsePageEsc)
+            if (base.UsePageEsc && lines.Count > 0)
                 sb.Append(base.PagecutEsc);
 
             return sb.ToString();
