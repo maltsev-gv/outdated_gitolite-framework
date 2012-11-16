@@ -390,8 +390,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 if (spanType == 4) //QR код - корректировать высоту
                 {
                     string delim = ",";
-                    string size = spanData.Split(delim.ToCharArray(), 4).Select(x => x.Trim()).First(y => y.StartsWith("s"));
-                    int val = 1;
+                    string size = spanData.Split(delim.ToCharArray(), 4).Select(x => x.Trim()).FirstOrDefault(y => y.StartsWith("s"));
+                    int val;
                     if (!string.IsNullOrEmpty(size) && Int32.TryParse(size.Substring(1), out val) && val > 4)
                         this.spanHeight = (spanHeight * val) / 4;
                 }
