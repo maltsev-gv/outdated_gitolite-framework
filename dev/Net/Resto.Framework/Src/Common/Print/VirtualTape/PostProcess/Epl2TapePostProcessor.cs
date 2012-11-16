@@ -46,6 +46,14 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// Вернуть\установить высоту этикетки в точках 
         /// </summary>
         public int LabelHeight { get; set; }
+        /// <summary>
+        /// Вернуть\установить отступ горизонтальный этикетки в точках 
+        /// </summary>
+        public int LabelMarginHor { get; set; }
+        /// <summary>
+        /// Вернуть\установить отступ вертикальный этикетки в точках 
+        /// </summary>
+        public int LabelMarginVert { get; set; }
 
         /// <summary>
         /// Вернуть/установить текущую ленту
@@ -249,7 +257,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private int ProcessLine(LineInfo line, int linePos, List<byte> eplBuilder)
         {            
             // Добавляем команды печати текста или штрихкода
-            int leftPos = 1; // координата начала прорисовки текста
+            int leftPos = this.LabelMarginHor; // координата начала прорисовки текста
             int topPos = 0; // координата начала прорисовки текста           
             int maxSpanHeight = line.MaxSpanHeight;
 
@@ -278,7 +286,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
 
                 // Выравниваем по вертикали относительно середины линии                
-                topPos = linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
+                topPos = this.LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
                                                                        (spanHeight * vertMultiply);
                     
 
