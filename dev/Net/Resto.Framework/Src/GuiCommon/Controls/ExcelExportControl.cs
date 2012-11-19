@@ -432,9 +432,14 @@ namespace Resto.Framework.UI.Common
             {
                 return new List<object>();
             }
-            IList dataSource = (IList)view.DataSource;
-            return dataSource.Cast<object>().Where(
+            var dataSource = (IList)view.DataSource;
+            var src = dataSource.Cast<object>().Where(
                 data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data))).ToList();
+
+            // TODO хак из-за полиморфии в коллекциях
+            var typedCollection = (IList)Activator.CreateInstance(view.DataSource.GetType());
+            src.ForEach(c => typedCollection.Add(c));
+            return typedCollection;
         }
 
         private void PerformDefaultExport(string exportFilePath)
