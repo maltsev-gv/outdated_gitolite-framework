@@ -928,6 +928,7 @@
     <Compile Include="Src\Common\Barcodes\ArbitraryBarcode.cs" />
     <Compile Include="Src\Common\Barcodes\IBarcode.cs" />
     <Compile Include="Src\Common\CardProcessor\MaskMatcher.cs" />
+    <Compile Include="Src\Common\CardUtils.cs" />
     <Compile Include="Src\Common\CommandLineParameters.cs" />
     <Compile Include="Src\Common\CSV\Resources\ExceptionMessage.Designer.cs">
       <AutoGen>True</AutoGen>
