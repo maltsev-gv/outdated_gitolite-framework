@@ -34,5 +34,10 @@ namespace Resto.Framework.Common
         /// Маска форматирования дат для вывода в лог
         /// </summary>
         public const string DEFAULT_DATE_TIME_FORMAT = "dd:MM:yyyy HH:mm:ss";
+
+        /// <summary>
+        /// Максимальное количество log-файлов
+        /// </summary>
+        public const int DEFAULT_KEEPING_FILES_COUNT = 30;
     }
 }

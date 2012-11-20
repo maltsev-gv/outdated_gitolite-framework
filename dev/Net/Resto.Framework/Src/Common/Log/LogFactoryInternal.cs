@@ -100,6 +100,35 @@ namespace Resto.Framework.Common
             configured = true;
         }
 
+        /// <summary>
+        /// Задать конфигурационные параметры
+        /// </summary>
+        /// <param name="logFileName">Полный путь к лог-файлу</param>
+        /// <param name="logPattern">Шаблон форматирования лога</param>
+        /// <param name="lockingModel">Модель блокировки лог-файла</param>
+        /// <param name="useAutoSplit">Использовать ли авторазбиение лога</param>
+        /// <param name="useAutoCompress">Использовать ли автосжатие лога</param>
+        /// <param name="maxKeepingLogs">Максимальное количество хранимых файлов логов</param>
+        public void Configure(string logFileName, string logPattern,
+            FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress, int maxKeepingLogs)
+        {
+            Close();
+            PatternLayout layout = new PatternLayout(logPattern);
+            consoleAppender = new ConsoleAppender { Layout = layout };
+
+            fileAppender = !useAutoSplit ? new FileAppender() : new ZippedRollingFileAppender(useAutoCompress, maxKeepingLogs);
+            fileAppender.File = logFileName;
+            fileAppender.Layout = layout;
+            if (lockingModel != null)
+                fileAppender.LockingModel = lockingModel;
+
+            BasicConfigurator.Configure(consoleAppender);
+            BasicConfigurator.Configure(fileAppender);
+            fileAppender.ActivateOptions();
+            consoleAppender.ActivateOptions();
+            configured = true;
+        }
+
         public void ConfigureFromAppConfig(string logFilesDirectory)
         {
             ThreadContext.Properties["LogFileDir"] = logFilesDirectory;
