@@ -24,16 +24,16 @@ namespace Resto.Framework.UI.Common
     public delegate void AfterExport();
 
     /// <summary>
-    /// Ïîçâîëÿåò ýêñïîðòèðîâàòü äàííûå â ôàéë Microsoft Excel.
+    /// Позволяет экспортировать данные в файл Microsoft Excel.
     /// 
     /// <para>
-    /// Äëÿ ýêñïîðòà â êíèãó Excel íåîáõîäèìî óñòàíîâèòü ýêçåìïëÿðó êëàññà data source 
-    /// è âûçâàòü îäèí èç public ìåòîäîâ ýêñïîðòà.
+    /// Для экспорта в книгу Excel необходимо установить экземпляру класса data source 
+    /// и вызвать один из public методов экспорта.
     /// </para>
     /// 
     /// <para>
-    /// Äëÿ ïðèìåíåíèÿ äîïîëíèòåëüíûõ ïîñò-îáðàáîò÷èêîâ ê ïîëó÷åííûì êíèãàì Excel 
-    /// èñïîëüçóéòå ñâîéñòâî <see cref="AdditionalProcessors"/>.
+    /// Для применения дополнительных пост-обработчиков к полученным книгам Excel 
+    /// используйте свойство <see cref="AdditionalProcessors"/>.
     /// </para>
     /// 
     /// </summary>
@@ -190,8 +190,8 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Çàäàåò íàáîð ïîñò-îáðàáîò÷èêîâ êíèã Excel, êîòîðûå áóäóò âûïîëíåíû ïîñëå ýêñïîðòà.
-        /// Ìîæåò áûòü null, åñëè äîïîëíèòåëüíàÿ îáðàáîòêà íå íóæíà.
+        /// Задает набор пост-обработчиков книг Excel, которые будут выполнены после экспорта.
+        /// Может быть null, если дополнительная обработка не нужна.
         /// </summary>
         [DefaultValue(null)]
         [Browsable(false)]
@@ -201,8 +201,8 @@ namespace Resto.Framework.UI.Common
 
         public string Header { get; set; }
         /// <summary>
-        /// Ôóíêöèÿ, îïðåäåëÿþùàÿ ôèëüòðàöèþ âûâîäèìûõ äàííûõ
-        /// (ôèëüòðàöèÿ äîïîëíèòåëüíàÿ ê òîé ÷òî îòîáðàæàåò ãðèä)
+        /// Функция, определяющая фильтрацию выводимых данных
+        /// (фильтрация дополнительная к той что отображает грид)
         /// </summary>
         public Func<object, bool> Filter { get; set; }
 
@@ -213,7 +213,7 @@ namespace Resto.Framework.UI.Common
         public string[] HeaderDetails { get; set; }
 
         /// <summary>
-        /// Äîïîëíèòåëüíûå ãðèäû ñ äàííûìè.
+        /// Дополнительные гриды с данными.
         /// </summary>
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -224,13 +224,13 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Ïðèçíàê èñïîëüçîâàíèÿ ôîðìàòèðîâàíèÿ ïðè ýêñïîðòå â ñòàðîì ôîðìàòå.
+        /// Признак использования форматирования при экспорте в старом формате.
         /// </summary>
         [DefaultValue(false)]
         public bool UseCurrentFormat { get; set; }
 
         /// <summary>
-        /// Ïðèçíàê èñïîëüçîâàíèÿ òîëüêî ñòàðîãî ýêñïîðòà.
+        /// Признак использования только старого экспорта.
         /// </summary>
         [DefaultValue(false)]
         public bool UseDefaultExport { get; set; }
@@ -318,7 +318,7 @@ namespace Resto.Framework.UI.Common
                 header = TabManager.INSTANCE.GetTabCaption(tabId);
             }
             List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
-            // .. âûçûâàåì ìåõàíèçì ýêïîðòà äëÿ ãðèäîâ
+            // .. вызываем механизм экпорта для гридов
             bool showExcel = !(additionalViews.Count > 0) && showProgressForm;
             ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
                 ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
@@ -336,7 +336,7 @@ namespace Resto.Framework.UI.Common
                 AdditionalProcessors
                 );
 
-            // íåò èíôîðìàöèè î ñãåíåðèðîâàíûõ ôàéëàõ - âûõîäèì áåç äîáàâëåíèÿ
+            // нет информации о сгенерированых файлах - выходим без добавления
             if ((exportedFiles == null) || (exportedFiles.Count == 0))
             {
                 if (showExcel)
@@ -347,9 +347,9 @@ namespace Resto.Framework.UI.Common
             }
 
             if (additionalViews.Count == 0)
-                return; // íåò äîïîëíèòåëüíûõ ãðèäîâ - âûõîäèì
+                return; // нет дополнительных гридов - выходим
 
-            // áåðåì ïîñëåäíèé ôàéë äëÿ äîáàâëåíèÿ
+            // берем последний файл для добавления
             List<string> addViewFiles = new List<string> {exportedFiles[exportedFiles.Count - 1]};
             int i = 0;
             foreach (GridView addView in additionalViews)
@@ -390,7 +390,7 @@ namespace Resto.Framework.UI.Common
                     object workbook = hlp.LoadFile(appObj, fileName, false);
                     OfficeHelper.ReleaseComReference(ref workbook);
                 }
-                // ìåðäæèì âñå îòêðûòûå êíèãè â îäíó (ïåðâóþ)
+                // мерджим все открытые книги в одну (первую)
                 ExcelHelper.MergeWorkbooks(appObj, true);
 
                 ExcelHelper.ActivateFirstSheet(appObj);
@@ -401,9 +401,9 @@ namespace Resto.Framework.UI.Common
                 ExcelHelper.SetUserControl(appObj, true);
                 OfficeHelper.SetScreenUpdating(appObj, true);
 
-                // ïîêàçûâàåì Excel
+                // показываем Excel
                 OfficeHelper.SetObjectVisible(appObj, true);
-                // Îñâîáîæäàåì COM-ññûëêó
+                // Освобождаем COM-ссылку
                 OfficeHelper.ReleaseComReference(ref appObj);
             }
             catch (ThreadAbortException)
@@ -436,6 +436,7 @@ namespace Resto.Framework.UI.Common
             var src = dataSource.Cast<object>().Where(
                 data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data))).ToList();
 
+           
             var typedCollection = (IList)Activator.CreateInstance(view.DataSource.GetType());
             src.ForEach(c => typedCollection.Add(c));
             return typedCollection;
@@ -443,7 +444,7 @@ namespace Resto.Framework.UI.Common
 
         private void PerformDefaultExport(string exportFilePath)
         {
-            // .. ýêïîðòèðóåì ñ ïîìîùüþ ñòàíäàðòíîãî ìåõàíèçìà DevExpress
+            // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
             XlsExportOptions options = new XlsExportOptions { UseNativeFormat = !UseCurrentFormat };
             try
@@ -456,11 +457,11 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            // .. åñëè Excel óñòàíîâëåí
+            // .. если Excel установлен
             if (ExcelHelper.ExcelInstalled())
             {
-                // .. îòêðûâàåì ïîëó÷åííûé ôàéë
-                // ñîçäàåì îáúåêò Excel
+                // .. открываем полученный файл
+                // создаем объект Excel
                 ExcelHelper hlp = new ExcelHelper(false);
                 object excelObj = null;
                 object workbook = null;
@@ -473,13 +474,13 @@ namespace Resto.Framework.UI.Common
 
                     workbook = ExcelHelper.GetFirstWorkbook(excelObj);
                     sheet = ExcelHelper.GetSheet(workbook, 1);
-                    // .. ïûòàåìñÿ ïðèìåíèòü àâòîâûðàâíèâàíèå
+                    // .. пытаемся применить автовыравнивание
                     ExcelHelper.AutofitColumns(excelObj, sheet);
                     ExcelHelper.AutofitRows(excelObj, sheet);
-                    // .. âûáèðàåì îðèåíòàöèþ ñòðàíèöû
+                    // .. выбираем ориентацию страницы
                     ExcelHelper.PerformAutoScale(excelObj, sheet);
                     ExcelHelper.ActivateFirstCell(sheet);
-                    // .. âñòàâëÿåì çàãîëîâîê
+                    // .. вставляем заголовок
                     if (!string.IsNullOrEmpty(Header))
                     {
                         if (HeaderDetails == null)
@@ -501,27 +502,27 @@ namespace Resto.Framework.UI.Common
                 }
 
             }
-            // .. åñëè Excel íå óñòàíîâëåí
+            // .. если Excel не установлен
             else
             {
-                // .. ïûòàåìñÿ îòêðûòü ôàéë ñ ïîìîùüþ àññîöèèðîâàííîé ïðîãðàììû
+                // .. пытаемся открыть файл с помощью ассоциированной программы
                 ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(new[] {exportFilePath});
             }
 
         }
 
         /// <summary>
-        /// Âûïîëíèòü ýêñïîðò â Excel
+        /// Выполнить экспорт в Excel
         /// </summary>
         public void Export()
         {
-            // ôîðìèðóåì èìÿ ôàéëà äëÿ ýêïîðòà
+            // формируем имя файла для экпорта
             ExportParams.ChangeFileName = true;
             DoExport(GetExportFileName(), true);
         }
 
         /// <summary>
-        /// Âûïîëíèòü ýêñïîðò â Excel ñ óêàçàíèåì èìåíè ôàéëà
+        /// Выполнить экспорт в Excel с указанием имени файла
         /// </summary>
         public void Export(string path, bool showProgressForm)
         {
@@ -533,27 +534,27 @@ namespace Resto.Framework.UI.Common
         {
             OfficeHelper.CreateTempFolderResto();
 
-            // âûçûâàåì ïîëüçîâàòåëüñêèé îáðàáîò÷èê ïîäãîòîâêè èñõîäíîãî îáúåêòà ê ýêñïîðòó
+            // вызываем пользовательский обработчик подготовки исходного объекта к экспорту
             if (BeforeExport != null)
                 BeforeExport();
 
             try
             {
-                // *** ïîêà ñòàðûå ñâîéñòâà ïðèñóòñâóþò - èõ íóæíî ó÷èòûâàòü
-                // Óáðàòü ïîñëå óäàëåíèÿ obsolete ñâîéñòâ!
+                // *** пока старые свойства присутсвуют - их нужно учитывать
+                // Убрать после удаления obsolete свойств!
                 CheckObsoleteDataSources();
 
-                // ïûòàåìñÿ ïðåîáðàçîâàòü êîìïîíåíò ñ äàííûìè äëÿ ýêñïîðòà ê òèïó GridView
-                // (äëÿ ýòîãî òèïà äîñòóïíûå íàèáîëåå ïðîäâèíóòûå îïöèè ýêñïîðòà)
+                // пытаемся преобразовать компонент с данными для экспорта к типу GridView
+                // (для этого типа доступные наиболее продвинутые опции экспорта)
                 GridView view = CastDataSourceToGridView();
 
-                // åñëè íóæíî ïðîýêïîðòèðîâàòü GridView è íå çàïðîøåíî èñïîëüçîâàíèå ñòàðîãî ðåæèìà
-                // (íå íàæàòî Ctrl + Shift + Pressed)..
+                // если нужно проэкпортировать GridView и не запрошено использование старого режима
+                // (не нажато Ctrl + Shift + Pressed)..
                 if ((view != null) && (!CtrlShiftPressed()) && !UseDefaultExport)
                 {
                     PerformGridExport(view, path, additionalDataSources, showProgressForm);
                 }
-                // åñëè íóæíî ïðîýêñïîðòèðîâàòü íå GridView èëè çàïðîøåíî èñïîëüçîâàíèå ñòàðîãî ðåæèìà
+                // если нужно проэкспортировать не GridView или запрошено использование старого режима
                 else
                 {
                     PerformDefaultExport(path);
@@ -561,7 +562,7 @@ namespace Resto.Framework.UI.Common
             }
             finally
             {
-                // âûçûâàåì ïîëüçîâàòåëüñêèé îáðàáîò÷èê çàâåðøåíèÿ ýêñïîðòà
+                // вызываем пользовательский обработчик завершения экспорта
                 if (AfterExport != null)
                     AfterExport();
             }
