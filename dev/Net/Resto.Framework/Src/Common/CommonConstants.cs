@@ -194,6 +194,8 @@ namespace Resto.Framework.Common
 
         public const int AddressFlatMaxLength = 10;
 
+        public const int MaxBlackListReasonLength = 500;
+
         #endregion
 
         #region Diagnostics
