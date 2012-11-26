@@ -391,10 +391,15 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        public void UpdateSettings()
+        {
+            UpdateSettings(null);
+        }
+
         /// <summary>
         /// Сей метод необходимо вызвать для сохранения лейаутов
         /// </summary>
-        public void UpdateSettings()
+        public void UpdateSettings(string uniqueLayoutName)
         {
             if (!SaveLayout)
                 return;
@@ -412,7 +417,7 @@ namespace Resto.Framework.UI.Common
                         this,
                         layoutCallBack,
                         restoreLayout,
-                        Parent != null ? Parent.Name : string.Empty);
+                        uniqueLayoutName ?? (Parent != null ? Parent.Name : string.Empty));
 
                     if (useFieldChooser)
                     {
