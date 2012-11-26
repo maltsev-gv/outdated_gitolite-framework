@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -18,11 +18,11 @@ namespace Resto.Framework.Common
 
 
         /// <summary>
-        /// Получить пользовательский аттрибут для сборки
+        /// РџРѕР»СѓС‡РёС‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРёР№ Р°С‚СЂРёР±СѓС‚ РґР»СЏ СЃР±РѕСЂРєРё
         /// </summary>
-        /// <typeparam name="T">Тип аттрибута</typeparam>
-        /// <param name="assembly">Сборка</param>
-        /// <returns>Аттрибут</returns>
+        /// <typeparam name="T">РўРёРї Р°С‚СЂРёР±СѓС‚Р°</typeparam>
+        /// <param name="assembly">РЎР±РѕСЂРєР°</param>
+        /// <returns>РђС‚СЂРёР±СѓС‚</returns>
         [CanBeNull]
         public static T GetAssemblyCustomAttribute<T>(Assembly assembly) where T : Attribute
         {
@@ -34,10 +34,10 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получить версию сборки
+        /// РџРѕР»СѓС‡РёС‚СЊ РІРµСЂСЃРёСЋ СЃР±РѕСЂРєРё
         /// </summary>
-        /// <param name="assembly">Сборка</param>
-        /// <returns>Версия</returns>
+        /// <param name="assembly">РЎР±РѕСЂРєР°</param>
+        /// <returns>Р’РµСЂСЃРёСЏ</returns>
         public static string GetAssemblyVersion(Assembly assembly)
         {
             if (assembly == null)
@@ -49,13 +49,13 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Создать в текущем AppDomain экземпляр типа из заданой сборки 
-        /// (должна раполагаться в одном каталоге с приложением)
+        /// РЎРѕР·РґР°С‚СЊ РІ С‚РµРєСѓС‰РµРј AppDomain СЌРєР·РµРјРїР»СЏСЂ С‚РёРїР° РёР· Р·Р°РґР°РЅРѕР№ СЃР±РѕСЂРєРё 
+        /// (РґРѕР»Р¶РЅР° СЂР°РїРѕР»Р°РіР°С‚СЊСЃСЏ РІ РѕРґРЅРѕРј РєР°С‚Р°Р»РѕРіРµ СЃ РїСЂРёР»РѕР¶РµРЅРёРµРј)
         /// </summary>
-        /// <typeparam name="T">Тип объекта</typeparam>
-        /// <param name="assemblyName">Имя сборки</param>
-        /// <param name="typeName">Имя типа</param>
-        /// <returns>Типизированный экземпляр объекта</returns>
+        /// <typeparam name="T">РўРёРї РѕР±СЉРµРєС‚Р°</typeparam>
+        /// <param name="assemblyName">РРјСЏ СЃР±РѕСЂРєРё</param>
+        /// <param name="typeName">РРјСЏ С‚РёРїР°</param>
+        /// <returns>РўРёРїРёР·РёСЂРѕРІР°РЅРЅС‹Р№ СЌРєР·РµРјРїР»СЏСЂ РѕР±СЉРµРєС‚Р°</returns>
         public static T GetInstanceFrom<T>(string assemblyName, string typeName)
         {
             AppDomain domain;
@@ -63,25 +63,25 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Создать экземпляр типа из заданой сборки
+        /// РЎРѕР·РґР°С‚СЊ СЌРєР·РµРјРїР»СЏСЂ С‚РёРїР° РёР· Р·Р°РґР°РЅРѕР№ СЃР±РѕСЂРєРё
         /// </summary>
-        /// <typeparam name="T">Тип объекта</typeparam>
-        /// <param name="assemblyNameOrPath">Имя сборки (в этом случае будет браться из одного каталога с исполняемым модулем) 
-        /// или полный путь к ней</param>
-        /// <param name="typeName">Имя типа</param>
-        /// <param name="separateDomain">true - сборка будет загружена в отдельный домен / false - в текущий</param>
-        /// <param name="domain">AppDomain, куда загружена сборка</param>
-        /// <returns>Типизированный экземпляр объекта</returns>
+        /// <typeparam name="T">РўРёРї РѕР±СЉРµРєС‚Р°</typeparam>
+        /// <param name="assemblyNameOrPath">РРјСЏ СЃР±РѕСЂРєРё (РІ СЌС‚РѕРј СЃР»СѓС‡Р°Рµ Р±СѓРґРµС‚ Р±СЂР°С‚СЊСЃСЏ РёР· РѕРґРЅРѕРіРѕ РєР°С‚Р°Р»РѕРіР° СЃ РёСЃРїРѕР»РЅСЏРµРјС‹Рј РјРѕРґСѓР»РµРј) 
+        /// РёР»Рё РїРѕР»РЅС‹Р№ РїСѓС‚СЊ Рє РЅРµР№</param>
+        /// <param name="typeName">РРјСЏ С‚РёРїР°</param>
+        /// <param name="separateDomain">true - СЃР±РѕСЂРєР° Р±СѓРґРµС‚ Р·Р°РіСЂСѓР¶РµРЅР° РІ РѕС‚РґРµР»СЊРЅС‹Р№ РґРѕРјРµРЅ / false - РІ С‚РµРєСѓС‰РёР№</param>
+        /// <param name="domain">AppDomain, РєСѓРґР° Р·Р°РіСЂСѓР¶РµРЅР° СЃР±РѕСЂРєР°</param>
+        /// <returns>РўРёРїРёР·РёСЂРѕРІР°РЅРЅС‹Р№ СЌРєР·РµРјРїР»СЏСЂ РѕР±СЉРµРєС‚Р°</returns>
         public static T GetInstanceFrom<T>(string assemblyNameOrPath, string typeName, bool separateDomain,
             out AppDomain domain)
         {
-            // получаем путь к сборке
+            // РїРѕР»СѓС‡Р°РµРј РїСѓС‚СЊ Рє СЃР±РѕСЂРєРµ
             var assemblyPath = assemblyNameOrPath;
             if (!File.Exists(assemblyNameOrPath))
             {
                 assemblyPath = AppDomain.CurrentDomain.BaseDirectory + assemblyNameOrPath;
             }
-            // если сборки нет - генерируем исключение
+            // РµСЃР»Рё СЃР±РѕСЂРєРё РЅРµС‚ - РіРµРЅРµСЂРёСЂСѓРµРј РёСЃРєР»СЋС‡РµРЅРёРµ
             if (!File.Exists(assemblyPath))
             {
                 throw new RestoException(String.Format("Assembly not found: '{0}'", assemblyPath));
@@ -92,7 +92,7 @@ namespace Resto.Framework.Common
 
             if (separateDomain)
             {
-                // создаем домен приложения и загружаем в него сборку
+                // СЃРѕР·РґР°РµРј РґРѕРјРµРЅ РїСЂРёР»РѕР¶РµРЅРёСЏ Рё Р·Р°РіСЂСѓР¶Р°РµРј РІ РЅРµРіРѕ СЃР±РѕСЂРєСѓ
                 AppDomainSetup setup =
                     new AppDomainSetup
                         {
@@ -106,7 +106,7 @@ namespace Resto.Framework.Common
                 domain = AppDomain.CurrentDomain;
             }
 
-            // получаем инстанс объекта
+            // РїРѕР»СѓС‡Р°РµРј РёРЅСЃС‚Р°РЅСЃ РѕР±СЉРµРєС‚Р°
             object instance = domain.CreateInstanceFromAndUnwrap(assemblyPath, typeName);
 
             if (instance == null)

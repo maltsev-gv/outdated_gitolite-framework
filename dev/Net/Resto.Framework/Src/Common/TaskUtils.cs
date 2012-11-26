@@ -208,14 +208,28 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Обёртывает <paramref name="result"/> в <see cref="Task{TResult}"/>.
         /// </summary>
-        /// <typeparam name="T">Тип результата</typeparam>
-        /// <param name="result">Результат возвращаемой задачи</param>
+        /// <typeparam name="T">Тип результата.</typeparam>
+        /// <param name="result">Результат возвращаемой задачи.</param>
         /// <returns>Завершённая задача c <see cref="Task{TResult}.Result"/> равным <paramref name="result"/>.</returns>
         [NotNull]
         [Pure]
         public static Task<T> ToCompletedTask<T>(this T result)
         {
-            var tcs = new TaskCompletionSource<T>();
+            return result.ToCompletedTask(null);
+        }
+
+        /// <summary>
+        /// Обёртывает <paramref name="result"/> в <see cref="Task{TResult}"/>.
+        /// </summary>
+        /// <typeparam name="T">Тип результата.</typeparam>
+        /// <param name="result">Результат возвращаемой задачи.</param>
+        /// <param name="state">Состояние, которое будет использования для создания задачи (<see cref="Task.AsyncState"/>).</param>
+        /// <returns>Завершённая задача c <see cref="Task{TResult}.Result"/> равным <paramref name="result"/>.</returns>
+        [NotNull]
+        [Pure]
+        public static Task<T> ToCompletedTask<T>(this T result, [CanBeNull] object state)
+        {
+            var tcs = new TaskCompletionSource<T>(state);
             tcs.SetResult(result);
             return tcs.Task;
         }
