@@ -1,4 +1,6 @@
-﻿namespace Resto.Framework.Common.CardProcessor
+﻿using System;
+
+namespace Resto.Framework.Common.CardProcessor
 {
     public class MagnetTrackData : IMagnetTrackData
     {
@@ -34,7 +36,7 @@
 
         public override string ToString()
         {
-            return string.Format("1:{0}, 2:{1}, 3:{2}", Track1, Track2, Track3);
+            return string.Format("1:{0}, 2:{1}, 3:{2}", CardUtils.MaskCardTrack(Track1), CardUtils.MaskCardTrack(Track2), CardUtils.MaskCardTrack(Track3));
         }
 
         private static string GetDefaultSecret(string track1, string track2, string track3)
