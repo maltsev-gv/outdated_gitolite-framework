@@ -22,7 +22,7 @@ namespace log4net.Appender
         private bool autoCompress;
         private FieldInfo scheduledFileFieldInfo;
 
-        private readonly List<Tuple<string, DateTime>> logfiles = new List<Tuple<string, DateTime>>();
+        private readonly List<Tuple<string, DateTime>> logFiles = new List<Tuple<string, DateTime>>();
 
         private object lockObject = new object();
 
@@ -33,12 +33,11 @@ namespace log4net.Appender
         }
 
 
-        public int KeepingLogFilesCount { get; private set; }
+        public int? KeepingLogFilesCount { get; private set; }
      
 
         public ZippedRollingFileAppender()
         {
-            KeepingLogFilesCount = -1;
             Init();
         }
 
@@ -48,7 +47,6 @@ namespace log4net.Appender
         /// <param name="autoCompress">Выполнять ли автоархивацию</param>
         public ZippedRollingFileAppender(bool autoCompress)
         {
-            KeepingLogFilesCount = -1;
             this.autoCompress = autoCompress;
             Init();
         }
@@ -62,7 +60,9 @@ namespace log4net.Appender
         public ZippedRollingFileAppender(bool autoCompress, int keepingLogFilesCount)
         {
             this.autoCompress = autoCompress;
-            KeepingLogFilesCount = keepingLogFilesCount <= 0 || keepingLogFilesCount > 300 ? -1 : keepingLogFilesCount;
+            KeepingLogFilesCount = keepingLogFilesCount <= 0 || keepingLogFilesCount > 300
+                                       ? null
+                                       : new int?(keepingLogFilesCount);
             Init();
         }
 
@@ -127,46 +127,46 @@ namespace log4net.Appender
             }
 
 
-            if (KeepingLogFilesCount  > 0)
+            if (KeepingLogFilesCount.HasValue)
             {
                 var searchPattern = string.Format("*{0}{1}", Path.GetFileName(File), (autoCompress ? ".zip" : ".*"));
                 var rawFileInfoSet = Directory.GetFiles(Path.GetDirectoryName(File), searchPattern)
                     .Select(
                         f =>
-                        new Tuple<string, DateTime>(f, Directory.GetCreationTime(f)));
+                        new Tuple<string, DateTime>(f, Directory.GetCreationTime(f))).AsParallel();
 
                 lock (lockObject)
                 {
-                    logfiles.AddRange(rawFileInfoSet);
+                    logFiles.AddRange(rawFileInfoSet);
                 }
 
-                DropExceedLogFiles();
+                DropExceededLogFiles();
             }
 
             
         }
-     
+
         private void ZipLog(string logName)
         {
-            var tuple2 =  new Tuple<string, string>(GetZipFileName(logName), logName);
+            string zipFileName = GetZipFileName(logName);
             Task.Factory.StartNew(
                 state =>
                     {
-                        var tuple = (Tuple<string, string>) state;
                         // архивируем файл
-                        ZipHelper.ZipFile(tuple.Item1, tuple.Item2);
+                        ZipHelper.ZipFile(zipFileName, logName);
                         // удаляем файл
-                        System.IO.File.Delete(tuple.Item2);
-                    }, tuple2, TaskCreationOptions.LongRunning
-                ).ContinueWith(task =>
-                                   {
-                                       if (KeepingLogFilesCount > 0)
-                                       {
-                                           logfiles.Add(new Tuple<string, DateTime>(tuple2.Item1, DateTime.Now));
-                                           DropExceedLogFiles();
-                                       }
-                                   },
-                               TaskContinuationOptions.OnlyOnRanToCompletion);
+                        System.IO.File.Delete(logName);
+                    }, TaskCreationOptions.LongRunning
+                );
+
+            if (KeepingLogFilesCount.HasValue)
+            {
+                lock (lockObject)
+                {
+                    logFiles.Add(new Tuple<string, DateTime>(zipFileName, DateTime.Now));    
+                }
+                DropExceededLogFiles();
+            }
         }
 
         /// <summary>
@@ -187,42 +187,40 @@ namespace log4net.Appender
                 ZipLog(curScheduledName);
             }
 
-            if (!autoCompress && filenameChanged && KeepingLogFilesCount > 0)
+            if (!autoCompress && filenameChanged && KeepingLogFilesCount.HasValue)
             {
-                logfiles.Add(new Tuple<string, DateTime>(GetScheduledName(), DateTime.Now));
-                DropExceedLogFiles();
+                logFiles.Add(new Tuple<string, DateTime>(GetScheduledName(), DateTime.Now));
+                DropExceededLogFiles();
             }
         }
 
-        private void DropExceedLogFiles()
+        private void DropExceededLogFiles()
         {
             string[] toDelete;
             lock (lockObject)
             {
-                var takeCount = logfiles.Count - KeepingLogFilesCount;
+                var takeCount = logFiles.Count - KeepingLogFilesCount ?? 1;
                 if (takeCount <= 0)
                     return;
 
-                var takeLast = logfiles.OrderByDescending(c => c.Item2).TakeLast(takeCount).ToArray();
-                logfiles.RemoveAll(takeLast);
+                var takeLast = logFiles.OrderByDescending(c => c.Item2).TakeLast(takeCount).ToArray();
+                logFiles.RemoveAll(takeLast);
                 toDelete = takeLast.Select(c => c.Item1).ToArray();
             }
 
+            Parallel.ForEach(toDelete,
+                             file =>
+                                 {
+                                     try
+                                     {
+                                         System.IO.File.Delete(file);
+                                     }
+                                     catch (Exception)
+                                     {
+                                     }
+                                 });
 
-            Task.Factory.StartNew(
-                files =>
-                    {
-                        foreach (var dropFile in (string[]) files)
-                        {
-                            try
-                            {
-                                System.IO.File.Delete(dropFile);
-                            }
-                            catch (Exception)
-                            {
-                            }
-                        }
-                    }, toDelete, TaskCreationOptions.LongRunning);
+
         }
 
 
