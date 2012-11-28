@@ -257,6 +257,7 @@
     <Reference Include="System.ServiceModel">
       <RequiredTargetFramework>3.0</RequiredTargetFramework>
     </Reference>
+    <Reference Include="System.ServiceModel.Web" />
     <Reference Include="System.Threading, Version=1.0.2856.102, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Threading.dll</HintPath>
@@ -1139,6 +1140,9 @@
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncoderFactory.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElementImporter.cs" />
+    <Compile Include="Src\WcfCommon\ErrorHandling\ErrorMessage.cs" />
+    <Compile Include="Src\WcfCommon\ErrorHandling\ErrorHandlingBehavior.cs" />
+    <Compile Include="Src\WcfCommon\ErrorHandling\ErrorHandlingElement.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\InternationalizationBehaviorAttribute.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\International.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\InternationalizationAttribute.cs" />
@@ -1206,6 +1210,7 @@
   <ItemGroup>
     <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
