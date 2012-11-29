@@ -14,7 +14,7 @@ namespace Resto.Framework.WcfCommon.ErrorHandling
         
         [DataMember(Name = "message")]
         public string Message { get; set; }
-        [DataMember(Name = "exception-name")]
+        [DataMember(Name = "exception")]
         public string Exception { get; set; }
     }
 }

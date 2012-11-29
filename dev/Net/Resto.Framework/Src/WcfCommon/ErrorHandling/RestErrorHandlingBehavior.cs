@@ -11,7 +11,7 @@ using System.ServiceModel.Dispatcher;
 
 namespace Resto.Framework.WcfCommon.ErrorHandling
 {
-    public sealed class ErrorHandlingBehavior : IErrorHandler, IServiceBehavior
+    public sealed class RestErrorHandlingBehavior : IErrorHandler, IServiceBehavior
     {
         public void AddBindingParameters(
             ServiceDescription serviceDescription,
@@ -23,7 +23,7 @@ namespace Resto.Framework.WcfCommon.ErrorHandling
 
         public void ApplyDispatchBehavior(ServiceDescription serviceDescription, ServiceHostBase serviceHostBase)
         {
-            IErrorHandler errorHandler = new ErrorHandlingBehavior();
+            IErrorHandler errorHandler = new RestErrorHandlingBehavior();
 
             foreach (var channelDispatcher in serviceHostBase.ChannelDispatchers.OfType<ChannelDispatcher>())
             {

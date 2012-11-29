@@ -1141,8 +1141,8 @@
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElementImporter.cs" />
     <Compile Include="Src\WcfCommon\ErrorHandling\ErrorMessage.cs" />
-    <Compile Include="Src\WcfCommon\ErrorHandling\ErrorHandlingBehavior.cs" />
-    <Compile Include="Src\WcfCommon\ErrorHandling\ErrorHandlingElement.cs" />
+    <Compile Include="Src\WcfCommon\ErrorHandling\RestErrorHandlingBehavior.cs" />
+    <Compile Include="Src\WcfCommon\ErrorHandling\RestErrorHandlingElement.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\InternationalizationBehaviorAttribute.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\International.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\InternationalizationAttribute.cs" />
