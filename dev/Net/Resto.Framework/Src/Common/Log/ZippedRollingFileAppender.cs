@@ -24,7 +24,7 @@ namespace log4net.Appender
 
         private readonly List<Tuple<string, DateTime>> logFiles = new List<Tuple<string, DateTime>>();
 
-        private object lockObject = new object();
+        private readonly object lockObject = new object();
 
         public bool AutoCompress
         {
@@ -33,7 +33,7 @@ namespace log4net.Appender
         }
 
 
-        public int? KeepingLogFilesCount { get; private set; }
+        private int? keepingLogFilesCount;
      
 
         public ZippedRollingFileAppender()
@@ -60,9 +60,9 @@ namespace log4net.Appender
         public ZippedRollingFileAppender(bool autoCompress, int keepingLogFilesCount)
         {
             this.autoCompress = autoCompress;
-            KeepingLogFilesCount = keepingLogFilesCount <= 0 || keepingLogFilesCount > 300
-                                       ? null
-                                       : new int?(keepingLogFilesCount);
+            this.keepingLogFilesCount = keepingLogFilesCount <= 0 || keepingLogFilesCount > 300
+                                            ? null
+                                            : (int?) keepingLogFilesCount;
             Init();
         }
 
@@ -127,13 +127,13 @@ namespace log4net.Appender
             }
 
 
-            if (KeepingLogFilesCount.HasValue)
+            if (keepingLogFilesCount.HasValue)
             {
                 var searchPattern = string.Format("*{0}{1}", Path.GetFileName(File), (autoCompress ? ".zip" : ".*"));
-                var rawFileInfoSet = Directory.GetFiles(Path.GetDirectoryName(File), searchPattern)
+                Tuple<string, DateTime>[] rawFileInfoSet = Directory.GetFiles(Path.GetDirectoryName(File), searchPattern)
                     .Select(
                         f =>
-                        new Tuple<string, DateTime>(f, Directory.GetCreationTime(f))).AsParallel();
+                        new Tuple<string, DateTime>(f, Directory.GetCreationTime(f))).AsParallel().ToArray();
 
                 lock (lockObject)
                 {
@@ -152,14 +152,19 @@ namespace log4net.Appender
             Task.Factory.StartNew(
                 state =>
                     {
-                        // архивируем файл
-                        ZipHelper.ZipFile(zipFileName, logName);
-                        // удаляем файл
-                        System.IO.File.Delete(logName);
+                        try
+                        {
+                            // архивируем файл
+                            ZipHelper.ZipFile(zipFileName, logName);
+                            // удаляем файл
+                            System.IO.File.Delete(logName);
+                        }catch(Exception)
+                        {
+                        }
                     }, TaskCreationOptions.LongRunning
                 );
 
-            if (KeepingLogFilesCount.HasValue)
+            if (keepingLogFilesCount.HasValue)
             {
                 lock (lockObject)
                 {
@@ -187,7 +192,7 @@ namespace log4net.Appender
                 ZipLog(curScheduledName);
             }
 
-            if (!autoCompress && filenameChanged && KeepingLogFilesCount.HasValue)
+            if (!autoCompress && filenameChanged && keepingLogFilesCount.HasValue)
             {
                 logFiles.Add(new Tuple<string, DateTime>(GetScheduledName(), DateTime.Now));
                 DropExceededLogFiles();
@@ -199,7 +204,7 @@ namespace log4net.Appender
             string[] toDelete;
             lock (lockObject)
             {
-                var takeCount = logFiles.Count - KeepingLogFilesCount ?? 1;
+                var takeCount = logFiles.Count - keepingLogFilesCount ?? 1;
                 if (takeCount <= 0)
                     return;
 
