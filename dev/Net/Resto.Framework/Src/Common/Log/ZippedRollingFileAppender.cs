@@ -202,30 +202,33 @@ namespace log4net.Appender
         private void DropExceededLogFiles()
         {
             string[] toDelete;
+            int takeCount = logFiles.Count - keepingLogFilesCount ?? 1;
+            if (takeCount <= 0)
+
+                return;
+
             lock (lockObject)
             {
-                var takeCount = logFiles.Count - keepingLogFilesCount ?? 1;
-                if (takeCount <= 0)
-                    return;
-
-                var takeLast = logFiles.OrderByDescending(c => c.Item2).TakeLast(takeCount).ToArray();
+                Tuple<string, DateTime>[] takeLast =
+                    logFiles.OrderByDescending(c => c.Item2).TakeLast(takeCount).ToArray();
                 logFiles.RemoveAll(takeLast);
                 toDelete = takeLast.Select(c => c.Item1).ToArray();
             }
 
-            Parallel.ForEach(toDelete,
-                             file =>
-                                 {
-                                     try
-                                     {
-                                         System.IO.File.Delete(file);
-                                     }
-                                     catch (Exception)
-                                     {
-                                     }
-                                 });
-
-
+            Task.Factory.StartNew(
+                () =>
+                    {
+                        foreach (string file in toDelete)
+                        {
+                            try
+                            {
+                                System.IO.File.Delete(file);
+                            }
+                            catch (Exception)
+                            {
+                            }
+                        }
+                    });
         }
 
 
