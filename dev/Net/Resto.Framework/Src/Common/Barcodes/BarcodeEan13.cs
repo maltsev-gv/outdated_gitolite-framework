@@ -96,14 +96,14 @@ namespace Resto.Framework.Common.Barcodes
         /// Штрихкод не является внутренним (см. <see cref="IsInternal"/>)
         /// </exception>
         /// <seealso cref="IsInternal"/>
-        public uint BarcodeData
+        public long BarcodeData
         {
             get
             {
                 if (!IsInternal)
                     throw new InvalidOperationException();
 
-                return uint.Parse(barcodeString.Substring(2, 10));
+                return long.Parse(barcodeString.Substring(2, 10));
             }
         }
 
