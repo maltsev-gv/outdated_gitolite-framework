@@ -67,7 +67,11 @@ namespace Resto.Framework.Common.Barcodes
         /// </summary>
         public bool IsInternal
         {
-            get { return barcodeString[0] == InternalBarcodePrefix[0]; }
+            get
+            {
+                uint temp;
+                return barcodeString[0] == InternalBarcodePrefix[0] && uint.TryParse(barcodeString.Substring(2, 10), out temp);
+            }
         }
 
         /// <summary>
@@ -96,14 +100,14 @@ namespace Resto.Framework.Common.Barcodes
         /// Штрихкод не является внутренним (см. <see cref="IsInternal"/>)
         /// </exception>
         /// <seealso cref="IsInternal"/>
-        public long BarcodeData
+        public uint BarcodeData
         {
             get
             {
                 if (!IsInternal)
                     throw new InvalidOperationException();
 
-                return long.Parse(barcodeString.Substring(2, 10));
+                return uint.Parse(barcodeString.Substring(2, 10));
             }
         }
 
