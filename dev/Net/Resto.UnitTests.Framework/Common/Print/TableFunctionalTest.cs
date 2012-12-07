@@ -270,6 +270,36 @@ namespace Resto.UnitTests.Framework.Common.Print
             Assert.IsTrue(Regex.IsMatch(lines[2], "^<f1>f2c1\\s*f2c2\\s+$"));
         }
 
+        [Test]
+        [Ignore]
+        public void Tape_RMS_29269()
+        {
+            var tape = new Tape(CreateFontPack(42, 30, 30), defaultCharWidthProvider, "--РАЗРЕЗ БУМАГИ--");
+            var doc = new Doc(
+                new Table(
+                    new Columns(
+                        new Column(),
+                        new Column(AlignAttr.Right, new AutoWidthAttr()),
+                        new Column(AlignAttr.Right, new AutoWidthAttr())
+                        ),
+                    new Cells(
+                        new LineCell("-"),
+                        new TextCell("Наименование"),
+                        new TextCell("Кол-во"),
+                        new TextCell("Сумма"),
+                        new LineCell("-"),
+                        new TextCell("Молочный коктейль", FontAttr.F2),
+                        new TextCell("1", FontAttr.F2),
+                        new TextCell("25,00", FontAttr.F2)
+                    )
+                )
+            );
+            tape.Print(doc, TagSets.Full);
+            var lines = tape.GetLines();
+
+            Assert.AreEqual(4, lines.Count);
+        }
+
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
         {
             var font0 = new Font { Esc = "<f0>", Width = font0Width };
