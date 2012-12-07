@@ -189,20 +189,20 @@ namespace Resto.UnitTests.Framework.Common.Barcodes
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void BarcodeTest_CreateInternalBarcode2_SecondNumLessThanZero()
         {
-            BarcodeEan13.CreateInternalBarcode(-1, 123u);
+            BarcodeEan13.CreateInternalBarcodeByHash(-1, 123);
         }
 
         [Test]
         [ExpectedException(typeof(ArgumentOutOfRangeException))]
         public void BarcodeTest_CreateInternalBarcode2_SecondNumGreaterThanNine()
         {
-            BarcodeEan13.CreateInternalBarcode(10, 123u);
+            BarcodeEan13.CreateInternalBarcodeByHash(10, 123);
         }
 
         [Test]
         public void BarcodeTest_CreateInternalBarcode2()
         {
-            var barcode = BarcodeEan13.CreateInternalBarcode(0, 123u);
+            var barcode = BarcodeEan13.CreateInternalBarcodeByHash(0, 123);
             Assert.IsTrue(barcode.IsInternal);
             Assert.IsTrue(BarcodeEan13.IsValid(barcode.ToString()));
             Assert.AreEqual("200000000123", barcode.ToString().Substring(0, 12));
@@ -224,7 +224,7 @@ namespace Resto.UnitTests.Framework.Common.Barcodes
             barcode = BarcodeEan13.CreateBarcodeForProduct(5, "11111", 1m);
             Assert.AreEqual(5, barcode.SecondNum);
 
-            barcode = BarcodeEan13.CreateInternalBarcode(3, 12u);
+            barcode = BarcodeEan13.CreateInternalBarcodeByHash(3, 12);
             Assert.AreEqual(3, barcode.SecondNum);
         }
 
@@ -232,14 +232,14 @@ namespace Resto.UnitTests.Framework.Common.Barcodes
         [ExpectedException(typeof(InvalidOperationException))]
         public void BarcodeTest_BarcodeData_ExternalBarcode()
         {
-            var _ = new BarcodeEan13(ValidExternalBarcode).BarcodeData;
+            var _ = new BarcodeEan13(ValidExternalBarcode).BarcodeDataHash;
         }
 
         [Test]
         public void BarcodeTest_BarcodeData_InternalBarcode()
         {
-            var barcode = BarcodeEan13.CreateInternalBarcode(2, 12345u);
-            Assert.AreEqual(12345u, barcode.BarcodeData);
+            var barcode = BarcodeEan13.CreateInternalBarcodeByHash(2, 12345);
+            Assert.AreEqual(12345, barcode.BarcodeDataHash);
         }
 
         [Test]

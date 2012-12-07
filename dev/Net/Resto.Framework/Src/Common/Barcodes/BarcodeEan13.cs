@@ -69,8 +69,20 @@ namespace Resto.Framework.Common.Barcodes
         {
             get
             {
+                return barcodeString[0] == InternalBarcodePrefix[0];
+            }
+        }
+
+        /// <summary>
+        /// Является ли штрихкод внутренним штрихкодом
+        /// (внутренние штрихкоды начинаются с «2»)
+        /// </summary>
+        public bool IsValidInternalBarcodeHash
+        {
+            get
+            {
                 uint temp;
-                return barcodeString[0] == InternalBarcodePrefix[0] && uint.TryParse(barcodeString.Substring(2, 10), out temp);
+                return uint.TryParse(barcodeString.Substring(2, 10), out temp);
             }
         }
 
@@ -100,14 +112,14 @@ namespace Resto.Framework.Common.Barcodes
         /// Штрихкод не является внутренним (см. <see cref="IsInternal"/>)
         /// </exception>
         /// <seealso cref="IsInternal"/>
-        public uint BarcodeData
+        public int BarcodeDataHash
         {
             get
             {
-                if (!IsInternal)
+                if (!IsInternal || !IsValidInternalBarcodeHash)
                     throw new InvalidOperationException();
 
-                return uint.Parse(barcodeString.Substring(2, 10));
+                return (int)uint.Parse(barcodeString.Substring(2, 10));
             }
         }
 
@@ -286,9 +298,9 @@ namespace Resto.Framework.Common.Barcodes
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="secondNum"/> меньше 0 или больше 9
         /// </exception>
-        public static BarcodeEan13 CreateInternalBarcode(int secondNum, uint barcodeData)
+        public static BarcodeEan13 CreateInternalBarcodeByHash(int secondNum, int hash)
         {
-            return new BarcodeEan13(secondNum, barcodeData.ToString("0000000000"));
+            return new BarcodeEan13(secondNum, ((uint)hash).ToString("0000000000"));
         }
 
         /// <summary>
