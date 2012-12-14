@@ -433,9 +433,9 @@ namespace Resto.Framework.UI.Common
                 return new List<object>();
             }
             var dataSource = (IList)view.DataSource;
-            var src = dataSource.Cast<object>().Where(
-                data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data))).ToList();
-
+            var src = dataSource
+                .Cast<object>()
+                .Where(data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data)));
 
             Type type = view.DataSource.GetType();
             if (type.IsGenericType)
@@ -445,7 +445,7 @@ namespace Resto.Framework.UI.Common
                 src.ForEach(c => typedCollection.Add(c));
                 return typedCollection;
             }
-            return src;
+            return src.ToList();
         }
 
         
