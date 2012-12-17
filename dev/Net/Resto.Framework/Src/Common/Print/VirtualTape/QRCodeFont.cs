@@ -23,7 +23,7 @@
             unchecked
             {
                 return ((Esc != null ? Esc.GetHashCode() : 0) * 7)
-                    ^ (ConvertToQRCode.GetHashCode() * 5    )
+                    ^ ((ConvertToQRCode != null ? ConvertToQRCode.GetHashCode() : 0) * 5)
                     ^ (IsSupported.GetHashCode() * 3)
                     ^ Width;
             }
