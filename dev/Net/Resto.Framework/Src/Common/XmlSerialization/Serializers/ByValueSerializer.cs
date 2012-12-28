@@ -37,7 +37,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return new ByValue<T>((T)clone);
         }
 
-        public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] ByValue<T> value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] ByValue<T> value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -61,17 +62,18 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             if (value.Value.GetType() == typeof(T))
             {
                 writer.WriteStartElement(name);
-                WriteElementContent(writer, value, byValue, context);
+                WriteElementContent(writer, value, true, context, SerializationMetadata.Empty);
                 writer.WriteEndElement();
                 return;
             }
 
             SerializersManager
                 .GetSerializer(value.Value.GetType())
-                .WriteObjectToElement(name, writer, typeof(T), value.Value, true, context);
+                .WriteObjectToElement(name, writer, typeof(T), value.Value, true, context, SerializationMetadata.Empty);
         }
 
-        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] ByValue<T> value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] ByValue<T> value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -82,11 +84,11 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             if (value.Value.GetType() != typeof(T))
                 throw new ArgumentException(string.Format("Type of Value property in value ({0}) must be equal to serializer generic type ({1})", value.Value.GetType(), typeof(T)), "value");
 
-            (valueSerializer ?? SerializersManager.GetSerializer<T>()).WriteElementContent(writer, value.Value, true, context);
+            (valueSerializer ?? SerializersManager.GetSerializer<T>()).WriteElementContent(writer, value.Value, true, context, SerializationMetadata.Empty);
         }
 
         [CanBeNull]
-        public override ByValue<T> ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override ByValue<T> ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -101,7 +103,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             var typeName = ReadTypeAttribute(reader);
             if (typeName == null || type.IsSealed)
             {
-                return new ByValue<T>((valueSerializer ?? SerializersManager.GetSerializer<T>()).ReadElementContent(reader, true, context));
+                return new ByValue<T>((valueSerializer ?? SerializersManager.GetSerializer<T>()).ReadElementContent(reader, true, context, SerializationMetadata.Empty));
             }
 
             var actualType = EntitiesRegistryBase.GetType(typeName);
@@ -115,11 +117,11 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             }
 
             var converter = SerializersManager.GetSerializer(actualType);
-            return new ByValue<T>((T)converter.ReadObjectContentFromElement(reader, true, context));
+            return new ByValue<T>((T)converter.ReadObjectContentFromElement(reader, true, context, SerializationMetadata.Empty));
         }
 
         [NotNull]
-        public override ByValue<T> ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override ByValue<T> ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -128,8 +130,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
 
             var value = valueSerializer != null
-                            ? valueSerializer.ReadElementContent(reader, true, context)
-                            : SerializersManager.GetSerializer<T>().ReadElementContent(reader, true, context);
+                            ? valueSerializer.ReadElementContent(reader, true, context, SerializationMetadata.Empty)
+                            : SerializersManager.GetSerializer<T>().ReadElementContent(reader, true, context, SerializationMetadata.Empty);
 
             return new ByValue<T>(value);
         }

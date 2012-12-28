@@ -27,21 +27,22 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 return serializer.DeepClone(value, byValue, context);
             }
 
-            internal override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, T value, bool byValue, [NotNull] ISerializationContext context)
+            internal override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, T value, bool byValue,
+                [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
             {
                 Debug.Assert(name != null);
                 Debug.Assert(writer != null);
                 Debug.Assert(context != null);
 
-                serializer.WriteElement(name, writer, typeof(T), value, byValue, context);
+                serializer.WriteElement(name, writer, typeof(T), value, byValue, context, metadata);
             }
 
-            internal override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+            internal override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
             {
                 Debug.Assert(reader != null);
                 Debug.Assert(context != null);
 
-                return serializer.ReadElement(reader, byValue, context);
+                return serializer.ReadElement(reader, byValue, context, metadata);
             }
 
             internal override string ToDebugString(T value, int depth)
@@ -49,6 +50,18 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 // ReSharper disable CompareNonConstrainedGenericWithNull
                 return value == null ? "null" : serializer.ToDebugString(value, depth);
                 // ReSharper restore CompareNonConstrainedGenericWithNull
+            }
+
+            internal override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type defaultType, [CanBeNull] T value, bool byValue,
+                [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
+            {
+                WriteElement(name, writer, value, byValue, context, metadata);
+            }
+
+            internal override T ReadElement([NotNull] XmlReader reader, [NotNull] Type defaultType, bool byValue,
+                [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+            {
+                return ReadElement(reader, byValue, context, metadata);
             }
         }
 
@@ -83,10 +96,18 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                     : (T)SerializersManager.GetSerializer(typeOfValue).DeepClone(value, byValue, context);
             }
 
-            internal override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [CanBeNull] T value, bool byValue, [NotNull] ISerializationContext context)
+            internal override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [CanBeNull] T value, bool byValue,
+                [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
+            {
+                WriteElement(name, writer, typeof(T), value, byValue, context, metadata);
+            }
+
+            internal override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type defaultType, [CanBeNull] T value, bool byValue,
+                [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
             {
                 Debug.Assert(name != null);
                 Debug.Assert(writer != null);
+                Debug.Assert(defaultType != null);
                 Debug.Assert(context != null);
 
 
@@ -101,24 +122,36 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 }
 
                 var typeOfValue = value.GetType();
-                var type = typeof(T);
-                if (typeOfValue == type)
-                    serializer.Value.WriteElement(name, writer, type, value, byValue, context);
+                var serializerType = typeof(T);
+                if (typeOfValue == serializerType)
+                    serializer.Value.WriteElement(name, writer, serializerType, value, byValue, context, metadata);
                 else
-                    SerializersManager.GetSerializer(typeOfValue).WriteObjectToElement(name, writer, type, value, byValue, context);
+                    SerializersManager.GetSerializer(typeOfValue).WriteObjectToElement(name, writer, typeOfValue == defaultType ? defaultType : serializerType, value, byValue, context, metadata);
             }
 
-            internal override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+            internal override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+            {
+                return ReadElement(reader, typeof(T), byValue, context, metadata);
+            }
+
+            internal override T ReadElement([NotNull] XmlReader reader, [NotNull] Type defaultType, bool byValue,
+                [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
             {
                 Debug.Assert(reader != null);
+                Debug.Assert(defaultType != null);
                 Debug.Assert(context != null);
+                Debug.Assert(typeof(T).IsAssignableFrom(defaultType));
 
                 if (Serializer.IsNullValue(reader))
                     return default(T);
 
                 var typeName = Serializer.ReadTypeAttribute(reader);
                 if (typeName == null)
-                    return serializer.Value.ReadElementContent(reader, byValue, context);
+                {
+                    return typeof(T) == defaultType
+                               ? serializer.Value.ReadElementContent(reader, byValue, context, metadata)
+                               : (T)SerializersManager.GetSerializer(defaultType).ReadObjectContentFromElement(reader, byValue, context, metadata);
+                }
 
                 var actualType = EntitiesRegistryBase.GetType(typeName);
                 if (actualType.IsGenericTypeDefinition && isTypeGenericAndInterface)
@@ -131,7 +164,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                     throw new SerializerException("Type " + actualType + " is not a subtype of " + typeof(T));
                 }
 
-                return (T)SerializersManager.GetSerializer(actualType).ReadObjectContentFromElement(reader, byValue, context);
+                return (T)SerializersManager.GetSerializer(actualType).ReadObjectContentFromElement(reader, byValue, context, metadata);
             }
 
             internal override string ToDebugString(T value, int depth)
@@ -176,9 +209,15 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
         [Pure]
         internal abstract string ToDebugString(T value, int depth);
 
-        internal abstract void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [CanBeNull] T value, bool byValue, [NotNull] ISerializationContext context);
+        internal abstract void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [CanBeNull] T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
+        internal abstract void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type defaultType, [CanBeNull] T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
         [CanBeNull]
-        internal abstract T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context);
+        internal abstract T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
+        [CanBeNull]
+        internal abstract T ReadElement([NotNull] XmlReader reader, [NotNull] Type defaultType, bool byValue,
+            [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
 
         internal abstract T DeepClone(T value, bool byValue, [NotNull] IDeserializationContext context);
         #endregion

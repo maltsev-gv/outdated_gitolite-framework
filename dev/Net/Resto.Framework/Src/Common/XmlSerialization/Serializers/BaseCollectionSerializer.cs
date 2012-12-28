@@ -42,7 +42,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return clone;
         }
 
-        public sealed override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T value, bool byValue, [NotNull] ISerializationContext context)
+        public sealed override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -53,11 +54,22 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
 
             var serializeByValue = ByValue;
-            foreach (var item in value)
-                itemSerializer.WriteElement(ItemTag, writer, item, serializeByValue, context);
+
+            if (metadata.IsDefaultCollectionItemType)
+            {
+                var defaultItemType = metadata.DefaultCollectionItemType;
+
+                foreach (var item in value)
+                    itemSerializer.WriteElement(ItemTag, writer, defaultItemType, item, serializeByValue, context, SerializationMetadata.Empty);
+            }
+            else
+            {
+                foreach (var item in value)
+                    itemSerializer.WriteElement(ItemTag, writer, item, serializeByValue, context, SerializationMetadata.Empty);
+            }
         }
 
-        public sealed override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public sealed override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -72,6 +84,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             var deserializeByValue = ByValue;
             var allowNullItems = AllowNullItems;
+            var defaultItemType = metadata.IsDefaultCollectionItemType ? metadata.DefaultCollectionItemType : null;
 
             while (reader.Read())
             {
@@ -81,7 +94,10 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                         if (!ItemTag.Equals(reader.Name))
                             throw new SerializerException("Collection item element must be named <" + ItemTag + ">, not " + reader.Name);
 
-                        var item = itemSerializer.ReadElement(reader, deserializeByValue, context);
+                        var item = defaultItemType == null
+                            ? itemSerializer.ReadElement(reader, deserializeByValue, context, SerializationMetadata.Empty)
+                            : itemSerializer.ReadElement(reader, defaultItemType, deserializeByValue, context, SerializationMetadata.Empty);
+
                         // ReSharper disable CompareNonConstrainedGenericWithNull
                         if (!allowNullItems && item == null)
                         // ReSharper restore CompareNonConstrainedGenericWithNull

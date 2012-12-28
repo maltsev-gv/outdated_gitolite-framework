@@ -17,7 +17,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return DeepClone((T)value, byValue, context);
         }
 
-        public void WriteObjectToElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] object value, bool byValue, [NotNull] ISerializationContext context)
+        public void WriteObjectToElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] object value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -31,7 +32,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             if (value == null)
             {
-                WriteElement(name, writer, type, default(T), byValue, context);
+                WriteElement(name, writer, type, default(T), byValue, context, metadata);
                 return;
             }
 
@@ -45,18 +46,18 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 throw new ArgumentException(string.Format("Type of value ({0}) must be equal to serializer generic type ({1})", value.GetType(), typeof(T)), "value", e);
             }
 
-            WriteElement(name, writer, type, typedValue, byValue, context);
+            WriteElement(name, writer, type, typedValue, byValue, context, metadata);
         }
 
         [NotNull]
-        public object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
             if (context == null)
                 throw new ArgumentNullException("context");
 
-            return ReadElementContent(reader, byValue, context);
+            return ReadElementContent(reader, byValue, context, metadata);
         }
 
         [NotNull]
@@ -73,10 +74,12 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         #region Implementation of ISerializer<T>
         public abstract T DeepClone(T value, bool byValue, [NotNull] IDeserializationContext context);
 
-        public abstract void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue, [NotNull] ISerializationContext context);
-        public abstract void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue, [NotNull] ISerializationContext context);
-        public abstract T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context);
-        public abstract T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context);
+        public abstract void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
+        public abstract void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
+        public abstract T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
+        public abstract T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
 
         [NotNull]
         [Pure]

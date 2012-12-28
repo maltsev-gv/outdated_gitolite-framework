@@ -14,11 +14,12 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
     {
         T DeepClone(T value, bool byValue, [NotNull] IDeserializationContext context);
 
-        void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue, [NotNull] ISerializationContext context);
-        void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue, [NotNull] ISerializationContext context);
+        void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
+        void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue, [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
 
-        T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context);
-        T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context);
+        T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
+        T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
 
         [NotNull]
         [Pure]

@@ -29,7 +29,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return result;
         }
 
-        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T value, bool byValue,
+            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -55,7 +56,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         [NotNull]
-        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -65,7 +66,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             if (!byValue)
             {
-                var entityIdString = StringSerializer.Value.ReadElementContent(reader, false, context);
+                var entityIdString = StringSerializer.Value.ReadElementContent(reader, false, context, SerializationMetadata.Empty);
                 var entityId = GuidGenerator.ParseGuid(entityIdString);
                 return (T)context.GetPersistedEntity(entityId, typeof(T));
             }
