@@ -35,7 +35,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         [NotNull]
-        public object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -69,7 +69,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         [CanBeNull]
-        public ICollection<T> ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public ICollection<T> ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -81,7 +81,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         [NotNull]
-        public ICollection<T> ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public ICollection<T> ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");

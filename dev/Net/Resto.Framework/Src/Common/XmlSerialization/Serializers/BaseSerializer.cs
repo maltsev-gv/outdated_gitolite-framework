@@ -18,7 +18,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         public void WriteObjectToElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] object value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -50,7 +50,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         [NotNull]
-        public object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -75,11 +75,11 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         public abstract T DeepClone(T value, bool byValue, [NotNull] IDeserializationContext context);
 
         public abstract void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
+            [NotNull] ISerializationContext context, SerializationMetadata metadata);
         public abstract void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
-        public abstract T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
-        public abstract T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
+            [NotNull] ISerializationContext context, SerializationMetadata metadata);
+        public abstract T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata);
+        public abstract T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata);
 
         [NotNull]
         [Pure]

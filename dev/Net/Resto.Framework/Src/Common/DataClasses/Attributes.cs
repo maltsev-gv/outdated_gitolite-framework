@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
-    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
     public sealed class DefaultTypeAttribute : Attribute
     {
         private readonly Type defaultType;
@@ -24,7 +24,7 @@ namespace Resto.Framework.Data
         }
     }
 
-    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
     public sealed class DefaultCollectionItemTypeAttribute : Attribute
     {
         private readonly Type defaultItemType;
@@ -44,7 +44,7 @@ namespace Resto.Framework.Data
         }
     }
 
-    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
     public sealed class DontSerializeIfDefaultValueAttribute : Attribute
     {}
 

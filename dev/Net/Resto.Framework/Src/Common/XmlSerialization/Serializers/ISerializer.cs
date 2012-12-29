@@ -12,10 +12,10 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         object DeepClone([CanBeNull] object value, bool byValue, [NotNull] IDeserializationContext context);
 
         void WriteObjectToElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] object value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata);
+            [NotNull] ISerializationContext context, SerializationMetadata metadata);
 
         [NotNull]
-        object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata);
+        object ReadObjectContentFromElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata);
 
         [NotNull]
         [Pure]

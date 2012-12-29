@@ -5,43 +5,24 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class SerializationMetadata
+    public struct SerializationMetadata
     {
         #region Fields
         [CanBeNull]
         private readonly Type defaultCollectionItemType;
         #endregion
 
-        #region Ctors
-        private SerializationMetadata()
-        {}
-
-        private SerializationMetadata([NotNull] Type defaultCollectionItemType)
+        #region Ctor
+        public SerializationMetadata([NotNull] Type defaultCollectionItemType)
         {
             Debug.Assert(defaultCollectionItemType != null);
 
             this.defaultCollectionItemType = defaultCollectionItemType;
         }
-        #endregion
-
-        #region Factory
-        private static readonly SerializationMetadata empty = new SerializationMetadata();
 
         public static SerializationMetadata Empty
         {
-            get { return empty; }
-        }
-
-        private static readonly ThreadSafeCache<Type, SerializationMetadata> defaultCollectionItemTypeMetadataCache =
-            new ThreadSafeCache<Type, SerializationMetadata>(type => new SerializationMetadata(type));
-        
-        [NotNull]
-        public static SerializationMetadata GetDefaultCollectionItemTypeMetadata([NotNull] Type defaultCollectionItemType)
-        {
-            if (defaultCollectionItemType == null)
-                throw new ArgumentNullException("defaultCollectionItemType");
-
-            return defaultCollectionItemTypeMetadataCache[defaultCollectionItemType];
+            get { return new SerializationMetadata(); }
         }
         #endregion
 

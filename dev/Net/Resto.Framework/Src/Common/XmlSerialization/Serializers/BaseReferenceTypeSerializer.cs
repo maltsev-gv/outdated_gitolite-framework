@@ -9,7 +9,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
     public abstract class BaseReferenceTypeSerializer<T> : BaseSerializer<T> where T : class
     {
         public sealed override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] T value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -35,7 +35,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         [CanBeNull]
-        public sealed override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public sealed override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");

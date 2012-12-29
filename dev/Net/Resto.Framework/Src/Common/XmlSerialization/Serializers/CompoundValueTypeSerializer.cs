@@ -47,7 +47,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -67,7 +67,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         public override void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue,
-            [NotNull] ISerializationContext context, [NotNull] SerializationMetadata metadata)
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -83,7 +83,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             }
         }
 
-        public override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -94,7 +94,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return ReadElementContent(reader, byValue, context, SerializationMetadata.Empty);
         }
 
-        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, [NotNull] SerializationMetadata metadata)
+        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");

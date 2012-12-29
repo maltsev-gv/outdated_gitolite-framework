@@ -13,11 +13,11 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
 {
     internal static class DefaultValueChecker
     {
-        private static readonly Dictionary<Type, object> TypeToDefaultValueChecker;
+        private static readonly Dictionary<Type, Delegate> TypeToDefaultValueChecker;
 
         static DefaultValueChecker()
         {
-            TypeToDefaultValueChecker = new Dictionary<Type, object>(7)
+            TypeToDefaultValueChecker = new Dictionary<Type, Delegate>(7)
                                             {
                                                 { typeof(bool), (Func<bool, bool>)(value => value == default(bool)) },
                                                 { typeof(DateTime), (Func<DateTime, bool>)(value => value == default(DateTime)) },
@@ -25,14 +25,16 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                                                 { typeof(Guid), (Func<Guid, bool>)(value => value == default(Guid)) },
                                                 { typeof(int), (Func<int, bool>)(value => value == default(int)) },
                                                 { typeof(TimeSpan), (Func<TimeSpan, bool>)(value => value == default(TimeSpan)) },
+                                                // ReSharper disable CompareOfFloatsByEqualityOperator
                                                 { typeof(double), (Func<double, bool>)(value => value == default(double)) }
+                                                // ReSharper restore CompareOfFloatsByEqualityOperator
                                             };
         }
             
         [CanBeNull]
         internal static Func<T, bool> GetIsDefaultValueChecker<T>()
         {
-            object checker;
+            Delegate checker;
             if (TypeToDefaultValueChecker.TryGetValue(typeof(T), out checker))
                 return (Func<T, bool>)checker;
 
@@ -109,7 +111,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 if (isDefaultValue != null && isDefaultValue(value))
                     return;
 
-                Serializer.WriteElement(Name, writer, GetValue(obj), false, context, SerializationMetadata.Empty);
+                Serializer.WriteElement(Name, writer, value, false, context, SerializationMetadata.Empty);
             }
 
             internal override void DeserializeField([NotNull] T obj, [NotNull] XmlReader reader, [NotNull] IDeserializationContext context)
@@ -136,7 +138,6 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
             private readonly bool withNotNullAttribute;
             [NotNull]
             private readonly Type defaultType;
-            [NotNull]
             private readonly SerializationMetadata serializationMetadata;
 
             public FieldWrapperForCanBeNullField([NotNull] FieldInfo fieldInfo)
@@ -146,8 +147,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(default(TField) == null);
                 // ReSharper restore CompareNonConstrainedGenericWithNull
 
-                withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValue), true);
-                withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), true);
+                withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValue), false);
+                withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), false);
 
 
                 var defaultTypeAttribute = fieldInfo
@@ -174,7 +175,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                     .FirstOrDefault();
 
                 serializationMetadata = defaultCollectionItemTypeAttribute != null 
-                    ? SerializationMetadata.GetDefaultCollectionItemTypeMetadata(defaultCollectionItemTypeAttribute.DefaultCollectionItemType) 
+                    ? new SerializationMetadata(defaultCollectionItemTypeAttribute.DefaultCollectionItemType) 
                     : SerializationMetadata.Empty;
             }
 
