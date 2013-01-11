@@ -1038,6 +1038,7 @@
     <Compile Include="Src\Common\XmlSerialization\SerializerException.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\SerializersManager.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\SerializationMetadata.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\Wrappers\FieldWrapper.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\Wrappers\SerializerWrapper.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\CollectionSerializers.cs" />
