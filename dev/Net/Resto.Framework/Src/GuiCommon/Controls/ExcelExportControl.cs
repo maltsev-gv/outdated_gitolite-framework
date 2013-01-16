@@ -453,7 +453,7 @@ namespace Resto.Framework.UI.Common
         {
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
-            XlsExportOptions options = new XlsExportOptions { UseNativeFormat = !UseCurrentFormat };
+            XlsExportOptions options = new XlsExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text};
             try
             {
                 link.PrintingSystem.ExportToXls(exportFilePath, options);
