@@ -33,9 +33,7 @@ namespace Resto.Framework.UI.Common
         public static void AddMenuItem(ViewMenu menu, string itemName, object dataObject, 
             EventHandler clickHandler, bool beginGroup)
         {
-            DXMenuItem menuItem = new DXMenuItem(itemName, clickHandler);
-            menuItem.BeginGroup = beginGroup;
-            menuItem.Tag = dataObject;
+            var menuItem = new DXMenuItem(itemName, clickHandler) {BeginGroup = beginGroup, Tag = dataObject};
             menu.Items.Add(menuItem);
         }
 
@@ -51,7 +49,7 @@ namespace Resto.Framework.UI.Common
             dataObject = default(T);
             if (!(sender is DXMenuItem))
                 return false;
-            DXMenuItem item = (DXMenuItem)sender;
+            var item = (DXMenuItem)sender;
             if ((item.Tag != null) && (!(item.Tag is T)))
                 return false;
             dataObject = item.Tag == null ? default(T) : (T)item.Tag;

@@ -113,9 +113,8 @@ namespace Resto.Framework.UI.Common
             CompletionClicked = ActiveEditor_MouseDown;
             CompletionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
-            FocusedViewChanged += new ViewFocusEventHandler(RestoGrid_FocusedViewChanged);
+            FocusedViewChanged += RestoGrid_FocusedViewChanged;
         }
-
 
         #endregion Constructors
 
@@ -584,9 +583,9 @@ namespace Resto.Framework.UI.Common
 
         private static void LoadLayout(string xml, BaseView gridView)
         {
-            using (MemoryStream stream = new MemoryStream())
+            using (var stream = new MemoryStream())
             {
-                using (StreamWriter writer = new StreamWriter(stream))
+                using (var writer = new StreamWriter(stream))
                 {
                     writer.Write(xml);
                     writer.Flush();
@@ -602,11 +601,11 @@ namespace Resto.Framework.UI.Common
 
         private static string SaveLayoutToString(BaseView gridView)
         {
-            using (MemoryStream stream = new MemoryStream())
+            using (var stream = new MemoryStream())
             {
                 gridView.SaveLayoutToStream(stream);
 
-                using (StreamReader reader = new StreamReader(stream))
+                using (var reader = new StreamReader(stream))
                 {
                     stream.Position = 0;
 
@@ -619,7 +618,7 @@ namespace Resto.Framework.UI.Common
         {
             foreach (object o in ViewCollection)
             {
-                GridView view = o as GridView;
+                var view = o as GridView;
                 if (view == null) continue;
 
                 view.ShownEditor += view_ShownEditor;
@@ -1292,8 +1291,8 @@ namespace Resto.Framework.UI.Common
 
         public ContextMenuActionArgs(int rowHandle, ActionType action)
         {
-            this.RowHandle = rowHandle;
-            this.Action = action;
+            RowHandle = rowHandle;
+            Action = action;
         }
     }
 

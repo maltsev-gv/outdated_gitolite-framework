@@ -4,7 +4,6 @@ using System.ComponentModel;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
-using System.Diagnostics.Contracts;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
