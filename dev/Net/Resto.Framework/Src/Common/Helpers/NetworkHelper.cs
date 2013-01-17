@@ -32,6 +32,7 @@ namespace Resto.Framework.Common.Helpers
                 .Where(ipAddress => !IPAddress.IsLoopback(ipAddress))
                 .Where(ipAddress => ipAddress.AddressFamily == AddressFamily.InterNetwork || ipAddress.AddressFamily == AddressFamily.InterNetworkV6)
                 .OrderBy(ipAddress => ipAddress.AddressFamily == AddressFamily.InterNetworkV6)
+                .Do(ipAddress => { if (ipAddress.AddressFamily == AddressFamily.InterNetworkV6) ipAddress.ScopeId = 0; })
                 .Select(ipAddress => ipAddress.ToString())
                 .ContinueWith(hostName);
         }
