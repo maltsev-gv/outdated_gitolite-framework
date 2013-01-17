@@ -1174,6 +1174,7 @@
     <Compile Include="Src\WpfCommon\Converters\BoolToVisibilityConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ChainConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ColorToBrushConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\DecimalToMoneyConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\EnumIntersectionToBoolConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\EnumNoIntersectionToBoolConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\EqualityConverter.cs" />
