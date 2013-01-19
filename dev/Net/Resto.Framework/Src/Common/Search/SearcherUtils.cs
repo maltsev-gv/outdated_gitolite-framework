@@ -3,7 +3,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Search
 {
-    internal static class SearcherUtils
+    public static class SearcherUtils
     {
         /// <summary>
         /// Отфильтровать строку, оставив в ней только цифры.
