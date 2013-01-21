@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -33,32 +32,9 @@ namespace Resto.Framework.Common.Helpers
                 .Where(ipAddress => ipAddress.AddressFamily == AddressFamily.InterNetwork || ipAddress.AddressFamily == AddressFamily.InterNetworkV6)
                 .OrderBy(ipAddress => ipAddress.AddressFamily == AddressFamily.InterNetworkV6)
                 .Do(ipAddress => { if (ipAddress.AddressFamily == AddressFamily.InterNetworkV6) ipAddress.ScopeId = 0; })
+                .Distinct()
                 .Select(ipAddress => ipAddress.ToString())
                 .ContinueWith(hostName);
-        }
-
-        public static bool IsValidExternalIPv4Address(string ipStringOrUrl)
-        {
-            if (string.IsNullOrEmpty(ipStringOrUrl))
-            {
-                return false;
-            }
-            Uri uri;
-            // если передан URL - он должен быть корректен и для IPv4
-            Uri.TryCreate(ipStringOrUrl, UriKind.Absolute, out uri);
-            if (uri != null)
-            {
-                if (uri.HostNameType != UriHostNameType.IPv4)
-                    return false;
-                // берем из URL IP-адрес
-                ipStringOrUrl = uri.Host;
-            }
-            // IP-адрес должен быть корректен
-            IPAddress addr;
-            if (!IPAddress.TryParse(ipStringOrUrl, out addr))
-                return false;
-            // IP-адрес должен быть для IPv4 и внешний
-            return (addr.AddressFamily == AddressFamily.InterNetwork) && (!IPAddress.IsLoopback(addr));
         }
     }
 }
