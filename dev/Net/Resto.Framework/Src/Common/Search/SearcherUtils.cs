@@ -11,7 +11,7 @@ namespace Resto.Framework.Common.Search
         /// <param name="s">Исходная строка.</param>
         /// <returns>Отфильтрованная строка.</returns>
         [Pure]
-        public static string LeaveOnlyDigits(string s)
+        public static string LeaveOnlyDigits(this string s)
         {
             var sb = new StringBuilder();
             for (int i = 0; i < s.Length; ++i)
