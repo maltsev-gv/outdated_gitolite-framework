@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,9 +22,9 @@ namespace Resto.Framework.Common
 
         #region Constants
 
-        private const int MAX_IDENTIFIER = 1000;
-        private const string SERVER_CHANNEL_NAME = "srv_channel";
-        private const string CLIENT_CHANNEL_NAME = "client_channel";
+        private const int MaxIdentifier = 1000;
+        private const string ServerChannelName = "srv_channel";
+        private const string ClientChannelName = "client_channel";
 
         #endregion Constants
 
@@ -42,7 +42,7 @@ namespace Resto.Framework.Common
 
         public static string GetObjectUrl(string channelName)
         {
-            return "ipc://" + channelName + "/" + SERVER_CHANNEL_NAME;
+            return "ipc://" + channelName + "/" + ServerChannelName;
         }
 
         private static IChannel CreateAndRegisterIpcChannel(string channelName)
@@ -73,61 +73,61 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Зарегистрировать объект в Remoting для доступа к нему через IPC.
-        /// Объект регистрируется как Singleton.
+        /// Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РѕР±СЉРµРєС‚ РІ Remoting РґР»СЏ РґРѕСЃС‚СѓРїР° Рє РЅРµРјСѓ С‡РµСЂРµР· IPC.
+        /// РћР±СЉРµРєС‚ СЂРµРіРёСЃС‚СЂРёСЂСѓРµС‚СЃСЏ РєР°Рє Singleton.
         /// </summary>
-        /// <param name="objectType">тип объекта</param>
-        /// <param name="objectInterface">основной интерфейс, который будут запрашивать клиенты</param>
-        /// <param name="objectUniqueIdentifier">уникальный (в пределах системы) идентификатор</param>
+        /// <param name="objectType">С‚РёРї РѕР±СЉРµРєС‚Р°</param>
+        /// <param name="objectInterface">РѕСЃРЅРѕРІРЅРѕР№ РёРЅС‚РµСЂС„РµР№СЃ, РєРѕС‚РѕСЂС‹Р№ Р±СѓРґСѓС‚ Р·Р°РїСЂР°С€РёРІР°С‚СЊ РєР»РёРµРЅС‚С‹</param>
+        /// <param name="objectUniqueIdentifier">СѓРЅРёРєР°Р»СЊРЅС‹Р№ (РІ РїСЂРµРґРµР»Р°С… СЃРёСЃС‚РµРјС‹) РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ</param>
         public static void RegisterSingetonObjectForUsingThrowIpc(
             Type objectType,
             Type objectInterface,
             int objectUniqueIdentifier)
         {
-            #region Проверка входных параметров
+            #region РџСЂРѕРІРµСЂРєР° РІС…РѕРґРЅС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ
 
-            // тип должен быть задан
+            // С‚РёРї РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р·Р°РґР°РЅ
             if (objectType == null)
             {
                 throw new RestoException("Object type must be defined.");
             }
 
-            // интерфейс должен быть задан
+            // РёРЅС‚РµСЂС„РµР№СЃ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р·Р°РґР°РЅ
             if (objectInterface == null)
             {
                 throw new RestoException("Object interface must be defined.");
             }
 
-            // интерфейс должен быть инетрфейсом
+            // РёРЅС‚РµСЂС„РµР№СЃ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РёРЅРµС‚СЂС„РµР№СЃРѕРј
             if (!objectInterface.IsInterface)
             {
                 string message = String.Format("Type '{0}' is not interface.", objectInterface);
                 throw new RestoException(message);
             }
 
-            // тип должен быть наслдеником MarshalByRefObject
+            // С‚РёРї РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РЅР°СЃР»РґРµРЅРёРєРѕРј MarshalByRefObject
             if (!objectType.IsSubclassOf(typeof(MarshalByRefObject)))
             {
                 string message = String.Format("Type '{0}' must be subclass of MarshalByRefObject", objectType.Name);
                 throw new RestoException(message);
             }
 
-            // Тип должен реализовывать интерфейс
+            // РўРёРї РґРѕР»Р¶РµРЅ СЂРµР°Р»РёР·РѕРІС‹РІР°С‚СЊ РёРЅС‚РµСЂС„РµР№СЃ
             if (objectType.GetInterface(objectInterface.Name, true) == null)
             {
                 string message = String.Format("Type '{0}' must implement interface '{1}'", objectType, objectInterface);
                 throw new RestoException(message);
             }
 
-            // Идентификатор должен принадлежать интервалу [0..MAX_IDENTIFIER]
+            // РРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РґРѕР»Р¶РµРЅ РїСЂРёРЅР°РґР»РµР¶Р°С‚СЊ РёРЅС‚РµСЂРІР°Р»Сѓ [0..MAX_IDENTIFIER]
             if ((objectUniqueIdentifier < 0) ||
-                (objectUniqueIdentifier > MAX_IDENTIFIER))
+                (objectUniqueIdentifier > MaxIdentifier))
             {
-                string message = String.Format("Object identifier must be in [0..{0}] interval", MAX_IDENTIFIER);
+                string message = String.Format("Object identifier must be in [0..{0}] interval", MaxIdentifier);
                 throw new RestoException(message);
             }
 
-            #endregion Проверка входных параметров
+            #endregion РџСЂРѕРІРµСЂРєР° РІС…РѕРґРЅС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ
 
             string channelName = GetChannelName(objectInterface.Name, objectUniqueIdentifier);
 
@@ -135,7 +135,7 @@ namespace Resto.Framework.Common
 
             RemotingConfiguration.RegisterWellKnownServiceType(
                 objectType,
-                SERVER_CHANNEL_NAME,
+                ServerChannelName,
                 WellKnownObjectMode.Singleton);
 
             bool isNew;
@@ -157,7 +157,7 @@ namespace Resto.Framework.Common
             IChannel channel = CreateAndRegisterIpcChannel(channelName);
             RemotingConfiguration.RegisterWellKnownServiceType(
                 objectType,
-                CLIENT_CHANNEL_NAME,
+                ClientChannelName,
                 WellKnownObjectMode.Singleton);
 
             return channel;
@@ -165,7 +165,7 @@ namespace Resto.Framework.Common
 
         public static IpcClientChannel RegisterClientChannel()
         {
-            string channelName = CLIENT_CHANNEL_NAME + "_" + Guid.NewGuid().GetHashCode();
+            string channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
             IDictionary props = new Hashtable
             {
                 {"name", channelName},
@@ -224,9 +224,9 @@ namespace Resto.Framework.Common
 
         private static IEnumerable<string> GetAllRegisteredChannels(string objectInterfaceName)
         {
-            List<string> result = new List<string>();
+            var result = new List<string>();
 
-            for (int i = 0; i <= MAX_IDENTIFIER; i++)
+            for (int i = 0; i <= MaxIdentifier; i++)
             {
                 string mutexName = GetChannelName(objectInterfaceName, i);
 

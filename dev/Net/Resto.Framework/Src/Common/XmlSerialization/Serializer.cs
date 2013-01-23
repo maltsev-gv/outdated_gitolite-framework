@@ -221,7 +221,7 @@ namespace Resto.Framework.Common.XmlSerialization
             {
                 SerializersManager
                     .GetSerializer(value.GetType())
-                    .WriteObjectToElement(name, writer, type, value, byValue, context);
+                    .WriteObjectToElement(name, writer, type, value, byValue, context, SerializationMetadata.Empty);
             }
         }
         #endregion
@@ -285,7 +285,7 @@ namespace Resto.Framework.Common.XmlSerialization
             if (typeName == null || type.IsSealed)
             {
                 var serializer = SerializersManager.GetSerializer(type);
-                return serializer.ReadObjectContentFromElement(reader, byValue, context);
+                return serializer.ReadObjectContentFromElement(reader, byValue, context, SerializationMetadata.Empty);
             }
 
             var actualType = EntitiesRegistryBase.GetType(typeName);
@@ -299,7 +299,7 @@ namespace Resto.Framework.Common.XmlSerialization
             }
 
             var converter = SerializersManager.GetSerializer(actualType);
-            return converter.ReadObjectContentFromElement(reader, byValue, context);
+            return converter.ReadObjectContentFromElement(reader, byValue, context, SerializationMetadata.Empty);
         }
         #endregion
 

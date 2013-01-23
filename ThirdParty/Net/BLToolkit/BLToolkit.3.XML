@@ -3683,6 +3683,39 @@ End Namespace
         <member name="M:BLToolkit.Common.Convert.ToXmlDocument(System.Object)">
             <summary>Converts the value of a specified object to an equivalent <c>XmlDocument</c> value.</summary>
         </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.String)">
+            <summary>Converts the value from <c>String</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Data.SqlTypes.SqlString)">
+            <summary>Converts the value from <c>SqlString</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Data.SqlTypes.SqlXml)">
+            <summary>Converts the value from <c>SqlXml</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Data.SqlTypes.SqlChars)">
+            <summary>Converts the value from <c>SqlChars</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Data.SqlTypes.SqlBinary)">
+            <summary>Converts the value from <c>SqlBinary</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.IO.Stream)">
+            <summary>Converts the value from <c>Stream</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.IO.TextReader)">
+            <summary>Converts the value from <c>TextReader</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Xml.XmlReader)">
+            <summary>Converts the value from <c>XmlReader</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Char[])">
+            <summary>Converts the value from <c>Char[]</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Byte[])">
+            <summary>Converts the value from <c>Byte[]</c> to an equivalent <c>XElement</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToXElement(System.Object)">
+            <summary>Converts the value of a specified object to an equivalent <c>XElement</c> value.</summary>
+        </member>
         <member name="M:BLToolkit.Common.Convert.ToBoolean(System.Byte)">
             <summary>Converts the value from <c>Byte</c> to an equivalent <c>Boolean</c> value.</summary>
         </member>
@@ -5164,6 +5197,9 @@ End Namespace
         </member>
         <member name="M:BLToolkit.Common.Convert.ToString(System.Data.SqlTypes.SqlXml)">
             <summary>Converts the value from <c>SqlXml</c> to an equivalent <c>String</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToString(System.Xml.Linq.XElement)">
+            <summary>Converts the value from <c>XElement</c> to an equivalent <c>String</c> value.</summary>
         </member>
         <member name="M:BLToolkit.Common.Convert.ToString(System.Xml.XmlDocument)">
             <summary>Converts the value from <c>XmlDocument</c> to an equivalent <c>String</c> value.</summary>
@@ -8780,6 +8816,9 @@ End Namespace
         <member name="M:BLToolkit.Common.Convert.ToSqlString(System.Type)">
             <summary>Converts the value from <c>Type</c> to an equivalent <c>SqlString</c> value.</summary>
         </member>
+        <member name="M:BLToolkit.Common.Convert.ToSqlString(System.Xml.Linq.XElement)">
+            <summary>Converts the value from <c>XElement</c> to an equivalent <c>SqlString</c> value.</summary>
+        </member>
         <member name="M:BLToolkit.Common.Convert.ToSqlString(System.Xml.XmlDocument)">
             <summary>Converts the value from <c>XmlDocument</c> to an equivalent <c>SqlString</c> value.</summary>
         </member>
@@ -8812,6 +8851,9 @@ End Namespace
         </member>
         <member name="M:BLToolkit.Common.Convert.ToSqlXml(System.IO.Stream)">
             <summary>Converts the value from <c>Stream</c> to an equivalent <c>SqlXml</c> value.</summary>
+        </member>
+        <member name="M:BLToolkit.Common.Convert.ToSqlXml(System.Xml.Linq.XElement)">
+            <summary>Converts the value from <c>XElement</c> to an equivalent <c>SqlXml</c> value.</summary>
         </member>
         <member name="M:BLToolkit.Common.Convert.ToSqlXml(System.Xml.XmlDocument)">
             <summary>Converts the value from <c>XmlDocument</c> to an equivalent <c>SqlXml</c> value.</summary>
@@ -12959,6 +13001,16 @@ End Namespace
         <member name="F:BLToolkit.Data.Linq.Builder.RequestFor.Root">
             <summary>
             Checks the context if it's a root of the expression.
+            </summary>
+        </member>
+        <member name="T:BLToolkit.DataAccess.ScalarAttribute">
+            <summary>
+            This attribute is used to represent that a type is a UDT type linked to a UDT Type in the DB (Used most commanly in Oracle)
+            
+            Without this attribute if you try to use the code generation method to call a Stored Procedure in the DB and try to pass the UDT as a parm 
+            BLToolkit will flaten the object and cause error's
+            
+            Another solution is to convert your UDT to a Struct which also causes BLToolkits 'IsScaler()' Method to return true.
             </summary>
         </member>
         <member name="T:BLToolkit.Reflection.TypeHelper">

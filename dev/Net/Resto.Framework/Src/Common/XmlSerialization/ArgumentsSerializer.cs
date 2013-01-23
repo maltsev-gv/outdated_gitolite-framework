@@ -34,7 +34,7 @@ namespace Resto.Framework.Common.XmlSerialization
                     Debug.Assert(context != null);
 
 
-                    serializer.WriteObjectToElement(name, writer, type, value, false, context);
+                    serializer.WriteObjectToElement(name, writer, type, value, false, context, SerializationMetadata.Empty);
                 }
             }
 
@@ -53,7 +53,7 @@ namespace Resto.Framework.Common.XmlSerialization
                     Debug.Assert(context != null);
 
 
-                    SerializersManager.GetSerializer(value.GetType()).WriteObjectToElement(name, writer, type, value, false, context);
+                    SerializersManager.GetSerializer(value.GetType()).WriteObjectToElement(name, writer, type, value, false, context, SerializationMetadata.Empty);
                 }
             }
             #endregion

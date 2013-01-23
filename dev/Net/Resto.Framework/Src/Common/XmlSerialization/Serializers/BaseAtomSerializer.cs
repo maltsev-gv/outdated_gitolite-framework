@@ -14,7 +14,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return value;
         }
 
-        public sealed override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue, [NotNull] ISerializationContext context)
+        public sealed override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -26,7 +27,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             writer.WriteEndElement();
         }
 
-        public sealed override void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue, [NotNull] ISerializationContext context)
+        public sealed override void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -34,7 +36,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             WriteElementContent(writer, value);
         }
 
-        public sealed override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public sealed override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -42,7 +44,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return ReadElement(reader);
         }
 
-        public sealed override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public sealed override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             return ReadElementContent(reader);
         }

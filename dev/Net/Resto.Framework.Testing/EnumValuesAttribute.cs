@@ -12,7 +12,7 @@ namespace Resto.Framework.Testing
     {
         public EnumValuesAttribute(Type enumType)
         {
-            if (enumType.IsEnum == false)
+            if (!enumType.IsEnum)
                 throw new ArgumentException(string.Format("{0} must be an enum type", enumType.Name));
 
             data = Enum.GetValues(enumType).Cast<object>().ToArray();
