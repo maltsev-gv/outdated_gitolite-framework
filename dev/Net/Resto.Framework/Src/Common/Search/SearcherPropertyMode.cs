@@ -22,7 +22,7 @@ namespace Resto.Framework.Common.Search
         /// </summary>
         Phones = 1 << 6,
 
-        StringModes = StringInclude | StringDigitsInclude,
+        StringModes = StringInclude | StringDigitsInclude | Phones,
         DecimalModes = DecimalEquals | DecimalStartsWith,
         AllModes = StringModes | DecimalModes | StringStartsWith
     }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using Resto.Framework.Common.Phone;
 
 // TODO <ap> priotize exact needle matches
 // ReSharper disable InvokeAsExtensionMethod
@@ -37,6 +38,7 @@ namespace Resto.Framework.Common.Search
             new SearchTokenProcessor {
                 SearchMethods = new Dictionary<SearcherPropertyMode, Func<object, SearcherToken, bool>> {
                     { SearcherPropertyMode.StringInclude, (o, sn) =>  SearchStringInclude(Convert.ToString(o), sn)},
+                    { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                     { SearcherPropertyMode.StringStartsWith, (o, sn) => SearchStringStartsWith(Convert.ToString(o), sn) },
                     { SearcherPropertyMode.StringDigitsInclude, (o, sn) => SearchStringDigitsInclude(Convert.ToString(o), sn) },
                 },
@@ -50,6 +52,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.DecimalEquals, (o, n) => SearchDecimalEquals(Convert.ToDecimal(o), n) },
                     { SearcherPropertyMode.DecimalStartsWith, (o, n) => SearchDecimalStartsWith(Convert.ToDecimal(o), n) },
                     { SearcherPropertyMode.StringInclude, (d, n) => SearchStringInclude(Convert.ToString(d), n) },
+                    { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                     { SearcherPropertyMode.StringStartsWith, (d, n) => SearchStringStartsWith(Convert.ToString(d), n) },
                     { SearcherPropertyMode.StringDigitsInclude, (d, n) =>SearchStringDigitsInclude(Convert.ToString(d), n)},
                 },
@@ -185,6 +188,23 @@ namespace Resto.Framework.Common.Search
                 searchingPropertyStringRep != null &&
                 //searchingPropertyStringRep.StartsWith(token.String, StringComparison.CurrentCultureIgnoreCase);
                 Comparer.IsPrefix(searchingPropertyStringRep, token.String, CompareOptions.IgnoreCase);
+        }
+
+        private static bool SearchPhoneNumberInclude(string searchingPropertyStringRep, SearcherToken token)
+        {
+            if (searchingPropertyStringRep == null || token.String.Length == 0)
+            {
+                return false;
+            }
+            string phone = PhoneUtils.TryNormalize(searchingPropertyStringRep, CultureInfo.CurrentUICulture.Name) ??
+                           searchingPropertyStringRep;
+            string phonePart = PhoneUtils.TryNormalize(token.String, CultureInfo.CurrentUICulture.Name) ?? token.String;
+
+            //Поддерживаем сценарий ввода части телефона например оператор ищет без кода страны и кода горова (1112233)
+            //в этом случае нормализатор подставит +
+            return 
+                Comparer.IndexOf(phone, phonePart, CompareOptions.IgnoreCase) != -1 ||
+                Comparer.IndexOf(searchingPropertyStringRep, token.String, CompareOptions.IgnoreCase) != -1;
         }
 
         private static bool SearchStringInclude(string searchingPropertyStringRep, SearcherToken token)
