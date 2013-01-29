@@ -17,6 +17,10 @@ namespace Resto.Framework.Common.Search
         List = 1 << 4,
         /// <summary>Вхождение подстроки в строку вначале строки - префиксный поиск</summary>
         StringStartsWith = 1 << 5,
+        /// <summary>
+        /// Вхождение подстроки в строку с учетом нормализации телефонов
+        /// </summary>
+        Phones = 1 << 6,
 
         StringModes = StringInclude | StringDigitsInclude,
         DecimalModes = DecimalEquals | DecimalStartsWith,
