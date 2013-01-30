@@ -18,22 +18,29 @@ namespace Resto.Framework.Common.Phone
         private static readonly Regex UncompletedPhoneRegex = new Regex(UncompletedPhoneRegexString,
                                                                         RegexOptions.Compiled | RegexOptions.Singleline);
 
-        public static string Normalize(string phone, string cultureName)
+        [NotNull]
+        public static string Normalize([NotNull] string phone, [NotNull] string cultureName)
         {
             Contract.Requires(IsMatch(phone));
+            Contract.Requires(!string.IsNullOrEmpty(phone));
+            Contract.Requires(!string.IsNullOrEmpty(cultureName));
 
             Match match = PhoneRegex.Match(phone);
-            Group countryCode = match.Groups.Cast<Group>().ElementAt(1);
+            Group countryCode = match.Groups[1];
             return GetNormalizedCountryCode(countryCode.Value, cultureName) +
                    match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
         }
 
-        public static string TryNormalize(string phone, string cultureName)
+        [CanBeNull]
+        public static string TryNormalize([NotNull] string phone, [NotNull] string cultureName)
         {
+            Contract.Requires(!string.IsNullOrEmpty(phone));
+            Contract.Requires(!string.IsNullOrEmpty(cultureName));
+
             Match match = UncompletedPhoneRegex.Match(phone);
             if (match.Success && match.Groups.Count > 1)
             {
-                Group countryCode = match.Groups.Cast<Group>().ElementAt(1);
+                Group countryCode = match.Groups[1];
                 return GetNormalizedCountryCode(countryCode.Value, cultureName) +
                        match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
             }
@@ -45,6 +52,8 @@ namespace Resto.Framework.Common.Phone
 
         public static bool IsMatch([NotNull] string phone)
         {
+            Contract.Requires(!string.IsNullOrEmpty(phone));
+
             Match match = PhoneRegex.Match(phone);
             return match.Success && match.Groups.Count == 6 &&
                    match.Groups.OfType<Group>().Take(6).All(g => g.Success && !g.Value.IsNullOrEmptyOrWhiteSpace());
