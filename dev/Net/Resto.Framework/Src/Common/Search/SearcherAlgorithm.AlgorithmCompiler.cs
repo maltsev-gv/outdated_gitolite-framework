@@ -65,21 +65,10 @@ namespace Resto.Framework.Common.Search
                     .Where(prop => PropFilter(algorithm.Mode, prop.Type, prop.Mode))
                     .Do(prop =>
                         {
-                            try
-                            {
-                                prop.SearchMethod = SearchMethods[prop.Mode & SearcherPropertyMode.AllModes];
-                                prop.MatchMethod = prop.Mode.Contains(SearcherPropertyMode.List)
-                                                       ? MatchListProperty
-                                                       : (
-                                                         Func
-                                                             <TObj, SearcherPropertyInfo<TObj>,
-                                                             SearcherMatchesContainer<TObj>, SearcherToken, int>)
-                                                         MatchSingleProperty;
-                            }
-                            catch (Exception e)
-                            {
-                                throw e;
-                            }
+                            prop.SearchMethod = SearchMethods[prop.Mode & SearcherPropertyMode.AllModes];
+                            prop.MatchMethod = prop.Mode.Contains(SearcherPropertyMode.List)
+                                                   ? MatchListProperty
+                                                   : (Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int>)MatchSingleProperty;
                         })
                     .ToArray();
             }
