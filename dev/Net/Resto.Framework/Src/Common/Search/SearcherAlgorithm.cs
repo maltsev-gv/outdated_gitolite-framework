@@ -39,7 +39,6 @@ namespace Resto.Framework.Common.Search
             new SearchTokenProcessor {
                 SearchMethods = new Dictionary<SearcherPropertyMode, Func<object, SearcherToken, bool>> {
                     { SearcherPropertyMode.StringInclude, (o, sn) =>  SearchStringInclude(Convert.ToString(o), sn)},
-                    { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                     { SearcherPropertyMode.StringStartsWith, (o, sn) => SearchStringStartsWith(Convert.ToString(o), sn) },
                     { SearcherPropertyMode.StringDigitsInclude, (o, sn) => SearchStringDigitsInclude(Convert.ToString(o), sn) },
                 },
@@ -53,7 +52,6 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.DecimalEquals, (o, n) => SearchDecimalEquals(Convert.ToDecimal(o), n) },
                     { SearcherPropertyMode.DecimalStartsWith, (o, n) => SearchDecimalStartsWith(Convert.ToDecimal(o), n) },
                     { SearcherPropertyMode.StringInclude, (d, n) => SearchStringInclude(Convert.ToString(d), n) },
-                    { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                     { SearcherPropertyMode.StringStartsWith, (d, n) => SearchStringStartsWith(Convert.ToString(d), n) },
                     { SearcherPropertyMode.StringDigitsInclude, (d, n) =>SearchStringDigitsInclude(Convert.ToString(d), n)},
                 },
@@ -67,7 +65,7 @@ namespace Resto.Framework.Common.Search
                 SearchMethods = new Dictionary<SearcherPropertyMode, Func<object, SearcherToken, bool>> {
                     { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                 },
-                PropFilter = (mode, type, propertyMode) => propertyMode == SearcherPropertyMode.Phones,
+                PropFilter = (mode, type, propertyMode) => (propertyMode & SearcherPropertyMode.Phones) > 0,
                 IsActiveOnToken = needle => needle.IsPhone
                 }
         };
@@ -208,14 +206,12 @@ namespace Resto.Framework.Common.Search
             {
                 return false;
             }
-            string phone = PhoneUtils.TryNormalize(searchingPropertyStringRep, CultureInfo.CurrentUICulture.Name);
-
             //Поддерживаем сценарий ввода части телефона. Например оператор ищет без кода страны и кода города (1112233)
             //в этом случае нормализатор подставит +
-            return (phone != null && token.NormalizedPhone != null &&
-                    Comparer.IndexOf(phone, token.NormalizedPhone, CompareOptions.Ordinal) != -1)
+            return (token.NormalizedPhone != null &&
+                    Comparer.IndexOf(searchingPropertyStringRep, token.NormalizedPhone, CompareOptions.Ordinal) != -1)
                    ||
-                   Comparer.IndexOf(searchingPropertyStringRep, token.StringOnlyDigits, CompareOptions.IgnoreCase) != -1;
+                   Comparer.IndexOf(searchingPropertyStringRep, token.StringOnlyDigits, CompareOptions.Ordinal) != -1;
         }
 
         private static bool SearchStringInclude(string searchingPropertyStringRep, SearcherToken token)
