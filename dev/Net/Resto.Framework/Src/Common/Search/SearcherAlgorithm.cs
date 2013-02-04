@@ -66,7 +66,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                 },
                 PropFilter = (mode, type, propertyMode) => (propertyMode & SearcherPropertyMode.Phones) > 0,
-                IsActiveOnToken = needle => true
+                IsActiveOnToken = needle => needle.IsPhone || !string.IsNullOrEmpty(needle.StringOnlyDigits)
                 }
         };
 
@@ -208,10 +208,10 @@ namespace Resto.Framework.Common.Search
             }
             //Поддерживаем сценарий ввода части телефона. Например оператор ищет без кода страны и кода города (1112233)
             //в этом случае нормализатор подставит +
-            return (token.NormalizedPhone != null &&
+            return (token.IsPhone &&
                     Comparer.IndexOf(searchingPropertyStringRep, token.NormalizedPhone, CompareOptions.Ordinal) != -1)
-                   ||
-                   Comparer.IndexOf(searchingPropertyStringRep, token.StringOnlyDigits, CompareOptions.Ordinal) != -1;
+                   || (!string.IsNullOrEmpty(token.StringOnlyDigits) &&
+                   Comparer.IndexOf(searchingPropertyStringRep, token.StringOnlyDigits, CompareOptions.Ordinal) != -1);
         }
 
         private static bool SearchStringInclude(string searchingPropertyStringRep, SearcherToken token)
