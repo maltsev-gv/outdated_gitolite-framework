@@ -17,7 +17,6 @@ namespace Resto.Framework.Common.Search
         public decimal DecimalAbsLower { get; private set; }
         public decimal DecimalAbsUpper { get; private set; }
         public bool IsDecimal { get; private set; }
-        public bool IsPhone { get; private set; }
 
         public SearcherToken(string searchString, bool needParseDecimal, bool needParseDigits, bool isPhone)
         {
@@ -56,10 +55,6 @@ namespace Resto.Framework.Common.Search
             if (isPhone)
             {
                 NormalizedPhone = PhoneUtils.TryNormalize(searchString, CultureInfo.CurrentUICulture.Name);
-                if (!string.IsNullOrEmpty(NormalizedPhone))
-                {
-                    IsPhone = true;
-                }
             }
         }
     }

@@ -42,7 +42,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.StringStartsWith, (o, sn) => SearchStringStartsWith(Convert.ToString(o), sn) },
                     { SearcherPropertyMode.StringDigitsInclude, (o, sn) => SearchStringDigitsInclude(Convert.ToString(o), sn) },
                 },
-                PropFilter = (mode, type, propertyMode) => StringTypes.Contains(type),
+                PropFilter = (mode, type, propertyMode) => StringTypes.Contains(type) &&  !propertyMode.Contains(SearcherPropertyMode.Phones),
                 IsActiveOnToken = needle => !needle.IsDecimal,
                 ConvertedTypes = StringTypes.Except(typeof(string).AsSequence()).ToList(),
             },
@@ -56,7 +56,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.StringDigitsInclude, (d, n) =>SearchStringDigitsInclude(Convert.ToString(d), n)},
                 },
                 PropFilter = (mode, type, propertyMode) => DecimalTypes.Contains(type) ||
-                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(type)),
+                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(type)) && !propertyMode.Contains(SearcherPropertyMode.Phones),
                 IsActiveOnToken = needle => needle.IsDecimal,
                 ConvertedTypes = DecimalTypes.Except(typeof(decimal).AsSequence()).ToList(),
             },
@@ -66,7 +66,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
                 },
                 PropFilter = (mode, type, propertyMode) => (propertyMode & SearcherPropertyMode.Phones) > 0,
-                IsActiveOnToken = needle => needle.IsPhone
+                IsActiveOnToken = needle => true
                 }
         };
 
