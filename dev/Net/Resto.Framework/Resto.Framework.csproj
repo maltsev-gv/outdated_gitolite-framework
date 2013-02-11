@@ -120,53 +120,45 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\BLToolkit\BLToolkit.3.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Data, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Data.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.Data.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Utils, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.PivotGrid.v12.2.Core, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.PivotGrid.v12.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraBars, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Printing.v12.2.Core, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraBars.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.Printing.v12.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraEditors, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Utils.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.Utils.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraEditors.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraEditors.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraLayout, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraGrid.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraLayout.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraGrid.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraNavBar, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraNavBar.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraNavBar.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPivotGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraPivotGrid.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraPivotGrid.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPivotGrid.Core, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraPrinting.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.Core.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraPrinting.v12.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPrinting, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraTreeList.v12.2, Version=12.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraTreeList, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.dll</HintPath>
-    </Reference>
-    <Reference Include="DevExpress.XtraVerticalGrid, Version=8.1.2.0, Culture=neutral, PublicKeyToken=9b171c9fd64da1d1, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraVerticalGrid.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraTreeList.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="GemCard, Version=1.0.3154.23777, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -200,9 +192,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\Unity\Microsoft.Practices.Unity.Configuration.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>..\..\..\ThirdParty\Net\Newtonsoft.Json\Newtonsoft.Json.dll</HintPath>
-    </Reference>
     <Reference Include="PowerCollections, Version=1.0.2141.24679, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\PowerCollections\PowerCollections.dll</HintPath>
@@ -222,18 +211,10 @@
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
     <Reference Include="System.Data" />
-    <Reference Include="System.Design, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\WINDOWS\Microsoft.NET\Framework\v2.0.50727\System.Design.dll</HintPath>
-    </Reference>
     <Reference Include="System.Drawing" />
     <Reference Include="System.Interactive, Version=1.1.10621.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Interactive.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Interactive.Providers, Version=1.1.10621.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Interactive.Providers.dll</HintPath>
     </Reference>
     <Reference Include="System.Management" />
     <Reference Include="System.Reactive, Version=1.0.10621.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -243,10 +224,6 @@
     <Reference Include="System.Reactive.Providers, Version=1.0.10621.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Reactive.Providers.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Reactive.Windows.Forms, Version=1.0.10621.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\ReactiveExtensions\System.Reactive.Windows.Forms.dll</HintPath>
     </Reference>
     <Reference Include="System.Reactive.Windows.Threading, Version=1.0.10621.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -1174,6 +1151,7 @@
     <Compile Include="Src\WpfCommon\Converters\BoolToVisibilityConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ChainConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ColorToBrushConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\DecimalToMoneyConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\EnumIntersectionToBoolConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\EnumNoIntersectionToBoolConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\EqualityConverter.cs" />

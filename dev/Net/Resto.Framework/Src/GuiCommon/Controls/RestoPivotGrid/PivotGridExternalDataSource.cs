@@ -9,7 +9,7 @@ namespace Resto.Framework.UI.Common
             : base(pivotGridData)
         { }
 
-        protected override object[] GetUniqueFieldValuesCore(PivotGridFieldBase field)
+        protected override object[] GetUniqueFieldValuesCore(PivotGridFieldBase field, bool sortValues)
         {
             object[] values = null;
             RestoPivotGridViewInfoData data = GridData as RestoPivotGridViewInfoData;
@@ -21,7 +21,7 @@ namespace Resto.Framework.UI.Common
                     values = grid.GetCustomFieldUniqueValue(field);
                 }
             }
-            return values ?? base.GetUniqueFieldValuesCore(field);
+            return values ?? base.GetUniqueFieldValuesCore(field, sortValues);
         }
     }
 }

@@ -12,9 +12,9 @@ namespace Resto.Framework.UI.Common
 
         public IViewInfoControl GridControl { get { return Control; } }
 
-        protected override IPivotGridDataSource CreatePivotDataSource()
+        protected override IPivotGridDataSource CreateFileDataSource()
         {
-            return string.IsNullOrEmpty(OLAPConnectionString) ? new PivotGridExternalDataSource(this) : base.CreatePivotDataSource();
+            return string.IsNullOrEmpty(OLAPConnectionString) ? new PivotGridExternalDataSource(this) : base.CreateFileDataSource();
         }
     }
 }
