@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -17,9 +18,18 @@ namespace Resto.Framework.Common.Helpers
         {
             string hostName;
             IPAddress[] hostAddresses;
+
             try
             {
-                hostName = Dns.GetHostName();
+                hostName = Environment.MachineName;
+            }
+            catch (InvalidOperationException)
+            {
+                return Enumerable.Empty<string>();
+            }
+
+            try
+            {
                 hostAddresses = Dns.GetHostAddresses(hostName);
             }
             catch (SocketException)
