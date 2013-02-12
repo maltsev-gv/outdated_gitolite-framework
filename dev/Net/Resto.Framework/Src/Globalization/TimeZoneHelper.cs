@@ -635,12 +635,26 @@ namespace Resto.Framework.Src.Globalization
             ZonesDescriptionsById = AllZonesDescriptions.ToDictionary(description => description.Id);
         }
 
-        [NotNull]
-        public static TimeZoneInfo GetTimeZoneInfoById(int id)
+        public static DateTime GetLocalDateTime(DateTime dateTime, int timeZoneId)
         {
-            if (!ZonesDescriptionsById.ContainsKey(id))
-                throw new ArgumentOutOfRangeException("id", "Wrong TimeZone id");
-            return ZonesDescriptionsById[id].TimeZoneInfo;
+            if (dateTime.Kind == DateTimeKind.Unspecified)
+                throw new ArgumentOutOfRangeException("dateTime", "DateTime.Kind shouldn't be Unspecified");
+            var timeZoneInfo = GetTimeZoneInfoById(timeZoneId);
+            return TimeZoneInfo.ConvertTimeFromUtc(dateTime.ToUniversalTime(), timeZoneInfo);
+        }
+
+        public static DateTime GetLocalDateTime(DateTimeOffset dateTime, int timeZoneId)
+        {
+            var timeZoneInfo = GetTimeZoneInfoById(timeZoneId);
+            return TimeZoneInfo.ConvertTimeFromUtc(dateTime.UtcDateTime, timeZoneInfo);
+        }
+
+        [NotNull]
+        public static TimeZoneInfo GetTimeZoneInfoById(int timeZoneId)
+        {
+            if (!ZonesDescriptionsById.ContainsKey(timeZoneId))
+                throw new ArgumentOutOfRangeException("timeZoneId", "Wrong TimeZone id");
+            return ZonesDescriptionsById[timeZoneId].TimeZoneInfo;
         }
     }
 }
