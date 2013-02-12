@@ -7,8 +7,12 @@ namespace Resto.Framework.Src.Globalization
 {
     public static class TimeZoneHelper
     {
-        public static TimeZoneDescription[] AllZonesDescriptions { get; private set; }
+        // TODO: сделать автоопределение
+        // Московский часовой пояс
+        public const int DefaultTimeZoneId = 61;
         private static Dictionary<int, TimeZoneDescription> ZonesDescriptionsById { get; set; }
+
+        public static TimeZoneDescription[] AllZonesDescriptions { get; private set; }
 
         static TimeZoneHelper()
         {
