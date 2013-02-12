@@ -3,6 +3,9 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Src.Globalization
 {
+    /// <summary>
+    /// Информация о часовом поясе.
+    /// </summary>
     public sealed class TimeZoneDescription
     {
         private readonly string frameworkId;
@@ -21,7 +24,7 @@ namespace Resto.Framework.Src.Globalization
         {
             get { return timeZoneInfo ?? (timeZoneInfo = TimeZoneInfo.FromSerializedString(serializedString)); }
         }
-
+        
         public TimeZoneDescription(int id, [NotNull] Func<string> nameGetter, [NotNull] string frameworkId, [NotNull] string serializedString)
         {
             if (nameGetter == null)

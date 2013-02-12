@@ -1,15 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.Src.Globalization
 {
+    /// <summary>
+    /// Класс для работы с часовыми поясами, работает поверх <see cref="TimeZoneInfo"/>, но добавляет туда:
+    /// <list>
+    /// <item>Числовой Id. Свойство <see cref="TimeZoneInfo.Id"/> в классе <see cref="TimeZoneInfo"/> 
+    /// представляет собой длинную строку (например, "Hawaiian Standard Time"),
+    /// которую непрактично использовать в качестве Id в БД.</item>
+    /// <item>Возможность локализации названий часовых поясов в зависимости от CurrentCultureUI.
+    /// Язык свойства <see cref="TimeZoneInfo.DisplayName"/> в классе <see cref="TimeZoneInfo"/> зависит от локализации системы.</item>
+    /// </list>
+    /// </summary>
     public static class TimeZoneHelper
     {
-        // TODO: сделать автоопределение
         // Московский часовой пояс
         public const int DefaultTimeZoneId = 61;
+
         private static Dictionary<int, TimeZoneDescription> ZonesDescriptionsById { get; set; }
 
         public static TimeZoneDescription[] AllZonesDescriptions { get; private set; }
@@ -21,7 +32,7 @@ namespace Resto.Framework.Src.Globalization
 
         public static void Init()
         {
-            AllZonesDescriptions = new TimeZoneDescription[]
+            AllZonesDescriptions = new[]
                 {
                     new TimeZoneDescription(
                         1,
@@ -624,10 +635,11 @@ namespace Resto.Framework.Src.Globalization
             ZonesDescriptionsById = AllZonesDescriptions.ToDictionary(description => description.Id);
         }
 
+        [NotNull]
         public static TimeZoneInfo GetTimeZoneInfoById(int id)
         {
             if (!ZonesDescriptionsById.ContainsKey(id))
-                throw new ArgumentOutOfRangeException("id", "Wrong time zone id");
+                throw new ArgumentOutOfRangeException("id", "Wrong TimeZone id");
             return ZonesDescriptionsById[id].TimeZoneInfo;
         }
     }
