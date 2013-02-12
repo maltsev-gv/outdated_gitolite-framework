@@ -5,9 +5,11 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Data;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Common.DependencyPropertyWrappers;
 using Resto.Framework.Common.DependencyTracking;
@@ -46,10 +48,24 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             var memberExpression = Expression.Property(Expression.Convert(parameterExpression, obj.GetType()), splittedProperties[0]);
 
             for (var i = 1; i < splittedProperties.Length; i++)
-                memberExpression = Expression.Property(memberExpression, splittedProperties[i]);
+                memberExpression = Expression.Property(memberExpression, GetPropertyInfo(memberExpression.Type, splittedProperties[i]));
 
             var lambdaExpression = Expression.Lambda(Expression.Convert(memberExpression, typeof(IComparable)), parameterExpression);
             getter = (Func<object, IComparable>)lambdaExpression.Compile();
+        }
+
+        /// <summary>
+        /// Выполняет поиск свойства по указанному типу.
+        /// Для интерфейсов невозможно напрямую получить свойство базового интерфейса,
+        /// поэтому необходимо получать его через базовый тип.
+        /// </summary>
+        [NotNull]
+        private static PropertyInfo GetPropertyInfo(Type type, string propertyName)
+        {
+            return type.GetProperty(propertyName)
+                ?? type.GetInterfaces()
+                       .Select(baseType => baseType.GetProperty(propertyName))
+                       .First(propertyInfo => propertyInfo != null);
         }
     }
 
@@ -57,7 +73,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
     {
         public AscendingPropertyComparer(string propertyName)
             : base(propertyName)
-        {}
+        { }
 
         public int Compare(object x, object y)
         {
