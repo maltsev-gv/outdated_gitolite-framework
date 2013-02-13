@@ -505,8 +505,7 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
-    <Compile Include="Src\Globalization\TimeZoneHelper.cs" />
-    <Compile Include="Src\Globalization\TimeZoneDescription.cs" />
+    <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
     </Compile>
