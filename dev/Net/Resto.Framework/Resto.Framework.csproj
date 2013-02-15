@@ -956,7 +956,7 @@
     <Compile Include="Src\Common\Exceptions\ScaleException.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
     <Compile Include="Src\Common\Helpers\WebServiceHelper.cs" />
-    <Compile Include="Src\Common\Helpers\IPv4Helper.cs" />
+    <Compile Include="Src\Common\Helpers\NetworkHelper.cs" />
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
