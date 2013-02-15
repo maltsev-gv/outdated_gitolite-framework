@@ -289,6 +289,11 @@ namespace Resto.Framework.Common.Currency
             }
         }
 
+        public static decimal CurrentCurrencyMinimumDenomination
+        {
+            get { return CurrencyProvider.Currency.MinimumDenomination; }
+        }
+
         public static ICollection<int> CurrencyDenominations
         {
             get
@@ -329,12 +334,12 @@ namespace Resto.Framework.Common.Currency
         /// <returns>Округленное значение</returns>
         public static decimal CurrencySpecificMoneyRound(this decimal money)
         {
-            return money.MoneyRound(CurrentCurrencyFractionalPartLength);
+            return money.MoneyRound(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
         }
 
         public static decimal CurrencySpecificMoneyRound(this decimal money, ICurrency currency)
         {
-            return money.MoneyRound(currency.FractionalPartLength());
+            return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
         /// <summary>
@@ -346,7 +351,7 @@ namespace Resto.Framework.Common.Currency
         /// <returns></returns>
         public static Decimal[] CurrencySpecificDistributeUniformly(Decimal[] sums, Decimal expectedSum)
         {
-            return MoneyUtils.DistributeUniformly(sums, expectedSum, CurrentCurrencyFractionalPartLength);
+            return MoneyUtils.DistributeUniformly(sums, expectedSum, CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
         }
 
         /// <summary>
@@ -485,8 +490,8 @@ namespace Resto.Framework.Common.Currency
                                            : Math.Min(currency.FractionalPartLength(), 0);
 
             return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrEmptyOrWhiteSpace()
-                       ? money.MoneyToString(fractionalPartLength, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
-                       : money.MoneyToString(fractionalPartLength);            
+                       ? money.MoneyToString(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
+                       : money.MoneyToString(fractionalPartLength, currency.MinimumDenomination);            
         }
 
         /// <summary>
@@ -542,12 +547,12 @@ namespace Resto.Framework.Common.Currency
         /// </returns>
         public static string MoneyToStringForPrint(this decimal money)
         {
-            return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength);
+            return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
         }
 
         public static string MoneyToStringForPrint(this decimal money, ICurrency currency)
         {
-            return money.MoneyToStringForPrint(currency.FractionalPartLength());
+            return money.MoneyToStringForPrint(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
         /// <summary>

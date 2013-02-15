@@ -26,19 +26,29 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Округлить денежную сумму с точностью <paramref name="decimals"/>.
+        /// Округлить денежную сумму с точностью <paramref name="decimals"/>
+        /// и с минимальным номиналом ден. знака <paramref name="minimumDenomination"/>.
         /// </summary>
-        /// <param name="sum">Сумма</param>
+        /// <param name="sum">Сумма.</param>
         /// <param name="decimals">
         /// Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.
         /// </param>
+        /// <param name="minimumDenomination">
+        /// Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.
+        /// </param>
         /// <returns>Округленная сумма</returns>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// <paramref name="decimals"/> меньше -28 или больше 28
+        /// <paramref name="decimals"/> меньше -28 или больше 28 или
+        /// <paramref name="minimumDenomination"/> меньше 0.
         /// </exception>
-        public static decimal MoneyRound(this decimal sum, int decimals)
+        public static decimal MoneyRound(this decimal sum, int decimals, decimal minimumDenomination)
         {
-            return decimals >= 0 ? Math.Round(sum, decimals, MidpointRounding.AwayFromZero) : Round(sum, decimals);
+            if (minimumDenomination < 0m)
+                throw new ArgumentOutOfRangeException("minimumDenomination", minimumDenomination, "minimumDenomination must be nonnegative");
+
+            var rounded = decimals >= 0 ? Math.Round(sum, decimals, MidpointRounding.AwayFromZero) : Round(sum, decimals);
+
+            return minimumDenomination == 0m ? rounded : Round(rounded, minimumDenomination);
         }
 
         private static decimal Round(decimal value, int decimals)
@@ -48,25 +58,32 @@ namespace Resto.Framework.Common
             if (decimals < MinDecimals)
                 throw new ArgumentOutOfRangeException("decimals", decimals, "decimals too small");
 
-            value = Math.Round(value, MidpointRounding.AwayFromZero);
+            return Round(value, (decimal)Math.Pow(10, -decimals));
+        }
 
-            var modulus = (decimal)Math.Pow(10, -decimals);
+        private static decimal Round(decimal value, decimal minimumDenomination)
+        {
+            Debug.Assert(minimumDenomination > 0m);
 
-            var remainder = value % modulus;
+            if (value < 0m)
+                return -Round(-value, minimumDenomination);
 
-            if ((modulus / 2m) > remainder)
+            Debug.Assert(value >= 0m);
+            var remainder = value % minimumDenomination;
+
+            if ((minimumDenomination / 2m) > remainder)
                 return value - remainder;
 
-            return value - remainder + modulus;
+            return value - remainder + minimumDenomination;
         }
 
         [Obsolete("Для распределения денежных сумм в зависимости от текущей валюты нужно использовать CurrencyHelper.CurrencySpecificDistributeUniformly")]
         public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum)
         {
-            return DistributeUniformly(sums, expectedSum, 2);
+            return DistributeUniformly(sums, expectedSum, 2, 0m);
         }
 
-        public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum, int decimals)
+        public static Decimal[] DistributeUniformly(Decimal[] sums, Decimal expectedSum, int decimals, decimal minimumDenomination)
         {
             if (sums.Length == 0)
                 return sums;
@@ -79,14 +96,14 @@ namespace Resto.Framework.Common
             var result = new Decimal[sums.Length];
             var initialPartialSum = Decimal.Zero;
             var previousFixedPartialSum = Decimal.Zero;
-            for (int i = 0; i < sums.Length - 1; i++)
+            for (var i = 0; i < sums.Length - 1; i++)
             {
                 initialPartialSum += sums[i];
-                var fixedPartialSum = MoneyRound(initialPartialSum * rate, decimals);
-                result[i] = MoneyRound(fixedPartialSum - previousFixedPartialSum, decimals);
+                var fixedPartialSum = MoneyRound(initialPartialSum * rate, decimals, minimumDenomination);
+                result[i] = MoneyRound(fixedPartialSum - previousFixedPartialSum, decimals, minimumDenomination);
                 previousFixedPartialSum = fixedPartialSum;
             }
-            result[sums.Length - 1] = MoneyRound(expectedSum - previousFixedPartialSum, decimals);
+            result[sums.Length - 1] = MoneyRound(expectedSum - previousFixedPartialSum, decimals, minimumDenomination);
             return result;
         }
 
@@ -120,15 +137,16 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="value">Денежная величина, которую нужно преобразовать в строку</param>
         /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
+        /// <param name="minimumDenomination">Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.</param>
         /// <returns>
         /// Строковое представление денежной величины <paramref name="value"/>
         /// </returns>
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="decimals"/> меньше -28 или больше 28
         /// </exception>
-        public static string MoneyToString(this decimal value, int decimals)
+        public static string MoneyToString(this decimal value, int decimals, decimal minimumDenomination)
         {
-            return value.MoneyRound(decimals).ToString("n" + Math.Max(decimals, 0), FormatCulture);
+            return value.MoneyRound(decimals, minimumDenomination).ToString("n" + Math.Max(decimals, 0), FormatCulture);
         }
 
         /// <summary>
@@ -138,6 +156,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
         /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
+        /// <param name="minimumDenomination">Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.</param>
         /// <param name="currencyString">Символьное обозначение валюты, непустая строка</param>
         /// <param name="currencyStringAfterSum">
         /// Где выводить символьное обозначение валюты <paramref name="currencyString"/>:
@@ -152,7 +171,7 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="currencyString"/><c>.Trim().Length == 0</c> или <paramref name="decimals"/> меньше -28 или больше 28
         /// </exception>
-        public static string MoneyToString(this decimal value, int decimals, string currencyString, bool currencyStringAfterSum)
+        public static string MoneyToString(this decimal value, int decimals, decimal minimumDenomination, string currencyString, bool currencyStringAfterSum)
         {
             if (currencyString == null)
                 throw new ArgumentNullException("currencyString");
@@ -163,7 +182,7 @@ namespace Resto.Framework.Common
                                    ? "{0:n" + Math.Max(decimals, 0) + "}\u00A0{1}"
                                    : "{1}\u00A0{0:n" + Math.Max(decimals, 0) + "}";
 
-            return String.Format(FormatCulture, formatString, value.MoneyRound(decimals), currencyString.Trim());
+            return String.Format(FormatCulture, formatString, value.MoneyRound(decimals, minimumDenomination), currencyString.Trim());
 
             // \u00A0 — неразрывный пробел
         }
@@ -175,15 +194,16 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
         /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
+        /// <param name="minimumDenomination">Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.</param>
         /// <returns>
         /// Строковое представление денежной величины <paramref name="value"/> для печати (без разделителей групп символов)
         /// </returns>
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="decimals"/> меньше -28 или больше 28
         /// </exception>
-        public static string MoneyToStringForPrint(this decimal value, int decimals)
+        public static string MoneyToStringForPrint(this decimal value, int decimals, decimal minimumDenomination)
         {
-            return value.MoneyRound(decimals).ToString("n" + Math.Max(decimals, 0), FormatCulture);
+            return value.MoneyRound(decimals, minimumDenomination).ToString("n" + Math.Max(decimals, 0), FormatCulture);
         }
     }
 }
