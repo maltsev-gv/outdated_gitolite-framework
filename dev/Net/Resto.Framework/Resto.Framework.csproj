@@ -250,6 +250,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\TimeZones.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TimeZones.resx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
@@ -477,6 +482,7 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -707,6 +713,11 @@
     <Compile Include="Src\Triplet.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Properties\TimeZones.resx">
+      <SubType>Designer</SubType>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>TimeZones.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <SubType>Designer</SubType>
@@ -841,6 +852,9 @@
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Properties\TimeZones.en-US.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Down.bmp" />
@@ -942,7 +956,7 @@
     <Compile Include="Src\Common\Exceptions\ScaleException.cs" />
     <Compile Include="Src\Common\Helpers\ClrHelper.cs" />
     <Compile Include="Src\Common\Helpers\WebServiceHelper.cs" />
-    <Compile Include="Src\Common\Helpers\IPv4Helper.cs" />
+    <Compile Include="Src\Common\Helpers\NetworkHelper.cs" />
     <Compile Include="Src\Common\Helpers\ZipHelper.cs" />
     <Compile Include="Src\Common\Helpers\ImageHelper.cs" />
     <Compile Include="Src\Common\HashSetMultiDictionary.cs" />
