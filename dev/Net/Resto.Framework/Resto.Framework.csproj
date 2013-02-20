@@ -1116,6 +1116,7 @@
     <Compile Include="Src\Localization\Localizer.cs" />
     <Compile Include="Src\Localization\LocalizerSettings.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
+    <Compile Include="Src\Maybe.cs" />
     <Compile Include="Src\TimeStamp.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncoderFactory.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
