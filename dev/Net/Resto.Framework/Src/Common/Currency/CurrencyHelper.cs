@@ -324,7 +324,12 @@ namespace Resto.Framework.Common.Currency
         /// </summary>
         public static bool CalculateItemSumOnCashRegister
         {
-            get { return calculateSumOnCashRegisterDictionary[CurrencyProvider.Currency.IsoName]; }
+            get
+            {
+                return
+                    CurrentCurrencyMinimumDenomination == 0m &&
+                    calculateSumOnCashRegisterDictionary[CurrencyProvider.Currency.IsoName];
+            }
         }
 
         /// <summary>
