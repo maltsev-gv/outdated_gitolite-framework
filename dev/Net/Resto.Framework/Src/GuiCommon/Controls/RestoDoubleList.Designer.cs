@@ -1,3 +1,4 @@
+using DevExpress.Utils;
 using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
@@ -193,7 +194,7 @@ namespace Resto.Framework.UI.Common
             // teFilterFrom
             // 
             this.teFilterFrom.AllowNegativNumber = true;
-            this.teFilterFrom.AllowNullForNumber = true;
+            this.teFilterFrom.AllowNullInput = DefaultBoolean.True;
             this.teFilterFrom.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.teFilterFrom.DataType = Resto.Framework.UI.Common.DataType.Text;
             this.teFilterFrom.ErrorCaption = "Ошибка ввода";
@@ -243,7 +244,7 @@ namespace Resto.Framework.UI.Common
             // teFilterTo
             // 
             this.teFilterTo.AllowNegativNumber = true;
-            this.teFilterTo.AllowNullForNumber = true;
+            this.teFilterTo.AllowNullInput = DefaultBoolean.True;
             this.teFilterTo.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.teFilterTo.DataType = Resto.Framework.UI.Common.DataType.Text;
             this.teFilterTo.ErrorCaption = "Ошибка ввода";
