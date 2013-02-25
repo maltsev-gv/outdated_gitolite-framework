@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Resto.Framework.Src
 {
     /// <summary>
-    /// Тип-обёртка для значений. Допускает отсутсвие значения (<see cref="Empty"/>).
+    /// Тип-обёртка для значений. Допускает отсутствие значения (<see cref="Empty"/>).
     /// В отличие от <see cref="Nullable{T}"/> можно обернуть значение reference-типа.
     /// </summary>
     /// <typeparam name="T">Тип обёрнутого значения</typeparam>
@@ -25,7 +25,7 @@ namespace Resto.Framework.Src
 
         #region Props
         /// <summary>
-        /// Отсутсвующее значение для типа <typeparamref name="T" />.
+        /// Отсутствующее значение для типа <typeparamref name="T" />.
         /// </summary>
         public static Maybe<T> Empty
         {
@@ -33,7 +33,7 @@ namespace Resto.Framework.Src
         }
 
         /// <summary>
-        /// Возвращает флаг, определяющий наличие/отсутсвие значения.
+        /// Возвращает флаг, определяющий наличие/отсутствие значения.
         /// </summary>
         public bool HasValue
         {
@@ -44,7 +44,7 @@ namespace Resto.Framework.Src
         /// Обёрнутое значение.
         /// </summary>
         /// <exception cref="InvalidOperationException">
-        /// Значение отсутсвует.
+        /// Значение отсутствует.
         /// </exception>
         public T Value
         {
@@ -60,7 +60,7 @@ namespace Resto.Framework.Src
 
         #region Methods
         /// <summary>
-        /// Возвращает this, если есть значение или <paramref name="other"/>, если значения нет.
+        /// Возвращает this, если есть значение или <paramref name="other"/>, если значение отсутствует.
         /// </summary>
         /// <param name="other"></param>
         /// <returns></returns>
