@@ -52,6 +52,12 @@ namespace Resto.Framework.Common.Currency
         List<int> Denominations { get; set; }
 
         /// <summary>
+        /// Номинал минимальной купюры/монеты. До этого значения округляются стоимости.
+        /// Если 0, то округление не выполняется.
+        /// </summary>
+        decimal MinimumDenomination { get; set; }
+
+        /// <summary>
         /// Код валюты
         /// </summary>
         string Code { get; set; }
