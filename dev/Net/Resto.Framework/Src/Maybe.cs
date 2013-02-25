@@ -3,6 +3,11 @@ using System.Collections.Generic;
 
 namespace Resto.Framework.Src
 {
+    /// <summary>
+    /// Тип-обёртка для значений. Допускает отсутсвие значения (<see cref="Empty"/>).
+    /// В отличие от <see cref="Nullable{T}"/> можно обернуть значение reference-типа.
+    /// </summary>
+    /// <typeparam name="T">Тип обёрнутого значения</typeparam>
     public struct Maybe<T> : IEquatable<Maybe<T>>
     {
         #region Fields
@@ -12,7 +17,6 @@ namespace Resto.Framework.Src
 
         #region Ctor
         public Maybe(T value)
-            : this()
         {
             hasValue = true;
             this.value = value;
@@ -20,21 +24,28 @@ namespace Resto.Framework.Src
         #endregion
 
         #region Props
+        /// <summary>
+        /// Отсутсвующее значение для типа <typeparamref name="T" />.
+        /// </summary>
         public static Maybe<T> Empty
         {
             get { return new Maybe<T>(); }
         }
 
-        public bool IsEmpty
-        {
-            get { return !hasValue; }
-        }
-
+        /// <summary>
+        /// Возвращает флаг, определяющий наличие/отсутсвие значения.
+        /// </summary>
         public bool HasValue
         {
             get { return hasValue; }
         }
 
+        /// <summary>
+        /// Обёрнутое значение.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">
+        /// Значение отсутсвует.
+        /// </exception>
         public T Value
         {
             get
@@ -48,16 +59,11 @@ namespace Resto.Framework.Src
         #endregion
 
         #region Methods
-        public T GetValueOrDefault()
-        {
-            return value;
-        }
-
-        public T GetValueOrDefault(T defaultValue)
-        {
-            return hasValue ? value : defaultValue;
-        }
-
+        /// <summary>
+        /// Возвращает this, если есть значение или <paramref name="other"/>, если значения нет.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
         public Maybe<T> Or(Maybe<T> other)
         {
             return hasValue ? this : other;
@@ -70,9 +76,6 @@ namespace Resto.Framework.Src
 
         public override bool Equals(object obj)
         {
-            if (ReferenceEquals(null, obj))
-                return false;
-
             return obj is Maybe<T> && Equals((Maybe<T>)obj);
         }
 
@@ -97,6 +100,17 @@ namespace Resto.Framework.Src
         public static implicit operator Maybe<T>(T value)
         {
             return new Maybe<T>(value);
+        }
+
+        public override string ToString()
+        {
+            if (!hasValue)
+                return "Maybe.Empty";
+
+            if (value == null)
+                return "Maybe(null)";
+
+            return string.Format("Maybe({0})", value);
         }
         #endregion
     }
