@@ -139,11 +139,10 @@ namespace Resto.Framework.Src.Localization
         }
 
         [NotNull]
-        public static IList<KeyValuePair<string, string>> GetSystemTimeZonesNamesLocalized()
+        public static IDictionary<string, string> GetSystemTimeZonesNamesLocalized()
         {
             return TimeZoneInfo.GetSystemTimeZones()
-                               .Select(tz => new KeyValuePair<string, string>(tz.Id, GetLocalizedName(tz.Id)))
-                               .ToList();
+                               .ToDictionary(tz => tz.Id, tz => GetLocalizedName(tz.Id));
         }
     }
 }
