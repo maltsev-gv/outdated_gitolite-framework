@@ -40,7 +40,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-
         public GridColumn Column
         {
             get
@@ -49,7 +48,17 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-    }
+        public override bool Equals(object obj)
+        {
+            if (base.Equals(obj))
+                return true;
+            var gridColumn = obj as GridColumn;
+            return gridColumn != null && gridColumn.Name == Name;
+        }
 
-    
+        public override int GetHashCode()
+        {
+            return Name.GetHashCode();
+        }
+    }
 }
