@@ -68,6 +68,7 @@ namespace Resto.Framework.UI.Common
                 ClearValueOnProprtiesChange = source.ClearValueOnProprtiesChange;
                 DataType = source.dataType;
                 SelectAllOnEnter = source.SelectAllOnEnter;
+                RefreshParser();
             }
             finally
             {
