@@ -32,7 +32,7 @@ namespace Resto.Framework.Common.Search
 
         private bool freezed;
 
-        private static readonly List<ISearchTokenProcessor> algorithmCompilers = new List<ISearchTokenProcessor> {
+        private readonly List<ISearchTokenProcessor> algorithmCompilers = new List<ISearchTokenProcessor> {
             //Процессор для строковых токенов
             new SearchTokenProcessor {
                 SearchMethods = new Dictionary<SearcherPropertyMode, Func<object, SearcherToken, bool>> {
