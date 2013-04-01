@@ -189,6 +189,9 @@ namespace Resto.Framework.UI.Common
             set { comparer = value; }
         }
 
+        /// <summary>
+        /// Размещает значение null самым верхним в комбобоксе. Справедливо для случая, когда делегат Comparer == null
+        /// </summary>
         public bool PlaceNullFirst
         {
             get { return placeNullFirst; }
@@ -242,6 +245,8 @@ namespace Resto.Framework.UI.Common
 
         public int Compare(T x, T y)
         {
+            if (ReferenceEquals(x, y)) return 0;
+
             foreach (CompletionDataSorting<T> handler in handlers)
             {
                 int result = 0;
@@ -249,8 +254,7 @@ namespace Resto.Framework.UI.Common
                 {
                     if (handler.PlaceNullFirst)
                     {
-                        if (ReferenceEquals(x, y)) result = 0;
-                        else if (x == null) result = -1;
+                        if (x == null) result = -1;
                         else if (y == null) result = 1;
                         else result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
                     }
