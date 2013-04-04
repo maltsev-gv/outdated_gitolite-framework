@@ -939,7 +939,7 @@ namespace Resto.Framework.UI.Common
                         //cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Cells");
                         cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
                         // полностью выделяем его и копируем в буфер
-                        ReflectionHelper.CallMethod(cells, "Select");
+                        //ReflectionHelper.CallMethod(cells, "Select");
                         selection = GetSelection(appObj);
                         ReflectionHelper.CallMethod(selection, "Copy");
 
