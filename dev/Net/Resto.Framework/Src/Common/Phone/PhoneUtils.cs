@@ -39,7 +39,7 @@ namespace Resto.Framework.Common.Phone
             }
             else
             {
-                return phone;
+                return null;
             }
         }
 
