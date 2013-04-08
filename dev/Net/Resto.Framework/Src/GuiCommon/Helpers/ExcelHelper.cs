@@ -914,9 +914,6 @@ namespace Resto.Framework.UI.Common
                 if (workbooksCount == 1)
                     return;
 
-                // WA для RMS-29712
-                SetObjectVisible(appObj, true);
-
                 firstWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", 1);
                 firstWorkbookSheets = ReflectionHelper.GetProperty(firstWorkbook, "Sheets");                
                 firstSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", 1);                
@@ -936,10 +933,8 @@ namespace Resto.Framework.UI.Common
                         // активируем
                         ReflectionHelper.CallMethod(firstSheetOfCurrentBook, "Activate");
                         string sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
-                        //cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Cells");
-                        cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
                         // полностью выделяем его и копируем в буфер
-                        //ReflectionHelper.CallMethod(cells, "Select");
+                        cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
                         selection = GetSelection(appObj);
                         ReflectionHelper.CallMethod(selection, "Copy");
 
