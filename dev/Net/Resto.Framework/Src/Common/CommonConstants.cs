@@ -100,6 +100,11 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int MaxOrderItemCommentLength = 255;
 
+        /// <summary>
+        /// Номер курса по умолчанию.
+        /// </summary>
+        public const int DefaultCourse = 1;
+
         #endregion
 
         #region Banquet, Reserve, Delivery
