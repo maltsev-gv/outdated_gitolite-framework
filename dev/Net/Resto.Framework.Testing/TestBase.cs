@@ -13,7 +13,7 @@ namespace Resto.Framework.Testing
     [Aspects.MsTest.TestContext]
     public abstract class TestBase : ContextBoundObject
     {
-        protected MockFactory Mockery; 
+        protected MockFactory Mockery;
         public const string MockeryTestContextKey = "$$Mockery";
         public static readonly FieldInfo DispatcherHelperMainDispatcherField;
 
@@ -92,7 +92,7 @@ namespace Resto.Framework.Testing
 
         private static bool HasAttribute(MemberInfo element, Type attributeType)
         {
-            return Attribute.GetCustomAttributes(element, attributeType).Length > 0;
+            return Attribute.IsDefined(element, attributeType);
         }
     }
 }
