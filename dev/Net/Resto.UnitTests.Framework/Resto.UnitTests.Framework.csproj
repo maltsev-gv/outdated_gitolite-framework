@@ -147,6 +147,7 @@
     <Compile Include="ListExtensionsTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\VersionInfo.cs" />
+    <Compile Include="TimeStampTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Resto.Framework.Testing\Resto.Framework.Testing.csproj">
