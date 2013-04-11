@@ -18,8 +18,13 @@ namespace Resto.Framework.Src
     /// <item>Не пригодно для измерения временных интервалов отрицательной длины.</item>
     /// </list>
     /// </remarks>    
-    public struct TimeStamp
+    public struct TimeStamp : IComparable<TimeStamp>
     {
+        /// <summary>
+        /// Половина периода обращения <see cref="Environment.TickCount"/>.
+        /// </summary>
+        private const long SemicircleTicks = 2147483648 * TimeSpan.TicksPerMillisecond;
+
         private readonly int ticksCount;
 
         private TimeStamp(int ticksCount)
@@ -28,7 +33,7 @@ namespace Resto.Framework.Src
         }
 
         /// <summary>
-        /// Возврщает соответствующую текущему моменту времени отметку.
+        /// Возвращает соответствующую текущему моменту времени отметку.
         /// </summary>
         public static TimeStamp Now()
         {
@@ -59,9 +64,28 @@ namespace Resto.Framework.Src
             var elapsedTime = minuend.ticksCount >= subtrahend.ticksCount
                 ? (long)minuend.ticksCount - subtrahend.ticksCount
                 // если subtrahend больше currentTickCount, значит, currentTickCount «дотикал» до int.MaxValue и сбросился на int.MinValue
-                : (long)int.MaxValue - subtrahend.ticksCount + minuend.ticksCount - int.MinValue;
+                : (long)int.MaxValue - subtrahend.ticksCount + minuend.ticksCount - int.MinValue + 1;
 
             return TimeSpan.FromMilliseconds(elapsedTime);
+        }
+
+        public int CompareTo(TimeStamp other)
+        {
+            if (ticksCount == other.ticksCount)
+                return 0;
+            var comparisionResult = SemicircleTicks.CompareTo((this - other).Ticks);
+            return comparisionResult != 0
+                ? comparisionResult
+                // Если две точки диаметрально противоположны на круге,
+                // можно с равной вероятностью предполагать, что первая больше или меньше второй.
+                // При этом гарантированно одна из точек имеет отрицательное значение, а вторая положительное или ноль.
+                // Для определённости будем считать, что в таких случаях больше та точка, знак которой «больше» (+ или 0).
+                : other.ticksCount.CompareTo(ticksCount);
+        }
+
+        internal static TimeStamp CreateForTest(int environmentTickCount)
+        {
+            return new TimeStamp(environmentTickCount);
         }
     }
 }
