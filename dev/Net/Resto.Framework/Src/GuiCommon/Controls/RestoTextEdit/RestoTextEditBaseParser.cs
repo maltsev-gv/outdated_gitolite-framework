@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-
+using DevExpress.Utils;
 using DevExpress.XtraEditors.Mask;
 
 namespace Resto.Framework.UI.Common
@@ -11,14 +11,12 @@ namespace Resto.Framework.UI.Common
         protected const string groupSeparator = " ";
         protected const int groupSize = 3;
 
-        private static readonly Dictionary<DataType, RestoTextEditBaseParser> parsers =
-            new Dictionary<DataType, RestoTextEditBaseParser>();
+        private static readonly Dictionary<DataType, RestoTextEditBaseParser> parsers = new Dictionary<DataType, RestoTextEditBaseParser>();
 
         private bool allowNegativNumber = true;
-        private bool allowNullForNumber = true;
+        private DefaultBoolean allowNullForNumber = DefaultBoolean.True;
         private decimal maxDecimalValue = 100000000;
         private decimal minDecimalValue = -100000000;
-        //private DataType type;
 
         static RestoTextEditBaseParser()
         {
@@ -82,7 +80,7 @@ namespace Resto.Framework.UI.Common
             set { allowNegativNumber = value; }
         }
 
-        public bool AllowNullForNumber
+        public DefaultBoolean  AllowNullForNumber
         {
             get { return allowNullForNumber; }
             set { allowNullForNumber = value; }
@@ -111,8 +109,6 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         public object GetValue(object value)
         {
-            if (value == null)
-                return null;
             return GetValueInternal(value);
         }
 
@@ -138,8 +134,6 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         public string ShowValue(bool b, object value)
         {
-            if (value == null)
-                return String.Empty;
             return ShowValueInternal(b, value);
         }
 

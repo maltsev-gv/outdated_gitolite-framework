@@ -26,7 +26,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return value;
         }
 
-        public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] T? value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] T? value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -47,12 +48,13 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             {
                 Debug.Assert(type == typeof(T?));
 
-                serializer.WriteElementContent(writer, value.Value, byValue, context);
+                serializer.WriteElementContent(writer, value.Value, byValue, context, SerializationMetadata.Empty);
             }
             writer.WriteEndElement();
         }
 
-        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T? value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T? value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -62,11 +64,11 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 throw new ArgumentNullException("context");
 
             
-            serializer.WriteElementContent(writer, value.Value, byValue, context);
+            serializer.WriteElementContent(writer, value.Value, byValue, context, SerializationMetadata.Empty);
         }
 
         [CanBeNull]
-        public override T? ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override T? ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -77,11 +79,11 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             if (IsNullValue(reader))
                 return null;
 
-            return serializer.ReadElementContent(reader, byValue, context);
+            return serializer.ReadElementContent(reader, byValue, context, SerializationMetadata.Empty);
         }
 
         [NotNull]
-        public override T? ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override T? ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -89,7 +91,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 throw new ArgumentNullException("context");
 
 
-            return serializer.ReadElementContent(reader, byValue, context);
+            return serializer.ReadElementContent(reader, byValue, context, SerializationMetadata.Empty);
         }
 
         [NotNull]

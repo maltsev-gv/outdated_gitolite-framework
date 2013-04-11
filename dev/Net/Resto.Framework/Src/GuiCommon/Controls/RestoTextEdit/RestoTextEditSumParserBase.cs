@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.Windows.Forms;
 
 using DevExpress.XtraEditors.Mask;
 
@@ -14,14 +15,14 @@ namespace Resto.Framework.UI.Common
         protected override object GetValueInternal(object value)
         {
             if ((value as string) == "")
-                return null;
+                return "";
             return GetDecimal(value);
         }
 
         protected static decimal? GetDecimal(object value)
         {
             if (value is decimal || value is float)
-                return (decimal)value;
+                return Convert.ToDecimal(value);
             if (value is string)
             {
                 decimal result;
@@ -32,8 +33,7 @@ namespace Resto.Framework.UI.Common
                 // В связи с глючными особенностями DevExpress'а (например, он в событии EditValueChanging
                 // значения передает в текстовом представлении, созданным в инвариантной культуре)
                 // пробуем распарсить значение, используя настройки инвариантной культуры.
-                else if (decimal.TryParse(
-                    (string)value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out result))
+                if (decimal.TryParse((string)value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out result))
                 {
                     return result;
                 }
@@ -48,7 +48,7 @@ namespace Resto.Framework.UI.Common
             {
                 return value;
             }
-            return null;
+            return 0;
         }
 
         public override bool ValueIsValid(object value)
@@ -56,7 +56,7 @@ namespace Resto.Framework.UI.Common
             if (value is string)
                 return ValueIsValid((string)value);
             if (value is decimal || value is int || value is float)
-                return (decimal)value <= MaxDecimalValue && (decimal)value >= MinDecimalValue;
+                return Convert.ToDecimal(value) <= MaxDecimalValue && Convert.ToDecimal(value) >= MinDecimalValue;
             return false;
         }
 

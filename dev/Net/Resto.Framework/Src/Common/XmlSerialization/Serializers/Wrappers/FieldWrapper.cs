@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using System.Xml;
 using JetBrains.Annotations;
@@ -9,6 +11,37 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
 {
+    internal static class DefaultValueChecker
+    {
+        private static readonly Dictionary<Type, Delegate> TypeToDefaultValueChecker;
+
+        static DefaultValueChecker()
+        {
+            TypeToDefaultValueChecker = new Dictionary<Type, Delegate>(7)
+                                            {
+                                                { typeof(bool), (Func<bool, bool>)(value => value == default(bool)) },
+                                                { typeof(DateTime), (Func<DateTime, bool>)(value => value == default(DateTime)) },
+                                                { typeof(decimal), (Func<decimal, bool>)(value => value == default(decimal)) },
+                                                { typeof(Guid), (Func<Guid, bool>)(value => value == default(Guid)) },
+                                                { typeof(int), (Func<int, bool>)(value => value == default(int)) },
+                                                { typeof(TimeSpan), (Func<TimeSpan, bool>)(value => value == default(TimeSpan)) },
+                                                // ReSharper disable CompareOfFloatsByEqualityOperator
+                                                { typeof(double), (Func<double, bool>)(value => value == default(double)) }
+                                                // ReSharper restore CompareOfFloatsByEqualityOperator
+                                            };
+        }
+            
+        [CanBeNull]
+        internal static Func<T, bool> GetIsDefaultValueChecker<T>()
+        {
+            Delegate checker;
+            if (TypeToDefaultValueChecker.TryGetValue(typeof(T), out checker))
+                return (Func<T, bool>)checker;
+
+            return null;
+        }
+    }
+
     internal abstract class FieldWrapper<T>
     {
         #region Inner Types
@@ -52,6 +85,9 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
 
         private sealed class FieldWrapperForNotNullSealedTypeField<TField> : BaseGenericFieldWrapper<TField>
         {
+            [CanBeNull]
+            private readonly Func<TField, bool> isDefaultValue;
+
             public FieldWrapperForNotNullSealedTypeField([NotNull] FieldInfo fieldInfo)
                 : base(fieldInfo)
             {
@@ -59,6 +95,9 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(default(TField) != null);
                 // ReSharper restore CompareNonConstrainedGenericWithNull
                 Debug.Assert(fieldInfo.FieldType.IsSealed);
+
+                if (fieldInfo.IsDefined(typeof(DontSerializeIfDefaultValueAttribute), false))
+                    isDefaultValue = DefaultValueChecker.GetIsDefaultValueChecker<TField>();
             }
 
             internal override void SerializeField([NotNull] T obj, [NotNull] XmlWriter writer, [NotNull] ISerializationContext context)
@@ -67,7 +106,12 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(writer != null);
                 Debug.Assert(context != null);
 
-                Serializer.WriteElement(Name, writer, GetValue(obj), false, context);
+                var value = GetValue(obj);
+
+                if (isDefaultValue != null && isDefaultValue(value))
+                    return;
+
+                Serializer.WriteElement(Name, writer, value, false, context, SerializationMetadata.Empty);
             }
 
             internal override void DeserializeField([NotNull] T obj, [NotNull] XmlReader reader, [NotNull] IDeserializationContext context)
@@ -76,7 +120,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(reader != null);
                 Debug.Assert(context != null);
 
-                var value = Serializer.ReadElement(reader, false, context);
+                var value = Serializer.ReadElement(reader, false, context, SerializationMetadata.Empty);
                 SetValue(obj, value);
             }
 
@@ -92,6 +136,9 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
         {
             private readonly bool withHasDefaultValueAttribute;
             private readonly bool withNotNullAttribute;
+            [NotNull]
+            private readonly Type defaultType;
+            private readonly SerializationMetadata serializationMetadata;
 
             public FieldWrapperForCanBeNullField([NotNull] FieldInfo fieldInfo)
                 : base(fieldInfo)
@@ -100,8 +147,36 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(default(TField) == null);
                 // ReSharper restore CompareNonConstrainedGenericWithNull
 
-                withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValue), true);
-                withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), true);
+                withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValue), false);
+                withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), false);
+
+
+                var defaultTypeAttribute = fieldInfo
+                    .GetCustomAttributes(typeof(DefaultTypeAttribute), false)
+                    .Cast<DefaultTypeAttribute>()
+                    .FirstOrDefault();
+
+                if (defaultTypeAttribute == null)
+                {
+                    defaultType = typeof(TField);
+                }
+                else
+                {
+                    if (!typeof(TField).IsAssignableFrom(defaultTypeAttribute.DefaultType))
+                        throw new ArgumentException(string.Format("Type of fieldInfo ('{0}') is not assignable from default type ('{1}')", typeof(TField), defaultTypeAttribute.DefaultType), "fieldInfo");
+
+                    defaultType = defaultTypeAttribute.DefaultType;
+                }
+
+
+                var defaultCollectionItemTypeAttribute = fieldInfo
+                    .GetCustomAttributes(typeof(DefaultCollectionItemTypeAttribute), false)
+                    .Cast<DefaultCollectionItemTypeAttribute>()
+                    .FirstOrDefault();
+
+                serializationMetadata = defaultCollectionItemTypeAttribute != null 
+                    ? new SerializationMetadata(defaultCollectionItemTypeAttribute.DefaultCollectionItemType) 
+                    : SerializationMetadata.Empty;
             }
 
             internal override void SerializeField([NotNull] T obj, [NotNull] XmlWriter writer, [NotNull] ISerializationContext context)
@@ -114,7 +189,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 if (value == null)
                     return;
 
-                Serializer.WriteElement(Name, writer, value, false, context);
+                Serializer.WriteElement(Name, writer, defaultType, value, false, context, serializationMetadata);
             }
 
             internal override void DeserializeField([NotNull] T obj, [NotNull] XmlReader reader, [NotNull] IDeserializationContext context)
@@ -123,7 +198,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(reader != null);
                 Debug.Assert(context != null);
 
-                var value = Serializer.ReadElement(reader, false, context);
+                var value = Serializer.ReadElement(reader, defaultType, false, context, serializationMetadata);
 
                 // ReSharper disable CompareNonConstrainedGenericWithNull
                 if (value == null)

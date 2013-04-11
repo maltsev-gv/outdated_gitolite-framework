@@ -194,8 +194,8 @@ namespace Resto.Framework.UI.Common
         {
             int result;
 
-            IRestoGridRow record1 = gridView.GetRow<IRestoGridRow>(e.RowHandle1);
-            IRestoGridRow record2 = gridView.GetRow<IRestoGridRow>(e.RowHandle2);
+            IRestoGridRow record1 = (IRestoGridRow)e.RowObject1;
+            IRestoGridRow record2 = (IRestoGridRow)e.RowObject2;
 
             if (TryCustomCompareValues(record1, record2, e.Value1, e.Value2, e.SortOrder, out result))
             {

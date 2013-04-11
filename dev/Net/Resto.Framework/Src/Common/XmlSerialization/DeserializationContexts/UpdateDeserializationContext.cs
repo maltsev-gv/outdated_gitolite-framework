@@ -75,5 +75,18 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 
             uninitializedEntities[entity.Id] = entity;
         }
+
+        [CanBeNull]
+        public PersistedEntity TryGetById(Guid id)
+        {
+            PersistedEntity result;
+            if (persistedEntities.TryGetValue(id, out result))
+                return result;
+
+            if (entityManager != null && entityManager.Contains(id))
+                return entityManager.Get(id);
+
+            return null;
+        }
     }
 }

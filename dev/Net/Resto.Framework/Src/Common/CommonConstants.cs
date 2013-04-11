@@ -160,6 +160,8 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int ReservesStartTimeRoundValueAtMinutes = 15;
 
+        public const int CityNameMaxLength = 60;
+
         public const int StreetNameMaxLength = 60;
 
         public const int MaxDeliveryProblemCommentLength = 1000;
@@ -193,6 +195,8 @@ namespace Resto.Framework.Common
         public const int AddressBuildingMaxLength = 10;
 
         public const int AddressFlatMaxLength = 10;
+
+        public static int MaxBlackListReasonLength = 500;
 
         #endregion
 

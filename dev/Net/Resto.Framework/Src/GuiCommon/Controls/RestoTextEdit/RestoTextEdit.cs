@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
-
+using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.Drawing;
@@ -11,7 +11,6 @@ using DevExpress.XtraEditors.Registrator;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
 
-using Resto.Framework.Common;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
@@ -25,10 +24,9 @@ namespace Resto.Framework.UI.Common
 
         public event EventHandler PropertiesAssigned;
 
-        private bool isInUpdate = false;
+        private bool isInUpdate;
 
         private bool allowNegativNumber = true;
-        private bool allowNullForNumber = true;
         private DataType dataType = DataType.Text;
 
         private string errorCaption = Resources.RepositoryItemRestoTextEditInputError;
@@ -39,7 +37,7 @@ namespace Resto.Framework.UI.Common
 
         private bool selectAllOnEnter = true;
 
-        private bool clearValueOnProprtiesChange = false;
+        private bool clearValueOnProprtiesChange;
 
         private RestoTextEditBaseParser parser = RestoTextEditBaseParser.Parsers[DataType.Text];
 
@@ -64,13 +62,13 @@ namespace Resto.Framework.UI.Common
                 base.Assign(item);
                 var source = item as RepositoryItemRestoTextEdit;
                 if (source == null) return;
-                AllowNegativNumber = source.allowNullForNumber;
-                AllowNullForNumber = source.allowNullForNumber;
+                AllowNegativNumber = source.allowNegativNumber;
                 MinDecimalValue = source.minDecimalValue;
                 MaxDecimalValue = source.maxDecimalValue;
                 ClearValueOnProprtiesChange = source.ClearValueOnProprtiesChange;
                 DataType = source.dataType;
                 SelectAllOnEnter = source.SelectAllOnEnter;
+                RefreshParser();
             }
             finally
             {
@@ -93,7 +91,7 @@ namespace Resto.Framework.UI.Common
             }
 
             parser.AllowNegativNumber = AllowNegativNumber;
-            parser.AllowNullForNumber = AllowNullForNumber;
+            parser.AllowNullForNumber = AllowNullInput;
             parser.MaxDecimalValue = MaxDecimalValue;
             parser.MinDecimalValue = MinDecimalValue;
             if (DataType == DataType.Decimal)
@@ -157,17 +155,6 @@ namespace Resto.Framework.UI.Common
             set
             {
                 selectAllOnEnter = value;
-                FireChanged();
-            }
-        }
-
-        [Description(""), Category("Resto properties")]
-        public bool AllowNullForNumber
-        {
-            get { return allowNullForNumber; }
-            set
-            {
-                allowNullForNumber = value;
                 FireChanged();
             }
         }
@@ -251,7 +238,7 @@ namespace Resto.Framework.UI.Common
         private const char decimalSeparator = ',';
 
         private bool shouldSelectAllOnMouseUp = true;
-        private bool suppresCheckValue = false;
+        private bool suppresCheckValue;
 
         static RestoTextEdit()
         {
@@ -287,8 +274,7 @@ namespace Resto.Framework.UI.Common
         {
             if (Properties.SelectAllOnEnter)
             {
-                //this.SelectionStart = 0;
-                //this.SelectionLength = this.Text.Length;
+                System.Diagnostics.Debug.WriteLine("Text:" + SelectedText);
                 SelectAll();
             }
             base.OnGotFocus(e);
@@ -386,10 +372,10 @@ namespace Resto.Framework.UI.Common
         }
 
         [Description(""), Category("Resto properties")]
-        public bool AllowNullForNumber
+        public DefaultBoolean AllowNullInput
         {
-            get { return Properties.AllowNullForNumber; }
-            set { Properties.AllowNullForNumber = value; }
+            get { return Properties.AllowNullInput; }
+            set { Properties.AllowNullInput = value; }
         }
 
         [Description(""), Category("Resto properties")]
@@ -438,9 +424,14 @@ namespace Resto.Framework.UI.Common
             else
             {
                 e.Cancel = true;
-                //base.Text = parser.ShowValue(e.OldValue);
                 UpdateDisplayText();
             }
+        }
+
+        protected override void OnEditorKeyDownProcessNullInputKeys(KeyEventArgs e)
+        {
+            int k = 0;
+            base.OnEditorKeyDownProcessNullInputKeys(e);
         }
 
         protected override void OnTextChanged(EventArgs e)
@@ -455,7 +446,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="force"><code>true</code> для проведения принудительной валидации, иначе - <code>false</code></param>
         /// <returns><code>true</code> в случае успешной валидации, иначе - <code>false</code>.</returns>
         /// <remarks>
-        /// Если <paramref name="force"/> равен <code>false</code>, метод ведет себя так же как <see cref="RestoTextEdit.DoValidate()"/>
+        /// Если <paramref name="force"/> равен <code>false</code>, метод ведет себя так же как <see cref="RestoTextEdit.DoValidate(bool)"/>
         ///  - валидация производится, если значение контрола изменялось после последней валидации (<see cref="RestoTextEdit.IsModified"/>
         /// равен <code>true</code>).
         /// Если <paramref name="force"/> равен <code>true</code>, метод производит валидацию (вызов соответсвующих событий)
@@ -467,9 +458,11 @@ namespace Resto.Framework.UI.Common
             {
                 return DoValidate();
             }
-            else if (!force)
+            if (!force)
+            {
                 return true;
-
+            }
+                
             CancelEventArgs e = new CancelEventArgs();
             OnValidating(e);
             if (e.Cancel)

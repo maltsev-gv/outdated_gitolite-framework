@@ -75,7 +75,7 @@ namespace Resto.Framework.Common
                 list.Remove(item);
         }
 
-        public static void RemoveAll<T>(this IList<T> list, Func<T, bool> filter)
+        public static void RemoveAll<T>([NotNull] this IList<T> list, [NotNull, InstantHandle] Func<T, bool> filter)
         {
             var index1 = 0;
 

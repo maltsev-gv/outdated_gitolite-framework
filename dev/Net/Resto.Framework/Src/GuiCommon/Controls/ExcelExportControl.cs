@@ -433,20 +433,27 @@ namespace Resto.Framework.UI.Common
                 return new List<object>();
             }
             var dataSource = (IList)view.DataSource;
-            var src = dataSource.Cast<object>().Where(
-                data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data))).ToList();
+            var src = dataSource
+                .Cast<object>()
+                .Where(data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data)));
 
-           
-            var typedCollection = (IList)Activator.CreateInstance(view.DataSource.GetType());
-            src.ForEach(c => typedCollection.Add(c));
-            return typedCollection;
+            Type type = view.DataSource.GetType();
+            if (type.IsGenericType)
+            {
+                var collectionType = typeof (List<>).MakeGenericType(type.GetGenericArguments());
+                var typedCollection = (IList)Activator.CreateInstance(collectionType);
+                src.ForEach(c => typedCollection.Add(c));
+                return typedCollection;
+            }
+            return src.ToList();
         }
 
+        
         private void PerformDefaultExport(string exportFilePath)
         {
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
-            XlsExportOptions options = new XlsExportOptions { UseNativeFormat = !UseCurrentFormat };
+            XlsExportOptions options = new XlsExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text};
             try
             {
                 link.PrintingSystem.ExportToXls(exportFilePath, options);

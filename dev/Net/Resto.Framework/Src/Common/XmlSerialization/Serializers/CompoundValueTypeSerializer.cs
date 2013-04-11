@@ -46,7 +46,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return value;
         }
 
-        public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, T value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (name == null)
                 throw new ArgumentNullException("name");
@@ -61,11 +62,12 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             writer.WriteStartElement(name);
             if (type != value.GetType())
                 WriteTypeAttribute(writer, value.GetType());
-            WriteElementContent(writer, value, byValue, context);
+            WriteElementContent(writer, value, byValue, context, SerializationMetadata.Empty);
             writer.WriteEndElement();
         }
 
-        public override void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElementContent([NotNull] XmlWriter writer, T value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -81,7 +83,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             }
         }
 
-        public override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override T ReadElement([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -89,10 +91,10 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 throw new ArgumentNullException("context");
 
 
-            return ReadElementContent(reader, byValue, context);
+            return ReadElementContent(reader, byValue, context, SerializationMetadata.Empty);
         }
 
-        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
