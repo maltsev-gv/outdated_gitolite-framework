@@ -4,10 +4,11 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using JetBrains.Annotations;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Moq.Stub;
 using Moq.Language.Flow;
+
+using NUnit.Framework;
 
 namespace Resto.Framework.Testing
 {

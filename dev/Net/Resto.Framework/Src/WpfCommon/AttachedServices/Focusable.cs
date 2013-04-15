@@ -6,10 +6,9 @@ using JetBrains.Annotations;
 namespace Resto.Framework.WpfCommon.AttachedServices
 {
     /// <summary>
-    /// Добавляет <see cref="TextBox" /> следующую логику:
+    /// Добавляет <see cref="UIElement" /> следующую логику:
     /// <list type="bullet">
-    ///     <item><description>устанавливает фокус на <see cref="TextBox" />, когда он становится видимым</description></item>
-    ///     <item><description>не дает убрать фокус с <see cref="TextBox" />'а</description></item>
+    ///     <item><description>устанавливает фокус на <see cref="UIElement" />, когда он становится видимым</description></item>
     /// </list>
     /// </summary>
     public static class Focusable
@@ -17,26 +16,26 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #region Attached Props
         [UsedImplicitly]
         public static readonly DependencyProperty FocusWhenIsVisibleProperty = DependencyProperty.RegisterAttached(
-            "FocusWhenIsVisible", typeof(bool), typeof(TextBox), new PropertyMetadata(false, FocusWhenIsVisiblePropertyChanged));
+            "FocusWhenIsVisible", typeof(bool), typeof(UIElement), new PropertyMetadata(false, FocusWhenIsVisiblePropertyChanged));
 
         private static void FocusWhenIsVisiblePropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
         {
-            var textBox = (TextBox)dependencyObject;
-            if (GetFocusWhenIsVisible(textBox))
+            var uiElement = (UIElement)dependencyObject;
+            if (GetFocusWhenIsVisible(uiElement))
             {
-                textBox.IsVisibleChanged += TextBoxIsVisibleChangedHandler;
+                uiElement.IsVisibleChanged += UiElementIsVisibleChangedHandler;
             }
             else
             {
-                textBox.IsVisibleChanged -= TextBoxIsVisibleChangedHandler;
+                uiElement.IsVisibleChanged -= UiElementIsVisibleChangedHandler;
             }
         }
 
-        private static void TextBoxIsVisibleChangedHandler(object sender, DependencyPropertyChangedEventArgs e)
+        private static void UiElementIsVisibleChangedHandler(object sender, DependencyPropertyChangedEventArgs e)
         {
-            var textBox = (TextBox)sender;
-            if (textBox.IsVisible)
-                textBox.Focus();
+            var uiElement = (UIElement)sender;
+            if (uiElement.IsVisible)
+                uiElement.Focus();
         }
 
         #endregion
@@ -44,21 +43,21 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #region AttachedProps Getters/Setters
 
         [UsedImplicitly]
-        public static bool GetFocusWhenIsVisible([NotNull] TextBox textBox)
+        public static bool GetFocusWhenIsVisible([NotNull] UIElement uiElement)
         {
-            if (textBox == null)
-                throw new ArgumentNullException("textBox");
+            if (uiElement == null)
+                throw new ArgumentNullException("uiElement");
 
-            return (bool)textBox.GetValue(FocusWhenIsVisibleProperty);
+            return (bool)uiElement.GetValue(FocusWhenIsVisibleProperty);
         }
 
         [UsedImplicitly]
-        public static void SetFocusWhenIsVisible([NotNull] TextBox textBox, bool value)
+        public static void SetFocusWhenIsVisible([NotNull] UIElement uiElement, bool value)
         {
-            if (textBox == null)
-                throw new ArgumentNullException("textBox");
+            if (uiElement == null)
+                throw new ArgumentNullException("uiElement");
 
-            textBox.SetValue(FocusWhenIsVisibleProperty, value);
+            uiElement.SetValue(FocusWhenIsVisibleProperty, value);
         }
         #endregion
     }
