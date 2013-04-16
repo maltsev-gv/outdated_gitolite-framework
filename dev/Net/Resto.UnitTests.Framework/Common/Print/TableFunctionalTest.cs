@@ -1,10 +1,13 @@
-﻿using System.Text.RegularExpressions;
-
+﻿using System;
+using System.Diagnostics;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using NUnit.Framework;
 using Moq;
 using Resto.CashServer.Agent.Print.Tags;
 using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common;
 using Resto.Framework.Common.Print.VirtualTape;
 using Resto.Framework.Testing;
 
@@ -271,33 +274,28 @@ namespace Resto.UnitTests.Framework.Common.Print
         }
 
         [Test]
-        [Ignore]
         public void Tape_RMS_29269()
         {
-            var tape = new Tape(CreateFontPack(42, 30, 30), defaultCharWidthProvider, "--РАЗРЕЗ БУМАГИ--");
+            var fontPack = CreateFontPack(42, 30, 30);
+            var tape = new Tape(fontPack, defaultCharWidthProvider, "--РАЗРЕЗ БУМАГИ--");
             var doc = new Doc(
+                new XElement("f2", 
                 new Table(
                     new Columns(
                         new Column(),
-                        new Column(AlignAttr.Right, new AutoWidthAttr()),
                         new Column(AlignAttr.Right, new AutoWidthAttr())
                         ),
                     new Cells(
-                        new LineCell("-"),
-                        new TextCell("Наименование"),
-                        new TextCell("Кол-во"),
-                        new TextCell("Сумма"),
-                        new LineCell("-"),
-                        new TextCell("Молочный коктейль", FontAttr.F2),
-                        new TextCell("1", FontAttr.F2),
-                        new TextCell("25,00", FontAttr.F2)
+                        new TextCell("Молочный коктейль"),
+                        new TextCell("25,00")                    
                     )
-                )
+                ))
             );
             tape.Print(doc, TagSets.Full);
             var lines = tape.GetLines();
 
-            Assert.AreEqual(4, lines.Count);
+            Debug.WriteLine(lines.Join(Environment.NewLine));
+            Assert.AreEqual(1, lines.Count);
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
