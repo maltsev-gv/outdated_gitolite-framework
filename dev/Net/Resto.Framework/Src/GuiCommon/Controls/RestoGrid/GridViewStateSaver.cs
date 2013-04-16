@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,7 @@ namespace Resto.Framework.UI.Common
     public delegate object GetActualObjectDelegate(object oldObject);
 
     /// <summary>
-    /// Режимы хранения состояния
+    /// Р РµР¶РёРјС‹ С…СЂР°РЅРµРЅРёСЏ СЃРѕСЃС‚РѕСЏРЅРёСЏ
     /// </summary>
     [Flags]
     public enum SaveModes
@@ -25,21 +25,21 @@ namespace Resto.Framework.UI.Common
     }
 
     /// <summary>
-    /// Объект-хранитель состояни GridView.
+    /// РћР±СЉРµРєС‚-С…СЂР°РЅРёС‚РµР»СЊ СЃРѕСЃС‚РѕСЏРЅРё GridView.
     /// </summary>
     public sealed class GridViewStateSaver
     {        
-        // сохраненное состояние
+        // СЃРѕС…СЂР°РЅРµРЅРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ
         private GridViewState savedState;
 
         /// <summary>
-        /// Делегат сопоставления текущего объекта сохраненному. Должен быть определен в объектах просмотра, 
-        /// которые полностью перестраивают DataSource
+        /// Р”РµР»РµРіР°С‚ СЃРѕРїРѕСЃС‚Р°РІР»РµРЅРёСЏ С‚РµРєСѓС‰РµРіРѕ РѕР±СЉРµРєС‚Р° СЃРѕС…СЂР°РЅРµРЅРЅРѕРјСѓ. Р”РѕР»Р¶РµРЅ Р±С‹С‚СЊ РѕРїСЂРµРґРµР»РµРЅ РІ РѕР±СЉРµРєС‚Р°С… РїСЂРѕСЃРјРѕС‚СЂР°, 
+        /// РєРѕС‚РѕСЂС‹Рµ РїРѕР»РЅРѕСЃС‚СЊСЋ РїРµСЂРµСЃС‚СЂР°РёРІР°СЋС‚ DataSource
         /// </summary>
         public GetActualObjectDelegate OnGetActualObject;
 
         /// <summary>
-        /// Проверка View на допустимость
+        /// РџСЂРѕРІРµСЂРєР° View РЅР° РґРѕРїСѓСЃС‚РёРјРѕСЃС‚СЊ
         /// </summary>
         /// <param name="view">GridView</param>
         private static void CheckView(GridView view)
@@ -49,7 +49,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Проверка View на пустоту
+        /// РџСЂРѕРІРµСЂРєР° View РЅР° РїСѓСЃС‚РѕС‚Сѓ
         /// </summary>
         /// <param name="view"></param>
         /// <returns></returns>
@@ -58,17 +58,17 @@ namespace Resto.Framework.UI.Common
             return (view.Columns.Count == 0) || (view.RowCount == 0);
         }
 
-        #region Сохранение\восстановление состояния строк-группировок
+        #region РЎРѕС…СЂР°РЅРµРЅРёРµ\РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ СЃРѕСЃС‚РѕСЏРЅРёСЏ СЃС‚СЂРѕРє-РіСЂСѓРїРїРёСЂРѕРІРѕРє
         /// <summary>
-        /// Сохранить состояние строк-группировок
+        /// РЎРѕС…СЂР°РЅРёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ СЃС‚СЂРѕРє-РіСЂСѓРїРїРёСЂРѕРІРѕРє
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="state">состояние</param>
+        /// <param name="state">СЃРѕСЃС‚РѕСЏРЅРёРµ</param>
         private static void SaveExpanded(ColumnView view, GridViewState state)
         {
             if (view.GroupedColumns.Count == 0)
                 return;
-            // для всех строк-группировок..
+            // РґР»СЏ РІСЃРµС… СЃС‚СЂРѕРє-РіСЂСѓРїРїРёСЂРѕРІРѕРє..
             foreach (GroupRowInfo groupInfo in
                 view.DataController.GroupInfo.Cast<GroupRowInfo>().Where(groupInfo => groupInfo.Expanded))
             {
@@ -77,21 +77,21 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Восстановить состояние строк-группировок
+        /// Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ СЃС‚СЂРѕРє-РіСЂСѓРїРїРёСЂРѕРІРѕРє
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="state">состояние</param>
+        /// <param name="state">СЃРѕСЃС‚РѕСЏРЅРёРµ</param>
         private static void RestoreExpanded(GridView view, GridViewState state)
         {
-            // если грид не находится в режиме группировки или в нем нет данных - ничего не делаем
+            // РµСЃР»Рё РіСЂРёРґ РЅРµ РЅР°С…РѕРґРёС‚СЃСЏ РІ СЂРµР¶РёРјРµ РіСЂСѓРїРїРёСЂРѕРІРєРё РёР»Рё РІ РЅРµРј РЅРµС‚ РґР°РЅРЅС‹С… - РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
             if ((ViewIsEmpty(view)) ||
                 (view.GroupedColumns.Count == 0))
                 return;
 
-            // сворачиваем все группы
+            // СЃРІРѕСЂР°С‡РёРІР°РµРј РІСЃРµ РіСЂСѓРїРїС‹
             view.CollapseAllGroups();
 
-            // разворачиваем те, которые были развернуты
+            // СЂР°Р·РІРѕСЂР°С‡РёРІР°РµРј С‚Рµ, РєРѕС‚РѕСЂС‹Рµ Р±С‹Р»Рё СЂР°Р·РІРµСЂРЅСѓС‚С‹
             foreach (int expandedGroupRowHandle in state.ExpandedGroupedRowsHandles.Where(view.IsValidRowHandle))
             {
                 view.ExpandGroupRow(expandedGroupRowHandle, false);
@@ -99,9 +99,9 @@ namespace Resto.Framework.UI.Common
         }
         #endregion
 
-        #region Сохранение\восстановление позиции (границы видимой области, текущая строка и ячейка)
+        #region РЎРѕС…СЂР°РЅРµРЅРёРµ\РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ РїРѕР·РёС†РёРё (РіСЂР°РЅРёС†С‹ РІРёРґРёРјРѕР№ РѕР±Р»Р°СЃС‚Рё, С‚РµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° Рё СЏС‡РµР№РєР°)
 
-        // Позиция объекта (для внутренних целей)
+        // РџРѕР·РёС†РёСЏ РѕР±СЉРµРєС‚Р° (РґР»СЏ РІРЅСѓС‚СЂРµРЅРЅРёС… С†РµР»РµР№)
         private enum ObjectPosition
         {
             Current = 0,
@@ -110,12 +110,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Получить объект, соответствующий определенной строке из источника данных
+        /// РџРѕР»СѓС‡РёС‚СЊ РѕР±СЉРµРєС‚, СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РёР№ РѕРїСЂРµРґРµР»РµРЅРЅРѕР№ СЃС‚СЂРѕРєРµ РёР· РёСЃС‚РѕС‡РЅРёРєР° РґР°РЅРЅС‹С…
         /// </summary>
-        /// <param name="datasource">источник данных</param>
+        /// <param name="datasource">РёСЃС‚РѕС‡РЅРёРє РґР°РЅРЅС‹С…</param>
         /// <param name="view">GridView</param>
-        /// <param name="rowHandle">Хэндл строки, относительно которой получается объект</param>
-        /// <param name="position">Позиция объекта (текущий, предыдущий, следующий)</param>
+        /// <param name="rowHandle">РҐСЌРЅРґР» СЃС‚СЂРѕРєРё, РѕС‚РЅРѕСЃРёС‚РµР»СЊРЅРѕ РєРѕС‚РѕСЂРѕР№ РїРѕР»СѓС‡Р°РµС‚СЃСЏ РѕР±СЉРµРєС‚</param>
+        /// <param name="position">РџРѕР·РёС†РёСЏ РѕР±СЉРµРєС‚Р° (С‚РµРєСѓС‰РёР№, РїСЂРµРґС‹РґСѓС‰РёР№, СЃР»РµРґСѓСЋС‰РёР№)</param>
         /// <returns></returns>
         private static object GetDataSourceObject(IList datasource, ColumnView view, int rowHandle,
             ObjectPosition position)
@@ -124,20 +124,20 @@ namespace Resto.Framework.UI.Common
                 return null;
 
             int nestedRowIndex;
-            // получаем индекс строки на экране
+            // РїРѕР»СѓС‡Р°РµРј РёРЅРґРµРєСЃ СЃС‚СЂРѕРєРё РЅР° СЌРєСЂР°РЅРµ
             int visibleIndex = view.GetVisibleIndex(rowHandle);
-            // в зависимости от искомой позиции..
+            // РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РёСЃРєРѕРјРѕР№ РїРѕР·РёС†РёРё..
             switch (position)
             {
-                // ..передвигаемся на следующую строку
+                // ..РїРµСЂРµРґРІРёРіР°РµРјСЃСЏ РЅР° СЃР»РµРґСѓСЋС‰СѓСЋ СЃС‚СЂРѕРєСѓ
                 case ObjectPosition.Next:
                     nestedRowIndex = view.GetNextVisibleRow(visibleIndex);
                     break;
-                // ..передвигаемся на предыдущую
+                // ..РїРµСЂРµРґРІРёРіР°РµРјСЃСЏ РЅР° РїСЂРµРґС‹РґСѓС‰СѓСЋ
                 case ObjectPosition.Prev:
                     nestedRowIndex = view.GetPrevVisibleRow(visibleIndex);
                     break;
-                // ..остаемся на месте
+                // ..РѕСЃС‚Р°РµРјСЃСЏ РЅР° РјРµСЃС‚Рµ
                 default:
                     nestedRowIndex = visibleIndex;
                     break;
@@ -146,14 +146,14 @@ namespace Resto.Framework.UI.Common
             if (nestedRowIndex == DataController.InvalidRow)
                 return null;
 
-            // по полученному индексу получаем хэнлд строки
+            // РїРѕ РїРѕР»СѓС‡РµРЅРЅРѕРјСѓ РёРЅРґРµРєСЃСѓ РїРѕР»СѓС‡Р°РµРј С…СЌРЅР»Рґ СЃС‚СЂРѕРєРё
             int nestedRowHandle = view.GetVisibleRowHandle(nestedRowIndex);
             if (nestedRowHandle == DataController.InvalidRow)
                 return null;
 
-            // получаем индекс объекта в источнике данных
+            // РїРѕР»СѓС‡Р°РµРј РёРЅРґРµРєСЃ РѕР±СЉРµРєС‚Р° РІ РёСЃС‚РѕС‡РЅРёРєРµ РґР°РЅРЅС‹С…
             int dsIndex = view.GetDataSourceRowIndex(nestedRowHandle);
-            // возвращаем объект из источника
+            // РІРѕР·РІСЂР°С‰Р°РµРј РѕР±СЉРµРєС‚ РёР· РёСЃС‚РѕС‡РЅРёРєР°
             if ((dsIndex >= 0) && (dsIndex < datasource.Count))
                 return datasource[dsIndex];
 
@@ -161,18 +161,18 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сохранение позиции
+        /// РЎРѕС…СЂР°РЅРµРЅРёРµ РїРѕР·РёС†РёРё
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="state">сохраненное состояние</param>
+        /// <param name="state">СЃРѕС…СЂР°РЅРµРЅРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ</param>
         private static void SavePosition(GridView view, GridViewState state)
         {
-            // сохраняем индекс первой видимой на экране строки
+            // СЃРѕС…СЂР°РЅСЏРµРј РёРЅРґРµРєСЃ РїРµСЂРІРѕР№ РІРёРґРёРјРѕР№ РЅР° СЌРєСЂР°РЅРµ СЃС‚СЂРѕРєРё
             state.TopRowVisibleIndex = view.TopRowIndex;
-            // сохраняем хэндл активной строки
+            // СЃРѕС…СЂР°РЅСЏРµРј С…СЌРЅРґР» Р°РєС‚РёРІРЅРѕР№ СЃС‚СЂРѕРєРё
             state.SelectedRowHandle = view.FocusedRowHandle;
-            // сохраняем текущий, предыдущий и следующий объект источника данных 
-            // (в соответсвии с положением строк на экране)
+            // СЃРѕС…СЂР°РЅСЏРµРј С‚РµРєСѓС‰РёР№, РїСЂРµРґС‹РґСѓС‰РёР№ Рё СЃР»РµРґСѓСЋС‰РёР№ РѕР±СЉРµРєС‚ РёСЃС‚РѕС‡РЅРёРєР° РґР°РЅРЅС‹С… 
+            // (РІ СЃРѕРѕС‚РІРµС‚СЃРІРёРё СЃ РїРѕР»РѕР¶РµРЅРёРµРј СЃС‚СЂРѕРє РЅР° СЌРєСЂР°РЅРµ)
             IList datasource = view.DataSource as IList;
             if (datasource != null)
             {
@@ -183,52 +183,52 @@ namespace Resto.Framework.UI.Common
                 state.PrevObject = GetDataSourceObject(
                     datasource, view, view.FocusedRowHandle, ObjectPosition.Prev);
             }
-            // сохраняем позицию горизонтального скроллера
+            // СЃРѕС…СЂР°РЅСЏРµРј РїРѕР·РёС†РёСЋ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРѕРіРѕ СЃРєСЂРѕР»Р»РµСЂР°
             state.HScrollPosition = view.LeftCoord;
-            // сохраняем индекс активной колонки
+            // СЃРѕС…СЂР°РЅСЏРµРј РёРЅРґРµРєСЃ Р°РєС‚РёРІРЅРѕР№ РєРѕР»РѕРЅРєРё
             state.SelectedColumnIndex = view.FocusedColumn == null ? -1 : view.FocusedColumn.VisibleIndex;
 
             state.SetDataSource(datasource);
         }
 
         /// <summary>
-        /// Восстановить активную строку по сохраненному объекту источника данных
+        /// Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ Р°РєС‚РёРІРЅСѓСЋ СЃС‚СЂРѕРєСѓ РїРѕ СЃРѕС…СЂР°РЅРµРЅРЅРѕРјСѓ РѕР±СЉРµРєС‚Сѓ РёСЃС‚РѕС‡РЅРёРєР° РґР°РЅРЅС‹С…
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="datasource">Источник данных</param>
-        /// <param name="dataSourceObject">сохраненный объект источника данных</param>
-        /// <returns>true - успешно установлена / false - не установлена</returns>
+        /// <param name="datasource">РСЃС‚РѕС‡РЅРёРє РґР°РЅРЅС‹С…</param>
+        /// <param name="dataSourceObject">СЃРѕС…СЂР°РЅРµРЅРЅС‹Р№ РѕР±СЉРµРєС‚ РёСЃС‚РѕС‡РЅРёРєР° РґР°РЅРЅС‹С…</param>
+        /// <returns>true - СѓСЃРїРµС€РЅРѕ СѓСЃС‚Р°РЅРѕРІР»РµРЅР° / false - РЅРµ СѓСЃС‚Р°РЅРѕРІР»РµРЅР°</returns>
         private bool ActivateDataSourceObjectRow(GridView view, IList datasource,
             object dataSourceObject)
         {
             if (dataSourceObject == null)
                 return false;
-            // если клиент определил обработчик коррекции объекта..
+            // РµСЃР»Рё РєР»РёРµРЅС‚ РѕРїСЂРµРґРµР»РёР» РѕР±СЂР°Р±РѕС‚С‡РёРє РєРѕСЂСЂРµРєС†РёРё РѕР±СЉРµРєС‚Р°..
             if (OnGetActualObject != null)
-                // корректируем объект в соответствии с текщим состоянием источника данных
+                // РєРѕСЂСЂРµРєС‚РёСЂСѓРµРј РѕР±СЉРµРєС‚ РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ С‚РµРєС‰РёРј СЃРѕСЃС‚РѕСЏРЅРёРµРј РёСЃС‚РѕС‡РЅРёРєР° РґР°РЅРЅС‹С…
                 dataSourceObject = OnGetActualObject(dataSourceObject);
 
-            // получаем индекс объекта в источнике данных
+            // РїРѕР»СѓС‡Р°РµРј РёРЅРґРµРєСЃ РѕР±СЉРµРєС‚Р° РІ РёСЃС‚РѕС‡РЅРёРєРµ РґР°РЅРЅС‹С…
             int dsIndex = datasource.IndexOf(dataSourceObject);
             if (dsIndex < 0)
                 return false;
-            // получаем строку, соответствующую объекту
+            // РїРѕР»СѓС‡Р°РµРј СЃС‚СЂРѕРєСѓ, СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰СѓСЋ РѕР±СЉРµРєС‚Сѓ
             int rowHandle = view.GetRowHandle(dsIndex);
             if (rowHandle == DataController.InvalidRow)
                 return false;
-            // делаем полученную строку активной
+            // РґРµР»Р°РµРј РїРѕР»СѓС‡РµРЅРЅСѓСЋ СЃС‚СЂРѕРєСѓ Р°РєС‚РёРІРЅРѕР№
             view.FocusedRowHandle = rowHandle;
-            // если она не видима - делаем видимой
+            // РµСЃР»Рё РѕРЅР° РЅРµ РІРёРґРёРјР° - РґРµР»Р°РµРј РІРёРґРёРјРѕР№
             if (view.IsRowVisible(rowHandle) != RowVisibleState.Visible)
                 view.MakeRowVisible(rowHandle, true);
             return true;
         }
 
         /// <summary>
-        /// Восстановить активную строку по сохраненному состоянию
+        /// Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ Р°РєС‚РёРІРЅСѓСЋ СЃС‚СЂРѕРєСѓ РїРѕ СЃРѕС…СЂР°РЅРµРЅРЅРѕРјСѓ СЃРѕСЃС‚РѕСЏРЅРёСЋ
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="state">сохраненное состояние</param>
+        /// <param name="state">СЃРѕС…СЂР°РЅРµРЅРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ</param>
         private void RestorePositionByDataSource(GridView view, GridViewState state)
         {
             IList datasource = view.DataSource as IList;
@@ -236,13 +236,13 @@ namespace Resto.Framework.UI.Common
             if (datasource == null)
                 return;
 
-            // пытаемся восстановить строку, которая была активной
+            // РїС‹С‚Р°РµРјСЃСЏ РІРѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ СЃС‚СЂРѕРєСѓ, РєРѕС‚РѕСЂР°СЏ Р±С‹Р»Р° Р°РєС‚РёРІРЅРѕР№
             if (!ActivateDataSourceObjectRow(view, datasource, state.CurrentObject))
             {
-                // если не получилось - следующую
+                // РµСЃР»Рё РЅРµ РїРѕР»СѓС‡РёР»РѕСЃСЊ - СЃР»РµРґСѓСЋС‰СѓСЋ
                 if (!ActivateDataSourceObjectRow(view, datasource, state.NextObject))
                 {
-                    // если опять не получилось - предыдущую
+                    // РµСЃР»Рё РѕРїСЏС‚СЊ РЅРµ РїРѕР»СѓС‡РёР»РѕСЃСЊ - РїСЂРµРґС‹РґСѓС‰СѓСЋ
                     if (!ActivateDataSourceObjectRow(view, datasource, state.PrevObject))
                     {
                         ActivateDataSourceObjectRow(
@@ -255,54 +255,54 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Восстановить активную строку и ее положение на экране
+        /// Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ Р°РєС‚РёРІРЅСѓСЋ СЃС‚СЂРѕРєСѓ Рё РµРµ РїРѕР»РѕР¶РµРЅРёРµ РЅР° СЌРєСЂР°РЅРµ
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="state">сохраненное состояние</param>
+        /// <param name="state">СЃРѕС…СЂР°РЅРµРЅРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ</param>
         private void RestorePosition(GridView view, GridViewState state)
         {
-            // если в гриде не данных - ничего не делаем
+            // РµСЃР»Рё РІ РіСЂРёРґРµ РЅРµ РґР°РЅРЅС‹С… - РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
             if (ViewIsEmpty(view))
                 return;
 
-            // для первоначальной инициализации устанавливаем верхнюю видимую строку
+            // РґР»СЏ РїРµСЂРІРѕРЅР°С‡Р°Р»СЊРЅРѕР№ РёРЅРёС†РёР°Р»РёР·Р°С†РёРё СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј РІРµСЂС…РЅСЋСЋ РІРёРґРёРјСѓСЋ СЃС‚СЂРѕРєСѓ
             view.TopRowIndex = state.TopRowVisibleIndex;
 
             object newObject = GetOnlyOneDifference(view.DataSource as IList, state.DataSource);
-            //если в процессе обновления добавилась ровно одна строка
+            //РµСЃР»Рё РІ РїСЂРѕС†РµСЃСЃРµ РѕР±РЅРѕРІР»РµРЅРёСЏ РґРѕР±Р°РІРёР»Р°СЃСЊ СЂРѕРІРЅРѕ РѕРґРЅР° СЃС‚СЂРѕРєР°
             if (newObject != null && ActivateDataSourceObjectRow(view, view.DataSource as IList, newObject)) {}
-            // была выделена строка-группировка
+            // Р±С‹Р»Р° РІС‹РґРµР»РµРЅР° СЃС‚СЂРѕРєР°-РіСЂСѓРїРїРёСЂРѕРІРєР°
             else if (state.SelectedRowHandle < 0)
             {
-                // если она сохранилась - делаем ее активной
+                // РµСЃР»Рё РѕРЅР° СЃРѕС…СЂР°РЅРёР»Р°СЃСЊ - РґРµР»Р°РµРј РµРµ Р°РєС‚РёРІРЅРѕР№
                 if (view.IsValidRowHandle(state.SelectedRowHandle))
                 {
                     view.FocusedRowHandle = state.SelectedRowHandle;
                 }
-                // иначе - пытаемся сделать активной предыдущую или следующую
+                // РёРЅР°С‡Рµ - РїС‹С‚Р°РµРјСЃСЏ РІРѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РїСЂРµРґС‹РґСѓС‰СѓСЋ РёР»Рё СЃР»РµРґСѓСЋС‰СѓСЋ
                 else
                 {
                     RestorePositionByDataSource(view, state);
                 }
             }
-            // была выделена строка данных - восстанавливаем по положению объекта в источнике данных
+            // Р±С‹Р»Р° РІС‹РґРµР»РµРЅР° СЃС‚СЂРѕРєР° РґР°РЅРЅС‹С… - РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїРѕ РїРѕР»РѕР¶РµРЅРёСЋ РѕР±СЉРµРєС‚Р° РІ РёСЃС‚РѕС‡РЅРёРєРµ РґР°РЅРЅС‹С…
             else
             {
                 RestorePositionByDataSource(view, state);
             }
-            // восстанавливаем позицию горизонтального скроллера
+            // РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїРѕР·РёС†РёСЋ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРѕРіРѕ СЃРєСЂРѕР»Р»РµСЂР°
             view.LeftCoord = state.HScrollPosition;
-            // восстанавливаем активную колонку
+            // РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј Р°РєС‚РёРІРЅСѓСЋ РєРѕР»РѕРЅРєСѓ
             if ((state.SelectedColumnIndex >= 0) && (state.SelectedColumnIndex < view.Columns.Count))
                 view.FocusedColumn = view.VisibleColumns[state.SelectedColumnIndex];
         }
 
         /// <summary>
-        /// Находит различающийся элемент в новом источнике данных, если он всего один.
+        /// РќР°С…РѕРґРёС‚ СЂР°Р·Р»РёС‡Р°СЋС‰РёР№СЃСЏ СЌР»РµРјРµРЅС‚ РІ РЅРѕРІРѕРј РёСЃС‚РѕС‡РЅРёРєРµ РґР°РЅРЅС‹С…, РµСЃР»Рё РѕРЅ РІСЃРµРіРѕ РѕРґРёРЅ.
         /// </summary>
-        /// <param name="newDataSource">Новый источник данных</param>
-        /// <param name="oldDataSource">Старый источник данных</param>
-        /// <returns>Новый добавленный элемент.</returns>
+        /// <param name="newDataSource">РќРѕРІС‹Р№ РёСЃС‚РѕС‡РЅРёРє РґР°РЅРЅС‹С…</param>
+        /// <param name="oldDataSource">РЎС‚Р°СЂС‹Р№ РёСЃС‚РѕС‡РЅРёРє РґР°РЅРЅС‹С…</param>
+        /// <returns>РќРѕРІС‹Р№ РґРѕР±Р°РІР»РµРЅРЅС‹Р№ СЌР»РµРјРµРЅС‚.</returns>
         private static object GetOnlyOneDifference(IList newDataSource, HashSet<object> oldDataSource)
         {
             object lastDifference = null;
@@ -318,9 +318,9 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
-        #region Общие методы сохранения\восстановления
+        #region РћР±С‰РёРµ РјРµС‚РѕРґС‹ СЃРѕС…СЂР°РЅРµРЅРёСЏ\РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ
         /// <summary>
-        /// Сохранить состояние GridView
+        /// РЎРѕС…СЂР°РЅРёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ GridView
         /// </summary>
         /// <param name="view">GridView</param>
         public void SaveState(GridView view)
@@ -329,27 +329,27 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сохранить состояние GridView
+        /// РЎРѕС…СЂР°РЅРёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ GridView
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="mode">параметры сохранения</param>
+        /// <param name="mode">РїР°СЂР°РјРµС‚СЂС‹ СЃРѕС…СЂР°РЅРµРЅРёСЏ</param>
         public void SaveState(GridView view, SaveModes mode)
         {
             CheckView(view);
             savedState = new GridViewState();
-            // сохраняем групипровку
+            // СЃРѕС…СЂР°РЅСЏРµРј РіСЂСѓРїРёРїСЂРѕРІРєСѓ
             //if ((mode & SaveModes.Grouping) == SaveModes.Grouping)
             //    SaveGrouping(view, savedState);
-            // сохраняем состояние строк-группировок
+            // СЃРѕС…СЂР°РЅСЏРµРј СЃРѕСЃС‚РѕСЏРЅРёРµ СЃС‚СЂРѕРє-РіСЂСѓРїРїРёСЂРѕРІРѕРє
             if ((mode & SaveModes.Expanded) == SaveModes.Expanded)
                 SaveExpanded(view, savedState);
-            // сохраняем позицию
+            // СЃРѕС…СЂР°РЅСЏРµРј РїРѕР·РёС†РёСЋ
             if ((mode & SaveModes.Position) == SaveModes.Position)
                 SavePosition(view, savedState);
         }
 
         /// <summary>
-        /// Восстановить состояние GridView
+        /// Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ GridView
         /// </summary>
         /// <param name="view">GridView</param>
         public void RestoreState(GridView view)
@@ -358,10 +358,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Восстановить состояние GridView
+        /// Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ GridView
         /// </summary>
         /// <param name="view">GridView</param>
-        /// <param name="mode">параметры восстановления</param>
+        /// <param name="mode">РїР°СЂР°РјРµС‚СЂС‹ РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёСЏ</param>
         public void RestoreState(GridView view, SaveModes mode)
         {
             CheckView(view);
@@ -369,13 +369,13 @@ namespace Resto.Framework.UI.Common
             view.BeginUpdate();
             try
             {
-                // восстанавливаем группировку
+                // РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РіСЂСѓРїРїРёСЂРѕРІРєСѓ
                 //if ((mode & SaveModes.Grouping) == SaveModes.Grouping)
                 //    RestoreGrouping(view, savedState);
-                // восстанавливаем состояние строк-группировок
+                // РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј СЃРѕСЃС‚РѕСЏРЅРёРµ СЃС‚СЂРѕРє-РіСЂСѓРїРїРёСЂРѕРІРѕРє
                 if ((mode & SaveModes.Expanded) == SaveModes.Expanded)
                     RestoreExpanded(view, savedState);
-                // восстанавливаем позицию
+                // РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїРѕР·РёС†РёСЋ
                 if ((mode & SaveModes.Position) == SaveModes.Position)
                     RestorePosition(view, savedState);
             }
