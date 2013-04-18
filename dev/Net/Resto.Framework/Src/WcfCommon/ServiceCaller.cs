@@ -13,6 +13,36 @@ namespace Resto.Framework.Src.WcfCommon
         private static readonly ConcurrentDictionary<ConnectionInfo, IChannelFactory> ChannelFactoryCache =
             new ConcurrentDictionary<ConnectionInfo, IChannelFactory>();
 
+        #region Call Action overloads
+
+        public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall,
+            [CanBeNull] UserNamePasswordClientCredential credentials)
+            where TServiceContract : class
+        {
+            Call(serviceCall, credentials, null);
+        }
+
+        public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall)
+            where TServiceContract : class
+        {
+            Call(serviceCall, null, null);
+        }
+
+        public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall,
+            [CanBeNull] UserNamePasswordClientCredential credentials, TimeSpan? timeout)
+            where TServiceContract : class
+        {
+            Call < TServiceContract, bool>(service =>
+                {
+                    serviceCall(service);
+                    return true;
+                }, null, credentials, timeout);
+        }
+        
+        #endregion
+
+        #region Call Func overloads
+
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall,
             [CanBeNull] UserNamePasswordClientCredential credentials)
             where TServiceContract : class
@@ -63,6 +93,10 @@ namespace Resto.Framework.Src.WcfCommon
                     channel.Abort();
             }
         }
+
+        #endregion
+
+        #region channel factory
 
         private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] UserNamePasswordClientCredential credentials)
             where TServiceContract : class
@@ -170,5 +204,7 @@ namespace Resto.Framework.Src.WcfCommon
 
             #endregion
         }
+
+        #endregion
     }
 }
