@@ -9,7 +9,7 @@ namespace Resto.UnitTests.Framework.Common.CardProcessor
 {
     // ReSharper disable InconsistentNaming
     [TestFixture]
-    public sealed class MaskMatcherTest : TestBase
+    public sealed class MaskMatcherTest
     {
         [Test]
         [ExpectedException(typeof(ArgumentNullException))]
