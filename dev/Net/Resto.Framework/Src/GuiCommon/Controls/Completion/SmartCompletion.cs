@@ -150,6 +150,7 @@ namespace Resto.Framework.UI.Common
         private ToStringHandler column;
         private CompletionSortOrder sortOrder;
         private ComparerDelegate<T> comparer;
+        private bool placeNullFirst = false;
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder)
         {
@@ -161,6 +162,13 @@ namespace Resto.Framework.UI.Common
             ComparerDelegate<T> comparer):this(column,sortOrder)
         {
             this.Comparer = comparer;
+        }
+
+        public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
+            bool placeNullFirst)
+            : this(column, sortOrder)
+        {
+            this.PlaceNullFirst = placeNullFirst;
         }
 
         public ToStringHandler CompletionColumn
@@ -179,6 +187,15 @@ namespace Resto.Framework.UI.Common
         {
             get { return comparer; }
             set { comparer = value; }
+        }
+
+        /// <summary>
+        /// Размещает значение null самым верхним в комбобоксе. Справедливо для случая, когда делегат Comparer == null
+        /// </summary>
+        public bool PlaceNullFirst
+        {
+            get { return placeNullFirst; }
+            set { placeNullFirst = value; }
         }
     }
 
@@ -228,11 +245,24 @@ namespace Resto.Framework.UI.Common
 
         public int Compare(T x, T y)
         {
+            if (ReferenceEquals(x, y)) return 0;
+
             foreach (CompletionDataSorting<T> handler in handlers)
             {
                 int result = 0;
                 if (handler.Comparer == null)
-                    result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
+                {
+                    if (handler.PlaceNullFirst)
+                    {
+                        if (x == null) result = -1;
+                        else if (y == null) result = 1;
+                        else result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
+                    }
+                    else
+                    {
+                        result = Comparer.Compare(handler.CompletionColumn(x), handler.CompletionColumn(y));
+                    }                    
+                }
                 else
                     result = handler.Comparer(x, y);
                 if (result != 0)
