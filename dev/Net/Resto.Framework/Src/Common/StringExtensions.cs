@@ -151,21 +151,15 @@ namespace Resto.Framework.Common
         /// <param name="str">The string to test</param>
         /// <returns>true if the value parameter is null or <see cref="string.Empty"/>, or if value consists exclusively of white-space characters.</returns>
         [Pure]
-        public static bool IsNullOrEmptyOrWhiteSpace(this string str)
+        public static bool IsNullOrWhiteSpace(this string str)
         {
-            if (string.IsNullOrEmpty(str))
-                return true;
-
-            for (int i = 0; i < str.Length; i++)
-                if (!char.IsWhiteSpace(str, i))
-                    return false;
-            return true;
+            return string.IsNullOrWhiteSpace(str);
         }
 
         [Pure]
         public static bool IsWhiteSpace(this string str)
         {
-            //Не убрал дублирование, т.к метод IsNullOrEmptyOrWhiteSpace 
+            //Не убрал дублирование, т.к метод IsNullOrWhiteSpace 
             //используется повсеместно, следовательно две проверки на string.IsNullOrEmpty(str) не есть гуд
             if (string.IsNullOrEmpty(str))
                 return false;
