@@ -6,8 +6,6 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraPivotGrid.Data;
-using Resto.Framework.Common;
-using log4net;
 
 namespace Resto.Framework.UI.Common
 {
@@ -28,6 +26,7 @@ namespace Resto.Framework.UI.Common
 
             CustomFieldValueCells += OnCustomFieldValueCells;
             CustomDrawFieldValue += OnCustomDrawFieldValue;  
+            FieldAreaChanged += OnFieldAreaChanged;
             MouseMove += OnMouseMove;            
         }
 
@@ -58,7 +57,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [Category("Resto")]
-        [Description("Объединяет все пустые ячейки с последней заполненной в RowHeaderarea.")]
+        [Description("Объединяет все пустые ячейки с последней заполненной в RowHeaderArea. У данных ячеек Tag не должен быть равен <Null>.")]
         public bool MergeEmptyCellsInRowHeaderArea
         {
             get { return mergeEmptyCellsInRowHeaderArea; }
@@ -147,6 +146,15 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        private void OnFieldAreaChanged(object sender, PivotFieldEventArgs pivotFieldEventArgs)
+        {
+            if (TreeMode)
+            {
+                EnableTreeMode(true);
+            }
+        }
+
+
         private void OnCustomDrawFieldValue(object sender, PivotCustomDrawFieldValueEventArgs e)
         {
             if (mergeEmptyCellsInRowHeaderArea)
@@ -222,7 +230,8 @@ namespace Resto.Framework.UI.Common
 
                 if (filters.Any())
                 {
-                    filters.ForEach(f => f.Filter(cell, e));
+                    RestoFieldValueCell restoFieldValueCell = new RestoFieldValueCell(cell);
+                    filters.ForEach(f => f.Filter(restoFieldValueCell, e));
                 }
             }
         }
@@ -259,7 +268,7 @@ namespace Resto.Framework.UI.Common
                 }
 
                 // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
-                if (maxWidth > maxWidthRowArea)
+                if (maxWidth >= maxWidthRowArea)
                 {
                     fields.TakeLast(1).First().Width += maxWidth - maxWidthRowArea + offset;
                 }

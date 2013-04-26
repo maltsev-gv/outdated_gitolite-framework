@@ -2,7 +2,6 @@
 using System.Linq;
 using DevExpress.XtraPivotGrid;
 using JetBrains.Annotations;
-using Resto.Framework.UI.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -11,7 +10,7 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public class TotalCountCellFilter : IPivotGridFilter
     {
-        readonly Dictionary<string, List<FieldValueCell>> countValuesInGroup = new Dictionary<string, List<FieldValueCell>>();
+        readonly Dictionary<string, List<RestoFieldValueCell>> countValuesInGroup = new Dictionary<string, List<RestoFieldValueCell>>();
 
         private bool enable;
 
@@ -29,14 +28,14 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Выполняет фильтрацию.
         /// </summary>
-        public void Filter([NotNull]FieldValueCell cell, [NotNull]PivotCustomFieldValueCellsEventArgs e)
+        public void Filter([NotNull]RestoFieldValueCell restoCell, [NotNull]PivotCustomFieldValueCellsEventArgs e)
         {
             if (!enable)
             {
                 return;
             }
 
-            FieldValueCell parent = cell.Parent;
+            FieldValueCell parent = restoCell.Cell.Parent;
 
             while (parent != null && parent.Value == null)
             {
@@ -44,35 +43,27 @@ namespace Resto.Framework.UI.Common
             }
 
             string parentKey = parent != null && parent.Value != null ? parent.Value.ToString() + parent.StartLevel : string.Empty;
-            string keyCell = CreateCellKey(cell);
+            string keyCell = CreateCellKey(restoCell.Cell);
 
-            if (cell.Value != null && cell.ValueType == PivotGridValueType.CustomTotal)
+            if (restoCell.Value != null && restoCell.IsCustomTotal)
             {
                 // запоминаем итоговую ячейку
-                countValuesInGroup.Add(keyCell, new List<FieldValueCell>());
-                countValuesInGroup[keyCell].Add(cell);
+                countValuesInGroup.Add(keyCell, new List<RestoFieldValueCell>());
+                countValuesInGroup[keyCell].Add(restoCell);
             }
-            else if (cell.Value != null && countValuesInGroup.ContainsKey(parentKey) && cell.ValueType == PivotGridValueType.Value)
+            else if (restoCell.Value != null && countValuesInGroup.ContainsKey(parentKey) && restoCell.IsValue)
             {
-                countValuesInGroup[parentKey].Add(cell);
+                countValuesInGroup[parentKey].Add(restoCell);
 
                 if (countValuesInGroup.ContainsKey(keyCell))
                 {
-                    if (countValuesInGroup[keyCell].Count == 1)
-                    {
-                        e.Remove(countValuesInGroup[keyCell].First());
-                    }
-                    countValuesInGroup.Remove(keyCell);
+                    RemoveCell(keyCell, e);
                 }
             }
-            else if (cell.Value != null && countValuesInGroup.ContainsKey(keyCell) && cell.ValueType == PivotGridValueType.Value)
+            else if (restoCell.Value != null && countValuesInGroup.ContainsKey(keyCell) && restoCell.IsValue)
             {
-                // если главная ячейка содержит только одно поле, то итоги удаляем
-                if (countValuesInGroup[keyCell].Count == 1)
-                {
-                    e.Remove(countValuesInGroup[keyCell].First());
-                }
-                countValuesInGroup.Remove(keyCell);
+                // если главная ячейка с итогами содержит только одно поле, то итоги удаляем
+                RemoveCell(keyCell, e);
             }
         }
 
@@ -93,6 +84,19 @@ namespace Resto.Framework.UI.Common
         private string CreateCellKey([NotNull]FieldValueCell cell)
         {
             return cell.Value != null ? cell.Value.ToString() + cell.StartLevel : string.Empty;
+        }
+
+        /// <summary>
+        /// Удаляем ячейку.
+        /// </summary>
+        private void RemoveCell(string key, [NotNull]PivotCustomFieldValueCellsEventArgs e)
+        {
+            if (countValuesInGroup[key].Count == 1 && !countValuesInGroup[key].First().IsRemoved)
+            {
+                e.Remove(countValuesInGroup[key].First().Cell);
+                countValuesInGroup[key].First().IsRemoved = true;
+            }
+            countValuesInGroup.Remove(key);            
         }
     }
 }

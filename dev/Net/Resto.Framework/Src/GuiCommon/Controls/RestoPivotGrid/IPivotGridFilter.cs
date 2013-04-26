@@ -22,7 +22,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Фильтрация данннных.
         /// </summary>
-        void Filter([NotNull] FieldValueCell cell, [NotNull] PivotCustomFieldValueCellsEventArgs e);
+        void Filter([NotNull] RestoFieldValueCell cell, [NotNull] PivotCustomFieldValueCellsEventArgs e);
     }
 
 
