@@ -118,6 +118,9 @@ namespace Resto.Framework.Common
         [NotNull]
         public static string Join([NotNull, InstantHandle] this IEnumerable<string> items, [NotNull] string separator)
         {
+            if (separator == null)
+                throw new ArgumentNullException("separator");
+
             return string.Join(separator, items);
         }
 
