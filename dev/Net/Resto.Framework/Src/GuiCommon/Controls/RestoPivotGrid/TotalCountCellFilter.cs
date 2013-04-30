@@ -10,7 +10,7 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public class TotalCountCellFilter : IPivotGridFilter
     {
-        readonly Dictionary<string, List<RestoFieldValueCell>> countValuesInGroup = new Dictionary<string, List<RestoFieldValueCell>>();
+        readonly Dictionary<string, List<FieldValueCell>> valuesInGroup = new Dictionary<string, List<FieldValueCell>>();
 
         private bool enable;
 
@@ -23,48 +23,54 @@ namespace Resto.Framework.UI.Common
             {
                 enable = value;
             }
+            get { return enable; }
         }
 
         /// <summary>
-        /// Выполняет фильтрацию.
+        /// Возвращает ячейку, которую нужно удалить (удаление ячейки приводит к удалению всей строки).
         /// </summary>
-        public void Filter([NotNull]RestoFieldValueCell restoCell, [NotNull]PivotCustomFieldValueCellsEventArgs e)
+        public List<FieldValueCell> GetUnnecessaryCell([NotNull] FieldValueCell cell)
         {
-            if (!enable)
+            List<FieldValueCell> result = new List<FieldValueCell>();
+
+            if (!enable || cell.Value == null)
             {
-                return;
+                return null;
             }
-
-            FieldValueCell parent = restoCell.Cell.Parent;
-
+            
+            FieldValueCell parent = cell.Parent;
             while (parent != null && parent.Value == null)
             {
                 parent = parent.Parent;
             }
 
-            string parentKey = parent != null && parent.Value != null ? parent.Value.ToString() + parent.StartLevel : string.Empty;
-            string keyCell = CreateCellKey(restoCell.Cell);
+            string cellKey = CreateCellKey(cell);
 
-            if (restoCell.Value != null && restoCell.IsCustomTotal)
+            if (cell.ValueType == PivotGridValueType.CustomTotal)
             {
+                var list = new List<FieldValueCell> {cell};
                 // запоминаем итоговую ячейку
-                countValuesInGroup.Add(keyCell, new List<RestoFieldValueCell>());
-                countValuesInGroup[keyCell].Add(restoCell);
+                valuesInGroup.Add(cellKey, list);
             }
-            else if (restoCell.Value != null && countValuesInGroup.ContainsKey(parentKey) && restoCell.IsValue)
+            else if (cell.ValueType == PivotGridValueType.Value)
             {
-                countValuesInGroup[parentKey].Add(restoCell);
-
-                if (countValuesInGroup.ContainsKey(keyCell))
+                if (parent != null && valuesInGroup.ContainsKey(CreateCellKey(parent)))
                 {
-                    RemoveCell(keyCell, e);
+                    valuesInGroup[CreateCellKey(parent)].Add(cell);
+                }
+
+                if (valuesInGroup.ContainsKey(cellKey))
+                {
+                    // если главная ячейка с итогами содержит только одно поле, то итоги удаляем
+                    if (valuesInGroup[cellKey].All(v => v.ValueType != PivotGridValueType.Value))
+                    {
+                        result.Add(valuesInGroup[cellKey].First());
+                    }
+                    valuesInGroup.Remove(cellKey);
                 }
             }
-            else if (restoCell.Value != null && countValuesInGroup.ContainsKey(keyCell) && restoCell.IsValue)
-            {
-                // если главная ячейка с итогами содержит только одно поле, то итоги удаляем
-                RemoveCell(keyCell, e);
-            }
+            
+            return result;
         }
 
         /// <summary>
@@ -74,7 +80,7 @@ namespace Resto.Framework.UI.Common
         {
             if (enable)
             {
-                countValuesInGroup.Clear();
+                valuesInGroup.Clear();
             }            
         }
 
@@ -83,20 +89,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private string CreateCellKey([NotNull]FieldValueCell cell)
         {
-            return cell.Value != null ? cell.Value.ToString() + cell.StartLevel : string.Empty;
-        }
-
-        /// <summary>
-        /// Удаляем ячейку.
-        /// </summary>
-        private void RemoveCell(string key, [NotNull]PivotCustomFieldValueCellsEventArgs e)
-        {
-            if (countValuesInGroup[key].Count == 1 && !countValuesInGroup[key].First().IsRemoved)
-            {
-                e.Remove(countValuesInGroup[key].First().Cell);
-                countValuesInGroup[key].First().IsRemoved = true;
-            }
-            countValuesInGroup.Remove(key);            
+            return cell.Value.ToString() + cell.StartLevel;
         }
     }
 }

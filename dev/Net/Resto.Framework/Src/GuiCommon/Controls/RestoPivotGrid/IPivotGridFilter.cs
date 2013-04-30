@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraPivotGrid;
+﻿using System.Collections.Generic;
+using DevExpress.XtraPivotGrid;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.UI.Common
@@ -20,9 +21,9 @@ namespace Resto.Framework.UI.Common
         void Prepare([NotNull] PivotCustomFieldValueCellsEventArgs e);
 
         /// <summary>
-        /// Фильтрация данннных.
+        /// Возвращает ячейку, которую нужно удалить (удаление ячейки приводит к удалению всей строки).
         /// </summary>
-        void Filter([NotNull] RestoFieldValueCell cell, [NotNull] PivotCustomFieldValueCellsEventArgs e);
+        List<FieldValueCell> GetUnnecessaryCell([NotNull] FieldValueCell cell);
     }
 
 

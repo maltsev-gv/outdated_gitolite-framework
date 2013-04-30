@@ -216,6 +216,8 @@ namespace Resto.Framework.UI.Common
                 filters.ForEach(f => f.Prepare(e));
             }
 
+            List<FieldValueCell> removedCells = new List<FieldValueCell>();
+
             for (int i = e.GetCellCount(false) - 1; i >= 0; i--)
             {
                 FieldValueCell cell = e.GetCell(false, i);
@@ -230,9 +232,21 @@ namespace Resto.Framework.UI.Common
 
                 if (filters.Any())
                 {
-                    RestoFieldValueCell restoFieldValueCell = new RestoFieldValueCell(cell);
-                    filters.ForEach(f => f.Filter(restoFieldValueCell, e));
+                    foreach (var filter in filters)
+                    {
+                        List<FieldValueCell> unnecessaryCell = filter.GetUnnecessaryCell(cell);
+
+                        if (unnecessaryCell != null)
+                        {
+                            removedCells.AddRange(unnecessaryCell);
+                        }
+                    }
                 }
+            }
+
+            if (removedCells.Any())
+            {
+                removedCells.Distinct().OrderBy(c => c.MinIndex).ForEach(c => e.Remove(c));
             }
         }
 
@@ -270,8 +284,9 @@ namespace Resto.Framework.UI.Common
                 // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
                 if (maxWidth >= maxWidthRowArea)
                 {
-                    fields.TakeLast(1).First().Width += maxWidth - maxWidthRowArea + offset;
+                    fields.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
                 }
+                fields.TakeLast(1).First().Width += offset;
             }
             TreeMode = enable;
         }
