@@ -339,7 +339,7 @@ namespace Resto.Framework.UI.Common
                     Rectangle rec = e.Bounds;
                     int width = 0;
 
-                    for (int i = e.Field.AreaIndex + 1; i <= fields.Max(f => f.AreaIndex); i++)
+                    for (int i = e.Field.AreaIndex + 1; i <= fields.Select(f => f.AreaIndex).DefaultIfEmpty(0).Max(); i++)
                     {
                         var field = GetFieldsByArea(PivotArea.RowArea).First(f => f.AreaIndex == i);
                         if (GetFieldValue(field, e.MinIndex) == null)
