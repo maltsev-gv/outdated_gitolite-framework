@@ -196,6 +196,12 @@ namespace Resto.Framework.Common
 
         public const int AddressFlatMaxLength = 10;
 
+        public const int AddressEntranceMaxLength = 10;
+
+        public const int AddressFloorMaxLength = 10;
+
+        public const int AddressDoorphoneMaxLength = 10;
+
         public static int MaxBlackListReasonLength = 500;
 
         #endregion
