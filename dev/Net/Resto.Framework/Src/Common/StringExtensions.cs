@@ -152,17 +152,24 @@ namespace Resto.Framework.Common
             return string.IsNullOrWhiteSpace(str);
         }
 
+        /// <summary>
+        /// Проверяет, состоит ли переданная строка только из пробельных символов.
+        /// </summary>
+        /// <param name="str">Строка для проверки</param>
+        /// <returns>
+        /// true, если строка состоит только из пробельных символов;
+        /// false, если строка равна null или <see cref="string.Empty"/>, или содержит непробельные символы.
+        /// </returns>
         [Pure]
         public static bool IsWhiteSpace(this string str)
         {
-            //Не убрал дублирование, т.к метод IsNullOrWhiteSpace 
-            //используется повсеместно, следовательно две проверки на string.IsNullOrEmpty(str) не есть гуд
             if (string.IsNullOrEmpty(str))
                 return false;
 
-            for (int i = 0; i < str.Length; i++)
+            for (var i = 0; i < str.Length; i++)
                 if (!char.IsWhiteSpace(str, i))
                     return false;
+
             return true;
         }
 
