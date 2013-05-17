@@ -8,7 +8,7 @@ using Resto.Framework.Testing;
 namespace Resto.UnitTests.Framework
 {
     [TestFixture]
-    public class ListExtensionsTest
+    public sealed class ListExtensionsTest
     {
         private class ListElement
         {

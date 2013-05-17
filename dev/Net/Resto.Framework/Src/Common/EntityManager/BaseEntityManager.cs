@@ -283,7 +283,7 @@ namespace Resto.Framework.Data
             catch (KeyNotFoundException ex)
             {
                 Log.Error(
-                    string.Format("Can't find entitiy of type {0}, id: {1}", typeof(T), id), ex);
+                    string.Format("Can't find entity of type {0}, id: {1}", typeof(T), id), ex);
                 throw;
             }
             finally

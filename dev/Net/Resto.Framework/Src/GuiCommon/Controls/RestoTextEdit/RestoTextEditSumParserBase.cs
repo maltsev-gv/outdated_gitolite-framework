@@ -15,7 +15,7 @@ namespace Resto.Framework.UI.Common
         protected override object GetValueInternal(object value)
         {
             if ((value as string) == "")
-                return decimal.Zero;
+                return "";
             return GetDecimal(value);
         }
 
@@ -38,7 +38,7 @@ namespace Resto.Framework.UI.Common
                     return result;
                 }
             }
-            return decimal.Zero;
+            return null;
         }
 
         public override object TextToValue(string text)
