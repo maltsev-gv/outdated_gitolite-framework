@@ -201,7 +201,7 @@ namespace Resto.Framework.UI.Common
         private void ActiveFilter_Changed(object sender, EventArgs e)
         {
             ViewFilter filter = (sender as ViewFilter);
-            if (null == filter)
+            if (null == filter || !Visible)
             {
                 return;
             }
