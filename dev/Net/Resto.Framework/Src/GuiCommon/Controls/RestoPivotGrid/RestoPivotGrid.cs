@@ -254,9 +254,7 @@ namespace Resto.Framework.UI.Common
         /// В зависимости от фалага вкл./выкл. компактный режим.
         /// </summary>
         public void EnableTreeMode(bool enable)
-        {
-            OptionsCustomization.AllowResizing = !enable;
-
+        {           
             if (!enable)
             {
                 BestFit(PivotArea.RowArea);
@@ -288,6 +286,7 @@ namespace Resto.Framework.UI.Common
                 }
                 fields.TakeLast(1).First().Width += offset;
             }
+            OptionsCustomization.AllowResizing = !enable;
             TreeMode = enable;
         }
 
