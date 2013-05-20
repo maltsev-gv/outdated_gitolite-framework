@@ -222,7 +222,7 @@ namespace Resto.Framework.UI.Common
             {
                 FieldValueCell cell = e.GetCell(false, i);
 
-                if (cell == null || cell.Field == null || cell.Field.Tag == null) continue;
+                if (cell == null || cell.Field == null) continue;
 
                 if (mergeEmptyCellsInRowHeaderArea && Equals(cell.Value, null) && cell.ValueType == PivotGridValueType.CustomTotal)
                 {
@@ -268,7 +268,7 @@ namespace Resto.Framework.UI.Common
                     BestFit(PivotArea.RowArea);
                 }
 
-                const int offset = 10;
+                const int offset = 20;
                 List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea);
                 PivotGridField fieldWithMaxWidth = fields.OrderByDescending(f => f.Width).First();
                 int maxRowIndex = fields.Max(f1 => f1.AreaIndex);
@@ -276,7 +276,7 @@ namespace Resto.Framework.UI.Common
                 int maxWidthRowArea = (fields.Count - 1)*maxRowAreaColumnWidthInTreeMode +
                                       fields.TakeLast(1).First().Width;
                 
-                foreach (var pivotGridField in fields.TakeWhile(f => f.AreaIndex < maxRowIndex))
+                foreach (var pivotGridField in fields.TakeWhile(f => f.AreaIndex < maxRowIndex).Where(f => f.Tag != null))
                 {
                     pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
                 }
