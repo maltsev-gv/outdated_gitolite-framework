@@ -100,6 +100,7 @@ Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петроп�
 Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Нукуалофа;Display name for timezone with .net framework id: [Tonga Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Самоа;Display name for timezone with .net framework id: [Samoa Standard Time]
+Net\Resto.Framework\Properties\Resources.resx|GuiUtilContinueWithUnsavedDataMessage;0;	Nicht gespeicherte Änderungen gehen verloren. Fortsetzen?;
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusNumber;0;Russischer Rubel;
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusWoKopNumber;0;Russischer Rubel ohne Kopeken;
 Net\Resto.Framework\Properties\CurrencyResources.resx|ArmeniaNumber;0;Armenischer Dram;
@@ -982,7 +983,6 @@ Net\Resto.Framework\Properties\Resources.resx|Apply;0;Übernehmen;
 Net\Resto.Framework\Properties\Resources.resx|Refresh;0;Aktualisieren;
 Net\Resto.Framework\Properties\Resources.resx|GuiUtilWarningMessageCaption;0;Warnung;
 Net\Resto.Framework\Properties\Resources.resx|GuiUtilInfoMessageCaption;0;Mitteilung;
-Net\Resto.Framework\Properties\Resources.resx|GuiUtilContinueWithUnsavedDataMessage;0;	Nicht gespeicherte Änderungen gehen verloren. Fortsetzen?;
 Net\Resto.Framework\Properties\Resources.resx|GuiUtilSaveDataQuestionMessage;0;Änderungen speichern?;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportControlMaxColumnErrorMessage;0;Export kann nicht ausgeführt werden.  Die zulässige Anzahl Spalten - 256 - wurde überschritten.;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportControlDefaultExportErrorMessage;0;Export kann nicht ausgeführt werden.  Möglicherweise wurde die zulässige Anzahl Spalten - 256 - überschritten.;
@@ -1033,7 +1033,7 @@ Net\Resto.Framework\Properties\Resources.resx|OfficeHelperNoAnyApplicationAssoci
 Net\Resto.Framework\Properties\Resources.resx|OfficeHelperOpenFolderWithSavedFile;0;Ordner öffnen, in dem die Datei gespeichert wurde?;
 Net\Resto.Framework\Properties\Resources.resx|OfficeHelperInformation;0;Informationen;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportControlNoDataForExport;0;Keine Daten für den Export;
-Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonCancel.Text;0;Abbruch;
+Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonCancel.Text;0;Abbrechen;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonNext.Text;0;Weiter >;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonBack.Text;0;< Zurück;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageDescription.Text;0;Wählen Sie aus der Liste den Netznamen des Computers, an den das hinzuzufügende Gerät angeschlossen ist. Wenn Sie den Netznamen des Computers nicht wissen, kontaktieren Sie den Systemadministrator.;
