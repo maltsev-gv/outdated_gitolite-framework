@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Linq.Dynamic;
 using System.Linq.Expressions;
 using System.Windows;
 using System.Windows.Data;
+
+using DynamicExpression = System.Linq.Dynamic.DynamicExpression;
 using Expression = System.Linq.Expressions.Expression;
 
 namespace Resto.Framework.WpfCommon.Converters

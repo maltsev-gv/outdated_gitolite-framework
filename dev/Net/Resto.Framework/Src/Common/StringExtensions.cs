@@ -118,14 +118,10 @@ namespace Resto.Framework.Common
         [NotNull]
         public static string Join([NotNull, InstantHandle] this IEnumerable<string> items, [NotNull] string separator)
         {
-            if (items == null)
-                throw new ArgumentNullException("items");
             if (separator == null)
                 throw new ArgumentNullException("separator");
 
-            var sb = items.Aggregate(new StringBuilder(), (acc, item) => acc.Append(item).Append(separator));
-
-            return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - separator.Length);
+            return string.Join(separator, items);
         }
 
         /// <summary>
@@ -151,28 +147,29 @@ namespace Resto.Framework.Common
         /// <param name="str">The string to test</param>
         /// <returns>true if the value parameter is null or <see cref="string.Empty"/>, or if value consists exclusively of white-space characters.</returns>
         [Pure]
-        public static bool IsNullOrEmptyOrWhiteSpace(this string str)
+        public static bool IsNullOrWhiteSpace(this string str)
         {
-            if (string.IsNullOrEmpty(str))
-                return true;
-
-            for (int i = 0; i < str.Length; i++)
-                if (!char.IsWhiteSpace(str, i))
-                    return false;
-            return true;
+            return string.IsNullOrWhiteSpace(str);
         }
 
+        /// <summary>
+        /// Проверяет, состоит ли переданная строка только из пробельных символов.
+        /// </summary>
+        /// <param name="str">Строка для проверки</param>
+        /// <returns>
+        /// true, если строка состоит только из пробельных символов;
+        /// false, если строка равна null или <see cref="string.Empty"/>, или содержит непробельные символы.
+        /// </returns>
         [Pure]
         public static bool IsWhiteSpace(this string str)
         {
-            //Не убрал дублирование, т.к метод IsNullOrEmptyOrWhiteSpace 
-            //используется повсеместно, следовательно две проверки на string.IsNullOrEmpty(str) не есть гуд
             if (string.IsNullOrEmpty(str))
                 return false;
 
-            for (int i = 0; i < str.Length; i++)
+            for (var i = 0; i < str.Length; i++)
                 if (!char.IsWhiteSpace(str, i))
                     return false;
+
             return true;
         }
 

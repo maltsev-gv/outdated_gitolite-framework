@@ -60,7 +60,7 @@ namespace Resto.Framework.Common
         {
             var sb = new StringBuilder();
             parameters
-                .Where(parameter => !parameter.Value.IsNullOrEmptyOrWhiteSpace())
+                .Where(parameter => !parameter.Value.IsNullOrWhiteSpace())
                 .ForEach(parameter => sb.AppendFormat(parameter.Value.Contains(' ') ? "/{0}=\"{1}\" " : "/{0}={1} ", parameter.Key, parameter.Value));
             return sb.ToString(0, sb.Length - 1);
         }

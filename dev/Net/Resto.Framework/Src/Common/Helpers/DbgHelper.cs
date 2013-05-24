@@ -10,19 +10,15 @@ namespace Resto.Framework.Common
     public static class DbgHelper
     {
         #region Consts
+        private const string DbgDirName = "DBG";
+        private const string DebuggerScriptName = "adplus.vbs";
+        private const string DumpsDirName = "Dumps";
 
-        private const string DBG_DIR_NAME = "DBG";
-        private const string DEBUGGER_SCRIPT_NAME = "adplus.vbs";
-        private const string DUMPS_DIR_NAME = "Dumps";
-
-        private const string CMD_TEMPATE = "\"{0}\" -crash -p {1} -quiet -o \"{2}\"";
-
+        private const string CmdTempate = "\"{0}\" -crash -p {1} -quiet -o \"{2}\"";
         #endregion
 
         #region Fields / Properties
-
-        public static bool IsDebuggerAttached {get; private set;}
-
+        public static bool IsDebuggerAttached { get; private set; }
         #endregion
 
         /// <summary>
@@ -32,27 +28,18 @@ namespace Resto.Framework.Common
         /// </summary>
         public static void AttachDebuggerIfPresent()
         {
-            string currentDir = AppDomain.CurrentDomain.BaseDirectory;
-            string dbgScriptPath = Path.Combine(
-                Path.Combine(currentDir, DBG_DIR_NAME), 
-                DEBUGGER_SCRIPT_NAME);
+            var currentDir = AppDomain.CurrentDomain.BaseDirectory;
+            var dbgScriptPath = Path.Combine(currentDir, DbgDirName, DebuggerScriptName);
             if (!File.Exists(dbgScriptPath))
-            {
                 return;
-            }
 
-            string dumpsDirPath = Path.Combine(
-                currentDir.Contains(" ") ? "c:\\" : currentDir, 
-                DUMPS_DIR_NAME);
-            if (!Directory.Exists(dumpsDirPath))
-            {
-                Directory.CreateDirectory(dumpsDirPath);
-            }
+            var dumpsDirPath = Path.Combine(currentDir.Contains(" ") ? "c:\\" : currentDir, DumpsDirName);
+            Directory.CreateDirectory(dumpsDirPath);
 
-            string command = string.Format(CMD_TEMPATE, dbgScriptPath, Process.GetCurrentProcess().Id, dumpsDirPath);
-            string wscriptPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "wscript.exe");
+            var command = string.Format(CmdTempate, dbgScriptPath, Process.GetCurrentProcess().Id, dumpsDirPath);
+            var wscriptPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "wscript.exe");
             //TODO убрать окно от cmd.exe
-            ProcessStartInfo pi =
+            var pi =
                 new ProcessStartInfo
                     {
                         FileName = wscriptPath,
