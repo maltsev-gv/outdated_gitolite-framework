@@ -98,7 +98,7 @@ namespace Resto.Framework.Common
 
             // получаем экземпляр объекта
             const BindingFlags constructorDefault = BindingFlags.Instance | BindingFlags.Public | BindingFlags.CreateInstance;
-            var instance = domain.CreateInstanceFromAndUnwrap(assemblyPath, typeName, false, constructorDefault, null, args, null, null, null);
+            var instance = domain.CreateInstanceFromAndUnwrap(assemblyPath, typeName, false, constructorDefault, null, args, null, null);
 
             if (instance == null)
             {

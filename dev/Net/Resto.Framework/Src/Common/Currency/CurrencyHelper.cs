@@ -494,7 +494,7 @@ namespace Resto.Framework.Common.Currency
                                            ? currency.FractionalPartLength()
                                            : Math.Min(currency.FractionalPartLength(), 0);
 
-            return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrEmptyOrWhiteSpace()
+            return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrWhiteSpace()
                        ? money.MoneyToString(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
                        : money.MoneyToString(fractionalPartLength, currency.MinimumDenomination);            
         }

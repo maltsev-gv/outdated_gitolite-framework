@@ -90,8 +90,7 @@ namespace Resto.Framework.Common.ObjectPaths
                     .Select(tp => tp.Root)
                     .GroupBy(pi => pi)
                     .Select(group => MergeChildren(group.Key.Clone(), group.SelectMany(pi => pi.Children)))
-                    .Select(pi => new TreePath(pi))
-                    .Cast<ITreePath>();
+                    .Select(pi => new TreePath(pi));
 
                 return new PathsComposition(rootPaths);
             }
