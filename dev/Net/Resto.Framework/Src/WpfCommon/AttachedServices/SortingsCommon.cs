@@ -348,7 +348,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #region Methods
         private static ObjectPath.Path GetObjectPath(string assemblyNameString, string namespacesString, string sortingDataPathsString)
         {
-            if (assemblyNameString.IsNullOrEmptyOrWhiteSpace() || namespacesString.IsNullOrEmptyOrWhiteSpace() || sortingDataPathsString.IsNullOrEmptyOrWhiteSpace())
+            if (assemblyNameString.IsNullOrWhiteSpace() || namespacesString.IsNullOrWhiteSpace() || sortingDataPathsString.IsNullOrWhiteSpace())
                 return null;
 
             assemblyNameString = assemblyNameString.Trim();
@@ -406,14 +406,14 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         // Returns: ["Resto.Front.Model", "Resto.Front.Model.Reserves"]
         private static IEnumerable<string> GetNamespacesList(string namespaces)
         {
-            return namespaces.Split(';').Where(s => !s.IsNullOrEmptyOrWhiteSpace()).Select(s => s.Trim());
+            return namespaces.Split(';').Where(s => !s.IsNullOrWhiteSpace()).Select(s => s.Trim());
         }
 
         // Input string syntax: "(Type1.DP1).(Type2.DP2);(Type3.DP3).(Type4.DP4)"
         // Returns: ["(Type1.DP1).(Type2.DP2)", "(Type3.DP3).(Type4.DP4)"]
         private static IEnumerable<string> GetChainPaths(string paths)
         {
-            return paths.Split(';').Where(s => !s.IsNullOrEmptyOrWhiteSpace()).Select(s => s.Trim());
+            return paths.Split(';').Where(s => !s.IsNullOrWhiteSpace()).Select(s => s.Trim());
         }
 
         // Input string syntax: "(Type1.DP1).(Type2.DP2)"

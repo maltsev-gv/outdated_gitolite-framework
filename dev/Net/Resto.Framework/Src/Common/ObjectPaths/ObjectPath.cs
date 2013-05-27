@@ -118,7 +118,7 @@ namespace Resto.Framework.Common.ObjectPaths
         [NotNull]
         public static Path Merge<T>([NotNull] this IEnumerable<T> paths) where T : Path
         {
-            return PathsComposition.MergePaths(paths.UpCast<T, Path>());
+            return PathsComposition.MergePaths(paths);
         }
 
         public static IObservable<T> CreateObservableFor<T>([NotNull] this Path path, [NotNull] T trackingObject) where T : class
