@@ -896,6 +896,14 @@ namespace Resto.Framework.UI.Common
                 if (ContextAction != null)
                     ContextAction(this, new ContextMenuActionArgs(view.FocusedRowHandle, ActionType.EDIT));
             }
+            else if (e.KeyCode == Keys.Delete)
+            {
+                if (ContextAction != null)
+                {
+                    view.GetSelectedRows()
+                        .ForEach(x => ContextAction(this, new ContextMenuActionArgs(x, ActionType.REMOVE)));
+                }
+            }
             else if (view.FocusedColumn != null)
             {
                 if (e.KeyCode == Keys.Left)
