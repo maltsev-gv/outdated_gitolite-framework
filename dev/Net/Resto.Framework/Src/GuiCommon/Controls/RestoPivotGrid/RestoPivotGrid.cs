@@ -266,15 +266,14 @@ namespace Resto.Framework.UI.Common
                     BestFit(PivotArea.RowArea);
                 }
 
-                const int offset = 20;
-                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea);
-                PivotGridField fieldWithMaxWidth = fields.OrderByDescending(f => f.Width).First();
-                int maxRowIndex = fields.Max(f1 => f1.AreaIndex);
-                int maxWidth = fieldWithMaxWidth.AreaIndex * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
-                int maxWidthRowArea = (fields.Count - 1)*maxRowAreaColumnWidthInTreeMode +
-                                      fields.TakeLast(1).First().Width;
-                
-                foreach (var pivotGridField in fields.TakeWhile(f => f.AreaIndex < maxRowIndex).Where(f => f.Tag != null))
+                const int offset = 10;
+                List<PivotGridField> fieldsTree = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag != null).ToList();
+                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag == null).ToList();
+                PivotGridField fieldWithMaxWidth = fieldsTree.MaxBy(f => (f.AreaIndex - fields.Count) * maxRowAreaColumnWidthInTreeMode + f.Width).First();
+                int maxWidth = (fieldWithMaxWidth.AreaIndex - 1) * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
+                int maxWidthRowArea = (fieldsTree.Count) * maxRowAreaColumnWidthInTreeMode;
+
+                foreach (var pivotGridField in fieldsTree)
                 {
                     pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
                 }
@@ -282,9 +281,9 @@ namespace Resto.Framework.UI.Common
                 // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
                 if (maxWidth >= maxWidthRowArea)
                 {
-                    fields.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
+                    fieldsTree.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
                 }
-                fields.TakeLast(1).First().Width += offset;
+                fieldsTree.TakeLast(1).First().Width += offset;
             }
             OptionsCustomization.AllowResizing = !enable;
             TreeMode = enable;
