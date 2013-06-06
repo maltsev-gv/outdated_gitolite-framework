@@ -30,12 +30,12 @@ namespace Resto.Framework.UI.Common
         /// <param name="dataObject">Объект, который будет передан в обработчик нажатия</param>
         /// <param name="clickHandler">Обработчик нажатия элемента меню</param>
         /// <param name="beginGroup">true - нарисовать линию-разделитель групп</param>
-        public static void AddMenuItem(ViewMenu menu, string itemName, object dataObject, 
-            EventHandler clickHandler, bool beginGroup)
+        public static void AddMenuItem(ViewMenu menu, string itemName, object dataObject,
+                                       EventHandler clickHandler, bool beginGroup)
         {
-            DXMenuItem menuItem = new DXMenuItem(itemName, clickHandler);
-            menuItem.BeginGroup = beginGroup;
-            menuItem.Tag = dataObject;
+            if (menu == null)
+                return;
+            var menuItem = new DXMenuItem(itemName, clickHandler) {BeginGroup = beginGroup, Tag = dataObject};
             menu.Items.Add(menuItem);
         }
 
