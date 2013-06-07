@@ -204,6 +204,8 @@ namespace Resto.Framework.Common
 
         public static int MaxBlackListReasonLength = 500;
 
+        public static int MarketingSourceMaxLength = 60;
+
         #endregion
 
         #region Diagnostics
