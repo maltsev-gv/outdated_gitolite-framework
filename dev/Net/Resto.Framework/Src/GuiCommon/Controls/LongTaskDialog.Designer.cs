@@ -1,3 +1,5 @@
+using Resto.Framework.Properties;
+
 namespace Resto.Framework.UI.Common
 {
     partial class LongTaskDialog
@@ -44,7 +46,7 @@ namespace Resto.Framework.UI.Common
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(75, 23);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Отмена";
+            this.buttonCancel.Text = CurrencyResources.Cancellation;
             // 
             // labelWait
             // 
@@ -55,7 +57,7 @@ namespace Resto.Framework.UI.Common
             this.labelWait.Padding = new System.Windows.Forms.Padding(5);
             this.labelWait.Size = new System.Drawing.Size(394, 28);
             this.labelWait.TabIndex = 2;
-            this.labelWait.Text = "Пожалуйста, подождите...";
+            this.labelWait.Text = CurrencyResources.PleaseWait;
             // 
             // marqueeProgressBarControl
             // 
@@ -82,7 +84,7 @@ namespace Resto.Framework.UI.Common
             this.labelMessage.Padding = new System.Windows.Forms.Padding(5);
             this.labelMessage.Size = new System.Drawing.Size(394, 28);
             this.labelMessage.TabIndex = 4;
-            this.labelMessage.Text = "Происходит выполнение ";
+            this.labelMessage.Text = CurrencyResources.IsExecuted;
             // 
             // backgroundWorker
             // 
@@ -107,7 +109,7 @@ namespace Resto.Framework.UI.Common
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Выполнение";
+            this.Text = CurrencyResources.Performance;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.OnFormClosing);
             ((System.ComponentModel.ISupportInitialize)(this.marqueeProgressBarControl.Properties)).EndInit();
             this.ResumeLayout(false);
