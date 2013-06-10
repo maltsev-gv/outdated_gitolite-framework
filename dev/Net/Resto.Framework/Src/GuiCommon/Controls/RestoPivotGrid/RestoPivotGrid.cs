@@ -213,7 +213,7 @@ namespace Resto.Framework.UI.Common
         {
             if (filters.Any())
             {
-                filters.ForEach(f => f.Prepare(e));
+                filters.Where(f => f != null).ForEach(f => f.Prepare(e));
             }
 
             List<FieldValueCell> removedCells = new List<FieldValueCell>();
