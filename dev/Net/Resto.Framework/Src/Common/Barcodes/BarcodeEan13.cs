@@ -67,7 +67,10 @@ namespace Resto.Framework.Common.Barcodes
         /// </summary>
         public bool IsInternal
         {
-            get { return barcodeString[0] == InternalBarcodePrefix[0]; }
+            get
+            {
+                return barcodeString[0] == InternalBarcodePrefix[0];
+            }
         }
 
         /// <summary>
@@ -96,14 +99,19 @@ namespace Resto.Framework.Common.Barcodes
         /// Штрихкод не является внутренним (см. <see cref="IsInternal"/>)
         /// </exception>
         /// <seealso cref="IsInternal"/>
-        public uint BarcodeData
+        public int? BarcodeDataHash
         {
             get
             {
                 if (!IsInternal)
                     throw new InvalidOperationException();
 
-                return uint.Parse(barcodeString.Substring(2, 10));
+                uint result;
+                if (uint.TryParse(barcodeString.Substring(2, 10), out result))
+                {
+                    return (int)result;
+                }
+                return null;
             }
         }
 
@@ -273,18 +281,18 @@ namespace Resto.Framework.Common.Barcodes
 
         /// <summary>
         /// Создаёт и возвращает внутренний штрихкод с второй цифрой <paramref name="secondNum"/>
-        /// и остальными цифрами (с 3 по 12), получаемыми из <paramref name="barcodeData"/>.
+        /// и остальными цифрами (с 3 по 12), получаемыми из <paramref name="hash"/>.
         /// Контрольная сумма рассчитывается автоматически.
         /// </summary>
         /// <param name="secondNum">Вторая цифра штрихкода, от 0 до 9</param>
-        /// <param name="barcodeData">Остальные цифры штрихкода. Преобразуется в строку, которая дополняется слева символом «0» до десяти символов.</param>
+        /// <param name="hash">int который будет преобразован в штрих код</param>
         /// <returns>Созданный штрихкод</returns>
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="secondNum"/> меньше 0 или больше 9
         /// </exception>
-        public static BarcodeEan13 CreateInternalBarcode(int secondNum, uint barcodeData)
+        public static BarcodeEan13 CreateInternalBarcode(int secondNum, int hash)
         {
-            return new BarcodeEan13(secondNum, barcodeData.ToString("0000000000"));
+            return new BarcodeEan13(secondNum, ((uint)hash).ToString("0000000000"));
         }
 
         /// <summary>

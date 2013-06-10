@@ -1,4 +1,4 @@
-﻿<#@ template inherits="Microsoft.VisualStudio.TextTemplating.VSHost.ModelingTextTransformation" language="C#v3.5" debug="true" hostSpecific="true" #>
+﻿<#@ template language="C#" debug="true" hostSpecific="true" #>
 <#@ output extension="cs" encoding="utf-8" #>
 <#@ assembly name="System.Core" #>
 <#@ import namespace="System" #>
@@ -25,10 +25,6 @@ namespace Resto.Framework.Common.Currency
 
     public static partial class CurrencyHelper
     {
-		private static string GetResourceStringIfExists(string resourceName)
-        {
-            return CurrencyResources.ResourceManager.GetString(resourceName, CurrencyResources.Culture);
-        }
 
         static CurrencyHelper()
         {
@@ -40,7 +36,7 @@ namespace Resto.Framework.Common.Currency
 				<#= cur.FracPart #>, 
 				<#= cur.MaxPayInOut #>, 
 				<#= cur.Recalc ? "true" : "false" #>, 
-				CurrencyResources.<#=cur.Name#>Number, 
+				"<#=cur.Name#>Number", 
 				<#= cur.Male ? "true" : "false" #>,
                 <#= GetResName(cur, false, "1") #>, 
                 <#= GetResName(cur, false, "2") #>, 
@@ -69,7 +65,7 @@ namespace Resto.Framework.Common.Currency
     {
         if (forKop && cur.FracPart <= 0)
             return "string.Empty";
-        return string.Format("GetResourceStringIfExists(\"CurrencyConverter{0}{1}{2}\")", GetResName(cur, forKop), forKop ? "Kop" : "", suffix);
+        return string.Format("\"CurrencyConverter{0}{1}{2}\"", GetResName(cur, forKop), forKop ? "Kop" : "", suffix);
     } 
 
     static string GetResName(Currency cur, bool forKop) 

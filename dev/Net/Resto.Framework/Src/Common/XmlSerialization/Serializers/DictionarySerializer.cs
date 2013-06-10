@@ -44,7 +44,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             return clone;
         }
 
-        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T value, bool byValue, [NotNull] ISerializationContext context)
+        public override void WriteElementContent([NotNull] XmlWriter writer, [NotNull] T value, bool byValue,
+            [NotNull] ISerializationContext context, SerializationMetadata metadata)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -56,13 +57,13 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             foreach (var kvp in value)
             {
-                keySerializer.WriteElement(KeyTag, writer, kvp.Key, false, context);
-                valueSerializer.WriteElement(ValTag, writer, kvp.Value, false, context);
+                keySerializer.WriteElement(KeyTag, writer, kvp.Key, false, context, SerializationMetadata.Empty);
+                valueSerializer.WriteElement(ValTag, writer, kvp.Value, false, context, SerializationMetadata.Empty);
             }
         }
 
         [NotNull]
-        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context)
+        public override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -83,7 +84,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                         if (reader.Name != KeyTag)
                             throw new SerializerException("Dictionary key element should be named <" + KeyTag + ">, not " + reader.Name);
 
-                        var keyItem = keySerializer.ReadElement(reader, false, context);
+                        var keyItem = keySerializer.ReadElement(reader, false, context, SerializationMetadata.Empty);
                         var valueItem = ReadValue(reader, context);
                         // ReSharper disable CompareNonConstrainedGenericWithNull
                         if (keyItem != null)
@@ -128,7 +129,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                         if (reader.Name != ValTag)
                             throw new SerializerException("Dictionary value element should be named <" + ValTag + ">, not " + reader.Name);
 
-                        return valueSerializer.ReadElement(reader, false, context);
+                        return valueSerializer.ReadElement(reader, false, context, SerializationMetadata.Empty);
 
                     case XmlNodeType.EndElement:
                         throw new SerializerException("Cannot read dictionary value: unexpected close tag");

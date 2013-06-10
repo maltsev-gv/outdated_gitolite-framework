@@ -1,79 +1,109 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Collections.Specialized;
 using System.Linq;
+using System.Text;
 using Resto.Framework.Properties;
 using System.Globalization;
 
 namespace Resto.Framework.Common.Currency
 {
     /// <summary>
-    /// Информация про формам валюты в разных падежах
-    /// </summary>
-    public sealed class CurrencyCasesInfo
-    {
-        public readonly bool Male;
-        public readonly string SeniorOne, SeniorTwo, SeniorFive;
-        public readonly string JuniorOne, JuniorTwo, JuniorFive;
-        public readonly string Description;
-
-        public CurrencyCasesInfo(bool male, string description, string seniorOne, string seniorTwo, string seniorFive, string juniorOne, string juniorTwo, string juniorFive)
-        {
-            Male = male;
-            SeniorOne = seniorOne;
-            Description = description;
-            SeniorTwo = seniorTwo;
-            SeniorFive = seniorFive;
-            JuniorOne = juniorOne;
-            JuniorTwo = juniorTwo;
-            JuniorFive = juniorFive;
-        }
-    };
-
-    /// <summary>
-    /// Список для поддержки дополнительных вариантов имен валют.
-    /// </summary>
-    public enum CurrencyNameType
-    {
-        /// именительный падеж (Кто? Что?) единственное число
-        NominativeOne = 0,      // рубль
-        /// именительный падеж (Кто? Что?) множественное число
-        NominativeMany,         // рубли
-        /// для чеков
-        Forcheck,
-        /// родительный падеж (Кого? Чего?)
-        GenetiveOne,            // рубля
-        GenetiveMany,           // рублей
-        /// дательный падеж (Кому? Чему?)
-        DativeOne,              // рублю
-        DativeMany,             // рублям
-        // винительный падеж (Кого? Что?)
-        AccusativeOne,          // рубль
-        AccusativeMany,         // рубли
-        // творительный падеж (Кем? Чем?)
-        InstrumentalOne,        // рублем
-        InstrumentalMany,       // рублями
-        // предложный падеж (О ком? О чем?)
-        PrepositionalOne,       // рубле
-        PrepositionalMany       // рублях
-    }
-
-    /// <summary>
     /// Класс для получения настроек валюты в системе (GUI,отчёты).
     /// </summary>
     public static partial class CurrencyHelper
     {
-        public static readonly int[] DefaultDenominations = new[] { 1, 5, 10, 50, 100, 500, 1000, 5000 };
-        private static readonly HybridDictionary currencyTypes = new HybridDictionary();
+        /// <summary>
+        /// Список падежей для форматирования валюты
+        /// </summary>
+        public enum Case
+        {
+            /// именительный падеж (Кто? Что?) единственное число
+            NominativeOne = 0, // рубль
+            /// именительный падеж (Кто? Что?) множественное число
+            NominativeMany, // рубли
+            /// для чеков
+            Forcheck,
+
+            /// родительный падеж (Кого? Чего?)
+            GenetiveOne, // рубля
+            GenetiveMany, // рублей
+            /// дательный падеж (Кому? Чему?)
+            DativeOne, // рублю
+            DativeMany, // рублям
+            // винительный падеж (Кого? Что?)
+            AccusativeOne, // рубль
+            AccusativeMany, // рубли
+            // творительный падеж (Кем? Чем?)
+            InstrumentalOne, // рублем
+            InstrumentalMany, // рублями
+            // предложный падеж (О ком? О чем?)
+            PrepositionalOne, // рубле
+            PrepositionalMany // рублях
+        }
+
+        internal sealed class CurrencyCaseInfo
+        {
+            public readonly string ResourceName;
+            public readonly string DefaultValue;
+
+            internal CurrencyCaseInfo(string resourceName, string defaultValue)
+            {
+                ResourceName = resourceName;
+                DefaultValue = defaultValue;
+            }
+        }
+
+        /// <summary>
+        /// Информация о валюте
+        /// </summary>
+        internal sealed class CurrencyCasesInfo
+        {
+            public readonly bool Male;
+            public readonly Dictionary<Case, CurrencyCaseInfo> seniorCases = new Dictionary<Case, CurrencyCaseInfo>();
+            public readonly Dictionary<Case, CurrencyCaseInfo> juniorCases = new Dictionary<Case, CurrencyCaseInfo>();
+            public readonly string DescriptionResName;
+            public readonly string DefaultDescription;
+
+            private static string GetCase(Dictionary<Case, CurrencyCaseInfo> cases, Case currencyCase, CultureInfo culture)
+            {
+                var info = cases.GetOrDefault(currencyCase);
+                if (info == null) return string.Empty;
+                return culture == null
+                           ? info.DefaultValue
+                           : GetResourceStringIfExists(info.ResourceName);                
+            }
+
+            public string GetSeniorCase(Case currencyCase, CultureInfo culture)
+            {
+                return GetCase(seniorCases, currencyCase, culture);
+            }
+
+            public string GetJuniorCase(Case currencyCase, CultureInfo culture)
+            {
+                return GetCase(juniorCases, currencyCase, culture);
+            }
+
+            public CurrencyCasesInfo(bool male, string descriptionResName)
+            {
+                Male = male;
+                DescriptionResName = descriptionResName;
+                DefaultDescription = GetResourceStringIfExists(descriptionResName);
+            }
+        };
+
+        public static readonly int[] DefaultDenominations = new[] {1, 5, 10, 50, 100, 500, 1000, 5000};
         private static readonly Dictionary<string, int> currencyToFractionalPartLength = new Dictionary<string, int>();
         private static readonly Dictionary<string, decimal> currencyToMaxPayInOutSum = new Dictionary<string, decimal>();
-        private static readonly Dictionary<string, bool> calculateSumOnCashRegisterDictionary = new Dictionary<string, bool>();
-        private static readonly HybridDictionary currencies = new HybridDictionary();
 
-        public static HybridDictionary Currencies
+        private static readonly Dictionary<string, bool> calculateSumOnCashRegisterDictionary =
+            new Dictionary<string, bool>();
+
+        private static readonly Dictionary<string, CurrencyCasesInfo> currencies =
+            new Dictionary<string, CurrencyCasesInfo>();
+
+        public static Dictionary<string, string> GetRegisteredCurrencies()
         {
-            get { return currencies; }
+            return currencies.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.DefaultDescription);
         }
 
         private static ICurrencyProvider cachedCurrencyProvider;
@@ -98,66 +128,61 @@ namespace Resto.Framework.Common.Currency
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="isoName"></param>
-        /// <param name="fractionalPartLength">Длина дробной части (количество значимых цифр после запятой) регистрируемой валюты 
-        /// (например, у узбекского сома не существует "копеек", поэтому этот параметр в этом случае равен 0,
-        /// у рублей или долларов, соотвественно равен 2)
-        /// </param>
-        /// <param name="male">Мужской ли род</param>
-        /// <param name="seniorOne">Название типа "один рубль"</param>
-        /// <param name="seniorMany">Название типа "рубли"</param>
-        /// <param name="seniorForCheck">Название для чека типа "в рублях"</param>
-        /// <param name="seniorTwo">Название типа "два рубля"</param>
-        /// <param name="seniorFive">Название типа "пять рубля"</param>
-        /// <param name="maxPayInOutSum">Наксимальная сумма внесения</param>
-        /// <param name="calculateSumOnCashRegister">Флаг, указывает передавать ли на ФР стоимость одной единицы и количество
-        /// или подсчитывать итоговую сумму в соотвествии с настройками валюты и в качестве количева передавать единиц.
-        /// Сделано для валюты "Рубли без копеек". С появлением суммовых скидок, можно будет убрать (валюту и флаг).</param>
-        /// <param name="description">Описание</param>
-        /// <param name="juniorOne">Название типа "одна копейка"</param>
-        /// <param name="juniorTwo">Название типа "две копейки"</param>
-        /// <param name="juniorFive">Название типа "пять копеек"</param>
-        /// <param name="dativeOne"> </param>
-        /// <param name="dativeMany"> </param>
-        /// <param name="accusativeOne"> </param>
-        /// <param name="accusativeMany"> </param>
-        /// <param name="instrumentalOne"> </param>
-        /// <param name="instrumentalMany"> </param>
-        /// <param name="prepositionalOne"> </param>
-        private static void Register(string isoName, int fractionalPartLength,
-          decimal maxPayInOutSum, bool calculateSumOnCashRegister,
-            string description, bool male, 
-            string seniorOne, string seniorTwo, string seniorFive, string seniorForCheck, string seniorMany,
-            string juniorOne, string juniorTwo, string juniorFive,
-
-            string dativeOne, string dativeMany, string accusativeOne, string accusativeMany,
-            string instrumentalOne, string instrumentalMany, string prepositionalOne)
+        private static string GetResourceStringIfExists(string resourceName)
         {
-            var types = new HybridDictionary();
-            if (!string.IsNullOrEmpty(seniorOne)) types.Add(CurrencyNameType.NominativeOne, seniorOne);
-            if (!string.IsNullOrEmpty(seniorMany)) types.Add(CurrencyNameType.NominativeMany, seniorMany);
-            if (!string.IsNullOrEmpty(seniorForCheck)) types.Add(CurrencyNameType.Forcheck, seniorForCheck);
-            if (!string.IsNullOrEmpty(seniorTwo)) types.Add(CurrencyNameType.GenetiveOne, seniorTwo);
-            if (!string.IsNullOrEmpty(seniorFive)) types.Add(CurrencyNameType.GenetiveMany, seniorFive);
-            if (!string.IsNullOrEmpty(dativeOne)) types.Add(CurrencyNameType.DativeOne, dativeOne);
-            if (!string.IsNullOrEmpty(dativeMany)) types.Add(CurrencyNameType.DativeMany, dativeMany);
-            if (!string.IsNullOrEmpty(accusativeOne)) types.Add(CurrencyNameType.AccusativeOne, accusativeOne);
-            if (!string.IsNullOrEmpty(accusativeMany)) types.Add(CurrencyNameType.AccusativeMany, accusativeMany);
-            if (!string.IsNullOrEmpty(instrumentalOne)) types.Add(CurrencyNameType.InstrumentalOne, instrumentalOne);
-            if (!string.IsNullOrEmpty(instrumentalMany)) types.Add(CurrencyNameType.InstrumentalMany, instrumentalMany);
-            if (!string.IsNullOrEmpty(prepositionalOne)) types.Add(CurrencyNameType.PrepositionalOne, prepositionalOne);
-            if (!string.IsNullOrEmpty(seniorForCheck)) types.Add(CurrencyNameType.PrepositionalMany, seniorForCheck);
-            currencyTypes.Add(isoName, types);
+            return GetResourceStringIfExists(resourceName, CurrencyResources.Culture);
+        }
+
+        private static string GetResourceStringIfExists(string resourceName, CultureInfo culture)
+        {
+            return CurrencyResources.ResourceManager.GetString(resourceName, culture);
+        }
+
+        private static void SetCase(IDictionary<Case, CurrencyCaseInfo> store, Case currencyCase, string resourceName)
+        {
+            if (string.IsNullOrEmpty(resourceName))
+                return;
+
+            store.Add(currencyCase, new CurrencyCaseInfo(resourceName, GetResourceStringIfExists(resourceName)));
+        }
+
+        private static void Register(string isoName, int fractionalPartLength,
+                                     decimal maxPayInOutSum, bool calculateSumOnCashRegister,
+                                     string descriptionResName, bool male,
+                                     string seniorOneResName, string seniorTwoResName, string seniorFiveResName,
+                                     string seniorForCheckResName, string seniorManyResName,
+                                     string juniorOneResName, string juniorTwoResName, string juniorFiveResName,
+
+                                     string dativeOneResName, string dativeManyResName, string accusativeOneResName,
+                                     string accusativeManyResName,
+                                     string instrumentalOneResName, string instrumentalManyResName,
+                                     string prepositionalOneResName)
+        {
+            var info = new CurrencyCasesInfo(male, descriptionResName);
+
+            SetCase(info.seniorCases, Case.NominativeOne, seniorOneResName);
+            SetCase(info.seniorCases, Case.NominativeMany, seniorManyResName);
+            SetCase(info.seniorCases, Case.Forcheck, seniorForCheckResName);
+            SetCase(info.seniorCases, Case.GenetiveOne, seniorTwoResName);
+            SetCase(info.seniorCases, Case.GenetiveMany, seniorFiveResName);
+            SetCase(info.seniorCases, Case.DativeOne, dativeOneResName);
+            SetCase(info.seniorCases, Case.DativeMany, dativeManyResName);
+            SetCase(info.seniorCases, Case.AccusativeOne, accusativeOneResName);
+            SetCase(info.seniorCases, Case.AccusativeMany, accusativeManyResName);
+            SetCase(info.seniorCases, Case.InstrumentalOne, instrumentalOneResName);
+            SetCase(info.seniorCases, Case.InstrumentalMany, instrumentalManyResName);
+            SetCase(info.seniorCases, Case.PrepositionalOne, prepositionalOneResName);
+            SetCase(info.seniorCases, Case.PrepositionalMany, seniorForCheckResName);
+
+            SetCase(info.juniorCases, Case.NominativeOne, juniorOneResName);
+            SetCase(info.juniorCases, Case.GenetiveOne, juniorTwoResName);
+            SetCase(info.juniorCases, Case.GenetiveMany, juniorFiveResName);
+
+            currencies.Add(isoName, info);
 
             currencyToFractionalPartLength.Add(isoName, fractionalPartLength);
             currencyToMaxPayInOutSum.Add(isoName, maxPayInOutSum);
             calculateSumOnCashRegisterDictionary[isoName] = calculateSumOnCashRegister;
-
-            var info = new CurrencyCasesInfo(male, description, seniorOne, seniorTwo, seniorFive, juniorOne, juniorTwo, juniorFive);
-            currencies.Add(isoName, info);
         }
 
         /// <summary>
@@ -173,30 +198,42 @@ namespace Resto.Framework.Common.Currency
         /// Возвращает наименование основной ед. изм. валюты с учётом запрашиваемого типа, если тип не указан
         /// возвращает полное наименование валюты.
         /// </summary>
-        public static string GetCurrencyNameType(CurrencyNameType? type)
+        public static string GetCurrencyNameType(Case? type)
         {
-            return GetCurrencyNameType(CurrencyProvider.Currency, type);
+            return GetCurrencyNameType(CurrencyProvider.Currency, type, null);
         }
 
         public static string GetFullName(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, null);
+            return GetCurrencyNameType(currency, null, null);
         }
 
-        private static string GetCurrencyNameType(this ICurrency currency, CurrencyNameType? type)
+        public static string GetFullName(this ICurrency currency, CultureInfo culture)
+        {
+            return GetCurrencyNameType(currency, null, culture);
+        }
+
+        private static string GetCurrencyNameType(this ICurrency currency, Case? type)
+        {
+            return GetCurrencyNameType(currency, type, null);
+        }
+
+        private static string GetCurrencyNameType(this ICurrency currency, Case? type, CultureInfo culture)
         {
             var isoName = currency.IsoName;
+            CurrencyCasesInfo info;
+            if (!currencies.TryGetValue(isoName, out info))
+                return string.Empty;
 
-            if (type.HasValue)
+            if (type == null)
             {
-                if (currencyTypes.Contains(isoName))
-                {
-                    return (string)((HybridDictionary)(currencyTypes[isoName]))[type];
-                }
+                return culture == null
+                           ? info.DefaultDescription
+                           : GetResourceStringIfExists(info.DescriptionResName, culture);
             }
-            return currencies.Contains(isoName) ? ((CurrencyCasesInfo)currencies[isoName]).Description : string.Empty;            
-        }
 
+            return info.GetSeniorCase(type.Value, culture);
+        }
 
         /// <summary>
         /// Преобразует число и возвращает его в строковой(печатной) форме.
@@ -214,15 +251,14 @@ namespace Resto.Framework.Common.Currency
         public static string CreateCurrencyStr(this decimal value, ICurrency currency)
         {
             var isoName = currency.IsoName;
-            if (!currencies.Contains(isoName))
+            if (!currencies.ContainsKey(isoName))
                 throw new ArgumentOutOfRangeException("value", string.Format(CurrencyResources.CurrencyConvertercCurrencyNotRegistered, currency));
 
-            var info = (CurrencyCasesInfo)currencies[isoName];
+            var info = currencies[isoName];
             return MoneyToString(value, info.Male,
-                                 info.SeniorOne, info.SeniorTwo, info.SeniorFive,
-                                 info.JuniorOne, info.JuniorTwo, info.JuniorFive);           
+                                 info.GetSeniorCase(Case.NominativeOne, null), info.GetSeniorCase(Case.GenetiveOne, null), info.GetSeniorCase(Case.GenetiveMany, null),
+                                 info.GetJuniorCase(Case.NominativeOne, null), info.GetJuniorCase(Case.GenetiveOne, null), info.GetJuniorCase(Case.GenetiveMany, null));
         }
-
 
         /// <summary>
         /// Получает по имени валюты длину ее дробной части 
@@ -251,6 +287,11 @@ namespace Resto.Framework.Common.Currency
             {
                 return CurrencyProvider.Currency.FractionalPartLength();
             }
+        }
+
+        public static decimal CurrentCurrencyMinimumDenomination
+        {
+            get { return CurrencyProvider.Currency.MinimumDenomination; }
         }
 
         public static ICollection<int> CurrencyDenominations
@@ -283,7 +324,12 @@ namespace Resto.Framework.Common.Currency
         /// </summary>
         public static bool CalculateItemSumOnCashRegister
         {
-            get { return calculateSumOnCashRegisterDictionary[CurrencyProvider.Currency.IsoName]; }
+            get
+            {
+                return
+                    CurrentCurrencyMinimumDenomination == 0m &&
+                    calculateSumOnCashRegisterDictionary[CurrencyProvider.Currency.IsoName];
+            }
         }
 
         /// <summary>
@@ -293,12 +339,12 @@ namespace Resto.Framework.Common.Currency
         /// <returns>Округленное значение</returns>
         public static decimal CurrencySpecificMoneyRound(this decimal money)
         {
-            return money.MoneyRound(CurrentCurrencyFractionalPartLength);
+            return money.MoneyRound(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
         }
 
         public static decimal CurrencySpecificMoneyRound(this decimal money, ICurrency currency)
         {
-            return money.MoneyRound(currency.FractionalPartLength());
+            return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
         /// <summary>
@@ -310,7 +356,7 @@ namespace Resto.Framework.Common.Currency
         /// <returns></returns>
         public static Decimal[] CurrencySpecificDistributeUniformly(Decimal[] sums, Decimal expectedSum)
         {
-            return MoneyUtils.DistributeUniformly(sums, expectedSum, CurrentCurrencyFractionalPartLength);
+            return MoneyUtils.DistributeUniformly(sums, expectedSum, CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
         }
 
         /// <summary>
@@ -448,9 +494,9 @@ namespace Resto.Framework.Common.Currency
                                            ? currency.FractionalPartLength()
                                            : Math.Min(currency.FractionalPartLength(), 0);
 
-            return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrEmptyOrWhiteSpace()
-                       ? money.MoneyToString(fractionalPartLength, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
-                       : money.MoneyToString(fractionalPartLength);            
+            return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrWhiteSpace()
+                       ? money.MoneyToString(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
+                       : money.MoneyToString(fractionalPartLength, currency.MinimumDenomination);            
         }
 
         /// <summary>
@@ -506,12 +552,12 @@ namespace Resto.Framework.Common.Currency
         /// </returns>
         public static string MoneyToStringForPrint(this decimal money)
         {
-            return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength);
+            return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
         }
 
         public static string MoneyToStringForPrint(this decimal money, ICurrency currency)
         {
-            return money.MoneyToStringForPrint(currency.FractionalPartLength());
+            return money.MoneyToStringForPrint(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
         /// <summary>
@@ -578,7 +624,7 @@ namespace Resto.Framework.Common.Currency
             if (minus) r.Insert(0, CurrencyResources.CurrencyConverterMinus);
 
             //r.Append(remainder.ToString("00 "));
-            //r.Append(CurrencyNumber.Case(remainder, juniorOne, juniorTwo, juniorFive));
+            //r.Append(CurrencyNumber.Case(remainder, juniorOneResName, juniorTwoResName, juniorFiveResName));
 
             if (!String.IsNullOrEmpty(juniorOne) && !String.IsNullOrEmpty(juniorTwo) &&
                 !String.IsNullOrEmpty(juniorFive))
@@ -588,7 +634,7 @@ namespace Resto.Framework.Common.Currency
                     r.Append(" ");
                 }
                 r.Append(remainder.ToString("00 "));
-                r.Append(Case(remainder, juniorOne, juniorTwo, juniorFive));
+                r.Append(GetCase(remainder, juniorOne, juniorTwo, juniorFive));
             }
 
             //Делаем первую букву заглавной
@@ -639,7 +685,7 @@ namespace Resto.Framework.Common.Currency
                 r.Append(frac20[num % 10]);
             }
 
-            r.Append(Case(num, one, two, five));
+            r.Append(GetCase(num, one, two, five));
 
             if (r.Length != 0) r.Append(" ");
             return r.ToString();
@@ -665,7 +711,7 @@ namespace Resto.Framework.Common.Currency
             CurrencyResources.CurrencyNumber70, CurrencyResources.CurrencyNumber80, CurrencyResources.CurrencyNumber90
         };
 
-        private static string Case(long val, string one, string two, string five)
+        private static string GetCase(long val, string one, string two, string five)
         {
             var t = (val % 100 > 20) ? val % 10 : val % 20;
 

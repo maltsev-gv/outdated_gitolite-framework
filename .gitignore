@@ -13,5 +13,6 @@ dev/Java/Framework/Licensing/build/
 
 #files
 *.[Rr]e[Ss]harper
-*DotSettings*
+*.user
+*.suo
 sys$command

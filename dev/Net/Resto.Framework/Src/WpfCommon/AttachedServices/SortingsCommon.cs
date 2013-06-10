@@ -5,9 +5,11 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Data;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Common.DependencyPropertyWrappers;
 using Resto.Framework.Common.DependencyTracking;
@@ -46,10 +48,24 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             var memberExpression = Expression.Property(Expression.Convert(parameterExpression, obj.GetType()), splittedProperties[0]);
 
             for (var i = 1; i < splittedProperties.Length; i++)
-                memberExpression = Expression.Property(memberExpression, splittedProperties[i]);
+                memberExpression = Expression.Property(memberExpression, GetPropertyInfo(memberExpression.Type, splittedProperties[i]));
 
             var lambdaExpression = Expression.Lambda(Expression.Convert(memberExpression, typeof(IComparable)), parameterExpression);
             getter = (Func<object, IComparable>)lambdaExpression.Compile();
+        }
+
+        /// <summary>
+        /// Выполняет поиск свойства по указанному типу.
+        /// Для интерфейсов невозможно напрямую получить свойство базового интерфейса,
+        /// поэтому необходимо получать его через базовый тип.
+        /// </summary>
+        [NotNull]
+        private static PropertyInfo GetPropertyInfo(Type type, string propertyName)
+        {
+            return type.GetProperty(propertyName)
+                ?? type.GetInterfaces()
+                       .Select(baseType => baseType.GetProperty(propertyName))
+                       .First(propertyInfo => propertyInfo != null);
         }
     }
 
@@ -57,7 +73,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
     {
         public AscendingPropertyComparer(string propertyName)
             : base(propertyName)
-        {}
+        { }
 
         public int Compare(object x, object y)
         {
@@ -332,7 +348,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #region Methods
         private static ObjectPath.Path GetObjectPath(string assemblyNameString, string namespacesString, string sortingDataPathsString)
         {
-            if (assemblyNameString.IsNullOrEmptyOrWhiteSpace() || namespacesString.IsNullOrEmptyOrWhiteSpace() || sortingDataPathsString.IsNullOrEmptyOrWhiteSpace())
+            if (assemblyNameString.IsNullOrWhiteSpace() || namespacesString.IsNullOrWhiteSpace() || sortingDataPathsString.IsNullOrWhiteSpace())
                 return null;
 
             assemblyNameString = assemblyNameString.Trim();
@@ -390,14 +406,14 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         // Returns: ["Resto.Front.Model", "Resto.Front.Model.Reserves"]
         private static IEnumerable<string> GetNamespacesList(string namespaces)
         {
-            return namespaces.Split(';').Where(s => !s.IsNullOrEmptyOrWhiteSpace()).Select(s => s.Trim());
+            return namespaces.Split(';').Where(s => !s.IsNullOrWhiteSpace()).Select(s => s.Trim());
         }
 
         // Input string syntax: "(Type1.DP1).(Type2.DP2);(Type3.DP3).(Type4.DP4)"
         // Returns: ["(Type1.DP1).(Type2.DP2)", "(Type3.DP3).(Type4.DP4)"]
         private static IEnumerable<string> GetChainPaths(string paths)
         {
-            return paths.Split(';').Where(s => !s.IsNullOrEmptyOrWhiteSpace()).Select(s => s.Trim());
+            return paths.Split(';').Where(s => !s.IsNullOrWhiteSpace()).Select(s => s.Trim());
         }
 
         // Input string syntax: "(Type1.DP1).(Type2.DP2)"

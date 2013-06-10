@@ -7,7 +7,7 @@
         /// </summary>
         public static string GetNominativeOne(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.NominativeOne);
+            return GetCurrencyNameType(currency, Case.NominativeOne);
         }
 
         /// <summary>
@@ -23,7 +23,7 @@
         /// </summary>
         public static string GetNominativeMany(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.NominativeMany);
+            return GetCurrencyNameType(currency, Case.NominativeMany);
         }
 
         /// <summary>
@@ -39,7 +39,7 @@
         /// </summary>
         public static string GetGenetiveOne(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.GenetiveOne);
+            return GetCurrencyNameType(currency, Case.GenetiveOne);
         }
 
         /// <summary>
@@ -55,7 +55,7 @@
         /// </summary>
         public static string GetGenetiveMany(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.GenetiveMany);
+            return GetCurrencyNameType(currency, Case.GenetiveMany);
         }
 
         /// <summary>
@@ -71,7 +71,7 @@
         /// </summary>
         public static string GetDativeOne(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.DativeOne);
+            return GetCurrencyNameType(currency, Case.DativeOne);
         }
 
         /// <summary>
@@ -87,7 +87,7 @@
         /// </summary>
         public static string GetDativeMany(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.DativeMany);
+            return GetCurrencyNameType(currency, Case.DativeMany);
         }
 
         /// <summary>
@@ -103,7 +103,7 @@
         /// </summary>
         public static string GetAccusativeOne(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.AccusativeOne);
+            return GetCurrencyNameType(currency, Case.AccusativeOne);
         }
 
         /// <summary>
@@ -119,7 +119,7 @@
         /// </summary>
         public static string GetAccusativeMany(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.AccusativeMany);
+            return GetCurrencyNameType(currency, Case.AccusativeMany);
         }
 
         /// <summary>
@@ -135,7 +135,7 @@
         /// </summary>
         public static string GetInstrumentalOne(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.InstrumentalOne);
+            return GetCurrencyNameType(currency, Case.InstrumentalOne);
         }
 
         /// <summary>
@@ -151,7 +151,7 @@
         /// </summary>
         public static string GetInstrumentalMany(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.InstrumentalMany);
+            return GetCurrencyNameType(currency, Case.InstrumentalMany);
         }
 
         /// <summary>
@@ -167,7 +167,7 @@
         /// </summary>
         public static string GetPrepositionalOne(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.PrepositionalOne);
+            return GetCurrencyNameType(currency, Case.PrepositionalOne);
         }
 
         /// <summary>
@@ -183,7 +183,7 @@
         /// </summary>
         public static string GetPrepositionalMany(this ICurrency currency)
         {
-            return GetCurrencyNameType(currency, CurrencyNameType.PrepositionalMany);
+            return GetCurrencyNameType(currency, Case.PrepositionalMany);
         }
 
         /// <summary>

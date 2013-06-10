@@ -68,7 +68,7 @@ namespace Resto.Framework.Localization
 
             string directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
-            var resFileName = Path.Combine(directory, Path.Combine(resourceFolder, localisedFileName));
+            var resFileName = Path.Combine(directory, resourceFolder, localisedFileName);
             return resFileName;
         }
 
@@ -93,7 +93,7 @@ namespace Resto.Framework.Localization
 
             string localizedFileName = string.Format("{0}.{1}{2}", Path.GetFileNameWithoutExtension(fileName), cultureName, resourceFileExtension);
 
-            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), Path.Combine(resourceFolder, localizedFileName));
+            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), resourceFolder, localizedFileName);
         }
 
         [NotNull]
@@ -118,7 +118,7 @@ namespace Resto.Framework.Localization
             string localizedFileName = string.Format("{0}.x-{1}-{2}{3}", Path.GetFileNameWithoutExtension(fileName),
                                                      cultureName, localeVariant, resourceFileExtension);
 
-            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), Path.Combine(resourceFolder, localizedFileName));
+            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), resourceFolder, localizedFileName);
         }
 
         private static void LoadResourcesFromFile(string filePath, ResourceManager resourceManager,

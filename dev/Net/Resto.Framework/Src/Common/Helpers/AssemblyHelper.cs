@@ -71,9 +71,10 @@ namespace Resto.Framework.Common
         /// <param name="typeName">Имя типа</param>
         /// <param name="separateDomain">true - сборка будет загружена в отдельный домен / false - в текущий</param>
         /// <param name="domain">AppDomain, куда загружена сборка</param>
+        /// <param name="args">Аргументы, которые будут переданы в конструктор <see cref="typeName"/>.</param>
         /// <returns>Типизированный экземпляр объекта</returns>
         public static T GetInstanceFrom<T>(string assemblyNameOrPath, string typeName, bool separateDomain,
-            out AppDomain domain)
+            out AppDomain domain, params object[] args)
         {
             // получаем путь к сборке
             var assemblyPath = assemblyNameOrPath;
@@ -90,24 +91,14 @@ namespace Resto.Framework.Common
             logWrapper.Log.DebugFormat("Try to load assembly {0} and create instance of {1}",
                 assemblyPath, typeName);
 
-            if (separateDomain)
-            {
-                // создаем домен приложения и загружаем в него сборку
-                AppDomainSetup setup =
-                    new AppDomainSetup
-                        {
-                            ApplicationBase = AppDomain.CurrentDomain.BaseDirectory
-                        };
+            domain = separateDomain
+                // создаем домен приложения и загружаем в него сборку                
+                ? AppDomain.CreateDomain(assemblyPath, null, new AppDomainSetup { ApplicationBase = AppDomain.CurrentDomain.BaseDirectory })
+                : AppDomain.CurrentDomain;
 
-                domain = AppDomain.CreateDomain(assemblyPath, null, setup);
-            }
-            else
-            {
-                domain = AppDomain.CurrentDomain;
-            }
-
-            // получаем инстанс объекта
-            object instance = domain.CreateInstanceFromAndUnwrap(assemblyPath, typeName);
+            // получаем экземпляр объекта
+            const BindingFlags constructorDefault = BindingFlags.Instance | BindingFlags.Public | BindingFlags.CreateInstance;
+            var instance = domain.CreateInstanceFromAndUnwrap(assemblyPath, typeName, false, constructorDefault, null, args, null, null);
 
             if (instance == null)
             {

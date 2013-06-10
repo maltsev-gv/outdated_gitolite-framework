@@ -56,7 +56,7 @@ namespace Resto.Framework.Common.Phone
 
             Match match = PhoneRegex.Match(phone);
             return match.Success && match.Groups.Count == 6 &&
-                   match.Groups.OfType<Group>().Take(6).All(g => g.Success && !g.Value.IsNullOrEmptyOrWhiteSpace());
+                   match.Groups.OfType<Group>().Take(6).All(g => g.Success && !g.Value.IsNullOrWhiteSpace());
         }
 
         private static bool IsRussianUser(string cultureName)
