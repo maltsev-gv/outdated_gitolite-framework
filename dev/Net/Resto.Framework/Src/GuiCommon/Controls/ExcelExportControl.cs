@@ -199,6 +199,7 @@ namespace Resto.Framework.UI.Common
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; set; }
 
+        [Localizable(true)]
         public string Header { get; set; }
         /// <summary>
         /// Функция, определяющая фильтрацию выводимых данных
