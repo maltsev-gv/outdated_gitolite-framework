@@ -206,6 +206,8 @@ namespace Resto.Framework.Common
 
         public static int MarketingSourceMaxLength = 60;
 
+        public static int MaxGuestName = 255;
+
         #endregion
 
         #region Diagnostics
