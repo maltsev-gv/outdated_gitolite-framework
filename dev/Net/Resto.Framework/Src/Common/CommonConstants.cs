@@ -299,5 +299,14 @@ namespace Resto.Framework.Common
         public const decimal MaxReculculateSum = 1000000000m;
 
         #endregion
+
+        #region Cash register
+
+        /// <summary>
+        /// Номер регистра ФР по умолчанию.
+        /// </summary>
+        public const int DefaultPaymentTypeRegisterNumber = -1;
+
+        #endregion
     }
 }
