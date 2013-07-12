@@ -93,6 +93,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\Barcodes\BarcodeEan13Test.cs" />
+    <Compile Include="Common\Barcodes\BarcodeEan8Test.cs" />
     <Compile Include="Common\CardProcessor\MaskMatcherTest.cs" />
     <Compile Include="Common\CommandLineParametersTest.cs" />
     <Compile Include="Common\Print\TableFunctionalTest.cs" />

@@ -164,6 +164,8 @@ namespace Resto.Framework.Common
 
         public const int StreetNameMaxLength = 60;
 
+        public const int MaxDeliveryRegionNameLength = 25;
+
         public const int MaxDeliveryProblemCommentLength = 1000;
 
         public const int MaxAddressAdditionalInfoLength = 500;

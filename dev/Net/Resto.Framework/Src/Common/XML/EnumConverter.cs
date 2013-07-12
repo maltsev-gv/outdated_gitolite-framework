@@ -10,7 +10,7 @@ namespace Resto.Framework.Xml
     {
         private const string OldSeparator = "|";
 
-        private readonly Type enumType;
+        protected readonly Type enumType;
         private readonly Dictionary<object, string> valueToString;
         private readonly Dictionary<string, object> stringToValue;
 
