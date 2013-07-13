@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using Resto.Framework.Common.Phone;
 
 // TODO <ap> priotize exact needle matches
 // ReSharper disable InvokeAsExtensionMethod
@@ -21,6 +22,7 @@ namespace Resto.Framework.Common.Search
         private readonly List<SearcherPropertyInfo<TObj>> properties = new List<SearcherPropertyInfo<TObj>>();
         internal bool NeedParseDecimal { get; private set; }
         internal bool NeedParseDigits { get; private set; }
+        internal bool NeedParsePhones { get; private set; }
 
         private static readonly List<Type> StringTypes = new List<Type> {
             typeof(string), typeof(char)
@@ -40,7 +42,7 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.StringStartsWith, (o, sn) => SearchStringStartsWith(Convert.ToString(o), sn) },
                     { SearcherPropertyMode.StringDigitsInclude, (o, sn) => SearchStringDigitsInclude(Convert.ToString(o), sn) },
                 },
-                PropFilter = (mode, type) => StringTypes.Contains(type),
+                PropFilter = (mode, type, propertyMode) => StringTypes.Contains(type) &&  !propertyMode.Contains(SearcherPropertyMode.Phones),
                 IsActiveOnToken = needle => !needle.IsDecimal,
                 ConvertedTypes = StringTypes.Except(typeof(string).AsSequence()).ToList(),
             },
@@ -53,12 +55,19 @@ namespace Resto.Framework.Common.Search
                     { SearcherPropertyMode.StringStartsWith, (d, n) => SearchStringStartsWith(Convert.ToString(d), n) },
                     { SearcherPropertyMode.StringDigitsInclude, (d, n) =>SearchStringDigitsInclude(Convert.ToString(d), n)},
                 },
-
-                PropFilter = (mode, type) => DecimalTypes.Contains(type) ||
-                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(type)),
+                PropFilter = (mode, type, propertyMode) => DecimalTypes.Contains(type) ||
+                    (!mode.Contains(SearcherMode.IgnoreStringPropertiesOnDecimalSearch) && StringTypes.Contains(type)) && !propertyMode.Contains(SearcherPropertyMode.Phones),
                 IsActiveOnToken = needle => needle.IsDecimal,
                 ConvertedTypes = DecimalTypes.Except(typeof(decimal).AsSequence()).ToList(),
-            }
+            },
+            new SearchTokenProcessor
+                {
+                SearchMethods = new Dictionary<SearcherPropertyMode, Func<object, SearcherToken, bool>> {
+                    { SearcherPropertyMode.Phones, (o, sn) =>  SearchPhoneNumberInclude(Convert.ToString(o), sn)},
+                },
+                PropFilter = (mode, type, propertyMode) => (propertyMode & SearcherPropertyMode.Phones) > 0,
+                IsActiveOnToken = needle => needle.IsPhone || !string.IsNullOrEmpty(needle.StringOnlyDigits) || needle.String == "+"
+                }
         };
 
         private SearcherMode mode;
@@ -135,7 +144,12 @@ namespace Resto.Framework.Common.Search
         public SearcherAlgorithm<TObj> Freeze()
         {
             NeedParseDecimal = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.DecimalModes));
-            NeedParseDigits = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.StringDigitsInclude));
+            NeedParseDigits =
+                properties.Any(
+                    prop =>
+                    prop.Mode.Contains(SearcherPropertyMode.StringDigitsInclude) ||
+                    prop.Mode.Contains(SearcherPropertyMode.Phones));
+            NeedParsePhones = properties.Any(prop => prop.Mode.Contains(SearcherPropertyMode.Phones));
 
             algorithmCompilers.ForEach(c => c.Freeze(this));
 
@@ -183,15 +197,27 @@ namespace Resto.Framework.Common.Search
             return
                 token.String.Length > 0 &&
                 searchingPropertyStringRep != null &&
-                //searchingPropertyStringRep.StartsWith(token.String, StringComparison.CurrentCultureIgnoreCase);
                 Comparer.IsPrefix(searchingPropertyStringRep, token.String, CompareOptions.IgnoreCase);
+        }
+
+        private static bool SearchPhoneNumberInclude(string searchingPropertyStringRep, SearcherToken token)
+        {
+            if (searchingPropertyStringRep == null || token.String.Length == 0)
+            {
+                return false;
+            }
+            //Поддерживаем сценарий ввода части телефона. Например оператор ищет без кода страны и кода города (1112233)
+            //в этом случае нормализатор подставит +
+            return token.String == "+" || (token.IsPhone &&
+                    Comparer.IndexOf(searchingPropertyStringRep, token.NormalizedPhone, CompareOptions.Ordinal) != -1)
+                   || (!string.IsNullOrEmpty(token.StringOnlyDigits) &&
+                   Comparer.IndexOf(searchingPropertyStringRep, token.StringOnlyDigits, CompareOptions.Ordinal) != -1);
         }
 
         private static bool SearchStringInclude(string searchingPropertyStringRep, SearcherToken token)
         {
             return
                 searchingPropertyStringRep != null && token.String.Length > 0 &&
-                //searchingPropertyStringRep.IndexOf(token.String, StringComparison.CurrentCultureIgnoreCase) != -1;
                 Comparer.IndexOf(searchingPropertyStringRep, token.String, CompareOptions.IgnoreCase) != -1;
         }
 

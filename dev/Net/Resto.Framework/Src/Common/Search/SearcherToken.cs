@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using Resto.Framework.Common.Phone;
 
 namespace Resto.Framework.Common.Search
 {
@@ -11,26 +12,28 @@ namespace Resto.Framework.Common.Search
     {
         public string String { get; private set; }
         public string StringOnlyDigits { get; private set; }
+        public string NormalizedPhone { get; private set; }
         public decimal Decimal { get; private set; }
         public decimal DecimalAbsLower { get; private set; }
         public decimal DecimalAbsUpper { get; private set; }
         public bool IsDecimal { get; private set; }
+        public bool IsPhone { get; private set; }
 
-        public SearcherToken(string s, bool needParseDecimal, bool needParseDigits)
+        public SearcherToken(string searchString, bool needParseDecimal, bool needParseDigits, bool isPhone)
         {
-            if (s == null)
+            if (searchString == null)
             {
-                s = string.Empty;
+                searchString = string.Empty;
             }
-            String = s;
+            String = searchString;
             if (needParseDecimal)
             {
                 try
                 {
-                    if (s.Length == 0 || (s[0] == '0' && s.Length != 1 && (s[1] != '.' || s[1] != ',')))
+                    if (searchString.Length == 0 || (searchString[0] == '0' && searchString.Length != 1 && (searchString[1] != '.' || searchString[1] != ',')))
                         throw new FormatException("Decimals beginning with '0' are treated as strings (0.123 and 0 are decimal, but 0123 is not).");
 
-                    string sd = s.Replace(',', '.');
+                    string sd = searchString.Replace(',', '.');
                     Decimal = decimal.Parse(sd,
                         NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
                         CultureInfo.InvariantCulture);
@@ -48,7 +51,15 @@ namespace Resto.Framework.Common.Search
             }
             if (needParseDigits)
             {
-                StringOnlyDigits = SearcherUtils.LeaveOnlyDigits(s);
+                StringOnlyDigits = SearcherUtils.LeaveOnlyDigits(searchString);
+            }
+            if (isPhone)
+            {
+                NormalizedPhone = PhoneUtils.TryNormalize(searchString, CultureInfo.CurrentUICulture.Name);
+                if (!string.IsNullOrEmpty(NormalizedPhone))
+                {
+                    IsPhone = true;
+                }
             }
         }
     }

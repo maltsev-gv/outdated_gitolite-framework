@@ -17,7 +17,7 @@ namespace Resto.Framework.Common.Search
         private sealed class SearchTokenProcessor : ISearchTokenProcessor
         {
             // ReSharper disable MemberCanBePrivate.Local
-            public Func<SearcherMode, Type, bool> PropFilter { get; set; }
+            public Func<SearcherMode, Type, SearcherPropertyMode, bool> PropFilter { get; set; }
             public List<Type> ConvertedTypes { get; set; }
             // ReSharper restore MemberCanBePrivate.Local
 
@@ -62,13 +62,13 @@ namespace Resto.Framework.Common.Search
             public void Freeze(SearcherAlgorithm<TObj> algorithm)
             {
                 activeProperties = algorithm.properties
-                    .Where(prop => PropFilter(algorithm.Mode, prop.Type))
+                    .Where(prop => PropFilter(algorithm.Mode, prop.Type, prop.Mode))
                     .Do(prop =>
                         {
                             prop.SearchMethod = SearchMethods[prop.Mode & SearcherPropertyMode.AllModes];
                             prop.MatchMethod = prop.Mode.Contains(SearcherPropertyMode.List)
-                                ? MatchListProperty
-                                : (Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int>)MatchSingleProperty;
+                                                   ? MatchListProperty
+                                                   : (Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int>)MatchSingleProperty;
                         })
                     .ToArray();
             }

@@ -122,43 +122,43 @@
     </Reference>
     <Reference Include="DevExpress.Data.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.Data.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.PivotGrid.v12.2.Core, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.PivotGrid.v12.2.Core.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.PivotGrid.v12.2.Core.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.Printing.v12.2.Core, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.Printing.v12.2.Core.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Printing.v12.2.Core.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.Utils.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.Utils.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.XtraEditors.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraEditors.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.XtraGrid.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraGrid.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.XtraNavBar.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraNavBar.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.XtraPivotGrid.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraPivotGrid.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.XtraPrinting.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraPrinting.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.XtraTreeList.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress 12.2.4\DevExpress.XtraTreeList.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.v12.2.dll</HintPath>
     </Reference>
     <Reference Include="GemCard, Version=1.0.3154.23777, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -256,6 +256,8 @@
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
+    <Compile Include="Src\Common\CallerInformationAttributes.cs" />
+    <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
@@ -1147,6 +1149,7 @@
     <Compile Include="Src\WcfCommon\Internationalization\Preference.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\WSI18N.cs" />
     <Compile Include="Src\WcfCommon\ServiceCaller.cs" />
+    <Compile Include="Src\WcfCommon\ServiceHostExtensions.cs" />
     <Compile Include="Src\Web\UrlShortener.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
