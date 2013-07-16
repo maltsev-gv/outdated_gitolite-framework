@@ -201,7 +201,7 @@ namespace Resto.UnitTests.Framework.Common
         #region Helpers
         private static CultureInfo CurrentCulture
         {
-            get { return CultureInfo.CurrentUICulture; }
+            get { return CultureInfo.CurrentCulture; }
         }
 
         private static string DecimalSeparator
