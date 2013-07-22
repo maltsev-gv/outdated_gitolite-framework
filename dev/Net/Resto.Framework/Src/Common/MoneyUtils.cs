@@ -11,7 +11,7 @@ namespace Resto.Framework.Common
 
         private static CultureInfo FormatCulture
         {
-            get { return CultureInfo.CurrentUICulture; }
+            get { return CultureInfo.CurrentCulture; }
         }
 
         /// <summary>
