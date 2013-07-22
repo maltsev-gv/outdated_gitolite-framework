@@ -257,6 +257,7 @@
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\CallerInformationAttributes.cs" />
+    <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
@@ -1147,6 +1148,7 @@
     <Compile Include="Src\WcfCommon\Internationalization\Preference.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\WSI18N.cs" />
     <Compile Include="Src\WcfCommon\ServiceCaller.cs" />
+    <Compile Include="Src\WcfCommon\ServiceHostExtensions.cs" />
     <Compile Include="Src\Web\UrlShortener.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
