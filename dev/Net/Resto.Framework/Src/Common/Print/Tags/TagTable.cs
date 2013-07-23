@@ -248,13 +248,16 @@ namespace Resto.CashServer.Agent.Print.Tags
                 var tapeFont = tape.Fonts[columns[0].GetLineFont(i).Id];
                 if (!firstBlock.StartsWith(tape.Fonts.Font0.Esc) && !firstBlock.StartsWith(tape.Fonts.Font1.Esc) && !firstBlock.StartsWith(tape.Fonts.Font2.Esc))
                     buffer.Append(tapeFont.Esc);
+                bool useLRM = columnsCount > 3;
 
                 for (int j = 0; j < columnsCount; j++)
                 {
+                    if (useLRM) buffer.Append("\u200E"); //LRM
                     buffer.Append(lineBlocks[j][i]);
                 }
                 for (int j = columnsCount; j < columns.Count; j++)
                 {
+                    if (useLRM) buffer.Append("\u200E"); //LRM
                     buffer.Append(new string(' ', columns[j].Width));
                 }
                 tape.AppendRawLine(buffer.ToString());
