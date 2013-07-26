@@ -43,18 +43,21 @@ namespace Resto.Framework.Text
                         return resultEncoding;
                 }
 
-                // Пробуем создать кодировку 
+                // Пробуем создать нестандартную кодировку 
                 if (String.Compare(codePage, "armscii-8", true) == 0)
-                {                  
+                {
                     resultEncoding = new ArmSCII8Encoding();
                 }
-
-                // Пробуем создать кодировку 
-                if (String.Compare(codePage, "vietnam", true) == 0)
+                else if (String.Compare(codePage, "vietnam", true) == 0)
                 {
                     resultEncoding = new VietnamEncoding();
                 }
-                    // todo добавить тут другие нестандартные кодировки 
+                else if (String.Compare(codePage, "arabic864", true) == 0)
+                {
+                    resultEncoding = new ArmSCII8Encoding();
+                }
+
+                // todo добавить тут другие нестандартные кодировки 
                 //else if (String.Compare(codePage, "chinese", true) == 0)
                 //{                    
                 //    // resultEncoding = new ChineseEncoding();  
