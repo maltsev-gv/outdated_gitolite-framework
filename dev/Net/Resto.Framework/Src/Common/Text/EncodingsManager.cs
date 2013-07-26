@@ -54,7 +54,7 @@ namespace Resto.Framework.Text
                 }
                 else if (String.Compare(codePage, "arabic864", true) == 0)
                 {
-                    resultEncoding = new ArmSCII8Encoding();
+                    resultEncoding = new Arabic864Encoding();
                 }
 
                 // todo добавить тут другие нестандартные кодировки 
