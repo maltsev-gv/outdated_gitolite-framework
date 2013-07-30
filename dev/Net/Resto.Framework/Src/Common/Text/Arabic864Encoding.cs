@@ -106,7 +106,7 @@ namespace Resto.Framework.Text
                     byteStartIndex = byteCurIndex + 1;
                     byteEndIndex = -1;
                 }
-                else if (byteCurIndex - byteStartIndex == 1) // о направленности судим по первому символу
+                else if (byteCurIndex == byteStartIndex) // о направленности судим по первому символу
                     if (isRTL = byteRes > 127) // не строгое условие арабского символа
                     {
                         //найти "конец" предложения, исключая пробелы
