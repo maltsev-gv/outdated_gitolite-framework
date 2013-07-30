@@ -94,9 +94,34 @@ namespace Resto.Framework.Text
                 throw new ArgumentOutOfRangeException("byteIndex + bytesCount > bytes.Length", byteIndex + bytesCount, "Invalid byteIndex and byteCount specified");
 
             int byteCurIndex = byteIndex;
+            int byteStartIndex = byteCurIndex; //индекс "начала" предложения (LRM)
+            int byteEndIndex = -1; //индекс "конца" предложения (LRM)
+            bool isRTL = false;
+            const char LRM = '\u200E';
             for (int index = charIndex; index < charIndex + charCount; index++)
             {
-                bytes[byteCurIndex++] = Arabic864Encoding.ConvertCharToByte((int)chars[index]);
+                byte byteRes = Arabic864Encoding.ConvertCharToByte((int)chars[index]);
+                if (chars[index] == LRM)
+                {
+                    byteStartIndex = byteCurIndex + 1;
+                    byteEndIndex = -1;
+                }
+                else if (byteCurIndex - byteStartIndex == 1) // о направленности судим по первому символу
+                    if (isRTL = byteRes > 127) // не строгое условие арабского символа
+                    {
+                        //найти "конец" предложения, исключая пробелы
+                        int lastIndex = charIndex + charCount;
+                        for (int i = index; i < lastIndex && chars[i] != LRM && chars[i] != '\n'; ++i)
+                        {
+                            if (chars[i] != ' ')
+                                byteEndIndex = i;
+                        }
+                    }
+                int bytePos = isRTL && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
+                            ? byteEndIndex - byteCurIndex + byteStartIndex
+                            : byteCurIndex;
+                bytes[bytePos] = byteRes;
+                ++byteCurIndex;
             }
             return bytesCount;
         }
