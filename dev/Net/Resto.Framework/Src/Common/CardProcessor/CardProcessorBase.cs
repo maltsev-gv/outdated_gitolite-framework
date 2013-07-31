@@ -8,6 +8,8 @@ using Resto.Framework.Plugin;
 
 namespace Resto.Framework.Common.CardProcessor
 {
+    using CardRollFailedHandler = EventHandler<EventArgs<object>>;
+
     public abstract class CardProcessorBase : ICardProcessor
     {
         public const int BaseProirity = 100;
@@ -66,7 +68,7 @@ namespace Resto.Framework.Common.CardProcessor
         }
 
         protected abstract void ProcessorOnCardRolledHandler(object sender, EventArgs<IMagnetTrackData> e);
-        protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<string> e);
+        protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<object> e);
 
         private void CardRollCompletedHandler(object sender, EventArgs e)
         {
@@ -111,10 +113,10 @@ namespace Resto.Framework.Common.CardProcessor
         }
 
         public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, string type);
-        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type);
-        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler failedHandler, string type, int priority);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, CardRollFailedHandler errorHandler, string type);
+        public abstract void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, CardRollFailedHandler failedHandler, string type, int priority);
         public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, IEnumerable<SubCardHandlerInfo> types);
-        public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, EventHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
+        public abstract void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, CardRollFailedHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
         public abstract void RemoveMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> successHandler);
         public abstract void RemoveCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler);
 
