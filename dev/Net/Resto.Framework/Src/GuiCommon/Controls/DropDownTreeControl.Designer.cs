@@ -1,4 +1,5 @@
 using DevExpress.XtraEditors;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -64,7 +65,7 @@ namespace Resto.Framework.UI.Common
             // 
             // listColumn
             // 
-            this.listColumn.Caption = "События";
+            this.listColumn.Caption = CurrencyResources.Developments;
             this.listColumn.FieldName = "Name";
             this.listColumn.MinWidth = 82;
             this.listColumn.Name = "listColumn";
