@@ -39,6 +39,12 @@ namespace Resto.Framework.UI.Common
             altKeys[Keys.Shift] = "Shift";
         }
 
+        // Если обработчик KeyDown инициирует появление диалогового окна 
+        // (например, сообщение "Нельзя провести документ только с нулевыми строками.", см. RMS-30144),
+        // то событие OnKeyDown может перегенериться. Похоже, что это глюк WinForms или DevExpress,
+        // делаем костыль, не позволяющий повторно вызываться обработчику события
+        private static bool handlingKeyDown = false;
+
         /// <summary>
         /// Обрабатываем нажатия клавиш
         /// </summary>
@@ -46,35 +52,45 @@ namespace Resto.Framework.UI.Common
         /// <param name="e"></param>
         private static void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
-            UserControl curControl = TabManager.INSTANCE.GetCurrentControl();
-            if (curControl == null)
-            {
-                return;
-            }
+            if (handlingKeyDown) return;
 
-            if (controlButtonKeysAssoc.ContainsKey(curControl))
+            handlingKeyDown = true;
+            try
             {
-                Dictionary<SimpleButton, List<Keys>> buttonKeysAssoc = controlButtonKeysAssoc[curControl];
-
-                foreach (SimpleButton button in buttonKeysAssoc.Keys)
+                UserControl curControl = TabManager.INSTANCE.GetCurrentControl();
+                if (curControl == null)
                 {
-                    List<Keys> keysList = buttonKeysAssoc[button];
-                    if (keysList != null && keysList.Contains(e.KeyData))
-                    {
-                        button.PerformClick();
+                    return;
+                }
 
-                        if (!controlButtonKeysAssoc.ContainsKey(curControl))
+                if (controlButtonKeysAssoc.ContainsKey(curControl))
+                {
+                    Dictionary<SimpleButton, List<Keys>> buttonKeysAssoc = controlButtonKeysAssoc[curControl];
+
+                    foreach (SimpleButton button in buttonKeysAssoc.Keys)
+                    {
+                        List<Keys> keysList = buttonKeysAssoc[button];
+                        if (keysList != null && keysList.Contains(e.KeyData))
                         {
-                            // если контрол был удалён из списка <see cref="control_Disposed" />
-                            break;
+                            button.PerformClick();
+
+                            if (!controlButtonKeysAssoc.ContainsKey(curControl))
+                            {
+                                // если контрол был удалён из списка <see cref="control_Disposed" />
+                                break;
+                            }
                         }
                     }
                 }
+                else if (delegateAssocList.ContainsKey(curControl) &&
+                         delegateAssocList[curControl].ContainsKey(e.KeyData))
+                {
+                    delegateAssocList[curControl][e.KeyData].Invoke();
+                }
             }
-            else if (delegateAssocList.ContainsKey(curControl) &&
-                     delegateAssocList[curControl].ContainsKey(e.KeyData))
+            finally
             {
-                delegateAssocList[curControl][e.KeyData].Invoke();
+                handlingKeyDown = false;
             }
         }
 
