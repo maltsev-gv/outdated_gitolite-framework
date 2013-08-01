@@ -125,7 +125,7 @@ namespace Resto.Framework.Common.Search
         {
             properties.Add(new SearcherPropertyInfo<TObj>
                                {
-                                   PropertyGetter = obj => propertyExpr(obj),
+                                   PropertyGetter = propertyExpr,
                                    ListItemPropertyGetter = obj => listItemPropertyExpr((TItem)obj),
                                    SearchPropertyKey = propertyKey,
                                    Mode = mode | SearcherPropertyMode.List,
