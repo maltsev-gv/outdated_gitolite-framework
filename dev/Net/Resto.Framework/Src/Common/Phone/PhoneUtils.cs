@@ -73,8 +73,8 @@ namespace Resto.Framework.Common.Phone
         /// <param name="cityCode">Телефонный код города</param>
         /// <param name="cafeSetupCountryCode">Код страны</param>
         [NotNull]
-        public static string Normalizator([NotNull] string phone, [NotNull] string cultureName,
-                                          [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode)
+        public static string Normalize([NotNull] string phone, [NotNull] string cultureName,
+                                       [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode)
         {
             if (IsMatch(phone))
             {
@@ -100,8 +100,8 @@ namespace Resto.Framework.Common.Phone
         /// <param name="cultureName">Имя текущей культура</param>
         /// <param name="cityCode">Телефонный код города</param>
         /// <param name="cafeSetupCountryCode">Код страны</param>
-        public static bool Validator([CanBeNull] string phone, [NotNull] string cultureName,
-                                     [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode)
+        public static bool Validate([CanBeNull] string phone, [NotNull] string cultureName,
+                                    [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode)
         {
             if (string.IsNullOrWhiteSpace(phone))
             {
