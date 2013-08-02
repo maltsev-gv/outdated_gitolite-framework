@@ -640,32 +640,32 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Активировать свободную ячейку на листе под занятыми.
+        /// Возвращает первую незанятую (сверху вниз, справа налево) ячейку листа 
         /// </summary>
-        /// <param name="sheet">лист</param>
-        public static void ActivateFirstUnusedCell(object sheet)
+        /// <param name="sheet">Лист</param>
+        public static object GetFirstUnusedCell(object sheet)
         {
             object range = null;
             object rows = null;
             object offset = null;
             object cells = null;
+
             try
             {
-                ReflectionHelper.CallMethod(sheet, "Activate");
                 range = ReflectionHelper.GetProperty(sheet, "UsedRange");
                 rows = ReflectionHelper.GetProperty(range, "Rows");
                 int rowsCount = (int) ReflectionHelper.GetProperty(rows, "Count");
                 offset = ReflectionHelper.GetProperty(range, "Offset", rowsCount + 1, 0);
                 cells = ReflectionHelper.GetProperty(offset, "Cells", 1, 1);
-                ReflectionHelper.CallMethod(cells, "Select");
             }
             finally
             {
-                ReleaseComReference(ref cells);
                 ReleaseComReference(ref offset);
                 ReleaseComReference(ref rows);
                 ReleaseComReference(ref range);
             }
+
+            return cells;
         }
 
         /// <summary>
@@ -819,6 +819,7 @@ namespace Resto.Framework.UI.Common
         /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
         /// </summary>
         /// <param name="appObj">объект Application</param>
+        [Obsolete("Рассмотрите возможность использования перегруженной версии MergeWorkbooks с параметром sameSheet")]
         public static void MergeWorkbooks(object appObj)
         {
             object workbooks = null;
@@ -923,8 +924,9 @@ namespace Resto.Framework.UI.Common
 
                     object firstSheetOfCurrentBook = null;
                     object cells = null;
-                    object selection = null;
                     object newSheet = null;
+                    object destinationCell = null;
+                    object lastSheet = null;
 
                     try
                     {
@@ -933,42 +935,40 @@ namespace Resto.Framework.UI.Common
                         // активируем
                         ReflectionHelper.CallMethod(firstSheetOfCurrentBook, "Activate");
                         string sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
-                        // полностью выделяем его и копируем в буфер
-                        cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
-                        selection = GetSelection(appObj);
-                        ReflectionHelper.CallMethod(selection, "Copy");
 
                         if (sameSheet)
                         {
-                            // перенести курсор в место для копирования
-                            ActivateFirstUnusedCell(firstSheet);
-                            ReflectionHelper.CallMethod(firstSheet, "Paste");
-                            // очищаем буфер обмена
-                            ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
+                            destinationCell = GetFirstUnusedCell(firstSheet);
                         }
                         else
                         {
-                            // добавляем новый лист в первую книгу и вставляем в него содержимое буфера
-                            newSheet = ReflectionHelper.CallMethod(firstWorkbookSheets, "Add");
-                            ReflectionHelper.CallMethod(newSheet, "Paste");
-                            // очищаем буфер обмена
-                            ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
-                            // перемещаем лист в конец списка (создается он первым)
-                            ReflectionHelper.CallMethod(newSheet, "Move", Type.Missing, firstSheet);
-                            // снимаем выделение
-                            ActivateFirstCell(newSheet);
+                            // определяем лист, который является последним на данный момент
+                            int sheetsCount = (int) ReflectionHelper.GetProperty(firstWorkbookSheets, "Count");
+                            lastSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", sheetsCount);
+                            // добавляем новый лист в конец (после текущего последнего листа)
+                            newSheet = ReflectionHelper.CallMethod(firstWorkbookSheets, "Add", Type.Missing, lastSheet);
+
+                            destinationCell = ReflectionHelper.GetProperty(newSheet, "Cells", 1, 1);
+
                             // пытаемся переименовать
                             if (!SetSheetName(newSheet, sheetName))
                             {
                                 // TODO что-то нужно делать при совпадении имен
                             }
                         }
+
+                        // берем используемый диапазон первого листа обрабатываемой книги и копируем в целевую ячейку
+                        cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
+                        ReflectionHelper.CallMethod(cells, "Copy", destinationCell);
+
+                        // очищаем буфер обмена
+                        ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
                     }
                     finally
                     {
-                        if (!sameSheet)
-                            ReleaseComReference(ref newSheet);
-                        ReleaseComReference(ref selection);
+                        ReleaseComReference(ref newSheet);
+                        ReleaseComReference(ref lastSheet);
+                        ReleaseComReference(ref destinationCell);
                         ReleaseComReference(ref cells);
                         ReleaseComReference(ref firstSheetOfCurrentBook);
                     }

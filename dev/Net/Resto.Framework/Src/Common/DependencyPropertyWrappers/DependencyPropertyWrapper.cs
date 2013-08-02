@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Threading;
 using System.Windows;
 using JetBrains.Annotations;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common.DependencyPropertyWrappers
 {
@@ -68,7 +69,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
                 if (descriptor == null)
                 {
                     throw new ArgumentException(
-                        string.Format("Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.",
+                        string.Format(CurrencyResources.RecordedUsingAStandardTypeOfMetadata,
                             dependencyProperty),
                         "dependencyProperty");
                 }

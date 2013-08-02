@@ -727,6 +727,16 @@ namespace Resto.Framework.Common
                                    });
         }
 
+        public static bool SetEqual<T>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second)
+        {
+            if (first == null)
+                throw new ArgumentNullException("first");
+            if (second == null)
+                throw new ArgumentNullException("second");
+
+            return new HashSet<T>(first).SetEquals(second);
+        }
+
         [NotNull]
         public static IEnumerable<T> Union<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
