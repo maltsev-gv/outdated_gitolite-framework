@@ -7000,6 +7000,51 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Внешний адрес камеры.
+        /// </summary>
+        public static string IPCameraExtraSettingsAddressCameras {
+            get {
+                return ResourceManager.GetString("IPCameraExtraSettingsAddressCameras", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Общие настройки.
+        /// </summary>
+        public static string IPCameraExtraSettingsCategory {
+            get {
+                return ResourceManager.GetString("IPCameraExtraSettingsCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Адрес камеры, по которому камера доступна из внешней сети..
+        /// </summary>
+        public static string IPCameraExtraSettingsDescriptionAddressCameras {
+            get {
+                return ResourceManager.GetString("IPCameraExtraSettingsDescriptionAddressCameras", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Задержка видеороликов, сек..
+        /// </summary>
+        public static string IPCameraExtraSettingsDescriptionDelayVideo {
+            get {
+                return ResourceManager.GetString("IPCameraExtraSettingsDescriptionDelayVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Задержка видео.
+        /// </summary>
+        public static string IPCameraExtraSettingsVideoDelayDelayVideo {
+            get {
+                return ResourceManager.GetString("IPCameraExtraSettingsVideoDelayDelayVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Иракский динар.
         /// </summary>
         public static string IqdNumber {

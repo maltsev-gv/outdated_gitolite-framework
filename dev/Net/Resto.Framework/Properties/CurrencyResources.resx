@@ -2757,4 +2757,19 @@
   <data name="ОК" xml:space="preserve">
     <value>ОК</value>
   </data>
+<data name="IPCameraExtraSettingsVideoDelayDelayVideo" xml:space="preserve">
+    <value>Задержка видео</value>
+  </data>
+  <data name="IPCameraExtraSettingsAddressCameras" xml:space="preserve">
+    <value>Внешний адрес камеры</value>
+  </data>
+<data name="IPCameraExtraSettingsDescriptionAddressCameras" xml:space="preserve">
+    <value>Адрес камеры, по которому камера доступна из внешней сети.</value>
+  </data>
+  <data name="IPCameraExtraSettingsCategory" xml:space="preserve">
+    <value>Общие настройки</value>
+  </data>
+  <data name="IPCameraExtraSettingsDescriptionDelayVideo" xml:space="preserve">
+    <value>Задержка видеороликов, сек.</value>
+  </data>
 </root>
