@@ -198,7 +198,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             Assert.AreEqual(3, lines.Count);
             Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
             // должен вернутся шрифт по-умолчанию
-            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>f0c1 text\\s+f0c2 text\\s+f0c3 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>.f0c1 text\\s+f0c2 text\\s+f0c3 text\\s+$"));
         }
 
         [Test]

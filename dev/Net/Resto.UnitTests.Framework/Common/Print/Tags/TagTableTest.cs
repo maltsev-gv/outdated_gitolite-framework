@@ -407,34 +407,34 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var tagMocks = new[] {
                 // spans 1, 1, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
                 // spans 2, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[1])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[1], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLRM)),
                 // spans 1, 2, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[2])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[2], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLRM)),
                 // spans 1, 1, 2
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLRM)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[3])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[3], useLRM)),
                 // spans 2, 2
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
                     (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4])),
@@ -570,6 +570,15 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
         {
             t.AppendTextBlock(s);
             t.NewParagraph();
+            sb.Append(s);
+        }
+
+        private static void AppendTextBlock(string s, ITape t, StringBuilder sb, bool useLRM)
+        {
+            t.AppendTextBlock(s);
+            t.NewParagraph();
+            if (useLRM)
+                sb.Append("\u200E");
             sb.Append(s);
         }
 
