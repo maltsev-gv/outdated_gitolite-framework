@@ -211,6 +211,21 @@ namespace Resto.Framework.Localization
             }
         }
 
+        public string TryGetStringFromResources([NotNull] string code)
+        {
+            lock (dataSync)
+            {
+                string str;
+                if (!dataStringCache.TryGetValue(code, out str))
+                    str = resourceManager.GetString(code);
+
+                if (str == null)
+                    return null;
+
+                return str.Replace("\\n", "\n").Replace("\\t", "\t");
+            }
+        }
+
         #endregion Methods
 
         #region Overridden Methods
