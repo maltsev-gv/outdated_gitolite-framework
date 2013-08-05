@@ -286,6 +286,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Отмена.
+        /// </summary>
+        public static string Cancellation {
+            get {
+                return ResourceManager.GetString("Cancellation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Конголезский франк.
         /// </summary>
         public static string CdfNumber {
@@ -309,6 +318,15 @@ namespace Resto.Framework.Properties {
         public static string ChineseNumber {
             get {
                 return ResourceManager.GetString("ChineseNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Очистить.
+        /// </summary>
+        public static string Clean {
+            get {
+                return ResourceManager.GetString("Clean", resourceCulture);
             }
         }
         
@@ -6712,6 +6730,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to События.
+        /// </summary>
+        public static string Developments {
+            get {
+                return ResourceManager.GetString("Developments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Франк Джибути.
         /// </summary>
         public static string DjfNumber {
@@ -6780,6 +6807,15 @@ namespace Resto.Framework.Properties {
         public static string EuroNumber {
             get {
                 return ResourceManager.GetString("EuroNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Экспорт в MS Excel.
+        /// </summary>
+        public static string ExportToMSExcel {
+            get {
+                return ResourceManager.GetString("ExportToMSExcel", resourceCulture);
             }
         }
         
@@ -6937,6 +6973,24 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Введены неверные данные.
+        /// </summary>
+        public static string IncorrectlyEnteredData {
+            get {
+                return ResourceManager.GetString("IncorrectlyEnteredData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ошибка ввода.
+        /// </summary>
+        public static string InputError {
+            get {
+                return ResourceManager.GetString("InputError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Индийская рупия.
         /// </summary>
         public static string InrNumber {
@@ -6960,6 +7014,15 @@ namespace Resto.Framework.Properties {
         public static string IrrNumber {
             get {
                 return ResourceManager.GetString("IrrNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Происходит выполнение .
+        /// </summary>
+        public static string IsExecuted {
+            get {
+                return ResourceManager.GetString("IsExecuted", resourceCulture);
             }
         }
         
@@ -7360,6 +7423,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Выполнение.
+        /// </summary>
+        public static string Performance {
+            get {
+                return ResourceManager.GetString("Performance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Кина.
         /// </summary>
         public static string PgkNumber {
@@ -7387,6 +7459,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Пожалуйста, подождите....
+        /// </summary>
+        public static string PleaseWait {
+            get {
+                return ResourceManager.GetString("PleaseWait", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Злотый.
         /// </summary>
         public static string PlnNumber {
@@ -7410,6 +7491,24 @@ namespace Resto.Framework.Properties {
         public static string QarNumber {
             get {
                 return ResourceManager.GetString("QarNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dependency property &apos;{0}&apos; зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа &apos;HandleChangesPropertyMetadata&apos;..
+        /// </summary>
+        public static string RecordedUsingAStandardTypeOfMetadata {
+            get {
+                return ResourceManager.GetString("RecordedUsingAStandardTypeOfMetadata", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Выполняется формирование отчета....
+        /// </summary>
+        public static string ReportGenerationIsPerformed {
+            get {
+                return ResourceManager.GetString("ReportGenerationIsPerformed", resourceCulture);
             }
         }
         
@@ -7477,6 +7576,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Сохранить.
+        /// </summary>
+        public static string Save {
+            get {
+                return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Доллар Соломоновых Островов.
         /// </summary>
         public static string SbdNumber {
@@ -7504,11 +7612,29 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Поиск:.
+        /// </summary>
+        public static string Search {
+            get {
+                return ResourceManager.GetString("Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Шведская крона.
         /// </summary>
         public static string SekNumber {
             get {
                 return ResourceManager.GetString("SekNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Выберите.
+        /// </summary>
+        public static string Select {
+            get {
+                return ResourceManager.GetString("Select", resourceCulture);
             }
         }
         
@@ -7590,6 +7716,15 @@ namespace Resto.Framework.Properties {
         public static string ThbNumber {
             get {
                 return ResourceManager.GetString("ThbNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Список пуст.
+        /// </summary>
+        public static string TheListIsEmpty {
+            get {
+                return ResourceManager.GetString("TheListIsEmpty", resourceCulture);
             }
         }
         
@@ -7833,6 +7968,15 @@ namespace Resto.Framework.Properties {
         public static string ВамNumber {
             get {
                 return ResourceManager.GetString("ВамNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ОК.
+        /// </summary>
+        public static string ОК {
+            get {
+                return ResourceManager.GetString("ОК", resourceCulture);
             }
         }
     }

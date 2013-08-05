@@ -15,7 +15,7 @@ namespace Resto.Framework.Common.CardProcessor
         public event EventHandler CardRollStarted;
         public event EventHandler CardRollCompleted;
         public event EventHandler<EventArgs<IMagnetTrackData>> CardRollSucceeded;
-        public event EventHandler<EventArgs<string>> CardRollFailed;
+        public event EventHandler<EventArgs<object>> CardRollFailed;
 
         protected void OnCardRollStarted(object sender, EventArgs e)
         {
@@ -41,7 +41,7 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        protected void OnCardRollFailed(object sender, EventArgs<string> e)
+        protected void OnCardRollFailed(object sender, EventArgs<object> e)
         {
             if (CardRollFailed != null)
             {
