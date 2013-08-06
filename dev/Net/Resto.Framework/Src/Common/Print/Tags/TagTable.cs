@@ -243,14 +243,18 @@ namespace Resto.CashServer.Agent.Print.Tags
             ITape tape, int maxLinesCount, int columnsCount)
         {
             var buffer = new StringBuilder();
+            bool useLeftToRightMarkDefault = tape.Fonts.Font0.Esc.IsEmpty() && tape.Fonts.Font1.Esc.IsEmpty() && tape.Fonts.Font2.Esc.IsEmpty();
             for (int i = 0; i < maxLinesCount; i++)
             {
                 // добавляем смену шрифта только для самой внутренней таблицы
                 var firstBlock = lineBlocks[0][i];
                 var tapeFont = tape.Fonts[columns[0].GetLineFont(i).Id];
+                bool useLeftToRightMark = useLeftToRightMarkDefault;
                 if (!firstBlock.StartsWith(tape.Fonts.Font0.Esc) && !firstBlock.StartsWith(tape.Fonts.Font1.Esc) && !firstBlock.StartsWith(tape.Fonts.Font2.Esc))
+                {
                     buffer.Append(tapeFont.Esc);
-                bool useLeftToRightMark = columnsCount >= 3;
+                    useLeftToRightMark = true;
+                }
                 for (int j = 0; j < columnsCount; j++)
                 {
                     if (useLeftToRightMark) buffer.Append(LeftToRightMark);

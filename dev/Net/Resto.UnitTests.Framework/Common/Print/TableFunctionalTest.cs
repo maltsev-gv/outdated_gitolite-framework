@@ -196,7 +196,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(3, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>\\u200Ef2c1 text\\s+\\u200Ef2c2 text\\s+$"));
             // должен вернутся шрифт по-умолчанию
             Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>\\u200Ef0c1 text\\s+\\u200Ef0c2 text\\s+\\u200Ef0c3 text\\s+$"));
         }

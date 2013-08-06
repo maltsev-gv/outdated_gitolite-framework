@@ -404,47 +404,45 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             for (int i = 0; i < 4; ++i)
                 AppendColumn("10");
 
-            bool useLeftToRightMark = true; //columns >= 3
-
             var tagMocks = new[] {
                 // spans 1, 1, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], true)),
                 // spans 2, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[1], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[1], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], true)),
                 // spans 1, 2, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[2], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[2], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], true)),
                 // spans 1, 1, 2
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[3], useLeftToRightMark)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[3], true)),
                 // spans 2, 2
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4], true)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4])),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4], true)),
                 // spans 4
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 4,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(40), t, sbs[5]))
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(40), t, sbs[5], true))
             };
 
             TagTable.Instance.Format(tapeMock.Object, table, tags);
