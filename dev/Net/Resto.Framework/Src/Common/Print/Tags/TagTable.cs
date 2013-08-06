@@ -23,6 +23,8 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string MAXWIDTH_ATTR = "maxwidth";
         internal const string AUTOWIDTH_ATTR = "autowidth";
         internal const string SpaceColumnTagName = "spacecolumn";
+        
+        private const char LeftToRightMark = '\u200E';
 
         public static readonly TagTable Instance;
 
@@ -248,16 +250,15 @@ namespace Resto.CashServer.Agent.Print.Tags
                 var tapeFont = tape.Fonts[columns[0].GetLineFont(i).Id];
                 if (!firstBlock.StartsWith(tape.Fonts.Font0.Esc) && !firstBlock.StartsWith(tape.Fonts.Font1.Esc) && !firstBlock.StartsWith(tape.Fonts.Font2.Esc))
                     buffer.Append(tapeFont.Esc);
-                bool useLRM = columnsCount > 3;
-
+                bool useLeftToRightMark = columnsCount >= 3;
                 for (int j = 0; j < columnsCount; j++)
                 {
-                    if (useLRM) buffer.Append("\u200E"); //LRM
+                    if (useLeftToRightMark) buffer.Append(LeftToRightMark);
                     buffer.Append(lineBlocks[j][i]);
                 }
                 for (int j = columnsCount; j < columns.Count; j++)
                 {
-                    if (useLRM) buffer.Append("\u200E"); //LRM
+                    if (useLeftToRightMark) buffer.Append(LeftToRightMark);
                     buffer.Append(new string(' ', columns[j].Width));
                 }
                 tape.AppendRawLine(buffer.ToString());

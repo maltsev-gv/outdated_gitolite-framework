@@ -404,39 +404,39 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             for (int i = 0; i < 4; ++i)
                 AppendColumn("10");
 
-            bool useLRM = true; //columns >= 3
+            bool useLeftToRightMark = true; //columns >= 3
 
             var tagMocks = new[] {
                 // spans 1, 1, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[0], useLeftToRightMark)),
                 // spans 2, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[1], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[1], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[1], useLeftToRightMark)),
                 // spans 1, 2, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[2], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[2], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[2], useLeftToRightMark)),
                 // spans 1, 1, 2
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(10), t, sbs[3], useLeftToRightMark)),
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
-                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[3], useLRM)),
+                    (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[3], useLeftToRightMark)),
                 // spans 2, 2
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10), 2,
                     (t, n, d) => AppendTextBlock(Rand.GetRandomStringLatin1(20), t, sbs[4])),
@@ -575,11 +575,11 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             sb.Append(s);
         }
 
-        private static void AppendTextBlock(string s, ITape t, StringBuilder sb, bool useLRM)
+        private static void AppendTextBlock(string s, ITape t, StringBuilder sb, bool useLeftToRightMark)
         {
             t.AppendTextBlock(s);
             t.NewParagraph();
-            if (useLRM)
+            if (useLeftToRightMark)
                 sb.Append("\u200E");
             sb.Append(s);
         }
