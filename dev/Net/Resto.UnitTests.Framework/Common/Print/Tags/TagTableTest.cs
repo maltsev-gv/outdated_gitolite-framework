@@ -404,6 +404,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             for (int i = 0; i < 4; ++i)
                 AppendColumn("10");
 
+            bool useLRM = true; //columns >= 3
+
             var tagMocks = new[] {
                 // spans 1, 1, 1, 1
                 AppendCellWithChild(Rand.GetRandomStringLatin1(10),
