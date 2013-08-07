@@ -282,7 +282,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                                 {
                                     AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb0, true);
                                     AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb1, true);
-                                    AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2, true,);
+                                    AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb2, true);
                                     AppendTextBlock(Rand.GetRandomStringLatin1(t.CurrentFont.Width), t, sb3, true);
                                 });
 
