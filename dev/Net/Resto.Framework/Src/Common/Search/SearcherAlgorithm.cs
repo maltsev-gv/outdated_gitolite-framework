@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
-using Resto.Framework.Common.Phone;
 
 // TODO <ap> priotize exact needle matches
 // ReSharper disable InvokeAsExtensionMethod

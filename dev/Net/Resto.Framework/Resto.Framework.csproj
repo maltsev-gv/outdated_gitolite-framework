@@ -985,7 +985,6 @@
     <Compile Include="Src\Common\Print\VirtualTape\Tape.SchemaValidation.cs">
       <DependentUpon>Tape.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\Common\Search\ISearchable{T}.cs" />
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
     <Compile Include="Src\Common\UiDispatcher.DispatcherScheduler.cs" />
@@ -1096,7 +1095,6 @@
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\DefaultTapePostProcessor.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\Epl2TapePostProcessor.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\ITapePostProcessor.cs" />
-    <Compile Include="Src\Common\Search\ISearchable.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.ISearchTokenProcessor.cs" />
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
