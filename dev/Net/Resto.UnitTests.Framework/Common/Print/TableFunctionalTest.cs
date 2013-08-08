@@ -266,7 +266,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             Assert.AreEqual(3, lines.Count);
 
             Assert.IsTrue(Regex.IsMatch(lines[0], "^<f0>\\u200E*some text\\s+\\u200E*some other text\\s+$"));
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f1>\\u200E*f0c1.*?f0c2.*?\\u200E*text in parent table\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f1>\\u200E*f0c1.*?f0c2.*?text in parent table\\s+$"));
             Assert.IsTrue(Regex.IsMatch(lines[2], "^<f1>\\u200E*f2c1.*?\\u200E*f2c2.*$"));
         }
 
