@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
@@ -10,7 +10,7 @@ namespace Resto.Framework.UI.Common
     public delegate void ShortcutActionDelegate();
 
     /// <summary>
-    /// Класс помогающий подписывать контролы на горячие клавиши
+    /// РљР»Р°СЃСЃ РїРѕРјРѕРіР°СЋС‰РёР№ РїРѕРґРїРёСЃС‹РІР°С‚СЊ РєРѕРЅС‚СЂРѕР»С‹ РЅР° РіРѕСЂСЏС‡РёРµ РєР»Р°РІРёС€Рё
     /// </summary>
     public static class ShortcutHelper
     {
@@ -39,14 +39,14 @@ namespace Resto.Framework.UI.Common
             altKeys[Keys.Shift] = "Shift";
         }
 
-        // Если обработчик KeyDown инициирует появление диалогового окна 
-        // (например, сообщение "Нельзя провести документ только с нулевыми строками.", см. RMS-30144),
-        // то событие OnKeyDown может перегенериться. Похоже, что это глюк WinForms или DevExpress,
-        // делаем костыль, не позволяющий повторно вызываться обработчику события
+        // Р•СЃР»Рё РѕР±СЂР°Р±РѕС‚С‡РёРє KeyDown РёРЅРёС†РёРёСЂСѓРµС‚ РїРѕСЏРІР»РµРЅРёРµ РґРёР°Р»РѕРіРѕРІРѕРіРѕ РѕРєРЅР° 
+        // (РЅР°РїСЂРёРјРµСЂ, СЃРѕРѕР±С‰РµРЅРёРµ "РќРµР»СЊР·СЏ РїСЂРѕРІРµСЃС‚Рё РґРѕРєСѓРјРµРЅС‚ С‚РѕР»СЊРєРѕ СЃ РЅСѓР»РµРІС‹РјРё СЃС‚СЂРѕРєР°РјРё.", СЃРј. RMS-30144),
+        // С‚Рѕ СЃРѕР±С‹С‚РёРµ OnKeyDown РјРѕР¶РµС‚ РїРµСЂРµРіРµРЅРµСЂРёС‚СЊСЃСЏ. РџРѕС…РѕР¶Рµ, С‡С‚Рѕ СЌС‚Рѕ РіР»СЋРє WinForms РёР»Рё DevExpress,
+        // РґРµР»Р°РµРј РєРѕСЃС‚С‹Р»СЊ, РЅРµ РїРѕР·РІРѕР»СЏСЋС‰РёР№ РїРѕРІС‚РѕСЂРЅРѕ РІС‹Р·С‹РІР°С‚СЊСЃСЏ РѕР±СЂР°Р±РѕС‚С‡РёРєСѓ СЃРѕР±С‹С‚РёСЏ
         private static bool handlingKeyDown = false;
 
         /// <summary>
-        /// Обрабатываем нажатия клавиш
+        /// РћР±СЂР°Р±Р°С‚С‹РІР°РµРј РЅР°Р¶Р°С‚РёСЏ РєР»Р°РІРёС€
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -76,7 +76,7 @@ namespace Resto.Framework.UI.Common
 
                             if (!controlButtonKeysAssoc.ContainsKey(curControl))
                             {
-                                // если контрол был удалён из списка <see cref="control_Disposed" />
+                                // РµСЃР»Рё РєРѕРЅС‚СЂРѕР» Р±С‹Р» СѓРґР°Р»С‘РЅ РёР· СЃРїРёСЃРєР° <see cref="control_Disposed" />
                                 break;
                             }
                         }
@@ -95,12 +95,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Подписываем контрол на горячую клавишу
+        /// РџРѕРґРїРёСЃС‹РІР°РµРј РєРѕРЅС‚СЂРѕР» РЅР° РіРѕСЂСЏС‡СѓСЋ РєР»Р°РІРёС€Сѓ
         /// </summary>
-        /// <param name="parent">Родительский контрол</param>
-        /// <param name="dlg">Делегат, вызываемый по горячей клавише</param>
+        /// <param name="parent">Р РѕРґРёС‚РµР»СЊСЃРєРёР№ РєРѕРЅС‚СЂРѕР»</param>
+        /// <param name="dlg">Р”РµР»РµРіР°С‚, РІС‹Р·С‹РІР°РµРјС‹Р№ РїРѕ РіРѕСЂСЏС‡РµР№ РєР»Р°РІРёС€Рµ</param>
         /// <param name="ParentChanged"></param>
-        /// <param name="keys">Клавиша</param>
+        /// <param name="keys">РљР»Р°РІРёС€Р°</param>
         public static void SubscribeControl(Control parent, ShortcutActionDelegate dlg, EventHandler ParentChanged,
                                             Keys keys)
         {
@@ -125,12 +125,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Подписываем книпку на горячую клавишу
+        /// РџРѕРґРїРёСЃС‹РІР°РµРј РєРЅРѕРїРєСѓ РЅР° РіРѕСЂСЏС‡СѓСЋ РєР»Р°РІРёС€Сѓ
         /// </summary>
-        /// <param name="parent">Родительский контрол</param>
-        /// <param name="button">Кнопка, подписываемая на клавишу</param>
+        /// <param name="parent">Р РѕРґРёС‚РµР»СЊСЃРєРёР№ РєРѕРЅС‚СЂРѕР»</param>
+        /// <param name="button">РљРЅРѕРїРєР°, РїРѕРґРїРёСЃС‹РІР°РµРјР°СЏ РЅР° РєР»Р°РІРёС€Сѓ</param>
         /// <param name="ParentChanged"></param>
-        /// <param name="keys">Клавиша</param>
+        /// <param name="keys">РљР»Р°РІРёС€Р°</param>
         public static void SubscribeControl(Control parent, SimpleButton button, EventHandler ParentChanged, Keys keys)
         {
             while (parent != null)
@@ -153,11 +153,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Подписываем книпку на горячую клавишу
+        /// РџРѕРґРїРёСЃС‹РІР°РµРј РєРЅРёРїРєСѓ РЅР° РіРѕСЂСЏС‡СѓСЋ РєР»Р°РІРёС€Сѓ
         /// </summary>
-        /// <param name="ctrl">Родительский контрол</param>
-        /// <param name="button">Кнопка</param>
-        /// <param name="keys">Клавиша</param>
+        /// <param name="ctrl">Р РѕРґРёС‚РµР»СЊСЃРєРёР№ РєРѕРЅС‚СЂРѕР»</param>
+        /// <param name="button">РљРЅРѕРїРєР°</param>
+        /// <param name="keys">РљР»Р°РІРёС€Р°</param>
         public static void SubscribeToShortcut(UserControl ctrl, SimpleButton button, Keys keys)
         {
             if (ctrl == null || button == null || keys == Keys.None)
@@ -190,7 +190,7 @@ namespace Resto.Framework.UI.Common
                 Dictionary<SimpleButton, List<Keys>> shortcuts = controlButtonKeysAssoc[control];
                 if (shortcuts != null && shortcuts.Count > 0)
                 {
-                    // Так как при вызове UnSubscribeToShortcut коллекция изменяется, предварительно копируем элементы.
+                    // РўР°Рє РєР°Рє РїСЂРё РІС‹Р·РѕРІРµ UnSubscribeToShortcut РєРѕР»Р»РµРєС†РёСЏ РёР·РјРµРЅСЏРµС‚СЃСЏ, РїСЂРµРґРІР°СЂРёС‚РµР»СЊРЅРѕ РєРѕРїРёСЂСѓРµРј СЌР»РµРјРµРЅС‚С‹.
                     SimpleButton[] buttons = new SimpleButton[shortcuts.Keys.Count];
                     shortcuts.Keys.CopyTo(buttons, 0);
                     foreach (SimpleButton button in buttons)
@@ -207,7 +207,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Отписываем кнопку от горячих клавиш
+        /// РћС‚РїРёСЃС‹РІР°РµРј РєРЅРѕРїРєСѓ РѕС‚ РіРѕСЂСЏС‡РёС… РєР»Р°РІРёС€
         /// </summary>
         /// <param name="ctrl"></param>
         /// <param name="button"></param>
@@ -256,7 +256,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Создаем тултип для клавиши
+        /// РЎРѕР·РґР°РµРј С‚СѓР»С‚РёРї РґР»СЏ РєР»Р°РІРёС€Рё
         /// </summary>
         /// <param name="keys"></param>
         /// <returns></returns>
@@ -290,7 +290,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Создаем тултип для клавишы
+        /// РЎРѕР·РґР°РµРј С‚СѓР»С‚РёРї РґР»СЏ РєР»Р°РІРёС€Рё
         /// </summary>
         /// <param name="control"></param>
         /// <param name="button"></param>
