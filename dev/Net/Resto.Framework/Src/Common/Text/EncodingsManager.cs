@@ -39,7 +39,7 @@ namespace Resto.Framework.Text
                 lock (_lock)
                 {
                     if (_nonStdEncodingsMap != null &&
-                        _nonStdEncodingsMap.TryGetValue(codePage, out resultEncoding) == true)
+                        _nonStdEncodingsMap.TryGetValue(codePage, out resultEncoding))
                         return resultEncoding;
                 }
 
