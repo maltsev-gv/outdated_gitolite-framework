@@ -225,41 +225,41 @@ namespace Resto.Framework.Text
 
         internal class Arabic864Encoder : Encoder
         {
-            private readonly Encoding _encoding = null;
+            private readonly Encoding encoding = null;
             internal Arabic864Encoder(Arabic864Encoding encoding)
             {
-                this._encoding = encoding;
+                this.encoding = encoding;
             }
             public override int GetByteCount(char[] chars, int index, int count, bool flush)
             {
-                return this._encoding.GetByteCount(chars, index, count);
+                return this.encoding.GetByteCount(chars, index, count);
             }
             public override int GetBytes(char[] chars, int charIndex, int charCount, byte[] bytes, int byteIndex, bool flush)
             {
-                return this._encoding.GetBytes(chars, charIndex, charCount, bytes, byteIndex);
+                return this.encoding.GetBytes(chars, charIndex, charCount, bytes, byteIndex);
             }
         }
         internal class Arabic864Decoder : Decoder
         {
-            private readonly Encoding _encoding = null;
+            private readonly Encoding encoding = null;
             internal Arabic864Decoder(Arabic864Encoding encoding)
             {
-                this._encoding = encoding;
+                this.encoding = encoding;
             }
             public override int GetCharCount(byte[] chars, int index, int count)
             {
-                return this._encoding.GetCharCount(chars, index, count);
+                return this.encoding.GetCharCount(chars, index, count);
             }
             public override int GetChars(byte[] chars, int charIndex, int charCount, char[] bytes, int byteIndex)
             {
-                return this._encoding.GetChars(chars, charIndex, charCount, bytes, byteIndex);
+                return this.encoding.GetChars(chars, charIndex, charCount, bytes, byteIndex);
             }
         }
 
         /// <summary>
         /// Таблица соответствия unicode-символа и IBM864 байта 
         /// </summary>
-        private static readonly Dictionary<int, byte> _tableUni2Ascii = new Dictionary<int, byte> {
+        private static readonly Dictionary<int, byte> tableUni2Ascii = new Dictionary<int, byte> {
             {0x066A, 0x25},
             {0x00B0, 0x80},
             {0x00B7, 0x81},
@@ -436,8 +436,8 @@ namespace Resto.Framework.Text
             // invisible markers
             else if ((symbol >= 0x202A && symbol <= 0x202E) || symbol == 0x200E || symbol == 0x200F)
                 result = 0;
-            else if (_tableUni2Ascii.ContainsKey(symbol))
-                result = _tableUni2Ascii[symbol];
+            else if (tableUni2Ascii.ContainsKey(symbol))
+                result = tableUni2Ascii[symbol];
 
             return result;
         }
@@ -445,7 +445,7 @@ namespace Resto.Framework.Text
         /// <summary>
         /// Таблица соответствия IBM864 байта и unicode-символа
         /// </summary>
-        private static readonly Dictionary<byte, int> _tableAscii2Uni = new Dictionary<byte, int> {
+        private static readonly Dictionary<byte, int> tableAscii2Uni = new Dictionary<byte, int> {
             {0x80, 0x00B0},
             {0x81, 0x00B7},
             {0x82, 0x2219},
@@ -583,8 +583,8 @@ namespace Resto.Framework.Text
             // Если ASCII подмножество то без изменений 
             if (symbol <= 127)
                 result = (char)symbol;
-            else if (_tableAscii2Uni.ContainsKey(symbol))
-                result = _tableAscii2Uni[symbol];
+            else if (tableAscii2Uni.ContainsKey(symbol))
+                result = tableAscii2Uni[symbol];
 
             return (char)result;
         }
