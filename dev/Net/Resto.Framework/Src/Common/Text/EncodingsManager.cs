@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Text
 {
@@ -22,7 +23,7 @@ namespace Resto.Framework.Text
         /// </summary>
         /// <param name="codePage">Название кодировки. см соответсвующую документацию по Encoding.GetEncoding</param>
         /// <returns>Ссылка на соответвующую кодировку или null если кодировка не поддерживается</returns>
-        public static Encoding GetEncoding(string codePage)
+        public static Encoding GetEncoding([CanBeNull] string codePage)
         {
             if (String.IsNullOrEmpty(codePage))
                 throw new ArgumentException("codePage", "Invalid code page name specified");
@@ -35,49 +36,43 @@ namespace Resto.Framework.Text
             }
             catch (ArgumentException)
             {
-                // Пробуем поискать в уже созданных кодировках
                 lock (_lock)
                 {
+                    // Пробуем поискать в уже созданных кодировках
                     if (_nonStdEncodingsMap != null &&
                         _nonStdEncodingsMap.TryGetValue(codePage, out resultEncoding))
                         return resultEncoding;
-                }
 
-                // Пробуем создать нестандартную кодировку 
-                if (String.Compare(codePage, "armscii-8", true) == 0)
-                {
-                    resultEncoding = new ArmSCII8Encoding();
-                }
-                else if (String.Compare(codePage, "vietnam", true) == 0)
-                {
-                    resultEncoding = new VietnamEncoding();
-                }
-                else if (String.Compare(codePage, "arabic864", true) == 0)
-                {
-                    resultEncoding = new Arabic864Encoding();
-                }
-
-                // todo добавить тут другие нестандартные кодировки 
-                //else if (String.Compare(codePage, "chinese", true) == 0)
-                //{                    
-                //    // resultEncoding = new ChineseEncoding();  
-                //}
-
-                if (resultEncoding != null)
-                {
-                    // Проверяем была ли создана карта нестандартных кодировок
-                    lock (_lock)
+                    // Пробуем создать нестандартную кодировку 
+                    if (String.Compare(codePage, "armscii-8", true) == 0)
                     {
+                        resultEncoding = new ArmSCII8Encoding();
+                    }
+                    else if (String.Compare(codePage, "vietnam", true) == 0)
+                    {
+                        resultEncoding = new VietnamEncoding();
+                    }
+                    else if (String.Compare(codePage, "arabic864", true) == 0)
+                    {
+                        resultEncoding = new Arabic864Encoding();
+                    }
+
+                    // todo добавить тут другие нестандартные кодировки 
+                    //else if (String.Compare(codePage, "chinese", true) == 0)
+                    //{                    
+                    //    // resultEncoding = new ChineseEncoding();  
+                    //}
+
+                    if (resultEncoding != null)
+                    {
+                        // Проверяем была ли создана карта нестандартных кодировок
                         if (_nonStdEncodingsMap == null)
                             _nonStdEncodingsMap = new Dictionary<string, Encoding>();
                         // Регистрируем в карте
                         _nonStdEncodingsMap.Add(codePage, resultEncoding);
                     }
                 }
-            }
-            catch(Exception)
-            {
-                // вернем null без исключений
+
             }
             System.Diagnostics.Debug.Assert(resultEncoding != null);
             return resultEncoding;
@@ -93,8 +88,7 @@ namespace Resto.Framework.Text
         {
             if (String.IsNullOrEmpty(codePage))
                 return defaultEncoding;
-            Encoding resultEncoding = EncodingsManager.GetEncoding(codePage);
-            return resultEncoding != null ? resultEncoding : defaultEncoding;
+            return GetEncoding(codePage) ?? defaultEncoding;
         }
     }
 }
