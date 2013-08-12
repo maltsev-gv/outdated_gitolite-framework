@@ -49,7 +49,7 @@ namespace Resto.Framework.Text
         public override int GetByteCount(char[] chars, int index, int count)
         {
             if (chars == null)
-                throw new ArgumentNullException("Null arrays specified");
+                throw new ArgumentNullException("chars");
             if (index < 0)
                 throw new ArgumentOutOfRangeException("index", index, "Invalid value specified");
             if (count < 0)
@@ -79,9 +79,9 @@ namespace Resto.Framework.Text
         public override int GetBytes(char[] chars, int charIndex, int charCount, byte[] bytes, int byteIndex)
         {
             if (chars == null)
-                throw new ArgumentNullException("Null char arrays specified");
+                throw new ArgumentNullException("chars");
             if (bytes == null)
-                throw new ArgumentNullException("Null bytes arrays specified");
+                throw new ArgumentNullException("bytes");
             if (charIndex < 0)
                 throw new ArgumentOutOfRangeException("charIndex", charIndex, "Invalid value specified");
             if (charCount < 0)
@@ -96,28 +96,31 @@ namespace Resto.Framework.Text
             int byteCurIndex = byteIndex;
             int byteStartIndex = byteCurIndex; //индекс "начала" предложения (LRM)
             int byteEndIndex = -1; //индекс "конца" предложения (LRM)
-            bool isRTL = false;
-            const char LRM = '\u200E';
+            bool isRightToLeft = false;
+            const char leftToRightMark = '\u200E';
             for (int index = charIndex; index < charIndex + charCount; index++)
             {
-                byte byteRes = Arabic864Encoding.ConvertCharToByte((int)chars[index]);
-                if (chars[index] == LRM)
+                byte byteRes = ConvertCharToByte(chars[index]);
+                if (chars[index] == leftToRightMark)
                 {
                     byteStartIndex = byteCurIndex + 1;
                     byteEndIndex = -1;
                 }
                 else if (byteCurIndex == byteStartIndex) // о направленности судим по первому символу
-                    if (isRTL = byteRes > 127) // не строгое условие арабского символа
+                {
+                    isRightToLeft = byteRes > 127; // не строгое условие арабского символа
+                    if (isRightToLeft) 
                     {
                         //найти "конец" предложения, исключая пробелы
                         int lastIndex = charIndex + charCount;
-                        for (int i = index; i < lastIndex && chars[i] != LRM && chars[i] != '\n'; ++i)
+                        for (int i = index; i < lastIndex && chars[i] != leftToRightMark && chars[i] != '\n'; ++i)
                         {
                             if (chars[i] != ' ')
                                 byteEndIndex = i;
                         }
                     }
-                int bytePos = isRTL && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
+                }
+                int bytePos = isRightToLeft && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
                             ? byteEndIndex - byteCurIndex + byteStartIndex
                             : byteCurIndex;
                 bytes[bytePos] = byteRes;
@@ -150,7 +153,7 @@ namespace Resto.Framework.Text
         public override int GetCharCount(byte[] bytes, int index, int count)
         {
             if (bytes == null)
-                throw new ArgumentNullException("Null arrays specified");
+                throw new ArgumentNullException("bytes");
             if (index < 0)
                 throw new ArgumentOutOfRangeException("index", index, "Invalid value specified");
             if (count < 0)
@@ -179,9 +182,9 @@ namespace Resto.Framework.Text
         public override int GetChars(byte[] bytes, int byteIndex, int byteCount, char[] chars, int charIndex)
         {
             if (chars == null)
-                throw new ArgumentNullException("Null char arrays specified");
+                throw new ArgumentNullException("chars");
             if (bytes == null)
-                throw new ArgumentNullException("Null bytes arrays specified");
+                throw new ArgumentNullException("bytes");
             if (byteIndex < 0)
                 throw new ArgumentOutOfRangeException("byteIndex", byteIndex, "Invalid value specified");
             if (byteCount < 0)
@@ -196,7 +199,7 @@ namespace Resto.Framework.Text
             int charCurIndex = charIndex;
             for (int index = byteIndex; index < byteIndex + byteCount; index++)
             {
-                chars[charCurIndex++] = Arabic864Encoding.ConvertByteToChar(bytes[index]);
+                chars[charCurIndex++] = ConvertByteToChar(bytes[index]);
             }
             return charCount;
         }
@@ -256,7 +259,7 @@ namespace Resto.Framework.Text
         /// <summary>
         /// Таблица соответствия unicode-символа и IBM864 байта 
         /// </summary>
-        private static Dictionary<int, byte> _tableUni2Ascii = new Dictionary<int, byte> {
+        private static readonly Dictionary<int, byte> _tableUni2Ascii = new Dictionary<int, byte> {
             {0x066A, 0x25},
             {0x00B0, 0x80},
             {0x00B7, 0x81},
@@ -442,7 +445,7 @@ namespace Resto.Framework.Text
         /// <summary>
         /// Таблица соответствия IBM864 байта и unicode-символа
         /// </summary>
-        private static Dictionary<byte, int> _tableAscii2Uni = new Dictionary<byte, int> {
+        private static readonly Dictionary<byte, int> _tableAscii2Uni = new Dictionary<byte, int> {
             {0x80, 0x00B0},
             {0x81, 0x00B7},
             {0x82, 0x2219},
