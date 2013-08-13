@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -339,5 +339,14 @@
   </data>
   <data name="ExcelExportControlNoDataForExport" xml:space="preserve">
     <value>Нет данных для экспорта</value>
+  </data>
+  <data name="ReducedDay" xml:space="preserve">
+    <value>"д."</value>
+  </data>
+  <data name="ReducedHour" xml:space="preserve">
+    <value>"ч."</value>
+  </data>
+  <data name="ReducedMinute" xml:space="preserve">
+    <value>"мин."</value>
   </data>
 </root>
