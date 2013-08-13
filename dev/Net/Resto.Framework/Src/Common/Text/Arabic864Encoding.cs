@@ -10,13 +10,15 @@ namespace Resto.Framework.Text
     /// </summary>
     public class Arabic864Encoding : Encoding
     {
+        internal static readonly string Name = "Arabic864";
+
         #region System.Text.Encoding methods
 
         public override string EncodingName
         {
             get
             {
-                return "Arabic864";
+                return Name;
             }
         }
 
