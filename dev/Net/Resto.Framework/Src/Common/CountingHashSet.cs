@@ -11,6 +11,7 @@ namespace Resto.Framework.Common
     /// Реализация <see cref="ICollection{T}"/> представляет коллекцию элементов без дубликатов.
     /// </summary>
     /// <typeparam name="T">Тип элементов</typeparam>
+    [Serializable]
     public sealed class CountingHashSet<T> : IEnumerable<T>
     {
         #region Fields
