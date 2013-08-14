@@ -604,7 +604,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;д.&quot;.
+        ///   Looks up a localized string similar to {0} д..
         /// </summary>
         public static string ReducedDay {
             get {
@@ -613,7 +613,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;ч.&quot;.
+        ///   Looks up a localized string similar to {0} ч..
         /// </summary>
         public static string ReducedHour {
             get {
@@ -622,7 +622,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;мин.&quot;.
+        ///   Looks up a localized string similar to {0} мин..
         /// </summary>
         public static string ReducedMinute {
             get {

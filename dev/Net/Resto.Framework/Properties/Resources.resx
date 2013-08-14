@@ -341,12 +341,12 @@
     <value>Нет данных для экспорта</value>
   </data>
   <data name="ReducedDay" xml:space="preserve">
-    <value>"д."</value>
+    <value>{0} д.</value>
   </data>
   <data name="ReducedHour" xml:space="preserve">
-    <value>"ч."</value>
+    <value>{0} ч.</value>
   </data>
   <data name="ReducedMinute" xml:space="preserve">
-    <value>"мин."</value>
+    <value>{0} мин.</value>
   </data>
 </root>
