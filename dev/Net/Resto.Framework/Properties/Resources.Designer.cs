@@ -750,6 +750,15 @@ namespace Resto.Framework.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Тип алгоритма шифрования.
         /// </summary>
+        public static string TypeEncryptionAlgorithm {
+            get {
+                return ResourceManager.GetString("TypeEncryptionAlgorithm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Тип алгоритма шифрования.
+        /// </summary>
         public static string TypeTheEncryptionAlgorithm {
             get {
                 return ResourceManager.GetString("TypeTheEncryptionAlgorithm", resourceCulture);
