@@ -20,7 +20,7 @@ namespace Resto.Framework.Web
             request.AddParameter("longUrl", url);
             request.AddParameter("format", "json");
             request.RootElement = "data";
-            RestResponse<ShortenUrlRequestResult> responce = client.Execute<ShortenUrlRequestResult>(request);
+            var responce = client.Execute<ShortenUrlRequestResult>(request);
             return responce.ResponseStatus == ResponseStatus.Completed && responce.StatusCode == HttpStatusCode.OK
                        ? responce.Data.Url
                        : null;
