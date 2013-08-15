@@ -6,7 +6,7 @@ namespace Resto.Framework.Common.Search
     public sealed class SearcherMatchItem<TObj> : IEquatable<SearcherMatchItem<TObj>>
     {
         private SearcherPropertyInfo<TObj> Property { get; set; }
-        public object MatchedValue { get; set; }
+        public object MatchedValue { get; private set; }
         public string SearchPropertyKey { get { return Property != null ? Property.SearchPropertyKey : null; } }
 
         internal SearcherMatchItem(SearcherPropertyInfo<TObj> property, object matchedValue)
