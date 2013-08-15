@@ -55,6 +55,17 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        private static readonly ICurrency KazakhstaniTenge = new SimpleCurrencyImpl()
+        {
+            IsoName = "KZT",
+            CentName = "tïın",
+            ShortName = "kzt",
+            ShortNameForGui = "kzt",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
 
         public static readonly ICurrency DefaultBonusCurrency
             = new SimpleCurrencyImpl
@@ -90,6 +101,17 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        private static readonly ICurrency KazakhstaniBonusTenge = new SimpleCurrencyImpl()
+        {
+            IsoName = "KZT",
+            CentName = "tïın",
+            ShortName = "kzt",
+            ShortNameForGui = "kzt",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
 
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
@@ -99,7 +121,13 @@ namespace Resto.Framework.Common.Currency
         {
             // Валюты, поддерживаемые iiko.NET
             availableCurrencies
-                = new Dictionary<string, ICurrency> { { DefaultCurrency.IsoName, DefaultCurrency }, { VietnameseDong.IsoName, VietnameseDong }, { UkrainianHryvnia.IsoName, UkrainianHryvnia } };
+                = new Dictionary<string, ICurrency>
+                      {
+                          { DefaultCurrency.IsoName, DefaultCurrency}, 
+                          { VietnameseDong.IsoName, VietnameseDong }, 
+                          { UkrainianHryvnia.IsoName, UkrainianHryvnia},
+                          { KazakhstaniTenge.IsoName, KazakhstaniTenge}
+                      };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
             availableBonusCurrencies
@@ -107,7 +135,8 @@ namespace Resto.Framework.Common.Currency
                       {
                           {DefaultBonusCurrency.IsoName, DefaultBonusCurrency},
                           {VietnameseBonusDong.IsoName, VietnameseBonusDong},
-                          {UkrainianBonusHryvnia.IsoName, UkrainianBonusHryvnia }
+                          {UkrainianBonusHryvnia.IsoName, UkrainianBonusHryvnia},
+                          {KazakhstaniBonusTenge.IsoName, KazakhstaniBonusTenge}
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -116,7 +145,8 @@ namespace Resto.Framework.Common.Currency
                       {
                           {DefaultCurrency.IsoName, DefaultBonusCurrency.IsoName},
                           {VietnameseDong.IsoName, VietnameseBonusDong.IsoName},
-                          {UkrainianHryvnia.IsoName, UkrainianBonusHryvnia.IsoName }
+                          {UkrainianHryvnia.IsoName, UkrainianBonusHryvnia.IsoName},
+                          {KazakhstaniTenge.IsoName, KazakhstaniBonusTenge.IsoName}
                       };
         }
 
