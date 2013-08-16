@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 namespace Resto.Framework.Common.CardProcessor
 {
+    using CardRollFailedHandler = EventHandler<EventArgs<object>>;
+
     ///<summary>
     /// Интерфейс, описывающий непосредственный процессор распознавания карты
     ///</summary>
@@ -19,7 +21,7 @@ namespace Resto.Framework.Common.CardProcessor
         /// <summary>
         /// Подписаться на событие прокатки карты.
         /// </summary>
-        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler errorHandler, string type);
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, CardRollFailedHandler errorHandler, string type);
 
         /// <summary>
         /// Отписаться от события прокатки карты.
@@ -34,7 +36,7 @@ namespace Resto.Framework.Common.CardProcessor
         /// <summary>
         /// Подписаться на событие прокатки карты, приводящее к обработке несколькими парсерами.
         /// </summary>
-        void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, EventHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
+        void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, CardRollFailedHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
 
         /// <summary>
         /// Отписаться от события прокатки карты, приводящее к обработке несколькими парсерами.
@@ -61,7 +63,7 @@ namespace Resto.Framework.Common.CardProcessor
         /// </summary>
         void RemoveCardRollCompletedHandler(EventHandler cardRollCompletedHandler);
 
-        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, EventHandler failedHandler, string type, int priority);
+        void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, CardRollFailedHandler failedHandler, string type, int priority);
 
         /// <summary>
         /// Устанавливает верхний попрог по приоритету для парсеров и процессоров.
