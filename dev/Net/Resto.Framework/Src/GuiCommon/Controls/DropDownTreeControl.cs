@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Collections.Generic;
 using System.Drawing;
@@ -52,6 +52,21 @@ namespace Resto.Framework.UI.Common
             set { treeList = value; }
         }
 
+        public PopupContainerEdit PopupEdit 
+        { 
+            get { return popupContainerEdit; }
+        }
+
+        /// <summary>
+        /// Признак необходимости предотвращения скрытия popup контрола при клике на свободном месте внутри данного контрола
+        /// </summary>
+        [Description("Если true, предотвращает скрытие контрола при клике на свободном месте внутри данного контрола")]
+        public bool PopupClosingOnEmptyHitDisabled
+        {
+            get;
+            set;
+        }
+
         public void SetCaption(String caption)
         {
             popupContainerEdit.Text = caption;
@@ -74,11 +89,11 @@ namespace Resto.Framework.UI.Common
 
         #region TreeList
 
-        // TODO ����� ���-�� ������� � ���� �����
+        // TODO нужно что-то сделать с этим багом
         public void InitFirst()
         {
-            //��� ����� ��������� ������ ��������� �� ���������������� 
-            //��. http://www.devexpress.com/Support/Center/p/Q107848.aspx?searchtext=TreeList+DataSource+popup&tid=4b2d6f97-c4ae-48fc-87f6-8c5da6541e40&pid=-1
+            //Без этого шаманизма дерево нормально не инициализируется 
+            //см. http://www.devexpress.com/Support/Center/p/Q107848.aspx?searchtext=TreeList+DataSource+popup&tid=4b2d6f97-c4ae-48fc-87f6-8c5da6541e40&pid=-1
             Size s1 = popupContainerEdit.Size;
             this.popupContainerEdit.Properties.PopupControl = this.popupContainerControl;
             Size s2 = popupContainerControl.Size;
@@ -309,7 +324,10 @@ namespace Resto.Framework.UI.Common
                 }
                 if (hInfo == null || hInfo.Node == null)
                 {
-                    popupContainerEdit.ClosePopup();
+                    if(!PopupClosingOnEmptyHitDisabled)
+                    {
+                        popupContainerEdit.ClosePopup();
+                    }
                     return;
                 }
                 if (hInfo.HitInfoType == HitInfoType.SelectImage)//StateImage)
