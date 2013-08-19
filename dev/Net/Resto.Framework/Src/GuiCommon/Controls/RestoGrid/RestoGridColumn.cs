@@ -49,7 +49,16 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-    }
+        // RMS-32141: При экспорте в Excel создаются копии Column'ов, поэтому проверка
+        // e.Column == someColumn (или Equals(e.Column, someColumn))
+        // в обработчиках событий CustomUnboundColumnData не срабатывает; 
+        // колонки нужно сравнивать по FieldName (или по ColumnName)
+        public static bool AreSame(GridColumn col1, GridColumn col2)
+        {
+            if (col1 == null) return false;
+            if (col2 == null) return false;
 
-    
+            return col1.FieldName.Equals(col2.FieldName);
+        }
+    }
 }
