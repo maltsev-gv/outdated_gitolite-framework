@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics.Contracts;
 using DevExpress.XtraTreeList;
 using DevExpress.XtraTreeList.Nodes;
@@ -56,6 +57,31 @@ namespace Resto.Framework.UI.Common.Tree
             {
                 if (node.Level <= level)
                     node.Expanded = expanded;
+            }
+        }
+
+        /// <summary>
+        /// Iterates all nodes and make them invisible if condition is performed
+        /// </summary>
+        /// <param name="treeList"></param>
+        /// <param name="hideCondition">Function returning if node should be made invisible</param>
+        /// <remarks>If node is currently invisible, this function will not change it's visibility</remarks>
+        public static void HideNodesByCondition([NotNull] this TreeList treeList, Func<TreeListNode, bool> hideCondition)
+        {
+            var op = new TreeListOperationHideNodesByCondition(hideCondition);
+            treeList.NodesIterator.DoOperation(op);
+        }
+
+        private sealed class TreeListOperationHideNodesByCondition : TreeListOperation
+        {
+            private readonly Func<TreeListNode, bool> hideCondition;
+            public TreeListOperationHideNodesByCondition(Func<TreeListNode, bool> hideCondition)
+            {
+                this.hideCondition = hideCondition;
+            }
+            public override void Execute(TreeListNode node)
+            {
+                node.Visible &= !hideCondition(node);
             }
         }
 
