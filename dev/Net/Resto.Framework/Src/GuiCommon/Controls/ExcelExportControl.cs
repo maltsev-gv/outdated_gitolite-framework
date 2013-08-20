@@ -454,14 +454,14 @@ namespace Resto.Framework.UI.Common
         {
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
-            XlsExportOptions options = new XlsExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text};
+            XlsxExportOptions options = new XlsxExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text};
             try
             {
-                link.PrintingSystem.ExportToXls(exportFilePath, options);
+                link.PrintingSystem.ExportToXlsx(exportFilePath, options);
             }
-            catch
+            catch (Exception e)
             {
-                GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
+                GuiUtil.ShowWarningMessage(this, e.ToString());
                 return;
             }
 
