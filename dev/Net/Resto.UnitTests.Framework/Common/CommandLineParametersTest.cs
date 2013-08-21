@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using NUnit.Framework;
 using Resto.Framework.Common;
-using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common
 {
     [TestFixture]
-    public sealed class CommandLineParametersTest : TestBase
+    public sealed class CommandLineParametersTest
     {
         [Test]
         [ExpectedException(typeof(ArgumentNullException))]

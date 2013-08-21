@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
@@ -10,6 +11,62 @@ namespace Resto.Framework.UI.Common
 {
     public class RestoPivotGrid : PivotGridControl
     {
+        #region Dadta members
+
+        private int maxRowAreaColumnWidthInTreeMode = 30;
+        private bool mergeEmptyCellsInRowHeaderArea;
+
+        #endregion Dadta members
+
+        #region Constructor
+
+        public RestoPivotGrid()
+        {
+            CellFilters = new List<IPivotGridFilter>();
+
+            CustomFieldValueCells += OnCustomFieldValueCells;
+            CustomDrawFieldValue += OnCustomDrawFieldValue;  
+            FieldAreaChanged += OnFieldAreaChanged;
+            MouseMove += OnMouseMove;            
+        }
+
+        #endregion Constructor
+
+        #region Properties
+
+        [Category("Resto")]
+        [Description("Максимальный размер колонки в RowHeaderArea при включенном режиме TreeMode.")]
+        public int MaxRowAreaColumnWidthInTreeMode
+        {
+            set
+            {
+                maxRowAreaColumnWidthInTreeMode = value;
+            }
+            get
+            {
+                return maxRowAreaColumnWidthInTreeMode;
+            }
+        }
+
+        /// <summary>
+        /// Включен ли компактный режим.
+        /// </summary>
+        public bool TreeMode
+        {
+            get; set;
+        }
+
+        [Category("Resto")]
+        [Description("Объединяет все пустые ячейки с последней заполненной в RowHeaderArea. У данных ячеек Tag не должен быть равен <Null>.")]
+        public bool MergeEmptyCellsInRowHeaderArea
+        {
+            get { return mergeEmptyCellsInRowHeaderArea; }
+            set
+            {
+                mergeEmptyCellsInRowHeaderArea = value;
+            }
+        }
+
         /// <summary>
         /// Возвращает типизированную коллекцию полей.
         /// </summary>
@@ -18,7 +75,18 @@ namespace Resto.Framework.UI.Common
             get { return Fields.Cast<PivotGridField>().ToArray(); }
         }
 
+        /// <summary>
+        /// Фильтры ячеек (строк)ю
+        /// </summary>
+        public List<IPivotGridFilter> CellFilters { private set; get; }
+
         public bool IsCustomFieldUniqueValuesEnabled { get { return CustomFieldUniqueValues != null; } }
+
+        [Category("Resto")]
+        [Description("Событие получения уникальных значений поля.")]
+        public event EventHandler<PivotGridCustomFieldUniqueValuesEventArgs> CustomFieldUniqueValues;
+
+        #endregion Properties
 
         #region Overriden members
 
@@ -47,17 +115,203 @@ namespace Resto.Framework.UI.Common
             return base.ProcessDialogKey(keyData);
         }
 
-        #endregion Overriden members
+        #endregion Overriden members              
+        
+        #region Event handlers
 
-        [Category("Resto")]
-        [Description("Событие получения уникальных значений поля.")]
-        public event EventHandler<PivotGridCustomFieldUniqueValuesEventArgs> CustomFieldUniqueValues;
         protected void OnCustomFieldUniqueValues(PivotGridCustomFieldUniqueValuesEventArgs args)
         {
             var handler = CustomFieldUniqueValues;
             if (handler != null)
                 handler(this, args);
-        }        
+        }
+
+        private void OnMouseMove(object sender, MouseEventArgs e)
+        {
+            if (TreeMode)
+            {
+                PivotGridHitInfo hi = CalcHitInfo(e.Location);
+
+                if (hi != null && hi.ValueInfo != null && hi.ValueInfo.Field != null)
+                {
+                    if (hi.HitTest == PivotGridHitTest.Value && hi.ValueInfo.Field.Area == PivotArea.RowArea)
+                    {
+                        OptionsCustomization.AllowResizing = false;
+                    }
+                    else
+                    {
+                        OptionsCustomization.AllowResizing = true;
+                    }
+                }
+            }
+        }
+
+        private void OnFieldAreaChanged(object sender, PivotFieldEventArgs pivotFieldEventArgs)
+        {
+            if (TreeMode)
+            {
+                EnableTreeMode(true);
+            }
+        }
+
+
+        private void OnCustomDrawFieldValue(object sender, PivotCustomDrawFieldValueEventArgs e)
+        {
+            if (mergeEmptyCellsInRowHeaderArea)
+            {
+                if (!MergeEmptyRowHeaderAreaCells(e))
+                {
+                    return;
+                }
+
+                // перерисовываем RowArea
+                if (e.Area == PivotArea.RowArea)
+                {
+                    Rectangle rec = e.Info.Bounds;
+                    rec.Offset(-1, -1);
+                    e.Graphics.FillRectangle(new SolidBrush(e.ValueType == PivotGridValueType.Value ? PaintAppearance.Cell.BackColor : PaintAppearance.CustomTotalCell.BackColor), rec);
+                    e.Graphics.DrawRectangle(new Pen(PaintAppearance.Lines.BackColor), rec);
+
+                    if (e.Info.Bounds.Width == maxRowAreaColumnWidthInTreeMode && TreeMode)
+                    {
+                        // пустые названия групп в Компактном режиме
+                        e.Appearance.DrawString(e.GraphicsCache, "", new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, e.Bounds.Width, e.Bounds.Height));
+                    }
+                    else
+                    {
+                        Rectangle recCell = new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, rec.Width, rec.Height);
+                        if (e.ValueType != PivotGridValueType.Value)
+                        {
+                            // выделяем итоги жирным шрифтом
+                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold), e.Info.Appearance.GetStringFormat());
+                        }
+                        else
+                        {                            
+                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, new StringFormat());
+                        }
+                    }
+                    e.Painter.DrawIndicator(e.Info);
+                    e.Handled = true;
+                }
+            }
+        }
+
+        private void OnCustomFieldValueCells(object sender, PivotCustomFieldValueCellsEventArgs e)
+        {
+            CustomFieldValueCellsFilter(e, CellFilters);
+        }
+
+        #endregion Event handlers
+
+        #region Public methods
+
+        /// <summary>
+        /// Выполняет фильтрацию строк.
+        /// Удалённая ячейка строки, приводит к удалению всей строки.
+        /// </summary>
+        private void CustomFieldValueCellsFilter(PivotCustomFieldValueCellsEventArgs e, List<IPivotGridFilter> filters)
+        {
+            if (filters.Any())
+            {
+                filters.ForEach(f => f.Prepare(e));
+            }
+
+            List<FieldValueCell> removedCells = new List<FieldValueCell>();
+
+            for (int i = e.GetCellCount(false) - 1; i >= 0; i--)
+            {
+                FieldValueCell cell = e.GetCell(false, i);
+
+                if (cell == null || cell.Field == null) continue;
+
+                if (mergeEmptyCellsInRowHeaderArea && Equals(cell.Value, null) && cell.ValueType == PivotGridValueType.CustomTotal)
+                {
+                    // скрываем итоги для пустых ячеек
+                    e.Remove(cell);
+                }
+
+                if (filters.Any())
+                {
+                    foreach (var filter in filters)
+                    {
+                        List<FieldValueCell> unnecessaryCell = filter.GetUnnecessaryCell(cell);
+
+                        if (unnecessaryCell != null)
+                        {
+                            removedCells.AddRange(unnecessaryCell);
+                        }
+                    }
+                }
+            }
+
+            if (removedCells.Any())
+            {
+                removedCells.Distinct().OrderBy(c => c.MinIndex).ForEach(c => e.Remove(c));
+            }
+        }
+
+        /// <summary>
+        /// В зависимости от фалага вкл./выкл. компактный режим.
+        /// </summary>
+        public void EnableTreeMode(bool enable)
+        {           
+            if (!enable)
+            {
+                BestFit(PivotArea.RowArea);
+            }
+            else
+            {
+                if (TreeMode)
+                {
+                    BestFit(PivotArea.RowArea);
+                }
+
+                const int offset = 20;
+                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea);
+                PivotGridField fieldWithMaxWidth = fields.OrderByDescending(f => f.Width).First();
+                int maxRowIndex = fields.Max(f1 => f1.AreaIndex);
+                int maxWidth = fieldWithMaxWidth.AreaIndex * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
+                int maxWidthRowArea = (fields.Count - 1)*maxRowAreaColumnWidthInTreeMode +
+                                      fields.TakeLast(1).First().Width;
+                
+                foreach (var pivotGridField in fields.TakeWhile(f => f.AreaIndex < maxRowIndex).Where(f => f.Tag != null))
+                {
+                    pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
+                }
+
+                // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
+                if (maxWidth >= maxWidthRowArea)
+                {
+                    fields.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
+                }
+                fields.TakeLast(1).First().Width += offset;
+            }
+            OptionsCustomization.AllowResizing = !enable;
+            TreeMode = enable;
+        }
+
+        /// <summary>
+        /// Метод выставляет наиболее подходящий размер, для указанной области.
+        /// </summary>
+        public void BestFit(PivotArea area)
+        {
+            if (area == PivotArea.ColumnArea)
+            {
+                BestFitColumnArea();
+            }
+            else if (area == PivotArea.RowArea)
+            {
+                BestFitRowArea();
+            }
+            else if (area == PivotArea.DataArea)
+            {
+                BestFit();
+            }
+        }
+
+        #endregion Public methods
+
+        #region Private methods
 
         internal object[] GetCustomFieldUniqueValue(PivotGridFieldBase field)
         {
@@ -65,5 +319,53 @@ namespace Resto.Framework.UI.Common
             OnCustomFieldUniqueValues(args);
             return args.Values;
         }
+
+        private bool MergeEmptyRowHeaderAreaCells(PivotCustomDrawFieldValueEventArgs e)
+        {
+            // Merge empty cells
+            if (e.Field != null && e.Field.Tag != null && !IsObjectCollapsed(e.Field, e.MinIndex) && e.ValueType == PivotGridValueType.Value)
+            {
+                if (e.GetFieldValue(e.Field, e.MinIndex) == null)
+                {
+                    e.Handled = true;
+                    return false;
+                }
+
+                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea);
+
+                if (e.MaxIndex >= e.MinIndex)
+                {
+                    Rectangle rec = e.Bounds;
+                    int width = 0;
+
+                    for (int i = e.Field.AreaIndex + 1; i <= fields.Max(f => f.AreaIndex); i++)
+                    {
+                        var field = GetFieldsByArea(PivotArea.RowArea).First(f => f.AreaIndex == i);
+                        if (GetFieldValue(field, e.MinIndex) == null)
+                        {
+                            width += field.Width;
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+                    rec.Width += width;
+                    if (width > 0)
+                    {
+                        e.Info.Bounds = rec;
+                        rec.Inflate(-3, 0);
+                        e.Info.CaptionRect = rec;
+                    }
+                }
+                SizeF size = e.Info.Graphics.MeasureString(e.DisplayText, e.Info.Appearance.Font);
+                e.Info.Caption = (size.Width > e.Info.CaptionRect.Width) && TreeMode ? "" : e.DisplayText;
+                e.Painter.DrawObject(e.Info);
+                e.Handled = true;
+            }
+            return true;
+        }
+
+        #endregion Private methods
     }
 }

@@ -14,7 +14,7 @@ namespace Resto.Framework.WpfCommon.MarkupExtensions
             return ((destinationType == typeof(InstanceDescriptor)) || base.CanConvertTo(context, destinationType));
         }
 
-        [SecurityTreatAsSafe, SecurityCritical]
+        [SecuritySafeCritical, SecurityCritical]
         public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
         {
             if (destinationType != typeof (InstanceDescriptor))
