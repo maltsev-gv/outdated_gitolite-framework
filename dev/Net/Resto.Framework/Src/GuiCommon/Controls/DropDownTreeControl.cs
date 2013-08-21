@@ -52,11 +52,6 @@ namespace Resto.Framework.UI.Common
             set { treeList = value; }
         }
 
-        public PopupContainerEdit PopupEdit 
-        { 
-            get { return popupContainerEdit; }
-        }
-
         /// <summary>
         /// Признак необходимости предотвращения скрытия popup контрола при клике на свободном месте внутри данного контрола
         /// </summary>
