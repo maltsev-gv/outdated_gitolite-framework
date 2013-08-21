@@ -5,7 +5,7 @@ using System.Linq;
 using System.Resources;
 using System.Text;
 
-namespace Resto.Framework.Src.Common.Attributes
+namespace Resto.Framework.Attributes
 {
     public class LocalizedCategoryAttribute : CategoryAttribute
     {

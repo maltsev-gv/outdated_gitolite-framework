@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Xml;
 using Resto.Framework.Properties;
-using Resto.Framework.Src.Common.Attributes;
+using Resto.Framework.Attributes;
 using Resto.Framework.UI.Common;
 using Resto.Framework.Xml;
 

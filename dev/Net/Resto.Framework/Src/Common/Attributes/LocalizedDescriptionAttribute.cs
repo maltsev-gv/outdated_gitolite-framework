@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Resources;
 
-namespace Resto.Framework.Src.Common.Attributes
+namespace Resto.Framework.Attributes
 {
     [AttributeUsage(AttributeTargets.All, AllowMultiple = false, Inherited = true)]
     public class LocalizedDescriptionAttribute : DescriptionAttribute
