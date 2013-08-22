@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -104,16 +105,65 @@ namespace Resto.Framework.UI.Common
             popupContainerEdit.Size = s1;
         }
 
+        /// <summary>
+        /// <para>Обновляет свойство объекта <see cref="TreeList" />, если в этом есть необходимость.</para>
+        /// <para>Необходимость есть, если коллекция элементов в действительности изменилась.</para>
+        /// </summary>
+        /// <param name="newDataSource">Новая коллекция элементов</param>
+        /// <returns>true, если обновление свойства произошло и false в противном случае</returns>
+        public bool ResetDataSourceIfNecessary(IEnumerable<TreeNode> newDataSource)
+        {
+            IEnumerable<TreeNode> currentDataSource = TreeList.DataSource as IEnumerable<TreeNode>;
+            bool reset = currentDataSource == null
+                         || !HaveEqualContent(currentDataSource, newDataSource);
+            if (reset)
+            {
+                TreeList.DataSource = newDataSource;
+            }
+            return reset;
+        }
+
+        /// <summary>
+        /// Сравнивает две коллекции элементов без учета порядка их следования
+        /// </summary>
+        private bool HaveEqualContent(IEnumerable<TreeNode> nodesCollection1, IEnumerable<TreeNode> nodesCollection2)
+        {
+            bool result = nodesCollection1 == nodesCollection2;
+
+            if (!result)
+            {
+                result = true;
+
+                if (nodesCollection1 == null || nodesCollection2 == null || nodesCollection1.Count() != nodesCollection2.Count())
+                {
+                    result = false;
+                }
+                else
+                {
+                    foreach (var node in nodesCollection1)
+                    {
+                        if (!nodesCollection2.Contains(node))
+                        {
+                            result = false;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            return result;
+        }
+
         public void UpdateTreeList(bool bFirstUpdate)
         {
             if(!bFirstUpdate)
                 return;
 
-            UndateTreeListData(bFirstUpdate);
+            UpdateTreeListData(bFirstUpdate);
             treeList.RefreshDataSource();
         }
 
-        private void UndateTreeListData(bool bFirstUpdate)
+        public void UpdateTreeListData(bool bFirstUpdate)
         {
             for(int i = 0; i < treeList.Nodes.Count; i++)
             {
