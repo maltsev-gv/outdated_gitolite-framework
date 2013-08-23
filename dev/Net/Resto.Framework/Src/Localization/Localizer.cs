@@ -207,8 +207,28 @@ namespace Resto.Framework.Localization
                 if (str == null)
                     throw new RestoException(String.Format("String resource with key \"{0}\" is not registered", code));
 
-                return str.Replace("\\n", "\n").Replace("\\t", "\t");
+                return StrReplace(str);
             }
+        }
+
+        public string TryGetStringFromResources([NotNull] string code)
+        {
+            lock (dataSync)
+            {
+                string str;
+                if (!dataStringCache.TryGetValue(code, out str))
+                    str = resourceManager.GetString(code);
+
+                if (str == null)
+                    return null;
+
+                return StrReplace(str);
+            }
+        }
+
+        private static string StrReplace([NotNull] string str)
+        {
+            return str.Replace("\\n", "\n").Replace("\\t", "\t");
         }
 
         #endregion Methods
