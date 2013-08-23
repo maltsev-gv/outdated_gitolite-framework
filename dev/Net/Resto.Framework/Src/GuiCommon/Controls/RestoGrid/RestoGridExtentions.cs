@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.Linq;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Views.Base;
@@ -10,6 +11,12 @@ namespace Resto.Framework.UI.Common
 {
     public static class RestoGridExtentions
     {
+        #region Consts
+        public static Color COLOR_NEGATIVE = Color.Red;
+        public static Color COLOR_DELETED = Color.Gray;
+        public static Color COLOR_REGULAR = Color.Black;
+        #endregion
+
         public static int GetGroupRowsCount(this GridView gridView)
         {
             if(gridView == null)
@@ -248,6 +255,16 @@ namespace Resto.Framework.UI.Common
                 }
             }
             return success;
+        }
+
+        public static void StrikeOutIf(this RowCellCustomDrawEventArgs e, bool condition)
+        {
+            if (condition)
+            {
+                e.Appearance.Font = new Font(e.Appearance.Font, e.Appearance.Font.Style | FontStyle.Strikeout);
+                if (e.Appearance.ForeColor != COLOR_NEGATIVE)
+                    e.Appearance.ForeColor = COLOR_DELETED;
+            }
         }
     }
 }
