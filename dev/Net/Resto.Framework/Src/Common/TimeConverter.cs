@@ -7,13 +7,23 @@ namespace Resto.Framework.Common
     {
         public static string TimeSpanFormat(TimeSpan time)
         {
-            var result = time.Days == 0 ? string.Empty : string.Format(Resources.ReducedDay, time.Days);
+            var result = string.Empty;
+            if (time.Days != 0)
+            {
+                result += string.Format(Resources.ReducedDay, time.Days);
+            }
             if (time.Hours != 0)
+            {
                 result += string.Format(Resources.ReducedHour, time.Hours);
+            }
             if (time.Minutes != 0)
+            {
                 result += string.Format(Resources.ReducedMinute, time.Minutes);
+            }
 
-            return result.IsNullOrEmpty() ? string.Format(Resources.ReducedMinute, 0) : result.Trim();
+            return !result.IsNullOrEmpty() 
+                ? result.Trim()
+                : string.Format(Resources.ReducedMinute, 0);
         }
     }
 }
