@@ -260,9 +260,21 @@ namespace Resto.Framework.Testing
         [Pure]
         public static T GetRandomObject<T>(params T[] objects)
         {
-            return objects[GetRandomInt32(0, objects.Length - 1)];
+            return objects.GetRandom();
         }
-       
+
+        [Pure]
+        public static T GetRandom<T>([NotNull] this IEnumerable<T> objects)
+        {
+            return objects.ToList().GetRandom();
+        }
+
+        [Pure]
+        public static T GetRandom<T>([NotNull] this IList<T> objects)
+        {
+            return objects[GetRandomInt32(0, objects.Count - 1)];
+        }
+
         [Pure]
         [NotNull]
         public static ICollection<T> GetRandomObjects<T>([NotNull] ICollection<T> objects)
