@@ -1,4 +1,4 @@
-Key;Revision;Value;Comment					
+п»їKey;Revision;Value;Comment					
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusNumber;0;Russian ruble;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusWoKopNumber;0;Russian ruble without kopecks;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|ArmeniaNumber;0;Armenian dram;					
@@ -137,8 +137,8 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|KrwNumber;0;Won;
 Net\Resto.Framework\Properties\CurrencyResources.resx|VuvNumber;0;Bata;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|PygNumber;0;Guarani;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|RwfNumber;0;Ruanda franc;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|XafNumber;0;ВЕАС CFA franc;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|XofNumber;0;ВCЕАO CFA franc;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|XafNumber;0;Р’Р•РђРЎ CFA franc;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|XofNumber;0;Р’CР•РђO CFA franc;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|XpfNumber;0;CFP franc;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|MgaNumber;0;Malagasy ariary;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|AllNumber;0;Lek;					
@@ -180,7 +180,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|HtgNumber;0;Gourde;
 Net\Resto.Framework\Properties\CurrencyResources.resx|HnlNumber;0;Lempira;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|HkdNumber;0;Hong Kong dollar;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|HufNumber;0;Forint;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|IskNumber;0;Iсеland krona;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|IskNumber;0;IСЃРµland krona;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|InrNumber;0;Indian rupee;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|IdrNumber;0;Rupee;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|IrrNumber;0;Iranian rial;					
@@ -263,7 +263,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|TjsNumber;0;Somoni;
 Net\Resto.Framework\Properties\CurrencyResources.resx|AoaNumber;0;Kwanza;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|BgnNumber;0;Bulgarian lev;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CdfNumber;0;Congolese franc;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|ВамNumber;0;Convertible mark;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|Р’Р°РјNumber;0;Convertible mark;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|GelNumber;0;Lari;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|PlnNumber;0;Zloty;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|BrlNumber;0;Brazilian real;					
@@ -702,9 +702,9 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst2;0;ta
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst3;0;talas;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst4;0;talas;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst5;0;tala;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop1;0;senеe;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop2;0;senеe;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop3;0;senеe;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop1;0;senРµe;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop2;0;senРµe;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop3;0;senРµe;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop1;0;fils;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop2;0;fils;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop3;0;filses;					
@@ -783,14 +783,14 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn5;0;le
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop1;0;stotinki;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop2;0;stotinkis;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop3;0;stotinkis;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам1;0;mark;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам2;0;mark;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам3;0;marks;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам4;0;marks;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам5;0;mark;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop1;0;pfening;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop2;0;pfening;					
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop3;0;pfenings;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°Рј1;0;mark;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°Рј2;0;mark;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°Рј3;0;marks;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°Рј4;0;marks;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°Рј5;0;mark;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°РјKop1;0;pfening;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°РјKop2;0;pfening;					
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterР’Р°РјKop3;0;pfenings;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel1;0;lari;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel2;0;lari;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel3;0;lari;					
@@ -937,105 +937,105 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNe
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;kopeck;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop2;0;kopeck;					
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;kopecks;					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone1;0;(UTC-12:00) Линия перемены дат;Display name for timezone with .net framework id: [Dateline Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone2;0;(UTC-11:00) Время в формате UTC -11;Display name for timezone with .net framework id: [UTC-11]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone3;0;(UTC-10:00) Гавайи;Display name for timezone with .net framework id: [Hawaiian Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone4;0;(UTC-09:00) Аляска;Display name for timezone with .net framework id: [Alaskan Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone5;0;(UTC-08:00) Нижняя Калифорния;Display name for timezone with .net framework id: [Pacific Standard Time (Mexico)]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone6;0;(UTC-08:00) Тихоокеанское время (США и Канада);Display name for timezone with .net framework id: [Pacific Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone7;0;(UTC-07:00) Аризона;Display name for timezone with .net framework id: [US Mountain Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone8;0;(UTC-07:00) Горное время (США и Канада);Display name for timezone with .net framework id: [Mountain Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone9;0;(UTC-07:00) Ла-Пас	 Мазатлан	 Чихуахуа;Display name for timezone with .net framework id: [Mountain Standard Time (Mexico)]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone10;0;(UTC-06:00) Гвадалахара	 Мехико	 Монтеррей;Display name for timezone with .net framework id: [Central Standard Time (Mexico)]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone11;0;(UTC-06:00) Саскачеван;Display name for timezone with .net framework id: [Canada Central Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone12;0;(UTC-06:00) Центральная Америка;Display name for timezone with .net framework id: [Central America Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone13;0;(UTC-06:00) Центральное время (США и Канада);Display name for timezone with .net framework id: [Central Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone14;0;(UTC-05:00) Богота	 Кито	 Лима;Display name for timezone with .net framework id: [SA Pacific Standard Time]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone15;0;(UTC-05:00) Восточное время (США и Канада);Display name for timezone with .net framework id: [Eastern Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone16;0;(UTC-05:00) Индиана (восток);Display name for timezone with .net framework id: [US Eastern Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone17;0;(UTC-04:30) Каракас;Display name for timezone with .net framework id: [Venezuela Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone18;0;(UTC-04:00) Асунсьон;Display name for timezone with .net framework id: [Paraguay Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone19;0;(UTC-04:00) Атлантическое время (Канада);Display name for timezone with .net framework id: [Atlantic Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone20;0;(UTC-04:00) Джорджтаун	 Ла-Пас	 Манаус	 Сан-Хуан;Display name for timezone with .net framework id: [SA Western Standard Time]		
-Net\Resto.Framework\Properties\TimeZones.resx|Zone21;0;(UTC-04:00) Куяба;Display name for timezone with .net framework id: [Central Brazilian Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone22;0;(UTC-04:00) Сантьяго;Display name for timezone with .net framework id: [Pacific SA Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone23;0;(UTC-03:30) Ньюфаундленд;Display name for timezone with .net framework id: [Newfoundland Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone24;0;(UTC-03:00) Бразилия;Display name for timezone with .net framework id: [E. South America Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone25;0;(UTC-03:00) Буэнос-Айрес;Display name for timezone with .net framework id: [Argentina Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone26;0;(UTC-03:00) Гренландия;Display name for timezone with .net framework id: [Greenland Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone27;0;(UTC-03:00) Кайенна	 Форталеза;Display name for timezone with .net framework id: [SA Eastern Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone28;0;(UTC-03:00) Монтевидео;Display name for timezone with .net framework id: [Montevideo Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone29;0;(UTC-03:00) Сальвадор;Display name for timezone with .net framework id: [Bahia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone30;0;(UTC-02:00) Время в формате UTC -02;Display name for timezone with .net framework id: [UTC-02]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone31;0;(UTC-02:00) Среднеатлантическое время;Display name for timezone with .net framework id: [Mid-Atlantic Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone32;0;(UTC-01:00) Азорские о-ва;Display name for timezone with .net framework id: [Azores Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone33;0;(UTC-01:00) О-ва Зеленого Мыса;Display name for timezone with .net framework id: [Cape Verde Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone34;0;(UTC) Время в формате UTC;Display name for timezone with .net framework id: [UTC]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone35;0;(UTC) Дублин	 Лиссабон	 Лондон	 Эдинбург;Display name for timezone with .net framework id: [GMT Standard Time]		
-Net\Resto.Framework\Properties\TimeZones.resx|Zone36;0;(UTC) Касабланка;Display name for timezone with .net framework id: [Morocco Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone37;0;(UTC) Монровия	 Рейкьявик;Display name for timezone with .net framework id: [Greenwich Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone38;0;(UTC+01:00) Амстердам	 Берлин	 Берн	 Вена	 Рим	 Стокгольм;Display name for timezone with .net framework id: [W. Europe Standard Time]
-Net\Resto.Framework\Properties\TimeZones.resx|Zone39;0;(UTC+01:00) Белград	 Братислава	 Будапешт	 Любляна	 Прага;Display name for timezone with .net framework id: [Central Europe Standard Time]	
-Net\Resto.Framework\Properties\TimeZones.resx|Zone40;0;(UTC+01:00) Брюссель	 Копенгаген	 Мадрид	 Париж;Display name for timezone with .net framework id: [Romance Standard Time]		
-Net\Resto.Framework\Properties\TimeZones.resx|Zone41;0;(UTC+01:00) Варшава	 Загреб	 Сараево	 Скопье;Display name for timezone with .net framework id: [Central European Standard Time]		
-Net\Resto.Framework\Properties\TimeZones.resx|Zone42;0;(UTC+01:00) Виндхук;Display name for timezone with .net framework id: [Namibia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone43;0;(UTC+01:00) Западная Центральная Африка;Display name for timezone with .net framework id: [W. Central Africa Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone44;0;(UTC+02:00) Амман;Display name for timezone with .net framework id: [Jordan Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone45;0;(UTC+02:00) Афины	 Бухарест;Display name for timezone with .net framework id: [GTB Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone46;0;(UTC+02:00) Бейрут;Display name for timezone with .net framework id: [Middle East Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone47;0;(UTC+02:00) Вильнюс	 Киев	 Рига	 София	 Таллин	 Хельсинки;Display name for timezone with .net framework id: [FLE Standard Time]
-Net\Resto.Framework\Properties\TimeZones.resx|Zone48;0;(UTC+02:00) Дамаск;Display name for timezone with .net framework id: [Syria Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone49;0;(UTC+02:00) Иерусалим;Display name for timezone with .net framework id: [Israel Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone50;0;(UTC+02:00) Каир;Display name for timezone with .net framework id: [Egypt Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone51;0;(UTC+02:00) Никосия;Display name for timezone with .net framework id: [E. Europe Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone52;0;(UTC+02:00) Стамбул;Display name for timezone with .net framework id: [Turkey Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone53;0;(UTC+02:00) Хараре	 Претория;Display name for timezone with .net framework id: [South Africa Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone54;0;(UTC+03:00) Багдад;Display name for timezone with .net framework id: [Arabic Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone55;0;(UTC+03:00) Калиниград	 Минск;Display name for timezone with .net framework id: [Kaliningrad Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone56;0;(UTC+03:00) Кувейт	 Эр-Рияд;Display name for timezone with .net framework id: [Arab Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone57;0;(UTC+03:00) Найроби;Display name for timezone with .net framework id: [E. Africa Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone58;0;(UTC+03:30) Тегеран;Display name for timezone with .net framework id: [Iran Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone59;0;(UTC+04:00) Абу-Даби	 Мускат;Display name for timezone with .net framework id: [Arabian Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone60;0;(UTC+04:00) Баку;Display name for timezone with .net framework id: [Azerbaijan Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone61;0;(UTC+04:00) Волгоград	 Москва	 Санкт-Петербург;Display name for timezone with .net framework id: [Russian Standard Time]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone62;0;(UTC+04:00) Ереван;Display name for timezone with .net framework id: [Caucasus Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone63;0;(UTC+04:00) Порт-Луи;Display name for timezone with .net framework id: [Mauritius Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone64;0;(UTC+04:00) Тбилиси;Display name for timezone with .net framework id: [Georgian Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone65;0;(UTC+04:30) Кабул;Display name for timezone with .net framework id: [Afghanistan Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone66;0;(UTC+05:00) Исламабад	 Карачи;Display name for timezone with .net framework id: [Pakistan Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone67;0;(UTC+05:00) Ташкент;Display name for timezone with .net framework id: [West Asia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone68;0;(UTC+05:30) Колката	 Мумбаи	 Нью-Дели	 Ченнай;Display name for timezone with .net framework id: [India Standard Time]		
-Net\Resto.Framework\Properties\TimeZones.resx|Zone69;0;(UTC+05:30) Шри-Джаявардене-пура-Котте;Display name for timezone with .net framework id: [Sri Lanka Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone70;0;(UTC+05:45) Катманду;Display name for timezone with .net framework id: [Nepal Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone71;0;(UTC+06:00) Астана;Display name for timezone with .net framework id: [Central Asia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone72;0;(UTC+06:00) Дакка;Display name for timezone with .net framework id: [Bangladesh Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone73;0;(UTC+06:00) Екатеринбург;Display name for timezone with .net framework id: [Ekaterinburg Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone74;0;(UTC+06:30) Янгон;Display name for timezone with .net framework id: [Myanmar Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone75;0;(UTC+07:00) Бангкок	 Джакарта	 Ханой;Display name for timezone with .net framework id: [SE Asia Standard Time]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone76;0;(UTC+07:00) Новосибирск;Display name for timezone with .net framework id: [N. Central Asia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone77;0;(UTC+08:00) Гонконг	 Пекин	 Урумчи	 Чунцин;Display name for timezone with .net framework id: [China Standard Time]		
-Net\Resto.Framework\Properties\TimeZones.resx|Zone78;0;(UTC+08:00) Красноярск;Display name for timezone with .net framework id: [North Asia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone79;0;(UTC+08:00) Куала-Лумпур	 Сингапур;Display name for timezone with .net framework id: [Singapore Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone80;0;(UTC+08:00) Перт;Display name for timezone with .net framework id: [W. Australia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone81;0;(UTC+08:00) Тайбэй;Display name for timezone with .net framework id: [Taipei Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone82;0;(UTC+08:00) Улан-Батор;Display name for timezone with .net framework id: [Ulaanbaatar Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone83;0;(UTC+09:00) Иркутск;Display name for timezone with .net framework id: [North Asia East Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone84;0;(UTC+09:00) Осака	 Саппоро	 Токио;Display name for timezone with .net framework id: [Tokyo Standard Time]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone85;0;(UTC+09:00) Сеул;Display name for timezone with .net framework id: [Korea Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone86;0;(UTC+09:30) Аделаида;Display name for timezone with .net framework id: [Cen. Australia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone87;0;(UTC+09:30) Дарвин;Display name for timezone with .net framework id: [AUS Central Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone88;0;(UTC+10:00) Брисбен;Display name for timezone with .net framework id: [E. Australia Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone89;0;(UTC+10:00) Гуам	 Порт-Морсби;Display name for timezone with .net framework id: [West Pacific Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone90;0;(UTC+10:00) Канберра	 Мельбурн	 Сидней;Display name for timezone with .net framework id: [AUS Eastern Standard Time]			
-Net\Resto.Framework\Properties\TimeZones.resx|Zone91;0;(UTC+10:00) Хобарт;Display name for timezone with .net framework id: [Tasmania Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone92;0;(UTC+10:00) Якутск;Display name for timezone with .net framework id: [Yakutsk Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone93;0;(UTC+11:00) Владивосток;Display name for timezone with .net framework id: [Vladivostok Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone94;0;(UTC+11:00) Соломоновы о-ва	 Нов. Каледония;Display name for timezone with .net framework id: [Central Pacific Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone95;0;(UTC+12:00) Веллингтон	 Окленд;Display name for timezone with .net framework id: [New Zealand Standard Time]				
-Net\Resto.Framework\Properties\TimeZones.resx|Zone96;0;(UTC+12:00) Время в формате UTC +12;Display name for timezone with .net framework id: [UTC+12]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone97;0;(UTC+12:00) Магадан;Display name for timezone with .net framework id: [Magadan Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петропавловск-Камчатский — устаревшее;Display name for timezone with .net framework id: [Kamchatka Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Нукуалофа;Display name for timezone with .net framework id: [Tonga Standard Time]					
-Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Самоа;Display name for timezone with .net framework id: [Samoa Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone1;0;(UTC-12:00) Р›РёРЅРёСЏ РїРµСЂРµРјРµРЅС‹ РґР°С‚;Display name for timezone with .net framework id: [Dateline Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone2;0;(UTC-11:00) Р’СЂРµРјСЏ РІ С„РѕСЂРјР°С‚Рµ UTC -11;Display name for timezone with .net framework id: [UTC-11]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone3;0;(UTC-10:00) Р“Р°РІР°Р№Рё;Display name for timezone with .net framework id: [Hawaiian Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone4;0;(UTC-09:00) РђР»СЏСЃРєР°;Display name for timezone with .net framework id: [Alaskan Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone5;0;(UTC-08:00) РќРёР¶РЅСЏСЏ РљР°Р»РёС„РѕСЂРЅРёСЏ;Display name for timezone with .net framework id: [Pacific Standard Time (Mexico)]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone6;0;(UTC-08:00) РўРёС…РѕРѕРєРµР°РЅСЃРєРѕРµ РІСЂРµРјСЏ (РЎРЁРђ Рё РљР°РЅР°РґР°);Display name for timezone with .net framework id: [Pacific Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone7;0;(UTC-07:00) РђСЂРёР·РѕРЅР°;Display name for timezone with .net framework id: [US Mountain Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone8;0;(UTC-07:00) Р“РѕСЂРЅРѕРµ РІСЂРµРјСЏ (РЎРЁРђ Рё РљР°РЅР°РґР°);Display name for timezone with .net framework id: [Mountain Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone9;0;(UTC-07:00) Р›Р°-РџР°СЃ	 РњР°Р·Р°С‚Р»Р°РЅ	 Р§РёС…СѓР°С…СѓР°;Display name for timezone with .net framework id: [Mountain Standard Time (Mexico)]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone10;0;(UTC-06:00) Р“РІР°РґР°Р»Р°С…Р°СЂР°	 РњРµС…РёРєРѕ	 РњРѕРЅС‚РµСЂСЂРµР№;Display name for timezone with .net framework id: [Central Standard Time (Mexico)]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone11;0;(UTC-06:00) РЎР°СЃРєР°С‡РµРІР°РЅ;Display name for timezone with .net framework id: [Canada Central Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone12;0;(UTC-06:00) Р¦РµРЅС‚СЂР°Р»СЊРЅР°СЏ РђРјРµСЂРёРєР°;Display name for timezone with .net framework id: [Central America Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone13;0;(UTC-06:00) Р¦РµРЅС‚СЂР°Р»СЊРЅРѕРµ РІСЂРµРјСЏ (РЎРЁРђ Рё РљР°РЅР°РґР°);Display name for timezone with .net framework id: [Central Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone14;0;(UTC-05:00) Р‘РѕРіРѕС‚Р°	 РљРёС‚Рѕ	 Р›РёРјР°;Display name for timezone with .net framework id: [SA Pacific Standard Time]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone15;0;(UTC-05:00) Р’РѕСЃС‚РѕС‡РЅРѕРµ РІСЂРµРјСЏ (РЎРЁРђ Рё РљР°РЅР°РґР°);Display name for timezone with .net framework id: [Eastern Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone16;0;(UTC-05:00) РРЅРґРёР°РЅР° (РІРѕСЃС‚РѕРє);Display name for timezone with .net framework id: [US Eastern Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone17;0;(UTC-04:30) РљР°СЂР°РєР°СЃ;Display name for timezone with .net framework id: [Venezuela Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone18;0;(UTC-04:00) РђСЃСѓРЅСЃСЊРѕРЅ;Display name for timezone with .net framework id: [Paraguay Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone19;0;(UTC-04:00) РђС‚Р»Р°РЅС‚РёС‡РµСЃРєРѕРµ РІСЂРµРјСЏ (РљР°РЅР°РґР°);Display name for timezone with .net framework id: [Atlantic Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone20;0;(UTC-04:00) Р”Р¶РѕСЂРґР¶С‚Р°СѓРЅ	 Р›Р°-РџР°СЃ	 РњР°РЅР°СѓСЃ	 РЎР°РЅ-РҐСѓР°РЅ;Display name for timezone with .net framework id: [SA Western Standard Time]		
+Net\Resto.Framework\Properties\TimeZones.resx|Zone21;0;(UTC-04:00) РљСѓСЏР±Р°;Display name for timezone with .net framework id: [Central Brazilian Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone22;0;(UTC-04:00) РЎР°РЅС‚СЊСЏРіРѕ;Display name for timezone with .net framework id: [Pacific SA Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone23;0;(UTC-03:30) РќСЊСЋС„Р°СѓРЅРґР»РµРЅРґ;Display name for timezone with .net framework id: [Newfoundland Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone24;0;(UTC-03:00) Р‘СЂР°Р·РёР»РёСЏ;Display name for timezone with .net framework id: [E. South America Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone25;0;(UTC-03:00) Р‘СѓСЌРЅРѕСЃ-РђР№СЂРµСЃ;Display name for timezone with .net framework id: [Argentina Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone26;0;(UTC-03:00) Р“СЂРµРЅР»Р°РЅРґРёСЏ;Display name for timezone with .net framework id: [Greenland Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone27;0;(UTC-03:00) РљР°Р№РµРЅРЅР°	 Р¤РѕСЂС‚Р°Р»РµР·Р°;Display name for timezone with .net framework id: [SA Eastern Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone28;0;(UTC-03:00) РњРѕРЅС‚РµРІРёРґРµРѕ;Display name for timezone with .net framework id: [Montevideo Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone29;0;(UTC-03:00) РЎР°Р»СЊРІР°РґРѕСЂ;Display name for timezone with .net framework id: [Bahia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone30;0;(UTC-02:00) Р’СЂРµРјСЏ РІ С„РѕСЂРјР°С‚Рµ UTC -02;Display name for timezone with .net framework id: [UTC-02]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone31;0;(UTC-02:00) РЎСЂРµРґРЅРµР°С‚Р»Р°РЅС‚РёС‡РµСЃРєРѕРµ РІСЂРµРјСЏ;Display name for timezone with .net framework id: [Mid-Atlantic Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone32;0;(UTC-01:00) РђР·РѕСЂСЃРєРёРµ Рѕ-РІР°;Display name for timezone with .net framework id: [Azores Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone33;0;(UTC-01:00) Рћ-РІР° Р—РµР»РµРЅРѕРіРѕ РњС‹СЃР°;Display name for timezone with .net framework id: [Cape Verde Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone34;0;(UTC) Р’СЂРµРјСЏ РІ С„РѕСЂРјР°С‚Рµ UTC;Display name for timezone with .net framework id: [UTC]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone35;0;(UTC) Р”СѓР±Р»РёРЅ	 Р›РёСЃСЃР°Р±РѕРЅ	 Р›РѕРЅРґРѕРЅ	 Р­РґРёРЅР±СѓСЂРі;Display name for timezone with .net framework id: [GMT Standard Time]		
+Net\Resto.Framework\Properties\TimeZones.resx|Zone36;0;(UTC) РљР°СЃР°Р±Р»Р°РЅРєР°;Display name for timezone with .net framework id: [Morocco Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone37;0;(UTC) РњРѕРЅСЂРѕРІРёСЏ	 Р РµР№РєСЊСЏРІРёРє;Display name for timezone with .net framework id: [Greenwich Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone38;0;(UTC+01:00) РђРјСЃС‚РµСЂРґР°Рј	 Р‘РµСЂР»РёРЅ	 Р‘РµСЂРЅ	 Р’РµРЅР°	 Р РёРј	 РЎС‚РѕРєРіРѕР»СЊРј;Display name for timezone with .net framework id: [W. Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone39;0;(UTC+01:00) Р‘РµР»РіСЂР°Рґ	 Р‘СЂР°С‚РёСЃР»Р°РІР°	 Р‘СѓРґР°РїРµС€С‚	 Р›СЋР±Р»СЏРЅР°	 РџСЂР°РіР°;Display name for timezone with .net framework id: [Central Europe Standard Time]	
+Net\Resto.Framework\Properties\TimeZones.resx|Zone40;0;(UTC+01:00) Р‘СЂСЋСЃСЃРµР»СЊ	 РљРѕРїРµРЅРіР°РіРµРЅ	 РњР°РґСЂРёРґ	 РџР°СЂРёР¶;Display name for timezone with .net framework id: [Romance Standard Time]		
+Net\Resto.Framework\Properties\TimeZones.resx|Zone41;0;(UTC+01:00) Р’Р°СЂС€Р°РІР°	 Р—Р°РіСЂРµР±	 РЎР°СЂР°РµРІРѕ	 РЎРєРѕРїСЊРµ;Display name for timezone with .net framework id: [Central European Standard Time]		
+Net\Resto.Framework\Properties\TimeZones.resx|Zone42;0;(UTC+01:00) Р’РёРЅРґС…СѓРє;Display name for timezone with .net framework id: [Namibia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone43;0;(UTC+01:00) Р—Р°РїР°РґРЅР°СЏ Р¦РµРЅС‚СЂР°Р»СЊРЅР°СЏ РђС„СЂРёРєР°;Display name for timezone with .net framework id: [W. Central Africa Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone44;0;(UTC+02:00) РђРјРјР°РЅ;Display name for timezone with .net framework id: [Jordan Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone45;0;(UTC+02:00) РђС„РёРЅС‹	 Р‘СѓС…Р°СЂРµСЃС‚;Display name for timezone with .net framework id: [GTB Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone46;0;(UTC+02:00) Р‘РµР№СЂСѓС‚;Display name for timezone with .net framework id: [Middle East Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone47;0;(UTC+02:00) Р’РёР»СЊРЅСЋСЃ	 РљРёРµРІ	 Р РёРіР°	 РЎРѕС„РёСЏ	 РўР°Р»Р»РёРЅ	 РҐРµР»СЊСЃРёРЅРєРё;Display name for timezone with .net framework id: [FLE Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone48;0;(UTC+02:00) Р”Р°РјР°СЃРє;Display name for timezone with .net framework id: [Syria Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone49;0;(UTC+02:00) РРµСЂСѓСЃР°Р»РёРј;Display name for timezone with .net framework id: [Israel Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone50;0;(UTC+02:00) РљР°РёСЂ;Display name for timezone with .net framework id: [Egypt Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone51;0;(UTC+02:00) РќРёРєРѕСЃРёСЏ;Display name for timezone with .net framework id: [E. Europe Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone52;0;(UTC+02:00) РЎС‚Р°РјР±СѓР»;Display name for timezone with .net framework id: [Turkey Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone53;0;(UTC+02:00) РҐР°СЂР°СЂРµ	 РџСЂРµС‚РѕСЂРёСЏ;Display name for timezone with .net framework id: [South Africa Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone54;0;(UTC+03:00) Р‘Р°РіРґР°Рґ;Display name for timezone with .net framework id: [Arabic Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone55;0;(UTC+03:00) РљР°Р»РёРЅРёРіСЂР°Рґ	 РњРёРЅСЃРє;Display name for timezone with .net framework id: [Kaliningrad Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone56;0;(UTC+03:00) РљСѓРІРµР№С‚	 Р­СЂ-Р РёСЏРґ;Display name for timezone with .net framework id: [Arab Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone57;0;(UTC+03:00) РќР°Р№СЂРѕР±Рё;Display name for timezone with .net framework id: [E. Africa Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone58;0;(UTC+03:30) РўРµРіРµСЂР°РЅ;Display name for timezone with .net framework id: [Iran Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone59;0;(UTC+04:00) РђР±Сѓ-Р”Р°Р±Рё	 РњСѓСЃРєР°С‚;Display name for timezone with .net framework id: [Arabian Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone60;0;(UTC+04:00) Р‘Р°РєСѓ;Display name for timezone with .net framework id: [Azerbaijan Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone61;0;(UTC+04:00) Р’РѕР»РіРѕРіСЂР°Рґ	 РњРѕСЃРєРІР°	 РЎР°РЅРєС‚-РџРµС‚РµСЂР±СѓСЂРі;Display name for timezone with .net framework id: [Russian Standard Time]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone62;0;(UTC+04:00) Р•СЂРµРІР°РЅ;Display name for timezone with .net framework id: [Caucasus Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone63;0;(UTC+04:00) РџРѕСЂС‚-Р›СѓРё;Display name for timezone with .net framework id: [Mauritius Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone64;0;(UTC+04:00) РўР±РёР»РёСЃРё;Display name for timezone with .net framework id: [Georgian Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone65;0;(UTC+04:30) РљР°Р±СѓР»;Display name for timezone with .net framework id: [Afghanistan Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone66;0;(UTC+05:00) РСЃР»Р°РјР°Р±Р°Рґ	 РљР°СЂР°С‡Рё;Display name for timezone with .net framework id: [Pakistan Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone67;0;(UTC+05:00) РўР°С€РєРµРЅС‚;Display name for timezone with .net framework id: [West Asia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone68;0;(UTC+05:30) РљРѕР»РєР°С‚Р°	 РњСѓРјР±Р°Рё	 РќСЊСЋ-Р”РµР»Рё	 Р§РµРЅРЅР°Р№;Display name for timezone with .net framework id: [India Standard Time]		
+Net\Resto.Framework\Properties\TimeZones.resx|Zone69;0;(UTC+05:30) РЁСЂРё-Р”Р¶Р°СЏРІР°СЂРґРµРЅРµ-РїСѓСЂР°-РљРѕС‚С‚Рµ;Display name for timezone with .net framework id: [Sri Lanka Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone70;0;(UTC+05:45) РљР°С‚РјР°РЅРґСѓ;Display name for timezone with .net framework id: [Nepal Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone71;0;(UTC+06:00) РђСЃС‚Р°РЅР°;Display name for timezone with .net framework id: [Central Asia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone72;0;(UTC+06:00) Р”Р°РєРєР°;Display name for timezone with .net framework id: [Bangladesh Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone73;0;(UTC+06:00) Р•РєР°С‚РµСЂРёРЅР±СѓСЂРі;Display name for timezone with .net framework id: [Ekaterinburg Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone74;0;(UTC+06:30) РЇРЅРіРѕРЅ;Display name for timezone with .net framework id: [Myanmar Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone75;0;(UTC+07:00) Р‘Р°РЅРіРєРѕРє	 Р”Р¶Р°РєР°СЂС‚Р°	 РҐР°РЅРѕР№;Display name for timezone with .net framework id: [SE Asia Standard Time]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone76;0;(UTC+07:00) РќРѕРІРѕСЃРёР±РёСЂСЃРє;Display name for timezone with .net framework id: [N. Central Asia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone77;0;(UTC+08:00) Р“РѕРЅРєРѕРЅРі	 РџРµРєРёРЅ	 РЈСЂСѓРјС‡Рё	 Р§СѓРЅС†РёРЅ;Display name for timezone with .net framework id: [China Standard Time]		
+Net\Resto.Framework\Properties\TimeZones.resx|Zone78;0;(UTC+08:00) РљСЂР°СЃРЅРѕСЏСЂСЃРє;Display name for timezone with .net framework id: [North Asia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone79;0;(UTC+08:00) РљСѓР°Р»Р°-Р›СѓРјРїСѓСЂ	 РЎРёРЅРіР°РїСѓСЂ;Display name for timezone with .net framework id: [Singapore Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone80;0;(UTC+08:00) РџРµСЂС‚;Display name for timezone with .net framework id: [W. Australia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone81;0;(UTC+08:00) РўР°Р№Р±СЌР№;Display name for timezone with .net framework id: [Taipei Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone82;0;(UTC+08:00) РЈР»Р°РЅ-Р‘Р°С‚РѕСЂ;Display name for timezone with .net framework id: [Ulaanbaatar Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone83;0;(UTC+09:00) РСЂРєСѓС‚СЃРє;Display name for timezone with .net framework id: [North Asia East Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone84;0;(UTC+09:00) РћСЃР°РєР°	 РЎР°РїРїРѕСЂРѕ	 РўРѕРєРёРѕ;Display name for timezone with .net framework id: [Tokyo Standard Time]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone85;0;(UTC+09:00) РЎРµСѓР»;Display name for timezone with .net framework id: [Korea Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone86;0;(UTC+09:30) РђРґРµР»Р°РёРґР°;Display name for timezone with .net framework id: [Cen. Australia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone87;0;(UTC+09:30) Р”Р°СЂРІРёРЅ;Display name for timezone with .net framework id: [AUS Central Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone88;0;(UTC+10:00) Р‘СЂРёСЃР±РµРЅ;Display name for timezone with .net framework id: [E. Australia Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone89;0;(UTC+10:00) Р“СѓР°Рј	 РџРѕСЂС‚-РњРѕСЂСЃР±Рё;Display name for timezone with .net framework id: [West Pacific Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone90;0;(UTC+10:00) РљР°РЅР±РµСЂСЂР°	 РњРµР»СЊР±СѓСЂРЅ	 РЎРёРґРЅРµР№;Display name for timezone with .net framework id: [AUS Eastern Standard Time]			
+Net\Resto.Framework\Properties\TimeZones.resx|Zone91;0;(UTC+10:00) РҐРѕР±Р°СЂС‚;Display name for timezone with .net framework id: [Tasmania Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone92;0;(UTC+10:00) РЇРєСѓС‚СЃРє;Display name for timezone with .net framework id: [Yakutsk Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone93;0;(UTC+11:00) Р’Р»Р°РґРёРІРѕСЃС‚РѕРє;Display name for timezone with .net framework id: [Vladivostok Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone94;0;(UTC+11:00) РЎРѕР»РѕРјРѕРЅРѕРІС‹ Рѕ-РІР°	 РќРѕРІ. РљР°Р»РµРґРѕРЅРёСЏ;Display name for timezone with .net framework id: [Central Pacific Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone95;0;(UTC+12:00) Р’РµР»Р»РёРЅРіС‚РѕРЅ	 РћРєР»РµРЅРґ;Display name for timezone with .net framework id: [New Zealand Standard Time]				
+Net\Resto.Framework\Properties\TimeZones.resx|Zone96;0;(UTC+12:00) Р’СЂРµРјСЏ РІ С„РѕСЂРјР°С‚Рµ UTC +12;Display name for timezone with .net framework id: [UTC+12]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone97;0;(UTC+12:00) РњР°РіР°РґР°РЅ;Display name for timezone with .net framework id: [Magadan Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) РџРµС‚СЂРѕРїР°РІР»РѕРІСЃРє-РљР°РјС‡Р°С‚СЃРєРёР№ вЂ” СѓСЃС‚Р°СЂРµРІС€РµРµ;Display name for timezone with .net framework id: [Kamchatka Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Р¤РёРґР¶Рё;Display name for timezone with .net framework id: [Fiji Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) РќСѓРєСѓР°Р»РѕС„Р°;Display name for timezone with .net framework id: [Tonga Standard Time]					
+Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) РЎР°РјРѕР°;Display name for timezone with .net framework id: [Samoa Standard Time]					
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;Please, wait...;					
