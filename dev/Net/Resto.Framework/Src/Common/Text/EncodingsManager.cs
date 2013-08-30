@@ -90,11 +90,15 @@ namespace Resto.Framework.Text
             }
             if (resultEncoding != null)
             {
-                //Определить, поддерживаются ли кодировкой спец. символы
-                if (encodingComplexMap == null)
-                    encodingComplexMap = new Dictionary<string, bool>();
-                if (!encodingComplexMap.ContainsKey(codePageName))
-                    encodingComplexMap.Add(codePageName, resultEncoding.GetBytes(LeftToRightMark + "abc")[0] == QuestionMark);
+                lock (lockNonStdEncodingsMap)
+                {
+                    //Определить, поддерживаются ли кодировкой спец. символы
+                    if (encodingComplexMap == null)
+                        encodingComplexMap = new Dictionary<string, bool>();
+                    if (!encodingComplexMap.ContainsKey(codePageName))
+                        encodingComplexMap.Add(codePageName,
+                                               resultEncoding.GetBytes(LeftToRightMark + "abc")[0] == QuestionMark);
+                }
             }
             System.Diagnostics.Debug.Assert(resultEncoding != null);
             return resultEncoding;
