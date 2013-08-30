@@ -97,7 +97,7 @@ namespace Resto.Framework.Text
                         encodingComplexMap = new Dictionary<string, bool>();
                     if (!encodingComplexMap.ContainsKey(codePageName))
                         encodingComplexMap.Add(codePageName,
-                                               resultEncoding.GetBytes(LeftToRightMark + "abc")[0] == QuestionMark);
+                                               resultEncoding.GetBytes(LeftToRightMark + "abc")[0] != QuestionMark);
                 }
             }
             System.Diagnostics.Debug.Assert(resultEncoding != null);
