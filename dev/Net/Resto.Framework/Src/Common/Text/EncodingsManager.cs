@@ -135,7 +135,7 @@ namespace Resto.Framework.Text
         }
 
         /// <summary>
-        /// Поддерживаются ли символы leftToRightMark для форматирования текста в указанной кодировке, поиск только в соданных кодировках по указанному имени
+        /// Поддерживаются ли символы leftToRightMark для форматирования текста в указанной кодировке, при необходимости содается кодировка по указанному имени
         /// </summary>
         /// <param name="codePageName">Название кодировки</param>
         /// <returns>Поддерживается ли символ leftToRightMark или false если кодировка не найдена</returns>
@@ -146,10 +146,12 @@ namespace Resto.Framework.Text
                 return isSupported;
             lock (lockEncodingComplexMap)
             {
+                if (encodingComplexMap == null || !encodingComplexMap.ContainsKey(codePageName))
+                    GetEncoding(codePageName); //создадим кодировку
+
                 if (encodingComplexMap != null &&
                     encodingComplexMap.TryGetValue(codePageName, out isSupported))
                     return isSupported;
-               
             }
             return isSupported;
         }
