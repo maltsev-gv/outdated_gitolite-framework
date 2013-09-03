@@ -11,6 +11,7 @@ namespace Resto.Framework.Text
     public class Arabic864Encoding : Encoding
     {
         internal static readonly string Name = "Arabic864";
+        private static readonly byte QuestionMarkByte = 0x3F;
 
         #region System.Text.Encoding methods
 
@@ -22,7 +23,7 @@ namespace Resto.Framework.Text
             }
         }
 
-        public override int CodePage 
+        public override int CodePage
         {
             get
             {
@@ -36,7 +37,7 @@ namespace Resto.Framework.Text
             {
                 return true;
             }
-        }        
+        }
         /// <summary>
         /// Вернуть количество байт необходимых для кодирования последовательности символов
         /// </summary>
@@ -100,9 +101,9 @@ namespace Resto.Framework.Text
             int byteStartIndex = byteCurIndex; //индекс "начала" предложения (leftToRightMark)
             int byteEndIndex = -1; //индекс "конца" предложения (leftToRightMark)
             bool isRightToLeft = false;
+            int prevArabicChar = 0; //предыдущий не "прозрачный" арабский символ или 0
             for (int index = charIndex; index < charIndex + charCount; index++)
             {
-                byte byteRes = ConvertCharToByte(chars[index]);
                 if (chars[index] == leftToRightMark)
                 {
                     byteStartIndex = byteCurIndex + 1;
@@ -110,8 +111,9 @@ namespace Resto.Framework.Text
                 }
                 else if (byteCurIndex == byteStartIndex) // о направленности судим по первому символу
                 {
-                    isRightToLeft = byteRes > 127; // не строгое условие арабского символа
-                    if (isRightToLeft) 
+                    isRightToLeft = !IsLatinOrControl(chars[index]);
+                    prevArabicChar = 0;
+                    if (isRightToLeft)
                     {
                         //найти "конец" предложения, исключая пробелы
                         int lastIndex = charIndex + charCount;
@@ -125,7 +127,56 @@ namespace Resto.Framework.Text
                 int bytePos = isRightToLeft && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
                             ? byteEndIndex - byteCurIndex + byteStartIndex
                             : byteCurIndex;
-                bytes[bytePos] = byteRes;
+                if (IsLatinOrControl(chars[index]))
+                {   //символ латинница
+                    bytes[bytePos] = ConvertLatinCharToByte(chars[index]);
+                    prevArabicChar = 0;
+                }
+                else if (tableUnicodeFormBToIbm864.ContainsKey(chars[index]))
+                {   //символ из Presentation Form B
+                    bytes[bytePos] = tableUnicodeFormBToIbm864[chars[index]];
+                    prevArabicChar = 0;
+                }
+                //комбинированный арабский символ
+                else if (tableUnicodeToIbm864.ContainsKey(chars[index]))
+                {   //символ из Presentation Form A - учет позиции
+                    //определить следующий не "прозрачный" арабский символ
+                    int nextArabicChar = 0; //следущий не "прозрачный" арабский символ или 0
+                    for (int i = index; i < charIndex + charCount && (byteEndIndex < byteCurIndex || i < byteEndIndex); ++i)
+                    {
+                        if (!transparentUniSymbol.Contains(chars[i]))
+                        {
+                            var nextSymbol = chars[i];
+                            if (tableUnicodeToIbm864.ContainsKey(nextSymbol)
+                                && (tableUnicodeToIbm864[nextSymbol].Medial != 0 || tableUnicodeToIbm864[nextSymbol].Final != 0))
+                                nextArabicChar = nextSymbol;
+                            break;
+                        }
+                    }
+                    var charRepresentation = tableUnicodeToIbm864[chars[index]];
+                    //определить позицию символа
+                    if (prevArabicChar != 0 && nextArabicChar != 0 && charRepresentation.Medial != 0)
+                        bytes[bytePos] = charRepresentation.Medial; //символ в середине
+                    else if (prevArabicChar != 0 && charRepresentation.Final != 0)
+                        bytes[bytePos] = charRepresentation.Final; //завершающий символ
+                    else if (nextArabicChar != 0 && charRepresentation.Initial != 0)
+                        bytes[bytePos] = charRepresentation.Initial; //начальный символ
+                    else
+                        bytes[bytePos] = charRepresentation.Isolated; //отдельностоящий символ
+
+                    if (!transparentUniSymbol.Contains(chars[index]))
+                        prevArabicChar = chars[index];
+                }
+                else if (transparentUniSymbol.Contains(chars[index]))
+                {   //часть арабского символа, если не обработан ранее, считаем невидимым
+                    bytes[bytePos] = 0;
+                }
+                else
+                {   //неизвестный символ
+                    bytes[bytePos] = QuestionMarkByte;
+                    prevArabicChar = 0;
+                }
+
                 ++byteCurIndex;
             }
             return bytesCount;
@@ -284,6 +335,87 @@ namespace Resto.Framework.Text
                 return this.encoding.GetChars(chars, charIndex, charCount, bytes, byteIndex);
             }
         }
+
+        /// <summary>
+        /// Набор "прозрачных" частей unicode-символов для представления арабского письма
+        /// </summary>
+        private static readonly HashSet<int> transparentUniSymbol = new HashSet<int> {
+            0x0610, /* ARABIC SIGN SALLALLAHOU ALAYHE WASSALLAM */
+            0x0612, /* ARABIC SIGN ALAYHE ASSALLAM */
+            0x0613, /* ARABIC SIGN RADI ALLAHOU ANHU */
+            0x0614, /* ARABIC SIGN TAKHALLUS */
+            0x0615, /* ARABIC SMALL HIGH TAH */
+            0x064B, /* ARABIC FATHATAN */
+            0x064C, /* ARABIC DAMMATAN */
+            0x064D, /* ARABIC KASRATAN */
+            0x064E, /* ARABIC FATHA */
+            0x064F, /* ARABIC DAMMA */
+            0x0650, /* ARABIC KASRA */
+            0x0651, /* ARABIC SHADDA */
+            0x0652, /* ARABIC SUKUN */
+            0x0653, /* ARABIC MADDAH ABOVE */
+            0x0654, /* ARABIC HAMZA ABOVE */
+            0x0655, /* ARABIC HAMZA BELOW */
+            0x0656, /* ARABIC SUBSCRIPT ALEF */
+            0x0657, /* ARABIC INVERTED DAMMA */
+            0x0658, /* ARABIC MARK NOON GHUNNA */
+            0x0670, /* ARABIC LETTER SUPERSCRIPT ALEF */
+            0x06D6, /* ARABIC SMALL HIGH LIGATURE SAD WITH LAM WITH ALEF MAKSURA */
+            0x06D7, /* ARABIC SMALL HIGH LIGATURE QAF WITH LAM WITH ALEF MAKSURA */
+            0x06D8, /* ARABIC SMALL HIGH MEEM INITIAL FORM */
+            0x06D9, /* ARABIC SMALL HIGH LAM ALEF */
+            0x06DA, /* ARABIC SMALL HIGH JEEM */
+            0x06DB, /* ARABIC SMALL HIGH THREE DOTS */
+            0x06DC, /* ARABIC SMALL HIGH SEEN */
+            0x06DF, /* ARABIC SMALL HIGH ROUNDED ZERO */
+            0x06E0, /* ARABIC SMALL HIGH UPRIGHT RECTANGULAR ZERO */
+            0x06E1, /* ARABIC SMALL HIGH DOTLESS HEAD OF KHAH */
+            0x06E2, /* ARABIC SMALL HIGH MEEM ISOLATED FORM */
+            0x06E3, /* ARABIC SMALL LOW SEEN */
+            0x06E4, /* ARABIC SMALL HIGH MADDA */
+            0x06E7, /* ARABIC SMALL HIGH YEH */
+            0x06E8, /* ARABIC SMALL HIGH NOON */
+            0x06EA, /* ARABIC EMPTY CENTRE LOW STOP */
+            0x06EB, /* ARABIC EMPTY CENTRE HIGH STOP */
+            0x06EC, /* ARABIC ROUNDED HIGH STOP WITH FILLED CENTRE */
+            0x06ED /* ARABIC SMALL LOW MEEM */
+        };
+
+        /// <summary>
+        /// Представление арабского символа в виде IBM864 байта 
+        /// </summary>
+        internal struct ArabicCharByte
+        {
+            public ArabicCharByte(byte isolated, byte initial, byte medial, byte final)
+            {
+                Isolated = isolated;
+                Initial = initial;
+                Medial = medial;
+                Final = final;
+            }
+
+            public byte Isolated; //отдельностоящий символ
+            public byte Initial;  //начальный символ
+            public byte Medial;   //символ в середине
+            public byte Final;    //завершающий символ
+        }
+
+        /// <summary>
+        /// Таблица соответствия unicode-символа и IBM864 байта (Presentation Form A or Base Form)
+        /// </summary>
+        private static readonly Dictionary<int, ArabicCharByte> tableUnicodeToIbm864 = new Dictionary<int, ArabicCharByte> {
+            {0x0621, new ArabicCharByte(0xC1,   0,   0,     0)}, //FE80,0,0,0
+            {0x0622, new ArabicCharByte(0xC2,   0,   0,  0xA2)}, //FE81,0,0,FE82
+        };
+
+        /// <summary>
+        /// Таблица соответствия unicode-символа и IBM864 байта (Presentation Form B)
+        /// </summary>
+        private static readonly Dictionary<int, byte> tableUnicodeFormBToIbm864 = new Dictionary<int, byte> {
+            {0xFE80, 0xC1},
+            {0xFE81, 0xC2},
+            {0xFE82, 0xA2},
+        };
 
         /// <summary>
         /// Таблица соответствия unicode-символа и IBM864 байта 
@@ -451,11 +583,27 @@ namespace Resto.Framework.Text
         };
 
         /// <summary>
-        /// Преобразовать unicode-символ в IBM864 байт 
+        /// Является ли unicode-символ латинским или управляющим символом 
         /// </summary>
         /// <param name="symbol">unicode-символ</param>
-        /// <returns>IBM864 байт </returns>
-        private static byte ConvertCharToByte(int symbol)
+        /// <returns>true or false </returns>
+        private static bool IsLatinOrControl(int symbol)
+        {
+            // Если ASCII подмножество то без изменений 
+            if (symbol <= 127)
+                return true;
+            // invisible markers
+            if ((symbol >= 0x202A && symbol <= 0x202E) || symbol == 0x200E || symbol == 0x200F)
+                return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Преобразовать unicode-символ в ASCII байт (латиница)
+        /// </summary>
+        /// <param name="symbol">unicode-символ</param>
+        /// <returns>ASCII байт </returns>
+        private static byte ConvertLatinCharToByte(int symbol)
         {
             // Если ASCII подмножество то без изменений 
             if (symbol <= 127)
@@ -463,10 +611,8 @@ namespace Resto.Framework.Text
             // invisible markers
             if ((symbol >= 0x202A && symbol <= 0x202E) || symbol == 0x200E || symbol == 0x200F)
                 return 0;
-            if (tableUni2Ascii.ContainsKey(symbol))
-                return tableUni2Ascii[symbol];
 
-            return 0x3F; // ?
+            return QuestionMarkByte;
         }
 
         /// <summary>
@@ -609,7 +755,7 @@ namespace Resto.Framework.Text
 
             // Если ASCII подмножество то без изменений 
             if (symbol <= 127)
-                result = (char) symbol;
+                result = (char)symbol;
             else if (symbol == 0)
                 result = 0x200E;
             else if (tableAscii2Uni.ContainsKey(symbol))
