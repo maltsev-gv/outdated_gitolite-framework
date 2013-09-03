@@ -1,4 +1,5 @@
-﻿// ReSharper disable CheckNamespace
+﻿#if !NET45
+// ReSharper disable CheckNamespace
 namespace System.Runtime.CompilerServices
 {
     [AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
@@ -15,3 +16,4 @@ namespace System.Runtime.CompilerServices
 
 }
 // ReSharper restore CheckNamespace
+#endif
