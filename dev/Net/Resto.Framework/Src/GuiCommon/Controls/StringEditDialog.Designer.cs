@@ -73,7 +73,7 @@ namespace Resto.Framework.UI.Common
             this.buttonOk.Name = "buttonOk";
             this.buttonOk.Size = new System.Drawing.Size(75, 23);
             this.buttonOk.TabIndex = 2;
-            this.buttonOk.Text = CurrencyResources.Œ ;
+            this.buttonOk.Text = Resources.OK;
             // 
             // StringEditDialog
             // 

@@ -340,4 +340,7 @@
   <data name="ExcelExportControlNoDataForExport" xml:space="preserve">
     <value>Нет данных для экспорта</value>
   </data>
+  <data name="OK" xml:space="preserve">
+    <value>ОК</value>
+  </data>
 </root>

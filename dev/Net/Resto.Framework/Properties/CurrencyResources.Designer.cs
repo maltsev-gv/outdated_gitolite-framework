@@ -7970,14 +7970,5 @@ namespace Resto.Framework.Properties {
                 return ResourceManager.GetString("ВамNumber", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ОК.
-        /// </summary>
-        public static string ОК {
-            get {
-                return ResourceManager.GetString("ОК", resourceCulture);
-            }
-        }
     }
 }
