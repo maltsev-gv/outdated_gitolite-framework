@@ -96,7 +96,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         }
 
         private int Position { get; set; }
-        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider, [NotNull] string pagecutEsc, bool isRightToLeftSupported)
+        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider, [NotNull] string pagecutEsc, bool isRightToLeftSupported = false)
         {
             if (pagecutEsc == null)
                 throw new ArgumentNullException("pagecutEsc");
@@ -115,11 +115,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
             this.pagecutEsc = pagecutEsc;
             RightToLeftSupported = isRightToLeftSupported;
-        }
-
-        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider, [NotNull] string pagecutEsc)
-            : this(fonts, charWidthProvider, pagecutEsc, false)
-        {
         }
 
         public virtual void AppendTextBlock(string text)

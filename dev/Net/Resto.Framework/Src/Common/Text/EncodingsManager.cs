@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using JetBrains.Annotations;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Text
 {
@@ -24,8 +25,7 @@ namespace Resto.Framework.Text
         /// <summary>
         /// Коллекция признаков поддержки кодировкой сложных языков (чтение справа налево)
         /// </summary>
-        private static IDictionary<string, bool> encodingComplexMap = null;
-        private static object lockEncodingComplexMap = new object();
+        private static readonly ThreadSafeCache<string, bool> DoesEncodingSupportRightToLeft = new ThreadSafeCache<string, bool>(CalculateRightToLeftSupport);
 
         /// <summary>
         /// Вернуть кодировку по текстовому имени
@@ -88,18 +88,6 @@ namespace Resto.Framework.Text
 
                 }
             }
-            if (resultEncoding != null)
-            {
-                lock (lockNonStdEncodingsMap)
-                {
-                    //Определить, поддерживаются ли кодировкой спец. символы
-                    if (encodingComplexMap == null)
-                        encodingComplexMap = new Dictionary<string, bool>();
-                    if (!encodingComplexMap.ContainsKey(codePageName))
-                        encodingComplexMap.Add(codePageName,
-                                               resultEncoding.GetBytes(LeftToRightMark + "abc")[0] != QuestionMark);
-                }
-            }
             System.Diagnostics.Debug.Assert(resultEncoding != null);
             return resultEncoding;
         }
@@ -139,21 +127,18 @@ namespace Resto.Framework.Text
         /// </summary>
         /// <param name="codePageName">Название кодировки</param>
         /// <returns>Поддерживается ли символ leftToRightMark или false если кодировка не найдена</returns>
+        private static bool CalculateRightToLeftSupport(string codePageName)
+        {
+            var encoding = GetEncoding(codePageName);
+            if (encoding == null)
+                return false;
+
+            return encoding.GetBytes(LeftToRightMark + "abc")[0] != QuestionMark;
+        }
+
         public static bool IsRightToLeftSupported(string codePageName)
         {
-            var isSupported = false;
-            if (String.IsNullOrEmpty(codePageName))
-                return isSupported;
-            lock (lockEncodingComplexMap)
-            {
-                if (encodingComplexMap == null || !encodingComplexMap.ContainsKey(codePageName))
-                    GetEncoding(codePageName); //создадим кодировку
-
-                if (encodingComplexMap != null &&
-                    encodingComplexMap.TryGetValue(codePageName, out isSupported))
-                    return isSupported;
-            }
-            return isSupported;
+            return !String.IsNullOrEmpty(codePageName) && DoesEncodingSupportRightToLeft[codePageName];
         }
     }
 }
