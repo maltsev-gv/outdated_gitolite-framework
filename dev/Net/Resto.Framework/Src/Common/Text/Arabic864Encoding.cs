@@ -104,14 +104,15 @@ namespace Resto.Framework.Text
             int prevArabicChar = 0; //предыдущий не "прозрачный" арабский символ или 0
             for (int index = charIndex; index < charIndex + charCount; index++)
             {
-                if (chars[index] == leftToRightMark)
+                var symbol = chars[index];
+                if (symbol == leftToRightMark)
                 {
                     byteStartIndex = byteCurIndex + 1;
                     byteEndIndex = -1;
                 }
                 else if (byteCurIndex == byteStartIndex) // о направленности судим по первому символу
                 {
-                    isRightToLeft = !IsLatinOrControl(chars[index]);
+                    isRightToLeft = !IsLatinOrControl(symbol);
                     prevArabicChar = 0;
                     if (isRightToLeft)
                     {
@@ -127,18 +128,17 @@ namespace Resto.Framework.Text
                 int bytePos = isRightToLeft && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
                             ? byteEndIndex - byteCurIndex + byteStartIndex
                             : byteCurIndex;
-                if (IsLatinOrControl(chars[index]))
-                {   //символ латинница
-                    bytes[bytePos] = ConvertLatinCharToByte(chars[index]);
+                if (IsLatinOrControl(symbol))
+                {   //латинский символ
+                    bytes[bytePos] = ConvertLatinCharToByte(symbol);
                     prevArabicChar = 0;
                 }
-                else if (tableUnicodeFormBToIbm864.ContainsKey(chars[index]))
+                else if (tableUnicodeFormBToIbm864.ContainsKey(symbol))
                 {   //символ из Presentation Form B
-                    bytes[bytePos] = tableUnicodeFormBToIbm864[chars[index]];
+                    bytes[bytePos] = tableUnicodeFormBToIbm864[symbol];
                     prevArabicChar = 0;
                 }
-                //комбинированный арабский символ
-                else if (tableUnicodeToIbm864.ContainsKey(chars[index]))
+                else if (tableUnicodeToIbm864.ContainsKey(symbol))
                 {   //символ из Presentation Form A - учет позиции
                     //определить следующий не "прозрачный" арабский символ
                     int nextArabicChar = 0; //следущий не "прозрачный" арабский символ или 0
@@ -153,9 +153,24 @@ namespace Resto.Framework.Text
                             break;
                         }
                     }
-                    var charRepresentation = tableUnicodeToIbm864[chars[index]];
+                    if (tableUnicodeToIbm864[symbol].Initial == 0 && tableUnicodeToIbm864[symbol].Medial == 0)
+                        prevArabicChar = 0;
+                    var charRepresentation = tableUnicodeToIbm864[symbol];
+
+                    //комбинированный арабский символ
+                    if (arabicComboInitial == symbol && nextArabicChar != 0 && tableUnicodeComboToIbm864.ContainsKey(nextArabicChar))
+                    {
+                        if (prevArabicChar != 0)
+                            bytes[bytePos] = tableUnicodeComboToIbm864[nextArabicChar].Final;
+                        else
+                            bytes[bytePos] = tableUnicodeComboToIbm864[nextArabicChar].Isolated;
+                    }
+                    else if (arabicComboInitial == prevArabicChar && tableUnicodeComboToIbm864.ContainsKey(symbol))
+                    {
+                        bytes[bytePos] = 0; //уже обработан ранее
+                    }
                     //определить позицию символа
-                    if (prevArabicChar != 0 && nextArabicChar != 0 && charRepresentation.Medial != 0)
+                    else if (prevArabicChar != 0 && nextArabicChar != 0 && charRepresentation.Medial != 0)
                         bytes[bytePos] = charRepresentation.Medial; //символ в середине
                     else if (prevArabicChar != 0 && charRepresentation.Final != 0)
                         bytes[bytePos] = charRepresentation.Final; //завершающий символ
@@ -164,10 +179,10 @@ namespace Resto.Framework.Text
                     else
                         bytes[bytePos] = charRepresentation.Isolated; //отдельностоящий символ
 
-                    if (!transparentUniSymbol.Contains(chars[index]))
-                        prevArabicChar = chars[index];
+                    if (!transparentUniSymbol.Contains(symbol))
+                        prevArabicChar = symbol;
                 }
-                else if (transparentUniSymbol.Contains(chars[index]))
+                else if (transparentUniSymbol.Contains(symbol))
                 {   //часть арабского символа, если не обработан ранее, считаем невидимым
                     bytes[bytePos] = 0;
                 }
@@ -404,8 +419,8 @@ namespace Resto.Framework.Text
         /// Таблица соответствия unicode-символа и IBM864 байта (Presentation Form A or Base Form)
         /// </summary>
         private static readonly Dictionary<int, ArabicCharByte> tableUnicodeToIbm864 = new Dictionary<int, ArabicCharByte> {
-            {0x0621, new ArabicCharByte(0xC1,   0,   0,     0)}, //FE80,0,0,0
-            {0x0622, new ArabicCharByte(0xC2,   0,   0,  0xA2)}, //FE81,0,0,FE82
+            {0x0621, new ArabicCharByte(0xC1,   0,   0,     0)}, //FE80,0,0,0       HAMZA
+            {0x0622, new ArabicCharByte(0xC2,   0,   0,  0xA2)}, //FE81,0,0,FE82    ALEF_MADDA
         };
 
         /// <summary>
@@ -415,6 +430,17 @@ namespace Resto.Framework.Text
             {0xFE80, 0xC1},
             {0xFE81, 0xC2},
             {0xFE82, 0xA2},
+        };
+
+        private static readonly int arabicComboInitial = 0x0644;
+        /// <summary>
+        /// Таблица соответствия кобминированного unicode-символа (начинающегося с arabicComboInitial и IBM864 байта (Presentation Form A or Base Form)
+        /// </summary>
+        private static readonly Dictionary<int, ArabicCharByte> tableUnicodeComboToIbm864 = new Dictionary<int, ArabicCharByte> {
+            {0x0622, new ArabicCharByte(0xF9,   0,   0,  0xFA)}, //FEF5,0,0,FEF6    LAM_ALEF_MADDA
+            {0x0623, new ArabicCharByte(0x99,   0,   0,  0x9A)}, //FEF7,0,0,FEF8    LAM_ALEF_HAMZA_ABOVE
+            {0x0627, new ArabicCharByte(0x9D,   0,   0,  0x9E)}  //FEFB,0,0,FEFC    LAM_ALEF
+            //0x0625 -> FEF9, FEFA не предcтавлен в IBM864  LAM_ALEF_HAMZA_BELOW
         };
 
         /// <summary>
