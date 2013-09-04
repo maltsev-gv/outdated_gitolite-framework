@@ -61,8 +61,8 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(2, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[0], "^<f1>f1c1 text\\s+f1c2 text\\s+$"));
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[0], "^<f1>\\u200E*f1c1 text\\s+\\u200E*f1c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>\\u200E*f2c1 text\\s+\\u200E*f2c2 text\\s+$"));
         }
 
         [Test]
@@ -84,7 +84,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(2, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>\\u200E*f2c1 text\\s+\\u200E*f2c2 text\\s+$"));
         }
 
         [Test]
@@ -106,9 +106,9 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(3, lines.Count);
-            Assert.AreEqual("<f0>f0c1 text                f0c2 text                ", lines[0]);
-            Assert.AreEqual("<f2>f2c1 text bla bf2c2 text bla b", lines[1]);
-            Assert.AreEqual("<f2>la bla bla bla la bla bla bla ", lines[2]);
+            Assert.AreEqual("<f0>\u200Ef0c1 text                \u200Ef0c2 text                ", lines[0]);
+            Assert.AreEqual("<f2>\u200Ef2c1 text bla b\u200Ef2c2 text bla b", lines[1]);
+            Assert.AreEqual("<f2>\u200Ela bla bla bla \u200Ela bla bla bla ", lines[2]);
         }
 
         [Test]
@@ -144,7 +144,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(3, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f2>\\u200E*f2c1 text\\s+\\u200E*f2c2 text\\s+$"));
         }
 
         [Test]
@@ -168,8 +168,8 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(3, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
-            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>f0c1 text\\s+f0c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>\\u200E*f2c1 text[\\s\\u200E]*f2c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>\\u200E*f0c1 text[\\s\\u200E]*f0c2 text\\s+$"));
         }
 
         [Test]
@@ -196,9 +196,9 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(3, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>f2c1 text\\s+f2c2 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f2>\\u200E*f2c1 text\\s+.*?f2c2 text\\s+.*$"));
             // должен вернутся шрифт по-умолчанию
-            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>f0c1 text\\s+f0c2 text\\s+f0c3 text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f0>\\u200E*f0c1 text\\s+.*?f0c2 text\\s+.*?f0c3 text\\s+$"));
         }
 
         [Test]
@@ -226,8 +226,8 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultTape.Print(doc, TagSets.Full);
             var lines = defaultTape.GetLines();
             Assert.AreEqual(5, lines.Count);
-            Assert.IsTrue(Regex.IsMatch(lines[0], "^<f1>\\s+bla bla$"));
-            Assert.IsTrue(Regex.IsMatch(lines[4], "^<f1>bla bla\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[0], "^<f1>\\u200E*\\s+bla bla$"));
+            Assert.IsTrue(Regex.IsMatch(lines[4], "^<f1>\\u200E*bla bla\\s+$"));
         }
 
         [Test]
@@ -265,9 +265,9 @@ namespace Resto.UnitTests.Framework.Common.Print
             var lines = defaultTape.GetLines();
             Assert.AreEqual(3, lines.Count);
 
-            Assert.IsTrue(Regex.IsMatch(lines[0], "^<f0>some text\\s+some other text\\s+$"));
-            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f1>f0c1\\s*f0c2\\s+text in parent table\\s+$"));
-            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f1>f2c1\\s*f2c2\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[0], "^<f0>.*?some text.*?some other text\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[1], "^<f1>\\u200E*f0c1.*?f0c2.*?text in parent table\\s+$"));
+            Assert.IsTrue(Regex.IsMatch(lines[2], "^<f1>\\u200E*f2c1.*?f2c2.*$"));
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)

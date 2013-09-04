@@ -60,7 +60,8 @@ namespace Resto.Framework.Common.Search
             if (Matches == null)
                 return;
 
-            Matches.Set(Matches.Distinct().ToList());
+            if (Matches.Count > 1)
+                Matches = Matches.Distinct().ToList();
 
             InvalidateFormattedMatchesStringView();
         }
