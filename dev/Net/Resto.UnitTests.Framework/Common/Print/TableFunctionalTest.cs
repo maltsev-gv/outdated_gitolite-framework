@@ -22,7 +22,7 @@ namespace Resto.UnitTests.Framework.Common.Print
             defaultFontPack = CreateFontPack(50, 40, 30);
             defaultCharWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             defaultCharWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
-            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty);
+            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty, true);
         }
 
         [Test]
