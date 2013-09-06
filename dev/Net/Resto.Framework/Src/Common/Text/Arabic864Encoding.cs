@@ -142,7 +142,7 @@ namespace Resto.Framework.Text
                 {   //символ из Presentation Form A - учет позиции
                     //определить следующий не "прозрачный" арабский символ
                     int nextArabicChar = 0; //следущий не "прозрачный" арабский символ или 0
-                    for (int i = index; i < charIndex + charCount && (byteEndIndex < byteCurIndex || i < byteEndIndex); ++i)
+                    for (int i = index + 1; i < charIndex + charCount && (byteEndIndex < byteCurIndex || i < byteEndIndex); ++i)
                     {
                         if (!transparentUniSymbol.Contains(chars[i]))
                         {
