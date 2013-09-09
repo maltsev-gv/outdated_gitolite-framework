@@ -52,7 +52,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             this.RightToLeftLayout = true;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = CurrencyResources.ExportToMSExcel;
+            this.Text = Resources.ExportToMSExcel;
             this.Load += new System.EventHandler(this.excelExportHelperDummyForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummyView)).EndInit();

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
-using Resto.Framework.Common.Phone;
 
 // TODO <ap> priotize exact needle matches
 // ReSharper disable InvokeAsExtensionMethod
@@ -125,7 +124,7 @@ namespace Resto.Framework.Common.Search
         {
             properties.Add(new SearcherPropertyInfo<TObj>
                                {
-                                   PropertyGetter = obj => propertyExpr(obj),
+                                   PropertyGetter = propertyExpr,
                                    ListItemPropertyGetter = obj => listItemPropertyExpr((TItem)obj),
                                    SearchPropertyKey = propertyKey,
                                    Mode = mode | SearcherPropertyMode.List,

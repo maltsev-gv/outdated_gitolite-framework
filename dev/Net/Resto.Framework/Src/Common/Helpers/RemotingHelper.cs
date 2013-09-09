@@ -79,7 +79,7 @@ namespace Resto.Framework.Common
         /// <param name="objectType">тип объекта</param>
         /// <param name="objectInterface">основной интерфейс, который будут запрашивать клиенты</param>
         /// <param name="objectUniqueIdentifier">уникальный (в пределах системы) идентификатор</param>
-        public static void RegisterSingetonObjectForUsingThrowIpc(
+        public static void RegisterSingetonObjectForUsingThroughIpc(
             Type objectType,
             Type objectInterface,
             int objectUniqueIdentifier)
