@@ -69,7 +69,7 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
                 if (descriptor == null)
                 {
                     throw new ArgumentException(
-                        string.Format(CurrencyResources.RecordedUsingAStandardTypeOfMetadata,
+                        string.Format(Resources.RecordedUsingAStandardTypeOfMetadata,
                             dependencyProperty),
                         "dependencyProperty");
                 }
