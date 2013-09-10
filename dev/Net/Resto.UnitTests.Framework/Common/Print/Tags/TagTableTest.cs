@@ -70,6 +70,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
             tapeMock.ExpectGet(t => t.CharWidthProvider).Returns(charWidthProvider);
+            
+            tapeMock.ExpectGet(t => t.RightToLeftSupported).Returns(true);
 
             parentTapeAlign = null;
             parentTapeFont = null;
