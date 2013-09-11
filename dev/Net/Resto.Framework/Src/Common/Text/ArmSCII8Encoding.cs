@@ -9,13 +9,15 @@ namespace Resto.Framework.Text
     /// </summary>
     public class ArmSCII8Encoding : Encoding
     {
+        internal static readonly string Name = "ArmSCII-8";
+
         #region System.Text.Encoding methods
 
         public override string EncodingName
         {
             get
             {
-                return "ArmSCII-8";
+                return Name;
             }
         }
 
