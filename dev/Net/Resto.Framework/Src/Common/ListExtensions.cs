@@ -143,5 +143,105 @@ namespace Resto.Framework.Common
             return Enumerable.Range(0, chunksCount)
                 .Select(i => items.GetRange(i * chunkSize, i < chunksCount - 1 ? chunkSize : items.Count - i * chunkSize));
         }
+
+        /// <summary>
+        /// <para>Возвращает последний из элементов списка, удовлетворяющих заданному условию или default(T) если таких элементов в последовательности нет.</para>
+        /// <para>Аналог одноименного метода класса <see cref="System.Collections.Generic.List{T}" />
+        /// (код сделан на основе полученного с помощью dotPeek и не имеет алгоритмических отклонений от оригинала)</para>
+        /// </summary>
+        /// <typeparam name="T">Тип элементов списка</typeparam>
+        /// <param name="items">Список</param>
+        /// <param name="match">Предикат</param>
+        public static T FindLast<T>([NotNull] this IList<T> items, Predicate<T> match)
+        {
+            if (match == null)
+            {
+                throw new ArgumentNullException("match");
+            }
+
+            for (int index = items.Count - 1; index >= 0; --index)
+            {
+                var item = items[index];
+                if (match(item))
+                {
+                    return item;
+                }
+            }
+
+            return default(T);
+        }
+
+        /// <summary>
+        /// <para>Возвращает индекс последнего вхождения в список элемента, удовлетворяющего переданному предикату</para>
+        /// <para>Аналог одноименного метода класса <see cref="System.Collections.Generic.List{T}" />
+        /// (код сделан на основе полученного с помощью dotPeek и не имеет алгоритмических отклонений от оригинала)</para>
+        /// </summary>
+        /// <returns>
+        /// Если элемент найден - индекс, в противном случае –1.
+        /// </returns>
+        /// <param name="items">Список, в котором осуществляется поиск</param>
+        /// <param name="match">Предикат</param>
+        public static int FindLastIndex<T>([NotNull] this IList<T> items, Predicate<T> match)
+        {
+            return FindLastIndex(items, items.Count - 1, items.Count, match);
+        }
+
+        /// <summary>
+        /// <para>Возвращает индекс последнего вхождения в список элемента, удовлетворяющего переданному предикату</para>
+        /// <para>Аналог одноименного метода класса <see cref="System.Collections.Generic.List{T}" /> 
+        /// (код сделан на основе полученного с помощью dotPeek и не имеет алгоритмических отклонений от оригинала)</para>
+        /// </summary>
+        /// <returns>
+        /// Если элемент найден - индекс, в противном случае –1.
+        /// </returns>
+        /// <param name="items">Список, в котором осуществляется поиск</param>
+        /// <param name="startIndex">Индекс, с которого нужно производить поиск (в обратную сторону)</param>
+        /// <param name="match">Предикат</param>
+        public static int FindLastIndex<T>([NotNull] this IList<T> items, int startIndex, Predicate<T> match)
+        {
+            return FindLastIndex(items, startIndex, startIndex + 1, match);
+        }
+
+        /// <summary>
+        /// <para>Возвращает индекс последнего вхождения в список элемента, удовлетворяющего переданному предикату</para>
+        /// <para>Аналог одноименного метода класса <see cref="System.Collections.Generic.List{T}" />
+        /// (код сделан на основе полученного с помощью dotPeek и не имеет алгоритмических отклонений от оригинала)</para>
+        /// </summary>
+        /// <returns>
+        /// Если элемент найден - индекс, в противном случае –1.
+        /// </returns>
+        /// <param name="items">Список, в котором осуществляется поиск</param>
+        /// <param name="startIndex">Индекс, с которого нужно производить поиск (в обратную сторону)</param>
+        /// <param name="count">Количество элементов фрагмента, на котором будет осуществляться поиск</param>
+        /// <param name="match">Предикат</param>
+        public static int FindLastIndex<T>([NotNull] this IList<T> items, int startIndex, int count, Predicate<T> match)
+        {
+            if (match == null)
+            {
+                throw new ArgumentNullException("match");
+            }
+            if (items.Count == 0)
+            {
+                if (startIndex != -1)
+                {
+                    throw new ArgumentOutOfRangeException("startIndex");
+                }
+            }
+            else if ((uint) startIndex >= (uint) items.Count)
+            {
+                throw new ArgumentOutOfRangeException("startIndex");
+            }
+            if (count < 0 || startIndex - count + 1 < 0)
+            {
+                throw new ArgumentOutOfRangeException("count");
+            }
+            int num = startIndex - count;
+            for (int index = startIndex; index > num; --index)
+            {
+                if (match(items[index]))
+                    return index;
+            }
+            return -1;
+        }
     }
 }

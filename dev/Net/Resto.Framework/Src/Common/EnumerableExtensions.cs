@@ -778,5 +778,17 @@ namespace Resto.Framework.Common
         {
             items.ForEach(item => item.Dispose());
         }
+
+        /// <summary>
+        /// <para>Делает поверхностную копию заданного фрагмента списка</para>
+        /// <para>Обертка вокруг одноименного метода класса <see cref="System.Collections.Generic.List{T}" /></para>
+        /// </summary>
+        /// <param name="items">Список</param>
+        /// <param name="index">Индекс начала диапазона</param>
+        /// <param name="count">Количество элементов диапазона</param>
+        public static List<T> GetRange<T>([NotNull] this IEnumerable<T> items, int index, int count)
+        {
+            return new List<T>(items).GetRange(index, count);
+        }
     }
 }
