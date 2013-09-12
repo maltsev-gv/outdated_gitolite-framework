@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using JetBrains.Annotations;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.Text
 {
@@ -11,87 +13,132 @@ namespace Resto.Framework.Text
     /// </summary>
     public class EncodingsManager
     {
+        private const string LeftToRightMark = "\u200E";
+        private const byte QuestionMark = 0x3F;
+
         /// <summary>
         /// Коллекция нестандратных кодировок 
         /// </summary>
-        private static IDictionary<string, Encoding> _nonStdEncodingsMap = null;
-        private static object _lock = new object();
+        private static IDictionary<string, Encoding> nonStdEncodingsMap = null;
+        private static object lockNonStdEncodingsMap = new object();
+
+        /// <summary>
+        /// Коллекция признаков поддержки кодировкой сложных языков (чтение справа налево)
+        /// </summary>
+        private static readonly ThreadSafeCache<string, bool> DoesEncodingSupportRightToLeft = new ThreadSafeCache<string, bool>(CalculateRightToLeftSupport);
 
         /// <summary>
         /// Вернуть кодировку по текстовому имени
         /// </summary>
-        /// <param name="codePage">Название кодировки. см соответсвующую документацию по Encoding.GetEncoding</param>
+        /// <param name="codePageName">Название кодировки. см соответсвующую документацию по Encoding.GetEncoding</param>
         /// <returns>Ссылка на соответвующую кодировку или null если кодировка не поддерживается</returns>
-        public static Encoding GetEncoding(string codePage)
+        [CanBeNull]
+        public static Encoding GetEncoding([NotNull] string codePageName)
         {
-            if (String.IsNullOrEmpty(codePage))
-                throw new ArgumentException("codePage", "Invalid code page name specified");
+            if (String.IsNullOrEmpty(codePageName))
+                throw new ArgumentException("Invalid code page name specified", "codePageName");
 
             Encoding resultEncoding = null;
-            try
+            
+            // Пробуем поискать в уже созданных кодировках
+            if (!GetEncodingNonStd(codePageName, ref resultEncoding))
             {
-                // Если стандартная кодировка то возвращаем ее 
-                resultEncoding = Encoding.GetEncoding(codePage);
-            }
-            catch (ArgumentException)
-            {
-                // Пробуем поискать в уже созданных кодировках
-                lock (_lock)
+                try
                 {
-                    if (_nonStdEncodingsMap != null &&
-                        _nonStdEncodingsMap.TryGetValue(codePage, out resultEncoding) == true)
-                        return resultEncoding;
+                    // Если стандартная кодировка то возвращаем ее 
+                    resultEncoding = Encoding.GetEncoding(codePageName);
                 }
-
-                // Пробуем создать кодировку 
-                if (String.Compare(codePage, "armscii-8", true) == 0)
-                {                  
-                    resultEncoding = new ArmSCII8Encoding();
-                }
-
-                // Пробуем создать кодировку 
-                if (String.Compare(codePage, "vietnam", true) == 0)
+                catch (ArgumentException)
                 {
-                    resultEncoding = new VietnamEncoding();
-                }
-                    // todo добавить тут другие нестандартные кодировки 
-                //else if (String.Compare(codePage, "chinese", true) == 0)
-                //{                    
-                //    // resultEncoding = new ChineseEncoding();  
-                //}
-
-                if (resultEncoding != null)
-                {
-                    // Проверяем была ли создана карта нестандартных кодировок
-                    lock (_lock)
+                    lock (lockNonStdEncodingsMap)
                     {
-                        if (_nonStdEncodingsMap == null)
-                            _nonStdEncodingsMap = new Dictionary<string, Encoding>();
-                        // Регистрируем в карте
-                        _nonStdEncodingsMap.Add(codePage, resultEncoding);
+                        // Пробуем поискать в уже созданных кодировках
+                        if (!GetEncodingNonStd(codePageName, ref resultEncoding))
+                        {
+                            // Пробуем создать нестандартную кодировку 
+                            if (String.Compare(codePageName, ArmSCII8Encoding.Name, true) == 0)
+                            {
+                                resultEncoding = new ArmSCII8Encoding();
+                            }
+                            else if (String.Compare(codePageName, VietnamEncoding.Name, true) == 0)
+                            {
+                                resultEncoding = new VietnamEncoding();
+                            }
+                            else if (String.Compare(codePageName, Arabic864Encoding.Name, true) == 0)
+                            {
+                                resultEncoding = new Arabic864Encoding();
+                            }
+
+                            // todo добавить тут другие нестандартные кодировки 
+                            //else if (String.Compare(codePageName, ChineseEncoding.Name, true) == 0)
+                            //{                    
+                            //    // resultEncoding = new ChineseEncoding();  
+                            //}
+
+                            if (resultEncoding != null)
+                            {
+                                // Проверяем была ли создана карта нестандартных кодировок
+                                if (nonStdEncodingsMap == null)
+                                    nonStdEncodingsMap = new Dictionary<string, Encoding>();
+                                // Регистрируем в карте
+                                nonStdEncodingsMap.Add(codePageName, resultEncoding);
+                            }
+                        }
                     }
+
                 }
-            }
-            catch(Exception)
-            {
-                // вернем null без исключений
             }
             System.Diagnostics.Debug.Assert(resultEncoding != null);
             return resultEncoding;
         }
 
         /// <summary>
+        /// Вернуть не стандратную кодировку по текстовому имени
+        /// </summary>
+        /// <param name="codePageName">Название кодировки. см соответсвующую документацию по Encoding.GetEncoding</param>
+        /// <param name="encoding">Ссылка на соответвующую кодировку или null если кодировка не поддерживается</param>
+        /// <returns>Есть ли уже созданная не стандартная кодировка</returns>
+        private static bool GetEncodingNonStd([NotNull] string codePageName, ref Encoding encoding)
+        {
+            lock (lockNonStdEncodingsMap)
+            {
+                if (nonStdEncodingsMap != null &&
+                    nonStdEncodingsMap.TryGetValue(codePageName, out encoding))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// Вернуть кодировку по имени и если кодировка не найдена вернуть кодировку предложенную по умолчанию 
         /// </summary>
-        /// <param name="codePage">Название кодировки</param>
+        /// <param name="codePageName">Название кодировки</param>
         /// <param name="defaultEncoding">Кодировка по умолчанию. Может быть null</param>
         /// <returns>Найденную кодировку или кодировуку по умолчанию</returns>
-        public static Encoding GetEncoding(string codePage,Encoding defaultEncoding)
+        public static Encoding GetEncoding(string codePageName, Encoding defaultEncoding)
         {
-            if (String.IsNullOrEmpty(codePage))
+            if (String.IsNullOrEmpty(codePageName))
                 return defaultEncoding;
-            Encoding resultEncoding = EncodingsManager.GetEncoding(codePage);
-            return resultEncoding != null ? resultEncoding : defaultEncoding;
+            return GetEncoding(codePageName) ?? defaultEncoding;
+        }
+
+        /// <summary>
+        /// Поддерживаются ли символы leftToRightMark для форматирования текста в указанной кодировке, при необходимости содается кодировка по указанному имени
+        /// </summary>
+        /// <param name="codePageName">Название кодировки</param>
+        /// <returns>Поддерживается ли символ leftToRightMark или false если кодировка не найдена</returns>
+        private static bool CalculateRightToLeftSupport(string codePageName)
+        {
+            var encoding = GetEncoding(codePageName);
+            if (encoding == null)
+                return false;
+
+            return encoding.GetBytes(LeftToRightMark + "abc")[0] != QuestionMark;
+        }
+
+        public static bool IsRightToLeftSupported(string codePageName)
+        {
+            return !String.IsNullOrEmpty(codePageName) && DoesEncodingSupportRightToLeft[codePageName];
         }
     }
 }

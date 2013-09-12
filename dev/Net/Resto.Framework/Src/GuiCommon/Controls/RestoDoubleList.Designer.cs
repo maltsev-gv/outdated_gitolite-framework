@@ -64,7 +64,7 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.SetColumnSpan(this.gridFrom, 3);
             this.gridFrom.ColumnsRemovingAvailable= true;
             this.gridFrom.EmbeddedNavigator.Name = "";
-            this.gridFrom.EmptyGridLabel = CurrencyResources.TheListIsEmpty;
+            this.gridFrom.EmptyGridLabel = Resources.TheListIsEmpty;
             this.gridFrom.Location = new System.Drawing.Point(3, 3);
             this.gridFrom.MainView = this.gvFirst;
             this.gridFrom.Name = "gridFrom";
@@ -144,7 +144,7 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.SetColumnSpan(this.gridTo, 3);
             this.gridTo.ColumnsRemovingAvailable = true;
             this.gridTo.EmbeddedNavigator.Name = "";
-            this.gridTo.EmptyGridLabel = CurrencyResources.TheListIsEmpty;
+            this.gridTo.EmptyGridLabel = Resources.TheListIsEmpty;
             this.gridTo.Location = new System.Drawing.Point(296, 3);
             this.gridTo.MainView = this.gvSecond;
             this.gridTo.Name = "gridTo";
@@ -198,8 +198,8 @@ namespace Resto.Framework.UI.Common
             this.teFilterFrom.AllowNullInput = DefaultBoolean.True;
             this.teFilterFrom.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.teFilterFrom.DataType = Resto.Framework.UI.Common.DataType.Text;
-            this.teFilterFrom.ErrorCaption = CurrencyResources.InputError;
-            this.teFilterFrom.ErrorMessage = CurrencyResources.IncorrectlyEnteredData;
+            this.teFilterFrom.ErrorCaption = Resources.InputError;
+            this.teFilterFrom.ErrorMessage = Resources.IncorrectlyEnteredData;
             this.teFilterFrom.Location = new System.Drawing.Point(43, 499);
             this.teFilterFrom.MaxDecimalValue = new decimal(new int[] {
             100000000,
@@ -228,7 +228,7 @@ namespace Resto.Framework.UI.Common
             this.sbFilterFromClear.Name = "sbFilterFromClear";
             this.sbFilterFromClear.Size = new System.Drawing.Size(75, 20);
             this.sbFilterFromClear.TabIndex = 3;
-            this.sbFilterFromClear.Text = CurrencyResources.Clean;
+            this.sbFilterFromClear.Text = Resources.Clean;
             this.sbFilterFromClear.Click += new System.EventHandler(this.sbFilterFromClear_Click);
             // 
             // sbFilterToClear
@@ -239,7 +239,7 @@ namespace Resto.Framework.UI.Common
             this.sbFilterToClear.Padding = new System.Windows.Forms.Padding(5);
             this.sbFilterToClear.Size = new System.Drawing.Size(75, 20);
             this.sbFilterToClear.TabIndex = 11;
-            this.sbFilterToClear.Text = CurrencyResources.Clean;
+            this.sbFilterToClear.Text = Resources.Clean;
             this.sbFilterToClear.Click += new System.EventHandler(this.sbFilterToClear_Click);
             // 
             // teFilterTo
@@ -248,8 +248,8 @@ namespace Resto.Framework.UI.Common
             this.teFilterTo.AllowNullInput = DefaultBoolean.True;
             this.teFilterTo.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.teFilterTo.DataType = Resto.Framework.UI.Common.DataType.Text;
-            this.teFilterTo.ErrorCaption = CurrencyResources.InputError;
-            this.teFilterTo.ErrorMessage = CurrencyResources.IncorrectlyEnteredData;
+            this.teFilterTo.ErrorCaption = Resources.InputError;
+            this.teFilterTo.ErrorMessage = Resources.IncorrectlyEnteredData;
             this.teFilterTo.Location = new System.Drawing.Point(336, 499);
             this.teFilterTo.MaxDecimalValue = new decimal(new int[] {
             100000000,
@@ -338,7 +338,7 @@ namespace Resto.Framework.UI.Common
             this.labelControl1.Name = "labelControl1";
             this.labelControl1.Size = new System.Drawing.Size(34, 13);
             this.labelControl1.TabIndex = 1;
-            this.labelControl1.Text = CurrencyResources.Search;
+            this.labelControl1.Text = Resources.Search;
             // 
             // labelControl2
             // 
@@ -347,7 +347,7 @@ namespace Resto.Framework.UI.Common
             this.labelControl2.Name = "labelControl2";
             this.labelControl2.Size = new System.Drawing.Size(34, 13);
             this.labelControl2.TabIndex = 9;
-            this.labelControl2.Text = CurrencyResources.Search;
+            this.labelControl2.Text = Resources.Search;
             // 
             // RestoDoubleList
             // 
