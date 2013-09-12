@@ -2,7 +2,6 @@
 using System.Collections.Concurrent;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
-using System.ServiceModel.Security;
 using JetBrains.Annotations;
 using Resto.Framework.WcfCommon.Internationalization;
 
@@ -16,27 +15,34 @@ namespace Resto.Framework.Src.WcfCommon
         #region Call Action overloads
 
         public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall,
-            [CanBeNull] UserNamePasswordClientCredential credentials)
+            [CanBeNull] string userName, [CanBeNull] string password)
             where TServiceContract : class
         {
-            Call(serviceCall, credentials, null);
+            Call(serviceCall, userName, password, null);
         }
 
         public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall)
             where TServiceContract : class
         {
-            Call(serviceCall, null, null);
+            Call(serviceCall, null, null, null);
         }
 
         public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall,
-            [CanBeNull] UserNamePasswordClientCredential credentials, TimeSpan? timeout)
+            [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
-            Call < TServiceContract, bool>(service =>
-                {
-                    serviceCall(service);
-                    return true;
-                }, null, credentials, timeout);
+            Call(serviceCall, null, userName, password, timeout);
+        }
+
+        public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall,
+             [CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
+            where TServiceContract : class
+        {
+            Call<TServiceContract, bool>(service =>
+            {
+                serviceCall(service);
+                return true;
+            }, hostName, userName, password, timeout);            
         }
         
         #endregion
@@ -44,32 +50,32 @@ namespace Resto.Framework.Src.WcfCommon
         #region Call Func overloads
 
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall,
-            [CanBeNull] UserNamePasswordClientCredential credentials)
+            [CanBeNull] string userName, [CanBeNull] string password)
             where TServiceContract : class
         {
-            return Call(serviceCall, credentials, null);
+            return Call(serviceCall, userName, password, null);
         }
 
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall)
             where TServiceContract : class
         {
-            return Call(serviceCall, null, null);
+            return Call(serviceCall, null, null, null);
         }
 
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall,
-            [CanBeNull] UserNamePasswordClientCredential credentials, TimeSpan? timeout)
+            [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
-            return Call(serviceCall, null, credentials, timeout);
+            return Call(serviceCall, null, userName, password, timeout);
         }
 
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall,
-            [CanBeNull] string hostName, [CanBeNull] UserNamePasswordClientCredential credentials, TimeSpan? timeout)
+            [CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
             if (serviceCall == null)
                 throw new ArgumentNullException("serviceCall");
-            var service = GetService<TServiceContract>(hostName, credentials);
+            var service = GetService<TServiceContract>(hostName, userName, password);
 
             var clientChannel = (IClientChannel)service;
             if (timeout != null)
@@ -98,20 +104,18 @@ namespace Resto.Framework.Src.WcfCommon
 
         #region channel factory
 
-        private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] UserNamePasswordClientCredential credentials)
+        private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password)
             where TServiceContract : class
         {
-            var channelFactory = GetChannelFactory<TServiceContract>(hostName, credentials);
+            var channelFactory = GetChannelFactory<TServiceContract>(hostName, userName, password);
             return channelFactory.CreateChannel();
         }
 
 
-        private static ChannelFactory<TServiceContract> GetChannelFactory<TServiceContract>([CanBeNull] string hostName, [CanBeNull] UserNamePasswordClientCredential credentials)
+        private static ChannelFactory<TServiceContract> GetChannelFactory<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password)
             where TServiceContract : class
         {
-            var connectionInfo = new ConnectionInfo(typeof(TServiceContract), hostName,
-                credentials == null ? null : credentials.UserName,
-                credentials == null ? null : credentials.Password);
+            var connectionInfo = new ConnectionInfo(typeof(TServiceContract), hostName, userName, password);
 
             return (ChannelFactory<TServiceContract>)ChannelFactoryCache.GetOrAdd(
                 connectionInfo,
@@ -123,12 +127,12 @@ namespace Resto.Framework.Src.WcfCommon
                     if (!channelFactory.Endpoint.Behaviors.Contains(typeof(InternationalizationBehavior)))
                         channelFactory.Endpoint.Behaviors.Add(new InternationalizationBehavior());
                     // add credentials if specified
-                    if (credentials != null)
+                    if (userName != null)
                     {
                         if (channelFactory.Credentials == null)
                             throw new InvalidOperationException();
-                        channelFactory.Credentials.UserName.UserName = credentials.UserName;
-                        channelFactory.Credentials.UserName.Password = credentials.Password;
+                        channelFactory.Credentials.UserName.UserName = userName;
+                        channelFactory.Credentials.UserName.Password = password;
                     }
                     // replace host name in service url
                     if (!string.IsNullOrEmpty(connectionInfo.HostName))
@@ -150,16 +154,16 @@ namespace Resto.Framework.Src.WcfCommon
         private sealed class ConnectionInfo
         {
             [NotNull]
-            public Type Contract { get; private set; }
+            private Type Contract { get; set; }
 
             [CanBeNull]
             public string HostName { get; private set; }
 
             [CanBeNull]
-            public string UserName { get; private set; }
+            private string UserName { get; set; }
 
             [CanBeNull]
-            public string Password { get; private set; }
+            private string Password { get; set; }
 
             public ConnectionInfo([NotNull] Type contract, string hostName, string userName, string password)
             {
@@ -175,7 +179,7 @@ namespace Resto.Framework.Src.WcfCommon
 
             private bool Equals(ConnectionInfo other)
             {
-                return Contract.Equals(other.Contract)
+                return Contract == other.Contract
                     && string.Equals(HostName, other.HostName)
                     && string.Equals(UserName, other.UserName)
                     && string.Equals(Password, other.Password);
