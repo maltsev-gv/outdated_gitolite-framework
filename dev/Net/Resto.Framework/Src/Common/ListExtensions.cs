@@ -243,5 +243,29 @@ namespace Resto.Framework.Common
             }
             return -1;
         }
+
+        /// <summary>
+        /// <para>Вставляет коллекцию элементов в заданное место списка.</para>
+        /// <para>По сути обертка вокруг <see cref="System.Collections.Generic.List{T}.InsertRange" />.</para>
+        /// <para>Для больших наборов данных - применять с осторожностью, т.к. метод будет работать медленнее и потребует больше памяти, чем оригинальный.</para>
+        /// </summary>
+        /// <typeparam name="T">Тип элементов списка</typeparam>
+        /// <param name="targetList">Список, в который осуществляется вставка</param>
+        /// <param name="index">Индекс, с которого начинается вставка</param>
+        /// <param name="range">Вставляемый список</param>
+        public static void InsertRange<T>([NotNull] this IList<T> targetList, int index, [NotNull] ICollection<T> range)
+        {
+            if (index < 0)
+            {
+                throw new ArgumentOutOfRangeException("index");
+            }
+
+            List<T> tempList = new List<T>(targetList.Count + range.Count);
+            tempList.AddRange(targetList);
+            tempList.InsertRange(index, range);
+
+            targetList.Clear();
+            targetList.AddRange(tempList);
+        }
     }
 }
