@@ -5,13 +5,15 @@ namespace Resto.Framework.Text
 {
     class VietnamEncoding : Encoding
     {
+        internal static readonly string Name = "Vietnam";
+
         #region System.Text.Encoding methods
 
         public override string EncodingName
         {
             get
             {
-                return "Vietnam";
+                return Name;
             }
         }
 
