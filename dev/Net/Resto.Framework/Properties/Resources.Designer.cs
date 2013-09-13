@@ -115,6 +115,24 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Отмена.
+        /// </summary>
+        public static string Cancellation {
+            get {
+                return ResourceManager.GetString("Cancellation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Очистить.
+        /// </summary>
+        public static string Clean {
+            get {
+                return ResourceManager.GetString("Clean", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Очистить все.
         /// </summary>
         public static string ClearAllAction {
@@ -286,6 +304,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to События.
+        /// </summary>
+        public static string Developments {
+            get {
+                return ResourceManager.GetString("Developments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
         ///&lt;x:stylesheet version=&quot;1.0&quot; xmlns:x=&quot;http://www.w3.org/1999/XSL/Transform&quot;&gt;
         ///  &lt;x:output method=&quot;xml&quot; indent=&quot;yes&quot;/&gt;
@@ -397,6 +424,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Экспорт в MS Excel.
+        /// </summary>
+        public static string ExportToMSExcel {
+            get {
+                return ResourceManager.GetString("ExportToMSExcel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to По умолчанию.
         /// </summary>
         public static string FieldChooserDefault {
@@ -492,6 +528,24 @@ namespace Resto.Framework.Properties {
         public static string HelpHelperShowPopupRestaurantSettings {
             get {
                 return ResourceManager.GetString("HelpHelperShowPopupRestaurantSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Введены неверные данные.
+        /// </summary>
+        public static string IncorrectlyEnteredData {
+            get {
+                return ResourceManager.GetString("IncorrectlyEnteredData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ошибка ввода.
+        /// </summary>
+        public static string InputError {
+            get {
+                return ResourceManager.GetString("InputError", resourceCulture);
             }
         }
         
@@ -631,11 +685,29 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dependency property &apos;{0}&apos; зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа &apos;HandleChangesPropertyMetadata&apos;..
+        /// </summary>
+        public static string RecordedUsingAStandardTypeOfMetadata {
+            get {
+                return ResourceManager.GetString("RecordedUsingAStandardTypeOfMetadata", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Обновить.
         /// </summary>
         public static string Refresh {
             get {
                 return ResourceManager.GetString("Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Выполняется формирование отчета....
+        /// </summary>
+        public static string ReportGenerationIsPerformed {
+            get {
+                return ResourceManager.GetString("ReportGenerationIsPerformed", resourceCulture);
             }
         }
         
@@ -694,6 +766,33 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Сохранить.
+        /// </summary>
+        public static string Save {
+            get {
+                return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Поиск:.
+        /// </summary>
+        public static string Search {
+            get {
+                return ResourceManager.GetString("Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Выберите.
+        /// </summary>
+        public static string Select {
+            get {
+                return ResourceManager.GetString("Select", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Выбрать все.
         /// </summary>
         public static string SelectAllAction {
@@ -708,6 +807,15 @@ namespace Resto.Framework.Properties {
         public static string SubscribedControlWrapAddControlMustBeInheritedFrom {
             get {
                 return ResourceManager.GetString("SubscribedControlWrapAddControlMustBeInheritedFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Список пуст.
+        /// </summary>
+        public static string TheListIsEmpty {
+            get {
+                return ResourceManager.GetString("TheListIsEmpty", resourceCulture);
             }
         }
         
@@ -772,6 +880,15 @@ namespace Resto.Framework.Properties {
         public static string Yes {
             get {
                 return ResourceManager.GetString("Yes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ОК.
+        /// </summary>
+        public static string ОК {
+            get {
+                return ResourceManager.GetString("ОК", resourceCulture);
             }
         }
     }
