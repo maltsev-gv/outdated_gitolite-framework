@@ -11,6 +11,7 @@ namespace Resto.Framework.Text
     public class Arabic864Encoding : Encoding
     {
         internal static readonly string Name = "Arabic864";
+        private static readonly byte QuestionMarkByte = 0x3F;
 
         #region System.Text.Encoding methods
 
@@ -22,7 +23,7 @@ namespace Resto.Framework.Text
             }
         }
 
-        public override int CodePage 
+        public override int CodePage
         {
             get
             {
@@ -36,7 +37,7 @@ namespace Resto.Framework.Text
             {
                 return true;
             }
-        }        
+        }
         /// <summary>
         /// Вернуть количество байт необходимых для кодирования последовательности символов
         /// </summary>
@@ -100,18 +101,20 @@ namespace Resto.Framework.Text
             int byteStartIndex = byteCurIndex; //индекс "начала" предложения (leftToRightMark)
             int byteEndIndex = -1; //индекс "конца" предложения (leftToRightMark)
             bool isRightToLeft = false;
+            int prevArabicChar = 0; //предыдущий не "прозрачный" арабский символ или 0
             for (int index = charIndex; index < charIndex + charCount; index++)
             {
-                byte byteRes = ConvertCharToByte(chars[index]);
-                if (chars[index] == leftToRightMark)
+                var symbol = chars[index];
+                if (symbol == leftToRightMark)
                 {
                     byteStartIndex = byteCurIndex + 1;
                     byteEndIndex = -1;
                 }
                 else if (byteCurIndex == byteStartIndex) // о направленности судим по первому символу
                 {
-                    isRightToLeft = byteRes > 127; // не строгое условие арабского символа
-                    if (isRightToLeft) 
+                    isRightToLeft = !IsLatinOrControl(symbol);
+                    prevArabicChar = 0;
+                    if (isRightToLeft)
                     {
                         //найти "конец" предложения, исключая пробелы
                         int lastIndex = charIndex + charCount;
@@ -125,7 +128,70 @@ namespace Resto.Framework.Text
                 int bytePos = isRightToLeft && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
                             ? byteEndIndex - byteCurIndex + byteStartIndex
                             : byteCurIndex;
-                bytes[bytePos] = byteRes;
+                if (IsLatinOrControl(symbol))
+                {   //латинский символ
+                    bytes[bytePos] = ConvertLatinCharToByte(symbol);
+                    prevArabicChar = 0;
+                }
+                else if (tableUnicodeFormBToIbm864.ContainsKey(symbol))
+                {   //символ из Presentation Form B
+                    bytes[bytePos] = tableUnicodeFormBToIbm864[symbol];
+                    prevArabicChar = 0;
+                }
+                else if (tableUnicodeToIbm864.ContainsKey(symbol))
+                {   //символ из Presentation Form A - учет позиции
+                    //определить следующий не "прозрачный" арабский символ
+                    int nextArabicChar = 0; //следущий не "прозрачный" арабский символ или 0
+                    for (int i = index + 1; i < charIndex + charCount && (byteEndIndex < byteCurIndex || i < byteEndIndex); ++i)
+                    {
+                        if (!transparentUniSymbol.Contains(chars[i]))
+                        {
+                            var nextSymbol = chars[i];
+                            if (tableUnicodeToIbm864.ContainsKey(nextSymbol)
+                                && (tableUnicodeToIbm864[nextSymbol].Medial != 0 || tableUnicodeToIbm864[nextSymbol].Final != 0))
+                                nextArabicChar = nextSymbol;
+                            break;
+                        }
+                    }
+                    if (tableUnicodeToIbm864[symbol].Initial == 0 && tableUnicodeToIbm864[symbol].Medial == 0)
+                        prevArabicChar = 0;
+                    var charRepresentation = tableUnicodeToIbm864[symbol];
+
+                    //комбинированный арабский символ
+                    if (arabicComboInitial == symbol && nextArabicChar != 0 && tableUnicodeComboToIbm864.ContainsKey(nextArabicChar))
+                    {
+                        if (prevArabicChar != 0)
+                            bytes[bytePos] = tableUnicodeComboToIbm864[nextArabicChar].Final;
+                        else
+                            bytes[bytePos] = tableUnicodeComboToIbm864[nextArabicChar].Isolated;
+                    }
+                    else if (arabicComboInitial == prevArabicChar && tableUnicodeComboToIbm864.ContainsKey(symbol))
+                    {
+                        bytes[bytePos] = 0; //уже обработан ранее
+                    }
+                    //определить позицию символа
+                    else if (prevArabicChar != 0 && nextArabicChar != 0 && charRepresentation.Medial != 0)
+                        bytes[bytePos] = charRepresentation.Medial; //символ в середине
+                    else if (prevArabicChar != 0 && charRepresentation.Final != 0)
+                        bytes[bytePos] = charRepresentation.Final; //завершающий символ
+                    else if (nextArabicChar != 0 && charRepresentation.Initial != 0)
+                        bytes[bytePos] = charRepresentation.Initial; //начальный символ
+                    else
+                        bytes[bytePos] = charRepresentation.Isolated; //отдельностоящий символ
+
+                    if (!transparentUniSymbol.Contains(symbol))
+                        prevArabicChar = symbol;
+                }
+                else if (transparentUniSymbol.Contains(symbol))
+                {   //часть арабского символа, если не обработан ранее, считаем невидимым
+                    bytes[bytePos] = 0;
+                }
+                else
+                {   //неизвестный символ
+                    bytes[bytePos] = QuestionMarkByte;
+                    prevArabicChar = 0;
+                }
+
                 ++byteCurIndex;
             }
             return bytesCount;
@@ -286,9 +352,116 @@ namespace Resto.Framework.Text
         }
 
         /// <summary>
-        /// Таблица соответствия unicode-символа и IBM864 байта 
+        /// Набор "прозрачных" частей unicode-символов для представления арабского письма
         /// </summary>
-        private static readonly Dictionary<int, byte> tableUni2Ascii = new Dictionary<int, byte> {
+        private static readonly HashSet<int> transparentUniSymbol = new HashSet<int> {
+            0x0610, /* ARABIC SIGN SALLALLAHOU ALAYHE WASSALLAM */
+            0x0612, /* ARABIC SIGN ALAYHE ASSALLAM */
+            0x0613, /* ARABIC SIGN RADI ALLAHOU ANHU */
+            0x0614, /* ARABIC SIGN TAKHALLUS */
+            0x0615, /* ARABIC SMALL HIGH TAH */
+            0x064B, /* ARABIC FATHATAN */
+            0x064C, /* ARABIC DAMMATAN */
+            0x064D, /* ARABIC KASRATAN */
+            0x064E, /* ARABIC FATHA */
+            0x064F, /* ARABIC DAMMA */
+            0x0650, /* ARABIC KASRA */
+            0x0651, /* ARABIC SHADDA */
+            0x0652, /* ARABIC SUKUN */
+            0x0653, /* ARABIC MADDAH ABOVE */
+            0x0654, /* ARABIC HAMZA ABOVE */
+            0x0655, /* ARABIC HAMZA BELOW */
+            0x0656, /* ARABIC SUBSCRIPT ALEF */
+            0x0657, /* ARABIC INVERTED DAMMA */
+            0x0658, /* ARABIC MARK NOON GHUNNA */
+            0x0670, /* ARABIC LETTER SUPERSCRIPT ALEF */
+            0x06D6, /* ARABIC SMALL HIGH LIGATURE SAD WITH LAM WITH ALEF MAKSURA */
+            0x06D7, /* ARABIC SMALL HIGH LIGATURE QAF WITH LAM WITH ALEF MAKSURA */
+            0x06D8, /* ARABIC SMALL HIGH MEEM INITIAL FORM */
+            0x06D9, /* ARABIC SMALL HIGH LAM ALEF */
+            0x06DA, /* ARABIC SMALL HIGH JEEM */
+            0x06DB, /* ARABIC SMALL HIGH THREE DOTS */
+            0x06DC, /* ARABIC SMALL HIGH SEEN */
+            0x06DF, /* ARABIC SMALL HIGH ROUNDED ZERO */
+            0x06E0, /* ARABIC SMALL HIGH UPRIGHT RECTANGULAR ZERO */
+            0x06E1, /* ARABIC SMALL HIGH DOTLESS HEAD OF KHAH */
+            0x06E2, /* ARABIC SMALL HIGH MEEM ISOLATED FORM */
+            0x06E3, /* ARABIC SMALL LOW SEEN */
+            0x06E4, /* ARABIC SMALL HIGH MADDA */
+            0x06E7, /* ARABIC SMALL HIGH YEH */
+            0x06E8, /* ARABIC SMALL HIGH NOON */
+            0x06EA, /* ARABIC EMPTY CENTRE LOW STOP */
+            0x06EB, /* ARABIC EMPTY CENTRE HIGH STOP */
+            0x06EC, /* ARABIC ROUNDED HIGH STOP WITH FILLED CENTRE */
+            0x06ED /* ARABIC SMALL LOW MEEM */
+        };
+
+        /// <summary>
+        /// Представление арабского символа в виде IBM864 байта 
+        /// </summary>
+        internal struct ArabicCharByte
+        {
+            public ArabicCharByte(byte isolated, byte initial, byte medial, byte final)
+            {
+                Isolated = isolated;
+                Initial = initial;
+                Medial = medial;
+                Final = final;
+            }
+
+            public byte Isolated; //отдельностоящий символ
+            public byte Initial;  //начальный символ
+            public byte Medial;   //символ в середине
+            public byte Final;    //завершающий символ
+        }
+
+        /// <summary>
+        /// Таблица соответствия unicode-символа и IBM864 байта (Presentation Form A or Base Form)
+        /// </summary>
+        private static readonly Dictionary<int, ArabicCharByte> tableUnicodeToIbm864 = new Dictionary<int, ArabicCharByte> {
+            {0x0621, new ArabicCharByte(0xC1,   0,   0,  0)},       //0xFE80,0,0,0                     HAMZA
+            {0x0622, new ArabicCharByte(0xC2,   0,   0,  0xA2)},    //0xFE81,0,0,0xFE82                ALEF_MADDA
+            {0x0623, new ArabicCharByte(0xC3,   0,   0,  0xA5)},    //0xFE83,0,0,0xFE84                ALEF_HAMZA_ABOVE
+            {0x0624, new ArabicCharByte(0xC4,   0,   0,  0)},       //0xFE85,0,0,0xFE86                WAW_HAMZA
+            //{0x0625, new ArabicCharByte(0,   0,   0,  0)},        //0xFE87,0,0,0xFE88                ALEF_HAMZA_BELOW, не предcтавлен в IBM864
+            {0x0626, new ArabicCharByte(0xC6,0xC6,   0,  0)},       //0xFE89, 0xFE8B, 0xFE8C, 0xFE8A   YEH_HAMZA, Isolated должна быть всегда определена
+            {0x0627, new ArabicCharByte(0xC7,   0,   0,   0xA8)},    //0xFE8D,0,0,0xFE8E                ALEF 
+            {0x0628, new ArabicCharByte(0xA9,0xC8,   0,   0)},       //0xFE8F, 0xFE91, 0xFE92, 0xFE90   BEH 
+            {0x0629, new ArabicCharByte(0xC9,   0,   0,   0)},       //0xFE93,0,0,0xFE94                TEH_MARBUTA
+            {0x062A, new ArabicCharByte(0xAA,0xCA,   0,   0)},       //0xFE95, 0xFE97, 0xFE98, 0xFE96   TEH
+            {0x062B, new ArabicCharByte(0xAB,0xCB,   0,   0)},       //0xFE99, 0xFE9B, 0xFE9C, 0xFE9A   THEH
+            {0x062C, new ArabicCharByte(0xAD,0xCC,   0,   0)},       //0xFE9D, 0xFE9F, 0xFEA0, 0xFE9E   JEEM
+            {0x062D, new ArabicCharByte(0xAE,0xCD,   0,   0)},       //0xFEA1, 0xFEA3, 0xFEA4, 0xFEA2   HAH
+            {0x062E, new ArabicCharByte(0xAF,0xCE,   0,   0)},       //0xFEA5, 0xFEA7, 0xFEA8, 0xFEA6   KHAH
+            {0x062F, new ArabicCharByte(0xCF,   0,   0,   0)},       //0xFEA9,0,0,0xFEAA                DAL
+            {0x0630, new ArabicCharByte(0xD0,   0,   0,   0)},       //0xFEAB,0,0,0xFEAC                THAL
+            {0x0631, new ArabicCharByte(0xD1,   0,   0,   0)},       //0xFEAD,0,0,0xFEAE                REH
+            {0x0632, new ArabicCharByte(0xD2,   0,   0,   0)},       //0xFEAF,0,0,0xFEB0                ZAIN
+            {0x0633, new ArabicCharByte(0xBC,0xD3,   0,   0)},       //0xFEB1, 0xFEB3, 0xFEB4, 0xFEB2   SEEN
+            {0x0634, new ArabicCharByte(0xBD,0xD4,   0,   0)},       //0xFEB5, 0xFEB7, 0xFEB8, 0xFEB6   SHEEN
+            {0x0635, new ArabicCharByte(0xBE,0xD5,   0,   0)},       //0xFEB9, 0xFEBB, 0xFEBC, 0xFEBA   SAD
+            {0x0636, new ArabicCharByte(0xEB,0xD6,   0,   0)},       //0xFEBD, 0xFEBF, 0xFEC0, 0xFEBE   DAD
+            {0x0637, new ArabicCharByte(0xD7,   0,   0,   0)},       //0xFEC1, 0xFEC3, 0xFEC4, 0xFEC2   TAH
+            {0x0638, new ArabicCharByte(0xD8,   0,   0,   0)},       //0xFEC5, 0xFEC7, 0xFEC8, 0xFEC6   ZAH
+            {0x0639, new ArabicCharByte(0xDF,0xD9,0xEC,0xC5)},       //0xFEC9, 0xFECB, 0xFECC, 0xFECA   AIN
+            {0x063A, new ArabicCharByte(0xEE,0xDA,0xF7,0xED)},       //0xFECD, 0xFECF, 0xFED0, 0xFECE   GHAIN
+            {0x0640, new ArabicCharByte(0xE0,   0,   0,   0)},       //0x0640, 0, 0, 0                  TATWEEL
+            {0x0641, new ArabicCharByte(0xBA,0xE1,   0,   0)},       //0xFED1, 0xFED3, 0xFED4, 0xFED2   FEH
+            {0x0642, new ArabicCharByte(0xF8,0xE2,   0,   0)},       //0xFED5, 0xFED7, 0xFED8, 0xFED6   QAF
+            {0x0643, new ArabicCharByte(0xFC,0xE3,   0,   0)},       //0xFED9, 0xFEDB, 0xFEDC, 0xFEDA   KAF
+            {0x0644, new ArabicCharByte(0xFB,0xE4,   0,   0)},       //0xFEDD, 0xFEDF, 0xFEE0, 0xFEDE   LAM
+            {0x0645, new ArabicCharByte(0xEF,0xE5,   0,   0)},       //0xFEE1, 0xFEE3, 0xFEE4, 0xFEE2   MEEM
+            {0x0646, new ArabicCharByte(0xF2,0xE6,   0,   0)},       //0xFEE5, 0xFEE7, 0xFEE8, 0xFEE6   NOON
+            {0x0647, new ArabicCharByte(0xF3,0xE7,0xF4,   0)},       //0xFEE9, 0xFEEB, 0xFEEC, 0xFEEA   HEH
+            {0x0648, new ArabicCharByte(0xE8,   0,   0,   0)},       //0xFEED, 0, 0, 0xFEEE             WAW
+            {0x0649, new ArabicCharByte(0xE9,   0,   0,0xF5)},       //0xFEEF, 0, 0, 0xFEF0             ALEF_MAKSURA
+            {0x064A, new ArabicCharByte(0xFD,0xEA,   0,0xF6)}        //0xFEF1, 0xFEF3, 0xFEF4, 0xFEF2   YEH
+        };
+
+        /// <summary>
+        /// Таблица соответствия unicode-символа и IBM864 байта (Presentation Form B)
+        /// </summary>
+        private static readonly Dictionary<int, byte> tableUnicodeFormBToIbm864 = new Dictionary<int, byte> {
             {0x066A, 0x25},
             {0x00B0, 0x80},
             {0x00B7, 0x81},
@@ -316,30 +489,17 @@ namespace Resto.Framework.Text
             {0x00AB, 0x97},
             {0x00BB, 0x98},
             {0xFEF7, 0x99},
+            {0xFEF5, 0xF9},
+            {0xFEF6, 0xFA},
             {0xFEF8, 0x9A},
             {0xFEFB, 0x9D},
             {0xFEFC, 0x9E},
             {0x00A0, 0xA0},
             {0x00AD, 0xA1},
-            {0xFE82, 0xA2},
             {0x00A3, 0xA3},
             {0x00A4, 0xA4},
-            {0xFE84, 0xA5},
             {0x20AC, 0xA7},
-            {0xFE8E, 0xA8},
-            {0xFE8F, 0xA9},
-            {0x0628, 0xA9},
-            {0xFE95, 0xAA},
-            {0x062A, 0xAA},
-            {0xFE99, 0xAB},
-            {0x062B, 0xAB},
             {0x060C, 0xAC},
-            {0xFE9D, 0xAD},
-            {0x062C, 0xAD},
-            {0xFEA1, 0xAE},
-            {0x062D, 0xAE},
-            {0xFEA5, 0xAF},
-            {0x062E, 0xAF},
             {0x0660, 0xB0},
             {0x0661, 0xB1},
             {0x0662, 0xB2},
@@ -350,112 +510,169 @@ namespace Resto.Framework.Text
             {0x0667, 0xB7},
             {0x0668, 0xB8},
             {0x0669, 0xB9},
-            {0xFED1, 0xBA},
-            {0x0641, 0xBA},
             {0x061B, 0xBB},
-            {0xFEB1, 0xBC},
-            {0x0633, 0xBC},
-            {0xFEB5, 0xBD},
-            {0x0634, 0xBD},
-            {0xFEB9, 0xBE},
-            {0x0635, 0xBE},
             {0x061F, 0xBF},
             {0x00A2, 0xC0},
-            {0xFE80, 0xC1},
-            {0x0621, 0xC1},
-            {0xFE81, 0xC2},
-            {0x0622, 0xC2},
-            {0xFE83, 0xC3},
-            {0x0623, 0xC3},
-            {0xFE85, 0xC4},
-            {0x0624, 0xC4},
-            {0xFECA, 0xC5},
-            {0xFE8B, 0xC6},
-            {0x0626, 0xC6},
-            {0xFE8D, 0xC7},
-            {0x0627, 0xC7},
-            {0xFE91, 0xC8},
-            {0xFE93, 0xC9},
-            {0x0629, 0xC9},
-            {0xFE97, 0xCA},
-            {0xFE9B, 0xCB},
-            {0xFE9F, 0xCC},
-            {0xFEA3, 0xCD},
-            {0xFEA7, 0xCE},
-            {0xFEA9, 0xCF},
-            {0x062F, 0xCF},
-            {0xFEAB, 0xD0},
-            {0x0630, 0xD0},
-            {0xFEAD, 0xD1},
-            {0x0631, 0xD1},
-            {0xFEAF, 0xD2},
-            {0x0632, 0xD2},
-            {0xFEB3, 0xD3},
-            {0xFEB7, 0xD4},
-            {0xFEBB, 0xD5},
-            {0xFEBF, 0xD6},
-            {0xFEC1, 0xD7},
-            {0x0637, 0xD7},
-            {0xFEC5, 0xD8},
-            {0x0638, 0xD8},
-            {0xFECB, 0xD9},
-            {0xFECF, 0xDA},
             {0x00A6, 0xDB},
             {0x00AC, 0xDC},
             {0x00F7, 0xDD},
             {0x00D7, 0xDE},
-            {0xFEC9, 0xDF},
-            {0x0639, 0xDF},
-            {0x0640, 0xE0},
-            {0xFED3, 0xE1},
-            {0xFED7, 0xE2},
-            {0x0642, 0xE2},
-            {0xFEDB, 0xE3},
-            {0xFEDF, 0xE4},
-            {0xFEE3, 0xE5},
-            {0xFEE7, 0xE6},
-            {0xFEEB, 0xE7},
-            {0xFEED, 0xE8},
-            {0x0648, 0xE8},
-            {0xFEEF, 0xE9},
-            {0x0649, 0xE9},
-            {0xFEF3, 0xEA},
-            {0xFEBD, 0xEB},
-            {0x0636, 0xEB},
-            {0xFECC, 0xEC},
-            {0xFECE, 0xED},
-            {0xFECD, 0xEE},
-            {0x063A, 0xEE},
-            {0xFEE1, 0xEF},
-            {0x0645, 0xEF},
             {0xFE7D, 0xF0},
+            {0x25A0, 0xFE},
             {0x0651, 0xF1},
-            {0xFEE5, 0xF2},
-            {0x0646, 0xF2},
-            {0xFEE9, 0xF3},
-            {0x0647, 0xF3},
-            {0xFEEC, 0xF4},
-            {0xFEF0, 0xF5},
-            {0xFEF2, 0xF6},
+
+            {0xFE80, 0xC1},
+            {0xFE81, 0xC2},
+            {0xFE82, 0xA2},
+            {0xFE83, 0xC3},
+            {0xFE84, 0xA5},
+            {0xFE85, 0xC4},
+            //{0xFE86, 0}, //не предcтавлен в IBM864
+            //{0xFE87, 0}, //не предcтавлен в IBM864
+            //{0xFE88, 0}, //не предcтавлен в IBM864
+            //{0xFE89, 0}, //не предcтавлен в IBM864
+            {0xFE8B, 0xC6},
+            //{0xFE8C, 0}, //не предcтавлен в IBM864
+            //{0xFE8A, 0}, //не предcтавлен в IBM864
+            {0xFE8D, 0xC7},
+            {0xFE8E, 0xA8},
+            {0xFE8F, 0xA9},
+            {0xFE91, 0xC8},
+            //{0xFE90, 0}, //не предcтавлен в IBM864
+            //{0xFE92, 0}, //не предcтавлен в IBM864
+            {0xFE93, 0xC9},
+            //{0xFE94, 0}, //не предcтавлен в IBM864
+            {0xFE95, 0xAA},
+            {0xFE97, 0xCA},
+            //{0xFE98, 0}, //не предcтавлен в IBM864
+            //{0xFE96, 0}, //не предcтавлен в IBM864
+            {0xFE99, 0xAB},
+            {0xFE9B, 0xCB},
+            //{0xFE9A, 0}, //не предcтавлен в IBM864
+            //{0xFE9C, 0}, //не предcтавлен в IBM864
+            {0xFE9D, 0xAD},
+            {0xFE9F, 0xCC},
+            //{0xFEA0, 0}, //не предcтавлен в IBM864
+            //{0xFE9E, 0}, //не предcтавлен в IBM864
+            {0xFEA1, 0xAE},
+            {0xFEA3, 0xCD},
+            //{0xFEA2, 0}, //не предcтавлен в IBM864
+            //{0xFEA4, 0}, //не предcтавлен в IBM864
+            {0xFEA5, 0xAF},
+            {0xFEA7, 0xCE},
+            //{0xFEA6, 0}, //не предcтавлен в IBM864
+            //{0xFEA8, 0}, //не предcтавлен в IBM864
+            {0xFEA9, 0xCF},
+            //{0xFEAA, 0}, //не предcтавлен в IBM864
+            {0xFEAB, 0xD0},
+            //{0xFEAC, 0}, //не предcтавлен в IBM864
+            {0xFEAD, 0xD1},
+            //{0xFEAE, 0}, //не предcтавлен в IBM864
+            {0xFEAF, 0xD2},
+            //{0xFEB0, 0}, //не предcтавлен в IBM864
+            {0xFEB1, 0xBC},
+            {0xFEB3, 0xD3},
+            //{0xFEB2, 0}, //не предcтавлен в IBM864
+            //{0xFEB4, 0}, //не предcтавлен в IBM864
+            {0xFEB5, 0xBD},
+            {0xFEB7, 0xD4},
+            //{0xFEB6, 0}, //не предcтавлен в IBM864
+            //{0xFEB8, 0}, //не предcтавлен в IBM864
+            {0xFEB9, 0xBE},
+            {0xFEBB, 0xD5},
+            //{0xFEBC, 0}, //не предcтавлен в IBM864
+            //{0xFEBA, 0}, //не предcтавлен в IBM864
+            {0xFEBD, 0xEB},
+            {0xFEBF, 0xD6},
+            //{0xFEC0, 0}, //не предcтавлен в IBM864
+            //{0xFEBE, 0}, //не предcтавлен в IBM864
+            {0xFEC1, 0xD7},
+            //{0xFEC2, 0}, //не предcтавлен в IBM864
+            //{0xFEC3, 0}, //не предcтавлен в IBM864
+            //{0xFEC4, 0}, //не предcтавлен в IBM864
+            {0xFEC5, 0xD8},
+            //{0xFEC6, 0}, //не предcтавлен в IBM864
+            //{0xFEC7, 0}, //не предcтавлен в IBM864
+            //{0xFEC8, 0}, //не предcтавлен в IBM864
+            {0xFEC9, 0xDF},
+            {0xFECB, 0xD9},
+            {0xFECC, 0xEC},
+            {0xFECA, 0xC5},
+            {0xFECD, 0xEE},
+            {0xFECF, 0xDA},
             {0xFED0, 0xF7},
+            {0xFECE, 0xED},
+            {0xFED1, 0xBA},
+            {0xFED3, 0xE1},
+            //{0xFED4, 0}, //не предcтавлен в IBM864
+            //{0xFED2, 0}, //не предcтавлен в IBM864
             {0xFED5, 0xF8},
-            {0xFEF5, 0xF9},
-            {0xFEF6, 0xFA},
-            {0xFEDD, 0xFB},
-            {0x0644, 0xFB},
+            {0xFED7, 0xE2},
+            //{0xFED8, 0}, //не предcтавлен в IBM864
+            //{0xFED6, 0}, //не предcтавлен в IBM864
             {0xFED9, 0xFC},
-            {0x0643, 0xFC},
+            {0xFEDB, 0xE3},
+            //{0xFEDC, 0}, //не предcтавлен в IBM864
+            //{0xFEDA, 0}, //не предcтавлен в IBM864
+            {0xFEDD, 0xFB},
+            {0xFEDF, 0xE4},
+            //{0xFEE0, 0}, //не предcтавлен в IBM864
+            //{0xFEDE, 0}, //не предcтавлен в IBM864
+            {0xFEE1, 0xEF},
+            {0xFEE3, 0xE5},
+            //{0xFEE4, 0}, //не предcтавлен в IBM864
+            //{0xFEE2, 0}, //не предcтавлен в IBM864
+            {0xFEE5, 0xF2},
+            {0xFEE7, 0xE6},
+            //{0xFEE8, 0}, //не предcтавлен в IBM864
+            //{0xFEE6, 0}, //не предcтавлен в IBM864
+            {0xFEE9, 0xF3},
+            {0xFEEB, 0xE7},
+            {0xFEEC, 0xF4},
+            //{0xFEEA, 0}, //не предcтавлен в IBM864
+            {0xFEED, 0xE8},
+            //{0xFEEE, 0}, //не предcтавлен в IBM864
+            {0xFEEF, 0xE9},
+            {0xFEF0, 0xF5},
             {0xFEF1, 0xFD},
-            {0x064A, 0xFD},
-            {0x25A0, 0xFE}
+            {0xFEF3, 0xEA},
+            //{0xFEF4, 0}, //не предcтавлен в IBM864
+            {0xFEF2, 0xF6}
+        };
+
+        private static readonly int arabicComboInitial = 0x0644;
+        /// <summary>
+        /// Таблица соответствия кобминированного unicode-символа (начинающегося с arabicComboInitial и IBM864 байта (Presentation Form A or Base Form)
+        /// </summary>
+        private static readonly Dictionary<int, ArabicCharByte> tableUnicodeComboToIbm864 = new Dictionary<int, ArabicCharByte> {
+            {0x0622, new ArabicCharByte(0xF9,   0,   0,  0xFA)}, //FEF5,0,0,FEF6    LAM_ALEF_MADDA
+            {0x0623, new ArabicCharByte(0x99,   0,   0,  0x9A)}, //FEF7,0,0,FEF8    LAM_ALEF_HAMZA_ABOVE
+            {0x0627, new ArabicCharByte(0x9D,   0,   0,  0x9E)}  //FEFB,0,0,FEFC    LAM_ALEF
+            //0x0625 -> FEF9, FEFA не предcтавлен в IBM864  LAM_ALEF_HAMZA_BELOW
         };
 
         /// <summary>
-        /// Преобразовать unicode-символ в IBM864 байт 
+        /// Является ли unicode-символ латинским или управляющим символом 
         /// </summary>
         /// <param name="symbol">unicode-символ</param>
-        /// <returns>IBM864 байт </returns>
-        private static byte ConvertCharToByte(int symbol)
+        /// <returns>true or false </returns>
+        private static bool IsLatinOrControl(int symbol)
+        {
+            // Если ASCII подмножество то без изменений 
+            if (symbol <= 127)
+                return true;
+            // invisible markers
+            if ((symbol >= 0x202A && symbol <= 0x202E) || symbol == 0x200E || symbol == 0x200F)
+                return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Преобразовать unicode-символ в ASCII байт (латиница)
+        /// </summary>
+        /// <param name="symbol">unicode-символ</param>
+        /// <returns>ASCII байт </returns>
+        private static byte ConvertLatinCharToByte(int symbol)
         {
             // Если ASCII подмножество то без изменений 
             if (symbol <= 127)
@@ -463,10 +680,8 @@ namespace Resto.Framework.Text
             // invisible markers
             if ((symbol >= 0x202A && symbol <= 0x202E) || symbol == 0x200E || symbol == 0x200F)
                 return 0;
-            if (tableUni2Ascii.ContainsKey(symbol))
-                return tableUni2Ascii[symbol];
 
-            return 0x3F; // ?
+            return QuestionMarkByte;
         }
 
         /// <summary>
@@ -605,11 +820,11 @@ namespace Resto.Framework.Text
         /// <returns>unicode-символ</returns>
         private static char ConvertByteToChar(byte symbol)
         {
-            int result = 0x3F; // ?
+            int result = QuestionMarkByte;
 
             // Если ASCII подмножество то без изменений 
             if (symbol <= 127)
-                result = (char) symbol;
+                result = (char)symbol;
             else if (symbol == 0)
                 result = 0x200E;
             else if (tableAscii2Uni.ContainsKey(symbol))
