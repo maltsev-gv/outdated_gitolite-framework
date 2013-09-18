@@ -16,6 +16,7 @@ using DevExpress.XtraTreeList;
 using Resto.Framework.Common;
 using Resto.Framework.Properties;
 using Resto.Framework.UI.Common.ExcelExport;
+using log4net;
 
 namespace Resto.Framework.UI.Common
 {
@@ -45,6 +46,8 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public partial class ExcelExportControl : XtraUserControl
     {
+        private static readonly ILog LOG = LogManager.GetLogger(typeof(ExcelExportControl));
+
         private GridControl _grid;
         private TreeList _list;
 
@@ -530,8 +533,10 @@ namespace Resto.Framework.UI.Common
                     link.PrintingSystem.ExportToXls(exportFilePath, new XlsExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text });
                 }
             }
-            catch
+            catch (Exception e)
             {
+                if (LOG.IsErrorEnabled)
+                    LOG.Error(e);
                 GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
                 return;
             }
