@@ -86,7 +86,7 @@ namespace Resto.Framework.UI.Common
             this.simpleButtonCancel.Name = "simpleButtonCancel";
             this.simpleButtonCancel.Size = new System.Drawing.Size(75, 23);
             this.simpleButtonCancel.TabIndex = 1;
-            this.simpleButtonCancel.Text = CurrencyResources.Cancellation;
+            this.simpleButtonCancel.Text = Resources.Cancellation;
             // 
             // simpleButtonOk
             // 
@@ -96,7 +96,7 @@ namespace Resto.Framework.UI.Common
             this.simpleButtonOk.Name = "simpleButtonOk";
             this.simpleButtonOk.Size = new System.Drawing.Size(75, 23);
             this.simpleButtonOk.TabIndex = 0;
-            this.simpleButtonOk.Text = CurrencyResources.Save;
+            this.simpleButtonOk.Text = Resources.Save;
             // 
             // CommonEditDialog
             // 
