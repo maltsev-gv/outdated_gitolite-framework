@@ -138,7 +138,7 @@
     <comment>auto-generated</comment>
   </data>
   <data name="Cut" xml:space="preserve">
-    <value>Consignment invoice: {0} ({1}/{2}), date: {3}, path: {4}</value>
+    <value>Cut</value>
     <comment>auto-generated</comment>
   </data>
   <data name="Delete" xml:space="preserve">
@@ -150,7 +150,7 @@
     <comment>auto-generated</comment>
   </data>
   <data name="Paste" xml:space="preserve">
-    <value>Field not found: {0}</value>
+    <value>Paste</value>
     <comment>auto-generated</comment>
   </data>
   <data name="DayForm1" xml:space="preserve">

@@ -378,7 +378,9 @@
   </data>
   <data name="ОК" xml:space="preserve">
     <value>ОК</value>
-  </data> <value>[значение не определено]</value>
+  </data> 
+  <data name="ChildObjectConverter_ConvertTo" xml:space="preserve">
+  <value>[значение не определено]</value>
   </data>
   <data name="KodosRDProcessor_SerialPortDataReceivedPrefix" xml:space="preserve">
     <value>Префикс Кодос не должен заканчиваться на символ *</value>
@@ -400,7 +402,7 @@
   </data>
   <data name="SpecificParameters" xml:space="preserve">
     <value>Специфические параметры выбранного алгоритма шифрования</value>
-  </data><<<<<<< .mine  </data>
+  </data>
   <data name="KodosRDProcessor_SerialPortDataReceivedPrefix" xml:space="preserve">
     <value>Префикс Кодос не должен заканчиваться на символ *</value>
   </data>
@@ -422,8 +424,7 @@
   <data name="SpecificParameters" xml:space="preserve">
     <value>Специфические параметры выбранного алгоритма шифрования</value>
   </data>
-=======  </data>
-  <data name="Cancellation" xml:space="preserve">
+ <data name="Cancellation" xml:space="preserve">
     <value>Отмена</value>
   </data>
   <data name="Save" xml:space="preserve">
@@ -459,4 +460,4 @@
   <data name="ОК" xml:space="preserve">
     <value>ОК</value>
   </data>
->>>>>>> .theirs</root>
+</root>

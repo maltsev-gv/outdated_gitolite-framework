@@ -124,7 +124,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
- ///   Looks up a localized string similar to Отмена.
+        ///   Looks up a localized string similar to Отмена.
         /// </summary>
         public static string Cancellation {
             get {
@@ -133,15 +133,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Очистить.
-        /// </summary>
-        public static string Clean {
-            get {
-                return ResourceManager.GetString("Clean", resourceCulture);
-            }
-        }
-        
-        /// <summary> ///   Looks up a localized string similar to [значение не определено].
+        ///   Looks up a localized string similar to [значение не определено].
         /// </summary>
         public static string ChildObjectConverter_ConvertTo {
             get {
@@ -149,19 +141,6 @@ namespace Resto.Framework.Properties {
             }
         }
         
-        /// <summary><<<<<<< .mine        public static string ChildObjectConverter_ConvertTo {
-            get {
-                return ResourceManager.GetString("ChildObjectConverter_ConvertTo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-=======        public static string Cancellation {
-            get {
-                return ResourceManager.GetString("Cancellation", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   Looks up a localized string similar to Очистить.
         /// </summary>
@@ -172,7 +151,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
->>>>>>> .theirs        ///   Looks up a localized string similar to Очистить все.
+        ///   Looks up a localized string similar to Очистить все.
         /// </summary>
         public static string ClearAllAction {
             get {
@@ -580,7 +559,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
- ///   Looks up a localized string similar to Введены неверные данные.
+        ///   Looks up a localized string similar to Введены неверные данные.
         /// </summary>
         public static string IncorrectlyEnteredData {
             get {
@@ -597,7 +576,8 @@ namespace Resto.Framework.Properties {
             }
         }
         
-        /// <summary>///   Looks up a localized string similar to Ключ.
+        /// <summary>
+        ///   Looks up a localized string similar to Ключ.
         /// </summary>
         public static string Key {
             get {
@@ -623,48 +603,8 @@ namespace Resto.Framework.Properties {
             }
         }
         
-        /// <summary><<<<<<< .mine        public static string Key {
-            get {
-                return ResourceManager.GetString("Key", resourceCulture);
-            }
-        }
-        
         /// <summary>
-        ///   Looks up a localized string similar to Префикс Кодос не должен заканчиваться на символ *.
-        /// </summary>
-        public static string KodosRDProcessor_SerialPortDataReceivedPrefix {
-            get {
-                return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedPrefix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Суффикс Кодос не должен начинаться с символа *.
-        /// </summary>
-        public static string KodosRDProcessor_SerialPortDataReceivedSuffix {
-            get {
-                return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedSuffix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-=======        public static string IncorrectlyEnteredData {
-            get {
-                return ResourceManager.GetString("IncorrectlyEnteredData", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ошибка ввода.
-        /// </summary>
-        public static string InputError {
-            get {
-                return ResourceManager.GetString("InputError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
->>>>>>> .theirs        ///   Looks up a localized string similar to Книжная.
+        ///   Looks up a localized string similar to Книжная.
         /// </summary>
         public static string MsHtmlHelperBook {
             get {
@@ -907,7 +847,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
- ///   Looks up a localized string similar to Список пуст.
+        ///   Looks up a localized string similar to Список пуст.
         /// </summary>
         public static string TheListIsEmpty {
             get {
@@ -915,7 +855,8 @@ namespace Resto.Framework.Properties {
             }
         }
         
-        /// <summary> ///   Looks up a localized string similar to Тип алгоритма шифрования.
+        /// <summary>
+        ///   Looks up a localized string similar to Тип алгоритма шифрования.
         /// </summary>
         public static string TypeEncryptionAlgorithm {
             get {
@@ -924,38 +865,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Тип алгоритма шифрования.
-        /// </summary>
-        public static string TypeTheEncryptionAlgorithm {
-            get {
-                return ResourceManager.GetString("TypeTheEncryptionAlgorithm", resourceCulture);
-            }
-        }
-        
-        /// <summary><<<<<<< .mine        public static string TypeEncryptionAlgorithm {
-            get {
-                return ResourceManager.GetString("TypeEncryptionAlgorithm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Тип алгоритма шифрования.
-        /// </summary>
-        public static string TypeTheEncryptionAlgorithm {
-            get {
-                return ResourceManager.GetString("TypeTheEncryptionAlgorithm", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-=======        public static string TheListIsEmpty {
-            get {
-                return ResourceManager.GetString("TheListIsEmpty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
->>>>>>> .theirs        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         public static System.Drawing.Bitmap Up {
             get {
@@ -1024,7 +934,7 @@ namespace Resto.Framework.Properties {
         public static string ОК {
             get {
                 return ResourceManager.GetString("ОК", resourceCulture);
-    }
-}
+            }
+        }
     }
 }
