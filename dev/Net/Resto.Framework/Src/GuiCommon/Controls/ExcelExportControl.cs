@@ -537,7 +537,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (LOG.IsErrorEnabled)
                     LOG.Error(e);
-                GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
+                GuiUtil.ShowErrorMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
                 return;
             }
 
