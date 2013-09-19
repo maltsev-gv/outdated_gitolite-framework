@@ -1,4 +1,5 @@
 ﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -141,47 +142,32 @@ namespace Resto.Framework.Common
             return tcs.Task;
         }
 
-        public static Task ContinueWith(this Task task, Func<AsyncCallback, object, IAsyncResult> beginMethod, Action<IAsyncResult> endMethod, object state)
+        [NotNull]
+        public static Task<TResult> ContinueWith<TResult>([NotNull] this Task task, [NotNull] Func<AsyncCallback, object, IAsyncResult> beginMethod, [NotNull] Func<IAsyncResult, TResult> endMethod, [CanBeNull] object state)
         {
             if (beginMethod == null)
                 throw new ArgumentNullException("beginMethod");
             if (endMethod == null)
                 throw new ArgumentNullException("endMethod");
 
-            var tcs = new TaskCompletionSource<object>(state);
-            AsyncCallback callback = iar => FromAsyncCoreLogic(iar, endMethod, tcs);
-            task.ContinueWith(_ => beginMethod(callback, state));
+            var tcs = new TaskCompletionSource<TResult>(state);
+            Action<Action> wrapException = action =>
+            {
+                try
+                {
+                    action();
+                }
+                catch (OperationCanceledException)
+                {
+                    tcs.TrySetCanceled();
+                }
+                catch (Exception ex)
+                {
+                    tcs.TrySetException(ex);
+                }
+            };
+            task.ContinueWith(_ => wrapException(() => beginMethod(asyncResult => wrapException(() => tcs.TrySetResult(endMethod(asyncResult))), state)));
             return tcs.Task;
-        }
-
-        public static Task ContinueWith<TArg1, TArg2>(this Task task, Func<TArg1, TArg2, AsyncCallback, object, IAsyncResult> beginMethod, Action<IAsyncResult> endMethod, TArg1 arg1, TArg2 arg2, object state)
-        {
-            if (beginMethod == null)
-                throw new ArgumentNullException("beginMethod");
-            if (endMethod == null)
-                throw new ArgumentNullException("endMethod");
-
-            var tcs = new TaskCompletionSource<object>(state);
-            AsyncCallback callback = iar => FromAsyncCoreLogic(iar, endMethod, tcs);
-            task.ContinueWith(_ => beginMethod(arg1, arg2, callback, state));
-            return tcs.Task;
-        }
-
-        private static void FromAsyncCoreLogic(IAsyncResult iar, Action<IAsyncResult> endMethod, TaskCompletionSource<object> tcs)
-        {
-            try
-            {
-                endMethod(iar);
-                tcs.TrySetResult(null);
-            }
-            catch (OperationCanceledException oce)
-            {
-                tcs.TrySetCanceled();
-            }
-            catch (Exception e)
-            {
-                tcs.TrySetException(e);
-            }
         }
 
         /// <summary>
