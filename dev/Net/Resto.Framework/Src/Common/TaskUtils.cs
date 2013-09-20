@@ -1,5 +1,4 @@
 ﻿using System;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -143,7 +142,7 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
-        public static Task<TResult> ContinueWith<TResult>([NotNull] this Task task, [NotNull] Func<AsyncCallback, object, IAsyncResult> beginMethod, [NotNull] Func<IAsyncResult, TResult> endMethod, [CanBeNull] object state)
+        public static Task<TResult> ContinueWith<TResult>([NotNull] this Task task, [NotNull] Func<AsyncCallback, object, IAsyncResult> beginMethod, [NotNull] Func<IAsyncResult, TResult> endMethod, [CanBeNull] object state = null)
         {
             if (beginMethod == null)
                 throw new ArgumentNullException("beginMethod");
@@ -167,6 +166,26 @@ namespace Resto.Framework.Common
                 }
             };
             task.ContinueWith(_ => wrapException(() => beginMethod(asyncResult => wrapException(() => tcs.TrySetResult(endMethod(asyncResult))), state)));
+            return tcs.Task;
+        }
+
+        /// <summary>
+        /// При создании продолжений с помощью ContinueWith невозможно передать состояние, состояние родительской задачи теряется.
+        /// Перегрузки ContinueWith, принимающие state, появились в .NET 4.5, соответственно, с переходом на 4.5 этот метод следует удалить.
+        /// </summary>
+        [NotNull]
+        public static Task<T> WrapWithState<T>([NotNull] this Task<T> task, [CanBeNull] object state)
+        {
+            if (task == null)
+                throw new ArgumentNullException("task");
+
+            if (Equals(task.AsyncState, state))
+                return task;
+
+            var tcs = new TaskCompletionSource<T>(state);
+            task.ContinueWith(x => tcs.TrySetResult(x.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
+            task.ContinueWith(x => tcs.TrySetException(x.Exception), TaskContinuationOptions.OnlyOnFaulted);
+            task.ContinueWith(_ => tcs.TrySetCanceled(), TaskContinuationOptions.OnlyOnCanceled);
             return tcs.Task;
         }
 
