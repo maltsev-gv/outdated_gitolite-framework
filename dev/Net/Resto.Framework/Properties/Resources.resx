@@ -112,12 +112,12 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="Down" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Down.bmp;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -197,7 +197,9 @@
     <value>Невозможно выполнить экспорт. Превышено допустимое количество колонок - 256.</value>
   </data>
   <data name="ExcelExportControlDefaultExportErrorMessage" xml:space="preserve">
-    <value>Невозможно выполнить экспорт. Возможно превышено допустимое количество колонок - 256.</value>
+    <value>Невозможно выполнить экспорт. Возможные причины:
+    1) Превышено допустимое количество колонок (256) или строк (65536). Попробуйте выполнить экспорт в формат XLSX.
+    2) Запущен MS Excel</value>
   </data>
   <data name="CloseAction" xml:space="preserve">
     <value>Закрыть</value>
@@ -339,5 +341,50 @@
   </data>
   <data name="ExcelExportControlNoDataForExport" xml:space="preserve">
     <value>Нет данных для экспорта</value>
+  </data>
+  <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
+    <value>Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.</value>
+  </data>
+  <data name="Cancellation" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Выберите</value>
+  </data>
+  <data name="Developments" xml:space="preserve">
+    <value>События</value>
+  </data>
+  <data name="ReportGenerationIsPerformed" xml:space="preserve">
+    <value>Выполняется формирование отчета...</value>
+  </data>
+  <data name="ExportToMSExcel" xml:space="preserve">
+    <value>Экспорт в MS Excel</value>
+  </data>
+  <data name="TheListIsEmpty" xml:space="preserve">
+    <value>Список пуст</value>
+  </data>
+  <data name="InputError" xml:space="preserve">
+    <value>Ошибка ввода</value>
+  </data>
+  <data name="IncorrectlyEnteredData" xml:space="preserve">
+    <value>Введены неверные данные</value>
+  </data>
+  <data name="Clean" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Поиск:</value>
+  </data>
+  <data name="ОК" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="ExcelExportToXLS" xml:space="preserve">
+    <value>Экспорт в XLS</value>
+  </data>
+  <data name="ExcelExportToXLSX" xml:space="preserve">
+    <value>Экспорт в XLSX</value>
   </data>
 </root>

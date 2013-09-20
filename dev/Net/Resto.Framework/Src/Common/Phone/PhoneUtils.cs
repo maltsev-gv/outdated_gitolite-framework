@@ -38,7 +38,7 @@ namespace Resto.Framework.Common.Phone
             Group countryCode = match.Groups[1];
             return GetNormalizedCountryCode(countryCode.Value, cultureName) +
                    match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
-        }        
+        }
 
         /// <summary>
         /// Пытается нормализовать строку <paramref name="phone"/>.
