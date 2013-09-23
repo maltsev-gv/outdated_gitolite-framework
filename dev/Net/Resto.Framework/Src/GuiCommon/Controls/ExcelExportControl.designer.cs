@@ -40,7 +40,6 @@ namespace Resto.Framework.UI.Common
             this.Button.Size = new System.Drawing.Size(98, 30);
             this.Button.TabIndex = 0;
             this.Button.Text = "Excel...";
-            this.Button.Click += new System.EventHandler(this.Button_Click);
             // 
             // ExcelExportControl
             // 
