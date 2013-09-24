@@ -1,7 +1,8 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -52,6 +53,16 @@ namespace Resto.Framework.UI.Common
             set { treeList = value; }
         }
 
+        /// <summary>
+        /// Признак необходимости предотвращения скрытия popup контрола при клике на свободном месте внутри данного контрола
+        /// </summary>
+        [Description("Если true, предотвращает скрытие контрола при клике на свободном месте внутри данного контрола")]
+        public bool PopupClosingOnEmptyHitDisabled
+        {
+            get;
+            set;
+        }
+
         public void SetCaption(String caption)
         {
             popupContainerEdit.Text = caption;
@@ -74,11 +85,11 @@ namespace Resto.Framework.UI.Common
 
         #region TreeList
 
-        // TODO ����� ���-�� ������� � ���� �����
+        // TODO нужно что-то сделать с этим багом
         public void InitFirst()
         {
-            //��� ����� ��������� ������ ��������� �� ���������������� 
-            //��. http://www.devexpress.com/Support/Center/p/Q107848.aspx?searchtext=TreeList+DataSource+popup&tid=4b2d6f97-c4ae-48fc-87f6-8c5da6541e40&pid=-1
+            //Без этого шаманизма дерево нормально не инициализируется 
+            //см. http://www.devexpress.com/Support/Center/p/Q107848.aspx?searchtext=TreeList+DataSource+popup&tid=4b2d6f97-c4ae-48fc-87f6-8c5da6541e40&pid=-1
             Size s1 = popupContainerEdit.Size;
             this.popupContainerEdit.Properties.PopupControl = this.popupContainerControl;
             Size s2 = popupContainerControl.Size;
@@ -94,16 +105,65 @@ namespace Resto.Framework.UI.Common
             popupContainerEdit.Size = s1;
         }
 
+        /// <summary>
+        /// <para>Обновляет свойство объекта <see cref="TreeList" />, если в этом есть необходимость.</para>
+        /// <para>Необходимость есть, если коллекция элементов в действительности изменилась.</para>
+        /// </summary>
+        /// <param name="newDataSource">Новая коллекция элементов</param>
+        /// <returns>true, если обновление свойства произошло и false в противном случае</returns>
+        public bool ResetDataSourceIfNecessary(IEnumerable<TreeNode> newDataSource)
+        {
+            IEnumerable<TreeNode> currentDataSource = TreeList.DataSource as IEnumerable<TreeNode>;
+            bool reset = currentDataSource == null
+                         || !HaveEqualContent(currentDataSource, newDataSource);
+            if (reset)
+            {
+                TreeList.DataSource = newDataSource;
+            }
+            return reset;
+        }
+
+        /// <summary>
+        /// Сравнивает две коллекции элементов без учета порядка их следования
+        /// </summary>
+        private bool HaveEqualContent(IEnumerable<TreeNode> nodesCollection1, IEnumerable<TreeNode> nodesCollection2)
+        {
+            bool result = nodesCollection1 == nodesCollection2;
+
+            if (!result)
+            {
+                result = true;
+
+                if (nodesCollection1 == null || nodesCollection2 == null || nodesCollection1.Count() != nodesCollection2.Count())
+                {
+                    result = false;
+                }
+                else
+                {
+                    foreach (var node in nodesCollection1)
+                    {
+                        if (!nodesCollection2.Contains(node))
+                        {
+                            result = false;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            return result;
+        }
+
         public void UpdateTreeList(bool bFirstUpdate)
         {
             if(!bFirstUpdate)
                 return;
 
-            UndateTreeListData(bFirstUpdate);
+            UpdateTreeListData(bFirstUpdate);
             treeList.RefreshDataSource();
         }
 
-        private void UndateTreeListData(bool bFirstUpdate)
+        public void UpdateTreeListData(bool bFirstUpdate)
         {
             for(int i = 0; i < treeList.Nodes.Count; i++)
             {
@@ -309,7 +369,10 @@ namespace Resto.Framework.UI.Common
                 }
                 if (hInfo == null || hInfo.Node == null)
                 {
-                    popupContainerEdit.ClosePopup();
+                    if(!PopupClosingOnEmptyHitDisabled)
+                    {
+                        popupContainerEdit.ClosePopup();
+                    }
                     return;
                 }
                 if (hInfo.HitInfoType == HitInfoType.SelectImage)//StateImage)
