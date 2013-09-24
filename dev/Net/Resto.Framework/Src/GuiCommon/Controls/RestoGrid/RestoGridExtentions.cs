@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.Linq;
 using DevExpress.Data;
+using DevExpress.Utils;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Collections.Generic;
@@ -257,14 +258,19 @@ namespace Resto.Framework.UI.Common
             return success;
         }
 
-        public static void StrikeOutIf(this RowCellCustomDrawEventArgs e, bool condition)
+        public static void StrikeOutIf(this AppearanceObject appearance, bool condition)
         {
             if (condition)
             {
-                e.Appearance.Font = new Font(e.Appearance.Font, e.Appearance.Font.Style | FontStyle.Strikeout);
-                if (e.Appearance.ForeColor != COLOR_NEGATIVE)
-                    e.Appearance.ForeColor = COLOR_DELETED;
+                appearance.Font = new Font(appearance.Font, appearance.Font.Style | FontStyle.Strikeout);
+                if (appearance.ForeColor != COLOR_NEGATIVE)
+                    appearance.ForeColor = COLOR_DELETED;
             }
+        }
+
+        public static void StrikeOutIf(this RowCellCustomDrawEventArgs e, bool condition)
+        {
+            e.Appearance.StrikeOutIf(condition);
         }
     }
 }
