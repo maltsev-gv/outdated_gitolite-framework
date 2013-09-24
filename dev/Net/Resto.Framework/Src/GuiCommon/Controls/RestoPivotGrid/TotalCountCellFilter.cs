@@ -6,7 +6,7 @@ using JetBrains.Annotations;
 namespace Resto.Framework.UI.Common
 {
     /// <summary>
-    /// Класс осуществляет фильтрацию строк с нулевым план-фактом.
+    /// Класс осуществляет фильтрацию лишних строк.
     /// </summary>
     public class TotalCountCellFilter : IPivotGridFilter
     {

@@ -1,3 +1,5 @@
+using Resto.Framework.Properties;
+
 namespace Resto.Framework.UI.Common
 {
     partial class StringEditDialog
@@ -61,7 +63,7 @@ namespace Resto.Framework.UI.Common
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(75, 23);
             this.buttonCancel.TabIndex = 3;
-            this.buttonCancel.Text = "Отмена";
+            this.buttonCancel.Text = Resources.Cancellation;
             // 
             // buttonOk
             // 
@@ -71,7 +73,7 @@ namespace Resto.Framework.UI.Common
             this.buttonOk.Name = "buttonOk";
             this.buttonOk.Size = new System.Drawing.Size(75, 23);
             this.buttonOk.TabIndex = 2;
-            this.buttonOk.Text = "ОК";
+            this.buttonOk.Text = Resources.ОК;
             // 
             // StringEditDialog
             // 

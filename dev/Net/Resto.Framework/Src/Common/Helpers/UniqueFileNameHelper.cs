@@ -40,22 +40,6 @@ namespace Resto.Framework.Common
             get { return logWrapper.Log; }
         }
 
-        private static ToBase32StringSuitableForDirNameDelegate toBase32StringSuitableForDirName;
-
-        #endregion
-
-        #region Constructors
-
-        static UniqueFileNameHelper()
-        {
-            MethodInfo mi = typeof(IsolatedStorage).GetMethod(
-                "ToBase32StringSuitableForDirName",
-                BindingFlags.Static | BindingFlags.NonPublic);
-            toBase32StringSuitableForDirName = 
-                (ToBase32StringSuitableForDirNameDelegate) Delegate.CreateDelegate(
-                    typeof(ToBase32StringSuitableForDirNameDelegate), mi);
-        }
-
         #endregion
 
         #region Methods
@@ -85,27 +69,14 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получить уникальную часть имени файла
-        /// </summary>
-        /// <returns></returns>
-        private static string GetSaltPart()
-        {
-            byte[] data = new byte[SALT_LENGTH];
-            new System.Security.Cryptography.RNGCryptoServiceProvider().GetBytes(data);
-            return toBase32StringSuitableForDirName(data);
-            //return new Random(Environment.TickCount).Next(MAX_SALT_PATH).ToString();
-        }
-
-        /// <summary>
         /// Получить уникальное имя файла или маску для поиска объекта 
         /// </summary>
         /// <param name="sourceFileName">Исходное имя (заготовка)</param>
         /// <param name="ownerType">Тип-владелец данных</param>
         /// <param name="isSearchMask">true - создать маску для поиска (без даты) / false - создать полное имя</param>
-        /// <param name="useSalt">включать ли в имя случайную часть</param>
         /// <returns>Имя файла / маска для поиска</returns>
         private static string GetUniqueFileName(
-            string sourceFileName, Type ownerType, bool isSearchMask, bool useSalt)
+            string sourceFileName, Type ownerType, bool isSearchMask)
         {
             // проверяем корректность исходных данных
             CheckFileName(sourceFileName);
@@ -133,11 +104,6 @@ namespace Resto.Framework.Common
             sb.Append(ownerHashPart);
             sb.Append(PARTS_SEPARATOR);
             sb.Append(dateTimePart);
-            if (useSalt)
-            {
-                sb.Append(PARTS_SEPARATOR);
-                sb.Append(GetSaltPart());
-            }
             sb.Append(extension);
             return sb.ToString();
         }
@@ -150,19 +116,7 @@ namespace Resto.Framework.Common
         /// <returns>Имя файла</returns>
         public static string GetUniqueFileName(string sourceFileName, Type ownerType)
         {
-            return GetUniqueFileName(sourceFileName, ownerType, false, false);
-        }
-
-        /// <summary>
-        /// Получить уникальное имя файла для объекта ([MainPart]_[OwnerTypeHash]_[Date]_[Salt].[extension])
-        /// </summary>
-        /// <param name="sourceFileName">Исходное имя (заготовка)</param>
-        /// <param name="ownerType">Тип-владелец данных</param>
-        /// <param name="useSalt">включать ли в имя случайную часть</param>
-        /// <returns>Имя файла</returns>
-        public static string GetUniqueFileName(string sourceFileName, Type ownerType, bool useSalt)
-        {
-            return GetUniqueFileName(sourceFileName, ownerType, false, useSalt);
+            return GetUniqueFileName(sourceFileName, ownerType, false);
         }
 
         /// <summary>
@@ -175,7 +129,7 @@ namespace Resto.Framework.Common
         /// <returns>Маска для поиска</returns>
         public static string GetSearchMask(string sourceFileName, Type ownerType)
         {
-            return GetUniqueFileName(sourceFileName, ownerType, true, false);
+            return GetUniqueFileName(sourceFileName, ownerType, true);
         }
 
         /// <summary>

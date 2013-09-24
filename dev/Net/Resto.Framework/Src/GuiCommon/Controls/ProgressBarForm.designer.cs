@@ -1,3 +1,5 @@
+using Resto.Framework.Properties;
+
 namespace Resto.Framework.UI.Common
 {
     partial class ProgressBarForm
@@ -43,7 +45,7 @@ namespace Resto.Framework.UI.Common
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(75, 23);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Отмена";
+            this.buttonCancel.Text = Resources.Cancellation;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // labelInfo
@@ -56,7 +58,7 @@ namespace Resto.Framework.UI.Common
             this.labelInfo.Name = "labelInfo";
             this.labelInfo.Size = new System.Drawing.Size(374, 42);
             this.labelInfo.TabIndex = 2;
-            this.labelInfo.Text = "Выполняется формирование отчета...";
+            this.labelInfo.Text = Resources.ReportGenerationIsPerformed;
             this.labelInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // progress
@@ -82,7 +84,7 @@ namespace Resto.Framework.UI.Common
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Экспорт в MS Excel";
+            this.Text = Resources.ExportToMSExcel;
             ((System.ComponentModel.ISupportInitialize)(this.progress.Properties)).EndInit();
             this.ResumeLayout(false);
 

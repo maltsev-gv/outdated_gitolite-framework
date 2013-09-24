@@ -2709,4 +2709,13 @@
   <data name="CurrencyConverterTndKop3" xml:space="preserve">
     <value>миллимов</value>
   </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>Пожалуйста, подождите...</value>
+  </data>
+  <data name="IsExecuted" xml:space="preserve">
+    <value>Происходит выполнение </value>
+  </data>
+  <data name="Performance" xml:space="preserve">
+    <value>Выполнение</value>
+  </data>
 </root>

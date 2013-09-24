@@ -213,7 +213,7 @@ namespace Resto.Framework.UI.Common
         {
             if (filters.Any())
             {
-                filters.ForEach(f => f.Prepare(e));
+                filters.Where(f => f != null).ForEach(f => f.Prepare(e));
             }
 
             List<FieldValueCell> removedCells = new List<FieldValueCell>();
@@ -266,25 +266,28 @@ namespace Resto.Framework.UI.Common
                     BestFit(PivotArea.RowArea);
                 }
 
-                const int offset = 20;
-                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea);
-                PivotGridField fieldWithMaxWidth = fields.OrderByDescending(f => f.Width).First();
-                int maxRowIndex = fields.Max(f1 => f1.AreaIndex);
-                int maxWidth = fieldWithMaxWidth.AreaIndex * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
-                int maxWidthRowArea = (fields.Count - 1)*maxRowAreaColumnWidthInTreeMode +
-                                      fields.TakeLast(1).First().Width;
-                
-                foreach (var pivotGridField in fields.TakeWhile(f => f.AreaIndex < maxRowIndex).Where(f => f.Tag != null))
-                {
-                    pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
-                }
+                const int offset = 10;
+                List<PivotGridField> fieldsTree = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag != null).ToList();
+                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag == null).ToList();
 
-                // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
-                if (maxWidth >= maxWidthRowArea)
+                if (fieldsTree.Any())
                 {
-                    fields.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
+                    PivotGridField fieldWithMaxWidth = fieldsTree.MaxBy(f => (f.AreaIndex - fields.Count) * maxRowAreaColumnWidthInTreeMode + f.Width).First();
+                    int maxWidth = (fieldWithMaxWidth.AreaIndex - 1) * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
+                    int maxWidthRowArea = (fieldsTree.Count) * maxRowAreaColumnWidthInTreeMode;
+
+                    foreach (var pivotGridField in fieldsTree)
+                    {
+                        pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
+                    }
+
+                    // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
+                    if (maxWidth >= maxWidthRowArea)
+                    {
+                        fieldsTree.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
+                    }
+                    fieldsTree.TakeLast(1).First().Width += offset;
                 }
-                fields.TakeLast(1).First().Width += offset;
             }
             OptionsCustomization.AllowResizing = !enable;
             TreeMode = enable;
@@ -338,7 +341,7 @@ namespace Resto.Framework.UI.Common
                     Rectangle rec = e.Bounds;
                     int width = 0;
 
-                    for (int i = e.Field.AreaIndex + 1; i <= fields.Max(f => f.AreaIndex); i++)
+                    for (int i = e.Field.AreaIndex + 1; i <= fields.Select(f => f.AreaIndex).DefaultIfEmpty(0).Max(); i++)
                     {
                         var field = GetFieldsByArea(PivotArea.RowArea).First(f => f.AreaIndex == i);
                         if (GetFieldValue(field, e.MinIndex) == null)

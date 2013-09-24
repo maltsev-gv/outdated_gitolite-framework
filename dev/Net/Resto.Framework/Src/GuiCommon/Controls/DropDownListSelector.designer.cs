@@ -1,4 +1,5 @@
 using DevExpress.XtraEditors;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -47,7 +48,7 @@ namespace Resto.Framework.UI.Common
             this.Button.Name = "Button";
             this.Button.Size = new System.Drawing.Size(130, 36);
             this.Button.TabIndex = 0;
-            this.Button.Text = "Выберите";
+            this.Button.Text = Resources.Select;
             this.Button.Click += new System.EventHandler(this.Button_Click);
             // 
             // Menu

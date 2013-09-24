@@ -6964,6 +6964,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Происходит выполнение .
+        /// </summary>
+        public static string IsExecuted {
+            get {
+                return ResourceManager.GetString("IsExecuted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Исландская крона.
         /// </summary>
         public static string IskNumber {
@@ -7360,6 +7369,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Выполнение.
+        /// </summary>
+        public static string Performance {
+            get {
+                return ResourceManager.GetString("Performance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Кина.
         /// </summary>
         public static string PgkNumber {
@@ -7383,6 +7401,15 @@ namespace Resto.Framework.Properties {
         public static string PkrNumber {
             get {
                 return ResourceManager.GetString("PkrNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Пожалуйста, подождите....
+        /// </summary>
+        public static string PleaseWait {
+            get {
+                return ResourceManager.GetString("PleaseWait", resourceCulture);
             }
         }
         
