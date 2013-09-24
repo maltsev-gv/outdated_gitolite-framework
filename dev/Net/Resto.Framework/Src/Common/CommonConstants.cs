@@ -303,9 +303,9 @@ namespace Resto.Framework.Common
         #region Cash register
 
         /// <summary>
-        /// Номер регистра ФР по умолчанию.
+        /// Идентификатор регистра ФР по умолчанию.
         /// </summary>
-        public const int DefaultPaymentTypeRegisterNumber = -1;
+        public const string DefaultPaymentRegisterId = "";
 
         #endregion
     }
