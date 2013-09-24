@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Windows.Forms;
 using DevExpress.Data;
 using DevExpress.XtraGrid;
@@ -15,8 +15,8 @@ namespace Resto.Framework.UI.Common
     public interface IBaseLayout
     {
         /// <summary>
-        /// Гарантирует создание уникального имени layout файла,
-        /// используется в тех случаях, когда несколько контролов имеют Parent-а с одним и тем же именем.
+        /// Р“Р°СЂР°РЅС‚РёСЂСѓРµС‚ СЃРѕР·РґР°РЅРёРµ СѓРЅРёРєР°Р»СЊРЅРѕРіРѕ РёРјРµРЅРё layout С„Р°Р№Р»Р°,
+        /// РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РІ С‚РµС… СЃР»СѓС‡Р°СЏС…, РєРѕРіРґР° РЅРµСЃРєРѕР»СЊРєРѕ РєРѕРЅС‚СЂРѕР»РѕРІ РёРјРµСЋС‚ Parent-Р° СЃ РѕРґРЅРёРј Рё С‚РµРј Р¶Рµ РёРјРµРЅРµРј.
         /// </summary>
         string UniqueLayoutName { get; set; }
     }
@@ -64,6 +64,16 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void CheckSavedLayouts()
         {
+        }
+
+        /// <summary>
+        /// РњРµС‚РѕРґ РґР»СЏ РѕС‚РїРёСЃРєРё РєРѕРЅС‚СЂРѕР»Р° TreeList РѕС‚ РѕР±СЂР°Р±РѕС‚С‡РёРєРѕРІ СЃРѕР±С‹С‚РёР№, РІС‹Р·С‹РІР°СЋС‰РёС… СЃРѕС…СЂР°РЅРµРЅРёРµ layout'Р° (РЅСѓР¶РЅРѕ РІС‹Р·РІР°С‚СЊ РїРµСЂРµРґ РµРіРѕ С„РёРЅР°Р»РёР·Р°С†РёРµР№).
+        /// </summary>
+        public void UnsubscribeTreeList()
+        {
+            treeList.ColumnWidthChanged -= ChangeStateHandler;
+            treeList.ColumnChanged -= ChangeStateHandler;
+            treeList.EndSorting -= ChangeStateHandler;
         }
 
         private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
@@ -142,7 +152,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает суффикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЃСѓС„С„РёРєСЃ РґР»СЏ РёРјРµРЅРё С„Р°Р№Р»Р°. РњРѕР¶РµС‚ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊСЃСЏ РІ РїРѕС‚РѕРјРєР°С… РґР»СЏ РґРѕР±Р°РІР»РµРЅРёСЏ СЃРїРµС†РёС„РёРєРё Рє РёРјРµРЅРё С„Р°Р№Р»Р°.
         /// </summary>
         protected virtual string FileNameSpecificSuffix
         {
