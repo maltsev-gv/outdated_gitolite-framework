@@ -388,7 +388,9 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Невозможно выполнить экспорт. Возможно превышено допустимое количество колонок - 256..
+        ///   Looks up a localized string similar to Невозможно выполнить экспорт. Возможные причины:
+        ///    1) Превышено допустимое количество колонок (256) или строк (65536). Попробуйте выполнить экспорт в формат XLSX.
+        ///    2) Запущен MS Excel.
         /// </summary>
         public static string ExcelExportControlDefaultExportErrorMessage {
             get {
@@ -411,6 +413,24 @@ namespace Resto.Framework.Properties {
         public static string ExcelExportControlNoDataForExport {
             get {
                 return ResourceManager.GetString("ExcelExportControlNoDataForExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Экспорт в XLS.
+        /// </summary>
+        public static string ExcelExportToXLS {
+            get {
+                return ResourceManager.GetString("ExcelExportToXLS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Экспорт в XLSX.
+        /// </summary>
+        public static string ExcelExportToXLSX {
+            get {
+                return ResourceManager.GetString("ExcelExportToXLSX", resourceCulture);
             }
         }
         
