@@ -16,12 +16,19 @@ using DevExpress.XtraTreeList;
 using Resto.Framework.Common;
 using Resto.Framework.Properties;
 using Resto.Framework.UI.Common.ExcelExport;
+using log4net;
 
 namespace Resto.Framework.UI.Common
 {
     public delegate void ExcelExportCallback(string filename);
     public delegate void BeforeExport();
     public delegate void AfterExport();
+
+    public enum ExcelExportControlMode
+    {
+        SINGLE_BUTTON,
+        MENU
+    }
 
     /// <summary>
     /// Позволяет экспортировать данные в файл Microsoft Excel.
@@ -39,6 +46,8 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public partial class ExcelExportControl : XtraUserControl
     {
+        private static readonly ILog LOG = LogManager.GetLogger(typeof(ExcelExportControl));
+
         private GridControl _grid;
         private TreeList _list;
 
@@ -61,6 +70,7 @@ namespace Resto.Framework.UI.Common
         public ExcelExportControl()
         {
             InitializeComponent();
+            DoSetMode(ExcelExportControlMode.SINGLE_BUTTON);
             Load += ExcelExportControl_Load;
         }
 
@@ -156,6 +166,57 @@ namespace Resto.Framework.UI.Common
             link.Landscape = true;
         }
 
+        private ExcelExportControlMode mode = ExcelExportControlMode.SINGLE_BUTTON;
+
+        [DefaultValue(ExcelExportControlMode.SINGLE_BUTTON)]
+        public ExcelExportControlMode Mode {
+            get { return mode; }
+            set
+            {
+                if (mode == value) return;
+                DoSetMode(value);
+            }
+        }
+
+        private void DoSetMode(ExcelExportControlMode newValue)
+        {
+            switch (newValue)
+            {
+                case ExcelExportControlMode.SINGLE_BUTTON:
+                    if (Button != null)
+                    {
+                        Button.Image = Resources.Excel;
+                        Button.ImageLocation = ImageLocation.Default;
+                        Button.Click -= Button_Click_MenuMode;
+                        Button.Click += Button_Click_SingleMode;
+                        popupMenu = null;
+                    }
+                    break;
+                case ExcelExportControlMode.MENU:
+                    if (Button != null)
+                    {
+                        Button.Image = Resources.Down;
+                        Button.ImageLocation = ImageLocation.MiddleRight;
+                        Button.Click -= Button_Click_SingleMode;
+                        Button.Click += Button_Click_MenuMode;
+
+                        InitPopupMenu();
+                    }
+                    break;
+                default:
+                    throw new NotSupportedException("Unsupported ExcelExportControlMode: " + newValue);
+            }
+
+            mode = newValue;
+        }
+
+        private void InitPopupMenu()
+        {
+            popupMenu = new ContextMenuStrip();
+            popupMenu.Items.Add(new ToolStripMenuItem(Resources.ExcelExportToXLS, null, (s, e) => Export()));
+            popupMenu.Items.Add(new ToolStripMenuItem(Resources.ExcelExportToXLSX, null, (s, e) => Export(true)));
+        }
+
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -249,9 +310,16 @@ namespace Resto.Framework.UI.Common
                 Link_CreateReportHeaderArea(sender, e);
         }
 
-        private void Button_Click(object sender, EventArgs e)
+        private void Button_Click_SingleMode(object sender, EventArgs e)
         {
             Export();
+        }
+
+        private ContextMenuStrip popupMenu;
+
+        private void Button_Click_MenuMode(object sender, EventArgs e)
+        {
+            popupMenu.Show(Button, 0, Button.Height);
         }
 
         private static bool CtrlShiftPressed()
@@ -449,19 +517,27 @@ namespace Resto.Framework.UI.Common
             return src.ToList();
         }
 
-        
-        private void PerformDefaultExport(string exportFilePath)
+
+        private void PerformDefaultExport(string exportFilePath, bool exportToXlsx = false)
         {
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
-            XlsExportOptions options = new XlsExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text};
             try
             {
-                link.PrintingSystem.ExportToXls(exportFilePath, options);
+                if (exportToXlsx)
+                {
+                    link.PrintingSystem.ExportToXlsx(exportFilePath, new XlsxExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text });
+                }
+                else
+                {
+                    link.PrintingSystem.ExportToXls(exportFilePath, new XlsExportOptions { TextExportMode = !UseCurrentFormat ? TextExportMode.Value : TextExportMode.Text });
+                }
             }
-            catch
+            catch (Exception e)
             {
-                GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
+                if (LOG.IsErrorEnabled)
+                    LOG.Error(e);
+                GuiUtil.ShowErrorMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
                 return;
             }
 
@@ -492,10 +568,10 @@ namespace Resto.Framework.UI.Common
                     if (!string.IsNullOrEmpty(Header))
                     {
                         if (HeaderDetails == null)
-                            HeaderDetails = new[] { string.Empty };
+                            HeaderDetails = new[] {string.Empty};
                         ExcelHelper.InsertCaption(excelObj, sheet, Header, new List<string>(HeaderDetails));
                     }
-                    
+
                     OfficeHelper.SetObjectVisible(excelObj, true);
 
                     hlp.SaveChanges(excelObj, workbook, exportFilePath);
@@ -510,7 +586,7 @@ namespace Resto.Framework.UI.Common
                 }
 
             }
-            // .. если Excel не установлен
+                // .. если Excel не установлен
             else
             {
                 // .. пытаемся открыть файл с помощью ассоциированной программы
@@ -522,23 +598,23 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Выполнить экспорт в Excel
         /// </summary>
-        public void Export()
+        public void Export(bool exportToXlsx = false)
         {
             // формируем имя файла для экпорта
             ExportParams.ChangeFileName = true;
-            DoExport(GetExportFileName(), true);
+            DoExport(GetExportFileName(), true, exportToXlsx);
         }
 
         /// <summary>
         /// Выполнить экспорт в Excel с указанием имени файла
         /// </summary>
-        public void Export(string path, bool showProgressForm)
+        public void Export(string path, bool showProgressForm, bool exportToXlsx = false)
         {
             ExportParams.ChangeFileName = false;
-            DoExport(path, showProgressForm);
+            DoExport(path, showProgressForm, exportToXlsx);
         }
 
-        private void DoExport(string path, bool showProgressForm)
+        private void DoExport(string path, bool showProgressForm, bool exportToXlsx = false)
         {
             OfficeHelper.CreateTempFolderResto();
 
@@ -565,7 +641,7 @@ namespace Resto.Framework.UI.Common
                 // если нужно проэкспортировать не GridView или запрошено использование старого режима
                 else
                 {
-                    PerformDefaultExport(path);
+                    PerformDefaultExport(path, exportToXlsx);
                 }                
             }
             finally

@@ -95,9 +95,9 @@ namespace Resto.Framework.Common
         }
 
         [CanBeNull, Pure]
-        public static string TrimSafe([CanBeNull] this string str)
+        public static string TrimSafe([CanBeNull] this string str, params char[] trimChars)
         {
-            return str == null ? null : str.Trim();
+            return str == null ? null : str.Trim(trimChars);
         }
 
         /// <summary>
