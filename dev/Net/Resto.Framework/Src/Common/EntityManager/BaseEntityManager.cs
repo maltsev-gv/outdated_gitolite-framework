@@ -15,6 +15,9 @@ namespace Resto.Framework.Data
         /// Текущая версия PE
         /// </summary>
         int EntitiesUpdateRevision { get; }
+
+        event EventHandler EntitiesUpdateRevisionChanged;
+
         /// <summary>
         /// Очищает EM, выставляет ревизию в -1
         /// </summary>
@@ -126,7 +129,7 @@ namespace Resto.Framework.Data
         //protected readonly object updatingLock = new object();
         protected readonly ReaderWriterLockSlim accessLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
-        protected int entitiesUpdateRevision = -1;
+        private int entitiesUpdateRevision = -1;
         protected Guid? serverInstanceId;
 
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
@@ -134,7 +137,7 @@ namespace Resto.Framework.Data
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
 
         private static readonly Dictionary<Type, Type> rootTypes = new Dictionary<Type, Type>();
-
+        public event EventHandler EntitiesUpdateRevisionChanged = delegate { };
         #endregion Data Members
 
         #region Properties
@@ -162,6 +165,13 @@ namespace Resto.Framework.Data
         public int EntitiesUpdateRevision
         {
             get { return entitiesUpdateRevision; }
+            protected set
+            {
+                if (value == entitiesUpdateRevision)
+                    return;
+                entitiesUpdateRevision = value;
+                EntitiesUpdateRevisionChanged(this, EventArgs.Empty);
+            }
         }
 
         public virtual void SaveEntities()
@@ -186,7 +196,7 @@ namespace Resto.Framework.Data
 
         protected virtual void ResetInternal()
         {
-            entitiesUpdateRevision = -1;
+            EntitiesUpdateRevision = -1;
             serverInstanceId = null;
         }
 
@@ -418,7 +428,7 @@ namespace Resto.Framework.Data
         }
 
         protected virtual void RemoveInternal(PersistedEntity entity)
-        {}
+        { }
 
         protected void Remove(PersistedEntity entity)
         {
@@ -467,15 +477,15 @@ namespace Resto.Framework.Data
 
         protected bool ProcessUpdateInternal(ParsedEntitiesUpdate update)
         {
-            if (update.Revision == entitiesUpdateRevision && update.Items.Count == 0)
+            if (update.Revision == EntitiesUpdateRevision && update.Items.Count == 0)
             {
                 //Если не изменилась ни ревизия, ни один объект, то это пустой update, просто выходим
                 return true;
             }
 
-            if (update.Revision <= entitiesUpdateRevision && update.ServerInstanceId == serverInstanceId)
+            if (update.Revision <= EntitiesUpdateRevision && update.ServerInstanceId == serverInstanceId)
             {
-                Log.Info("Obsolete server update revision " + update.Revision + ". Local timestamp: " + entitiesUpdateRevision);
+                Log.Info("Obsolete server update revision " + update.Revision + ". Local timestamp: " + EntitiesUpdateRevision);
                 return false;
             }
 
@@ -535,7 +545,7 @@ namespace Resto.Framework.Data
                     }
                 }
 
-                entitiesUpdateRevision = update.Revision;
+                EntitiesUpdateRevision = update.Revision;
 
                 if (serverInstanceId != update.ServerInstanceId)
                 {
@@ -552,7 +562,7 @@ namespace Resto.Framework.Data
                     Log.Info("New server instance id: " + serverInstanceId);
                 }
 
-                Log.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Revision: " + entitiesUpdateRevision);
+                Log.Info("Created: " + createCounter + " entities. Updated: " + updateCounter + " entities. Deleted: " + deleteCounter + " entities. Revision: " + EntitiesUpdateRevision);
 
             }
             catch (Exception e)
