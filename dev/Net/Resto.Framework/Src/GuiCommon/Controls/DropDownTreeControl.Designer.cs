@@ -65,7 +65,7 @@ namespace Resto.Framework.UI.Common
             // 
             // listColumn
             // 
-            this.listColumn.Caption = CurrencyResources.Developments;
+            this.listColumn.Caption = Resources.Developments;
             this.listColumn.FieldName = "Name";
             this.listColumn.MinWidth = 82;
             this.listColumn.Name = "listColumn";
