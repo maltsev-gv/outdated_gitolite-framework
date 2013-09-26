@@ -8,10 +8,10 @@ namespace Resto.Input.Processors
     /// </summary>
     public enum KeyLockStatusEvents
     {
-        Ok,          // Указывает на отсутствие ошибок связи с устройством
-        Error,       // Указывает на наличие ошибок связи с устройством
+        Ok, // Указывает на отсутствие ошибок связи с устройством
+        Error, // Указывает на наличие ошибок связи с устройством
         KeyInserted, // Ключ вставлен
-        KeyRemoved   // Ключ удален
+        KeyRemoved // Ключ удален
     }
 
     /// <summary>
@@ -19,6 +19,11 @@ namespace Resto.Input.Processors
     /// </summary>
     public abstract class KeyLockStateBase
     {
+        /// <summary>
+        /// Имеется ли ошибка связи с устройством
+        /// </summary>
+        public abstract bool IsError { get; }
+
         /// <summary>
         /// Вставлен ли ключ
         /// </summary>
@@ -28,11 +33,6 @@ namespace Resto.Input.Processors
         /// Серийный номер ключа. Имеет смысл только если IsKeyInserted равно true.
         /// </summary>
         public abstract string SerialNumber { get; }
-
-        /// <summary>
-        /// Имеется ли ошибка связи с устройством
-        /// </summary>
-        public abstract bool IsError { get; }
     }
 
     /// <summary>

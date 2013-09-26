@@ -264,6 +264,7 @@
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
+    <Compile Include="Src\Common\CardProcessor\KeyLockProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
