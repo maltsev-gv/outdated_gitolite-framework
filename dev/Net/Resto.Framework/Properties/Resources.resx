@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -342,6 +342,15 @@
   <data name="ExcelExportControlNoDataForExport" xml:space="preserve">
     <value>Нет данных для экспорта</value>
   </data>
+  <data name="ReducedDay" xml:space="preserve">
+    <value>{0} д. </value>
+  </data>
+  <data name="ReducedHour" xml:space="preserve">
+    <value>{0} ч. </value>
+  </data>
+  <data name="ReducedMinute" xml:space="preserve">
+    <value>{0} мин. </value>
+  </data>
   <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
     <value>Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.</value>
   </data>
@@ -378,7 +387,7 @@
   <data name="Search" xml:space="preserve">
     <value>Поиск:</value>
   </data>
-  <data name="ОК" xml:space="preserve">
+  <data name="OK" xml:space="preserve">
     <value>ОК</value>
   </data>
   <data name="ExcelExportToXLS" xml:space="preserve">
