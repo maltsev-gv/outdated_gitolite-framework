@@ -642,6 +642,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ОК.
+        /// </summary>
+        public static string OK {
+            get {
+                return ResourceManager.GetString("OK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Нет.
         /// </summary>
         public static string OlapHelperNo {
@@ -900,15 +909,6 @@ namespace Resto.Framework.Properties {
         public static string Yes {
             get {
                 return ResourceManager.GetString("Yes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ОК.
-        /// </summary>
-        public static string ОК {
-            get {
-                return ResourceManager.GetString("ОК", resourceCulture);
             }
         }
     }
