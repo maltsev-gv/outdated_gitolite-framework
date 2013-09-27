@@ -61,27 +61,26 @@ namespace Resto.Framework.UI.Common.Tree
         }
 
         /// <summary>
-        /// Iterates all nodes and make them invisible if condition is performed
+        /// Iterates all nodes and set visible property due to condition.
         /// </summary>
         /// <param name="treeList"></param>
-        /// <param name="hideCondition">Function returning if node should be made invisible</param>
-        /// <remarks>If node is currently invisible, this function will not change it's visibility</remarks>
-        public static void HideNodesByCondition([NotNull] this TreeList treeList, Func<TreeListNode, bool> hideCondition)
+        /// <param name="isVisibleCondition">Function returning if node should be made invisible</param>
+        public static void SetVisibleByCondition([NotNull] this TreeList treeList, Func<TreeListNode, bool> isVisibleCondition)
         {
-            var op = new TreeListOperationHideNodesByCondition(hideCondition);
+            var op = new TreeListOperationSetVisibleByCondition(isVisibleCondition);
             treeList.NodesIterator.DoOperation(op);
         }
 
-        private sealed class TreeListOperationHideNodesByCondition : TreeListOperation
+        private sealed class TreeListOperationSetVisibleByCondition : TreeListOperation
         {
-            private readonly Func<TreeListNode, bool> hideCondition;
-            public TreeListOperationHideNodesByCondition(Func<TreeListNode, bool> hideCondition)
+            private readonly Func<TreeListNode, bool> isVisibleCondition;
+            public TreeListOperationSetVisibleByCondition(Func<TreeListNode, bool> isVisibleCondition)
             {
-                this.hideCondition = hideCondition;
+                this.isVisibleCondition = isVisibleCondition;
             }
             public override void Execute(TreeListNode node)
             {
-                node.Visible &= !hideCondition(node);
+                node.Visible = isVisibleCondition(node);
             }
         }
 
@@ -92,22 +91,8 @@ namespace Resto.Framework.UI.Common.Tree
         /// <param name="visible">Value of "Visible" property for nodes handling</param>
         public static void HideShowAllRecords([NotNull] this TreeList treeList, bool visible)
         {
-            var op = new TreeListOperationHideShowAllRecords(visible);
+            var op = new TreeListOperationSetVisibleByCondition(delegate { return visible; });
             treeList.NodesIterator.DoOperation(op);
-        }
-
-        private sealed class TreeListOperationHideShowAllRecords : TreeListOperation
-        {
-            private readonly bool visible;
-            public TreeListOperationHideShowAllRecords(bool visible)
-            {
-                this.visible = visible;
-            }
-
-            public override void Execute(TreeListNode node)
-            {
-                node.Visible = visible;
-            }
         }
     }
 }
