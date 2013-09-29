@@ -387,7 +387,7 @@
   <data name="Search" xml:space="preserve">
     <value>Поиск:</value>
   </data>
-  <data name="ОК" xml:space="preserve">
+  <data name="OK" xml:space="preserve">
     <value>ОК</value>
   </data> 
   <data name="ChildObjectConverter_ConvertTo" xml:space="preserve">
