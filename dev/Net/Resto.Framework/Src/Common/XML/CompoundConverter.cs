@@ -1,6 +1,5 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Xml;
@@ -13,92 +12,19 @@ namespace Resto.Framework.Xml
     [Obsolete]
     public class CompoundConverter : ITypeConverter
     {
-        #region Делегаты для проверки PersistedEntity.
-        // Делегат по умолчанию для проверки PersistedEntity.
+        #region Р”РµР»РµРіР°С‚С‹ РґР»СЏ РїСЂРѕРІРµСЂРєРё PersistedEntity.
+        // Р”РµР»РµРіР°С‚ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РґР»СЏ РїСЂРѕРІРµСЂРєРё PersistedEntity.
         private static readonly Action<PersistedEntity> defaultPersistedEntityCheck = entity => { };
 
-        // Перегруженный делегат для проверки PersistedEntity.
+        // РџРµСЂРµРіСЂСѓР¶РµРЅРЅС‹Р№ РґРµР»РµРіР°С‚ РґР»СЏ РїСЂРѕРІРµСЂРєРё PersistedEntity.
         private static Action<PersistedEntity> overridedPersistedEntityCheck;
-        #endregion Делегаты для проверки PersistedEntity.
-
-        #region Оптимизация чтения/записи данных в объекты
-        // Делегат для доступа к RtFieldInfo.GetValue
-        private delegate object GetValueDelegate(object obj, bool doVisibilityCheck,
-            bool doCheckConsistency);
-
-        // Делегат для доступа к RtFieldInfo.SetValue
-        private delegate void SetValueDelegate(
-            object obj, object value, BindingFlags invokeAttr, Binder binder, CultureInfo culture,
-            bool doVisibilityCheck, bool doCheckConsistency);
-
-        /// <summary>
-        /// Вспомогательный класс для быстрого чтения / записи полей объектов через Reflection.
-        /// В отличие от стандартной реализации (MemberInfo.GetValue / SetValue), 
-        /// отключает проверки видимости поля для вызывающего поля и консистентного состояния объекта, 
-        /// что дает прирост скорости ~25..30%
-        /// </summary>
-        public sealed class FieldInfoEx
-        {
-            // Исходное MemberInfo 
-            private readonly FieldInfo fieldInfo;
-            // Делегат получения значения поля
-            private readonly GetValueDelegate getValue;
-            // Делегат установки значения поля
-            private readonly SetValueDelegate setValue;
-            // Binder по умолчанию (оптимизировать так оптимизировать :))
-            private readonly Binder binder = Type.DefaultBinder;
-
-            /// <summary>
-            /// Конструктор инстанса
-            /// </summary>
-            /// <param name="fi">FieldInfo с которым будут осуществляться операции</param>
-            internal FieldInfoEx(FieldInfo fi)
-            {
-                // Запоминаем FieldInfo
-                fieldInfo = fi;
-                // Получаем делегат для чтения значения
-                getValue = (GetValueDelegate)Delegate.CreateDelegate(
-                    typeof(GetValueDelegate), fi, "InternalGetValue");
-                // Получаем делегат для записи значения
-                setValue = (SetValueDelegate)Delegate.CreateDelegate(
-                    typeof(SetValueDelegate), fi, "InternalSetValue");
-            }
-
-            /// <summary>
-            /// Получить значения поля
-            /// </summary>
-            /// <param name="obj">Объект, содержащий поле</param>
-            /// <returns>Значение поля</returns>
-            public object GetValue(object obj)
-            {
-                return getValue(obj, false, false);
-            }
-
-            /// <summary>
-            /// Установить значение поля
-            /// </summary>
-            /// <param name="obj">Объект, содержащий поле</param>
-            /// <param name="value">Значение поля</param>
-            public void SetValue(object obj, object value)
-            {
-                setValue(obj, value, BindingFlags.Default, binder, null, false, false);
-            }
-
-            /// <summary>
-            /// Название поля
-            /// </summary>
-            internal string Name
-            {
-                get { return fieldInfo.Name; }
-            }
-        }
-        #endregion
+        #endregion Р”РµР»РµРіР°С‚С‹ РґР»СЏ РїСЂРѕРІРµСЂРєРё PersistedEntity.
 
         private static readonly object notFoundValue = new object();
 
         private readonly Type type;
         private readonly XmlCompoundHelper helper;
-        private readonly List<FieldInfoEx> fields;
+        private readonly List<FieldInfo> fields;
         private readonly object[] valuesPrototype;
         private readonly bool isEntity;
         private readonly bool isPersistedEntity;
@@ -115,7 +41,7 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Инициализация делегата для проверки PersistedEntity.
+        /// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РґРµР»РµРіР°С‚Р° РґР»СЏ РїСЂРѕРІРµСЂРєРё PersistedEntity.
         /// </summary>
         /// <param name="check"></param>
         public static void OverridePersistedEntityCheck(Action<PersistedEntity> check)
@@ -124,7 +50,7 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Делегат для проверки PersistedEntity.
+        /// Р”РµР»РµРіР°С‚ РґР»СЏ РїСЂРѕРІРµСЂРєРё PersistedEntity.
         /// </summary>
         private static Action<PersistedEntity> PersistedEntityCheck
         {
@@ -132,10 +58,10 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Указать поле, которое будет игнорироваться при сериализации/десериализации
+        /// РЈРєР°Р·Р°С‚СЊ РїРѕР»Рµ, РєРѕС‚РѕСЂРѕРµ Р±СѓРґРµС‚ РёРіРЅРѕСЂРёСЂРѕРІР°С‚СЊСЃСЏ РїСЂРё СЃРµСЂРёР°Р»РёР·Р°С†РёРё/РґРµСЃРµСЂРёР°Р»РёР·Р°С†РёРё
         /// </summary>
-        /// <param name="type">Тип</param>
-        /// <param name="field">Поле</param>
+        /// <param name="type">РўРёРї</param>
+        /// <param name="field">РџРѕР»Рµ</param>
         public static void RegisterIgnoredFieldForType(Type type, FieldInfo field)
         {
             if (!typesWithIgnoredFields.ContainsKey(type))
@@ -148,7 +74,7 @@ namespace Resto.Framework.Xml
         {
             this.type = type;
 
-            fields = new List<FieldInfoEx>();
+            fields = new List<FieldInfo>();
 
             var ctorInfo = type.GetConstructor(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, new ParameterModifier[0]);
             if (ctorInfo == null)
@@ -179,7 +105,7 @@ namespace Resto.Framework.Xml
                     if (field.IsDefined(typeof(Transient), false))
                         continue;
 
-                    fields.Add(new FieldInfoEx(field));
+                    fields.Add(field);
 
                     if (field.IsDefined(typeof(HasDefaultValue), true))
                         helper.AddOptionalElement(field.Name);
@@ -204,7 +130,7 @@ namespace Resto.Framework.Xml
             if (isPersistedEntity && !byValue)
             {
                 var entity = (PersistedEntity)value;
-                // проверяется, содержится ли объект в кэше
+                // РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ, СЃРѕРґРµСЂР¶РёС‚СЃСЏ Р»Рё РѕР±СЉРµРєС‚ РІ РєСЌС€Рµ
                 PersistedEntityCheck(entity);
                 var idStr = GuidGenerator.FormatGuid(entity.Id);
                 writer.WriteString(idStr);
@@ -346,12 +272,12 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Копирует значения полей.
+        /// РљРѕРїРёСЂСѓРµС‚ Р·РЅР°С‡РµРЅРёСЏ РїРѕР»РµР№.
         /// </summary>
-        /// <param name="from">Источник.</param>
-        /// <param name="to">Объект для присваивания.</param>
-        /// <remarks>Тип объекта для присваивания значения должен совпадать с типом источника, либо тип источника должен быть 
-        /// "присваиваемым" из него (например быть предком).</remarks>
+        /// <param name="from">РСЃС‚РѕС‡РЅРёРє.</param>
+        /// <param name="to">РћР±СЉРµРєС‚ РґР»СЏ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ.</param>
+        /// <remarks>РўРёРї РѕР±СЉРµРєС‚Р° РґР»СЏ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ Р·РЅР°С‡РµРЅРёСЏ РґРѕР»Р¶РµРЅ СЃРѕРІРїР°РґР°С‚СЊ СЃ С‚РёРїРѕРј РёСЃС‚РѕС‡РЅРёРєР°, Р»РёР±Рѕ С‚РёРї РёСЃС‚РѕС‡РЅРёРєР° РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ 
+        /// "РїСЂРёСЃРІР°РёРІР°РµРјС‹Рј" РёР· РЅРµРіРѕ (РЅР°РїСЂРёРјРµСЂ Р±С‹С‚СЊ РїСЂРµРґРєРѕРј).</remarks>
         public void FieldsCopy(object from, object to)
         {
             if (from.GetType() != type)

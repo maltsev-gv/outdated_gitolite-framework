@@ -1,3 +1,5 @@
+using Resto.Framework.Properties;
+
 namespace Resto.Framework.UI.Common.ExcelExport
 {
     partial class excelExportHelperDummyForm
@@ -50,7 +52,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             this.RightToLeftLayout = true;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "Ёкспорт в MS Excel";
+            this.Text = CurrencyResources.ExportToMSExcel;
             this.Load += new System.EventHandler(this.excelExportHelperDummyForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummyView)).EndInit();

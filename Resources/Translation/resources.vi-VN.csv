@@ -1038,3 +1038,23 @@ Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петроп�
 Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Нукуалофа;Display name for timezone with .net framework id: [Tonga Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Самоа;Display name for timezone with .net framework id: [Samoa Standard Time]
+Net\Resto.Framework\Properties\CurrencyResources.resx|RecordedUsingAStandardTypeOfMetadata;0;Dependency property '{0}' is registered using a standard type of metadata, but it is not defined as a wrapper available (public) property. Define a wrapper, or use metadata type 'HandleChangesPropertyMetadata'.;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Cancellation;0;Hủy;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Save;0;Lưu;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Select;0;Chọn;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Developments;0;Sự kiện;
+Net\Resto.Framework\Properties\CurrencyResources.resx|PleaseWait;0;Vui lòng chờ…;
+Net\Resto.Framework\Properties\CurrencyResources.resx|IsExecuted;0;Đang thực hiện;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Performance;0;Thực hiện;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ReportGenerationIsPerformed;0;Đang lập báo cáo…;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ExportToMSExcel;0;Xuất ra MS Excel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|TheListIsEmpty;0;Danh sách trống;
+Net\Resto.Framework\Properties\CurrencyResources.resx|InputError;0;Lỗi đầu vào;
+Net\Resto.Framework\Properties\CurrencyResources.resx|IncorrectlyEnteredData;0;Dữ liệu nhập không đúng;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Clean;0;Xóa;
+Net\Resto.Framework\Properties\CurrencyResources.resx|Search;0;Tìm:;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ОК;0;OK;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;Hủy;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;Vui lòng chờ…;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;Đang thực hiện;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|$this.Text;0;Thực hiện;

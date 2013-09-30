@@ -164,6 +164,8 @@ namespace Resto.Framework.Common
 
         public const int StreetNameMaxLength = 60;
 
+        public const int MaxDeliveryRegionNameLength = 25;
+
         public const int MaxDeliveryProblemCommentLength = 1000;
 
         public const int MaxAddressAdditionalInfoLength = 500;
@@ -203,6 +205,10 @@ namespace Resto.Framework.Common
         public const int AddressDoorphoneMaxLength = 10;
 
         public static int MaxBlackListReasonLength = 500;
+
+        public static int MarketingSourceMaxLength = 60;
+
+        public static int MaxGuestNameLength = 255;
 
         #endregion
 

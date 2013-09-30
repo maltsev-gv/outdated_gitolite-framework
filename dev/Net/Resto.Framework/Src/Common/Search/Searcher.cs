@@ -43,7 +43,7 @@ namespace Resto.Framework.Common.Search
                           ? searchString.Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
                           : new string[0])
                 .Distinct()
-                .Select(search => new SearcherToken(search, alg.NeedParseDecimal, alg.NeedParseDigits))
+                .Select(search => new SearcherToken(search, alg.NeedParseDecimal, alg.NeedParseDigits, alg.NeedParsePhones))
                 .ToList();
         }
 

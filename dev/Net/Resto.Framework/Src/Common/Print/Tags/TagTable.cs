@@ -23,6 +23,8 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string MAXWIDTH_ATTR = "maxwidth";
         internal const string AUTOWIDTH_ATTR = "autowidth";
         internal const string SpaceColumnTagName = "spacecolumn";
+        
+        private const char LeftToRightMark = '\u200E';
 
         public static readonly TagTable Instance;
 
@@ -241,20 +243,26 @@ namespace Resto.CashServer.Agent.Print.Tags
             ITape tape, int maxLinesCount, int columnsCount)
         {
             var buffer = new StringBuilder();
+            bool useLeftToRightMarkDefault = tape.RightToLeftSupported && tape.Fonts.Font0.Esc.IsEmpty() && tape.Fonts.Font1.Esc.IsEmpty() && tape.Fonts.Font2.Esc.IsEmpty();
             for (int i = 0; i < maxLinesCount; i++)
             {
                 // добавляем смену шрифта только для самой внутренней таблицы
                 var firstBlock = lineBlocks[0][i];
                 var tapeFont = tape.Fonts[columns[0].GetLineFont(i).Id];
+                bool useLeftToRightMark = useLeftToRightMarkDefault;
                 if (!firstBlock.StartsWith(tape.Fonts.Font0.Esc) && !firstBlock.StartsWith(tape.Fonts.Font1.Esc) && !firstBlock.StartsWith(tape.Fonts.Font2.Esc))
+                {
                     buffer.Append(tapeFont.Esc);
-
+                    useLeftToRightMark = tape.RightToLeftSupported;
+                }
                 for (int j = 0; j < columnsCount; j++)
                 {
+                    if (useLeftToRightMark) buffer.Append(LeftToRightMark);
                     buffer.Append(lineBlocks[j][i]);
                 }
                 for (int j = columnsCount; j < columns.Count; j++)
                 {
+                    if (useLeftToRightMark) buffer.Append(LeftToRightMark);
                     buffer.Append(new string(' ', columns[j].Width));
                 }
                 tape.AppendRawLine(buffer.ToString());

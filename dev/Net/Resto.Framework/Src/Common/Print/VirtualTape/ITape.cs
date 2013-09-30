@@ -17,6 +17,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         ICharWidthProvider CharWidthProvider { get; }
         ITextBlockFormatter TextBlockFormatter { get; set; }
         int TotalLength { get; }
+        bool RightToLeftSupported { get; }
 
         void AppendTextBlock(string s);
         void AppendRawLine(string s);
