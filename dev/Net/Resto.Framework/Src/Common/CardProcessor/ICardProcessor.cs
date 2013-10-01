@@ -36,7 +36,7 @@ namespace Resto.Framework.Common.CardProcessor
         /// <summary>
         /// Подписаться на событие прокатки карты, приводящее к обработке несколькими парсерами.
         /// </summary>
-        void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, CardRollFailedHandler errorHandler, IEnumerable<SubCardHandlerInfo> types);
+        void AddMultCardRolledHandler(EventHandler<MultCardRolledEventArgs> multCardRolledHandler, CardRollFailedHandler errorHandler, IEnumerable<SubCardHandlerInfo> types, int priority);
 
         /// <summary>
         /// Отписаться от события прокатки карты, приводящее к обработке несколькими парсерами.
