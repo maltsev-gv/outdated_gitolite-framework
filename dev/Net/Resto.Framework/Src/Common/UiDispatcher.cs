@@ -89,6 +89,11 @@ namespace Resto.Framework.Common
             AppDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2);
         }
 
+        public static void ExecuteAsync<T1, T2, T3>(this Action<T1, T2, T3> action, T1 arg1, T2 arg2, T3 arg3)
+        {
+            AppDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2, arg3);
+        }
+
         public static void ExecuteAsync<TResult>(this Func<TResult> func, Action<TResult> callback)
         {
             Execute(ExecuteAsyncInternal, func, callback);
