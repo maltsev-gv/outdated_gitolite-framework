@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -351,7 +351,7 @@
   <data name="ReducedMinute" xml:space="preserve">
     <value>{0} мин. </value>
   </data>
-  <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
+ <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
     <value>Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.</value>
   </data>
   <data name="Cancellation" xml:space="preserve">
@@ -388,6 +388,87 @@
     <value>Поиск:</value>
   </data>
   <data name="OK" xml:space="preserve">
+    <value>ОК</value>
+  </data> 
+  <data name="ChildObjectConverter_ConvertTo" xml:space="preserve">
+  <value>[значение не определено]</value>
+  </data>
+  <data name="KodosRDProcessor_SerialPortDataReceivedPrefix" xml:space="preserve">
+    <value>Префикс Кодос не должен заканчиваться на символ *</value>
+  </data>
+  <data name="KodosRDProcessor_SerialPortDataReceivedSuffix" xml:space="preserve">
+    <value>Суффикс Кодос не должен начинаться с символа *</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Ключ</value>
+  </data>
+  <data name="Algorithm" xml:space="preserve">
+    <value>Алгоритм</value>
+  </data>
+  <data name="TypeEncryptionAlgorithm" xml:space="preserve">
+    <value>Тип алгоритма шифрования</value>
+  </data>
+  <data name="EncryptionOptions" xml:space="preserve">
+    <value>Параметры шифрования</value>
+  </data>
+  <data name="SpecificParameters" xml:space="preserve">
+    <value>Специфические параметры выбранного алгоритма шифрования</value>
+  </data>
+  <data name="KodosRDProcessor_SerialPortDataReceivedPrefix" xml:space="preserve">
+    <value>Префикс Кодос не должен заканчиваться на символ *</value>
+  </data>
+  <data name="KodosRDProcessor_SerialPortDataReceivedSuffix" xml:space="preserve">
+    <value>Суффикс Кодос не должен начинаться с символа *</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Ключ</value>
+  </data>
+  <data name="Algorithm" xml:space="preserve">
+    <value>Алгоритм</value>
+  </data>
+  <data name="TypeEncryptionAlgorithm" xml:space="preserve">
+    <value>Тип алгоритма шифрования</value>
+  </data>
+  <data name="EncryptionOptions" xml:space="preserve">
+    <value>Параметры шифрования</value>
+  </data>
+  <data name="SpecificParameters" xml:space="preserve">
+    <value>Специфические параметры выбранного алгоритма шифрования</value>
+  </data>
+ <data name="Cancellation" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Выберите</value>
+  </data>
+  <data name="Developments" xml:space="preserve">
+    <value>События</value>
+  </data>
+  <data name="ReportGenerationIsPerformed" xml:space="preserve">
+    <value>Выполняется формирование отчета...</value>
+  </data>
+  <data name="ExportToMSExcel" xml:space="preserve">
+    <value>Экспорт в MS Excel</value>
+  </data>
+  <data name="TheListIsEmpty" xml:space="preserve">
+    <value>Список пуст</value>
+  </data>
+  <data name="InputError" xml:space="preserve">
+    <value>Ошибка ввода</value>
+  </data>
+  <data name="IncorrectlyEnteredData" xml:space="preserve">
+    <value>Введены неверные данные</value>
+  </data>
+  <data name="Clean" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Поиск:</value>
+  </data>
+  <data name="ОК" xml:space="preserve">
     <value>ОК</value>
   </data>
   <data name="ExcelExportToXLS" xml:space="preserve">

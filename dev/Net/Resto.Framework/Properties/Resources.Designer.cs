@@ -70,6 +70,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Алгоритм.
+        /// </summary>
+        public static string Algorithm {
+            get {
+                return ResourceManager.GetString("Algorithm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Все.
         /// </summary>
         public static string All {
@@ -120,6 +129,15 @@ namespace Resto.Framework.Properties {
         public static string Cancellation {
             get {
                 return ResourceManager.GetString("Cancellation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [значение не определено].
+        /// </summary>
+        public static string ChildObjectConverter_ConvertTo {
+            get {
+                return ResourceManager.GetString("ChildObjectConverter_ConvertTo", resourceCulture);
             }
         }
         
@@ -360,6 +378,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Параметры шифрования.
+        /// </summary>
+        public static string EncryptionOptions {
+            get {
+                return ResourceManager.GetString("EncryptionOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ошибка.
         /// </summary>
         public static string ErrorMessageCaption {
@@ -566,6 +593,33 @@ namespace Resto.Framework.Properties {
         public static string InputError {
             get {
                 return ResourceManager.GetString("InputError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ключ.
+        /// </summary>
+        public static string Key {
+            get {
+                return ResourceManager.GetString("Key", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Префикс Кодос не должен заканчиваться на символ *.
+        /// </summary>
+        public static string KodosRDProcessor_SerialPortDataReceivedPrefix {
+            get {
+                return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Суффикс Кодос не должен начинаться с символа *.
+        /// </summary>
+        public static string KodosRDProcessor_SerialPortDataReceivedSuffix {
+            get {
+                return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedSuffix", resourceCulture);
             }
         }
         
@@ -831,6 +885,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Специфические параметры выбранного алгоритма шифрования.
+        /// </summary>
+        public static string SpecificParameters {
+            get {
+                return ResourceManager.GetString("SpecificParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common..
         /// </summary>
         public static string SubscribedControlWrapAddControlMustBeInheritedFrom {
@@ -845,6 +908,15 @@ namespace Resto.Framework.Properties {
         public static string TheListIsEmpty {
             get {
                 return ResourceManager.GetString("TheListIsEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Тип алгоритма шифрования.
+        /// </summary>
+        public static string TypeEncryptionAlgorithm {
+            get {
+                return ResourceManager.GetString("TypeEncryptionAlgorithm", resourceCulture);
             }
         }
         
