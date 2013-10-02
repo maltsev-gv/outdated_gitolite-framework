@@ -260,6 +260,9 @@
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDescriptionAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />

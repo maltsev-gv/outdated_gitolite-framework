@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -16,7 +17,7 @@ namespace Resto.Framework.UI.Common
         {
             if (value == null)
             {
-                return "[значение не определено]";
+                return Resources.ChildObjectConverter_ConvertTo;
             }
             else
             {
