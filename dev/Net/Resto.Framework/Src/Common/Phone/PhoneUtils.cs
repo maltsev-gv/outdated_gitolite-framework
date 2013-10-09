@@ -8,7 +8,7 @@ namespace Resto.Framework.Common.Phone
 {
     public class PhoneUtils
     {
-        private const string PhoneRegexString =
+        public const string PhoneRegexString =
             @"^(8|\+?\d{1,3})? ?\(?(\d{3})\)? ?(\d{3})[ -]?(\d{2})[ -]?(\d{2})$";
 
         private const string UncompletedPhoneRegexString =

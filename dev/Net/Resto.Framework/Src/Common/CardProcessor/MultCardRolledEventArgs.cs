@@ -9,9 +9,11 @@ namespace Resto.Framework.Common.CardProcessor
         /// Результат распознавания карт
         /// </summary>
         public Dictionary<string, ICardInfo> CardInfos { get; private set; }
+        public Dictionary<string, object> FailInfos { get; private set; }
 
-        public MultCardRolledEventArgs(Dictionary<string, ICardInfo> cardInfos)
+        public MultCardRolledEventArgs(Dictionary<string, ICardInfo> cardInfos, Dictionary<string, object> failInfos)
         {
+            FailInfos = failInfos;
             CardInfos = cardInfos;
         }
     }
