@@ -188,6 +188,18 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Преобразует необработанную строку для печати в строку из символов, поддерживаемых принтером
+        /// </summary>
+        /// <param name="preProcessedStringForPrint">Необработанная строка</param>
+        /// <returns>Обработанная строка</returns>
+        public static string GetPostProcessedStringForPrint(string preProcessedStringForPrint)
+        {
+            //Принтеры обычно не умеют печатать неразрывный пробел, поэтому заменяем его на простой пробел
+            return preProcessedStringForPrint.Replace('\u00A0', ' ');
+        }
+
+
+        /// <summary>
         /// Преобразует денежную величину <paramref name="value"/> в строку для печати (без разделителей групп символов)
         /// с точностью <paramref name="decimals"/>.
         /// Преобразование выполняется с использованием региональных настроек ОС для денежных величин.
@@ -203,7 +215,9 @@ namespace Resto.Framework.Common
         /// </exception>
         public static string MoneyToStringForPrint(this decimal value, int decimals, decimal minimumDenomination)
         {
-            return value.MoneyRound(decimals, minimumDenomination).ToString("n" + Math.Max(decimals, 0), FormatCulture);
+            return
+                GetPostProcessedStringForPrint(
+                    value.MoneyRound(decimals, minimumDenomination).ToString("n" + Math.Max(decimals, 0), FormatCulture));
         }
     }
 }
