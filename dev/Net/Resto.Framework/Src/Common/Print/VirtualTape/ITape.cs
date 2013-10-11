@@ -15,6 +15,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         string FillSymbols { get; set; }
         FontPack Fonts { get; }
         ICharWidthProvider CharWidthProvider { get; }
+        IAutoReplaceProvider AutoReplaceProvider { get; }
         ITextBlockFormatter TextBlockFormatter { get; set; }
         int TotalLength { get; }
         bool RightToLeftSupported { get; }

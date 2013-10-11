@@ -38,7 +38,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             defaultCharWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             defaultCharWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
 
-            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty)
+            defaultTape = new Tape(defaultFontPack, defaultCharWidthProvider, AutoReplaceProviderFactory.DefaultAutoReplace, string.Empty)
                               {
                                   FillSymbols = defaultFillSymbols,
                                   TextBlockFormatter = defaultFormatterMock.Object
@@ -49,7 +49,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
         [Test]
         public void Tape_Instance()
         {
-            var tape = new Tape(defaultFontPack, defaultCharWidthProvider, string.Empty);
+            var tape = new Tape(defaultFontPack, defaultCharWidthProvider, AutoReplaceProviderFactory.DefaultAutoReplace, string.Empty);
             var textBlock = (ITextBlock)tape;
 
             Assert.AreEqual(" ", tape.FillSymbols);

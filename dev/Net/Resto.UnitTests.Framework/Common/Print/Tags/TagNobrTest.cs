@@ -19,7 +19,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var charWidthProvider = Mockery.Create<ICharWidthProvider>().Object;
             charWidthProvider.MoqExpect(cwp => cwp.GetCharWidth(It.IsAny<char>())).Returns(1);
 
-            var tape = new Tape(CreateFontPack(20, 20, 20), charWidthProvider, string.Empty)
+            var tape = new Tape(CreateFontPack(20, 20, 20), charWidthProvider, AutoReplaceProviderFactory.DefaultAutoReplace, string.Empty)
             {
                 TextBlockFormatter = new SplitFormatter()
             };

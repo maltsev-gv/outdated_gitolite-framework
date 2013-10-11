@@ -291,6 +291,8 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\AutoReplaceProviderFactory.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\IAutoReplaceProvider.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />

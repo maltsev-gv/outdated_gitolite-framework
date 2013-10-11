@@ -63,6 +63,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private readonly string pagecutEsc;
         public FontPack Fonts { get; private set; }
         public ICharWidthProvider CharWidthProvider { get; private set; }
+        public IAutoReplaceProvider AutoReplaceProvider { get; private set; }
         public ITextBlockFormatter TextBlockFormatter { get; set; }
         public Font CurrentFont { get; private set; }
 
@@ -96,13 +97,15 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         }
 
         private int Position { get; set; }
-        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider, [NotNull] string pagecutEsc, bool isRightToLeftSupported = false)
+
+        public Tape(FontPack fonts, ICharWidthProvider charWidthProvider, IAutoReplaceProvider autoReplaceProvider, [NotNull] string pagecutEsc, bool isRightToLeftSupported = false)
         {
             if (pagecutEsc == null)
                 throw new ArgumentNullException("pagecutEsc");
 
             Fonts = fonts;
             CharWidthProvider = charWidthProvider;
+            AutoReplaceProvider = autoReplaceProvider;
 
             Align = AlignLeft.Instance;
             currentLine = new StringBuilder(MaxLineLength);
@@ -273,6 +276,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         private string GetFormattedLine()
         {
+            AutoReplaceProvider.GetAutoReplaceDictionary()
+                               .Aggregate(currentLine, (key, value) => currentLine.Replace(value.Key, value.Value));
             var sb = new StringBuilder(currentLine.ToString());
             if (Align is AlignJustify)
             {
