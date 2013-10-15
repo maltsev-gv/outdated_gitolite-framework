@@ -22,5 +22,10 @@ namespace Resto.Framework.Common
 
             return !objectToCompare.In(objects);
         }
+
+        public static string ToSafeString(this object obj)
+        {
+            return obj != null ? obj.ToString() : string.Empty;
+        }
     }
 }
