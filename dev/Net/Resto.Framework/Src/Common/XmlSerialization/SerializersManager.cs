@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
+using System.Xml.Linq;
+
 using JetBrains.Annotations;
 using Resto.Framework.Common.XmlSerialization.Serializers;
 using Resto.Framework.Data;
@@ -31,6 +33,7 @@ namespace Resto.Framework.Common.XmlSerialization
             AddSerializer(new TimeSpanSerializer());
 
             serializers.Add(typeof(string), new StringSerializer());
+            serializers.Add(typeof(XElement), new XElementSerializer());
             serializers.Add(typeof(Type), new TypeByNameSerializer());
             serializers.Add(typeof(FieldInfo), new FieldByNameSerializer());
         }
