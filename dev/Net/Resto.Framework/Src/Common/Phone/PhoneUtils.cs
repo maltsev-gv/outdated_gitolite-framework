@@ -167,7 +167,7 @@ namespace Resto.Framework.Common.Phone
         [NotNull]
         private static string NormalizeNumberWithoutCountryCode([NotNull] string phone, [NotNull] string cultureName, [NotNull] string cafeSetupCountryCode)
         {
-            Contract.Requires(IsMatchShortNumber(phone));
+            Contract.Requires(IsMatchNumberWithoutCountryCode(phone));
             Contract.Requires(!string.IsNullOrEmpty(phone));
             Contract.Requires(!string.IsNullOrEmpty(cultureName));
 
@@ -180,9 +180,9 @@ namespace Resto.Framework.Common.Phone
         /// Возвращает признак того, что строка <paramref name="phone"/> является телефонным номером в международном или коротком формате.
         /// </summary>
         /// <param name="phone">Строка для проверки</param>
-        public static bool IsMatchFullOrShortNumber([NotNull] string phone)
+        public static bool IsMatchFullOrWithoutCountryCodeOrShortNumber([NotNull] string phone)
         {
-            return IsMatch(phone) || IsMatchShortNumber(phone);
+            return IsMatch(phone) || IsMatchNumberWithoutCountryCode(phone)|| IsMatchShortNumber(phone);
         }
 
         /// <summary>
