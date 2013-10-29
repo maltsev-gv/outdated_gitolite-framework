@@ -110,6 +110,16 @@ namespace Resto.Framework.Common
             return compiled;
         }
 
+        public static Func<object, object> GetPropertyGetter(Type declaringType, string fieldName)
+        {
+            var param = Expression.Parameter(typeof(object), "_");
+            var member = Expression.Property(Expression.Convert(param, declaringType), fieldName);
+
+            var lambda = Expression.Lambda(typeof(Func<object, object>), Expression.Convert(member, typeof(object)), param);
+            var compiled = (Func<object, object>)lambda.Compile();
+            return compiled;
+        }
+
         public static Action<object, object> GetFieldSetter(Type declaringType, Type fieldType, string fieldName)
         {
             var param = Expression.Parameter(typeof(object), "");

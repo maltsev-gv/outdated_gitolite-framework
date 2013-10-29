@@ -108,6 +108,17 @@ namespace Resto.Framework.Common.XmlSerialization
 
         #region Serialization
         [NotNull]
+        public static string GetXmlText<T>([NotNull] T value, [NotNull] string name) where T : class
+        {
+            if (value == null)
+                throw new ArgumentNullException("value");
+            if (name == null)
+                throw new ArgumentNullException("name");
+
+            return GetXmlText(value, typeof(T), name, SerializationFormatSettings.WithXmlDeclarationAndIndentation.XmlWriterSettings, new DefaultSerializationContext());
+        }
+
+        [NotNull]
         public static string GetXmlText([NotNull] object value)
         {
             return GetXmlText(value, SerializationFormatSettings.Default);
@@ -130,11 +141,11 @@ namespace Resto.Framework.Common.XmlSerialization
                 throw new ArgumentNullException("formatSettings");
 
 
-            return GetXmlText(value, "r", formatSettings.XmlWriterSettings, context);
+            return GetXmlText(value, value.GetType(), "r", formatSettings.XmlWriterSettings, context);
         }
 
         [NotNull]
-        private static string GetXmlText([NotNull] object value, [NotNull] string name, [NotNull] XmlWriterSettings xmlWriterSettings, [NotNull] ISerializationContext context)
+        private static string GetXmlText([NotNull] object value, [NotNull] Type type, [NotNull] string name, [NotNull] XmlWriterSettings xmlWriterSettings, [NotNull] ISerializationContext context)
         {
             Debug.Assert(value != null);
             Debug.Assert(name != null);
@@ -146,7 +157,7 @@ namespace Resto.Framework.Common.XmlSerialization
             {
                 using (var writer = XmlWriter.Create(stringWriter, xmlWriterSettings))
                 {
-                    SerializeToDocument(name, value.GetType(), value, writer, context);
+                    SerializeToDocument(name, type, value, writer, context);
                     writer.Flush();
                 }
 
