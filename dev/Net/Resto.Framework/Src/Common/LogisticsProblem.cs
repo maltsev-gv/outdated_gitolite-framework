@@ -60,6 +60,8 @@ namespace Resto.Framework.Src.Common
 
         private static KeyValuePair<int, int> IndexOfTags(string problem)
         {
+            if(problem.IsNullOrWhiteSpace())
+                return new KeyValuePair<int, int>(-1, -1);
             var indexOfBegin = problem.IndexOf(TagOfProblem, StringComparison.Ordinal);
             var indexOfEnd = problem.IndexOf(TagOfProblem, indexOfBegin + TagOfProblem.Length, StringComparison.Ordinal);
             return new KeyValuePair<int, int>(indexOfBegin, indexOfEnd);
