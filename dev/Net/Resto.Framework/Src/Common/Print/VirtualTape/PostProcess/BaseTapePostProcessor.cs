@@ -77,7 +77,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         protected void PrepareForPrinting(ref List<string> lines)
         {
             for (int i = 0; i <= lines.Count - 1; i++)
-                lines[i] = lines[i].Replace(" ", "x");
+                //Заменить неразрывный пробел на простой пробел
+                lines[i] = lines[i].Replace("\u00A0", " ");
         }
 
     }
