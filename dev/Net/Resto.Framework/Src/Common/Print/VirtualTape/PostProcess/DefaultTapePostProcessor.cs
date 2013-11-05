@@ -32,6 +32,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private string GetFormattedText(ITape tape)
         {
             var lines = tape.GetLines();
+            PrepareForPrinting(ref lines);
             var sb = new StringBuilder(GetFormattedTextLength(tape.TotalLength, lines));
 
             sb.Append(base.StartEsc);            
@@ -113,7 +114,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
 
             return sb.ToString();
-        }      
+        }
+      
     }
 
 }

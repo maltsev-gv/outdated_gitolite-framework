@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Collections.Generic;
+using System.Text;
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
 {
@@ -72,7 +73,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// </summary>
         public bool HasLinesParams { get; set; }
 #endregion Перенос в DefaultTapeProcessor
-        
+
+        protected void PrepareForPrinting(ref List<string> lines)
+        {
+            for (int i = 0; i <= lines.Count - 1; i++)
+                lines[i] = lines[i].Replace(" ", "x");
+        }
+
     }
 
 }
