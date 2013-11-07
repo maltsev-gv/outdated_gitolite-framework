@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Globalization;
 using System.Collections.Generic;
+using Resto.Framework.Common;
 
 using Debug = System.Diagnostics.Debug;
 
@@ -97,8 +98,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             // Собираем информацию о строках
             // общая высота всех без учета межстрочного интервала 
             int commonTextHeight = 0,commonBarHeight = 0;
-            List<string> tapeLines = tape.GetLines();
-            PrepareForPrinting(ref tapeLines);
+            List<string> tapeLines = tape.GetLines().ProcessEach(PrepareForPrinting);
             List<LineInfo> lineInfos = new List<LineInfo>(tapeLines.Count);
             foreach(string tapeLine in tapeLines)
             {                                

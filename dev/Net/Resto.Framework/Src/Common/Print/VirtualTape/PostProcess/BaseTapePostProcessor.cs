@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Text;
+﻿using System.Text;
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
 {
@@ -74,11 +73,9 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         public bool HasLinesParams { get; set; }
 #endregion Перенос в DefaultTapeProcessor
 
-        protected void PrepareForPrinting(ref List<string> lines)
+        public static string PrepareForPrinting(string line)
         {
-            for (int i = 0; i <= lines.Count - 1; i++)
-                //Заменить неразрывный пробел на простой пробел
-                lines[i] = lines[i].Replace("\u00A0", " ");
+            return line.Replace("\u00A0", " ");
         }
 
     }
