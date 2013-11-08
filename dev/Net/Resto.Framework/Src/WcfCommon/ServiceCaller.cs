@@ -141,7 +141,10 @@ namespace Resto.Framework.Src.WcfCommon
                             throw new ArgumentException("Invalid Uri format: " + connectionInfo.HostName);
 
                         var defaultAddress = channelFactory.Endpoint.Address;
-                        var actualUriBuilder = new UriBuilder(defaultAddress.Uri) { Host = actualUri.Host };
+                        var actualUriBuilder = new UriBuilder(defaultAddress.Uri)
+                            {
+                                Host = actualUri.IsAbsoluteUri ? actualUri.Host : actualUri.ToString()
+                            };
                         var builder = string.IsNullOrEmpty(endpointDnsIdentity)
                                           ? new EndpointAddressBuilder(defaultAddress) {Uri = actualUriBuilder.Uri}
                                           : new EndpointAddressBuilder(defaultAddress)
