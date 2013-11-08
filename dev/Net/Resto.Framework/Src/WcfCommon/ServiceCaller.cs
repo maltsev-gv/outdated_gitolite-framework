@@ -31,18 +31,18 @@ namespace Resto.Framework.Src.WcfCommon
             [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
-            Call(serviceCall, null, userName, password, timeout);
+            Call(serviceCall, null, null, userName, password, timeout);
         }
 
         public static void Call<TServiceContract>([NotNull] Action<TServiceContract> serviceCall,
-             [CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
+             [CanBeNull] string hostName, [CanBeNull] string endpointDnsIdentity, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
             Call<TServiceContract, bool>(service =>
             {
                 serviceCall(service);
                 return true;
-            }, hostName, userName, password, timeout);            
+            }, hostName, endpointDnsIdentity, userName, password, timeout);            
         }
         
         #endregion
@@ -66,16 +66,16 @@ namespace Resto.Framework.Src.WcfCommon
             [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
-            return Call(serviceCall, null, userName, password, timeout);
+            return Call(serviceCall, null, null, userName, password, timeout);
         }
 
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall,
-            [CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
+            [CanBeNull] string hostName, [CanBeNull] string endpointDnsIdentity, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
             where TServiceContract : class
         {
             if (serviceCall == null)
                 throw new ArgumentNullException("serviceCall");
-            var service = GetService<TServiceContract>(hostName, userName, password);
+            var service = GetService<TServiceContract>(hostName, endpointDnsIdentity, userName, password);
 
             var clientChannel = (IClientChannel)service;
             if (timeout != null)
@@ -104,16 +104,15 @@ namespace Resto.Framework.Src.WcfCommon
 
         #region channel factory
 
-        private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password)
-            where TServiceContract : class
+        private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string endpointDnsIdentity, 
+            [CanBeNull] string userName, [CanBeNull] string password) where TServiceContract : class
         {
-            var channelFactory = GetChannelFactory<TServiceContract>(hostName, userName, password);
+            var channelFactory = GetChannelFactory<TServiceContract>(hostName, endpointDnsIdentity, userName, password);
             return channelFactory.CreateChannel();
         }
 
-
-        private static ChannelFactory<TServiceContract> GetChannelFactory<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string userName, [CanBeNull] string password)
-            where TServiceContract : class
+        private static ChannelFactory<TServiceContract> GetChannelFactory<TServiceContract>([CanBeNull] string hostName,
+            [CanBeNull] string endpointDnsIdentity, [CanBeNull] string userName, [CanBeNull] string password) where TServiceContract : class
         {
             var connectionInfo = new ConnectionInfo(typeof(TServiceContract), hostName, userName, password);
 
@@ -143,7 +142,13 @@ namespace Resto.Framework.Src.WcfCommon
 
                         var defaultAddress = channelFactory.Endpoint.Address;
                         var actualUriBuilder = new UriBuilder(defaultAddress.Uri) { Host = actualUri.Host };
-                        var builder = new EndpointAddressBuilder(defaultAddress) { Uri = actualUriBuilder.Uri };
+                        var builder = string.IsNullOrEmpty(endpointDnsIdentity)
+                                          ? new EndpointAddressBuilder(defaultAddress) {Uri = actualUriBuilder.Uri}
+                                          : new EndpointAddressBuilder(defaultAddress)
+                                              {
+                                                  Uri = actualUriBuilder.Uri,
+                                                  Identity = EndpointIdentity.CreateDnsIdentity(endpointDnsIdentity)
+                                              };
                         channelFactory.Endpoint.Address = builder.ToEndpointAddress();
                     }
                     channelFactory.Open();
