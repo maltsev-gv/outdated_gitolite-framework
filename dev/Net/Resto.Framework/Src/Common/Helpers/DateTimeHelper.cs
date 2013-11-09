@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Globalization;
 
 namespace Resto.Framework.Common.Helpers
@@ -45,6 +46,22 @@ namespace Resto.Framework.Common.Helpers
         public static DateTime MonthBegin(this DateTime dt, Calendar calendar)
         {
             return new DateTime(dt.Year, dt.Month, 1, calendar);
+        }
+
+        /// <summary>
+        /// Возвращает true, если дата <paramref name="dt"/> попадает во временной интервалот <paramref name="from"/>
+        /// до <paramref name="to"/>, причём с верхней границей неравенство строгое.
+        /// </summary>
+        /// <param name="dt">Дата</param>
+        /// <param name="from">Нижняя граница интервала</param>
+        /// <param name="to">Верхняя граница интервала</param>
+        public static bool Between(this DateTime dt, DateTime from, DateTime to)
+        {
+            if (to < from)
+            {
+                throw new ArgumentException("'From' value should be less or equal than 'to' value.");
+            }
+            return dt >= from && dt < to;
         }
 
         /// <summary>
