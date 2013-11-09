@@ -49,8 +49,8 @@ namespace Resto.Framework.Common.Helpers
         }
 
         /// <summary>
-        /// Возвращает true, если дата <paramref name="dt"/> попадает во временной интервалот <paramref name="from"/>
-        /// до <paramref name="to"/>, причём с верхней границей неравенство строгое.
+        /// Возвращает true, если дата <paramref name="dt"/> попадает во временной интервал от <paramref name="from"/>
+        /// до <paramref name="to"/>, причём оба неравенства нестрогие.
         /// </summary>
         /// <param name="dt">Дата</param>
         /// <param name="from">Нижняя граница интервала</param>
@@ -61,7 +61,7 @@ namespace Resto.Framework.Common.Helpers
             {
                 throw new ArgumentException("'From' value should be less or equal than 'to' value.");
             }
-            return dt >= from && dt < to;
+            return dt >= from && dt <= to;
         }
 
         /// <summary>
