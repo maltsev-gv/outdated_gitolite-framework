@@ -260,6 +260,9 @@
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDescriptionAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
@@ -380,7 +383,6 @@
     <Compile Include="Src\Common\Helpers\UserProfilesHelper.cs" />
     <Compile Include="Src\Common\Helpers\Win32KernelObjectsHelper.cs" />
     <Compile Include="Src\Common\ICustomCollections.cs" />
-    <Compile Include="Src\Common\IDiscountTypeManager.cs" />
     <Compile Include="Src\Common\Interval.cs" />
     <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
@@ -481,6 +483,7 @@
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
     <Compile Include="Src\Common\WINAPI.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
     <Compile Include="Src\Common\XML\FloatConverter.cs" />
@@ -1060,7 +1063,6 @@
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
-    <Compile Include="Src\Common\Print\CustomMarkup\IChequeMarkupItem.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />

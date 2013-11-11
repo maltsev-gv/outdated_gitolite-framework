@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
-using System.Linq;
 
 namespace Resto.Framework.Common
 {
@@ -182,10 +181,12 @@ namespace Resto.Framework.Common
         }
 
         [Pure]
-        public static string FormatNewLine(this string str)
+        [ContractAnnotation("null => null; notnull => notnull")]
+        public static string NormalizeNewLines([CanBeNull] this string str)
         {
-            const string newLineString = @"\n";
-            return string.IsNullOrEmpty(str) ? str : str.Replace(newLineString, Environment.NewLine);
+            return string.IsNullOrEmpty(str) 
+                ? str
+                : str.Replace("\r\n", "\n").Replace("\n", "\r\n");
         }
 
         [Pure]
