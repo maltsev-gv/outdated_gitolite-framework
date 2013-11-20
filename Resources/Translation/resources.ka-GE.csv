@@ -937,9 +937,6 @@ Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageDescription.
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageCaption.Text;0;კომპიუტერის არჩევა;
 Net\Resto.Framework\Properties\CurrencyResources.resx|AngNumber;0;ნიდერლანდების ანტილიის გულდენი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|VefNumber;0;ბოლივარ ფუერტე;
-Net\Resto.Framework\Properties\CurrencyResources.resx|PleaseWait;0;გთხოვთ მოიცადოთ...;
-Net\Resto.Framework\Properties\CurrencyResources.resx|IsExecuted;0;მიმდინარეობს შესრულება;
-Net\Resto.Framework\Properties\CurrencyResources.resx|Performance;0;შესრულება;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;გაუქმება;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;გთხოვთ მოიცადოთ...;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;მიმდინარეობს შესრულება;

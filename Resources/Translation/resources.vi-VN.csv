@@ -1038,9 +1038,6 @@ Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петроп�
 Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Нукуалофа;Display name for timezone with .net framework id: [Tonga Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Самоа;Display name for timezone with .net framework id: [Samoa Standard Time]
-Net\Resto.Framework\Properties\CurrencyResources.resx|PleaseWait;0;Vui lòng chờ…;
-Net\Resto.Framework\Properties\CurrencyResources.resx|IsExecuted;0;Đang thực hiện;
-Net\Resto.Framework\Properties\CurrencyResources.resx|Performance;0;Thực hiện;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;Hủy;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;Vui lòng chờ…;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;Đang thực hiện;

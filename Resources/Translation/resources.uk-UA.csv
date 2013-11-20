@@ -1035,9 +1035,6 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop1;0
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop2;0;мао;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop3;0;мао;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp1;0;песо;
-Net\Resto.Framework\Properties\CurrencyResources.resx|PleaseWait;0;Будь ласка, почекайте ...;
-Net\Resto.Framework\Properties\CurrencyResources.resx|IsExecuted;0;Відбувається виконання;
-Net\Resto.Framework\Properties\CurrencyResources.resx|Performance;0;Виконання;
 Net\Resto.Framework\Properties\Resources.resx|DayForm1;0;день;
 Net\Resto.Framework\Properties\Resources.resx|DayForm2;0;дня;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;Скасування;

@@ -863,9 +863,6 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop3;0
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop1;0;миллим;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop2;0;миллима;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop3;0;миллимов;
-Net\Resto.Framework\Properties\CurrencyResources.resx|PleaseWait;0;Пожалуйста, подождите...;
-Net\Resto.Framework\Properties\CurrencyResources.resx|IsExecuted;0;Происходит выполнение ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|Performance;0;Выполнение;
 Net\Resto.Framework\Properties\Resources.resx|DefaultConfirmationDialogCaption;0;Подтверждение;
 Net\Resto.Framework\Properties\Resources.resx|Yes;0;Да;
 Net\Resto.Framework\Properties\Resources.resx|ErrorMessageCaption;0;Ошибка;
