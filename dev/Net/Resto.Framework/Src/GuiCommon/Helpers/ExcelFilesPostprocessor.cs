@@ -11,15 +11,15 @@ using Resto.Framework.Properties;
 namespace Resto.Framework.UI.Common.ExcelExport
 {
     /// <summary>
-    /// Вспомогательный класс для дополнительной обработки файлов эскпорта
+    /// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РєР»Р°СЃСЃ РґР»СЏ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕР№ РѕР±СЂР°Р±РѕС‚РєРё С„Р°Р№Р»РѕРІ СЌСЃРєРїРѕСЂС‚Р°
     /// </summary>
     internal  static class ExcelFilesPostprocessor
     {
         /// <summary>
-        /// Установить маску для колонки, не содержащей объединенных ячеек
+        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ РјР°СЃРєСѓ РґР»СЏ РєРѕР»РѕРЅРєРё, РЅРµ СЃРѕРґРµСЂР¶Р°С‰РµР№ РѕР±СЉРµРґРёРЅРµРЅРЅС‹С… СЏС‡РµРµРє
         /// </summary>
-        /// <param name="sheet">Лист</param>
-        /// <param name="maskDescriptor">Описатель маски [индекс колонки, маска]</param>
+        /// <param name="sheet">Р›РёСЃС‚</param>
+        /// <param name="maskDescriptor">РћРїРёСЃР°С‚РµР»СЊ РјР°СЃРєРё [РёРЅРґРµРєСЃ РєРѕР»РѕРЅРєРё, РјР°СЃРєР°]</param>
         private static void ApplayColumnMaskForFlatColumn(object sheet, 
             KeyValuePair<int, string> maskDescriptor)
         {
@@ -27,13 +27,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Установить статус прогресса
+        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ СЃС‚Р°С‚СѓСЃ РїСЂРѕРіСЂРµСЃСЃР°
         /// </summary>
-        /// <param name="progress">Прогресс</param>
-        /// <param name="rowsInSheet">Количество строк на листе</param>
-        /// <param name="masksCount">Количество масок</param>
-        /// <param name="curMaskIndex">Индекс текущей маски</param>
-        /// <param name="rowNum">Индекс текущей строки</param>
+        /// <param name="progress">РџСЂРѕРіСЂРµСЃСЃ</param>
+        /// <param name="rowsInSheet">РљРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂРѕРє РЅР° Р»РёСЃС‚Рµ</param>
+        /// <param name="masksCount">РљРѕР»РёС‡РµСЃС‚РІРѕ РјР°СЃРѕРє</param>
+        /// <param name="curMaskIndex">РРЅРґРµРєСЃ С‚РµРєСѓС‰РµР№ РјР°СЃРєРё</param>
+        /// <param name="rowNum">РРЅРґРµРєСЃ С‚РµРєСѓС‰РµР№ СЃС‚СЂРѕРєРё</param>
         private static void SetProgress(IProgressForm progress, int rowsInSheet, int masksCount, 
             int curMaskIndex, int rowNum)
         {
@@ -51,14 +51,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
         
         /// <summary>
-        /// Установить маску для колонки, содержащей объединенные ячейки
+        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ РјР°СЃРєСѓ РґР»СЏ РєРѕР»РѕРЅРєРё, СЃРѕРґРµСЂР¶Р°С‰РµР№ РѕР±СЉРµРґРёРЅРµРЅРЅС‹Рµ СЏС‡РµР№РєРё
         /// </summary>
-        /// <param name="sheet">Лист</param>
-        /// <param name="maskDescriptor">Описатель маски [индекс колонки, маска]</param>
-        /// <param name="rowsInSheet">Количество строк на листе</param>
-        /// <param name="masksCount">Количество масок</param>
-        /// <param name="curMaskIndex">Индекс текущей маски</param>
-        /// <param name="progress">Прогресс</param>
+        /// <param name="sheet">Р›РёСЃС‚</param>
+        /// <param name="maskDescriptor">РћРїРёСЃР°С‚РµР»СЊ РјР°СЃРєРё [РёРЅРґРµРєСЃ РєРѕР»РѕРЅРєРё, РјР°СЃРєР°]</param>
+        /// <param name="rowsInSheet">РљРѕР»РёС‡РµСЃС‚РІРѕ СЃС‚СЂРѕРє РЅР° Р»РёСЃС‚Рµ</param>
+        /// <param name="masksCount">РљРѕР»РёС‡РµСЃС‚РІРѕ РјР°СЃРѕРє</param>
+        /// <param name="curMaskIndex">РРЅРґРµРєСЃ С‚РµРєСѓС‰РµР№ РјР°СЃРєРё</param>
+        /// <param name="progress">РџСЂРѕРіСЂРµСЃСЃ</param>
         private static void ApplayColumnMaskForMergedColumn(object sheet,
             KeyValuePair<int, string> maskDescriptor, int rowsInSheet,
             int masksCount, int curMaskIndex, IProgressForm progress)
@@ -84,12 +84,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Применить для листа маски исходного GridView
+        /// РџСЂРёРјРµРЅРёС‚СЊ РґР»СЏ Р»РёСЃС‚Р° РјР°СЃРєРё РёСЃС…РѕРґРЅРѕРіРѕ GridView
         /// </summary>
-        /// <param name="sheet">Лист</param>
-        /// <param name="masks">Список масок</param>
-        /// <param name="mergedCellsPresent">Присутствуют ли на листе объединенные ячейки</param>
-        /// <param name="progress">Прогресс</param>
+        /// <param name="sheet">Р›РёСЃС‚</param>
+        /// <param name="masks">РЎРїРёСЃРѕРє РјР°СЃРѕРє</param>
+        /// <param name="mergedCellsPresent">РџСЂРёСЃСѓС‚СЃС‚РІСѓСЋС‚ Р»Рё РЅР° Р»РёСЃС‚Рµ РѕР±СЉРµРґРёРЅРµРЅРЅС‹Рµ СЏС‡РµР№РєРё</param>
+        /// <param name="progress">РџСЂРѕРіСЂРµСЃСЃ</param>
         private static void ApplayColumnsMasks(object sheet, ICollection<KeyValuePair<int, string>> masks,
             bool mergedCellsPresent, IProgressForm progress)
         {
@@ -117,11 +117,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 progress.SetProgress(100);
         }
 
-        #region Открытие XLS-файлов без Excel
+        #region РћС‚РєСЂС‹С‚РёРµ XLS-С„Р°Р№Р»РѕРІ Р±РµР· Excel
         /// <summary>
-        /// Открыть файл Excel с помощью ассоциированной программу
+        /// РћС‚РєСЂС‹С‚СЊ С„Р°Р№Р» Excel СЃ РїРѕРјРѕС‰СЊСЋ Р°СЃСЃРѕС†РёРёСЂРѕРІР°РЅРЅРѕР№ РїСЂРѕРіСЂР°РјРјСѓ
         /// </summary>
-        /// <param name="fileName">Имя файла</param>
+        /// <param name="fileName">РРјСЏ С„Р°Р№Р»Р°</param>
         private static bool OpenXlsFileWithoutExcel(string fileName)
         {
             Process process = new Process {StartInfo = {FileName = fileName}};
@@ -137,9 +137,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Открыть файлы Excel с помощью ассоциированной программы
+        /// РћС‚РєСЂС‹С‚СЊ С„Р°Р№Р»С‹ Excel СЃ РїРѕРјРѕС‰СЊСЋ Р°СЃСЃРѕС†РёРёСЂРѕРІР°РЅРЅРѕР№ РїСЂРѕРіСЂР°РјРјС‹
         /// </summary>
-        /// <param name="files">Список имен файлов</param>
+        /// <param name="files">РЎРїРёСЃРѕРє РёРјРµРЅ С„Р°Р№Р»РѕРІ</param>
         public static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
         {
             StringBuilder sb = new StringBuilder();
@@ -166,47 +166,47 @@ namespace Resto.Framework.UI.Common.ExcelExport
         #endregion
 
         /// <summary>
-        /// Обработать лист экспортированной книги в соответствии с параметрами экспорта
+        /// РћР±СЂР°Р±РѕС‚Р°С‚СЊ Р»РёСЃС‚ СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°РЅРЅРѕР№ РєРЅРёРіРё РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ РїР°СЂР°РјРµС‚СЂР°РјРё СЌРєСЃРїРѕСЂС‚Р°
         /// </summary>
-        /// <param name="appObj">Объект приложения Excel</param>
-        /// <param name="sheet">Лист</param>
-        /// <param name="masks">Список масок</param>
-        /// <param name="mergedCellsPresent">Есть ли на листе объединенные ячейки</param>
-        /// <param name="columnsCount">Количество колонок грида</param>
-        /// <param name="exportParams">Параметры экспорта</param>
-        /// <param name="fileIndex">Индекс обрабатываемого файла</param>
+        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ Excel</param>
+        /// <param name="sheet">Р›РёСЃС‚</param>
+        /// <param name="masks">РЎРїРёСЃРѕРє РјР°СЃРѕРє</param>
+        /// <param name="mergedCellsPresent">Р•СЃС‚СЊ Р»Рё РЅР° Р»РёСЃС‚Рµ РѕР±СЉРµРґРёРЅРµРЅРЅС‹Рµ СЏС‡РµР№РєРё</param>
+        /// <param name="columnsCount">РљРѕР»РёС‡РµСЃС‚РІРѕ РєРѕР»РѕРЅРѕРє РіСЂРёРґР°</param>
+        /// <param name="exportParams">РџР°СЂР°РјРµС‚СЂС‹ СЌРєСЃРїРѕСЂС‚Р°</param>
+        /// <param name="fileIndex">РРЅРґРµРєСЃ РѕР±СЂР°Р±Р°С‚С‹РІР°РµРјРѕРіРѕ С„Р°Р№Р»Р°</param>
         internal static void ProcessSheet(object appObj, object sheet, Dictionary<int, string> masks,
             bool mergedCellsPresent, int columnsCount, ExportParams exportParams, int fileIndex)
         {
-            #region Маски
+            #region РњР°СЃРєРё
             if ((exportParams.Modes & ExportModes.RestoreMasks) == ExportModes.RestoreMasks)
             {
                 ApplayColumnsMasks(sheet, masks, mergedCellsPresent, exportParams.Progress);
             }
             #endregion
 
-            #region Автовыравнивание по горизонтали
+            #region РђРІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ РїРѕ РіРѕСЂРёР·РѕРЅС‚Р°Р»Рё
             if ((exportParams.Modes & ExportModes.HorzAutoFit) == ExportModes.HorzAutoFit)
             {
                 ExcelHelper.AutofitColumns(appObj, sheet);
             }
             #endregion
 
-            #region Автовыравнивание по высоте
+            #region РђРІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ РїРѕ РІС‹СЃРѕС‚Рµ
             if ((exportParams.Modes & ExportModes.VertAutoFit) == ExportModes.VertAutoFit)
             {
                 ExcelHelper.AutofitRows(appObj, sheet);
             }
             #endregion
 
-            #region Подбор размера
+            #region РџРѕРґР±РѕСЂ СЂР°Р·РјРµСЂР°
             if ((exportParams.Modes & ExportModes.AutoScale) == ExportModes.AutoScale)
             {
                 ExcelHelper.PerformAutoScale(appObj, sheet);
             }
             #endregion
 
-            #region Заголовок и название листа
+            #region Р—Р°РіРѕР»РѕРІРѕРє Рё РЅР°Р·РІР°РЅРёРµ Р»РёСЃС‚Р°
             if ((exportParams.ReportsCaptions != null) && 
                 (exportParams.ReportsCaptions.Count > 0) &&
                 (fileIndex < exportParams.ReportsCaptions.Count) && 
@@ -218,7 +218,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
                 if (!ExcelHelper.SetSheetName(sheet, exportParams.ReportsCaptions[fileIndex]))
                 {
-                    // TODO что-то нужно делать при совпадении имен листов
+                    // TODO С‡С‚Рѕ-С‚Рѕ РЅСѓР¶РЅРѕ РґРµР»Р°С‚СЊ РїСЂРё СЃРѕРІРїР°РґРµРЅРёРё РёРјРµРЅ Р»РёСЃС‚РѕРІ
                 }
             }
             #endregion
@@ -228,13 +228,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
             Dictionary<int, string> masks, bool mergedCellsPresent, int columnsCount,
             ExportParams exportParams)
         {
-            // загружаем результат экспорта
+            // Р·Р°РіСЂСѓР¶Р°РµРј СЂРµР·СѓР»СЊС‚Р°С‚ СЌРєСЃРїРѕСЂС‚Р°
             object workbook = hlp.LoadFile(appObj, fileName, false);
             object sheet = ExcelHelper.GetSheet(workbook, 1);
-            // применяем дополнительное форматирование
+            // РїСЂРёРјРµРЅСЏРµРј РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕРµ С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРёРµ
             try
             {
-                // обрабатываем файл
+                // РѕР±СЂР°Р±Р°С‚С‹РІР°РµРј С„Р°Р№Р»
                 ProcessSheet(appObj, sheet, masks, mergedCellsPresent, columnsCount, exportParams, fileIndex);
                 ApplyAdditionalProcessors(appObj, workbook, exportParams);
             }
@@ -246,7 +246,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Применяет дополнительные пост-обработчики к книге Excel.
+        /// РџСЂРёРјРµРЅСЏРµС‚ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РїРѕСЃС‚-РѕР±СЂР°Р±РѕС‚С‡РёРєРё Рє РєРЅРёРіРµ Excel.
         /// </summary>
         private static void ApplyAdditionalProcessors(object appObj, object workbook, ExportParams exportParams)
         {
@@ -259,10 +259,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         internal static void MergeWorkbooks(IList<string> files, object appObj)
         {
-            // .. мерджим все открытые книги в одну (первую)
-            ExcelHelper.MergeWorkbooks(appObj);
+            // .. РјРµСЂРґР¶РёРј РІСЃРµ РѕС‚РєСЂС‹С‚С‹Рµ РєРЅРёРіРё РІ РѕРґРЅСѓ (РїРµСЂРІСѓСЋ)
+            ExcelHelper.MergeWorkbooks(appObj, false);
 
-            // .. удаляем все экспортные файлы, кроме одного (первого)
+            // .. СѓРґР°Р»СЏРµРј РІСЃРµ СЌРєСЃРїРѕСЂС‚РЅС‹Рµ С„Р°Р№Р»С‹, РєСЂРѕРјРµ РѕРґРЅРѕРіРѕ (РїРµСЂРІРѕРіРѕ)
             for (int i = 1; i < files.Count; i++)
             {
                 try
@@ -275,11 +275,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Произвести дополнительную обработку экспортированных файлов в соответствии с параметрами
+        /// РџСЂРѕРёР·РІРµСЃС‚Рё РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅСѓСЋ РѕР±СЂР°Р±РѕС‚РєСѓ СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹С… С„Р°Р№Р»РѕРІ РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ РїР°СЂР°РјРµС‚СЂР°РјРё
         /// </summary>
-        /// <param name="files">Список файлов</param>
-        /// <param name="view">GridView с исходными данными</param>
-        /// <param name="exportParams">Параметры экспорта</param>
+        /// <param name="files">РЎРїРёСЃРѕРє С„Р°Р№Р»РѕРІ</param>
+        /// <param name="view">GridView СЃ РёСЃС…РѕРґРЅС‹РјРё РґР°РЅРЅС‹РјРё</param>
+        /// <param name="exportParams">РџР°СЂР°РјРµС‚СЂС‹ СЌРєСЃРїРѕСЂС‚Р°</param>
         internal static void ProcessFiles(List<string> files, GridView view,
             ExportParams exportParams)
         {
@@ -303,12 +303,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             object appObj = null;
             try
             {
-                // создаем объект Excel
+                // СЃРѕР·РґР°РµРј РѕР±СЉРµРєС‚ Excel
                 appObj = hlp.GetOfficeObject();
                 OfficeHelper.SetScreenUpdating(appObj, false);
                 ExcelHelper.SetUserControl(appObj, false);
 
-                // .. применяем форматирование
+                // .. РїСЂРёРјРµРЅСЏРµРј С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРёРµ
                 for (int fileIndex = 0; fileIndex < files.Count; fileIndex++ )
                     //foreach (string fileName in files)
                 {
@@ -316,7 +316,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     string fileName = files[fileIndex];
                     ProcessFile(fileName, fileIndex, hlp, appObj, masks, mergedCellsPresent, columnsCount, exportParams);
                 }
-                // мерджим все открытые книги в одну (первую)
+                // РјРµСЂРґР¶РёРј РІСЃРµ РѕС‚РєСЂС‹С‚С‹Рµ РєРЅРёРіРё РІ РѕРґРЅСѓ (РїРµСЂРІСѓСЋ)
                 MergeWorkbooks(files, appObj);
 
                 ExcelHelper.ActivateFirstSheet(appObj);
@@ -327,11 +327,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 ExcelHelper.SetUserControl(appObj, true);
                 OfficeHelper.SetScreenUpdating(appObj, true);
 
-                // показываем Excel
+                // РїРѕРєР°Р·С‹РІР°РµРј Excel
                 if ((exportParams.Modes & ExportModes.ShowExcel) == ExportModes.ShowExcel)
                 {
                     OfficeHelper.SetObjectVisible(appObj, true);
-                    // Освобождаем COM-ссылку
+                    // РћСЃРІРѕР±РѕР¶РґР°РµРј COM-СЃСЃС‹Р»РєСѓ
                     OfficeHelper.ReleaseComReference(ref appObj);
                 }
                 else
