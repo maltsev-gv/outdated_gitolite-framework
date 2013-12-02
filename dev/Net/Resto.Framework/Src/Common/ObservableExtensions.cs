@@ -90,6 +90,38 @@ namespace Resto.Framework.Common
                 .Where(args => args.PropertyName == propertyName)
                 .Select(_ => trackingObject);
         }
+
+        [NotNull]
+        public static IObservable<T> SkipAfter<T>([NotNull] this IObservable<T> source, [NotNull] Func<T, bool> condition)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (condition == null)
+                throw new ArgumentNullException("condition");
+
+            return Observable.Create<T>(
+                observer => source.Subscribe(
+                    x =>
+                    {
+                        bool match;
+                        try
+                        {
+                            match = condition(x);
+                        }
+                        catch (Exception e)
+                        {
+                            observer.OnError(e);
+                            return;
+                        }
+
+                        observer.OnNext(x);
+                        if (match)
+                            observer.OnCompleted();
+                    },
+                    observer.OnError,
+                    observer.OnCompleted));
+        }
+
     }
 
     /// <summary>
