@@ -149,7 +149,7 @@ namespace Resto.Framework.WcfCommon.Compression
                         textMessageEncodingBindingElement.ReaderQuotas.MaxDepth = 32;
                         textMessageEncodingBindingElement.ReaderQuotas.MaxStringContentLength = 5242880;
                         textMessageEncodingBindingElement.ReaderQuotas.MaxArrayLength = 2147483646;
-                        textMessageEncodingBindingElement.ReaderQuotas.MaxBytesPerRead = 4096;
+                        textMessageEncodingBindingElement.ReaderQuotas.MaxBytesPerRead = 16384;
                         textMessageEncodingBindingElement.ReaderQuotas.MaxNameTableCharCount = 5242880;
                         textMessageEncodingBindingElement.WriteEncoding = Encoding.UTF8;
                         binding.InnerMessageEncodingBindingElement = textMessageEncodingBindingElement;
@@ -158,14 +158,14 @@ namespace Resto.Framework.WcfCommon.Compression
                         var binaryMessageEncodingBindingElement =
                             new BinaryMessageEncodingBindingElement
                                 {
-                                    MaxReadPoolSize = 64,
-                                    MaxWritePoolSize = 16,
-                                    MaxSessionSize = 2048
+                                    MaxReadPoolSize = 2048,
+                                    MaxWritePoolSize = 2048,
+                                    MaxSessionSize = 1050578
                                 };
                         binaryMessageEncodingBindingElement.ReaderQuotas.MaxDepth = 32;
                         binaryMessageEncodingBindingElement.ReaderQuotas.MaxStringContentLength = 5242880;
                         binaryMessageEncodingBindingElement.ReaderQuotas.MaxArrayLength = 2147483646;
-                        binaryMessageEncodingBindingElement.ReaderQuotas.MaxBytesPerRead = 4096;
+                        binaryMessageEncodingBindingElement.ReaderQuotas.MaxBytesPerRead = 16384;
                         binaryMessageEncodingBindingElement.ReaderQuotas.MaxNameTableCharCount = 5242880;
                         
                         binding.InnerMessageEncodingBindingElement = binaryMessageEncodingBindingElement;

@@ -819,87 +819,6 @@ namespace Resto.Framework.UI.Common
         /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
         /// </summary>
         /// <param name="appObj">объект Application</param>
-        [Obsolete("Рассмотрите возможность использования перегруженной версии MergeWorkbooks с параметром sameSheet")]
-        public static void MergeWorkbooks(object appObj)
-        {
-            object workbooks = null;
-            object firstWorkbook = null;
-            object currentWorkbook = null;
-            object firstWorkbookSheets = null;
-            object firstSheet = null;
-            try
-            {
-                workbooks = GetWorkbooks(appObj);
-                int workbooksCount = GetWorkbooksCount(appObj);
-                if (workbooksCount == 1)
-                    return;
-
-                firstWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", 1);
-                firstWorkbookSheets = ReflectionHelper.GetProperty(firstWorkbook, "Sheets");
-                firstSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", 1);
-                for (int curIndex = workbooksCount; curIndex > 1; curIndex--)
-                {
-                    currentWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", curIndex);
-
-                    object firstSheetOfCurrentBook = null;
-                    object cells = null;
-                    object selection = null;
-                    object newSheet = null;
-
-                    try
-                    {
-                        // получаем первый лист в текущей книге
-                        firstSheetOfCurrentBook = GetSheet(currentWorkbook, 1);
-                        // активируем
-                        ReflectionHelper.CallMethod(firstSheetOfCurrentBook, "Activate");
-                        string sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
-                        cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Cells");
-                        // полностью выделяем его и копируем в буфер
-                        ReflectionHelper.CallMethod(cells, "Select");
-                        selection = GetSelection(appObj);
-                        ReflectionHelper.CallMethod(selection, "Copy");
-
-                        // добавляем новый лист в первую книгу и вставляем в него содержимое буфера
-                        newSheet = ReflectionHelper.CallMethod(firstWorkbookSheets, "Add");
-                        ReflectionHelper.CallMethod(newSheet, "Paste");
-                        // очищаем буфер обмена
-                        ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
-                        // перемещаем лист в конец списка (создается он первым)
-                        ReflectionHelper.CallMethod(newSheet, "Move", Type.Missing, firstSheet);
-                        // снимаем выделение
-                        ActivateFirstCell(newSheet);
-                        // пытаемся переименовать
-                        if (!SetSheetName(newSheet, sheetName))
-                        {
-                            // TODO что-то нужно делать при совпадении имен
-                        }
-                    }
-                    finally
-                    {
-                        ReleaseComReference(ref newSheet);
-                        ReleaseComReference(ref selection);
-                        ReleaseComReference(ref cells);
-                        ReleaseComReference(ref firstSheetOfCurrentBook);
-                    }
-                    // закрываем текущую книгу - она уже скопирована
-                    ReflectionHelper.CallMethod(currentWorkbook, "Close", false);
-                    ReleaseComReference(ref currentWorkbook);
-                }
-            }
-            finally
-            {
-                ReleaseComReference(ref workbooks);
-                ReleaseComReference(ref firstWorkbook);
-                ReleaseComReference(ref currentWorkbook);
-                ReleaseComReference(ref firstWorkbookSheets);
-                ReleaseComReference(ref firstSheet);
-            }
-        }
-
-        /// <summary>
-        /// Скопировать все листы открытых книг в первую книгу. Остальные книги закрыть.
-        /// </summary>
-        /// <param name="appObj">объект Application</param>
         /// <param name="sameSheet">Использовать тот же лист, что и в первой книге.</param>
         public static void MergeWorkbooks(object appObj, bool sameSheet)
         {
@@ -916,9 +835,10 @@ namespace Resto.Framework.UI.Common
                     return;
 
                 firstWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", 1);
-                firstWorkbookSheets = ReflectionHelper.GetProperty(firstWorkbook, "Sheets");                
-                firstSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", 1);                
-                for (int curIndex = workbooksCount; curIndex > 1; curIndex--)
+                firstWorkbookSheets = ReflectionHelper.GetProperty(firstWorkbook, "Sheets");
+                firstSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", 1);
+
+                for (int curIndex = 2; curIndex <= workbooksCount; curIndex++)
                 {
                     currentWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", curIndex);
 
@@ -960,9 +880,6 @@ namespace Resto.Framework.UI.Common
                         // берем используемый диапазон первого листа обрабатываемой книги и копируем в целевую ячейку
                         cells = ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "UsedRange");
                         ReflectionHelper.CallMethod(cells, "Copy", destinationCell);
-
-                        // очищаем буфер обмена
-                        ReflectionHelper.SetProperty(appObj, "CutCopyMode", false);
                     }
                     finally
                     {
@@ -972,8 +889,15 @@ namespace Resto.Framework.UI.Common
                         ReleaseComReference(ref cells);
                         ReleaseComReference(ref firstSheetOfCurrentBook);
                     }
+                }
+
+                for (int curIndex = workbooksCount; curIndex > 1; curIndex--)
+                {
+                    currentWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", curIndex);
+
                     // закрываем текущую книгу - она уже скопирована
                     ReflectionHelper.CallMethod(currentWorkbook, "Close", false);
+
                     ReleaseComReference(ref currentWorkbook);
                 }
             }
@@ -1092,7 +1016,7 @@ namespace Resto.Framework.UI.Common
                     hlp.OpenHtmlReport(excelObj, report.Key, filePath, null);
                 }
                 // сливаем все отчеты в одну книгу
-                MergeWorkbooks(excelObj);
+                MergeWorkbooks(excelObj, false);
                 // удаляем фиктивный лист
                 CloseFirstSheet(emptyWorkbook);
                 // настраиваем ориентацию страниц для печати

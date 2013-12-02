@@ -14,8 +14,14 @@ namespace Resto.Framework.Common
 {
     public static class ExpressionHelper
     {
+        #region Constants
+
         private const string CommandSuffix = "Command";
         private const string EventSuffix = "Event";
+
+        #endregion
+
+        #region Parameterless Constructor
 
         public static Func<object> GetParameterlessCtorCall([NotNull] ConstructorInfo ctorInfo)
         {
@@ -23,9 +29,8 @@ namespace Resto.Framework.Common
                 throw new ArgumentNullException("ctorInfo");
             if (ctorInfo.GetParameters().Length > 0)
                 throw new ArgumentException("ctorInfo has parameters", "ctorInfo");
-
             var ctor = Expression.New(ctorInfo);
-            var cast = Expression.ConvertChecked(ctor, typeof(object));
+            var cast = Expression.ConvertChecked(ctor, typeof (object));
             var lambda = Expression.Lambda(cast);
             return (Func<object>)lambda.Compile();
         }
@@ -36,23 +41,25 @@ namespace Resto.Framework.Common
                 throw new ArgumentNullException("ctorInfo");
             if (ctorInfo.GetParameters().Length > 0)
                 throw new ArgumentException("ctorInfo has parameters", "ctorInfo");
-
-
-            var m = new DynamicMethod("Create_" + typeof(T), typeof(T), Type.EmptyTypes, typeof(T));
+            var m = new DynamicMethod("Create_" + typeof (T), typeof (T), Type.EmptyTypes, typeof (T));
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .newobj(ctorInfo)
                 .ret();
-
-            return (Func<T>)m.CreateDelegate(typeof(Func<T>));
+            return (Func<T>)m.CreateDelegate(typeof (Func<T>));
         }
+
+        #endregion
+
+        #region Fields
+
+        #region Getters
 
         public static Func<T, TResult> GetFieldGetter<T, TResult>(string fieldName)
         {
-            var param = Expression.Parameter(typeof(T), "");
+            var param = Expression.Parameter(typeof (T), "");
             var member = Expression.Field(param, fieldName);
-
-            var lambda = Expression.Lambda(typeof(Func<T, TResult>), member, param);
+            var lambda = Expression.Lambda(typeof (Func<T, TResult>), member, param);
             var compiled = (Func<T, TResult>)lambda.Compile();
             return compiled;
         }
@@ -60,72 +67,60 @@ namespace Resto.Framework.Common
         public static Func<T, TResult> GetFieldGetter<T, TResult>(FieldInfo fieldInfo)
         {
             Debug.Assert(fieldInfo.DeclaringType != null);
-
-            var m = new DynamicMethod("Get_" + fieldInfo.Name, typeof(TResult), new[] { typeof(T) }, fieldInfo.DeclaringType);
+            var m = new DynamicMethod("Get_" + fieldInfo.Name, typeof (TResult), new[] {typeof (T)}, fieldInfo.DeclaringType);
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .ldarg_0
                 .ldfld(fieldInfo)
                 .ret();
-
-            return (Func<T, TResult>)m.CreateDelegate(typeof(Func<T, TResult>));
+            return (Func<T, TResult>)m.CreateDelegate(typeof (Func<T, TResult>));
         }
+
+        public static Func<object, object> GetFieldGetter(Type declaringType, string fieldName)
+        {
+            var param = Expression.Parameter(typeof (object), "_");
+            var member = Expression.Field(Expression.Convert(param, declaringType), fieldName);
+            var lambda = Expression.Lambda(typeof (Func<object, object>), Expression.Convert(member, typeof (object)), param);
+            var compiled = (Func<object, object>)lambda.Compile();
+            return compiled;
+        }
+
+        #endregion
+
+        #region Setters
 
         public static Action<T, TValue> GetFieldSetter<T, TValue>(string fieldName)
         {
-            var param = Expression.Parameter(typeof(T), "");
+            var param = Expression.Parameter(typeof (T), "");
             var field = (FieldInfo)Expression.Field(param, fieldName).Member;
-
-            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(T), typeof(TValue) }, typeof(T));
+            var m = new DynamicMethod("Set_" + fieldName, typeof (void), new[] {typeof (T), typeof (TValue)}, typeof (T));
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .ldarg_0
                 .ldarg_1
                 .stfld(field)
                 .ret();
-            return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
+            return (Action<T, TValue>)m.CreateDelegate(typeof (Action<T, TValue>));
         }
 
         public static Action<T, TValue> GetFieldSetter<T, TValue>(FieldInfo fieldInfo)
         {
             Debug.Assert(fieldInfo.DeclaringType != null);
-
-            var m = new DynamicMethod("Set_" + fieldInfo.Name, typeof(void), new[] { typeof(T), typeof(TValue) }, fieldInfo.DeclaringType);
+            var m = new DynamicMethod("Set_" + fieldInfo.Name, typeof (void), new[] {typeof (T), typeof (TValue)}, fieldInfo.DeclaringType);
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .ldarg_0
                 .ldarg_1
                 .stfld(fieldInfo)
                 .ret();
-            return (Action<T, TValue>)m.CreateDelegate(typeof(Action<T, TValue>));
-        }
-
-        public static Func<object, object> GetFieldGetter(Type declaringType, string fieldName)
-        {
-            var param = Expression.Parameter(typeof(object), "_");
-            var member = Expression.Field(Expression.Convert(param, declaringType), fieldName);
-
-            var lambda = Expression.Lambda(typeof(Func<object, object>), Expression.Convert(member, typeof(object)), param);
-            var compiled = (Func<object, object>)lambda.Compile();
-            return compiled;
-        }
-
-        public static Func<object, object> GetPropertyGetter(Type declaringType, string fieldName)
-        {
-            var param = Expression.Parameter(typeof(object), "_");
-            var member = Expression.Property(Expression.Convert(param, declaringType), fieldName);
-
-            var lambda = Expression.Lambda(typeof(Func<object, object>), Expression.Convert(member, typeof(object)), param);
-            var compiled = (Func<object, object>)lambda.Compile();
-            return compiled;
+            return (Action<T, TValue>)m.CreateDelegate(typeof (Action<T, TValue>));
         }
 
         public static Action<object, object> GetFieldSetter(Type declaringType, Type fieldType, string fieldName)
         {
-            var param = Expression.Parameter(typeof(object), "");
+            var param = Expression.Parameter(typeof (object), "");
             var field = (FieldInfo)Expression.Field(Expression.Convert(param, declaringType), fieldName).Member;
-
-            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(object), typeof(object) }, declaringType);
+            var m = new DynamicMethod("Set_" + fieldName, typeof (void), new[] {typeof (object), typeof (object)}, declaringType);
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .ldarg_0
@@ -134,15 +129,20 @@ namespace Resto.Framework.Common
                 .castType(fieldType)
                 .stfld(field)
                 .ret();
-            return (Action<object, object>)m.CreateDelegate(typeof(Action<object, object>));
+            return (Action<object, object>)m.CreateDelegate(typeof (Action<object, object>));
         }
+
+        #endregion
+
+        #endregion
+
+        #region Static Fields
 
         public static Func<TResult> GetStaticFieldGetter<TResult>(Type declaringType, string fieldName)
         {
             var field = declaringType.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             var member = Expression.Field(null, field);
-
-            var lambda = Expression.Lambda(typeof(Func<TResult>), member);
+            var lambda = Expression.Lambda(typeof (Func<TResult>), member);
             var compiled = (Func<TResult>)lambda.Compile();
             return compiled;
         }
@@ -150,29 +150,51 @@ namespace Resto.Framework.Common
         public static Action<TValue> GetStaticFieldSetter<TValue>(Type declaringType, string fieldName)
         {
             var field = declaringType.GetField(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-
-            var m = new DynamicMethod("Set_" + fieldName, typeof(void), new[] { typeof(TValue) }, declaringType);
+            var m = new DynamicMethod("Set_" + fieldName, typeof (void), new[] {typeof (TValue)}, declaringType);
             var emit = new EmitHelper(m.GetILGenerator());
             emit
                 .nop
                 .ldarg_0
                 .stsfld(field)
                 .ret();
-
-            return (Action<TValue>)m.CreateDelegate(typeof(Action<TValue>));
+            return (Action<TValue>)m.CreateDelegate(typeof (Action<TValue>));
         }
 
-        public static MemberInfo GetMemberInfo<T, U>(Expression<Func<T, U>> expr)
+        #endregion
+
+        #region Properties
+
+        public static Func<object, object> GetPropertyGetter(Type declaringType, string fieldName)
         {
-            return ((MemberExpression)expr.Body).Member;
+            var param = Expression.Parameter(typeof (object), "_");
+            var member = Expression.Property(Expression.Convert(param, declaringType), fieldName);
+            var lambda = Expression.Lambda(typeof (Func<object, object>), Expression.Convert(member, typeof (object)), param);
+            var compiled = (Func<object, object>)lambda.Compile();
+            return compiled;
         }
+
+        #endregion
+
+        #region Static Properties
+
+        public static Func<TResult> GetStaticPropertyGetter<TResult>(Type declaringType, string fieldName)
+        {
+            var property = declaringType.GetProperty(fieldName, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var member = Expression.Property(null, property);
+            var lambda = Expression.Lambda(typeof (Func<TResult>), member);
+            var compiled = (Func<TResult>)lambda.Compile();
+            return compiled;
+        }
+
+        #endregion
+
+        #region Property Names
 
         public static string GetPropertyName(Expression<Func<object>> expr)
         {
             var convertExpression = expr.Body as UnaryExpression;
             if (convertExpression != null && convertExpression.NodeType != ExpressionType.Convert)
                 throw new InvalidOperationException("Invalid expression");
-
             var memberExpression = (MemberExpression)(convertExpression != null ? convertExpression.Operand : expr.Body);
             return memberExpression.Member.Name;
         }
@@ -182,24 +204,19 @@ namespace Resto.Framework.Common
             return ((MemberExpression)expr.Body).Member.Name;
         }
 
-        public static string GetCommandName(Expression<Func<RoutedCommand>> expr)
-        {
-            return RemoveSuffix(GetPropertyName(expr), CommandSuffix);
-        }
-
         private static string GetPropertyName<U>(Expression<Func<U>> expr)
         {
             return ((MemberExpression)expr.Body).Member.Name;
         }
 
+        public static string GetCommandName(Expression<Func<RoutedCommand>> expr)
+        {
+            return RemoveSuffix(GetPropertyName(expr), CommandSuffix);
+        }
+
         public static string GetEventName(Expression<Func<RoutedEvent>> expr)
         {
             return RemoveSuffix(GetPropertyName(expr), EventSuffix);
-        }
-
-        private static string RemoveSuffix(string s, string suffix)
-        {
-            return s.EndsWith(suffix) ? s.Substring(0, s.Length - suffix.Length) : s;
         }
 
         public static void GetObjectAndPropertyName<TObj, TProp>(Expression<Func<TProp>> lambda, out TObj obj, out string propName)
@@ -210,6 +227,19 @@ namespace Resto.Framework.Common
             FieldInfo paramProp = param.GetType().GetFields().Single();
             obj = (TObj)paramProp.GetValue(param);
         }
+
+        #endregion
+
+        #region MemberInfo
+
+        public static MemberInfo GetMemberInfo<T, U>(Expression<Func<T, U>> expr)
+        {
+            return ((MemberExpression)expr.Body).Member;
+        }
+
+        #endregion
+
+        #region CloneAndReplaceParam
 
         public static Expression CloneAndReplaceParam(this LambdaExpression expr, Expression paramWith)
         {
@@ -222,7 +252,6 @@ namespace Resto.Framework.Common
         {
             if (expr == null)
                 return null;
-
             // Добавить типы выражений, если возникнет потребность
             switch (expr.NodeType)
             {
@@ -237,12 +266,12 @@ namespace Resto.Framework.Common
                                 ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
                                 ((MemberExpression)expr).Member as PropertyInfo
                                 )
-                        : ((MemberExpression)expr).Member is FieldInfo
-                            ? Expression.Field(
-                                ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
-                                ((MemberExpression)expr).Member as FieldInfo
-                                )
-                            : null;
+                            : ((MemberExpression)expr).Member is FieldInfo
+                                ? Expression.Field(
+                                    ((MemberExpression)expr).Expression.CloneAndReplaceParam(paramWhat, paramWith),
+                                    ((MemberExpression)expr).Member as FieldInfo
+                                    )
+                                : null;
                 case ExpressionType.Parameter:
                     return expr == paramWhat ? paramWith : expr;
                 case ExpressionType.Not:
@@ -298,6 +327,18 @@ namespace Resto.Framework.Common
                         string.Format("Expression type {0} is not supported. Add support if necessary.", expr.NodeType));
             }
         }
+
         // ReSharper restore RedundantCast
+
+        #endregion
+
+        #region Private Functions
+
+        private static string RemoveSuffix(string s, string suffix)
+        {
+            return s.EndsWith(suffix) ? s.Substring(0, s.Length - suffix.Length) : s;
+        }
+
+        #endregion
     }
 }
