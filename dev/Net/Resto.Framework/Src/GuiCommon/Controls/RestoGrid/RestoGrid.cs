@@ -151,7 +151,14 @@ namespace Resto.Framework.UI.Common
         public bool SaveLayout
         {
             get { return saveLayout; }
-            set { saveLayout = value; }
+            set
+            {
+                saveLayout = value;
+                if (layoutHelper != null)
+                {
+                    layoutHelper.IsSaveLayout = value;
+                }
+            }
         }
 
         [DefaultValue(false)]
@@ -387,7 +394,7 @@ namespace Resto.Framework.UI.Common
             if (useFieldChooser)
             {
                 chooser = new FieldChooser(this, delegate { }, uniqueLayoutName);
-                chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
+                chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
             }
         }
 
@@ -396,14 +403,51 @@ namespace Resto.Framework.UI.Common
             UpdateSettings(null);
         }
 
+        #region Методы управления состоянием Layout
+
         /// <summary>
-        /// Сей метод необходимо вызвать для сохранения лейаутов
+        /// Создание класса-помошника загрузки/сохранения Layout UI
         /// </summary>
+        public void CreateLayoutHelper()
+        {
+            if (LayoutSaveHelperBuilder.Factory != null)
+            {
+                string layoutName = Parent != null ? Parent.Name : string.Empty;
+
+                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                    this,
+                    layoutCallBack,
+                    restoreLayout,
+                    layoutName);
+
+                if (useFieldChooser)
+                {
+                    chooser = new FieldChooser(this, null);
+                    chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                }
+            }
+        }
+        /// <summary>
+        /// Загрузка настроек Layout UI
+        /// </summary>
+        public void LoadLayoutFromFile()
+        {
+            if (layoutHelper != null)
+                layoutHelper.LoadLayout();
+        }
+        /// <summary>
+        /// Сохранение настроек Layout UI
+        /// </summary>
+        public void SaveLayoutToFile()
+        {
+            if (layoutHelper != null)
+                layoutHelper.SaveLayout();
+        }
+
+        #endregion Методы управления состоянием Layout
+
         public void UpdateSettings(string uniqueLayoutName)
         {
-            if (!SaveLayout)
-                return;
-
             using (this.WithoutLayout())
             {
                 foreach (var view in ViewCollection.OfType<GridView>().Where(view => view != null))

@@ -28,7 +28,7 @@ namespace Resto.Framework.UI.Common
         protected GridControl gridControl;
         protected abstract string SaveDir { get; }
         protected string LayoutName { get; private set; }
-        protected bool ignoreEvent;
+        public bool IsSaveLayout { get; set; }
 
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
         protected static ILog LOG
@@ -48,7 +48,8 @@ namespace Resto.Framework.UI.Common
 
         public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
-            LayoutName = uniqueLayoutName;
+            LayoutName   = uniqueLayoutName;
+            IsSaveLayout = true;
 
             BeforeInitInternal();
             if (control is GridControl)
@@ -187,15 +188,10 @@ namespace Resto.Framework.UI.Common
 
         }
 
-        public bool IgnoreEvent
-        {
-            get { return ignoreEvent; }
-            set { ignoreEvent = value; }
-        }
-
         protected abstract void RestoreViewLayout(ColumnView gridView, string fileName);
 
         public abstract void SaveLayout();
+        public abstract void LoadLayout();
 
         void gridView_DragObjectDrop(object sender, DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs e)
         {
