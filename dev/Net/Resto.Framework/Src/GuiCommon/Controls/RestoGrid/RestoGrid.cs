@@ -393,8 +393,8 @@ namespace Resto.Framework.UI.Common
         {
             if (useFieldChooser)
             {
-                chooser = new FieldChooser(this, delegate { }, uniqueLayoutName);
-                chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                chooser = new FieldChooser(this, layoutHelper);
+                chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
 
