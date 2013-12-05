@@ -404,6 +404,30 @@ namespace Resto.Framework.UI.Common
             try
             {
                 pageSetup = ReflectionHelper.GetProperty(sheet, "PageSetup");
+
+                #region RMS-31139 workaround
+
+                try
+                {
+                    ReflectionHelper.SetProperty(pageSetup, "Orientation", ReflectionHelper.GetProperty(pageSetup, "Orientation"));
+                }
+                catch (System.Reflection.TargetInvocationException exc)
+                {
+                    if (exc.InnerException is System.Runtime.InteropServices.COMException)
+                    {
+                        // Логика такая: если мы не смогли установить свойство Orientation по причине того, 
+                        // что Excel не поддерживает установку данного свойства в текущих условиях, то выходим
+                        // (все равно оптимальную ориентацию страницы нам установить не удастся)
+                        return;
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+
+                #endregion
+
                 object pageShift = ReflectionHelper.CallMethod(appObj, "InchesToPoints", 0.5);
                 ReflectionHelper.SetProperty(pageSetup, "HeaderMargin", 0);
                 ReflectionHelper.SetProperty(pageSetup, "FooterMargin", 0);
