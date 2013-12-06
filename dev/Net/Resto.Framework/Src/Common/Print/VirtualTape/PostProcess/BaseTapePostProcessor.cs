@@ -8,12 +8,12 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
     /// <remarks>Набор свойств класса фактически повторяет свойства <see cref=PrinterDriver/></remarks>
     public abstract class BaseTapePostProcessor : ITapePostProcessor
     {
-        protected BaseTapePostProcessor() 
-        {                       
-            Encoding ascii = Encoding.ASCII;            
-            this.PagecutEsc = ascii.GetString(new byte[] { 0x6 });
-            this.StartEsc = ascii.GetString(new byte[] { 0x7 });
-            this.BellEsc = ascii.GetString(new byte[] { 0x8 });                             
+        protected BaseTapePostProcessor()
+        {
+            Encoding ascii = Encoding.ASCII;
+            this.PagecutEsc = ascii.GetString(new byte[] {0x6});
+            this.StartEsc = ascii.GetString(new byte[] {0x7});
+            this.BellEsc = ascii.GetString(new byte[] {0x8});
         }
 
         /// <summary>
@@ -22,7 +22,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <param name="tape">Обрабатываемая лента</param>
         /// <returns>Сформированная для отправки принтеру строка</returns>
         public abstract string Process(ITape tape);
-        
+
         /// <summary>
         /// Установить/получить значение говорящее о том что необходимо 
         /// добавить в результат команду звонка 
@@ -35,22 +35,25 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// добавить в результат Esc-последовательности 
         /// </summary>
         public virtual bool UsePageEsc { get; set; }
-                
+
         /// <summary>
         /// Вернуть/установить esc-код обрыва страницы
         /// </summary>
         public string PagecutEsc { get; set; }
+
         /// <summary>
         /// Вернуть/установить esc-код начала печати 
         /// </summary>
         public string StartEsc { get; set; }
+
         /// <summary>
         /// Вернуть/установить esc-код звонка
         /// </summary>
-        public string BellEsc { get; set; }       
-       
+        public string BellEsc { get; set; }
+
 
         #region Перенос в DefaultTapeProcessor
+
 #warning // TODO:перенести в DefaultTapeProcessor
         /// <summary>
         /// Вернуть/установить esc-код пустой линии 
@@ -71,8 +74,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// Вернуть/установить значение говорящее о том если ли пустые линии
         /// </summary>
         public bool HasLinesParams { get; set; }
-#endregion Перенос в DefaultTapeProcessor
-        
-    }
+
+        #endregion Перенос в DefaultTapeProcessor
+
+        public static string PrepareForPrinting(string line)
+        {
+            return line.Replace ("\u00A0", " ");
+        }
+}
 
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Text;
 using System.Collections.Generic;
+using Resto.Framework.Common;
 
 
 namespace Resto.CashServer.Agent.Print.VirtualTape
@@ -31,7 +32,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <returns>Форматированная строка</returns>
         private string GetFormattedText(ITape tape)
         {
-            var lines = tape.GetLines();
+            var lines = tape.GetLines().ProcessEach(PrepareForPrinting);
             var sb = new StringBuilder(GetFormattedTextLength(tape.TotalLength, lines));
 
             sb.Append(base.StartEsc);            
