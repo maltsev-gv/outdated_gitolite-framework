@@ -13,7 +13,10 @@ namespace Resto.Framework.Common.CardProcessor
         List<string> OPOSBarcodeScanerName { get; set; }
         List<string> ComBarcodeScanerPort { get; set; }
         bool UseKeyboardBarcodeScaner { get; set; }
+
         string ComIikoCardPort { get; set; }
+        int? ComCardReaderBaudrate { get; set; }
+        int? ComCardReaderMinBytes { get; set; }
 
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
