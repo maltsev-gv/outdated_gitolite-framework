@@ -17,6 +17,9 @@ namespace Resto.Framework.Common.CardProcessor
         string ComIikoCardPort { get; set; }
         int? ComCardReaderBaudrate { get; set; }
         int? ComCardReaderMinBytes { get; set; }
+        string ComCardReaderPrefix { get; set; }
+        string ComCardReaderSuffix { get; set; }
+        bool ComCardReaderHex { get; set; }
 
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
