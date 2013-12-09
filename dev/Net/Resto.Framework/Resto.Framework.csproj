@@ -1192,7 +1192,6 @@
     <Compile Include="Src\WpfCommon\MarkupExtensions\DataContextHook.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\DateTimeExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\DecimalExtension.cs" />
-    <Compile Include="Src\WpfCommon\MarkupExtensions\GenericExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\GenericTypeExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\Int32Extension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\MergeStyleExtension.cs" />
