@@ -427,21 +427,27 @@ namespace Resto.Framework.UI.Common
                 }
             }
         }
+
         /// <summary>
         /// Загрузка настроек Layout UI
         /// </summary>
         public void LoadLayoutFromFile()
         {
             if (layoutHelper != null)
+            {
                 layoutHelper.LoadLayout();
+            }
         }
+
         /// <summary>
         /// Сохранение настроек Layout UI
         /// </summary>
         public void SaveLayoutToFile()
         {
             if (layoutHelper != null)
+            {
                 layoutHelper.SaveLayout();
+            }
         }
 
         #endregion Методы управления состоянием Layout
@@ -551,7 +557,7 @@ namespace Resto.Framework.UI.Common
             }
             catch (NullReferenceException ex)
             {
-                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
+                // Сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
                 Debug.Write(ex);
                 return false;
             }
@@ -791,7 +797,6 @@ namespace Resto.Framework.UI.Common
         /// Возвращает список записей грида в том порядке, в котором они отображаются на экране.
         /// </summary>
         /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
-        /// <returns></returns>
         public IEnumerable<T> GetRows<T>(bool visibleOnly) where T : class
         {
             GridView view = (GridView)MainView;

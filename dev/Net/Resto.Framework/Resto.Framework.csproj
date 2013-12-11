@@ -492,6 +492,13 @@
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperBuilder.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
@@ -698,13 +705,6 @@
     <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
-      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
-      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">

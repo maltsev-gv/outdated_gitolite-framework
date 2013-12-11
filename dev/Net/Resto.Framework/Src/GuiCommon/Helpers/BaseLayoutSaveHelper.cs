@@ -24,18 +24,16 @@ namespace Resto.Framework.UI.Common
 
     public abstract class BaseLayoutSaveHelper
     {
-        protected TreeList treeList;
-        protected GridControl gridControl;
-        protected abstract string SaveDir { get; }
-        protected string LayoutName { get; private set; }
-        public bool IsSaveLayout { get; set; }
+        #region Fields
 
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
-        protected static ILog LOG
-        {
-            get { return logWrapper.Log; }
-        }
+        protected TreeList treeList;
+        protected GridControl gridControl;
+
+        #endregion Fields
+
         #region Constructors
+
         public BaseLayoutSaveHelper(Control control, string uniqueLayoutName)
             : this(control, null, uniqueLayoutName)
         {
@@ -53,13 +51,47 @@ namespace Resto.Framework.UI.Common
 
             BeforeInitInternal();
             if (control is GridControl)
+            {
                 Initialize(control as GridControl, layoutCallback, restore);
+            }
             else if (control is TreeList)
+            {
                 Initialize(control as TreeList, layoutCallback, restore);
+            }
             else
+            {
                 throw new RestoException("LayoutSaveHelper doesn't support type " + control.GetType());
+            }
         }
-        #endregion
+
+        #endregion Constructors
+
+        #region Properties
+
+        public bool IsSaveLayout { get; set; }
+
+        protected static ILog LOG
+        {
+            get { return logWrapper.Log; }
+        }
+
+        protected string LayoutName { get; private set; }
+
+        protected abstract string SaveDir { get; }
+
+        /// <summary>
+        /// Возвращает суффикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
+        /// </summary>
+        protected abstract string FileNameSpecificSuffix { get; }
+
+        /// <summary>
+        /// Суффикс, добавляемый к имени файла в зависимости от пользователя
+        /// </summary>
+        protected abstract string UserSpecificSuffix { get; }
+
+        #endregion Properties
+
+        #region Methods
 
         private void BeforeInitInternal()
         {
@@ -79,12 +111,13 @@ namespace Resto.Framework.UI.Common
             treeList.ColumnChanged -= ChangeStateHandler;
             treeList.EndSorting -= ChangeStateHandler;
         }
+
         /// <summary>
         /// Чтение имени файла конфигурации Layout UI элемента
         /// </summary>
-        /// <param name="controlName"></param>
-        /// <param name="viewName"></param>
-        /// <returns></returns>
+        /// <param name="controlName">Имя сохраняемого компонента</param>
+        /// <param name="viewName">Имя вида сохраняемого компонента</param>
+        /// <returns>Путь к файлу конфигурации компонента и вида</returns>
         protected string GetConfigFileName(string controlName, string viewName)
         {
             // Реализовано 2 формата имени файлов конфигурации
@@ -103,14 +136,14 @@ namespace Resto.Framework.UI.Common
 
             string path = SaveDir + LayoutName + '$' + controlName;
 
-            if (string.IsNullOrEmpty(viewName) == false)
+            if (!string.IsNullOrEmpty(viewName))
             {
                 path += '$' + viewName;
             }
 
             string path1 = path + FileNameSpecificSuffix + ".xml";
             string path2 = path;
-            if (string.IsNullOrEmpty(UserSpecificSuffix) == false)
+            if (!string.IsNullOrEmpty(UserSpecificSuffix))
             {
                 path2 += '$' + UserSpecificSuffix;
             }
@@ -132,6 +165,7 @@ namespace Resto.Framework.UI.Common
 
             return path2;
         }
+
         private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore)
         {
             treeList = treeListParam;
@@ -142,7 +176,7 @@ namespace Resto.Framework.UI.Common
             {
                 try
                 {
-                    string filename = GetConfigFileName(treeList.Name, "");
+                    string filename = GetConfigFileName(treeList.Name, string.Empty);
                     treeList.RestoreLayoutFromXml(filename);
                 }
                 catch (Exception)
@@ -157,13 +191,21 @@ namespace Resto.Framework.UI.Common
         {
             gridControl = gridControlParam;
             if (!(gridControl.MainView is GridView))
+            {
                 throw new RestoException("LayoutSaveHelper cannot be used with non GridView views.");
+            }
             
             foreach (BaseView baseView in gridControl.ViewCollection)
             {
                 GridView gridView;
-                if (baseView is GridView) gridView = baseView as GridView;
-                else continue;
+                if (baseView is GridView)
+                {
+                    gridView = baseView as GridView;
+                }
+                else
+                {
+                    continue;
+                }
 
                 if (restore)
                 {
@@ -203,20 +245,7 @@ namespace Resto.Framework.UI.Common
             SaveLayout();
         }
 
-        /// <summary>
-        /// Возвращает суффикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
-        /// </summary>
-        protected virtual string FileNameSpecificSuffix
-        {
-            get { return ""; }
-        }
-        /// <summary>
-        /// Суффикс, добавляемый к имени файла в зависимости от пользователя
-        /// </summary>
-        protected virtual string UserSpecificSuffix
-        {
-            get { return ""; }
-        }
+        #endregion Methods
     }
 
     public class ColumnInfo
