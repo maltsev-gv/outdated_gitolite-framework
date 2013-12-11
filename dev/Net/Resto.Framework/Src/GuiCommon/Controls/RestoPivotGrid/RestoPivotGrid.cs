@@ -11,12 +11,14 @@ namespace Resto.Framework.UI.Common
 {
     public class RestoPivotGrid : PivotGridControl
     {
-        #region Dadta members
+        #region Data members
+
+        public event EventHandler<FieldExpandedEventArgs> FieldExpandedAll;
 
         private int maxRowAreaColumnWidthInTreeMode = 30;
         private bool mergeEmptyCellsInRowHeaderArea;
 
-        #endregion Dadta members
+        #endregion Data members
 
         #region Constructor
 
@@ -118,6 +120,14 @@ namespace Resto.Framework.UI.Common
         #endregion Overriden members              
         
         #region Event handlers
+
+        internal void RaiseFieldExpandedAll(PivotGridFieldBase field, bool expanded)
+        {
+            if (FieldExpandedAll != null)
+            {
+                FieldExpandedAll(this, new FieldExpandedEventArgs((PivotGridField) field, expanded));
+            }
+        }
 
         protected void OnCustomFieldUniqueValues(PivotGridCustomFieldUniqueValuesEventArgs args)
         {
