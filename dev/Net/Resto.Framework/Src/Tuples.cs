@@ -1,6 +1,4 @@
-﻿using Resto.Framework.Common;
-
-namespace Resto.Framework.Src
+﻿namespace Resto.Framework.Common
 {
     public static class Tuples
     {
