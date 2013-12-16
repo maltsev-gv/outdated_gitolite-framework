@@ -11,10 +11,14 @@ namespace Resto.Framework.Common.Barcodes
     public sealed class BarcodeEan13 : IBarcode, IEquatable<BarcodeEan13>
     {
         #region Fields
+
         private const string InternalBarcodePrefix = "2";
         private const int ZeroCharCode = '0';
-
+        public const int     ProductArticleMaxSize = 5;
+        public const decimal ProductAmountMin = 0m;
+        public const decimal ProductAmountMax = 99.999m;
         private readonly string barcodeString;
+
         #endregion
 
         #region Ctor
@@ -326,7 +330,7 @@ namespace Resto.Framework.Common.Barcodes
                                                       "productArticle must be digit string with 5 chars length");
 
             var roundedAmount = Math.Round(amount, 3, MidpointRounding.AwayFromZero);
-            if (roundedAmount <= 0m || roundedAmount > 99.999m)
+            if (roundedAmount <= ProductAmountMin || roundedAmount > ProductAmountMax)
                 throw new ArgumentOutOfRangeException("amount", amount, "amount value must be greater than zero and less or equal to 99.999");
 
 
