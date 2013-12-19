@@ -490,6 +490,7 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
