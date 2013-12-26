@@ -31,11 +31,7 @@ namespace Resto.Framework.Common
             if (offset + count > data.Length)
                 throw new ArgumentException("offset + count out of range");
 
-            var s = new StringBuilder(count * 2);
-            for (var i = offset; i <= offset + count - 1; i++)
-                s.Append(data[i].ToString("X02"));
-
-            return s.ToString();
+            return BitConverter.ToString(data, offset, count).Replace("-", string.Empty);
         }
     }
 }
