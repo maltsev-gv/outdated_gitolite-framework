@@ -8,7 +8,8 @@ namespace Resto.Framework.Common
     public sealed class Cache<TKey, TValue>
     {
         #region Fields
-        private readonly Dictionary<TKey, TValue> cache = new Dictionary<TKey, TValue>();
+
+        private readonly Dictionary<TKey, TValue> cache;
 
         private readonly Func<TKey, TValue> evaluator;
         #endregion
@@ -19,8 +20,19 @@ namespace Resto.Framework.Common
             if (evaluator == null)
                 throw new ArgumentNullException("evaluator");
 
+            cache = new Dictionary<TKey, TValue>();
             this.evaluator = evaluator;
         }
+
+        public Cache([NotNull] Func<TKey, TValue> evaluator, IEqualityComparer<TKey> equalityComparer)
+        {
+            if (evaluator == null)
+                throw new ArgumentNullException("evaluator");
+
+            cache = new Dictionary<TKey, TValue>(equalityComparer);
+            this.evaluator = evaluator;
+        }
+
         #endregion
 
         #region Props
