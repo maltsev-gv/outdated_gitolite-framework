@@ -490,6 +490,7 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
@@ -499,6 +500,7 @@
     <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\ActionOnceInvoker.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
@@ -1004,7 +1006,6 @@
     <Compile Include="Src\Common\XmlSerialization\Serializers\BasePrimitiveValueTypeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\BooleanSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ByValueSerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\Serializers\CompoundValueTypeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\DateTimeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\AggregateDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\BaseDeserializationContext.cs" />
@@ -1135,6 +1136,7 @@
     <Compile Include="Src\Localization\ResourceLoader.cs" />
     <Compile Include="Src\Maybe.cs" />
     <Compile Include="Src\TimeStamp.cs" />
+    <Compile Include="Src\Tuples.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncoderFactory.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElementImporter.cs" />
@@ -1192,7 +1194,6 @@
     <Compile Include="Src\WpfCommon\MarkupExtensions\DataContextHook.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\DateTimeExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\DecimalExtension.cs" />
-    <Compile Include="Src\WpfCommon\MarkupExtensions\GenericExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\GenericTypeExtension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\Int32Extension.cs" />
     <Compile Include="Src\WpfCommon\MarkupExtensions\MergeStyleExtension.cs" />
