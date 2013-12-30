@@ -1,30 +1,21 @@
 using System.IO;
 using System.Text;
 using DevExpress.XtraEditors;
-using JetBrains.Annotations;
 using Resto.Framework.Common.XmlSerialization;
-using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Src.GuiCommon.Controls.SplitContainterControl;
 
 namespace Resto.Framework.UI.Common.SplitContainterControl
 {
+    /// <summary>
+    /// Методы для работы с SplitContainerControl
+    /// </summary>
     public static class SplitContainerControlExtensions
     {
-        public static void UpdateSettings(this SplitContainerControl splitContainerControl, [NotNull] string uniqueLayoutName)
-        {
-            using (splitContainerControl.WithoutLayout())
-            {
-                if (LayoutSaveHelperBuilder.Factory != null)
-                {
-                    LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
-                        splitContainerControl,
-                        null,
-                        true,
-                        uniqueLayoutName);
-                }
-            }
-        }
-
+        /// <summary>
+        /// Восстанавливает layout контрола <paramref name="splitContainerControl"/> из xml-файла <paramref name="fileName"/>
+        /// </summary>
+        /// <param name="splitContainerControl">Контрол</param>
+        /// <param name="fileName">Имя XML-файла, хранящего layout</param>
         public static void RestoreLayoutFromXml(this SplitContainerControl splitContainerControl, string fileName)
         {
             if (!File.Exists(fileName)) return;
@@ -35,7 +26,25 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
                     var splitContainerControlSettings =
                         Serializer.Deserialize<SplitContainerControlSettings>(reader.ReadToEnd(), true);
                     splitContainerControl.SplitterPosition = splitContainerControlSettings.SplitterPosition;
-                    splitContainerControl.Update();
+                    splitContainerControl.PanelVisibility = splitContainerControlSettings.PanelVisibility;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Сохраняет layout контрола <paramref name="splitContainerControl"/> в xml-файл <paramref name="fileName"/>
+        /// </summary>
+        /// <param name="splitContainerControl">Контрол</param>
+        /// <param name="fileName">Имя XML-файла, в который необходимо сохранить layout</param>
+        public static void SaveLayoutToXml(this SplitContainerControl splitContainerControl, string fileName)
+        {
+            using (Stream file = new FileStream(fileName, FileMode.Create))
+            {
+                using (TextWriter writer = new StreamWriter(file, Encoding.UTF8))
+                {
+                    var settings = new SplitContainerControlSettings(splitContainerControl.SplitterPosition,
+                                                                     splitContainerControl.PanelVisibility);
+                    writer.Write(Serializer.GetXmlText(settings));
                 }
             }
         }
