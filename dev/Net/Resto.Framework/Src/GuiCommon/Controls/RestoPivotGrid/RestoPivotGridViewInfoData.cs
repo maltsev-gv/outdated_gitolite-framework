@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraPivotGrid.Data;
+﻿using DevExpress.XtraPivotGrid;
+using DevExpress.XtraPivotGrid.Data;
 using DevExpress.XtraPivotGrid.ViewInfo;
 
 namespace Resto.Framework.UI.Common
@@ -21,6 +22,16 @@ namespace Resto.Framework.UI.Common
         protected override PivotGridViewInfo CreateViewInfo()
         {
             return new RestoPivotGridViewInfo(this);
+        }
+
+        public override void ChangeFieldExpanded(PivotGridFieldBase field, bool expanded) 
+        {
+            base.ChangeFieldExpanded(field, expanded);
+            var control = (GridControl as RestoPivotGrid);
+            if (control != null)
+            {
+                control.RaiseFieldExpandedAll(field, expanded);   
+            }            
         }
     }
 }
