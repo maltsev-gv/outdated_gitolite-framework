@@ -322,6 +322,11 @@ namespace Resto.Framework.UI.Common
 
         #region Methods
 
+        private string GetDefaultLayoutName()
+        {
+            return Parent != null ? Parent.Name : string.Empty;
+        }
+
         protected override void CreateMainView()
         {
             base.CreateMainView();
@@ -385,7 +390,7 @@ namespace Resto.Framework.UI.Common
 
         public void CreateFieldChooser()
         {
-            string layoutName = Parent != null ? Parent.Name : string.Empty;
+            string layoutName = GetDefaultLayoutName();
             CreateFieldChooser(layoutName);
         }
 
@@ -396,7 +401,7 @@ namespace Resto.Framework.UI.Common
                 // Создание Helpera (если он еще не был создан)
                 if (layoutHelper == null)
                 {
-                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, delegate { }, true, uniqueLayoutName);
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, layoutCallBack, restoreLayout, uniqueLayoutName);
                 }
 
                 chooser = new FieldChooser(this, layoutHelper);
@@ -418,7 +423,7 @@ namespace Resto.Framework.UI.Common
         {
             if (LayoutSaveHelperBuilder.Factory != null)
             {
-                string layoutName = Parent != null ? Parent.Name : string.Empty;
+                string layoutName = GetDefaultLayoutName();
 
                 layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                     this,
@@ -473,7 +478,7 @@ namespace Resto.Framework.UI.Common
                         this,
                         layoutCallBack,
                         restoreLayout,
-                        uniqueLayoutName ?? (Parent != null ? Parent.Name : string.Empty));
+                        uniqueLayoutName ?? (GetDefaultLayoutName()));
 
                     if (useFieldChooser)
                     {
