@@ -393,6 +393,12 @@ namespace Resto.Framework.UI.Common
         {
             if (useFieldChooser)
             {
+                // Создание Helpera (если он еще не был создан
+                if (layoutHelper == null)
+                {
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, delegate { }, true, uniqueLayoutName);
+                }
+
                 chooser = new FieldChooser(this, layoutHelper);
                 chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
