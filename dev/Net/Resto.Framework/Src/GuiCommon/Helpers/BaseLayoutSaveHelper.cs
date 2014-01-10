@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Windows.Forms;
 using DevExpress.Data;
+using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraTreeList;
+using JetBrains.Annotations;
+using Resto.Framework.UI.Common.SplitContainterControl;
 using log4net;
 using Resto.Framework.Common;
 
@@ -25,6 +28,7 @@ namespace Resto.Framework.UI.Common
     {
         protected TreeList treeList;
         protected GridControl gridControl;
+        protected SplitContainerControl splitContainerControl;
         protected abstract string SaveDir { get; }
         protected string savePath;
         protected bool ignoreEvent;
@@ -52,9 +56,12 @@ namespace Resto.Framework.UI.Common
                 Initialize(control as GridControl, layoutCallback, restore, uniqueLayoutName);
             else if (control is TreeList)
                 Initialize(control as TreeList, layoutCallback, restore, uniqueLayoutName);
+            else if (control is SplitContainerControl)
+                Initialize(control as SplitContainerControl, layoutCallback, restore, uniqueLayoutName);
             else
                 throw new RestoException("LayoutSaveHelper doesn't support type " + control.GetType());
         }
+
         #endregion
 
         private void BeforeInitInternal()
@@ -74,6 +81,11 @@ namespace Resto.Framework.UI.Common
             treeList.ColumnWidthChanged -= ChangeStateHandler;
             treeList.ColumnChanged -= ChangeStateHandler;
             treeList.EndSorting -= ChangeStateHandler;
+        }
+
+        public void UnsubscribeSplitContainerControl()
+        {
+            splitContainerControl.SplitterPositionChanged -= ChangeStateHandler;
         }
 
         private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
@@ -129,6 +141,30 @@ namespace Resto.Framework.UI.Common
                 gridView.Layout += ChangeStateHandler;
             }
 
+        }
+
+        private void Initialize([NotNull] SplitContainerControl splitContainerControlParam, [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore, [NotNull] string uniqueLayoutName)
+        {
+            splitContainerControl = splitContainerControlParam;
+            splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
+
+            savePath = string.Format("{0}{1}${2}.xml", SaveDir, uniqueLayoutName, splitContainerControlParam.Name);
+            if (!restore) return;
+            try
+            {
+                ignoreEvent = true;
+                splitContainerControl.RestoreLayoutFromXml(savePath);
+            }
+            catch (Exception e)
+            {
+                LOG.Warn(e);
+                if (layoutCallback != null)
+                    layoutCallback();
+            }
+            finally
+            {
+                ignoreEvent = false;
+            }
         }
 
         public bool IgnoreEvent
