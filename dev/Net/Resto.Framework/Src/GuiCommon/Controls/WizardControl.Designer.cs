@@ -71,7 +71,7 @@ namespace Resto.Framework.UI.Common
             // panelControl1
             // 
             resources.ApplyResources(this.panelControl1, "panelControl1");
-            this.panelControl1.Appearance.BackColor = System.Drawing.Color.White;
+            this.panelControl1.Appearance.BackColor = ((System.Drawing.Color)(resources.GetObject("panelControl1.Appearance.BackColor")));
             this.panelControl1.Appearance.Options.UseBackColor = true;
             this.panelControl1.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelControl1.Controls.Add(this.lbPageDescription);
@@ -81,7 +81,6 @@ namespace Resto.Framework.UI.Common
             // lbPageDescription
             // 
             resources.ApplyResources(this.lbPageDescription, "lbPageDescription");
-            this.lbPageDescription.Appearance.Options.UseTextOptions = true;
             this.lbPageDescription.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
             this.lbPageDescription.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             this.lbPageDescription.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
@@ -90,8 +89,7 @@ namespace Resto.Framework.UI.Common
             // lbPageCaption
             // 
             resources.ApplyResources(this.lbPageCaption, "lbPageCaption");
-            this.lbPageCaption.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.lbPageCaption.Appearance.Options.UseFont = true;
+            this.lbPageCaption.Appearance.Font = ((System.Drawing.Font)(resources.GetObject("lbPageCaption.Appearance.Font")));
             this.lbPageCaption.Name = "lbPageCaption";
             // 
             // WizardControl
@@ -110,8 +108,8 @@ namespace Resto.Framework.UI.Common
             this.Name = "WizardControl";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.Shown += new System.EventHandler(this.WizardControl_Shown);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WizardControl_FormClosing);
+            this.Shown += new System.EventHandler(this.WizardControl_Shown);
             ((System.ComponentModel.ISupportInitialize)(this.panelControl)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControl1)).EndInit();
             this.panelControl1.ResumeLayout(false);
