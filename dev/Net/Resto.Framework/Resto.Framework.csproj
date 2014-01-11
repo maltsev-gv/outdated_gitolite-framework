@@ -494,6 +494,8 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlExtensions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlSettings.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ActionOnceInvoker.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
