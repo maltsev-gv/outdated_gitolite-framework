@@ -33,6 +33,8 @@ namespace Resto.Framework.UI.Common
         protected TreeList treeList;
         protected GridControl gridControl;
         protected SplitContainerControl splitContainerControl;
+        protected string savePath;
+        protected bool ignoreEvent;
 
         #endregion Fields
 
@@ -63,7 +65,9 @@ namespace Resto.Framework.UI.Common
                 Initialize(control as TreeList, layoutCallback, restore);
             }
             else if (control is SplitContainerControl)
-                Initialize(control as SplitContainerControl, layoutCallback, restore, uniqueLayoutName);
+            {
+                Initialize(control as SplitContainerControl, layoutCallback, restore);
+            }
             else
             {
                 throw new RestoException("LayoutSaveHelper doesn't support type " + control.GetType());
@@ -240,17 +244,17 @@ namespace Resto.Framework.UI.Common
 
         }
 
-        private void Initialize([NotNull] SplitContainerControl splitContainerControlParam, [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore, [NotNull] string uniqueLayoutName)
+        private void Initialize([NotNull] SplitContainerControl control, [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore)
         {
-            splitContainerControl = splitContainerControlParam;
+            splitContainerControl = control;
             splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
 
-            savePath = string.Format("{0}{1}${2}.xml", SaveDir, uniqueLayoutName, splitContainerControlParam.Name);
             if (!restore) return;
             try
             {
                 ignoreEvent = true;
-                splitContainerControl.RestoreLayoutFromXml(savePath);
+                string filename = GetConfigFileName(control.Name, "");
+                splitContainerControl.RestoreLayoutFromXml(filename);
             }
             catch (Exception e)
             {
