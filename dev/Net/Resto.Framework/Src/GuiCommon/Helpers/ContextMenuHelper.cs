@@ -1,51 +1,53 @@
-using System;
+п»їusing System;
 using DevExpress.XtraGrid.Menu;
 using DevExpress.Utils.Menu;
 
 namespace Resto.Framework.UI.Common
 {
     /// <summary>
-    /// Вспомогательный класс с общими методами работы с контекстным меню грида
+    /// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РєР»Р°СЃСЃ СЃ РѕР±С‰РёРјРё РјРµС‚РѕРґР°РјРё СЂР°Р±РѕС‚С‹ СЃ РєРѕРЅС‚РµРєСЃС‚РЅС‹Рј РјРµРЅСЋ РіСЂРёРґР°
     /// </summary>
     public static class ContextMenuHelper
     {
         /// <summary>
-        /// Добавить элемент меню
+        /// Р”РѕР±Р°РІРёС‚СЊ СЌР»РµРјРµРЅС‚ РјРµРЅСЋ
         /// </summary>
-        /// <param name="menu">Меню</param>
-        /// <param name="itemName">Название элемента</param>
-        /// <param name="dataObject">Объект, который будет передан в обработчик нажатия</param>
-        /// <param name="clickHandler">Обработчик нажатия элемента меню</param>
+        /// <param name="menu">РњРµРЅСЋ</param>
+        /// <param name="itemName">РќР°Р·РІР°РЅРёРµ СЌР»РµРјРµРЅС‚Р°</param>
+        /// <param name="dataObject">РћР±СЉРµРєС‚, РєРѕС‚РѕСЂС‹Р№ Р±СѓРґРµС‚ РїРµСЂРµРґР°РЅ РІ РѕР±СЂР°Р±РѕС‚С‡РёРє РЅР°Р¶Р°С‚РёСЏ</param>
+        /// <param name="clickHandler">РћР±СЂР°Р±РѕС‚С‡РёРє РЅР°Р¶Р°С‚РёСЏ СЌР»РµРјРµРЅС‚Р° РјРµРЅСЋ</param>
         public static void AddMenuItem(ViewMenu menu, string itemName, object dataObject,
             EventHandler clickHandler)
         {
-            AddMenuItem(menu, itemName, dataObject, clickHandler, false);
+            AddMenuItem(menu, itemName, dataObject, clickHandler, false, true);
         }
 
         /// <summary>
-        /// Добавить элемент меню
+        /// Р”РѕР±Р°РІРёС‚СЊ СЌР»РµРјРµРЅС‚ РјРµРЅСЋ
         /// </summary>
-        /// <param name="menu">Меню</param>
-        /// <param name="itemName">Название элемента</param>
-        /// <param name="dataObject">Объект, который будет передан в обработчик нажатия</param>
-        /// <param name="clickHandler">Обработчик нажатия элемента меню</param>
-        /// <param name="beginGroup">true - нарисовать линию-разделитель групп</param>
+        /// <param name="menu">РњРµРЅСЋ</param>
+        /// <param name="itemName">РќР°Р·РІР°РЅРёРµ СЌР»РµРјРµРЅС‚Р°</param>
+        /// <param name="dataObject">РћР±СЉРµРєС‚, РєРѕС‚РѕСЂС‹Р№ Р±СѓРґРµС‚ РїРµСЂРµРґР°РЅ РІ РѕР±СЂР°Р±РѕС‚С‡РёРє РЅР°Р¶Р°С‚РёСЏ</param>
+        /// <param name="clickHandler">РћР±СЂР°Р±РѕС‚С‡РёРє РЅР°Р¶Р°С‚РёСЏ СЌР»РµРјРµРЅС‚Р° РјРµРЅСЋ</param>
+        /// <param name="beginGroup">true - РЅР°СЂРёСЃРѕРІР°С‚СЊ Р»РёРЅРёСЋ-СЂР°Р·РґРµР»РёС‚РµР»СЊ РіСЂСѓРїРї</param>
+        /// <param name="isEnabled">true - СЌР»РµРјРµРЅС‚ РјРµРЅСЋ Р°РєС‚РёРІРµРЅ</param>
         public static void AddMenuItem(ViewMenu menu, string itemName, object dataObject, 
-            EventHandler clickHandler, bool beginGroup)
+            EventHandler clickHandler, bool beginGroup, bool isEnabled)
         {
             DXMenuItem menuItem = new DXMenuItem(itemName, clickHandler);
+            menuItem.Enabled = isEnabled;
             menuItem.BeginGroup = beginGroup;
             menuItem.Tag = dataObject;
             menu.Items.Add(menuItem);
         }
 
         /// <summary>
-        /// Проверить корректность вызывающего объекта, определить объект данных
+        /// РџСЂРѕРІРµСЂРёС‚СЊ РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚СЊ РІС‹Р·С‹РІР°СЋС‰РµРіРѕ РѕР±СЉРµРєС‚Р°, РѕРїСЂРµРґРµР»РёС‚СЊ РѕР±СЉРµРєС‚ РґР°РЅРЅС‹С…
         /// </summary>
-        /// <typeparam name="T">Тип объекта данных</typeparam>
-        /// <param name="sender">вызывающий объект</param>
-        /// <param name="dataObject">объект данных</param>
-        /// <returns>true - вызывающий объект является элементом меню и содержит корректный объект данных</returns>
+        /// <typeparam name="T">РўРёРї РѕР±СЉРµРєС‚Р° РґР°РЅРЅС‹С…</typeparam>
+        /// <param name="sender">РІС‹Р·С‹РІР°СЋС‰РёР№ РѕР±СЉРµРєС‚</param>
+        /// <param name="dataObject">РѕР±СЉРµРєС‚ РґР°РЅРЅС‹С…</param>
+        /// <returns>true - РІС‹Р·С‹РІР°СЋС‰РёР№ РѕР±СЉРµРєС‚ СЏРІР»СЏРµС‚СЃСЏ СЌР»РµРјРµРЅС‚РѕРј РјРµРЅСЋ Рё СЃРѕРґРµСЂР¶РёС‚ РєРѕСЂСЂРµРєС‚РЅС‹Р№ РѕР±СЉРµРєС‚ РґР°РЅРЅС‹С…</returns>
         public static bool CheckMenuItem<T>(object sender, out T dataObject)
         {
             dataObject = default(T);

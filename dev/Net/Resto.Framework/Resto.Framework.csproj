@@ -493,6 +493,9 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlExtensions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlSettings.cs" />
     <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -682,7 +685,6 @@
     <Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
       <SubType>Form</SubType>
