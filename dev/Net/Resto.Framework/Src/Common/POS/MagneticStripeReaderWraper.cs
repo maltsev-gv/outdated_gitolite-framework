@@ -21,10 +21,10 @@ namespace Resto.Framework.POS
         private static MagneticStripeReader instance;
         private Msr currentMSR;
 
-        public MagneticStripeReader(Msr currentMSR,string serviceObjectName)
+        public MagneticStripeReader(Msr currentMSR, string serviceObjectName)
         {
             if (string.IsNullOrEmpty(serviceObjectName) || serviceObjectName == MsrErrorName)
-               return;
+                return;
             this.currentMSR = currentMSR;
             if (!activatedMSRs.Contains(serviceObjectName))
             {
@@ -106,9 +106,10 @@ namespace Resto.Framework.POS
 
         public static void Deactivate()
         {
-            if ((instance != null) && (instance.currentMSR != null))
+            if (instance != null && instance.currentMSR != null)
             {
-                instance.currentMSR.Close();
+                if (instance.currentMSR.State != ControlState.Closed)
+                    instance.currentMSR.Close();
                 instance.currentMSR = null;
             }
         }
