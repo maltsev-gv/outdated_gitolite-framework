@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Windows.Forms;
 using DevExpress.Data;
 using DevExpress.XtraEditors;
@@ -26,19 +27,19 @@ namespace Resto.Framework.UI.Common
 
     public abstract class BaseLayoutSaveHelper
     {
+        #region Fields
+
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
         protected TreeList treeList;
         protected GridControl gridControl;
         protected SplitContainerControl splitContainerControl;
-        protected abstract string SaveDir { get; }
         protected string savePath;
         protected bool ignoreEvent;
 
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
-        protected static ILog LOG
-        {
-            get { return logWrapper.Log; }
-        }
+        #endregion Fields
+
         #region Constructors
+
         public BaseLayoutSaveHelper(Control control, string uniqueLayoutName)
             : this(control, null, uniqueLayoutName)
         {
@@ -51,18 +52,56 @@ namespace Resto.Framework.UI.Common
 
         public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
+            LayoutName   = uniqueLayoutName;
+            IsSaveLayout = true;
+
             BeforeInitInternal();
             if (control is GridControl)
-                Initialize(control as GridControl, layoutCallback, restore, uniqueLayoutName);
+            {
+                Initialize(control as GridControl, layoutCallback, restore);
+            }
             else if (control is TreeList)
-                Initialize(control as TreeList, layoutCallback, restore, uniqueLayoutName);
+            {
+                Initialize(control as TreeList, layoutCallback, restore);
+            }
             else if (control is SplitContainerControl)
-                Initialize(control as SplitContainerControl, layoutCallback, restore, uniqueLayoutName);
+            {
+                Initialize(control as SplitContainerControl, layoutCallback, restore);
+            }
             else
+            {
                 throw new RestoException("LayoutSaveHelper doesn't support type " + control.GetType());
+            }
         }
 
-        #endregion
+        #endregion Constructors
+
+        #region Properties
+
+        public bool IsSaveLayout { get; set; }
+
+        protected static ILog LOG
+        {
+            get { return logWrapper.Log; }
+        }
+
+        protected string LayoutName { get; private set; }
+
+        protected abstract string SaveDir { get; }
+
+        /// <summary>
+        /// Возвращает суффикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
+        /// </summary>
+        protected abstract string FileNameSpecificSuffix { get; }
+
+        /// <summary>
+        /// Суффикс, добавляемый к имени файла в зависимости от пользователя
+        /// </summary>
+        protected abstract string UserSpecificSuffix { get; }
+
+        #endregion Properties
+
+        #region Methods
 
         private void BeforeInitInternal()
         {
@@ -87,19 +126,72 @@ namespace Resto.Framework.UI.Common
         {
             splitContainerControl.SplitterPositionChanged -= ChangeStateHandler;
         }
+        /// <summary>
+        /// Чтение имени файла конфигурации Layout UI элемента
+        /// </summary>
+        /// <param name="controlName">Имя сохраняемого компонента</param>
+        /// <param name="viewName">Имя вида сохраняемого компонента</param>
+        /// <returns>Путь к файлу конфигурации компонента и вида</returns>
+        protected string GetConfigFileName(string controlName, string viewName)
+        {
+            // Реализовано 2 формата имени файлов конфигурации
+            // 
+            // 1. layoutName$controlName$viewName_{culture}.xml
+            // 2. layoutName$controlName$viewName$userLogin_{culture}.xml
+            // 
 
-        private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
+            // Пример:
+            // 1. UserListGrid$userGridControl$gVMain_ru-RU.xml
+            //    UserListGrid$userGridControl$gVMain_ru-RU.xml 
+            // 2. UserListGrid$userGridControl$gVMain$admin_ru-RU.xml
+            //    UserListGrid$userGridControl$gVMain$director_ru-RU.xml 
+            // 
+            // 2-й формат добавлен по задаче RMS-30917
+
+            string path = SaveDir + LayoutName + '$' + controlName;
+
+            if (!string.IsNullOrEmpty(viewName))
+            {
+                path += '$' + viewName;
+            }
+
+            string path1 = path + FileNameSpecificSuffix + ".xml";
+            string path2 = path;
+            if (!string.IsNullOrEmpty(UserSpecificSuffix))
+            {
+                path2 += '$' + UserSpecificSuffix;
+            }
+            path2 += FileNameSpecificSuffix + ".xml";
+
+            // Проверка существования файла конфигурации формата 2
+            if (File.Exists(path2))
+            {
+                // Файл формата 2 существует. 
+                return path2;
+            }
+
+            // Проверка существования файла конфигурации формата 1
+            if (File.Exists(path1))
+            {
+                // Создание файла формата 2 на базе файла конфигурации формата 1
+                File.Copy(path1, path2);
+            }
+
+            return path2;
+        }
+
+        private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore)
         {
             treeList = treeListParam;
             treeList.ColumnWidthChanged += ChangeStateHandler;
             treeList.ColumnChanged += ChangeStateHandler;
             treeList.EndSorting += ChangeStateHandler;
-            savePath = SaveDir + uniqueLayoutName + '$' + treeList.Name + FileNameSpecificSuffix + ".xml";
             if (restore)
             {
                 try
                 {
-                    treeList.RestoreLayoutFromXml(savePath);
+                    string filename = GetConfigFileName(treeList.Name, string.Empty);
+                    treeList.RestoreLayoutFromXml(filename);
                 }
                 catch (Exception)
                 {
@@ -109,23 +201,32 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void Initialize(GridControl gridControlParam, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
+        private void Initialize(GridControl gridControlParam, DefaultLayoutCallback layoutCallback, bool restore)
         {
             gridControl = gridControlParam;
             if (!(gridControl.MainView is GridView))
+            {
                 throw new RestoException("LayoutSaveHelper cannot be used with non GridView views.");
-            savePath = SaveDir + uniqueLayoutName + '$' + gridControl.Name + '$';
+            }
+            
             foreach (BaseView baseView in gridControl.ViewCollection)
             {
                 GridView gridView;
-                if (baseView is GridView) gridView = baseView as GridView;
-                else continue;
+                if (baseView is GridView)
+                {
+                    gridView = baseView as GridView;
+                }
+                else
+                {
+                    continue;
+                }
 
                 if (restore)
                 {
                     try
                     {
-                        RestoreViewLayout(gridView, savePath + gridView.Name + FileNameSpecificSuffix + ".xml");
+                        string filename = GetConfigFileName(gridControl.Name, gridView.Name);
+                        RestoreViewLayout(gridView, filename);
                     }
                     catch (Exception)
                     {
@@ -143,17 +244,17 @@ namespace Resto.Framework.UI.Common
 
         }
 
-        private void Initialize([NotNull] SplitContainerControl splitContainerControlParam, [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore, [NotNull] string uniqueLayoutName)
+        private void Initialize([NotNull] SplitContainerControl control, [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore)
         {
-            splitContainerControl = splitContainerControlParam;
+            splitContainerControl = control;
             splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
 
-            savePath = string.Format("{0}{1}${2}.xml", SaveDir, uniqueLayoutName, splitContainerControlParam.Name);
             if (!restore) return;
             try
             {
                 ignoreEvent = true;
-                splitContainerControl.RestoreLayoutFromXml(savePath);
+                string filename = GetConfigFileName(control.Name, "");
+                splitContainerControl.RestoreLayoutFromXml(filename);
             }
             catch (Exception e)
             {
@@ -176,6 +277,7 @@ namespace Resto.Framework.UI.Common
         protected abstract void RestoreViewLayout(ColumnView gridView, string fileName);
 
         public abstract void SaveLayout();
+        public abstract void LoadLayout();
 
         void gridView_DragObjectDrop(object sender, DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs e)
         {
@@ -187,14 +289,7 @@ namespace Resto.Framework.UI.Common
             SaveLayout();
         }
 
-        /// <summary>
-        /// Возвращает суффикс для имени файла. Может использоваться в потомках для добавления специфики к имени файла.
-        /// </summary>
-        protected virtual string FileNameSpecificSuffix
-        {
-            get { return ""; }
-        }
-
+        #endregion Methods
     }
 
     public class ColumnInfo
