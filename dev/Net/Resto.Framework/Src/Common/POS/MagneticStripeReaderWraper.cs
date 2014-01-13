@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using Microsoft.PointOfService;
@@ -11,7 +10,7 @@ namespace Resto.Framework.POS
     /// <summary>
     /// Обертка для кардридера, позволяет подписаться на события прокатки карт
     /// </summary>
-    public class MagneticStripeReader : IDisposable
+    public sealed class MagneticStripeReader
     {
         private const int CLAIM_TIMEOUT = 1000;
         public const string MsrErrorName = "[Error]";
@@ -50,15 +49,6 @@ namespace Resto.Framework.POS
             }
             this.currentMSR.DataEvent += OnMSRDataEvent;
         }
-
-        #region IDisposable Members
-
-        public void Dispose()
-        {
-            Deactivate();
-        }
-
-        #endregion
 
         /// <summary>
         /// Событие, вызываемое при прокатке карты
@@ -108,15 +98,9 @@ namespace Resto.Framework.POS
         {
             if (instance != null && instance.currentMSR != null)
             {
-                if (instance.currentMSR.State != ControlState.Closed)
-                    instance.currentMSR.Close();
+                instance.currentMSR.Close();
                 instance.currentMSR = null;
             }
-        }
-
-        ~MagneticStripeReader()
-        {
-            Deactivate();
         }
     }
 }
