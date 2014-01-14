@@ -148,12 +148,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        public bool IgnoreEvent
-        {
-            get { return lsh.IgnoreEvent; }
-            set { lsh.IgnoreEvent = value; }
-        }
-
         public void SetLayoutSaveHelper(BaseLayoutSaveHelper helper, EventHandler defaultLayoutClicked)
         {
             lsh = helper;

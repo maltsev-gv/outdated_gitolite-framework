@@ -493,6 +493,16 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlExtensions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlSettings.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperBuilder.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\ActionOnceInvoker.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
@@ -675,7 +685,6 @@
     <Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
       <SubType>Form</SubType>
@@ -700,13 +709,6 @@
     <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
-      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
-      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
