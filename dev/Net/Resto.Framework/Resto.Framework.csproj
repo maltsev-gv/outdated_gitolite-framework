@@ -247,6 +247,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\TimeZones.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -255,8 +260,10 @@
     <Compile Include="Properties\VersionInfo.cs" />
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDescriptionAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
-    <Compile Include="Src\Common\CallerInformationAttributes.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
@@ -285,6 +292,7 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
+    <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
     <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
@@ -375,7 +383,6 @@
     <Compile Include="Src\Common\Helpers\UserProfilesHelper.cs" />
     <Compile Include="Src\Common\Helpers\Win32KernelObjectsHelper.cs" />
     <Compile Include="Src\Common\ICustomCollections.cs" />
-    <Compile Include="Src\Common\IDiscountTypeManager.cs" />
     <Compile Include="Src\Common\Interval.cs" />
     <Compile Include="Src\Common\ISupportAsyncUpdate.cs" />
     <Compile Include="Src\Common\IWorkerState.cs" />
@@ -476,12 +483,14 @@
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
     <Compile Include="Src\Common\WINAPI.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
     <Compile Include="Src\Common\XML\FloatConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
@@ -914,11 +923,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CurrencyResources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
     <Compile Include="Src\Common\Barcodes\ArbitraryBarcode.cs" />
     <Compile Include="Src\Common\Barcodes\IBarcode.cs" />
     <Compile Include="Src\Common\CardProcessor\MaskMatcher.cs" />
@@ -1001,7 +1005,6 @@
     <Compile Include="Src\Common\XmlSerialization\Serializers\BasePrimitiveValueTypeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\BooleanSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ByValueSerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\Serializers\CompoundValueTypeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\DateTimeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\AggregateDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\BaseDeserializationContext.cs" />
@@ -1060,7 +1063,6 @@
     <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
     <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
-    <Compile Include="Src\Common\Print\CustomMarkup\IChequeMarkupItem.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\CellSpacingAttr.cs" />
@@ -1133,6 +1135,7 @@
     <Compile Include="Src\Localization\ResourceLoader.cs" />
     <Compile Include="Src\Maybe.cs" />
     <Compile Include="Src\TimeStamp.cs" />
+    <Compile Include="Src\Tuples.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncoderFactory.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElement.cs" />
     <Compile Include="Src\WcfCommon\Compression\GZipMessageEncodingBindingElementImporter.cs" />

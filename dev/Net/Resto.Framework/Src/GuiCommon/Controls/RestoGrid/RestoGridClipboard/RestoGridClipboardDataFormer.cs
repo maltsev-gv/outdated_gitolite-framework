@@ -117,7 +117,9 @@ namespace Resto.Framework.UI.Common
             }
             //Защита от косячного кода )
             //который позволяет удалять последнюю "пустую" строку
-            if (dataSource.Count == 0)
+            if (dataSource.Count == 0
+                // "защита" не нужна, если мы пользуемся нормальным человеческим new item row
+                && (gridView == null || gridView.OptionsView == null || gridView.OptionsView.NewItemRowPosition == NewItemRowPosition.None))
             {
                 Type t = dataSource.GetType();
                 if (t.IsGenericType && t.GetGenericArguments().Count() > 0)

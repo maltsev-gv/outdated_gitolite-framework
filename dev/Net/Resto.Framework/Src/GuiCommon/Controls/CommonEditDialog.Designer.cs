@@ -30,6 +30,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CommonEditDialog));
             this.panelControlMain = new DevExpress.XtraEditors.PanelControl();
             this.panelControlButtons = new DevExpress.XtraEditors.PanelControl();
             this.textValidationInfo = new DevExpress.XtraEditors.TextEdit();
@@ -43,76 +44,53 @@ namespace Resto.Framework.UI.Common
             // 
             // panelControlMain
             // 
-            this.panelControlMain.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowOnly;
             this.panelControlMain.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            this.panelControlMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelControlMain.Location = new System.Drawing.Point(0, 0);
+            resources.ApplyResources(this.panelControlMain, "panelControlMain");
             this.panelControlMain.Name = "panelControlMain";
-            this.panelControlMain.Size = new System.Drawing.Size(217, 170);
-            this.panelControlMain.TabIndex = 0;
             // 
             // panelControlButtons
             // 
-            this.panelControlButtons.Appearance.BackColor = System.Drawing.SystemColors.Control;
+            this.panelControlButtons.Appearance.BackColor = ((System.Drawing.Color)(resources.GetObject("panelControlButtons.Appearance.BackColor")));
             this.panelControlButtons.Appearance.Options.UseBackColor = true;
-            this.panelControlButtons.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowOnly;
             this.panelControlButtons.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             this.panelControlButtons.Controls.Add(this.textValidationInfo);
             this.panelControlButtons.Controls.Add(this.simpleButtonCancel);
             this.panelControlButtons.Controls.Add(this.simpleButtonOk);
-            this.panelControlButtons.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelControlButtons.Location = new System.Drawing.Point(0, 170);
+            resources.ApplyResources(this.panelControlButtons, "panelControlButtons");
             this.panelControlButtons.Name = "panelControlButtons";
-            this.panelControlButtons.Size = new System.Drawing.Size(217, 94);
-            this.panelControlButtons.TabIndex = 1;
             // 
             // textValidationInfo
             // 
-            this.textValidationInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                        | System.Windows.Forms.AnchorStyles.Right)));
-            this.textValidationInfo.Location = new System.Drawing.Point(7, 7);
+            resources.ApplyResources(this.textValidationInfo, "textValidationInfo");
             this.textValidationInfo.Name = "textValidationInfo";
-            this.textValidationInfo.Properties.Appearance.ForeColor = System.Drawing.Color.DarkRed;
+            this.textValidationInfo.Properties.Appearance.ForeColor = ((System.Drawing.Color)(resources.GetObject("textValidationInfo.Properties.Appearance.ForeColor")));
             this.textValidationInfo.Properties.Appearance.Options.UseForeColor = true;
             this.textValidationInfo.Properties.ReadOnly = true;
-            this.textValidationInfo.Size = new System.Drawing.Size(202, 20);
-            this.textValidationInfo.TabIndex = 0;
             // 
             // simpleButtonCancel
             // 
-            this.simpleButtonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            resources.ApplyResources(this.simpleButtonCancel, "simpleButtonCancel");
             this.simpleButtonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.simpleButtonCancel.Location = new System.Drawing.Point(130, 59);
             this.simpleButtonCancel.Name = "simpleButtonCancel";
-            this.simpleButtonCancel.Size = new System.Drawing.Size(75, 23);
-            this.simpleButtonCancel.TabIndex = 1;
-            this.simpleButtonCancel.Text = CurrencyResources.Cancellation;
             // 
             // simpleButtonOk
             // 
-            this.simpleButtonOk.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            resources.ApplyResources(this.simpleButtonOk, "simpleButtonOk");
             this.simpleButtonOk.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.simpleButtonOk.Location = new System.Drawing.Point(49, 59);
             this.simpleButtonOk.Name = "simpleButtonOk";
-            this.simpleButtonOk.Size = new System.Drawing.Size(75, 23);
-            this.simpleButtonOk.TabIndex = 0;
-            this.simpleButtonOk.Text = CurrencyResources.Save;
             // 
             // CommonEditDialog
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(217, 264);
             this.Controls.Add(this.panelControlMain);
             this.Controls.Add(this.panelControlButtons);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(150, 200);
             this.Name = "CommonEditDialog";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             ((System.ComponentModel.ISupportInitialize)(this.panelControlMain)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panelControlButtons)).EndInit();
             this.panelControlButtons.ResumeLayout(false);

@@ -79,6 +79,12 @@ namespace Resto.Framework.UI.Common
         {
             List<int> result = new List<int>();
             int fRowIndex = gridView.FocusedRowHandle;
+            
+            if (fRowIndex == DevExpress.XtraGrid.GridControl.NewItemRowHandle)
+            {
+                fRowIndex = gridView.RowCount - 1;
+            }
+
             if (fRowIndex < 0)
                 fRowIndex = 0;
             IList dataSource = gridView.DataSource as IList;

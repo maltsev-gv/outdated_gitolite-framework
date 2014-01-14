@@ -11,12 +11,14 @@ namespace Resto.Framework.UI.Common
 {
     public class RestoPivotGrid : PivotGridControl
     {
-        #region Dadta members
+        #region Data members
+
+        public event EventHandler<FieldExpandedEventArgs> FieldExpandedAll;
 
         private int maxRowAreaColumnWidthInTreeMode = 30;
         private bool mergeEmptyCellsInRowHeaderArea;
 
-        #endregion Dadta members
+        #endregion Data members
 
         #region Constructor
 
@@ -118,6 +120,14 @@ namespace Resto.Framework.UI.Common
         #endregion Overriden members              
         
         #region Event handlers
+
+        internal void RaiseFieldExpandedAll(PivotGridFieldBase field, bool expanded)
+        {
+            if (FieldExpandedAll != null)
+            {
+                FieldExpandedAll(this, new FieldExpandedEventArgs((PivotGridField) field, expanded));
+            }
+        }
 
         protected void OnCustomFieldUniqueValues(PivotGridCustomFieldUniqueValuesEventArgs args)
         {
@@ -269,21 +279,25 @@ namespace Resto.Framework.UI.Common
                 const int offset = 10;
                 List<PivotGridField> fieldsTree = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag != null).ToList();
                 List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag == null).ToList();
-                PivotGridField fieldWithMaxWidth = fieldsTree.MaxBy(f => (f.AreaIndex - fields.Count) * maxRowAreaColumnWidthInTreeMode + f.Width).First();
-                int maxWidth = (fieldWithMaxWidth.AreaIndex - 1) * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
-                int maxWidthRowArea = (fieldsTree.Count) * maxRowAreaColumnWidthInTreeMode;
 
-                foreach (var pivotGridField in fieldsTree)
+                if (fieldsTree.Any())
                 {
-                    pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
-                }
+                    PivotGridField fieldWithMaxWidth = fieldsTree.MaxBy(f => (f.AreaIndex - fields.Count) * maxRowAreaColumnWidthInTreeMode + f.Width).First();
+                    int maxWidth = (fieldWithMaxWidth.AreaIndex - 1) * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
+                    int maxWidthRowArea = (fieldsTree.Count) * maxRowAreaColumnWidthInTreeMode;
 
-                // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
-                if (maxWidth >= maxWidthRowArea)
-                {
-                    fieldsTree.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
+                    foreach (var pivotGridField in fieldsTree)
+                    {
+                        pivotGridField.Width = maxRowAreaColumnWidthInTreeMode;
+                    }
+
+                    // необходимо увеличить длину последней колонки, если самая максимальная из предыдущих может выйти за пределы всей области
+                    if (maxWidth >= maxWidthRowArea)
+                    {
+                        fieldsTree.TakeLast(1).First().Width += maxWidth - maxWidthRowArea;
+                    }
+                    fieldsTree.TakeLast(1).First().Width += offset;
                 }
-                fieldsTree.TakeLast(1).First().Width += offset;
             }
             OptionsCustomization.AllowResizing = !enable;
             TreeMode = enable;

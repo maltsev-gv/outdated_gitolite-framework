@@ -12,8 +12,6 @@ namespace Resto.Framework.Data
 
         private long localId = -1;
 
-        private int? lastModifiedHash;
-
         public bool Deleted
         {
             get { return deleted; }
@@ -24,13 +22,6 @@ namespace Resto.Framework.Data
         {
             get { return localId; }
             set { localId = value; }
-        }
-
-        [Obsolete("Hashcodes are not intended to use between machines and app executions. Hashcodes of the same object may differ, hashcodes of different objects may equal")]
-        public int? LastModifiedHash
-        {
-            get { return lastModifiedHash; }
-            set { lastModifiedHash = value; }
         }
 
         public PersistedEntity()
