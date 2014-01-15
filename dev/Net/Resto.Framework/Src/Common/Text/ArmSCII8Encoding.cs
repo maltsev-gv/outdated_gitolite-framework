@@ -3,6 +3,9 @@ using System.Text;
 
 namespace Resto.Framework.Text
 {
+    /// <summary>
+    /// Represents ArmSCII-8 encoding
+    /// </summary>
     public class ArmSCII8Encoding : Encoding
     {
         #region const
@@ -237,24 +240,22 @@ namespace Resto.Framework.Text
 
         public virtual string GetName()
         {
-            return "ArmSCII-8";
+            return Name;
         }
 
         /// <summary>
-        /// Преобразовать Unicode-символ в символ в кодовой странице ArmSCII
-        /// Таблица замены тестировалась на принтере
-        /// Для другой модели принтера, возможно, понадобиться корректировка таблицы 
+        /// Converts Unicode character to character into ArmSCII-8 codepage
         /// </summary>
-        /// <param name="symbol">Unicode-символ</param>
-        /// <returns>символ в кодовой странице ArmSCII </returns>
+        /// <param name="symbol">Unicode-character</param>
+        /// <returns>characted in ArmSCII-8 codepage </returns>
         protected virtual byte ConvertCharToByte(int symbol)
         {
             // Uppercase chars
             if (symbol >= 0x0531 && symbol <= 0x0556)
-                return (byte)((symbol - 0x0531) * 2 + 0xB2);
+                return (byte) ((symbol - 0x0531)*2 + 0xB2);
             // Lowercase chars
             if (symbol >= 0x0561 && symbol <= 0x0586)
-                return (byte)((symbol - 0x0561) * 2 + 0xB3);
+                return (byte) ((symbol - 0x0561)*2 + 0xB3);
             switch (symbol)
             {
                 case 0x0589: //armfullstop
@@ -312,77 +313,77 @@ namespace Resto.Framework.Text
                 default:
                     if (symbol <= 0x7F)
                         return (byte) symbol;
-                    return 0x3F; // print "?" for unknown symbols
+                    return 0x3F; // print "?" for unknown characters
             }
         }
 
         /// <summary>
-        /// Преобразовать символ в кодовой странице ArmSCII в Unicode-символ
+        /// Converts character in ArmSCII-8 codepage into Unicode character
         /// </summary>
-        /// <param name="symbol">символ в кодовой странице ArmSCII</param>
-        /// <returns>Unicode-символ</returns>
+        /// <param name="symbol">character in ArmSCII-8 codepage</param>
+        /// <returns>Unicode character</returns>
         protected virtual char ConvertByteToChar(byte symbol)
         {
+            //Uppercase and lowercase characters
+            if (symbol >= 0xB2 && symbol <= 0xFD)
+                return (char) (0x0531 + (symbol - 0xB2)/2 + (((symbol - 0xB2)%2) == 0 ? 0 : 0x30));
             switch (symbol)
             {
                 case 0xA3: //armfullstop
-                    return (char)0x0589;
+                    return (char) 0x0589;
                 case 0xA4: //armparenright
-                    return (char)0x0029;
+                    return (char) 0x0029;
                 case 0xA5: //armparenleft
-                    return (char)0x0028;
+                    return (char) 0x0028;
                 case 0xA6: //armquotright
-                    return (char)0x00BB;
+                    return (char) 0x00BB;
                 case 0xA7: //armquotleft
-                    return (char)0x00AB;
+                    return (char) 0x00AB;
                 case 0xA8: //armemdash
-                    return (char)0x2015;
+                    return (char) 0x2015;
                 case 0xA9: //armdot
-                    return (char)0x2024;
+                    return (char) 0x2024;
                 case 0xAA: //armsep
-                    return (char)0x055D;
+                    return (char) 0x055D;
                 case 0xAB: //armcomma
-                    return (char)0x002C;
+                    return (char) 0x002C;
                 case 0xAC: //armendash
-                    return (char)0x2010;
+                    return (char) 0x2010;
                 case 0xA2: //armsection
-                    return (char)0x00A7;
+                    return (char) 0x00A7;
                 case 0x85: //Dagger
-                    return (char)0x2020;
+                    return (char) 0x2020;
                 case 0x86: //Double Dagger 
-                    return (char)0x2021;
+                    return (char) 0x2021;
                 case 0x88: //per mile sign
-                    return (char)0x2030;
+                    return (char) 0x2030;
                 case 0x83: //двойные нижние кавычки
-                    return (char)0x201E;
+                    return (char) 0x201E;
                 case 0xAE: //armellipsis 
-                    return (char)0x2026;
+                    return (char) 0x2026;
                 case 0xFE: //armapostrophe
-                    return (char)0x055A;
+                    return (char) 0x055A;
                 case 0xB0: //armaccent
-                    return (char)0x055B;
+                    return (char) 0x055B;
                 case 0xAF: //armexclam
-                    return (char)0x055C;
+                    return (char) 0x055C;
                 case 0xB1: //armquestion
-                    return (char)0x055E;
+                    return (char) 0x055E;
                 case 0xAD: //armyentamna
-                    return (char)0x058A;
+                    return (char) 0x058A;
                 default:
                     if (symbol <= 0x7F)
                         return (char) symbol;
-                    if (symbol >= 0xB2 && symbol <= 0xFD)
-                        return (char) (0x0531 + (symbol - 0xB2)/2 + (((symbol - 0xB2)%2) == 0 ? 0 : 0x30));
-                    return (char)0x3F; // print "?" for unknown symbols
+                    return (char) 0x3F; // print "?" for unknown characters
             }
         }
 
-  #endregion
+        #endregion
     }
 
 
     /// <summary>
-    /// ArmSCII8Encoding class. Преобразовать Unicode символы в последовательность байтов в 
-    /// армянской кодировке ArmSCII-8
+    /// Represents ArmSCII-8a encoding
     /// </summary>
     public class ArmSCII8aEncoding : ArmSCII8Encoding
     {
@@ -398,6 +399,7 @@ namespace Resto.Framework.Text
         {
             get { return Name; }
         }
+
         #endregion
 
         #region Methods
@@ -465,39 +467,39 @@ namespace Resto.Framework.Text
             switch (symbol)
             {
                 case 0x29: //armparenright
-                    return (char)0x0029;
+                    return (char) 0x0029;
                 case 0x28: //armparenleft
-                    return (char)0x0028;
+                    return (char) 0x0028;
                 case 0xAF: //armquotright
-                    return (char)0x00BB;
+                    return (char) 0x00BB;
                 case 0xAE: //armquotleft
-                    return (char)0x00AB;
+                    return (char) 0x00AB;
                 case 0x5F: //armemdash
-                    return (char)0x2015;
+                    return (char) 0x2015;
                 case 0x60: //armsep
-                    return (char)0x055D;
+                    return (char) 0x055D;
                 case 0xAB: //armcomma
-                    return (char)0x002C;
+                    return (char) 0x002C;
                 case 0x2D: //armendash
-                    return (char)0x2010;
+                    return (char) 0x2010;
                 case 0x85: //Dagger
-                    return (char)0x2020;
+                    return (char) 0x2020;
                 case 0x86: //Double Dagger 
-                    return (char)0x2021;
+                    return (char) 0x2021;
                 case 0x88: //per mile sign
-                    return (char)0x2030;
+                    return (char) 0x2030;
                 case 0x83: //двойные нижние кавычки
-                    return (char)0x201E;
+                    return (char) 0x201E;
                 case 0xDE: //armellipsis 
-                    return (char)0x2026;
+                    return (char) 0x2026;
                 case 0x90: //apostrophe
-                    return (char)0x0559;
+                    return (char) 0x0559;
                 case 0xFE: //armapostrophe
-                    return (char)0x055A;
+                    return (char) 0x055A;
                 case 0xDF: //armquestion
-                    return (char)0x055E;
+                    return (char) 0x055E;
                 case 0xDD: //armyentamna
-                    return (char)0x058A;
+                    return (char) 0x058A;
                 default:
                     return base.ConvertByteToChar(symbol);
             }
