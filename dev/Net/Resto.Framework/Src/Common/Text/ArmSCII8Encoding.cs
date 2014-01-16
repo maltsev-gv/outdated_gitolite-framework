@@ -58,7 +58,7 @@ namespace Resto.Framework.Text
 
         #region Encoding members override
 
-        internal ArmenianEncoding(string encodingName)
+        protected ArmenianEncoding(string encodingName)
         {
             this.encodingName = encodingName;
         }
