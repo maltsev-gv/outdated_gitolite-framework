@@ -50,10 +50,22 @@ namespace Resto.Framework.Text
         }
         #endregion
 
+        #region Fields
+
+        private readonly string encodingName;
+
+        #endregion
+
         #region Encoding members override
+
+        internal ArmenianEncoding(string encodingName)
+        {
+            this.encodingName = encodingName;
+        }
+
         public sealed override string EncodingName
         {
-            get { return GetName(); }
+            get { return encodingName; }
         }
 
         public sealed override bool IsSingleByte
@@ -72,7 +84,7 @@ namespace Resto.Framework.Text
             if (index >= chars.Length)
                 throw new ArgumentOutOfRangeException("index", index, string.Format("Index must be less than chars.Length ({0})", chars.Length));
             if (index + count > chars.Length)
-                throw new ArgumentOutOfRangeException("count", count, string.Format("Count + index ({0}) must be less than chars.Length ({1})", index, chars.Length));
+                throw new ArgumentOutOfRangeException("count", count, string.Format("Count + index ({0}) must be less or equal than chars.Length ({1})", index, chars.Length));
 
             return count;
         }
@@ -117,7 +129,7 @@ namespace Resto.Framework.Text
             if (index >= bytes.Length)
                 throw new ArgumentOutOfRangeException("index", index, string.Format("Index must be less than bytes.Length ({0})", bytes.Length));
             if (index + count > bytes.Length)
-                throw new ArgumentOutOfRangeException("count", count, string.Format("Count + index ({0}) must be less than bytes.Length ({1})", index, bytes.Length));
+                throw new ArgumentOutOfRangeException("count", count, string.Format("Count + index ({0}) must be less or equal than bytes.Length ({1})", index, bytes.Length));
 
             return count;
         }
@@ -163,13 +175,12 @@ namespace Resto.Framework.Text
         #endregion
 
         #region Methods
-        protected abstract string GetName();
 
         /// <summary>
-        /// Converts Unicode character to character into ArmSCII-8 codepage
+        /// Encode a Unicode character into to byte representing corresponding character in ArmSCII-8 codepage
         /// </summary>
-        /// <param name="symbol">Unicode-character</param>
-        /// <returns>characted in ArmSCII-8 codepage </returns>
+        /// <param name="symbol">Unicode character to encode</param>
+        /// <returns>byte representing character in ArmSCII-8 codepage </returns>
         protected virtual byte ConvertCharToByte(int symbol)
         {
             // Uppercase chars
@@ -242,9 +253,9 @@ namespace Resto.Framework.Text
         }
 
         /// <summary>
-        /// Converts character in ArmSCII-8 codepage into Unicode character
+        /// Decodes byte representing character in ArmSCII-8 codepage into corresponding Unicode character
         /// </summary>
-        /// <param name="symbol">character in ArmSCII-8 codepage</param>
+        /// <param name="symbol">byte representing character in ArmSCII-8 codepage</param>
         /// <returns>Unicode character</returns>
         protected virtual char ConvertByteToChar(byte symbol)
         {
@@ -315,10 +326,11 @@ namespace Resto.Framework.Text
         #endregion
 
         #region Methods
-        protected override string GetName()
+
+        public ArmSCII8Encoding() : base(Name)
         {
-            return Name;
         }
+
         #endregion
     }
 
@@ -333,9 +345,9 @@ namespace Resto.Framework.Text
         #endregion
 
         #region Methods
-        protected override string GetName()
+        public ArmSCII8aEncoding() : base(Name)
         {
-            return Name;
+            
         }
 
         protected override byte ConvertCharToByte(int symbol)
