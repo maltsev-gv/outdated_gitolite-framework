@@ -83,7 +83,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальная стоимость заказа, размер платежа.
         /// </summary>
-        public const decimal MaxOrderSum = 100000000m;
+        public const decimal MaxOrderSum = 9999999999999999999m;
 
         /// <summary>
         /// Номер подачи для непечатаемых позиций заказа (услуг, пополнений).
@@ -300,7 +300,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальная сумма при пересчете при закрытии смены.
         /// </summary>
-        public const decimal MaxReculculateSum = 1000000000m;
+        public const decimal MaxReculculateSum = 9999999999999999999m;
 
         #endregion
 
