@@ -107,17 +107,17 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Продолжительность резерва в минутах по умолчанию.
         /// </summary>
-        public const int DefaultReserveDurationMinutes = 2 * 60;
+        public static readonly TimeSpan DefaultReserveDuration = TimeSpan.FromHours(2);
 
         /// <summary>
         /// Продолжительность банкета в минутах по умолчанию.
         /// </summary>
-        public const int DefaultBanquetDurationMinutes = 3 * 60;
+        public static readonly TimeSpan DefaultBanquetDuration = TimeSpan.FromHours(3);
 
         /// <summary>
         /// Минимальная продолжительность резерва.
         /// </summary>
-        public static readonly TimeSpan MinReserveDuration = new TimeSpan(0, 15, 0); // 15 minutes
+        public static readonly TimeSpan MinReserveDuration = TimeSpan.FromMinutes(15);
 
         /// <summary>
         /// Максимальная продолжительность резерва.
@@ -127,7 +127,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Минимальная продолжительность банкета.
         /// </summary>
-        public static readonly TimeSpan MinBanquetDuration = new TimeSpan(0, 30, 0); // 30 minutes
+        public static readonly TimeSpan MinBanquetDuration = TimeSpan.FromMinutes(30);
 
         /// <summary>
         /// Максимальная продолжительность банкета.
