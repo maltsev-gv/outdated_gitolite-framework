@@ -96,17 +96,30 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                           
             // Собираем информацию о строках
             // общая высота всех без учета межстрочного интервала 
-            int commonTextHeight = 0,commonBarHeight = 0;
-            List<string> tapeLines = tape.GetLines();            
+            int commonTextHeight = 0, commonBarHeight = 0, maxCommonTextHeight = 0;
+             List<string> tapeLines = tape.GetLines();            
             List<LineInfo> lineInfos = new List<LineInfo>(tapeLines.Count);
+            int defaultSpanType = 0;
             foreach(string tapeLine in tapeLines)
             {                                
-                LineInfo lineInfo = new LineInfo(BreakLine(tapeLine));
+                LineInfo lineInfo = new LineInfo(BreakLine(tapeLine, defaultSpanType));
+                if (lineInfo.Spans.Count > 0)
+                {
+                    defaultSpanType = lineInfo.Spans[0].SpanType;
+                }
                 lineInfos.Add(lineInfo);                
                 if(lineInfo.IsHasBarCode == false)
                     commonTextHeight += lineInfo.Height;
-                else commonBarHeight += lineInfo.Height;
+                else 
+                    commonBarHeight += lineInfo.Height;
+                if (lineInfo.IsHasPageCut)
+                {
+                    maxCommonTextHeight = Math.Max(maxCommonTextHeight, commonTextHeight);
+                    commonTextHeight = 0;
+                    commonBarHeight = 0;
+                }
             }
+            maxCommonTextHeight = Math.Max(maxCommonTextHeight, commonTextHeight);
 
             // Обрабатываем полученные строки 
             // Исходим из того что все строки помещаются в этикетку.
@@ -114,16 +127,16 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             //Debug.Assert(commonTextHeight <= freeLabelHeight);            
 
             // Расширяем высоту текста если текст умещается в пределах одной этикетки
-            if (commonTextHeight <= freeLabelHeight)
+            if (maxCommonTextHeight <= freeLabelHeight)
             {                 
                 for (int index = 0; index < lineInfos.Count; index++)
                 {
                     LineInfo line = lineInfos[index];
 
-                    // Увеличиваем пропорционально высоту каждой линии старарясь полностью
+                    // Увеличиваем пропорционально высоту каждой линии стараясь полностью
                     // заполнить высоту этикетки. Пропускаем линии содержащие штрихкод
                     if (line.IsHasBarCode == false)
-                        line.Height = (int) ((line.Height*(double) freeLabelHeight)/(double) commonTextHeight);
+                        line.Height = (int) ((line.Height*(double) freeLabelHeight)/(double) maxCommonTextHeight);
                 }
             }
 
@@ -134,6 +147,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 LineInfo line = lineInfos[index];            
                 linePos += ProcessLine(line, linePos, eplBuilder);
+                if (line.IsHasPageCut)
+                {
+                    linePos = 0;
+                }
             }            
 /*#if DEBUG
           // нарисуем рамку по периметру этикетки 
@@ -189,14 +206,19 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// </summary>        
         /// <param name="line">Разбиваемая линия</param>
         /// <returns>Список полученных интервалов линии</returns>
-        private List<LineSpan> BreakLine(string line)
+        private List<LineSpan> BreakLine(string line, int defaultSpanType)
         {
             Debug.Assert(line != null);            
             // Разбиваем строку на интервалы 
             // Интервал это текст с соответсвующим шрифтом или штрихкод
             
             List<LineSpan> spans = new List<LineSpan>();
-            int prevSpanType = 0, currSpanType = -1;
+            int prevSpanType = 0;
+            int currSpanType = -1;
+            if (((defaultSpanType == 0) || (defaultSpanType == 1)) || (defaultSpanType == 2))
+            {
+                prevSpanType = defaultSpanType;
+            }
 
             // Двигаемся по строке в поисках esc-последовательности                        
             FontPack fonts = this.Tape.Fonts;
@@ -226,6 +248,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 {
                     currSpanType = 4;
                 }
+                else if (symbol == this.PagecutEsc)
+                {
+                    currSpanType = 5;
+                }
                 // TODO: учесть что бывает еще EmptyLinesEsc 
                 else if (symbol == fonts.BarCode.EndEsc ||
                             symbol == this.PagecutEsc ||
@@ -245,7 +271,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 if (currSpanType != -1 && currSpanType != prevSpanType)
                 {
                     // запоминаем предыдущий интервала если он не пустой 
-                    if (spanText.Length > 0)
+                    if (spanText.Length > 0 || prevSpanType == 5)
                     {
                         spans.Add(new LineSpan(prevSpanType, GetSpanHeight(prevSpanType), spanText.ToString()));
                     }
@@ -254,7 +280,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 }
             }
             // Запоминаем последний интервала
-            if (spanText.Length > 0)
+            if (spanText.Length > 0 || prevSpanType == 5)
             {
                 spans.Add(new LineSpan(prevSpanType, GetSpanHeight(prevSpanType), spanText.ToString()));
             }
@@ -268,7 +294,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             int maxSpanHeight = line.MaxSpanHeight;
 
             // Проверяем можно ли растянуть по вертикали текст и корректируем максимальную высоту интервала 
-            int vertMultiply = line.IsHasBarCode == false? (line.Height / maxSpanHeight):1;
+            int vertMultiply = line.IsHasBarCode == false ? ((maxSpanHeight > 0) ? (line.Height / maxSpanHeight) : 1) : 1;
             vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
             maxSpanHeight *= vertMultiply;
 
@@ -365,6 +391,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 //                                   0, linePos, this.LabelWidth - 1, linePos + line.Height);
 //            eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
 //#endif  // DEBUG
+            if (line.IsHasPageCut)
+            {
+                eplBuilder.AddRange(asciiEncoding.GetBytes("P1\n"));
+                eplBuilder.AddRange(asciiEncoding.GetBytes("\nN\n"));
+            }
             return line.Height;
         }               
                
@@ -446,6 +477,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 get { return spanType == 4; }
             }
+            /// <summary>
+            /// Определить является ли интервал отрезкой страницы
+            /// </summary>
+            public bool IsPageCutCodeSpan
+            {
+                get { return spanType == 5; }
+            }
             public override string ToString()
             {
                 return spanType + ":" + spanData;
@@ -491,6 +529,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     height = value;
                 }
             }
+
             /// <summary>
             /// Вернуть высоту в точках самого высого интервала 
             /// </summary>
@@ -498,16 +537,9 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 get 
                 {
-                    int maxSpanHeight = 0;
-                    if (spans != null)
-                    {
-                        maxSpanHeight = spans.Max(span => span.Height);
-                        //foreach (LineSpan span in spans)
-                        //{
-                        //    maxSpanHeight = Math.Max(maxSpanHeight, span.Height);
-                        //}
-                    }
-                    return maxSpanHeight;
+                    if (spans != null && spans.Count > 0)
+                        return spans.Max(span => span.Height);
+                    return 0;
                 }
             }
 
@@ -520,6 +552,15 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 {                    
                     return (spans != null)?
                         (spans.Find(span => span.IsBarCodeSpan || span.IsQrCodeSpan) != null):false;
+                }
+            }
+
+            public bool IsHasPageCut
+            {
+                get
+                {
+                    return (spans != null && spans.Count > 0) ?
+                        (spans.Find(span => span.IsPageCutCodeSpan) != null) : false;
                 }
             }
 

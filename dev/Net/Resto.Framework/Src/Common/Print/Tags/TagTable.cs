@@ -286,7 +286,8 @@ namespace Resto.CashServer.Agent.Print.Tags
             int rest = totalFontWidth - columns.Sum(c => fontSelector(fontPackSelector(c)).Width);
             for (int i = columns.Count - rest; i < columns.Count; i++)
             {
-                fontSelector(fontPackSelector(columns[i])).Width++;
+                if (i >=0)
+                    fontSelector(fontPackSelector(columns[i])).Width++;
             }
         }
 
