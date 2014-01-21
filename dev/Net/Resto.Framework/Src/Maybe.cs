@@ -33,11 +33,19 @@ namespace Resto.Framework.Src
         }
 
         /// <summary>
-        /// Возвращает флаг, определяющий наличие/отсутствие значения.
+        /// Возвращает флаг наличия значения.
         /// </summary>
         public bool HasValue
         {
             get { return hasValue; }
+        }
+
+        /// <summary>
+        /// Возвращает флаг отсутствия значения.
+        /// </summary>
+        public bool IsEmpty
+        {
+            get { return !hasValue; }
         }
 
         /// <summary>
@@ -62,13 +70,44 @@ namespace Resto.Framework.Src
         /// <summary>
         /// Возвращает this, если есть значение или <paramref name="other"/>, если значение отсутствует.
         /// </summary>
-        /// <param name="other"></param>
-        /// <returns></returns>
         public Maybe<T> Or(Maybe<T> other)
         {
             return hasValue ? this : other;
         }
 
+        /// <summary>
+        /// Возвращает <see cref="Value"/>, если есть значение или значение по умолчанию для <typeparamref name="T"/>.
+        /// </summary>
+        public T GetValueOrDefault()
+        {
+            return value;
+        }
+
+        /// <summary>
+        /// Возвращает <see cref="Value"/>, если есть значение или <paramref name="defaultValue"/>.
+        /// </summary>
+        public T GetValueOrDefault(T defaultValue)
+        {
+            return hasValue ? value : defaultValue;
+        }
+
+        public static implicit operator Maybe<T>(T value)
+        {
+            return new Maybe<T>(value);
+        }
+
+        public override string ToString()
+        {
+            if (!hasValue)
+                return "Maybe.Empty";
+
+            if (value == null)
+                return "Maybe(null)";
+
+            return string.Format("Maybe({0})", value);
+        }
+
+        #region Equality
         public bool Equals(Maybe<T> other)
         {
             return hasValue ? other.hasValue && EqualityComparer<T>.Default.Equals(value, other.value) : !other.hasValue;
@@ -96,22 +135,8 @@ namespace Resto.Framework.Src
         {
             return !left.Equals(right);
         }
+        #endregion
 
-        public static implicit operator Maybe<T>(T value)
-        {
-            return new Maybe<T>(value);
-        }
-
-        public override string ToString()
-        {
-            if (!hasValue)
-                return "Maybe.Empty";
-
-            if (value == null)
-                return "Maybe(null)";
-
-            return string.Format("Maybe({0})", value);
-        }
         #endregion
     }
 }

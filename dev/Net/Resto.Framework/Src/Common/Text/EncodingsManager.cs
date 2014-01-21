@@ -60,6 +60,10 @@ namespace Resto.Framework.Text
                             {
                                 resultEncoding = new ArmSCII8Encoding();
                             }
+                            else if (String.Compare(codePageName, ArmSCII8aEncoding.Name, true) == 0)
+                            {
+                                resultEncoding = new ArmSCII8aEncoding();
+                            }
                             else if (String.Compare(codePageName, VietnamEncoding.Name, true) == 0)
                             {
                                 resultEncoding = new VietnamEncoding();
