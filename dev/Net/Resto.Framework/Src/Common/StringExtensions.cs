@@ -210,5 +210,21 @@ namespace Resto.Framework.Common
 
             return str.Substring(0, length - ellipsisString.Length) + ellipsisString;
         }
+        
+        [Pure]
+        [CanBeNull]
+        public static string ReplaceFirst([CanBeNull] this string text, [NotNull] string search, [NotNull] string replace)
+        {
+            if (search == null)
+                throw new ArgumentNullException("search");
+            if (replace == null)
+                throw new ArgumentNullException("replace");
+            if (text == null)
+                return null;
+            var pos = text.IndexOf(search, StringComparison.Ordinal);
+            if (pos < 0)
+                return text;
+            return text.Substring(0, pos) + replace + text.Substring(pos + search.Length);
+        }
     }
 }
