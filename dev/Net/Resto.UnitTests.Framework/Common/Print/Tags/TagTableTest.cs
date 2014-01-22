@@ -458,8 +458,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 Assert.AreEqual(tapeMock.Object.CurrentFont.Esc + sbs[i], lines[i]);
         }
 
-        [Test]
-        [Ignore("RMS-28825")]
+        [Test(Description = "RMS-28825")]
         public void TagTable_OnlyAutoWidthColumns()
         {
             var autoWidthColumnsTable = new Doc(new Table(
@@ -475,7 +474,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
                 TagTable.Instance.Format(tapeMock.Object, doc.DocumentElement, tags);
             }
         }
-
+        
         private void FormatWithAttribute(string attrName, string attrValue,
                                          Action<ITape, XmlNode, Dictionary<string, ITag>> callback0,
                                          Action<ITape, XmlNode, Dictionary<string, ITag>> callback1,

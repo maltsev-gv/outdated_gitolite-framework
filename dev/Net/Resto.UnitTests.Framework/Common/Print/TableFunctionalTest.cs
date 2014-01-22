@@ -1,5 +1,5 @@
 ﻿using System.Text.RegularExpressions;
-
+using System.Xml.Linq;
 using NUnit.Framework;
 using Moq;
 using Resto.CashServer.Agent.Print.Tags;
@@ -268,6 +268,20 @@ namespace Resto.UnitTests.Framework.Common.Print
             Assert.IsTrue(Regex.IsMatch(lines[0], "^<f0>.*?some text.*?some other text\\s+$"));
             Assert.IsTrue(Regex.IsMatch(lines[1], "^<f1>\\u200E*f0c1.*?f0c2.*?text in parent table\\s+$"));
             Assert.IsTrue(Regex.IsMatch(lines[2], "^<f1>\\u200E*f2c1.*?f2c2.*$"));
+        }
+
+        [Test(Description = "SPRT-5850")]
+        public void Tapa_Table_AllColumnsAutoWidthBug()
+        {
+            const string paperCutText = "-=РАЗРЕЗ БУМАГИ=-";
+            var doc = XDocument.Parse("<doc bell=\"\" formatter=\"split\">16 Thg1 21:36 order: 160 #2 Sup<np /><np /><np /><f0><split /></f0><np /><np /><np /><f0>GHI CHЪ!\r\nMУN AN РГ B? XУA!\r\nWithout write-off (efd)\r\nKHФNG CHU?N B?!</f0><np /><np /><f0><np /></f0><f0>"
+                + "<table><columns><column autowidth=\"\" minwidth=\"4\" width=\"4\" /><column autowidth=\"\" width=\"0\" /><column autowidth=\"\" width=\"1\" /></columns><cells><ct /><c>Jasmine Green Milk Tea (R)</c><ct>1</ct></cells></table></f0><f0>"
+                + "<table><columns><column autowidth=\"\" minwidth=\"4\" /><column autowidth=\"\" /><column autowidth=\"\" /></columns><cells><ct /><c>Matcha Red Bean Milk Tea (R)</c><ct>1</ct></cells></table></f0><f0>"
+                + "<table><columns><column autowidth=\"\" minwidth=\"4\" /><column autowidth=\"\" /><column autowidth=\"\" /></columns><cells><ct /><c>Pearl Milk Tea (R)</c><ct>1</ct></cells></table></f0><np /><np /><np /><np /></doc>");
+            defaultFontPack = CreateFontPack(60, 60, 60);
+            var tape = new Tape(defaultFontPack, CharWidthProviderFactory.DefaultCharWidthProvider, paperCutText);
+            tape.Print(doc.Root, TagSets.Full);
+            var lines = tape.GetLines();
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
