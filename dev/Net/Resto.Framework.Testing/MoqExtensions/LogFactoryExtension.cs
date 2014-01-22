@@ -15,6 +15,12 @@ namespace Resto.Framework.Testing.MoqExtensions
             logFactory.MoqExpect(f => f.GetLogger(type)).Returns(logMock.Object);
         }
 
+        public static void MoqExpectGetLogger([NotNull] this ILogFactory logFactory)
+        {
+            var logMock = CreateLogMock();
+            logFactory.MoqExpect(f => f.GetLogger(It.IsAny<Type>())).Returns(logMock.Object);
+        }
+
         public static void MoqExpectGetLogger<T>([NotNull] this ILogFactory logFactory)
         {
             var logMock = CreateLogMock();
