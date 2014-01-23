@@ -271,17 +271,23 @@ namespace Resto.UnitTests.Framework.Common.Print
         }
 
         [Test(Description = "SPRT-5850")]
-        public void Tapa_Table_AllColumnsAutoWidthBug()
+        public void Tape_Table_AllColumnsAutoWidthBug()
         {
             const string paperCutText = "-=РАЗРЕЗ БУМАГИ=-";
             var doc = XDocument.Parse("<doc bell=\"\" formatter=\"split\">16 Thg1 21:36 order: 160 #2 Sup<np /><np /><np /><f0><split /></f0><np /><np /><np /><f0>GHI CHЪ!\r\nMУN AN РГ B? XУA!\r\nWithout write-off (efd)\r\nKHФNG CHU?N B?!</f0><np /><np /><f0><np /></f0><f0>"
-                + "<table><columns><column autowidth=\"\" minwidth=\"4\" width=\"4\" /><column autowidth=\"\" width=\"0\" /><column autowidth=\"\" width=\"1\" /></columns><cells><ct /><c>Jasmine Green Milk Tea (R)</c><ct>1</ct></cells></table></f0><f0>"
-                + "<table><columns><column autowidth=\"\" minwidth=\"4\" /><column autowidth=\"\" /><column autowidth=\"\" /></columns><cells><ct /><c>Matcha Red Bean Milk Tea (R)</c><ct>1</ct></cells></table></f0><f0>"
-                + "<table><columns><column autowidth=\"\" minwidth=\"4\" /><column autowidth=\"\" /><column autowidth=\"\" /></columns><cells><ct /><c>Pearl Milk Tea (R)</c><ct>1</ct></cells></table></f0><np /><np /><np /><np /></doc>");
+                + "<table><columns><column autowidth=\"\" minwidth=\"4\" width=\"4\" /><column autowidth=\"\" width=\"0\" /><column autowidth=\"\" width=\"1\" /></columns><cells><ct /><ct>Jasmine Green Milk Tea (R)</ct><ct>1</ct></cells></table></f0><f0>"
+                + "<table><columns><column autowidth=\"\" minwidth=\"4\" /><column autowidth=\"\" /><column autowidth=\"\" /></columns><cells><ct /><ct>Matcha Red Bean Milk Tea (R)</ct><ct>1</ct></cells></table></f0><f0>"
+                + "<table><columns><column autowidth=\"\" minwidth=\"4\" /><column autowidth=\"\" /><column autowidth=\"\" /></columns><cells><ct /><ct>Pearl Milk Tea (R)</ct><ct>1</ct></cells></table></f0><np /><np /><np /><np /></doc>");
             defaultFontPack = CreateFontPack(60, 60, 60);
+            
             var tape = new Tape(defaultFontPack, CharWidthProviderFactory.DefaultCharWidthProvider, paperCutText);
             tape.Print(doc.Root, TagSets.Full);
             var lines = tape.GetLines();
+
+            Assert.AreEqual("<f0>                   Jasmine Green Milk Tea (R)              1", lines[13]);
+            Assert.AreEqual("<f0>                  Matcha Red Bean Milk Tea (R)             1", lines[14]);
+            Assert.AreEqual("<f0>                       Pearl Milk Tea (R)                  1", lines[15]);
+
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)
