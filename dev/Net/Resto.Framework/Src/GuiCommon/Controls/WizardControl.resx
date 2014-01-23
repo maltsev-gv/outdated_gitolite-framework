@@ -123,7 +123,7 @@
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="buttonCancel.Location" type="System.Drawing.Point, System.Drawing">
-    <value>367, 609</value>
+    <value>367, 669</value>
   </data>
   <data name="buttonCancel.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 23</value>
@@ -151,7 +151,7 @@
     <value>Bottom, Right</value>
   </data>
   <data name="buttonNext.Location" type="System.Drawing.Point, System.Drawing">
-    <value>271, 609</value>
+    <value>271, 669</value>
   </data>
   <data name="buttonNext.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 23</value>
@@ -178,7 +178,7 @@
     <value>Bottom, Right</value>
   </data>
   <data name="buttonBack.Location" type="System.Drawing.Point, System.Drawing">
-    <value>175, 609</value>
+    <value>175, 669</value>
   </data>
   <data name="buttonBack.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 23</value>
@@ -208,7 +208,7 @@
     <value>13, 79</value>
   </data>
   <data name="panelControl.Size" type="System.Drawing.Size, System.Drawing">
-    <value>444, 513</value>
+    <value>444, 573</value>
   </data>
   <data name="panelControl.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -320,7 +320,7 @@
     <value>True</value>
   </metadata>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>469, 644</value>
+    <value>469, 704</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
