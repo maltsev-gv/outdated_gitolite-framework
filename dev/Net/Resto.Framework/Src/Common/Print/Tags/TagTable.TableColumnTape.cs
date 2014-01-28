@@ -15,13 +15,14 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string FORMATTER_ATTRIBUTE = "formatter";
         internal const string VALIGN_ATTRIBUTE = "valign";
         internal const string WIDTH_ATTRIBUTE = "width";
+        internal const string IS_SPACE_ATTRIBUTE = "isSpace";
 
         private static readonly string VALIGN_TOP = VAlignAttrValue.Top.GetName();
         private static readonly string VALIGN_CENTER = VAlignAttrValue.Center.GetName();
         private static readonly string VALIGN_BOTTOM = VAlignAttrValue.Bottom.GetName();
 
         private static readonly Dictionary<string, string> ManualAttributes =
-            new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR }.ToDictionary(i => i);
+            new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR, IS_SPACE_ATTRIBUTE }.ToDictionary(i => i);
 
         private sealed class TableColumnTape : Tape
         {
@@ -50,6 +51,8 @@ namespace Resto.CashServer.Agent.Print.Tags
             public int Width { get; set; }
             public WidthType WidthType { get; private set; }
             public FontPack OriginalFontsPack { get; set; }
+            public bool IsSpaceColumn { get; private set; }
+
 
             private TableColumnTape(FontPack fonts, ICharWidthProvider charWidthProvider)
                 : base(Copy(fonts), charWidthProvider, string.Empty)
@@ -104,6 +107,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                     Actions[attr.Name, attr.Value](ci);
                 }
                 SetWidth(ci, columnNode, tape.CurrentFont.Width);
+                SetIsSpaceColumn(ci, columnNode);
 
                 return ci;
             }
@@ -122,6 +126,11 @@ namespace Resto.CashServer.Agent.Print.Tags
                 ci.VAlign = VAlign.Top;
                 ci.Width = 0;
                 ci.WidthType = WidthType.Auto;
+            }
+
+            private static void SetIsSpaceColumn(TableColumnTape tableColumnTape, XmlNode columnNode)
+            {
+                tableColumnTape.IsSpaceColumn = columnNode.Attributes[IS_SPACE_ATTRIBUTE] == null;
             }
 
             private static void SetWidth(TableColumnTape ci, XmlNode node, int totalWidth)
