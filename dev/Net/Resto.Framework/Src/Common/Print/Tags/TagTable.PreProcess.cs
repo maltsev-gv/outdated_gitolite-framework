@@ -58,6 +58,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                     var spaceColumn = doc.CreateElement(COLUMN_TAG);
                     var widthAttr = spaceColumn.Attributes.Append(doc.CreateAttribute(WIDTH_ATTRIBUTE));
                     widthAttr.Value = spaceColumnWidth.ToString();
+                    spaceColumn.Attributes.Append(doc.CreateAttribute(IS_SPACE_ATTRIBUTE));
 
                     currentColumnIndex++;
                     yield return spaceColumn;
@@ -118,7 +119,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                 string widthValue = Math.Min(
                     Math.Max(
                         column.MaxCellWidth,
-                        GetIntAttr(column.Node, MINWIDTH_ATTR, 0)),
+                        GetIntAttr(column.Node, MINWIDTH_ATTR, 1)),
                     GetIntAttr(column.Node, MAXWIDTH_ATTR, int.MaxValue))
                     .ToString();
                 var widthAttr = column.Node.Attributes[WIDTH_ATTRIBUTE] ?? column.Node.Attributes.Append(doc.CreateAttribute(WIDTH_ATTRIBUTE));
