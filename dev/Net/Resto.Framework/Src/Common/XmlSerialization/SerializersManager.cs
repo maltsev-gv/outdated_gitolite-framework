@@ -92,7 +92,7 @@ namespace Resto.Framework.Common.XmlSerialization
             if (type.Namespace == null)
                 throw new RestoException(string.Format("Please, don't use classes without namespace. Type - {0}", type));
             if (type.IsPrimitive)
-                throw new ArgumentException("Converters for primitive classes should be created manually", "type");
+                throw new ArgumentOutOfRangeException("type", type, "Converters for primitive types should be created manually");
 
 
             if (type.IsEnum)
@@ -137,7 +137,10 @@ namespace Resto.Framework.Common.XmlSerialization
 
             if (!type.Namespace.StartsWith("System"))
             {
-                return CreateGenericTypeSerializer(type.IsValueType ? typeof(CompoundValueTypeSerializer<>) : typeof(NonEntitySerializer<>), type);
+                if (type.IsValueType)
+                    throw new ArgumentOutOfRangeException("type", type, "Serialization of custom value types not supported");
+
+                return CreateGenericTypeSerializer(typeof(NonEntitySerializer<>), type);
             }
 
             throw new ArgumentException("Cannot create converter for " + type, "type");
