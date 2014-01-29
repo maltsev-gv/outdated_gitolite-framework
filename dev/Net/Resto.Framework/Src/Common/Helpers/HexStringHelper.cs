@@ -22,15 +22,6 @@ namespace Resto.Framework.Common
         [NotNull]
         public static string ToHexString([NotNull] this byte[] data, int offset, int count)
         {
-            if (data == null)
-                throw new ArgumentNullException("data");
-            if (offset < 0 || offset >= data.Length)
-                throw new ArgumentOutOfRangeException("offset", offset, "offset must be nonnegative and less tha data.Length");
-            if (count < 0)
-                throw new ArgumentOutOfRangeException("count", count, "count must be nonnegative");
-            if (offset + count > data.Length)
-                throw new ArgumentException("offset + count out of range");
-
             return BitConverter.ToString(data, offset, count).Replace("-", string.Empty);
         }
     }
