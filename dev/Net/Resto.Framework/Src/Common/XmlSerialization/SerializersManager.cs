@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using System.Xml.Linq;
 
@@ -16,7 +17,7 @@ namespace Resto.Framework.Common.XmlSerialization
         [NotNull]
         private static readonly object gate = new object();
         [NotNull]
-        private static readonly Dictionary<Type, ISerializer> serializers = new Dictionary<Type, ISerializer>(); 
+        private static readonly Dictionary<Type, ISerializer> serializers = new Dictionary<Type, ISerializer>();
 
         static SerializersManager()
         {
@@ -92,7 +93,7 @@ namespace Resto.Framework.Common.XmlSerialization
             if (type.Namespace == null)
                 throw new RestoException(string.Format("Please, don't use classes without namespace. Type - {0}", type));
             if (type.IsPrimitive)
-                throw new ArgumentException("Converters for primitive classes should be created manually", "type");
+                throw new ArgumentOutOfRangeException("type", type, "Converters for primitive types should be created manually");
 
 
             if (type.IsEnum)
@@ -137,7 +138,10 @@ namespace Resto.Framework.Common.XmlSerialization
 
             if (!type.Namespace.StartsWith("System"))
             {
-                return CreateGenericTypeSerializer(type.IsValueType ? typeof(CompoundValueTypeSerializer<>) : typeof(NonEntitySerializer<>), type);
+                if (type.IsValueType)
+                    throw new ArgumentOutOfRangeException("type", type, "Serialization of custom value types not supported");
+
+                return CreateGenericTypeSerializer(typeof(NonEntitySerializer<>), type);
             }
 
             throw new ArgumentException("Cannot create converter for " + type, "type");
@@ -169,7 +173,8 @@ namespace Resto.Framework.Common.XmlSerialization
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ByValueList<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(Set<>));
 
-            return typeof(ICollection).IsAssignableFrom(type);
+            return typeof(ICollection).IsAssignableFrom(type)
+                || type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICollection<>));
         }
 
         [NotNull]

@@ -351,7 +351,7 @@
   <data name="ReducedMinute" xml:space="preserve">
     <value>{0} мин. </value>
   </data>
- <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
+  <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
     <value>Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.</value>
   </data>
   <data name="Cancellation" xml:space="preserve">
@@ -389,9 +389,9 @@
   </data>
   <data name="OK" xml:space="preserve">
     <value>ОК</value>
-  </data> 
+  </data>
   <data name="ChildObjectConverter_ConvertTo" xml:space="preserve">
-  <value>[значение не определено]</value>
+    <value>[значение не определено]</value>
   </data>
   <data name="KodosRDProcessor_SerialPortDataReceivedPrefix" xml:space="preserve">
     <value>Префикс Кодос не должен заканчиваться на символ *</value>
@@ -419,5 +419,11 @@
   </data>
   <data name="ExcelExportToXLSX" xml:space="preserve">
     <value>Экспорт в XLSX</value>
+  </data>
+  <data name="CardProcessorInvalidPrefix" xml:space="preserve">
+    <value>Префикс считывателя карт не должен заканчиваться на символ *</value>
+  </data>
+  <data name="CardProcessorInvalidSuffix" xml:space="preserve">
+    <value>Суффикс считывателя карт не должен начинаться с символа *</value>
   </data>
 </root>

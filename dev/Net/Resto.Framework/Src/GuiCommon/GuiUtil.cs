@@ -314,6 +314,31 @@ namespace Resto.Framework.Common
 
         #endregion
 
+        #region Ok/Cancel
+
+        /// <summary>
+        /// Показывает модальный диалог с кнопками "ОК" и "Отмена", в котором
+        /// клавиша Escape работает как нажатие кнопки "Отмена"
+        /// </summary>
+        /// <param name="owner"></param>
+        /// <param name="message"></param>
+        /// <param name="caption"></param>
+        public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message, string caption)
+        {
+            return ShowMessageBox(owner, message, caption,
+                                 new[] { DialogResult.OK, DialogResult.Cancel },
+                                 MessageBoxIcon.Question, DialogResult.OK, DialogResult.Cancel,
+                                 new Dictionary<DialogResult, string>());
+        }
+
+        public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message)
+        {
+            return ShowOkCancelMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption);
+        }
+
+
+        #endregion
+
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
                                                   DialogResult[] buttons, Icon icon, int defaultButton,
                                                   MessageBoxIcon messageBeepSound)

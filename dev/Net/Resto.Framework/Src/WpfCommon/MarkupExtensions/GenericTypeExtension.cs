@@ -1,70 +1,51 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Markup;
+using System.Xaml;
+using System.Xaml.Schema;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.WpfCommon.MarkupExtensions
 {
-    public class GenericTypeExtension : TypeExtension
+    public sealed class GenericTypeExtension : TypeExtension
     {
-        private readonly List<Type> typeArguments = new List<Type>();
+        private const string GenericTypeNameFormat = "{0}\x60{1}"; // например, Tuple`1 для Tuple<T>
+        private readonly string namespacePrefix, typeName;
+        private readonly Type[] typeArguments;
 
-        public List<Type> TypeArguments
+        public GenericTypeExtension(string typeFullName, Type typeArgument1)
+            : this(typeFullName, new[] { typeArgument1 })
+        { }
+
+        public GenericTypeExtension(string typeFullName, Type typeArgument1, Type typeArgument2)
+            : this(typeFullName, new[] { typeArgument1, typeArgument2 })
+        { }
+
+        public GenericTypeExtension(string typeFullName, Type typeArgument1, Type typeArgument2, Type typeArgument3)
+            : this(typeFullName, new[] { typeArgument1, typeArgument2, typeArgument3 })
+        { }
+
+        public GenericTypeExtension(string typeFullName, Type typeArgument1, Type typeArgument2, Type typeArgument3, Type typeArgument4)
+            : this(typeFullName, new[] { typeArgument1, typeArgument2, typeArgument3, typeArgument4 })
+        { }
+
+        private GenericTypeExtension(string typeFullName, Type[] typeArguments)
         {
-            get { return typeArguments; }
-        }
+            this.typeArguments = typeArguments;
 
-        public GenericTypeExtension() { }
-
-        public GenericTypeExtension(string typeName)
-        {
-            TypeName = typeName;
-        }
-
-        public GenericTypeExtension(string typeName, Type typeArgument1)
-        {
-            TypeName = typeName;
-            TypeArguments.Add(typeArgument1);
-        }
-
-        public GenericTypeExtension(string typeName, Type typeArgument1, Type typeArgument2)
-        {
-            TypeName = typeName;
-            TypeArguments.Add(typeArgument1);
-            TypeArguments.Add(typeArgument2);
-        }
-
-        public GenericTypeExtension(string typeName, Type typeArgument1, Type typeArgument2, Type typeArgument3)
-        {
-            TypeName = typeName;
-            TypeArguments.Add(typeArgument1);
-            TypeArguments.Add(typeArgument2);
-            TypeArguments.Add(typeArgument3);
-        }
-
-        public GenericTypeExtension(string typeName, Type typeArgument1, Type typeArgument2, Type typeArgument3, Type typeArgument4)
-        {
-            TypeName = typeName;
-            TypeArguments.Add(typeArgument1);
-            TypeArguments.Add(typeArgument2);
-            TypeArguments.Add(typeArgument3);
-            TypeArguments.Add(typeArgument4);
+            var typeFullNameParts = typeFullName.Split(new[] { ':' }, 2); // например, System:Tuple
+            namespacePrefix = typeFullNameParts[0];
+            typeName = string.Format(GenericTypeNameFormat, typeFullNameParts[1], typeArguments.Length);
         }
 
         public override object ProvideValue(IServiceProvider serviceProvider)
         {
-            var xamlTypeResolver = serviceProvider.GetService(typeof(IXamlTypeResolver)) as IXamlTypeResolver;
-            if (xamlTypeResolver == null)
-            {
-                throw new Exception("IXamlTypeResolver required");
-            }
+            var namespaceResolver = serviceProvider.GetService<IXamlNamespaceResolver>();
+            var schemaContextProvider = serviceProvider.GetService<IXamlSchemaContextProvider>();
 
-            Type type = xamlTypeResolver.Resolve(string.Format("{0}`{1}", TypeName, TypeArguments.Count));
-            if (type == null)
-            {
-                throw new Exception("Generic type is not resolved");
-            }
+            var namespaceName = namespaceResolver.GetNamespace(namespacePrefix);
+            var type = schemaContextProvider.SchemaContext.GetXamlType(new XamlTypeName(namespaceName, typeName));
 
-            return type.MakeGenericType(TypeArguments.ToArray());
+            return type.UnderlyingType.MakeGenericType(typeArguments);
         }
     }
 }

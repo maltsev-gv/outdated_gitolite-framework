@@ -17,27 +17,23 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.Scanner;
 
-public class HardwareIdHelper
-{
+public class HardwareIdHelper {
     private static final MessageDigest DIGEST;
     private static final Logger LOG;
     private static final List<String> MAC_ADDRESSES = Lists.newArrayList();
 
-    public enum HardwareValue
-    {
+    public enum HardwareValue {
         BASEBOARD(getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber")),
         CPU(getPropertyFromCmd("wmic", "cpu", "get", "processorid")),
         BIOS(getPropertyFromCmd("wmic", "bios", "get", "serialnumber"));
 
         private String value;
 
-        HardwareValue(String value)
-        {
+        HardwareValue(String value) {
             this.value = value;
         }
 
-        public String getValue()
-        {
+        public String getValue() {
             return value;
         }
     }
@@ -70,8 +66,7 @@ public class HardwareIdHelper
         }
     }
 
-    public static List<String> getAvailableIds()
-    {
+    public static List<String> getAvailableIds() {
         List<String> macAddresses = getAvailableMacAddresses();
         if (macAddresses.isEmpty()) {
             log("No mac addresses found or not enough permissions");
@@ -83,8 +78,7 @@ public class HardwareIdHelper
         return r;
     }
 
-    private static boolean hasAtLeastOneIPv4Address(NetworkInterface networkInterface)
-    {
+    private static boolean hasAtLeastOneIPv4Address(NetworkInterface networkInterface) {
         Enumeration<InetAddress> addresses = networkInterface.getInetAddresses();
         while (addresses.hasMoreElements()) {
             InetAddress address = addresses.nextElement();
@@ -95,8 +89,7 @@ public class HardwareIdHelper
         return false;
     }
 
-    public static List<String> getAvailableMacAddresses()
-    {
+    public static List<String> getAvailableMacAddresses() {
         //Определяем MAC адреса только один раз
         synchronized (MAC_ADDRESSES) {
             if (!MAC_ADDRESSES.isEmpty()) {
@@ -145,8 +138,7 @@ public class HardwareIdHelper
         }
     }
 
-    private static String formatMacAddress(byte[] val)
-    {
+    private static String formatMacAddress(byte[] val) {
         StringBuilder buf = new StringBuilder();
         for (byte b : val) {
             buf.append('-');
@@ -158,8 +150,7 @@ public class HardwareIdHelper
     }
 
     @SuppressWarnings({"UseOfSystemOutOrSystemErr"})
-    private static void log(String format, Object... args)
-    {
+    private static void log(String format, Object... args) {
         if (LOG == null) {
             System.out.printf(format, args);
             System.out.println();
@@ -170,8 +161,7 @@ public class HardwareIdHelper
         }
     }
 
-    public static String hardwareIdFromMacAddress(String mac)
-    {
+    public static String hardwareIdFromMacAddress(String mac) {
         BigInteger macInteger = new BigInteger(mac.replace("-", ""), 16);
         StringBuilder sb = new StringBuilder(macInteger.toString());
         sb.append(HardwareValue.BASEBOARD.getValue());
@@ -181,8 +171,7 @@ public class HardwareIdHelper
         return new BigInteger(1, doHash(sb.toString().getBytes())).toString();
     }
 
-    public static String getHardwareIdByIpAddress(InetAddress address)
-    {
+    public static String getHardwareIdByIpAddress(InetAddress address) {
         String mac = "00-00-00-00-00-00";
         try {
             NetworkInterface networkInterface = NetworkInterface.getByInetAddress(address);
@@ -196,14 +185,12 @@ public class HardwareIdHelper
         return hardwareIdFromMacAddress(mac);
     }
 
-    private static synchronized byte[] doHash(byte[] bytes)
-    {
+    private static synchronized byte[] doHash(byte[] bytes) {
         DIGEST.reset();
         return DIGEST.digest(bytes);
     }
 
-    public static String getPropertyFromCmd(String... args)
-    {
+    public static String getPropertyFromCmd(String... args) {
         // wmic command for diskdrive id: wmic DISKDRIVE GET SerialNumber
         // wmic command for cpu id : wmic cpu get ProcessorId
         //Process process = Runtime.getRuntime().exec(new String[]{"wmic", "bios", "get", "serialnumber"});
@@ -214,7 +201,11 @@ public class HardwareIdHelper
 
             Scanner sc = new Scanner(process.getInputStream());
             sc.next();
-            String serial = sc.next();
+
+            String serial = "";
+            if (sc.hasNext()) {
+                serial = sc.next();
+            }
             sc.close();
 
             return serial;
