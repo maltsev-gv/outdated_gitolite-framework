@@ -265,6 +265,7 @@
     <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
+    <Compile Include="Src\Common\ByKeyComparer.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
@@ -292,6 +293,7 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
+    <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
