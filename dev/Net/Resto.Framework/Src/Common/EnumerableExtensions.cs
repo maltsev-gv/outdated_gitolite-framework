@@ -340,7 +340,7 @@ namespace Resto.Framework.Common
             var index = 0;
             foreach (var item in sequence)
             {
-                if (element.Equals(item))
+                if (Equals(element, item))
                     return index;
                 index++;
             }
@@ -639,20 +639,6 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сортирует элементы последовательности <paramref name="source"/> в зависимости от порядка сортировки <paramref name="ascending"/>.
-        /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
-        /// <param name="ascending">Порядок сортировки.</param>
-        [NotNull, Pure]
-        public static IEnumerable<TSource> SortByOrder<TSource, TKey>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TKey> keySelector, bool ascending)
-        {
-            return ascending ? source.OrderBy(keySelector) : source.OrderByDescending(keySelector);
-        }
-
-        /// <summary>
         /// Сортирует коллекцию объектов по значению некоторого булевого свойства (или выражения, полученного на основе объекта) 
         /// по возрастанию - сначала <c>false</c>, затем <c>true</c>.
         /// </summary>
@@ -934,24 +920,7 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Частично сортирует элементы последовательности <paramref name="source"/> в зависимости от порядка сортировки <paramref name="ascending"/> и
-        /// возвращает первые <paramref name="count"/> отсортированных элементов.
-        /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
-        /// <param name="source">Исходная последовательность.</param>
-        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
-        /// <param name="ascending">Порядок сортировки.</param>
-        /// <param name="count">Количество отсортированных элементов, которые надо вернуть.</param>
-        [NotNull, Pure]
-        public static IEnumerable<TSource> PartialSortByOrder<TSource, TKey>(
-            [NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TKey> keySelector, int count, bool ascending)
-        {
-            return ascending ? source.PartialOrderBy(keySelector, count) : source.PartialOrderByDescending(keySelector, count);
-        }
-
-        /// <summary>
-        /// Частично сортирует по возврастанию <paramref name="source"/> по ключу <paramref name="keySelector"/> и
+        /// Частично сортирует по возрастанию <paramref name="source"/> по ключу <paramref name="keySelector"/> и
         /// возвращает первые <paramref name="count"/> отсортированных элементов.
         /// </summary>
         /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
@@ -974,7 +943,7 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Частично сортирует по возврастанию <paramref name="source"/> по ключу <paramref name="keySelector"/>
+        /// Частично сортирует по возрастанию <paramref name="source"/> по ключу <paramref name="keySelector"/>
         /// с помощью <paramref name="comparer"/> и возвращает первые <paramref name="count"/> отсортированных элементов.
         /// </summary>
         /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
@@ -1052,89 +1021,6 @@ namespace Resto.Framework.Common
 
         private sealed class PartialOrderedEnumerable<TItem, TKey> : IEnumerable<TItem>
         {
-            #region Inner Types
-            private sealed class EnumerablePartialSorter
-            {
-                #region Fields
-                [NotNull]
-                private readonly Func<TItem, TKey> keySelector;
-                [NotNull]
-                private readonly IComparer<TKey> comparer;
-                private readonly bool descending;
-
-                private TKey[] keys;
-                #endregion
-
-                #region Ctor
-                internal EnumerablePartialSorter(PartialOrderedEnumerable<TItem, TKey> parent)
-                {
-                    keySelector = parent.keySelector;
-                    comparer = parent.comparer;
-                    descending = parent.descending;
-                }
-                #endregion
-
-                #region Methods
-                internal int[] PartialSort(TItem[] items, int count)
-                {
-                    keys = new TKey[items.Length];
-                    for (var i = 0; i < items.Length; i++)
-                        keys[i] = keySelector(items[i]);
-
-                    var map = new int[items.Length];
-                    for (var i = 0; i < items.Length; i++)
-                        map[i] = i;
-
-                    PartialSort(map, 0, map.Length - 1, count);
-
-                    return map;
-                }
-
-                private int CompareKeys(int leftIndex, int rightIndex)
-                {
-                    return descending
-                        ? comparer.Compare(keys[rightIndex], keys[leftIndex])
-                        : comparer.Compare(keys[leftIndex], keys[rightIndex]);
-                }
-
-                private void PartialSort(int[] map, int left, int right, int count)
-                {
-                    if (count <= 0)
-                        return;
-
-                    var i = left;
-                    var j = right;
-                    var pivot = map[(left + right) / 2];
-
-                    while (i <= j)
-                    {
-                        while (CompareKeys(map[i], pivot) < 0)
-                            i++;
-
-                        while (CompareKeys(map[j], pivot) > 0)
-                            j--;
-
-                        if (i <= j)
-                        {
-                            var tmp = map[i];
-                            map[i] = map[j];
-                            map[j] = tmp;
-
-                            i++;
-                            j--;
-                        }
-                    }
-
-                    if (left < j)
-                        PartialSort(map, left, j, count);
-
-                    if (i < right)
-                        PartialSort(map, i, right, left + count - i);
-                }
-                #endregion
-            }
-            #endregion
-
             #region Fields
             [NotNull]
             private readonly IEnumerable<TItem> source;
@@ -1176,34 +1062,85 @@ namespace Resto.Framework.Common
                 if (count <= 0)
                     yield break;
 
-                TItem[] items;
+                Pair<TKey, TItem>[] keysWithItems;
 
                 var collection = source as ICollection<TItem>;
                 if (collection != null)
                 {
-                    items = new TItem[collection.Count];
-                    collection.CopyTo(items, 0);
+                    keysWithItems = new Pair<TKey, TItem>[collection.Count];
+
+                    var index = 0;
+                    foreach (var item in collection)
+                    {
+                        keysWithItems[index] = Tuples.Pair(keySelector(item), item);
+                        index++;
+                    }
                 }
                 else
                 {
-                    items = source.ToArray();
+                    keysWithItems = source.Select(item => Tuples.Pair(keySelector(item), item)).ToArray();
                 }
 
-                if (items.Length == 0)
+                if (keysWithItems.Length == 0)
                     yield break;
 
-                var sorter = new EnumerablePartialSorter(this);
-                var map = sorter.PartialSort(items, count);
+                PartialSort(keysWithItems, 0, keysWithItems.Length - 1, count);
 
-                var upper = Math.Min(count, items.Length);
+                var upper = Math.Min(count, keysWithItems.Length);
                 for (var i = 0; i < upper; i++)
-                    yield return items[map[i]];
+                    yield return keysWithItems[i].Second;
+            }
+
+            private int CompareKeys(TKey left, TKey right)
+            {
+                return descending
+                    ? comparer.Compare(right, left)
+                    : comparer.Compare(left, right);
+            }
+
+            private void PartialSort(Pair<TKey, TItem>[] keysWithItems, int left, int right, int itemsToSort)
+            {
+                if (itemsToSort <= 0)
+                    return;
+
+                var i = left;
+                var j = right;
+                var pivot = keysWithItems[(left + right) / 2].First;
+
+                while (i <= j)
+                {
+                    while (CompareKeys(keysWithItems[i].First, pivot) < 0)
+                        i++;
+
+                    while (CompareKeys(keysWithItems[j].First, pivot) > 0)
+                        j--;
+
+                    if (i <= j)
+                    {
+                        if (i < j)
+                        {
+                            var tmp = keysWithItems[i];
+                            keysWithItems[i] = keysWithItems[j];
+                            keysWithItems[j] = tmp;
+                        }
+
+                        i++;
+                        j--;
+                    }
+                }
+
+                if (left < j)
+                    PartialSort(keysWithItems, left, j, itemsToSort);
+
+                if (i < right)
+                    PartialSort(keysWithItems, i, right, left + itemsToSort - i);
             }
             #endregion
         }
 
         /// <summary>
-        /// Сливает две последовательности, отсортированные по ключу, в одну отсортированную последовательность.
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/>, в одну отсортированную последовательность.
         /// Входные последовательности должны быть отсортированы.
         /// </summary>
         /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
@@ -1213,7 +1150,9 @@ namespace Resto.Framework.Common
         /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
         [NotNull, Pure]
         public static IEnumerable<TItem> MergeSortedWith<TItem, TKey>(
-            [NotNull] this IEnumerable<TItem> left, [NotNull] IEnumerable<TItem> right, [NotNull] Func<TItem, TKey> keySelector)
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector)
         {
             if (left == null)
                 throw new ArgumentNullException("left");
@@ -1224,7 +1163,37 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сливает две последовательности, отсортированные по ключу по убыванию, в одну отсортированную по убыванию последовательность.
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/> с помощью <paramref name="comparer"/>,
+        /// в одну отсортированную последовательность.
+        /// Входные последовательности должны быть отсортированы.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="left">Первая исходная последовательность.</param>
+        /// <param name="right">Вторая исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="comparer">Способ сравнения ключей, по которым отсортированы входные последовательности.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> MergeSortedWith<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector,
+            [NotNull] IComparer<TKey> comparer)
+        {
+            if (left == null)
+                throw new ArgumentNullException("left");
+            if (right == null)
+                throw new ArgumentNullException("right");
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            return Algorithms.MergeSorted(new ByKeyComparer<TItem, TKey>(keySelector, comparer), left, right);
+        }
+
+        /// <summary>
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/> по убыванию, в одну отсортированную по убыванию последовательность.
         /// Входные последовательности должны быть отсортированы по убыванию.
         /// </summary>
         /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
@@ -1234,7 +1203,9 @@ namespace Resto.Framework.Common
         /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
         [NotNull, Pure]
         public static IEnumerable<TItem> MergeSortedDescendingWith<TItem, TKey>(
-            [NotNull] this IEnumerable<TItem> left, [NotNull] IEnumerable<TItem> right, [NotNull] Func<TItem, TKey> keySelector)
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector)
         {
             if (left == null)
                 throw new ArgumentNullException("left");
@@ -1245,26 +1216,32 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Сливает две последовательности, отсортированные по ключу в порядке сортировки <paramref name="ascending"/>,
-        /// в одну отсортированную в порядке сортировки <paramref name="ascending"/> последовательность.
-        /// Входные последовательности должны быть отсортированы в порядке сортировки <paramref name="ascending"/>.
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/> по убыванию с помощью <paramref name="comparer"/>,
+        /// в одну отсортированную по убыванию последовательность.
+        /// Входные последовательности должны быть отсортированы по убыванию.
         /// </summary>
         /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
         /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
         /// <param name="left">Первая исходная последовательность.</param>
         /// <param name="right">Вторая исходная последовательность.</param>
         /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
-        /// <param name="ascending">Порядок сортировки.</param>
+        /// <param name="comparer"></param>
         [NotNull, Pure]
-        public static IEnumerable<TItem> MergeSortedByOrderWith<TItem, TKey>(
-            [NotNull] this IEnumerable<TItem> left, [NotNull] IEnumerable<TItem> right, [NotNull] Func<TItem, TKey> keySelector, bool ascending)
+        public static IEnumerable<TItem> MergeSortedDescendingWith<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector,
+            [NotNull] IComparer<TKey> comparer)
         {
             if (left == null)
                 throw new ArgumentNullException("left");
             if (right == null)
                 throw new ArgumentNullException("right");
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
 
-            return ascending ? left.MergeSortedWith(right, keySelector) : left.MergeSortedDescendingWith(right, keySelector);
+            return Algorithms.MergeSorted(new ReverseComparer<TItem>(new ByKeyComparer<TItem, TKey>(keySelector, comparer)), left, right);
         }
     }
 }

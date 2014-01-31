@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 using JetBrains.Annotations;
@@ -20,28 +21,61 @@ namespace Resto.Framework.Common
         #endregion
 
         #region Ctor
+        public ImmutableSingleValueOptimizedList(T item)
+        {
+            data = item ?? (object)new T[] { null };
+        }
+
         public ImmutableSingleValueOptimizedList([NotNull] IEnumerable<T> items)
         {
             if (items == null)
                 throw new ArgumentNullException("items");
 
-            var list = items.ToList();
+            var array = items.ToArray();
 
-            if (list.Count == 0)
+            if (array.Length == 0)
             {
                 data = null;
             }
-            else if (list.Count == 1)
+            else if (array.Length == 1)
             {
-                if (list[0] == null)
-                    data = list;
+                if (array[0] == null)
+                    data = array;
                 else
-                    data = list[0];
+                    data = array[0];
             }
             else
             {
-                data = list;
+                data = array;
             }
+        }
+
+        private ImmutableSingleValueOptimizedList([NotNull] T[] items)
+        {
+            Debug.Assert(items != null);
+            Debug.Assert(items.Length > 1);
+
+            data = items;
+        }
+
+        public static ImmutableSingleValueOptimizedList<T> Create<TSource>([NotNull] IList<TSource> source, [NotNull] Func<TSource, T> selector)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (selector == null)
+                throw new ArgumentNullException("selector");
+
+            if (source.Count == 0)
+                return new ImmutableSingleValueOptimizedList<T>();
+
+            if (source.Count == 1)
+                return new ImmutableSingleValueOptimizedList<T>(selector(source[0]));
+
+            var array = new T[source.Count];
+            for (var i = 0; i < array.Length; i++)
+                array[i] = selector(source[i]);
+
+            return new ImmutableSingleValueOptimizedList<T>(array);
         }
         #endregion
 
@@ -53,8 +87,8 @@ namespace Resto.Framework.Common
                 if (data == null)
                     return 0;
 
-                var list = data as List<T>;
-                return list != null ? list.Count : 1;
+                var array = data as T[];
+                return array != null ? array.Length : 1;
             }
         }
 
@@ -70,9 +104,9 @@ namespace Resto.Framework.Common
                 if (data == null)
                     throw new ArgumentOutOfRangeException("index", index, "index out of range");
 
-                var list = data as List<T>;
-                if (list != null)
-                    return list[index];
+                var array = data as T[];
+                if (array != null)
+                    return array[index];
                 
                 if (index != 0)
                     throw new ArgumentOutOfRangeException("index", index, "index out of range");
@@ -94,11 +128,11 @@ namespace Resto.Framework.Common
             if (data == null)
                 yield break;
 
-            var list = data as List<T>;
-            if (list != null)
+            var array = data as T[];
+            if (array != null)
             {
-                foreach (var item in list)
-                    yield return item;
+                for (var i = 0; i < array.Length; i++)
+                    yield return array[i];
             }
             else
             {
@@ -118,34 +152,30 @@ namespace Resto.Framework.Common
 
         public bool Contains(T item)
         {
-            if (data == null)
-                return false;
-
-            var list = data as List<T>;
-            return list != null ? list.Contains(item) : data.Equals(item);
+            return IndexOf(item) >= 0;
         }
 
-        public void CopyTo([NotNull] T[] array, int arrayIndex)
+        public void CopyTo([NotNull] T[] target, int targetIndex)
         {
-            if (array == null)
-                throw new ArgumentNullException("array");
-            if (arrayIndex < 0)
-                throw new ArgumentOutOfRangeException("arrayIndex", arrayIndex, "array index must be nonnegative");
+            if (target == null)
+                throw new ArgumentNullException("target");
+            if (targetIndex < 0)
+                throw new ArgumentOutOfRangeException("targetIndex", targetIndex, "array index must be nonnegative");
 
             if (data == null)
                 return;
 
-            var list = data as List<T>;
-            if (list != null)
+            var array = data as T[];
+            if (array != null)
             {
-                list.CopyTo(array, arrayIndex);
+                array.CopyTo(target, targetIndex);
             }
             else
             {
-                if (arrayIndex >= array.Length)
-                    throw new ArgumentException("number of elements is greater than the available space from arrayIndex to the end of the destination array");
+                if (targetIndex >= target.Length)
+                    throw new ArgumentException("number of elements is greater than the available space from targetIndex to the end of the destination array");
 
-                array[arrayIndex] = (T)data;
+                target[targetIndex] = (T)data;
             }
         }
 
@@ -159,9 +189,9 @@ namespace Resto.Framework.Common
             if (data == null)
                 return -1;
 
-            var list = data as List<T>;
-            if (list != null)
-                return list.IndexOf(item);
+            var array = data as T[];
+            if (array != null)
+                return Array.IndexOf(array, item);
 
             return data.Equals(item) ? 0 : -1;
         }

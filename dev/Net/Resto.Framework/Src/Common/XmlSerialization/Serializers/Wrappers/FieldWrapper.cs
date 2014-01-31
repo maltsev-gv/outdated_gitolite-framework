@@ -30,7 +30,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                                                 // ReSharper restore CompareOfFloatsByEqualityOperator
                                             };
         }
-            
+
         [CanBeNull]
         internal static Func<T, bool> GetIsDefaultValueChecker<T>()
         {

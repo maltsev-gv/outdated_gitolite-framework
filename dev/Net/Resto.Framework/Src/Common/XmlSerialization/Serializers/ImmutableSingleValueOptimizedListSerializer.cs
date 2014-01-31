@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Xml;
 
 using JetBrains.Annotations;
@@ -28,7 +27,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         #region Implementation of ISerializer<T>
         public override ImmutableSingleValueOptimizedList<TItem> DeepClone(ImmutableSingleValueOptimizedList<TItem> value, bool byValue, IDeserializationContext context)
         {
-            return new ImmutableSingleValueOptimizedList<TItem>(value.Select(item => itemSerializer.DeepClone(item, false, context)));
+            return ImmutableSingleValueOptimizedList<TItem>.Create(value, item => itemSerializer.DeepClone(item, false, context));
         }
 
         public override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type,
@@ -63,13 +62,13 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             {
                 var defaultItemType = metadata.DefaultCollectionItemType;
 
-                foreach (var item in value)
-                    itemSerializer.WriteElement(ItemTag, writer, defaultItemType, item, false, context, SerializationMetadata.Empty);
+                for (var i = 0; i < value.Count; i++)
+                    itemSerializer.WriteElement(ItemTag, writer, defaultItemType, value[i], false, context, SerializationMetadata.Empty);
             }
             else
             {
-                foreach (var item in value)
-                    itemSerializer.WriteElement(ItemTag, writer, item, false, context, SerializationMetadata.Empty);
+                for (var i = 0; i < value.Count; i++)
+                    itemSerializer.WriteElement(ItemTag, writer, value[i], false, context, SerializationMetadata.Empty);
             }
         }
 
@@ -93,7 +92,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             if (reader.IsEmptyElement)
                 return new ImmutableSingleValueOptimizedList<TItem>();
 
-            var items = new List<TItem>();
+            object data = null;
 
             var defaultItemType = metadata.IsDefaultCollectionItemType ? metadata.DefaultCollectionItemType : null;
 
@@ -109,11 +108,33 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                             ? itemSerializer.ReadElement(reader, false, context, SerializationMetadata.Empty)
                             : itemSerializer.ReadElement(reader, defaultItemType, false, context, SerializationMetadata.Empty);
 
-                        items.Add(item);
+                        if (data == null)
+                        {
+                            if (item == null)
+                                data = new List<TItem>(1) { null };
+                            else
+                                data = item;
+                        }
+                        else
+                        {
+                            var list = data as List<TItem>;
+                            if (list != null)
+                                list.Add(item);
+                            else
+                                data = new List<TItem>(2) { (TItem)data, item };
+                        }
                         break;
 
                     case XmlNodeType.EndElement:
-                        return new ImmutableSingleValueOptimizedList<TItem>(items);
+                    {
+                        if (data == null)
+                            return new ImmutableSingleValueOptimizedList<TItem>();
+
+                        var list = data as List<TItem>;
+                        return list != null
+                            ? new ImmutableSingleValueOptimizedList<TItem>(list)
+                            : new ImmutableSingleValueOptimizedList<TItem>((TItem)data);
+                    }
                 }
             }
 
@@ -125,18 +146,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
             if (depth == 0)
                 return "[..." + value.Count + "]";
 
-            var builder = new StringBuilder();
-
             var childDepth = depth - 1;
-            foreach (var item in value)
-            {
-                if (builder.Length > 0)
-                    builder.Append(", ");
-
-                builder.Append(itemSerializer.ToDebugString(item, childDepth));
-            }
-
-            return "[" + builder + "]";
+            return "[" + value.Select(item => itemSerializer.ToDebugString(item, childDepth)).Join(", ") + "]";
         }
         #endregion
     }

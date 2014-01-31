@@ -11,12 +11,18 @@ namespace Resto.Framework.Src.Common
         private readonly IComparer<TKey> keyComparer;
 
         public ByKeyComparer([NotNull] Func<TItem, TKey> getKey)
+            : this(getKey, Comparer<TKey>.Default)
+        {}
+
+        public ByKeyComparer([NotNull] Func<TItem, TKey> getKey, [NotNull] IComparer<TKey> keyComparer)
         {
             if (getKey == null)
                 throw new ArgumentNullException("getKey");
+            if (keyComparer == null)
+                throw new ArgumentNullException("keyComparer");
 
             this.getKey = getKey;
-            keyComparer = Comparer<TKey>.Default;
+            this.keyComparer = keyComparer;
         }
 
         public int Compare(TItem x, TItem y)
