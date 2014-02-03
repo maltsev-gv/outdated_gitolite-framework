@@ -337,10 +337,12 @@ namespace Resto.Framework.Common
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
 
+            var comparer = EqualityComparer<TSource>.Default;
+
             var index = 0;
             foreach (var item in sequence)
             {
-                if (Equals(element, item))
+                if (comparer.Equals(element, item))
                     return index;
                 index++;
             }
@@ -756,10 +758,12 @@ namespace Resto.Framework.Common
         [NotNull, Pure]
         private static IEnumerable<int> IndexesOfCore<T>([NotNull] this IEnumerable<T> sequence, T element)
         {
+            var comparer = EqualityComparer<T>.Default;
+
             var i = 0;
             foreach (var item in sequence)
             {
-                if (element.Equals(item))
+                if (comparer.Equals(element, item))
                     yield return i;
 
                 i++;

@@ -84,38 +84,51 @@ namespace Resto.UnitTests.Framework.Common
         }
         #endregion
 
-        [Test]
-        public void PartialOrderBy_Ordering()
+        [Test, Repeat(100)]
+        public void PartialOrderBy_Ordering_RandomValues()
         {
             var reverseComparer = new ReverseComparer<int>(Comparer<int>.Default);
 
-            foreach (var testData in GetTestData())
-            {
-                CollectionAssert.AreEqual(testData.Item1.OrderBy(_ => _).Take(testData.Item2), testData.Item1.PartialOrderBy(_ => _, testData.Item2));
-                CollectionAssert.AreEqual(testData.Item1.OrderByDescending(_ => _).Take(testData.Item2), testData.Item1.PartialOrderByDescending(_ => _, testData.Item2));
+            var rand = new Random(DateTime.Now.Millisecond);
 
-                CollectionAssert.AreEqual(testData.Item1.OrderBy(_ => _).Take(testData.Item2), testData.Item1.PartialOrderByDescending(_ => _, reverseComparer, testData.Item2));
-                CollectionAssert.AreEqual(testData.Item1.OrderByDescending(_ => _).Take(testData.Item2), testData.Item1.PartialOrderBy(_ => _, reverseComparer, testData.Item2));
-            }
+            var values = Enumerable.Range(0, rand.Next(5000, 10000)).Select(_ => rand.Next()).ToArray();
+            var count = rand.Next(50, 100);
+
+            CollectionAssert.AreEqual(values.OrderBy(_ => _).Take(count), values.PartialOrderBy(_ => _, count));
+            CollectionAssert.AreEqual(values.OrderByDescending(_ => _).Take(count), values.PartialOrderByDescending(_ => _, count));
+
+            CollectionAssert.AreEqual(values.OrderBy(_ => _).Take(count), values.PartialOrderByDescending(_ => _, reverseComparer, count));
+            CollectionAssert.AreEqual(values.OrderByDescending(_ => _).Take(count), values.PartialOrderBy(_ => _, reverseComparer, count));
         }
 
-        private static IEnumerable<Tuple<int[], int>> GetTestData()
+        [Test]
+        public void PartialOrderBy_Ordering_SameValues()
         {
-            for (var i = 0; i < 100; i++)
-            {
-                var rand = new Random(DateTime.Now.Millisecond);
+            var reverseComparer = new ReverseComparer<int>(Comparer<int>.Default);
 
-                var totalCount = rand.Next(5000, 10000);
-                var sortCount = rand.Next(50, 100);
+            var values = Enumerable.Repeat(42, 500).ToArray();
+            const int Count = 10;
 
-                var randomData = Enumerable.Range(0, totalCount).Select(_ => rand.Next()).ToArray();
+            CollectionAssert.AreEqual(values.OrderBy(_ => _).Take(Count), values.PartialOrderBy(_ => _, Count));
+            CollectionAssert.AreEqual(values.OrderByDescending(_ => _).Take(Count), values.PartialOrderByDescending(_ => _, Count));
 
-                yield return Tuple.Create(randomData, sortCount);
-            }
+            CollectionAssert.AreEqual(values.OrderBy(_ => _).Take(Count), values.PartialOrderByDescending(_ => _, reverseComparer, Count));
+            CollectionAssert.AreEqual(values.OrderByDescending(_ => _).Take(Count), values.PartialOrderBy(_ => _, reverseComparer, Count));
+        }
 
-            yield return Tuple.Create(Enumerable.Repeat(42, 500).ToArray(), 10);
+        [Test]
+        public void PartialOrderBy_Ordering_PredefinedValues()
+        {
+            var reverseComparer = new ReverseComparer<int>(Comparer<int>.Default);
 
-            yield return Tuple.Create(new[] { 13, int.MaxValue, -9, 0, int.MinValue, 11, 0 }, 3);
+            var values = new[] { 13, int.MaxValue, -9, 0, int.MinValue, 11, 0 };
+            const int Count = 3;
+
+            CollectionAssert.AreEqual(values.OrderBy(_ => _).Take(Count), values.PartialOrderBy(_ => _, Count));
+            CollectionAssert.AreEqual(values.OrderByDescending(_ => _).Take(Count), values.PartialOrderByDescending(_ => _, Count));
+
+            CollectionAssert.AreEqual(values.OrderBy(_ => _).Take(Count), values.PartialOrderByDescending(_ => _, reverseComparer, Count));
+            CollectionAssert.AreEqual(values.OrderByDescending(_ => _).Take(Count), values.PartialOrderBy(_ => _, reverseComparer, Count));
         }
 
         [Test]

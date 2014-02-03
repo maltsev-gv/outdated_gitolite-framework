@@ -110,10 +110,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
                         if (data == null)
                         {
-                            if (item == null)
-                                data = new List<TItem>(1) { null };
-                            else
-                                data = item;
+                            data = (object)item ?? new List<TItem>(1) { null };
                         }
                         else
                         {
