@@ -552,7 +552,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 get 
                 {                    
-                    return (spans != null) && (spans.Find(span => span.IsBarCodeSpan || span.IsQrCodeSpan) != null);
+                    return (spans != null && spans.Find(span => span.IsBarCodeSpan || span.IsQrCodeSpan) != null);
                 }
             }
 
@@ -560,7 +560,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 get
                 {
-                    return (spans != null && spans.Count > 0) && (spans.Find(span => span.IsPageCutCodeSpan) != null);
+                    return (spans != null && spans.Find(span => span.IsPageCutCodeSpan) != null);
                 }
             }
 
