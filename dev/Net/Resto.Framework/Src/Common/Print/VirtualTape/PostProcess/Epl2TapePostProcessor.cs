@@ -109,11 +109,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     defaultSpanType = lineInfo.Spans[0].SpanType;
                 }
                 lineInfos.Add(lineInfo);                
-                if(lineInfo.IsHasBarCode == false)
+                if(lineInfo.HasBarCode == false)
                     commonTextHeight += lineInfo.Height;
                 else 
                     commonBarHeight += lineInfo.Height;
-                if (lineInfo.IsHasPageCut)
+                if (lineInfo.HasPageCut)
                 {
                     maxCommonTextHeight = Math.Max(maxCommonTextHeight, commonTextHeight);
                     commonTextHeight = 0;
@@ -136,7 +136,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
                     // Увеличиваем пропорционально высоту каждой линии стараясь полностью
                     // заполнить высоту этикетки. Пропускаем линии содержащие штрихкод
-                    if (line.IsHasBarCode == false)
+                    if (line.HasBarCode == false)
                         line.Height = (int) ((line.Height*(double) freeLabelHeight)/maxCommonTextHeight);
                 }
             }
@@ -148,7 +148,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {
                 var line = lineInfos[index];            
                 linePos += ProcessLine(line, linePos, eplBuilder);
-                if (line.IsHasPageCut)
+                if (line.HasPageCut)
                 {
                     linePos = 0;
                 }
@@ -296,11 +296,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             int maxSpanHeight = line.MaxSpanHeight;
 
             // Проверяем можно ли растянуть по вертикали текст и корректируем максимальную высоту интервала 
-            int vertMultiply = line.IsHasBarCode == false ? ((maxSpanHeight > 0) ? (line.Height / maxSpanHeight) : 1) : 1;
+            int vertMultiply = line.HasBarCode == false ? ((maxSpanHeight > 0) ? (line.Height / maxSpanHeight) : 1) : 1;
             vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
             maxSpanHeight *= vertMultiply;
 
-            //maxSpanHeight *= (line.IsHasBarCode == false && (line.Height / maxSpanHeight >= 2)) ? 2 : 1;
+            //maxSpanHeight *= (line.HasBarCode == false && (line.Height / maxSpanHeight >= 2)) ? 2 : 1;
 
             Encoding win1251Encoder = Encoding.GetEncoding("windows-1251");
             Encoding asciiEncoding = Encoding.ASCII;
@@ -393,7 +393,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 //                                   0, linePos, this.LabelWidth - 1, linePos + line.Height);
 //            eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
 //#endif  // DEBUG
-            if (line.IsHasPageCut)
+            if (line.HasPageCut)
             {
                 eplBuilder.AddRange(asciiEncoding.GetBytes("P1\n"));
                 eplBuilder.AddRange(asciiEncoding.GetBytes("\nN\n"));
@@ -548,7 +548,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             /// <summary>
             /// Вернуть значение говорящее о том что содержит ли линия штрихкод или нет
             /// </summary>
-            public bool IsHasBarCode
+            public bool HasBarCode
             {
                 get 
                 {                    
@@ -556,7 +556,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 }
             }
 
-            public bool IsHasPageCut
+            public bool HasPageCut
             {
                 get
                 {
