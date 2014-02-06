@@ -102,35 +102,90 @@ namespace Resto.UnitTests.Framework.Common.CardProcessor
         }
 
         [Test]
-        public void MaskMatcherGetMatches_Capture_OneChar()
+        public void MaskMatcherGetMatches_Capture_OneDigit()
         {
             var matcher = new MaskMatcher(new[] { "N" });
 
             CollectionAssert.IsEmpty(matcher.GetMatches("22"));
             CollectionAssert.IsEmpty(matcher.GetCaptures("22"));
+            CollectionAssert.IsEmpty(matcher.GetMatches("A"));
+            CollectionAssert.IsEmpty(matcher.GetCaptures("A"));
             CollectionAssert.AreEqual(new[] { "2" }, matcher.GetCaptures("2"));
         }
 
         [Test]
-        public void MaskMatcherGetMatches_Capture_SolidCapture()
+        public void MaskMatcherGetMatches_Capture_SolidDigitCapture()
         {
             var matcher = new MaskMatcher(new[] { "5482NNNNNNNNN***" });
 
             CollectionAssert.IsEmpty(matcher.GetMatches("5482123445545**12"));
             CollectionAssert.IsEmpty(matcher.GetCaptures("5482123445545**12"));
+            CollectionAssert.IsEmpty(matcher.GetMatches("5482A23445545*12"));
+            CollectionAssert.IsEmpty(matcher.GetCaptures("5482A23445545**12"));
             CollectionAssert.AreEqual(new[] { "5482987654321***" }, matcher.GetMatches("5482987654321***"));
             CollectionAssert.AreEqual(new[] { "987654321" }, matcher.GetCaptures("5482987654321***"));
+
             var number = Rand.GetRandomStringNumber(9);
             CollectionAssert.AreEqual(new[] { number }, matcher.GetCaptures("5482" + number + "***"));
+
+            var latin = Rand.GetRandomStringLatin1(9);
+            CollectionAssert.IsEmpty(matcher.GetCaptures("5482" + latin + "***"));
         }
 
         [Test]
-        public void MaskMatcherGetMatches_Capture_ComplexCapture()
+        public void MaskMatcherGetMatches_Capture_ComplexDigitCapture()
         {
             var matcher = new MaskMatcher(new[] { "NNN5482NNNNNN***" });
             var number1 = Rand.GetRandomStringNumber(3);
             var number2 = Rand.GetRandomStringNumber(6);
             CollectionAssert.AreEqual(new[] { number1 + number2 }, matcher.GetCaptures(number1 + "5482" + number2 + "123"));
+
+            var latin1 = Rand.GetRandomStringLatin1(3);
+            var latin2 = Rand.GetRandomStringLatin1(6);
+            CollectionAssert.IsEmpty(matcher.GetCaptures(latin1 + "5482" + latin2 + "123"));
+        }
+        [Test]
+        public void MaskMatcherGetMatches_Capture_OneLatinOrDigit()
+        {
+            var matcher = new MaskMatcher(new[] { "N" }, MaskMatcherCaptureKind.DigitsAndLatinChars);
+
+            CollectionAssert.IsEmpty(matcher.GetMatches("22"));
+            CollectionAssert.IsEmpty(matcher.GetCaptures("22"));
+            CollectionAssert.IsEmpty(matcher.GetMatches("zz"));
+            CollectionAssert.IsEmpty(matcher.GetCaptures("Ё"));
+            CollectionAssert.AreEqual(new[] { "2" }, matcher.GetCaptures("2"));
+            CollectionAssert.AreEqual(new[] { "a" }, matcher.GetCaptures("a"));
+            CollectionAssert.AreEqual(new[] { "B" }, matcher.GetCaptures("B"));
+        }
+
+        [Test]
+        public void MaskMatcherGetMatches_Capture_SolidLatinOrDigitCapture()
+        {
+            var matcher = new MaskMatcher(new[] { "5NNN**" }, MaskMatcherCaptureKind.DigitsAndLatinChars);
+
+            CollectionAssert.IsEmpty(matcher.GetMatches("51234pp"));
+            CollectionAssert.IsEmpty(matcher.GetCaptures("51234pp"));
+            CollectionAssert.IsEmpty(matcher.GetMatches("612345"));
+            CollectionAssert.IsEmpty(matcher.GetCaptures("612345"));
+
+            CollectionAssert.AreEqual(new[] { "5a1Z==" }, matcher.GetMatches("5a1Z=="));
+            CollectionAssert.AreEqual(new[] { "a1Z" }, matcher.GetCaptures("5a1Z=="));
+
+            var latin1AlphaNum = Rand.GetRandomStringLatin1AlphaNum(3);
+            CollectionAssert.AreEqual(
+                new[] { latin1AlphaNum }, 
+                matcher.GetCaptures("5" + latin1AlphaNum + Rand.GetRandomString(2)));
+        }
+
+        [Test]
+        public void MaskMatcherGetMatches_Capture_ComplexLatinOrDigitCapture()
+        {
+            var matcher = new MaskMatcher(new[] { "NNN1+1=2NNNN**" }, MaskMatcherCaptureKind.DigitsAndLatinChars);
+            var randomStringLatin1AlphaNum1 = Rand.GetRandomStringLatin1AlphaNum(3);
+            var randomStringLatin1AlphaNum2 = Rand.GetRandomStringNumber(4);
+            CollectionAssert.AreEqual(
+                new[] { randomStringLatin1AlphaNum1 + randomStringLatin1AlphaNum2 }, 
+                matcher.GetCaptures(randomStringLatin1AlphaNum1 + "1+1=2" + randomStringLatin1AlphaNum2 + Rand.GetRandomString(2)));
         }
 
         private static List<string> GenerateExactMasks()
