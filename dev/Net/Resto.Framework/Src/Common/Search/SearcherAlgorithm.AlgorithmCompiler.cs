@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 // ReSharper disable AssignNullToNotNullAttribute
 // ReSharper disable InvokeAsExtensionMethod
@@ -69,6 +70,9 @@ namespace Resto.Framework.Common.Search
                             prop.MatchMethod = prop.Mode.Contains(SearcherPropertyMode.List)
                                                    ? MatchListProperty
                                                    : (Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int>)MatchSingleProperty;
+                            prop.MatchListPropertyGenericMethod = prop.ListItemPropertyGetter == null ? null : (Func<SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, object, int>)
+                                Delegate.CreateDelegate(typeof(Func<SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, object, int>),
+                                GetType().GetMethod("MatchListPropertyGeneric", BindingFlags.Static | BindingFlags.NonPublic).MakeGenericMethod(prop.ListItemType));
                         })
                     .ToArray();
             }
@@ -91,16 +95,9 @@ namespace Resto.Framework.Common.Search
                 var propertyValue = propertyToCheck.PropertyGetter(objToCheck);
                 if (propertyToCheck.ListItemPropertyGetter != null)
                 {
-                    // NOTE: Полагаем, что тип свойства реализует и IList<T>, и IList, хотя формально требуем только IList<T>                    
-                    var itemsList = (IList)propertyValue;
-                    int sum = 0;
-                    for (var i = 0; i < itemsList.Count; i++)
-                    {
-                        var listItem = propertyToCheck.ListItemPropertyGetter(itemsList[i]);
-                        if (propertyToCheck.SearchMethod(listItem, searchToken))
-                            sum += AddMatch(matchesContainer, propertyToCheck, listItem);
-                    }
-                    return sum;
+                    // NOTE: Полагаем, что тип свойства реализует и IList<T>, и IList, хотя формально требуем только IList<T>
+                    return propertyToCheck.MatchListPropertyGenericMethod(propertyToCheck, matchesContainer, searchToken, propertyValue);
+                    //return MatchListPropertyGeneric(propertyToCheck, matchesContainer, searchToken, propertyValue);
                 }
 
                 // 2. Поиск по коллекции (содержит непосредственно данные для поиска)
@@ -127,6 +124,19 @@ namespace Resto.Framework.Common.Search
                 //       Желательно использовать списки с поддержкой перебора по индексу (IList).
                 var enumerable = ((IEnumerable)propertyValue).Cast<object>();
                 return enumerable.Sum(c => propertyToCheck.SearchMethod(c, searchToken) ? AddMatch(matchesContainer, propertyToCheck, c) : 0);
+            }
+
+            private static int MatchListPropertyGeneric<TItem>(SearcherPropertyInfo<TObj> propertyToCheck, SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken, object propertyValue)
+            {
+                var itemsList = (IList<TItem>)propertyValue;
+                int sum = 0;
+                for (var i = 0; i < itemsList.Count; i++)
+                {
+                    var listItem = propertyToCheck.ListItemPropertyGetter(itemsList[i]);
+                    if (propertyToCheck.SearchMethod(listItem, searchToken))
+                        sum += AddMatch(matchesContainer, propertyToCheck, listItem);
+                }
+                return sum;
             }
 
             private static int AddMatch(SearcherMatchesContainer<TObj> matchesContainer, SearcherPropertyInfo<TObj> prop, object propValue)

@@ -12,6 +12,7 @@ namespace Resto.Framework.Common.Search
     {
         public Func<TObj, object> PropertyGetter { get; set; }
         public Func<object, object> ListItemPropertyGetter { get; set; }
+        public Type ListItemType { get; set; }
         public string SearchPropertyKey { get; set; }
         public SearcherPropertyMode Mode { get; set; }
         public string Format { get; set; }
@@ -19,5 +20,7 @@ namespace Resto.Framework.Common.Search
         public DependencyProperty[][] PropertyChains { get; set; }
         public Func<object, SearcherToken, bool> SearchMethod { get; set; }
         public Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, int> MatchMethod { get; set; }
+
+        public Func<SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, object, int> MatchListPropertyGenericMethod { get; set; }
     }
 }
