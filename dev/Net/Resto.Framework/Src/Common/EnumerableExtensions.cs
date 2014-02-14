@@ -1,7 +1,13 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using JetBrains.Annotations;
+
+using Resto.Framework.Src.Common;
+
+using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -30,6 +36,7 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
+        [NotNull, Pure]
         public static IEnumerable<TSource> ContinueWith<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource item)
         {
             if (sequence == null)
@@ -53,7 +60,8 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c> или <paramref name="items"/><c> == null</c>.
         /// </exception>
-        public static IEnumerable<TSource> ContinueWith<TSource>([NotNull] this IEnumerable<TSource> sequence, params TSource[] items)
+        [NotNull, Pure]
+        public static IEnumerable<TSource> ContinueWith<TSource>([NotNull] this IEnumerable<TSource> sequence, [NotNull] params TSource[] items)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -87,16 +95,22 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="index"/><c> &lt; 0</c>.
         /// </exception>
-        public static IEnumerable<TSource> SequenceInsert<TSource>([NotNull] this IEnumerable<TSource> sequence, int index,
-                                                           TSource item)
+        [NotNull, Pure]
+        public static IEnumerable<TSource> SequenceInsert<TSource>([NotNull] this IEnumerable<TSource> sequence, int index, TSource item)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
             if (index < 0)
                 throw new ArgumentOutOfRangeException("index", index, "Index cannot be less than zero.");
 
-            int counter = 0;
-            bool inserted = false;
+            return sequence.SequenceInsertCore(index, item);
+        }
+
+        [NotNull, Pure]
+        private static IEnumerable<TSource> SequenceInsertCore<TSource>([NotNull] this IEnumerable<TSource> sequence, int index, TSource item)
+        {
+            var counter = 0;
+            var inserted = false;
             foreach (var t in sequence)
             {
                 if (!inserted)
@@ -123,6 +137,7 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource">Тип элемента <paramref name="item"/> и тип элементов возвращаемой последовательности.</typeparam>
         /// <param name="item">Элемент, преобразуемый в последовательность.</param>
         /// <returns>Последовательность, состоящая из одного элемента, <paramref name="item"/>.</returns>
+        [NotNull, Pure]
         public static IEnumerable<TSource> AsSequence<TSource>(this TSource item)
         {
             return EnumerableEx.Return(item);
@@ -146,14 +161,15 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="count"/><c> &lt; 0.</c>
         /// </exception>
-        public static bool AtLeast<TSource>([NotNull] this IEnumerable<TSource> sequence, int count)
+        [Pure]
+        public static bool AtLeast<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence, int count)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
             if (count < 0)
                 throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
 
-            int counter = 0;
+            var counter = 0;
             using (var enumerable = sequence.GetEnumerator())
             {
                 while (enumerable.MoveNext())
@@ -185,8 +201,9 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="count"/><c> &lt; 0.</c>
         /// </exception>
-        public static bool AtLeast<TSource>([NotNull] this IEnumerable<TSource> sequence, int count,
-                                            [NotNull] Func<TSource, bool> predicate)
+        [Pure]
+        public static bool AtLeast<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence, int count,
+                                            [NotNull, InstantHandle] Func<TSource, bool> predicate)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -216,14 +233,15 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="count"/><c> &lt; 0.</c>
         /// </exception>
-        public static bool AtMost<TSource>([NotNull] this IEnumerable<TSource> sequence, int count)
+        [Pure]
+        public static bool AtMost<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence, int count)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
             if (count < 0)
                 throw new ArgumentOutOfRangeException("count", count, "Count cannot be less than zero.");
 
-            int counter = 0;
+            var counter = 0;
             using (var enumerable = sequence.GetEnumerator())
             {
                 while (enumerable.MoveNext())
@@ -255,8 +273,9 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="count"/><c> &lt; 0.</c>
         /// </exception>
-        public static bool AtMost<TSource>([NotNull] this IEnumerable<TSource> sequence, int count,
-                                           [NotNull] Func<TSource, bool> predicate)
+        [Pure]
+        public static bool AtMost<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence, int count,
+                                           [NotNull, InstantHandle] Func<TSource, bool> predicate)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -274,7 +293,8 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, в которой ищется дубликат.</param>
         /// <returns>Первый найденный дубликат, или default(<typeparamref name="TSource"/>), если дубликатов нет.</returns>
-        public static TSource FirstDuplicateOrDefault<TSource>([NotNull] this IEnumerable<TSource> sequence)
+        [Pure]
+        public static TSource FirstDuplicateOrDefault<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -289,7 +309,8 @@ namespace Resto.Framework.Common
         /// <typeparam name="TSource">Тип элементов в последовательности <paramref name="sequence"/>.</typeparam>
         /// <param name="sequence">Последовательность, в которой ищутся дубликаты.</param>
         /// <returns>true, если дубликаты есть, иначе false.</returns>
-        public static bool HasDuplicates<TSource>([NotNull] this IEnumerable<TSource> sequence)
+        [Pure]
+        public static bool HasDuplicates<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -310,15 +331,18 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
-        public static int IndexOf<TSource>([NotNull] this IEnumerable<TSource> sequence, TSource element)
+        [Pure]
+        public static int IndexOf<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence, TSource element)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
 
-            int index = 0;
-            foreach (TSource item in sequence)
+            var comparer = EqualityComparer<TSource>.Default;
+
+            var index = 0;
+            foreach (var item in sequence)
             {
-                if (element.Equals(item))
+                if (comparer.Equals(element, item))
                     return index;
                 index++;
             }
@@ -339,15 +363,16 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="predicate"/><c> == null</c>.
         /// </exception>
-        public static int IndexOf<TSource>([NotNull] this IEnumerable<TSource> sequence, [NotNull] Func<TSource, bool> predicate)
+        [Pure]
+        public static int IndexOf<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> sequence, [NotNull, InstantHandle] Func<TSource, bool> predicate)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
             if (predicate == null)
                 throw new ArgumentNullException("predicate");
 
-            int index = 0;
-            foreach (TSource item in sequence)
+            var index = 0;
+            foreach (var item in sequence)
             {
                 if (predicate(item))
                     return index;
@@ -367,11 +392,19 @@ namespace Resto.Framework.Common
         /// <param name="keySelector">Ключ, по которому производится группировка.</param>
         /// <param name="sequenceSelector">Преобразование последовательности.</param>
         /// <returns>Последовательность групп.</returns>
+        [NotNull, Pure]
         public static IEnumerable<IGrouping<TKey, TResult>> GroupBySelect<TSource, TKey, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, TKey> keySelector,
             [NotNull] Func<IEnumerable<TSource>, IEnumerable<TResult>> sequenceSelector)
         {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (keySelector == null)
+                throw new ArgumentNullException("keySelector");
+            if (sequenceSelector == null)
+                throw new ArgumentNullException("sequenceSelector");
+
             return source
                 .GroupBy(keySelector)
                 .Select(group => new Grouping<TKey, TResult>(group.Key, sequenceSelector(group)).AsGrouping());
@@ -392,13 +425,21 @@ namespace Resto.Framework.Common
         /// Результат, возвращённый <paramref name="resultSelector"/>, если элемент найден.
         /// В противном случае <paramref name="defaultValue"/>.
         /// </returns>
+        [Pure]
         public static TResult FirstOrDefault<TSource, TResult>(
-            [NotNull] this IEnumerable<TSource> source,
-            [NotNull] Func<TSource, bool> predicate,
-            [NotNull] Func<TSource, TResult> resultSelector,
+            [NotNull, InstantHandle] this IEnumerable<TSource> source,
+            [NotNull, InstantHandle] Func<TSource, bool> predicate,
+            [NotNull, InstantHandle] Func<TSource, TResult> resultSelector,
             TResult defaultValue)
         {
-            foreach (TSource item in source)
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (predicate == null)
+                throw new ArgumentNullException("predicate");
+            if (resultSelector == null)
+                throw new ArgumentNullException("resultSelector");
+
+            foreach (var item in source)
                 if (predicate(item))
                     return resultSelector(item);
             return defaultValue;
@@ -418,10 +459,11 @@ namespace Resto.Framework.Common
         /// Результат, возвращённый <paramref name="resultSelector"/>, если элемент найден.
         /// В противном случае значение по умолчанию для типа <typeparamref name="TResult"/>.
         /// </returns>
+        [Pure]
         public static TResult FirstOrDefault<TSource, TResult>(
-            [NotNull] this IEnumerable<TSource> source,
-            [NotNull] Func<TSource, bool> predicate,
-            [NotNull] Func<TSource, TResult> resultSelector)
+            [NotNull, InstantHandle] this IEnumerable<TSource> source,
+            [NotNull, InstantHandle] Func<TSource, bool> predicate,
+            [NotNull, InstantHandle] Func<TSource, TResult> resultSelector)
         {
             return FirstOrDefault(source, predicate, resultSelector, default(TResult));
         }
@@ -436,18 +478,35 @@ namespace Resto.Framework.Common
         /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
         /// <param name="separator">Разделитель между объединёнными последовательностями.</param>
         /// <returns>Объединённая последовательность.</returns>
+        [NotNull, Pure]
         public static IEnumerable<TResult> SelectManyWithSeparator<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, IEnumerable<TResult>> selector,
             [NotNull] IEnumerable<TResult> separator)
         {
-            int i = 0;
-            foreach (TSource sub in source)
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (selector == null)
+                throw new ArgumentNullException("selector");
+            if (separator == null)
+                throw new ArgumentNullException("separator");
+
+            return source.SelectManyWithSeparatorCore(selector, separator);
+        }
+
+        [NotNull, Pure]
+        private static IEnumerable<TResult> SelectManyWithSeparatorCore<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, IEnumerable<TResult>> selector,
+            [NotNull] IEnumerable<TResult> separator)
+        {
+            var i = 0;
+            foreach (var sub in source)
             {
                 if (i++ > 0)
-                    foreach (TResult item in separator)
+                    foreach (var item in separator)
                         yield return item;
-                foreach (TResult item in selector(sub))
+                foreach (var item in selector(sub))
                     yield return item;
             }
         }
@@ -462,17 +521,32 @@ namespace Resto.Framework.Common
         /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
         /// <param name="separator">Разделитель между объединёнными последовательностями.</param>
         /// <returns>Объединённая последовательность.</returns>
+        [NotNull, Pure]
         public static IEnumerable<TResult> SelectManyWithSeparator<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, IEnumerable<TResult>> selector,
             [NotNull] TResult separator)
         {
-            int i = 0;
-            foreach (TSource sub in source)
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (selector == null)
+                throw new ArgumentNullException("selector");
+
+            return source.SelectManyWithSeparatorCore(selector, separator);
+        }
+
+        [NotNull, Pure]
+        private static IEnumerable<TResult> SelectManyWithSeparatorCore<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, IEnumerable<TResult>> selector,
+            [NotNull] TResult separator)
+        {
+            var i = 0;
+            foreach (var sub in source)
             {
                 if (i++ > 0)
                     yield return separator;
-                foreach (TResult item in selector(sub))
+                foreach (var item in selector(sub))
                     yield return item;
             }
         }
@@ -487,14 +561,31 @@ namespace Resto.Framework.Common
         /// <param name="selector">Функция для преобразования исходных элементов в последовательности.</param>
         /// <param name="separator">Функция, возвращающая разделитель между элементами. Параметры: элемент, предшествующий разделителю, и элемент, следующий за разделителем.</param>
         /// <returns>Объединённая последовательность.</returns>
+        [NotNull, Pure]
         public static IEnumerable<TResult> SelectWithSeparator<TSource, TResult>(
             [NotNull] this IEnumerable<TSource> source,
             [NotNull] Func<TSource, TResult> selector,
             [NotNull] Func<TSource, TSource, TResult> separator)
         {
-            int i = 0;
-            TSource prevSub = default(TSource);
-            foreach (TSource sub in source)
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (selector == null)
+                throw new ArgumentNullException("selector");
+            if (separator == null)
+                throw new ArgumentNullException("separator");
+
+            return source.SelectWithSeparatorCore(selector, separator);
+        }
+
+        [NotNull, Pure]
+        private static IEnumerable<TResult> SelectWithSeparatorCore<TSource, TResult>(
+            [NotNull] this IEnumerable<TSource> source,
+            [NotNull] Func<TSource, TResult> selector,
+            [NotNull] Func<TSource, TSource, TResult> separator)
+        {
+            var i = 0;
+            var prevSub = default(TSource);
+            foreach (var sub in source)
             {
                 if (i++ > 0)
                     yield return separator(prevSub, sub);
@@ -503,7 +594,8 @@ namespace Resto.Framework.Common
             }
         }
 
-        public static double AverageOrDefault([NotNull] this IEnumerable<double> source)
+        [Pure]
+        public static double AverageOrDefault([NotNull, InstantHandle] this IEnumerable<double> source)
         {
             if (source == null)
                 throw new ArgumentNullException("source");
@@ -522,7 +614,8 @@ namespace Resto.Framework.Common
             return (sum / count);
         }
 
-        public static decimal AverageOrDefault([NotNull] this IEnumerable<decimal> source)
+        [Pure]
+        public static decimal AverageOrDefault([NotNull, InstantHandle] this IEnumerable<decimal> source)
         {
             if (source == null)
                 throw new ArgumentNullException("source");
@@ -536,28 +629,15 @@ namespace Resto.Framework.Common
             }
             if (count <= 0L)
             {
-                return decimal.Zero;
+                return 0m;
             }
             return (sum / count);
         }
 
-        public static decimal AverageOrDefault<TSource>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, decimal> selector)
+        [Pure]
+        public static decimal AverageOrDefault<TSource>([NotNull, InstantHandle] this IEnumerable<TSource> source, [NotNull, InstantHandle] Func<TSource, decimal> selector)
         {
             return source.Select(selector).AverageOrDefault();
-        }
-
-        /// <summary>
-        /// Сортирует элементы последовательности, в зависимости от порядка сортировки.
-        /// </summary>
-        /// <typeparam name="TSource">Тип элементов исходной последовательности.</typeparam>
-        /// <typeparam name="TKey">Тип поля сортировки.</typeparam>
-        /// <param name="list">Исходная последовательность.</param>
-        /// <param name="func">Функция определяющая элементы сортировки.</param>
-        /// <param name="ascending">Порядок сортировки.</param>
-        /// <returns></returns>
-        public static IEnumerable<TSource> SortByOrder<TSource, TKey>([NotNull] this IEnumerable<TSource> list, [NotNull] Func<TSource, TKey> func, bool ascending)
-        {
-            return ascending ? list.OrderBy(func) : list.OrderByDescending(func);
         }
 
         /// <summary>
@@ -571,7 +651,7 @@ namespace Resto.Framework.Common
         /// Работа метода напоминает <see cref="Enumerable.OrderBy{TSource,TKey}(System.Collections.Generic.IEnumerable{TSource},System.Func{TSource,TKey})"/> за исключением того, что сортируется только по булевому выражению, за время O(n).
         /// Наиболее оптимально передавать такой <paramref name="boolPropertySelector"/>, который чаще будет равен <c>false</c> на входном списке объектов.
         /// </remarks>
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<T> BinaryOrderBy<T>([NotNull] this IEnumerable<T> source, [NotNull] Func<T, bool> boolPropertySelector)
         {
             if (source == null)
@@ -579,6 +659,12 @@ namespace Resto.Framework.Common
             if (boolPropertySelector == null)
                 throw new ArgumentNullException("boolPropertySelector");
 
+            return source.BinaryOrderByCore(boolPropertySelector);
+        }
+
+        [NotNull, Pure]
+        private static IEnumerable<T> BinaryOrderByCore<T>([NotNull] this IEnumerable<T> source, [NotNull] Func<T, bool> boolPropertySelector)
+        {
             var itemsWithTrue = new List<T>();
             foreach (var item in source)
             {
@@ -587,13 +673,13 @@ namespace Resto.Framework.Common
                 else
                     itemsWithTrue.Add(item);
             }
+
             foreach (var item in itemsWithTrue)
-            {
                 yield return item;
-            }
         }
 
-        public static TimeSpan Sum([NotNull] this IEnumerable<TimeSpan> seq)
+        [Pure]
+        public static TimeSpan Sum([NotNull, InstantHandle] this IEnumerable<TimeSpan> seq)
         {
             if (seq == null)
                 throw new ArgumentNullException("seq");
@@ -608,8 +694,15 @@ namespace Resto.Framework.Common
         /// <param name="filter">Предикат, определяющий, в какой список попадёт элемент.</param>
         /// <param name="matchingItems">Элементы, удовлетворяющие предикату.</param>
         /// <param name="nonMatchingItems">Элементы, не удовлетворяющие предикату.</param>
-        public static void Split<T>([NotNull] this IEnumerable<T> source, Func<T, bool> filter, out List<T> matchingItems, out List<T> nonMatchingItems)
+        public static void Split<T>(
+            [NotNull, InstantHandle] this IEnumerable<T> source, [NotNull, InstantHandle] Func<T, bool> filter,
+            out List<T> matchingItems, out List<T> nonMatchingItems)
         {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (filter == null)
+                throw new ArgumentNullException("filter");
+
             matchingItems = new List<T>();
             nonMatchingItems = new List<T>();
             foreach (var item in source)
@@ -627,9 +720,12 @@ namespace Resto.Framework.Common
         /// <param name="source">Исходный список.</param>        
         /// <param name="matchingItems">Элементы, являющиеся заданным типом <typeparamref name="U"/>.</param>
         /// <param name="nonMatchingItems">Элементы, не являющиеся заданным типом <typeparamref name="U"/>.</param>
-        public static void Split<T, U>([NotNull] this IEnumerable<T> source, out List<U> matchingItems, out List<T> nonMatchingItems)
+        public static void Split<T, U>([NotNull, InstantHandle] this IEnumerable<T> source, out List<U> matchingItems, out List<T> nonMatchingItems)
             where U : T
         {
+            if (source == null)
+                throw new ArgumentNullException("source");
+
             matchingItems = new List<U>();
             nonMatchingItems = new List<T>();
             foreach (var item in source)
@@ -650,22 +746,32 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentNullException">
         /// <paramref name="sequence"/><c> == null</c>.
         /// </exception>
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<int> IndexesOf<T>([NotNull] this IEnumerable<T> sequence, T element)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
-            int i = 0;
+
+            return sequence.IndexesOfCore(element);
+        }
+
+        [NotNull, Pure]
+        private static IEnumerable<int> IndexesOfCore<T>([NotNull] this IEnumerable<T> sequence, T element)
+        {
+            var comparer = EqualityComparer<T>.Default;
+
+            var i = 0;
             foreach (var item in sequence)
             {
-                if (element.Equals(item))
+                if (comparer.Equals(element, item))
                     yield return i;
+
                 i++;
             }
         }
-
+            
         [NotNull]
-        public static HashSet<T> ToHashSet<T>([NotNull] this IEnumerable<T> sequence)
+        public static HashSet<T> ToHashSet<T>([NotNull, InstantHandle] this IEnumerable<T> sequence)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -677,8 +783,8 @@ namespace Resto.Framework.Common
         /// <param name="equalityComparer">Comparer для элементов, будет использован  в качестве Comparer в созданном множестве.
         /// Если <c>null</c> - будет использован <see cref="Comparer&lt;T&gt;.Default"/>.  
         /// </param>
-        [NotNull, Pure]
-        public static HashSet<T> ToHashSet<T>([NotNull, InstantHandle] this IEnumerable<T> sequence, [CanBeNull]IEqualityComparer<T> equalityComparer)
+        [NotNull]
+        public static HashSet<T> ToHashSet<T>([NotNull, InstantHandle] this IEnumerable<T> sequence, [CanBeNull] IEqualityComparer<T> equalityComparer)
         {
             if (sequence == null)
                 throw new ArgumentNullException("sequence");
@@ -687,13 +793,19 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
-        public static HashSet<TResult> ToHashSet<TSource, TResult>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TResult> resultSelector)
+        public static HashSet<TResult> ToHashSet<TSource, TResult>(
+            [NotNull, InstantHandle] this IEnumerable<TSource> source, [NotNull, InstantHandle] Func<TSource, TResult> resultSelector)
         {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (resultSelector == null)
+                throw new ArgumentNullException("resultSelector");
+
             return source.Select(resultSelector).ToHashSet();
         }
 
         [NotNull]
-        public static TResult[] ToArray<TSource, TResult>([NotNull] this IEnumerable<TSource> source, [NotNull] Func<TSource, TResult> resultSelector)
+        public static TResult[] ToArray<TSource, TResult>([NotNull, InstantHandle] this IEnumerable<TSource> source, [NotNull, InstantHandle] Func<TSource, TResult> resultSelector)
         {
             if (source == null)
                 throw new ArgumentNullException("source");
@@ -712,7 +824,7 @@ namespace Resto.Framework.Common
         /// <param name="keys">Ключи</param>
         /// <param name="dictionary">Словарь</param>
         /// <returns>Набор значений из <paramref name="dictionary"/> для ключей из <paramref name="keys"/>.</returns>
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<U> SelectValuesForExistingKeys<T, U>([NotNull] this IEnumerable<T> keys, [NotNull] IDictionary<T, U> dictionary)
         {
             if (keys == null)
@@ -727,7 +839,8 @@ namespace Resto.Framework.Common
                                    });
         }
 
-        public static bool SetEqual<T>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second)
+        [Pure]
+        public static bool SetEqual<T>([NotNull, InstantHandle] this IEnumerable<T> first, [NotNull, InstantHandle] IEnumerable<T> second)
         {
             if (first == null)
                 throw new ArgumentNullException("first");
@@ -737,45 +850,60 @@ namespace Resto.Framework.Common
             return new HashSet<T>(first).SetEquals(second);
         }
 
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<T> Union<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
-            if (first == null) throw new ArgumentNullException("first");
-            if (second == null) throw new ArgumentNullException("second");
-            if (getKey == null) throw new ArgumentNullException("getKey");
+            if (first == null)
+                throw new ArgumentNullException("first");
+            if (second == null)
+                throw new ArgumentNullException("second");
+            if (getKey == null)
+                throw new ArgumentNullException("getKey");
 
             return first.Union(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<T> Except<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
-            if (first == null) throw new ArgumentNullException("first");
-            if (second == null) throw new ArgumentNullException("second");
-            if (getKey == null) throw new ArgumentNullException("getKey");
+            if (first == null)
+                throw new ArgumentNullException("first");
+            if (second == null)
+                throw new ArgumentNullException("second");
+            if (getKey == null)
+                throw new ArgumentNullException("getKey");
 
             return first.Except(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<T> Intersect<T, U>([NotNull] this IEnumerable<T> first, [NotNull] IEnumerable<T> second, [NotNull] Func<T, U> getKey)
         {
-            if (first == null) throw new ArgumentNullException("first");
-            if (second == null) throw new ArgumentNullException("second");
-            if (getKey == null) throw new ArgumentNullException("getKey");
+            if (first == null)
+                throw new ArgumentNullException("first");
+            if (second == null)
+                throw new ArgumentNullException("second");
+            if (getKey == null)
+                throw new ArgumentNullException("getKey");
 
             return first.Intersect(second, new EqualityComparerByKey<T, U>(getKey));
         }
 
-        [NotNull]
+        [NotNull, Pure]
         public static IEnumerable<U> UpCast<T, U>([NotNull] this IEnumerable<T> sequence) where T : U
         {
+            if (sequence == null)
+                throw new ArgumentNullException("sequence");
+
             return sequence.Cast<U>();
         }
 
-        public static void DisposeItems<T>([NotNull] this IEnumerable<T> items)
+        public static void DisposeItems<T>([NotNull, InstantHandle] this IEnumerable<T> items)
             where T : IDisposable
         {
+            if (items == null)
+                throw new ArgumentNullException("items");
+
             items.ForEach(item => item.Dispose());
         }
 
@@ -786,9 +914,338 @@ namespace Resto.Framework.Common
         /// <param name="items">Список</param>
         /// <param name="index">Индекс начала диапазона</param>
         /// <param name="count">Количество элементов диапазона</param>
-        public static List<T> GetRange<T>([NotNull] this IEnumerable<T> items, int index, int count)
+        [NotNull]
+        public static List<T> GetRange<T>([NotNull, InstantHandle] this IEnumerable<T> items, int index, int count)
         {
+            if (items == null)
+                throw new ArgumentNullException("items");
+
             return items.ToList().GetRange(index, count);
+        }
+
+        /// <summary>
+        /// Частично сортирует по возрастанию <paramref name="source"/> по ключу <paramref name="keySelector"/> и
+        /// возвращает первые <paramref name="count"/> отсортированных элементов.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="count">Количество отсортированных элементов, которые надо вернуть.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> PartialOrderBy<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> source,
+            [NotNull] Func<TItem, TKey> keySelector,
+            int count)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (keySelector == null)
+                throw new ArgumentNullException("keySelector");
+
+            return new PartialOrderedEnumerable<TItem, TKey>(source, keySelector, null, false, count);
+        }
+
+        /// <summary>
+        /// Частично сортирует по возрастанию <paramref name="source"/> по ключу <paramref name="keySelector"/>
+        /// с помощью <paramref name="comparer"/> и возвращает первые <paramref name="count"/> отсортированных элементов.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="comparer">Способ сравнения ключей, по которым выполняется сортировка.</param>
+        /// <param name="count">Количество отсортированных элементов, которые надо вернуть.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> PartialOrderBy<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> source,
+            [NotNull] Func<TItem, TKey> keySelector,
+            [NotNull] IComparer<TKey> comparer,
+            int count)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (keySelector == null)
+                throw new ArgumentNullException("keySelector");
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            return new PartialOrderedEnumerable<TItem, TKey>(source, keySelector, comparer, false, count);
+        }
+
+        /// <summary>
+        /// Частично сортирует по убыванию <paramref name="source"/> по ключу <paramref name="keySelector"/> и
+        /// возвращает первые <paramref name="count"/> отсортированных элементов.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="count">Количество отсортированных элементов, которые надо вернуть.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> PartialOrderByDescending<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> source,
+            [NotNull] Func<TItem, TKey> keySelector,
+            int count)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (keySelector == null)
+                throw new ArgumentNullException("keySelector");
+
+            return new PartialOrderedEnumerable<TItem, TKey>(source, keySelector, null, true, count);
+        }
+
+        /// <summary>
+        /// Частично сортирует по убыванию <paramref name="source"/> по ключу <paramref name="keySelector"/>
+        /// с помощью <paramref name="comparer"/> и возвращает первые <paramref name="count"/> отсортированных элементов.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="source">Исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="comparer">Способ сравнения ключей, по которым выполняется сортировка.</param>
+        /// <param name="count">Количество отсортированных элементов, которые надо вернуть.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> PartialOrderByDescending<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> source,
+            [NotNull] Func<TItem, TKey> keySelector,
+            [NotNull] IComparer<TKey> comparer,
+            int count)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (keySelector == null)
+                throw new ArgumentNullException("keySelector");
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            return new PartialOrderedEnumerable<TItem, TKey>(source, keySelector, comparer, true, count);
+        }
+
+        private sealed class PartialOrderedEnumerable<TItem, TKey> : IEnumerable<TItem>
+        {
+            #region Fields
+            [NotNull]
+            private readonly IEnumerable<TItem> source;
+            [NotNull]
+            private readonly Func<TItem, TKey> keySelector;
+            [NotNull]
+            private readonly IComparer<TKey> comparer;
+            private readonly bool descending;
+            private readonly int count;
+            #endregion
+
+            #region Ctor
+            internal PartialOrderedEnumerable(
+                [NotNull] IEnumerable<TItem> source,
+                [NotNull] Func<TItem, TKey> keySelector,
+                [CanBeNull] IComparer<TKey> comparer,
+                bool descending, int count)
+            {
+                Debug.Assert(source != null);
+                Debug.Assert(keySelector != null);
+
+                this.source = source;
+                this.keySelector = keySelector;
+                this.comparer = comparer ?? Comparer<TKey>.Default;
+                this.descending = descending;
+                this.count = count;
+            }
+            #endregion
+
+            #region Methods
+            IEnumerator IEnumerable.GetEnumerator()
+            {
+                return GetEnumerator();
+            }
+
+            [NotNull]
+            public IEnumerator<TItem> GetEnumerator()
+            {
+                if (count <= 0)
+                    yield break;
+
+                Pair<TKey, TItem>[] keysWithItems;
+
+                var collection = source as ICollection<TItem>;
+                if (collection != null)
+                {
+                    keysWithItems = new Pair<TKey, TItem>[collection.Count];
+
+                    var index = 0;
+                    foreach (var item in collection)
+                    {
+                        keysWithItems[index] = Tuples.Pair(keySelector(item), item);
+                        index++;
+                    }
+                }
+                else
+                {
+                    keysWithItems = source.Select(item => Tuples.Pair(keySelector(item), item)).ToArray();
+                }
+
+                if (keysWithItems.Length == 0)
+                    yield break;
+
+                PartialSort(keysWithItems, 0, keysWithItems.Length - 1, count);
+
+                var upper = Math.Min(count, keysWithItems.Length);
+                for (var i = 0; i < upper; i++)
+                    yield return keysWithItems[i].Second;
+            }
+
+            private int CompareKeys(TKey left, TKey right)
+            {
+                return descending
+                    ? comparer.Compare(right, left)
+                    : comparer.Compare(left, right);
+            }
+
+            private void PartialSort(Pair<TKey, TItem>[] keysWithItems, int left, int right, int itemsToSort)
+            {
+                if (itemsToSort <= 0)
+                    return;
+
+                var i = left;
+                var j = right;
+                var pivot = keysWithItems[(left + right) / 2].First;
+
+                while (i <= j)
+                {
+                    while (CompareKeys(keysWithItems[i].First, pivot) < 0)
+                        i++;
+
+                    while (CompareKeys(keysWithItems[j].First, pivot) > 0)
+                        j--;
+
+                    if (i <= j)
+                    {
+                        if (i < j)
+                        {
+                            var tmp = keysWithItems[i];
+                            keysWithItems[i] = keysWithItems[j];
+                            keysWithItems[j] = tmp;
+                        }
+
+                        i++;
+                        j--;
+                    }
+                }
+
+                if (left < j)
+                    PartialSort(keysWithItems, left, j, itemsToSort);
+
+                if (i < right)
+                    PartialSort(keysWithItems, i, right, left + itemsToSort - i);
+            }
+            #endregion
+        }
+
+        /// <summary>
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/>, в одну отсортированную последовательность.
+        /// Входные последовательности должны быть отсортированы.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="left">Первая исходная последовательность.</param>
+        /// <param name="right">Вторая исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> MergeSortedWith<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector)
+        {
+            if (left == null)
+                throw new ArgumentNullException("left");
+            if (right == null)
+                throw new ArgumentNullException("right");
+
+            return Algorithms.MergeSorted(new ByKeyComparer<TItem, TKey>(keySelector), left, right);
+        }
+
+        /// <summary>
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/> с помощью <paramref name="comparer"/>,
+        /// в одну отсортированную последовательность.
+        /// Входные последовательности должны быть отсортированы.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="left">Первая исходная последовательность.</param>
+        /// <param name="right">Вторая исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="comparer">Способ сравнения ключей, по которым отсортированы входные последовательности.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> MergeSortedWith<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector,
+            [NotNull] IComparer<TKey> comparer)
+        {
+            if (left == null)
+                throw new ArgumentNullException("left");
+            if (right == null)
+                throw new ArgumentNullException("right");
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            return Algorithms.MergeSorted(new ByKeyComparer<TItem, TKey>(keySelector, comparer), left, right);
+        }
+
+        /// <summary>
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/> по убыванию, в одну отсортированную по убыванию последовательность.
+        /// Входные последовательности должны быть отсортированы по убыванию.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="left">Первая исходная последовательность.</param>
+        /// <param name="right">Вторая исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> MergeSortedDescendingWith<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector)
+        {
+            if (left == null)
+                throw new ArgumentNullException("left");
+            if (right == null)
+                throw new ArgumentNullException("right");
+
+            return Algorithms.MergeSorted(new ReverseComparer<TItem>(new ByKeyComparer<TItem, TKey>(keySelector)), left, right);
+        }
+
+        /// <summary>
+        /// Сливает две последовательности <paramref name="left"/> и <paramref name="right"/>,
+        /// отсортированные по ключу <paramref name="keySelector"/> по убыванию с помощью <paramref name="comparer"/>,
+        /// в одну отсортированную по убыванию последовательность.
+        /// Входные последовательности должны быть отсортированы по убыванию.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов исходной последовательности.</typeparam>
+        /// <typeparam name="TKey">Тип ключа сортировки.</typeparam>
+        /// <param name="left">Первая исходная последовательность.</param>
+        /// <param name="right">Вторая исходная последовательность.</param>
+        /// <param name="keySelector">Функция получения ключа сортировки из элементов последовательности.</param>
+        /// <param name="comparer"></param>
+        [NotNull, Pure]
+        public static IEnumerable<TItem> MergeSortedDescendingWith<TItem, TKey>(
+            [NotNull] this IEnumerable<TItem> left,
+            [NotNull] IEnumerable<TItem> right,
+            [NotNull] Func<TItem, TKey> keySelector,
+            [NotNull] IComparer<TKey> comparer)
+        {
+            if (left == null)
+                throw new ArgumentNullException("left");
+            if (right == null)
+                throw new ArgumentNullException("right");
+            if (comparer == null)
+                throw new ArgumentNullException("comparer");
+
+            return Algorithms.MergeSorted(new ReverseComparer<TItem>(new ByKeyComparer<TItem, TKey>(keySelector, comparer)), left, right);
         }
     }
 }

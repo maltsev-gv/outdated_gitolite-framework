@@ -193,42 +193,18 @@ namespace Resto.Framework.Text
 
             switch (symbol)
             {
-                case 0x0589: //armfullstop
-                    return 0xA3;
-                case 0x0029: //armparenright
-                    return 0xA4;
                 case 0x0028: //armparenleft
                     return 0xA5;
-                case 0x00BB: //armquotright
-                    return 0xA6;
-                case 0x00AB: //armquotleft
-                    return 0xA7;
-                case 0x2033: //quotation mark
-                    return 0x22;
-                case 0x2015: //armemdash
-                    return 0xA8;
-                case 0x2024: //armdot
-                    return 0xA9;
-                case 0x055D: //armsep
-                    return 0xAA;
+                case 0x0029: //armparenright
+                    return 0xA4;
                 case 0x002C: //armcomma
                     return 0xAB;
-                case 0x2010: //armendash
-                    return 0xAC;
                 case 0x00A7: //armsection
                     return 0xA2;
-                case 0x2020: //Dagger
-                    return 0x85;
-                case 0x2021: //Double Dagger 
-                    return 0x86;
-                case 0x2030: //per mile sign
-                    return 0x88;
-                case 0x201E: //двойные нижние кавычки
-                    return 0x83;
-                case 0x2026: //armellipsis 
-                    return 0xAE;
-                case 0x0587: //armew
-                    return 0xA2;
+                case 0x00AB: //armquotleft
+                    return 0xA7;
+                case 0x00BB: //armquotright
+                    return 0xA6;
                 case 0x0559: //apostrophe (appriximated)
                     return 0x90;
                 case 0x055A: //armapostrophe
@@ -241,8 +217,38 @@ namespace Resto.Framework.Text
                     return 0xB1;
                 case 0x055F: //armabbrev
                     return 0xAA;
+                case 0x0587: //armew
+                    return 0xA2;
+                case 0x0589: //armfullstop
+                    return 0xA3;
                 case 0x058A: //armyentamna
                     return 0xAD;
+                case 0x055D: //armsep
+                    return 0xAA;
+                case 0x2010: //armendash
+                    return 0xAC;
+                case 0x2012: //figure dash
+                    return 0x2D;
+                case 0x2013: //en dash
+                    return 0x2D;
+                case 0x2014: //em dash
+                    return 0x2D;
+                case 0x2015: //em dash
+                    return 0xA8;
+                case 0x201E: //double low-9 quotation mark
+                    return 0x83;
+                case 0x2020: //Dagger
+                    return 0x85;
+                case 0x2021: //Double Dagger 
+                    return 0x86;
+                case 0x2030: //per mile sign
+                    return 0x88;
+                case 0x2024: //armdot
+                    return 0xA9;
+                case 0x2026: //armellipsis 
+                    return 0xAE;
+                case 0x2033: //quotation mark
+                    return 0x22;
                 case 0x2116: //№ -> N
                     return 0x4E;
                 default:
@@ -265,6 +271,18 @@ namespace Resto.Framework.Text
 
             switch (symbol)
             {
+                case 0x2D: //figure dash
+                    return (char)0x2012;
+                case 0x83: //double low-9 quotation mark
+                    return (char)0x201E;
+                case 0x85: //dagger
+                    return (char)0x2020;
+                case 0x86: //double dagger 
+                    return (char)0x2021;
+                case 0x88: //per mile sign
+                    return (char)0x2030;
+                case 0xA2: //armsection
+                    return (char)0x00A7;
                 case 0xA3: //armfullstop
                     return (char)0x0589;
                 case 0xA4: //armparenright
@@ -285,16 +303,8 @@ namespace Resto.Framework.Text
                     return (char)0x002C;
                 case 0xAC: //armendash
                     return (char)0x2010;
-                case 0xA2: //armsection
-                    return (char)0x00A7;
-                case 0x85: //Dagger
-                    return (char)0x2020;
-                case 0x86: //Double Dagger 
-                    return (char)0x2021;
-                case 0x88: //per mile sign
-                    return (char)0x2030;
-                case 0x83: //двойные нижние кавычки
-                    return (char)0x201E;
+                case 0xAD: //armyentamna
+                    return (char)0x058A;
                 case 0xAE: //armellipsis 
                     return (char)0x2026;
                 case 0xFE: //armapostrophe
@@ -305,8 +315,6 @@ namespace Resto.Framework.Text
                     return (char)0x055C;
                 case 0xB1: //armquestion
                     return (char)0x055E;
-                case 0xAD: //armyentamna
-                    return (char)0x058A;
                 default:
                     if (symbol <= 0x7F)
                         return (char)symbol;
@@ -354,98 +362,69 @@ namespace Resto.Framework.Text
         {
             switch (symbol)
             {
-                case 0x0589: //armfullstop (approximated)
-                    return 0x3A;
-                case 0x0029: //armparenright
-                    return 0x29;
                 case 0x0028: //armparenleft
                     return 0x28;
-                case 0x00BB: //armquotright
-                    return 0xAF;
-                case 0x00AB: //armquotleft
-                    return 0xAE;
-                case 0x2033: //quotation mark (approximated)
-                    return 0x22;
-                case 0x2015: //armemdash
-                    return 0x5F;
-                case 0x2024: //armdot
-                    return 0x2E;
-                case 0x055D: //armsep
-                    return 0x60;
-                case 0x002C: //armcomma
-                    return 0xAB;
-                case 0x2010: //armendash
-                    return 0x2D;
+                case 0x0029: //armparenright
+                    return 0x29;
                 case 0x00A7: //armsection
                     return 0x26;
-                case 0x2020: //Dagger
-                    return 0x85;
-                case 0x2021: //Double Dagger 
-                    return 0x86;
-                case 0x2030: //per mile sign
-                    return 0x88;
-                case 0x201E: //двойные нижние кавычки
-                    return 0x83;
-                case 0x2026: //armellipsis 
-                    return 0xDE;
-                case 0x0587: //armew (approximated)
-                    return 0x26;
-                case 0x0559: //apostrophe
-                    return 0x90;
-                case 0x055A: //armapostrophe
-                    return 0xFE;
+                case 0x00AB: //armquotleft
+                    return 0xAE;
+                case 0x00BB: //armquotright
+                    return 0xAF;
                 case 0x055B: //armaccent (approximated)
                     return 0x27;
                 case 0x055C: //armexclam (approximated)
                     return 0x7E;
+                case 0x055D: //armsep
+                    return 0x60;
                 case 0x055E: //armquestion
                     return 0xDF;
+                case 0x0587: //armew (approximated)
+                    return 0x26;
+                case 0x0589: //armfullstop (approximated)
+                    return 0x3A;
                 case 0x058A: //armyentamna
                     return 0xDD;
+                case 0x2010: //armendash
+                    return 0x2D;
+                case 0x2015: //armemdash
+                    return 0x5F;
+                case 0x2024: //armdot
+                    return 0x2E;
+                case 0x2026: //armellipsis 
+                    return 0xDE;
                 default:
                     return base.ConvertCharToByte(symbol);
             }
-
         }
 
         protected override char ConvertByteToChar(byte symbol)
         {
             switch (symbol)
             {
-                case 0x29: //armparenright
-                    return (char)0x0029;
                 case 0x28: //armparenleft
                     return (char)0x0028;
-                case 0xAF: //armquotright
-                    return (char)0x00BB;
-                case 0xAE: //armquotleft
-                    return (char)0x00AB;
+                case 0x29: //armparenright
+                    return (char)0x0029;
+                case 0x2D: //armendash
+                    return (char)0x2010;
                 case 0x5F: //armemdash
                     return (char)0x2015;
                 case 0x60: //armsep
                     return (char)0x055D;
-                case 0xAB: //armcomma
-                    return (char)0x002C;
-                case 0x2D: //armendash
-                    return (char)0x2010;
-                case 0x85: //Dagger
-                    return (char)0x2020;
-                case 0x86: //Double Dagger 
-                    return (char)0x2021;
-                case 0x88: //per mile sign
-                    return (char)0x2030;
-                case 0x83: //двойные нижние кавычки
-                    return (char)0x201E;
-                case 0xDE: //armellipsis 
-                    return (char)0x2026;
                 case 0x90: //apostrophe
                     return (char)0x0559;
-                case 0xFE: //armapostrophe
-                    return (char)0x055A;
-                case 0xDF: //armquestion
-                    return (char)0x055E;
+                case 0xAE: //armquotleft
+                    return (char)0x00AB;
+                case 0xAF: //armquotright
+                    return (char)0x00BB;
                 case 0xDD: //armyentamna
                     return (char)0x058A;
+                case 0xDE: //armellipsis 
+                    return (char)0x2026;
+                case 0xDF: //armquestion
+                    return (char)0x055E;
                 default:
                     return base.ConvertByteToChar(symbol);
             }

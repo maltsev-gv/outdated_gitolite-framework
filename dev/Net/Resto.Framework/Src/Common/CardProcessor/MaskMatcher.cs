@@ -12,21 +12,21 @@ namespace Resto.Framework.Common.CardProcessor
     /// </summary>
     /// <remarks>
     /// Каждый символ в шаблоне имеет определенный смысл:
-    /// 'N' --- любая цифра, эта цифра является частью "захвата";
+    /// 'N' --- допустимый символ (cм. <see cref="MaskMatcherCaptureKind"/>), этот символ является частью "захвата";
     /// '*' --- любой символ, это символ не является часть "захвата";
     /// любой другой символ --- ищется точное совпадение символа, этот символ не является часть "захвата". 
     /// </remarks>
     public sealed class MaskMatcher
     {
         private readonly List<Mask> masks = new List<Mask>();
-
-        public MaskMatcher([NotNull] IEnumerable<string> masks)
+        
+        public MaskMatcher([NotNull] IEnumerable<string> masks, MaskMatcherCaptureKind captureKind = MaskMatcherCaptureKind.Digits)
         {
             if (masks == null)
                 throw new ArgumentNullException("masks");
             foreach (var mask in masks.Where(m => !string.IsNullOrEmpty(m)))
             {
-                this.masks.Add(new Mask(mask));
+                this.masks.Add(new Mask(mask, captureKind));
             }
         }
 
@@ -50,15 +50,15 @@ namespace Resto.Framework.Common.CardProcessor
         {
             private Regex Regex { get; set; }
 
-            public Mask([NotNull] string mask)
+            public Mask([NotNull] string mask, MaskMatcherCaptureKind captureKind)
             {
                 if (string.IsNullOrEmpty(mask))
                     throw new ArgumentOutOfRangeException("mask");
-                Regex = CreateRegex(mask);
+                Regex = CreateRegex(mask, captureKind);
             }
 
             [NotNull]
-            private static Regex CreateRegex([NotNull] string mask)
+            private static Regex CreateRegex([NotNull] string mask, MaskMatcherCaptureKind captureKind)
             {
                 var buffer = new StringBuilder();
                 buffer.Append("^");
@@ -67,7 +67,17 @@ namespace Resto.Framework.Common.CardProcessor
                     switch (mask[i])
                     {
                         case 'N':
-                            AddRegexItem(buffer, mask, ref i, c => "\\d", true);
+                            switch (captureKind)
+                            {
+                                case MaskMatcherCaptureKind.Digits:
+                                    AddRegexItem(buffer, mask, ref i, c => "\\d", true);
+                                    break;
+                                case MaskMatcherCaptureKind.DigitsAndLatinChars:
+                                    AddRegexItem(buffer, mask, ref i, c => "[0-9a-zA-Z]", true);
+                                    break;
+                                default:
+                                    throw new ArgumentOutOfRangeException("captureKind");
+                            }
                             break;
                         case '*':
                             AddRegexItem(buffer, mask, ref i, c => ".", false);
@@ -111,5 +121,20 @@ namespace Resto.Framework.Common.CardProcessor
             public string Match { get; set; }
             public string Capture { get; set; }
         }
+    }
+
+    /// <summary>
+    /// Множество символов захватываемых подстановкой 'N' в шаблоне.
+    /// </summary>
+    public enum MaskMatcherCaptureKind
+    {
+        /// <summary>
+        /// Только цифры.
+        /// </summary>
+        Digits,
+        /// <summary>
+        /// Цифры и латинские символы.
+        /// </summary>
+        DigitsAndLatinChars
     }
 }

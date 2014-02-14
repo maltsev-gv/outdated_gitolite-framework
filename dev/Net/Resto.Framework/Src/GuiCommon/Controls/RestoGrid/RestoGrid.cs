@@ -861,13 +861,14 @@ namespace Resto.Framework.UI.Common
                 emptyGridLabelFont);
 
             int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+            int y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
 
             e.Graphics.DrawString(
                 emptyGridLabel,
                 emptyGridLabelFont,
                 Brushes.Gray,
                 x,
-                80);
+                y);
         }
 
 
