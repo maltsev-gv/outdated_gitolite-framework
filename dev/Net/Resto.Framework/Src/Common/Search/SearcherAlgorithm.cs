@@ -115,7 +115,7 @@ namespace Resto.Framework.Common.Search
                                     propertyKey, 
                                     mode, 
                                     format,
-                                    new[] { depProp }
+                                    depProp
                                ));
             return this;
         }
@@ -130,7 +130,7 @@ namespace Resto.Framework.Common.Search
                                    propertyKey,
                                    mode,
                                    format,
-                                   new[] { depProp }
+                                   depProp
                                ));
             return this;
         }
@@ -158,7 +158,7 @@ namespace Resto.Framework.Common.Search
 
         public IEnumerable<DependencyProperty[]> GetPropertyChains()
         {
-            return properties.Where(prop => prop.PropertyChains != null).SelectMany(prop => prop.PropertyChains);
+            return properties.Where(prop => prop.PropertyChain != null).Select(prop => prop.PropertyChain);
         }
 
         internal bool Check(TObj obj, SearcherToken token)

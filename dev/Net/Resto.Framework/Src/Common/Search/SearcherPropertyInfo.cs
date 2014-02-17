@@ -21,7 +21,7 @@ namespace Resto.Framework.Common.Search
         public SearcherPropertyMode Mode { get; private set; }
         public string Format { get; private set; }
         public Type Type { get; private set; }
-        public DependencyProperty[][] PropertyChains { get; private set; }
+        public DependencyProperty[] PropertyChain { get; private set; }
 
         public Func<object, SearcherToken, bool> SearchMethod { get; private set; }
         public Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, bool> MatchMethod { get; private set; }
@@ -32,18 +32,18 @@ namespace Resto.Framework.Common.Search
         #region Ctors
 
         private SearcherPropertyInfo(Func<TObj, object> propertyGetter, string searchPropertyKey, SearcherPropertyMode mode, string format, Type type,
-                                     DependencyProperty[][] propertyChains)
+                                     DependencyProperty[] propertyChain)
         {
             PropertyGetter = propertyGetter;
             SearchPropertyKey = searchPropertyKey;
             Mode = mode;
             Format = format;
             Type = type;
-            PropertyChains = propertyChains;
+            PropertyChain = propertyChain;
         }
 
         private SearcherPropertyInfo(Func<TObj, object> propertyGetter, Func<object, object> listItemPropertyGetter, Type listItemType, string searchPropertyKey,
-                                    SearcherPropertyMode mode, string format, Type type, DependencyProperty[][] propertyChains)
+                                    SearcherPropertyMode mode, string format, Type type, DependencyProperty[] propertyChain)
         {
             PropertyGetter = propertyGetter;
             ListItemPropertyGetter = listItemPropertyGetter;
@@ -52,7 +52,7 @@ namespace Resto.Framework.Common.Search
             Mode = mode;
             Format = format;
             Type = type;
-            PropertyChains = propertyChains;
+            PropertyChain = propertyChain;
         }
 
         #endregion
@@ -61,7 +61,7 @@ namespace Resto.Framework.Common.Search
 
         [NotNull]
         public static SearcherPropertyInfo<TObj> CreateSingleSearcherPropertyInfo<TProp>(Func<TObj, TProp> propertyGetter, string searchPropertyKey,
-            SearcherPropertyMode mode, string format, DependencyProperty[][] propertyChains)
+            SearcherPropertyMode mode, string format, DependencyProperty[] propertyChain)
         {
             return new SearcherPropertyInfo<TObj>(
                 obj => propertyGetter(obj),
@@ -69,12 +69,12 @@ namespace Resto.Framework.Common.Search
                 mode,
                 format,
                 !mode.Contains(SearcherPropertyMode.List) ? typeof(TProp) : GetIEnumerableTypeArgument(typeof(TProp)),
-                propertyChains);
+                propertyChain);
         }
 
         [NotNull]
         public static SearcherPropertyInfo<TObj> CreateListSearcherPropertyInfo<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr,
-            string searchPropertyKey, SearcherPropertyMode mode, string format, DependencyProperty[][] propertyChains)
+            string searchPropertyKey, SearcherPropertyMode mode, string format, DependencyProperty[] propertyChain)
         {
             return new SearcherPropertyInfo<TObj>(
                 propertyExpr,
@@ -84,14 +84,14 @@ namespace Resto.Framework.Common.Search
                 mode | SearcherPropertyMode.List,
                 format,
                 typeof(TValue),
-                propertyChains);
+                propertyChain);
         }
 
         #endregion
 
         public void Freeze(Func<object, SearcherToken, bool> searchMethod, 
-                                  Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, bool> matchMethod, 
-                                  Func<SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, object, bool> matchListPropertyGenericMethod)
+                           Func<TObj, SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, bool> matchMethod, 
+                           Func<SearcherPropertyInfo<TObj>, SearcherMatchesContainer<TObj>, SearcherToken, object, bool> matchListPropertyGenericMethod)
         {
             SearchMethod = searchMethod;
             MatchMethod = matchMethod;

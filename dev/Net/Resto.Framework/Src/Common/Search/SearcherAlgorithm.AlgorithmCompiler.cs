@@ -87,7 +87,12 @@ namespace Resto.Framework.Common.Search
                                             SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken)
             {
                 var property = propertyToCheck.PropertyGetter(objToCheck);
-                return propertyToCheck.SearchMethod(property, searchToken) && AddMatch(matchesContainer, propertyToCheck, property);
+                if (propertyToCheck.SearchMethod(property, searchToken))
+                {
+                    matchesContainer.AddMatch(new SearcherMatchItem<TObj>(propertyToCheck, property));
+                    return true;
+                }
+                return false;
             }
 
             private static bool MatchListProperty(TObj objToCheck, SearcherPropertyInfo<TObj> propertyToCheck,
@@ -104,17 +109,21 @@ namespace Resto.Framework.Common.Search
                     return propertyToCheck.MatchListPropertyGenericMethod(propertyToCheck, matchesContainer, searchToken, propertyValue);
                 }
 
+                var isMatch = false;
+
                 // 2. Поиск по коллекции (содержит непосредственно данные для поиска)
                 // NOTE: Полагаем, что тип свойства реализует и IList<T>, и IList, хотя формально требуем только IList<T>
                 var valuesList = propertyValue as IList;
                 if (valuesList != null)
                 {
-                    var isMatch = false;
                     for (var i = 0; i < valuesList.Count; i++)
                     {
                         var listItem = valuesList[i];
                         if (propertyToCheck.SearchMethod(listItem, searchToken))
-                            isMatch = AddMatch(matchesContainer, propertyToCheck, listItem) || isMatch;
+                        {
+                            matchesContainer.AddMatch(new SearcherMatchItem<TObj>(propertyToCheck, listItem));
+                            isMatch = true;
+                        }
                     }
                     return isMatch;
                 }
@@ -127,8 +136,15 @@ namespace Resto.Framework.Common.Search
                 //       при переборе коротких последовательностей (в среднем по 0 или 1 элементу)
                 //       из-за накладных расходов на GetEnumerator/MoveNext/Dispose.
                 //       Желательно использовать списки с поддержкой перебора по индексу (IList).
-                var enumerable = ((IEnumerable)propertyValue).Cast<object>();
-                return enumerable.Any(c => propertyToCheck.SearchMethod(c, searchToken) && AddMatch(matchesContainer, propertyToCheck, c));
+                foreach (var c in ((IEnumerable)propertyValue).Cast<object>())
+                {
+                    if (propertyToCheck.SearchMethod(c, searchToken))
+                    {
+                        matchesContainer.AddMatch(new SearcherMatchItem<TObj>(propertyToCheck, c));
+                        isMatch = true;
+                    }
+                }
+                return isMatch;
             }
 
             [UsedImplicitly]
@@ -140,15 +156,12 @@ namespace Resto.Framework.Common.Search
                 {
                     var listItem = propertyToCheck.ListItemPropertyGetter(valuesList[i]);
                     if (propertyToCheck.SearchMethod(listItem, searchToken))
-                        isMatch = AddMatch(matchesContainer, propertyToCheck, listItem) || isMatch;
+                    {
+                        matchesContainer.AddMatch(new SearcherMatchItem<TObj>(propertyToCheck, listItem));
+                        isMatch = true;
+                    }
                 }
                 return isMatch;
-            }
-
-            private static bool AddMatch(SearcherMatchesContainer<TObj> matchesContainer, SearcherPropertyInfo<TObj> prop, object propValue)
-            {
-                matchesContainer.AddMatch(new SearcherMatchItem<TObj>(prop, propValue));
-                return true;
             }
 
             private void CheckFreezed()
