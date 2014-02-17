@@ -903,69 +903,6 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to кор. {0} .
-        /// </summary>
-        public static string ShortAddressBuildingFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressBuildingFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to г. {0} .
-        /// </summary>
-        public static string ShortAddressCityFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressCityFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to под. {0} .
-        /// </summary>
-        public static string ShortAddressEntranceFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressEntranceFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to кв. {0} .
-        /// </summary>
-        public static string ShortAddressFlatFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressFlatFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to д. {0} .
-        /// </summary>
-        public static string ShortAddressHouseFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressHouseFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ул. {0} .
-        /// </summary>
-        public static string ShortAddressStreetFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressStreetFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0:city}{1:street}{2:house}{3:building}{4:flat}{5:entrance}.
-        /// </summary>
-        public static string ShortAddressStringViewFormat {
-            get {
-                return ResourceManager.GetString("ShortAddressStringViewFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Специфические параметры выбранного алгоритма шифрования.
         /// </summary>
         public static string SpecificParameters {

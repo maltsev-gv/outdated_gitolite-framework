@@ -426,25 +426,4 @@
   <data name="CardProcessorInvalidSuffix" xml:space="preserve">
     <value>Суффикс считывателя карт не должен начинаться с символа *</value>
   </data>
-  <data name="ShortAddressStringViewFormat" xml:space="preserve">
-    <value>{0:city}{1:street}{2:house}{3:building}{4:flat}{5:entrance}</value>
-  </data>
-  <data name="ShortAddressCityFormat" xml:space="preserve">
-    <value>г. {0} </value>
-  </data>
-  <data name="ShortAddressStreetFormat" xml:space="preserve">
-    <value>ул. {0} </value>
-  </data>
-  <data name="ShortAddressHouseFormat" xml:space="preserve">
-    <value>д. {0} </value>
-  </data>
-  <data name="ShortAddressBuildingFormat" xml:space="preserve">
-    <value>кор. {0} </value>
-  </data>
-  <data name="ShortAddressFlatFormat" xml:space="preserve">
-    <value>кв. {0} </value>
-  </data>
-  <data name="ShortAddressEntranceFormat" xml:space="preserve">
-    <value>под. {0} </value>
-  </data>
 </root>
