@@ -257,7 +257,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>TimeZones.resx</DependentUpon>
     </Compile>
-    <Compile Include="Properties\VersionInfo.cs" />
+    <Compile Include="..\Properties\VersionInfo.cs">
+      <Link>Properties\VersionInfo.cs</Link>
+    </Compile>
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
