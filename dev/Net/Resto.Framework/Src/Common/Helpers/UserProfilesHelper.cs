@@ -111,7 +111,7 @@ namespace Resto.Framework.Common
                 // длина строки пути может быть больше максимальной длины - пропускаем
             catch (PathTooLongException ptle)
             {
-                Log.DebugFormat("Directory '{0}' has {1} characters. {2}", rootFolder.FullName, rootFolder.FullName.Length, ptle.Message);
+                Log.DebugFormat("Path too long. '{0}' has {1} characters. {2}", rootFolder.FullName, rootFolder.FullName.Length, ptle.Message);
             }
             return result;
         }
