@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic;
 using System.Text;
 using System.Xml;
+using JetBrains.Annotations;
 using Resto.CashServer.Agent.Print.Tags.Xml;
 using Resto.CashServer.Agent.Print.VirtualTape;
 
@@ -23,7 +25,7 @@ namespace Resto.CashServer.Agent.Print.Tags
         internal const string MAXWIDTH_ATTR = "maxwidth";
         internal const string AUTOWIDTH_ATTR = "autowidth";
         internal const string SpaceColumnTagName = "spacecolumn";
-        
+
         private const char LeftToRightMark = '\u200E';
 
         public static readonly TagTable Instance;
@@ -138,7 +140,6 @@ namespace Resto.CashServer.Agent.Print.Tags
             if (totalWidth < columns.Count)
                 throw new InvalidOperationException(string.Format("Can't allocate {0} columns in tape with width {1}", columns.Count, totalWidth));
 
-
             var columnsWithUndefinedWidth = columns
                 .Where(ci => ci.WidthType == WidthType.Auto)
                 .ToList();
@@ -149,18 +150,21 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             if (columnsWithUndefinedWidth.Count > 0)
             {
-                int width = Math.Max((totalWidth - totalDefinedWidth) / columnsWithUndefinedWidth.Count, 0);
-                int rest = Math.Max(totalWidth - totalDefinedWidth - columnsWithUndefinedWidth.Count * width, 0);
-
-                for (int i = 0; i < columnsWithUndefinedWidth.Count - rest; i++)
-                {
-                    columnsWithUndefinedWidth[i].Width = width;
-                }
-
-                for (int i = columnsWithUndefinedWidth.Count - rest; i < columnsWithUndefinedWidth.Count; i++)
-                {
-                    columnsWithUndefinedWidth[i].Width = width + 1;
-                }
+                DistributeWidthInUniform(columnsWithUndefinedWidth, totalWidth - totalDefinedWidth);
+            }
+            // если таблица получается уже чем лента и нет колонок с незданной шириной (WidthType.Auto), 
+            // то растягиваем таблицу
+            else if (totalDefinedWidth < totalWidth)
+            {
+                // растягиваем не разделительные колонки, если они есть, иначе все
+                var columnsForIncrease = columns.Where(ci => !ci.IsSpaceColumn).ToList();
+                if (!columnsForIncrease.Any())
+                    columnsForIncrease = columns.ToList();
+                // вычисляем суммарную ширину колонок, которые не будут растягиваться
+                var totalElapsedWidth = columns.Where(c => !columnsForIncrease.Contains(c)).Sum(c => c.Width);
+                var delta = totalWidth - totalElapsedWidth - columnsForIncrease.Sum(c => c.Width);
+                // распределяем оставшуюся ширину пропорционально по выбранным колонкам
+                DistributeWidthDeltaInProportion(columnsForIncrease, delta);
             }
 
             // Корректируем ширину колонок на случай, если есть колонки с шириной меньше 1.
@@ -177,29 +181,54 @@ namespace Resto.CashServer.Agent.Print.Tags
                     summaryWidthSizeToReduce += 1 - column.Width;
                     column.Width = 1;
                 }
-
-                ReduceColumnsWidth(columnsWithDefinedWidth, summaryWidthSizeToReduce);
+                DistributeWidthDeltaInProportion(columnsWithDefinedWidth, -summaryWidthSizeToReduce);
             }
+
             UpdateAllFontWidth(columns, tape, ct => ct.OriginalFontsPack);
             UpdateAllFontWidth(columns, tape, ct => ct.Fonts);
         }
 
-        private static void ReduceColumnsWidth(ICollection<TableColumnTape> columns, int widthSizeToReduce)
+        private static void DistributeWidthInUniform([NotNull] List<TableColumnTape> columnsToDistribute, int widthToDistribute)
         {
-            if (widthSizeToReduce < 1)
-                throw new ArgumentOutOfRangeException("widthSizeToReduce", widthSizeToReduce, "Width size to reduce should be positive");
+            if (columnsToDistribute == null)
+                throw new ArgumentNullException("columnsToDistribute");
+
+            int width = Math.Max((widthToDistribute) / columnsToDistribute.Count, 0);
+            int rest = Math.Max(widthToDistribute - columnsToDistribute.Count * width, 0);
+
+            for (int i = 0; i < columnsToDistribute.Count - rest; i++)
+                columnsToDistribute[i].Width = width;
+
+            for (int i = columnsToDistribute.Count - rest; i < columnsToDistribute.Count; i++)
+                columnsToDistribute[i].Width = width + 1;
+        }
+
+        /// <summary>
+        /// Распределяет ширину <paramref name="widthSizeDelta"/> среди колонок, пропорционально их текущей ширине.
+        /// </summary>
+        /// <param name="columns">Колонки которым нужно изменить ширину.</param>
+        /// <param name="widthSizeDelta">
+        /// Ширина, которая должна быть распределена. 
+        /// Если число больше нуля, ширины колонок будут увеличены на <paramref name="widthSizeDelta"/> и уменьшены если меньше нуля.
+        /// </param>
+        private static void DistributeWidthDeltaInProportion(ICollection<TableColumnTape> columns, int widthSizeDelta)
+        {
             if (columns == null)
                 throw new ArgumentNullException("columns");
             if (columns.Count == 0)
                 throw new ArgumentException("Columns list is empty", "columns");
 
+            if (widthSizeDelta == 0)
+                return;
+
+            var sign = Math.Sign(widthSizeDelta);
+            var delta = Math.Abs(widthSizeDelta);
+
             var sortedColumns = columns.OrderByDescending(c => c.Width).ToArray();
-            var valuesToReduce = AllocateValueInProportion(widthSizeToReduce, sortedColumns.Select(c => c.Width).ToArray());
+            var valuesToChange = AllocateValueInProportion(delta, sortedColumns.Select(c => c.Width).ToArray());
 
             for (int i = 0; i < sortedColumns.Length; i++)
-            {
-                sortedColumns[i].Width -= valuesToReduce[i];
-            }
+                sortedColumns[i].Width = sortedColumns[i].Width + sign * valuesToChange[i];
         }
 
         private static int[] AllocateValueInProportion(int value, ICollection<int> weights)
@@ -216,7 +245,7 @@ namespace Resto.CashServer.Agent.Print.Tags
             var valueForUnitOfWeight = (double)value / weightsSum;
             var allocation = weights.Select(w => (int)(w * valueForUnitOfWeight)).ToArray();
 
-            // Остаток от деления распределяем по еденице, с начала списка распределённых значений
+            // Остаток от деления распределяем по единице, с начала списка распределённых значений
             for (int i = 0; i < value - allocation.Sum(); i++)
             {
                 ++allocation[i];

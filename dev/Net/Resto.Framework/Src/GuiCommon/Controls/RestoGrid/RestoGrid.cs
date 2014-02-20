@@ -151,7 +151,14 @@ namespace Resto.Framework.UI.Common
         public bool SaveLayout
         {
             get { return saveLayout; }
-            set { saveLayout = value; }
+            set
+            {
+                saveLayout = value;
+                if (layoutHelper != null)
+                {
+                    layoutHelper.IsSaveLayout = value;
+                }
+            }
         }
 
         [DefaultValue(false)]
@@ -315,6 +322,11 @@ namespace Resto.Framework.UI.Common
 
         #region Methods
 
+        private string GetDefaultLayoutName()
+        {
+            return Parent != null ? Parent.Name : string.Empty;
+        }
+
         protected override void CreateMainView()
         {
             base.CreateMainView();
@@ -378,7 +390,7 @@ namespace Resto.Framework.UI.Common
 
         public void CreateFieldChooser()
         {
-            string layoutName = Parent != null ? Parent.Name : string.Empty;
+            string layoutName = GetDefaultLayoutName();
             CreateFieldChooser(layoutName);
         }
 
@@ -386,7 +398,13 @@ namespace Resto.Framework.UI.Common
         {
             if (useFieldChooser)
             {
-                chooser = new FieldChooser(this, delegate { }, uniqueLayoutName);
+                // Создание Helpera (если он еще не был создан)
+                if (layoutHelper == null)
+                {
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, layoutCallBack, restoreLayout, uniqueLayoutName);
+                }
+
+                chooser = new FieldChooser(this, layoutHelper);
                 chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
@@ -396,14 +414,57 @@ namespace Resto.Framework.UI.Common
             UpdateSettings(null);
         }
 
+        #region Методы управления состоянием Layout
+
         /// <summary>
-        /// Сей метод необходимо вызвать для сохранения лейаутов
+        /// Создание класса-помошника загрузки/сохранения Layout UI
         /// </summary>
+        public void CreateLayoutHelper()
+        {
+            if (LayoutSaveHelperBuilder.Factory != null)
+            {
+                string layoutName = GetDefaultLayoutName();
+
+                layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                    this,
+                    layoutCallBack,
+                    restoreLayout,
+                    layoutName);
+
+                if (useFieldChooser)
+                {
+                    chooser = new FieldChooser(this, null);
+                    chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Загрузка настроек Layout UI
+        /// </summary>
+        public void LoadLayoutFromFile()
+        {
+            if (layoutHelper != null)
+            {
+                layoutHelper.LoadLayout();
+            }
+        }
+
+        /// <summary>
+        /// Сохранение настроек Layout UI
+        /// </summary>
+        public void SaveLayoutToFile()
+        {
+            if (layoutHelper != null)
+            {
+                layoutHelper.SaveLayout();
+            }
+        }
+
+        #endregion Методы управления состоянием Layout
+
         public void UpdateSettings(string uniqueLayoutName)
         {
-            if (!SaveLayout)
-                return;
-
             using (this.WithoutLayout())
             {
                 foreach (var view in ViewCollection.OfType<GridView>().Where(view => view != null))
@@ -417,7 +478,7 @@ namespace Resto.Framework.UI.Common
                         this,
                         layoutCallBack,
                         restoreLayout,
-                        uniqueLayoutName ?? (Parent != null ? Parent.Name : string.Empty));
+                        uniqueLayoutName ?? (GetDefaultLayoutName()));
 
                     if (useFieldChooser)
                     {
@@ -507,7 +568,7 @@ namespace Resto.Framework.UI.Common
             }
             catch (NullReferenceException ex)
             {
-                //сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
+                // Сделано для предотвращения исключения в редакторе товаров (похоже баг DevExpress'a)
                 Debug.Write(ex);
                 return false;
             }
@@ -747,7 +808,6 @@ namespace Resto.Framework.UI.Common
         /// Возвращает список записей грида в том порядке, в котором они отображаются на экране.
         /// </summary>
         /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
-        /// <returns></returns>
         public IEnumerable<T> GetRows<T>(bool visibleOnly) where T : class
         {
             GridView view = (GridView)MainView;
@@ -801,13 +861,14 @@ namespace Resto.Framework.UI.Common
                 emptyGridLabelFont);
 
             int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+            int y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
 
             e.Graphics.DrawString(
                 emptyGridLabel,
                 emptyGridLabelFont,
                 Brushes.Gray,
                 x,
-                80);
+                y);
         }
 
 

@@ -257,7 +257,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>TimeZones.resx</DependentUpon>
     </Compile>
-    <Compile Include="Properties\VersionInfo.cs" />
+    <Compile Include="..\Properties\VersionInfo.cs">
+      <Link>Properties\VersionInfo.cs</Link>
+    </Compile>
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
@@ -265,6 +267,7 @@
     <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
+    <Compile Include="Src\Common\ByKeyComparer.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
@@ -291,6 +294,8 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
+    <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
+    <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
@@ -483,6 +488,7 @@
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
     <Compile Include="Src\Common\WINAPI.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ColorConverter.cs" />
     <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
@@ -493,6 +499,16 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlExtensions.cs" />
+    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlSettings.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperBuilder.cs" />
+    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\ActionOnceInvoker.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
@@ -675,7 +691,6 @@
     <Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
       <SubType>Form</SubType>
@@ -700,13 +715,6 @@
     <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\LayoutSaveHelperFactory.cs">
-      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
-      <DependentUpon>LayoutSaveHelper.cs</DependentUpon>
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">

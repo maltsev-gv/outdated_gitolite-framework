@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using Resto.Framework.Common;
 using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
@@ -18,7 +17,7 @@ namespace Resto.Framework.Data
 
         public Entity()
         {
-            id = GuidGenerator.Next();
+            id = Guid.NewGuid();
         }
 
         public Entity(Guid id)
@@ -60,24 +59,26 @@ namespace Resto.Framework.Data
         }
     }
 
-    public static class EntityEqualityComparer<T> where T : IEntity
+    public sealed class EntityEqualityComparer : IEqualityComparer<IEntity>
     {
-        public static readonly EqualityComparer<T> Default = new EntityEqualityComparerPrivate();
+        public static readonly IEqualityComparer<IEntity> Default = new EntityEqualityComparer();
 
-        private sealed class EntityEqualityComparerPrivate : EqualityComparer<T>
+        private EntityEqualityComparer()
+        {}
+
+        public bool Equals(IEntity x, IEntity y)
         {
-            public override bool Equals(T x, T y)
-            {
-                if (object.Equals(x, default(T)))
-                    return object.Equals(y, default(T));
+            if (x == null)
+                return y == null;
+            if (y == null)
+                return false;
 
-                return !object.Equals(y, default(T)) && x.Id == y.Id;
-            }
+            return x.Id == y.Id;
+        }
 
-            public override int GetHashCode(T obj)
-            {
-                return object.Equals(obj, default(T)) ? 0 : obj.Id.GetHashCode();
-            }
+        public int GetHashCode(IEntity entity)
+        {
+            return entity == null ? 0 : entity.Id.GetHashCode();
         }
     }
 }

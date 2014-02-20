@@ -1009,7 +1009,7 @@ Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonNext.Text;0;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonBack.Text;0;< Назад;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageDescription.Text;0;Выберите из списка сетевое имя компьютера, к которому подключено добавляемое устройство. Если вы не знаете сетевое имя компьютера, обратитесь к системному администратору.;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageCaption.Text;0;Выбор компьютера;
-Net\Resto.Framework\Properties\CurrencyResources.resx|ArmeniaNumber;0;Հայկական դրամ;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ArmeniaNumber;0;Армянский драм;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber100;0;հարյուր;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber200;0;երկու հարյուր;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber300;0;երեք հարյուր;
