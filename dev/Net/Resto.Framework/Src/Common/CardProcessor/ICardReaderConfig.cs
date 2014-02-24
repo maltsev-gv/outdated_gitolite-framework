@@ -21,6 +21,13 @@ namespace Resto.Framework.Common.CardProcessor
         string ComCardReaderSuffix { get; set; }
         bool ComCardReaderHex { get; set; }
 
+        string ZReaderPort { get; set; }
+        int? ZReaderPortType { get; set; }
+        string ZReaderName { get; set; }
+        int? ZReaderDataOffset { get; set; }
+        int? ZReaderDataLength { get; set; }
+        bool ZReaderDataHex { get; set; }
+
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
 
