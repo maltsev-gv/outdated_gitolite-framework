@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 
@@ -16,6 +17,8 @@ namespace Resto.Framework.Common
         where T : class
     {
         #region Fields
+        private static readonly IList<T> EmptyList = new ReadOnlyCollection<T>(new T[] { });
+
         [CanBeNull]
         private readonly object data;
         #endregion
@@ -107,7 +110,7 @@ namespace Resto.Framework.Common
                 var array = data as T[];
                 if (array != null)
                     return array[index];
-                
+
                 if (index != 0)
                     throw new ArgumentOutOfRangeException("index", index, "index out of range");
 
@@ -206,5 +209,11 @@ namespace Resto.Framework.Common
             throw new NotSupportedException();
         }
         #endregion
+
+        [NotNull]
+        public IList<T> AsList()
+        {
+            return Count == 0 ? EmptyList : this;
+        }
     }
 }

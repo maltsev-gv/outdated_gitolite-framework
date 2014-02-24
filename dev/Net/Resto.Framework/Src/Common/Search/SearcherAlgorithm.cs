@@ -108,30 +108,30 @@ namespace Resto.Framework.Common.Search
 
         public SearcherAlgorithm<TObj> AddProperty<TProp>(Func<TObj, TProp> propertyExpr, string propertyKey, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
         {
-            properties.Add(new SearcherPropertyInfo<TObj>
-                               {
-                                   PropertyGetter = obj => propertyExpr(obj),
-                                   SearchPropertyKey = propertyKey,
-                                   Mode = mode,
-                                   Format = format,
-                                   Type = !mode.Contains(SearcherPropertyMode.List) ? typeof(TProp) : GetIEnumerableTypeArgument(typeof(TProp)),
-                                   PropertyChains = new[] { depProp }
-                               });
+            properties.Add(SearcherPropertyInfo<TObj>
+                               .CreateSingleSearcherPropertyInfo
+                               (
+                                    propertyExpr, 
+                                    propertyKey, 
+                                    mode, 
+                                    format,
+                                    depProp
+                               ));
             return this;
         }
 
         public SearcherAlgorithm<TObj> AddProperty<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr, string propertyKey, SearcherPropertyMode mode, string format, params DependencyProperty[] depProp)
         {
-            properties.Add(new SearcherPropertyInfo<TObj>
-                               {
-                                   PropertyGetter = propertyExpr,
-                                   ListItemPropertyGetter = obj => listItemPropertyExpr((TItem)obj),
-                                   SearchPropertyKey = propertyKey,
-                                   Mode = mode | SearcherPropertyMode.List,
-                                   Format = format,
-                                   Type = typeof(TValue),
-                                   PropertyChains = new[] { depProp }
-                               });
+            properties.Add(SearcherPropertyInfo<TObj>
+                               .CreateListSearcherPropertyInfo
+                               (
+                                   propertyExpr,
+                                   listItemPropertyExpr,
+                                   propertyKey,
+                                   mode,
+                                   format,
+                                   depProp
+                               ));
             return this;
         }
 
@@ -158,7 +158,7 @@ namespace Resto.Framework.Common.Search
 
         public IEnumerable<DependencyProperty[]> GetPropertyChains()
         {
-            return properties.Where(prop => prop.PropertyChains != null).SelectMany(prop => prop.PropertyChains);
+            return properties.Where(prop => prop.PropertyChain != null).Select(prop => prop.PropertyChain);
         }
 
         internal bool Check(TObj obj, SearcherToken token)
@@ -172,15 +172,15 @@ namespace Resto.Framework.Common.Search
         {
             CheckFreezed();
 
-            var sum = 0;
+            var isMatch = false;
             for (var i = 0; i < algorithmCompilers.Count; i++)
             {
                 var algorithmCompiler = algorithmCompilers[i];
                 if (algorithmCompiler.IsActiveOnToken(token))
-                    sum += algorithmCompiler.Match(obj, matchesContainer, token);
+                    isMatch = algorithmCompiler.Match(obj, matchesContainer, token) || isMatch;
             }
 
-            return sum > 0;
+            return isMatch;
         }
 
         private void CheckFreezed()
@@ -270,20 +270,6 @@ namespace Resto.Framework.Common.Search
                 : (Math.Sign(searchingPropertyDecimalRep) == Math.Sign(token.Decimal) || Math.Sign(searchingPropertyDecimalRep) == 0 || Math.Sign(token.Decimal) == 0) &&
                     token.DecimalAbsLower <= Math.Abs(searchingPropertyDecimalRep) && Math.Abs(searchingPropertyDecimalRep) < token.DecimalAbsUpper;
         }
-        #endregion
-
-        #region Helper methods
-
-        private static Type GetIEnumerableTypeArgument(Type propertyEnumerableType)
-        {
-            return propertyEnumerableType
-                .GetInterfaces()
-                .StartWith(propertyEnumerableType)
-                .First(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
-                .GetGenericArguments()
-                .Single();
-        }
-
         #endregion
     }
 }
