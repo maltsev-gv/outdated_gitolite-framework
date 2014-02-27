@@ -1,9 +1,11 @@
 package resto.licensing;
 
 import com.google.common.collect.Lists;
+import org.apache.commons.io.IOUtils;
 import org.apache.log4j.Logger;
 
 import java.io.IOException;
+import java.io.StringWriter;
 import java.math.BigInteger;
 import java.net.Inet4Address;
 import java.net.InetAddress;
@@ -15,7 +17,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
-import java.util.Scanner;
 
 public class HardwareIdHelper {
     private static final MessageDigest DIGEST;
@@ -199,16 +200,13 @@ public class HardwareIdHelper {
             Process process = Runtime.getRuntime().exec(args);
             process.getOutputStream().close();
 
-            Scanner sc = new Scanner(process.getInputStream());
-            sc.next();
+            // читаем все в строку - с именем параметра, его значением и переносами строк
+            StringWriter writer = new StringWriter();
+            IOUtils.copy(process.getInputStream(), writer);
+            String paramValue = writer.toString();
 
-            String serial = "";
-            if (sc.hasNext()) {
-                serial = sc.next();
-            }
-            sc.close();
+            return paramValue;
 
-            return serial;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
