@@ -5,7 +5,6 @@ import org.apache.commons.io.IOUtils;
 import org.apache.log4j.Logger;
 
 import java.io.IOException;
-import java.io.StringWriter;
 import java.math.BigInteger;
 import java.net.Inet4Address;
 import java.net.InetAddress;
@@ -18,6 +17,9 @@ import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
 
+/**
+ * @see /service/maintance/newHardwareId.jsp
+ */
 public class HardwareIdHelper {
     private static final MessageDigest DIGEST;
     private static final Logger LOG;
@@ -201,9 +203,8 @@ public class HardwareIdHelper {
             process.getOutputStream().close();
 
             // читаем все в строку - с именем параметра, его значением и переносами строк
-            StringWriter writer = new StringWriter();
-            IOUtils.copy(process.getInputStream(), writer);
-            String paramValue = writer.toString();
+            //noinspection UnnecessaryLocalVariable
+            String paramValue = IOUtils.toString(process.getInputStream());
 
             return paramValue;
 
