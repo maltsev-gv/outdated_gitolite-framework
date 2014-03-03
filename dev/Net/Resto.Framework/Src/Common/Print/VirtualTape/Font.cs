@@ -5,6 +5,8 @@
         public string Esc { get; set; }
         public int Width { get; set; }
         public string Id { get; internal set; }
+        public delegate string ReplaceUnsupportedCharsDelegate(string text);
+        public ReplaceUnsupportedCharsDelegate ReplaceUnsupportedChars { get; set; }        
 
         public Font()
         {
@@ -46,7 +48,7 @@
 
         public Font Clone()
         {
-            return new Font { Id = Id, Esc = Esc, Width = Width };
+            return new Font { Id = Id, Esc = Esc, Width = Width, ReplaceUnsupportedChars = ReplaceUnsupportedChars};
         }
 
         public override string ToString()

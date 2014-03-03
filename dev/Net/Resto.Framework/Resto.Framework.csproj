@@ -1084,7 +1084,6 @@
     <Compile Include="Src\Common\Print\Tags\Xml\MinWidthAttr.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\CharWidthProviderFactory.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ICharWidthProvider.cs" />
-    <Compile Include="Src\Common\PropertyComparer.cs" />
     <Compile Include="Src\Common\ReferenceEqualityComparer.cs" />
     <Compile Include="Src\Common\SingleInstance.cs" />
     <Compile Include="Src\Common\TaskUtils.cs" />

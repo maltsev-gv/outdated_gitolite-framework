@@ -140,14 +140,14 @@ namespace Resto.Framework.Common
         public const int DefaultReserveBanquetGuestsNum = 2;
 
         /// <summary>
-        /// Время до начала резерва, за которое нужно начать предупреждать о резерве (в минутах)
+        /// Время до начала резерва, за которое нужно начать предупреждать о резерве.
         /// </summary>
-        public const int ReserveWarningTimeInMinutes = 60;
+        public static readonly TimeSpan ReserveWarningTime = TimeSpan.FromMinutes(60);
 
         /// <summary>
-        /// Время до начала банкета, за которое нужно начать предупреждать о банкете (в минутах)
+        /// Время до начала банкета, за которое нужно начать предупреждать о банкете.
         /// </summary>
-        public const int BanquetWarningTimeInMinutes = 360;
+        public static readonly TimeSpan BanquetWarningTime = TimeSpan.FromMinutes(360);
 
         /// <summary>
         /// Количество резервов, после которого эффективнее обновлять резервы пачкой
@@ -174,7 +174,15 @@ namespace Resto.Framework.Common
 
         public const int MaxDeliveryCommentLength = 500;
 
-        public const int MaxDeliverySourceKeyLength = 20;
+        /// <summary>
+        /// Максимальная длина названия источника заказа.
+        /// </summary>
+        /// <remarks>
+        /// При получении заказов из внешних систем плагины интеграции
+        /// могут указывать название источника (веб-сайт, мобильный терминал и т.п.),
+        /// что позволит строить отчёты в разрезе различных источников и анализировать их эффективность.
+        /// </remarks>
+        public const int MaxOrderOriginNameLength = 20;
 
         public const int MaxCustomerNameLength = 60;
 

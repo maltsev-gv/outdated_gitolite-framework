@@ -73,11 +73,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         public bool HasLinesParams { get; set; }
 #endregion Перенос в DefaultTapeProcessor
 
-        public static string PrepareForPrinting(string line)
-        {
-            return line.Replace("\u00A0", " ");
-        }
-
     }
 
 }
