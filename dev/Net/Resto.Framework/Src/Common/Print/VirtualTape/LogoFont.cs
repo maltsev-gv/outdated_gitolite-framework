@@ -4,6 +4,8 @@
     {
         public bool IsSupported { get; set; }
         public string EndEsc { get; set; }
+        public delegate string ConvertToLogoDelegate(string text);
+        public ConvertToLogoDelegate ConvertToLogo { get; set; }
 
         public override bool Equals(object obj)
         {
@@ -14,7 +16,7 @@
         {
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
-            return Equals(obj.Esc, Esc) && Equals(obj.EndEsc, EndEsc) && obj.IsSupported == IsSupported && obj.Width == Width;
+            return Equals(obj.Esc, Esc) && obj.ConvertToLogo == ConvertToLogo && obj.IsSupported == IsSupported && obj.Width == Width;
         }
 
         public override int GetHashCode()
@@ -22,7 +24,7 @@
             unchecked
             {
                 return ((Esc != null ? Esc.GetHashCode() : 0) * 7)
-                    ^ ((EndEsc != null ? EndEsc.GetHashCode() : 0) * 5)
+                    ^ ((ConvertToLogo != null ? ConvertToLogo.GetHashCode() : 0) * 5)
                     ^ (IsSupported.GetHashCode() * 3)
                     ^ Width;
             }
