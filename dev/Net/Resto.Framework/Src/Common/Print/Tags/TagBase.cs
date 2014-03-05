@@ -27,7 +27,9 @@ namespace Resto.CashServer.Agent.Print.Tags
                 }
                 else
                 {
-                    tape.AppendTextBlock(childNode.Value);
+                    tape.AppendTextBlock(tape.CurrentFont != null && tape.CurrentFont.ReplaceUnsupportedChars != null
+                                             ? tape.CurrentFont.ReplaceUnsupportedChars(childNode.Value)
+                                             : childNode.Value);
                 }
             }
         }

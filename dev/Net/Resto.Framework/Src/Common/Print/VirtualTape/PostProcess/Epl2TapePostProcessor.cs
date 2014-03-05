@@ -98,7 +98,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             // Собираем информацию о строках
             // общая высота всех без учета межстрочного интервала 
             int commonTextHeight = 0, commonBarHeight = 0, maxCommonTextHeight = 0;
-            var tapeLines = tape.GetLines().ProcessEach(PrepareForPrinting);
+            var tapeLines = tape.GetLines();
             var lineInfos = new List<LineInfo>(tapeLines.Count);
             var defaultSpanType = 0;
             foreach(var tapeLine in tapeLines)
