@@ -738,7 +738,6 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>TimeZones.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <SubType>Designer</SubType>
       <Generator>PublicResXFileCodeGenerator</Generator>
