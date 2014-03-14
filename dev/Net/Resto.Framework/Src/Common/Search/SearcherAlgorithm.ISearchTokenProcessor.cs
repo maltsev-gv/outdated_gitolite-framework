@@ -8,7 +8,7 @@ namespace Resto.Framework.Common.Search
         {
             Func<SearcherToken, bool> IsActiveOnToken { get; }
             bool Check(TObj objToCheck, SearcherToken searchToken);
-            int Match(TObj objectToMatch, SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken);
+            bool Match(TObj objectToMatch, SearcherMatchesContainer<TObj> matchesContainer, SearcherToken searchToken);
             void Freeze(SearcherAlgorithm<TObj> algorithm);
         }
     }

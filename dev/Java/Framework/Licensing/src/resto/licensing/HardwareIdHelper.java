@@ -1,6 +1,7 @@
 package resto.licensing;
 
 import com.google.common.collect.Lists;
+import org.apache.commons.io.IOUtils;
 import org.apache.log4j.Logger;
 
 import java.io.IOException;
@@ -15,8 +16,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
-import java.util.Scanner;
 
+/**
+ * @see /service/maintance/newHardwareId.jsp
+ */
 public class HardwareIdHelper {
     private static final MessageDigest DIGEST;
     private static final Logger LOG;
@@ -199,16 +202,12 @@ public class HardwareIdHelper {
             Process process = Runtime.getRuntime().exec(args);
             process.getOutputStream().close();
 
-            Scanner sc = new Scanner(process.getInputStream());
-            sc.next();
+            // читаем все в строку - с именем параметра, его значением и переносами строк
+            //noinspection UnnecessaryLocalVariable
+            String paramValue = IOUtils.toString(process.getInputStream());
 
-            String serial = "";
-            if (sc.hasNext()) {
-                serial = sc.next();
-            }
-            sc.close();
+            return paramValue;
 
-            return serial;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
