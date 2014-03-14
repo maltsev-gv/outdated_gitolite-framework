@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Text;
 using DevExpress.XtraEditors;
@@ -25,8 +26,15 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
                 {
                     var splitContainerControlSettings =
                         Serializer.Deserialize<SplitContainerControlSettings>(reader.ReadToEnd(), true);
-                    splitContainerControl.SplitterPosition = splitContainerControlSettings.SplitterPosition;
                     splitContainerControl.PanelVisibility = splitContainerControlSettings.PanelVisibility;
+                    int splitterPosition = splitContainerControl.Horizontal
+                                               ? (int)
+                                                 (splitContainerControl.Width*
+                                                  splitContainerControlSettings.Panel1SizePercentage)
+                                               : (int)
+                                                 (splitContainerControl.Height*
+                                                  splitContainerControlSettings.Panel1SizePercentage);
+                    splitContainerControl.SplitterPosition = splitterPosition;
                 }
             }
         }
@@ -42,7 +50,14 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
             {
                 using (TextWriter writer = new StreamWriter(file, Encoding.UTF8))
                 {
-                    var settings = new SplitContainerControlSettings(splitContainerControl.SplitterPosition,
+                    decimal panel1SizePercentage = splitContainerControl.Horizontal
+                                                       ? Math.Round(
+                                                           splitContainerControl.Panel1.Width/
+                                                           (decimal) splitContainerControl.Width, 2)
+                                                       : Math.Round(
+                                                           splitContainerControl.Panel1.Height/
+                                                           (decimal) splitContainerControl.Height, 2);
+                    var settings = new SplitContainerControlSettings(panel1SizePercentage,
                                                                      splitContainerControl.PanelVisibility);
                     writer.Write(Serializer.GetXmlText(settings));
                 }
