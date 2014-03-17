@@ -50,13 +50,21 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
             {
                 using (TextWriter writer = new StreamWriter(file, Encoding.UTF8))
                 {
-                    decimal splitterPositionPercentage = splitContainerControl.Horizontal
-                                                       ? Math.Round(
-                                                           splitContainerControl.SplitterPosition/
-                                                           (decimal) splitContainerControl.Width, 2)
-                                                       : Math.Round(
-                                                           splitContainerControl.SplitterPosition/
-                                                           (decimal) splitContainerControl.Height, 2);
+                    decimal splitterPositionPercentage;
+                    if (splitContainerControl.Horizontal)
+                    {
+                        if (splitContainerControl.Width == 0)
+                            return;
+                        splitterPositionPercentage =
+                            Math.Round(splitContainerControl.SplitterPosition/(decimal) splitContainerControl.Width, 2);
+                    }
+                    else
+                    {
+                        if (splitContainerControl.Height == 0)
+                            return;
+                        splitterPositionPercentage =
+                            Math.Round(splitContainerControl.SplitterPosition/(decimal) splitContainerControl.Height, 2);
+                    }
                     var settings = new SplitContainerControlSettings(splitterPositionPercentage,
                                                                      splitContainerControl.PanelVisibility);
                     writer.Write(Serializer.GetXmlText(settings));
