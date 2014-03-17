@@ -10,9 +10,9 @@ namespace Resto.Framework.Src.GuiCommon.Controls.SplitContainterControl
     public sealed class SplitContainerControlSettings
     {
         /// <summary>
-        /// Размер первой панели (Panel1) SplitContainterControl'а, выраженный в процентном соотношении к размеру всего SplitContainterControl'а.
+        /// Позиция разделителя SplitContainterControl'а, выраженная в соотношении к размеру всего SplitContainterControl'а.
         /// </summary>
-        public decimal Panel1SizePercentage;
+        public decimal SplitterPositionPercentage;
 
         /// <summary>
         /// Видимость панелей сплит-контейнера
@@ -23,9 +23,9 @@ namespace Resto.Framework.Src.GuiCommon.Controls.SplitContainterControl
         {
         }
 
-        public SplitContainerControlSettings(decimal panel1SizePercentage, SplitPanelVisibility panelVisibility)
+        public SplitContainerControlSettings(decimal splitterPositionPercentage, SplitPanelVisibility panelVisibility)
         {
-            Panel1SizePercentage = panel1SizePercentage;
+            SplitterPositionPercentage = splitterPositionPercentage;
             PanelVisibility = panelVisibility;
         }
     }
