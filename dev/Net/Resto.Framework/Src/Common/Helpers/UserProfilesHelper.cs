@@ -98,15 +98,20 @@ namespace Resto.Framework.Common
                     }
                 }
             }
-            // на некоторые папки может не быть доступа - пропускаем
+                // на некоторые папки может не быть доступа - пропускаем
             catch (UnauthorizedAccessException uae)
             {
                 Log.DebugFormat("Access denied to directory '{0}': {1}", rootFolder.FullName, uae.Message);
             }
-            // некоторые папки могут быть уже удалены - пропускаем
+                // некоторые папки могут быть уже удалены - пропускаем
             catch (DirectoryNotFoundException)
             {
                 Log.DebugFormat("Directory '{0}' not found", rootFolder.FullName);
+            }
+                // длина строки пути может быть больше максимальной длины - пропускаем
+            catch (PathTooLongException ptle)
+            {
+                Log.DebugFormat("Path too long. '{0}' has {1} characters. {2}", rootFolder.FullName, rootFolder.FullName.Length, ptle.Message);
             }
             return result;
         }
