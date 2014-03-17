@@ -135,8 +135,9 @@ namespace Resto.Framework.UI.Common.Tree
                 using (TextWriter writer = new StreamWriter(file, Encoding.UTF8))
                 {
                     var columnSettingsCollection =
-                        (from TreeListColumn column in treeList.Columns
-                         select new TreeListColumnSettings(column.Name, column.FieldName, column.Width)).ToList();
+                        treeList.Columns.Cast<TreeListColumn>()
+                                .Select(column => new TreeListColumnSettings(column.Name, column.FieldName, column.Width))
+                                .ToList();
                     var treeListSettings = new TreeListSettings(columnSettingsCollection);
                     writer.Write(Serializer.GetXmlText(treeListSettings));
                 }
