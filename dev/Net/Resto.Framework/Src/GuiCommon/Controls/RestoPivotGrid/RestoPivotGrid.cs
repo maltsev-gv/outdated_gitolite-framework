@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraPivotGrid.Data;
+using Resto.Framework.GuiCommon.Controls;
 
 namespace Resto.Framework.UI.Common
 {
@@ -19,6 +20,12 @@ namespace Resto.Framework.UI.Common
         private bool mergeEmptyCellsInRowHeaderArea;
 
         #endregion Data members
+
+        #region Fields
+
+        private BaseLayoutSaveHelper layoutHelper;
+
+        #endregion
 
         #region Constructor
 
@@ -324,7 +331,47 @@ namespace Resto.Framework.UI.Common
 
         #endregion Public methods
 
+        #region Методы управления состоянием Layout
+
+        public void UpdateSettings()
+        {
+            UpdateSettings(null);
+        }
+
+        public void UpdateSettings(string uniqueLayoutName)
+        {
+            using (this.WithoutLayout())
+            {
+                if (LayoutSaveHelperBuilder.Factory != null)
+                {
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
+                                    this,
+                                    null,
+                                    true,
+                                    uniqueLayoutName ?? (GetDefaultLayoutName()));
+                }
+            }
+        }
+
+        public void SaveLayout()
+        {
+            using (this.WithoutLayout())
+            {
+                if (layoutHelper != null)
+                {
+                    layoutHelper.SaveLayout();
+                }
+            }
+        }
+
+        #endregion
+
         #region Private methods
+
+        private string GetDefaultLayoutName()
+        {
+            return Parent != null ? Parent.Name : string.Empty;
+        }
 
         internal object[] GetCustomFieldUniqueValue(PivotGridFieldBase field)
         {
