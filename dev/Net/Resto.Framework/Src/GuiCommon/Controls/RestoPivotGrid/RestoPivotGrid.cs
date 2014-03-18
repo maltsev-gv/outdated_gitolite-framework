@@ -333,11 +333,6 @@ namespace Resto.Framework.UI.Common
 
         #region Методы управления состоянием Layout
 
-        public void UpdateSettings()
-        {
-            UpdateSettings(null);
-        }
-
         public void UpdateSettings(string uniqueLayoutName)
         {
             using (this.WithoutLayout())
