@@ -19,13 +19,9 @@ namespace Resto.Framework.UI.Common
         private int maxRowAreaColumnWidthInTreeMode = 30;
         private bool mergeEmptyCellsInRowHeaderArea;
 
-        #endregion Data members
-
-        #region Fields
-
         private BaseLayoutSaveHelper layoutHelper;
 
-        #endregion
+        #endregion Data members
 
         #region Constructor
 
@@ -333,30 +329,46 @@ namespace Resto.Framework.UI.Common
 
         #region Методы управления состоянием Layout
 
-        public void UpdateSettings(string uniqueLayoutName)
+        public void LoadLayout(string uniqueLayoutName)
         {
             using (this.WithoutLayout())
             {
-                if (LayoutSaveHelperBuilder.Factory != null)
+                if (CheckLayoutHelper(uniqueLayoutName))
                 {
-                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
-                                    this,
-                                    null,
-                                    true,
-                                    uniqueLayoutName ?? (GetDefaultLayoutName()));
+                    layoutHelper.LoadLayout();
                 }
             }
         }
 
-        public void SaveLayout()
+        public void SaveLayout(string uniqueLayoutName)
         {
             using (this.WithoutLayout())
             {
-                if (layoutHelper != null)
+                if (CheckLayoutHelper(uniqueLayoutName))
                 {
                     layoutHelper.SaveLayout();
                 }
             }
+        }
+
+        private bool CheckLayoutHelper(string uniqueLayoutName)
+        {
+            if (layoutHelper == null)
+            {
+                try
+                {
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this,
+                                                                                  null,
+                                                                                  false,
+                                                                                  uniqueLayoutName ??
+                                                                                  (GetDefaultLayoutName()));
+                }
+                catch (Exception)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         #endregion

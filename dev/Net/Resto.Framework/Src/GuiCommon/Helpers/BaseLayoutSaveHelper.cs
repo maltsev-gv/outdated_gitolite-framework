@@ -196,8 +196,7 @@ namespace Resto.Framework.UI.Common
             {
                 try
                 {
-                    string filename = GetConfigFileName(treeList.Name, string.Empty);
-                    treeList.RestoreLayoutFromXml(filename);
+                    LoadLayout();
                 }
                 catch (Exception)
                 {
@@ -253,16 +252,12 @@ namespace Resto.Framework.UI.Common
         private void Initialize(PivotGridControl pivotControlParam, DefaultLayoutCallback layoutCallback, bool restore)
         {
             pivotControl = pivotControlParam;
-            pivotControl.FieldAreaChanged += ChangeStateHandler;
-            pivotControl.FieldFilterChanged += ChangeStateHandler;
-            pivotControl.Layout += ChangeStateHandler;
 
             if (restore)
             {
                 try
                 {
-                    string filename = GetConfigFileName(pivotControl.Name, string.Empty);
-                    pivotControl.RestoreLayoutFromXml(filename);
+                    LoadLayout();
                 }
                 catch (Exception)
                 {
