@@ -14,8 +14,10 @@ public class TestLicenseHardwareId extends TestCase {
         String wmiс36Info = HardwareIdHelper.getHardwareInfoUsingWmiConsole();
         String wmia36Info = HardwareIdHelper.getHardwareInfoUsingWmiApi();
 
+        // подчеркиваем различия в пробелах
         System.out.println(replaceWhiteSpace(wmiс36Info));
         System.out.println(replaceWhiteSpace(wmia36Info));
+
         Assert.assertEquals("HardwareIds are not compatible!", wmiс36Info, wmia36Info);
     }
 

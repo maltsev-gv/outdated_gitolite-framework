@@ -192,71 +192,18 @@ public class HardwareIdHelper {
     public static String getHardwareInfoUsingWmiApi() {
         File vbsFile = null;
         try {
-            vbsFile = File.createTempFile("wmi", ".vbs");
+            // .csv -- чтобы в
+            String vbsSource = IOUtils.toString(
+                HardwareIdHelper.class.getResourceAsStream("getHardwareInfo.vbs"),
+                "UTF-8");
+
+            // Копируем из jar-ки во временный файл, потому что cscript не умеет принимать команды из потока ввода
+            vbsFile = File.createTempFile("iiko", ".vbs");
             try (
                 FileWriter vbsWriter = new FileWriter(vbsFile)
             ) {
                 // не было времени учить бейсик, чтобы убрать копипаст
-                vbsWriter.write(
-                    "Sub writeLine(columnSize, line)\n" +
-                    "    WScript.Echo line & String(columnSize - Len(line), \" \")\n" +
-                    "End Sub\n" +
-                    "\n" +
-                    "\n" +
-                    "Set objLocator = CreateObject(\"WbemScripting.SWbemLocator\")\n" +
-                    "Set objService = objLocator.ConnectServer(\".\", \"root\\cimv2\")\n" +
-                    "objService.Security_.ImpersonationLevel = 3\n" +
-                    "\n" +
-                    "\n" +
-                    "' =======================================================================\n" +
-                    "Set baseboards = objService.ExecQuery(\"SELECT * FROM Win32_BaseBoard\")\n" +
-                    "\n" +
-                    "columnName = \"SerialNumber\"\n" +
-                    "columnSize = Len(columnName)\n" +
-                    "For each baseboard in baseboards\n" +
-                    "    If Len(baseboard.SerialNumber) > columnSize Then columnSize = Len(baseboard.SerialNumber)\n" +
-                    "Next\n" +
-                    "columnSize = columnSize + 2\n" +
-                    "\n" +
-                    "writeLine columnSize, columnName\n" +
-                    "For each baseboard in baseboards\n" +
-                    "    writeLine columnSize, baseboard.SerialNumber\n" +
-                    "Next\n" +
-                    "WScript.Echo \"\"\n" +
-                    "\n" +
-                    "\n" +
-                    "' =======================================================================\n" +
-                    "Set processors = objService.ExecQuery(\"SELECT * FROM Win32_Processor\")\n" +
-                    "\n" +
-                    "columnName = \"ProcessorId\"\n" +
-                    "columnSize = Len(columnName)\n" +
-                    "For each processor in processors\n" +
-                    "    If Len(processor.ProcessorId) > columnSize Then columnSize = Len(processor.ProcessorId)\n" +
-                    "Next\n" +
-                    "columnSize = columnSize + 2\n" +
-                    "\n" +
-                    "writeLine columnSize, columnName\n" +
-                    "For each processor in processors\n" +
-                    "    writeLine columnSize, processor.ProcessorId\n" +
-                    "Next\n" +
-                    "WScript.Echo \"\"\n" +
-                    "\n" +
-                    "\n" +
-                    "' =======================================================================\n" +
-                    "Set bioses = objService.ExecQuery(\"SELECT * FROM Win32_BIOS\")\n" +
-                    "\n" +
-                    "columnName = \"SerialNumber\"\n" +
-                    "columnSize = Len(columnName)\n" +
-                    "For each bios in bioses\n" +
-                    "    If Len(bios.SerialNumber) > columnSize Then columnSize = Len(bios.SerialNumber)\n" +
-                    "Next\n" +
-                    "columnSize = columnSize + 2\n" +
-                    "\n" +
-                    "writeLine columnSize, columnName\n" +
-                    "For each bios in bioses\n" +
-                    "    writeLine columnSize, bios.SerialNumber\n" +
-                    "Next\n" +
-                    "WScript.Echo \"\"\n");
+                vbsWriter.write(vbsSource);
             }
             String vbsOutput = getPropertyFromCmd("cscript", "//Nologo", vbsFile.getAbsolutePath());
             vbsOutput = vbsOutput.replaceAll("\r\n", "\r\r\n");
