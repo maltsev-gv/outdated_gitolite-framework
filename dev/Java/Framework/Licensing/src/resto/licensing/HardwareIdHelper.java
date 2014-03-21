@@ -173,16 +173,6 @@ public class HardwareIdHelper {
     }
 
     /**
-     * wmic.exe отсутствует в Windows XP Home и Windows XP Embedded POS Ready 2009.
-     *
-     * @since 3.7
-     */
-    public static String getHardwareInfoUsingWmiConsole37() {
-        String wmicOutput = getHardwareInfoUsingWmiConsole();
-        return StringUtils.deleteWhitespace(wmicOutput);
-    }
-
-    /**
      * Имитируем вывод консольной команды wmic. Она делает две гадости:
      * 1) Дополняет пробелами до фиксированной ширины выводимые значения и названия колонок
      * 2) Использует в качестве разделителя строк дикую комбинацию \r\r\n
@@ -192,7 +182,6 @@ public class HardwareIdHelper {
     public static String getHardwareInfoUsingWmiApi() {
         File vbsFile = null;
         try {
-            // .csv -- чтобы в
             String vbsSource = IOUtils.toString(
                 HardwareIdHelper.class.getResourceAsStream("getHardwareInfo.vbs"),
                 "UTF-8");
