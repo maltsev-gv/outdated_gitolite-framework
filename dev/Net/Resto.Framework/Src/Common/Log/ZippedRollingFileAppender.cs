@@ -2,7 +2,6 @@
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using log4net.Core;
 using Resto.Framework.Common;
@@ -17,14 +16,22 @@ namespace log4net.Appender
     {
         private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*)\.(\d{4}-\d{2}-\d{2})", RegexOptions.Compiled);
         private const string DateSuffixPattern = ".yyyy-MM-dd";
+        private readonly Regex logFilesDateRegex = new Regex(@"(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})", RegexOptions.Compiled);
 
         private bool autoCompress;
         private FieldInfo scheduledFileFieldInfo;
+        private int logFileAgeDays;
 
         public bool AutoCompress
         {
             get { return autoCompress; }
             set { autoCompress = value; }
+        }
+
+        public int LogFileAgeDays
+        {
+            get { return logFileAgeDays; }
+            set { logFileAgeDays = value; }
         }
 
         public ZippedRollingFileAppender()
@@ -36,9 +43,11 @@ namespace log4net.Appender
         /// Конструктор класса
         /// </summary>
         /// <param name="autoCompress">Выполнять ли автоархивацию</param>
-        public ZippedRollingFileAppender(bool autoCompress)
+        /// <param name="logFileAgeDays">Сколько дней хранятся старые зазипованные логи</param>
+        public ZippedRollingFileAppender(bool autoCompress, int logFileAgeDays)
         {
             this.autoCompress = autoCompress;
+            this.logFileAgeDays = logFileAgeDays;
             Init();
         }
 
@@ -79,22 +88,57 @@ namespace log4net.Appender
                 return;
 
             // получаем все файлы из текущего каталога лога, имя которых подобно имени лога
-            string logDir = Path.GetDirectoryName(File);
-            string curFile = Path.GetFileName(File);
-            string logSearchMask = Path.GetFileName(File) + ".*";
-            string[] files = Directory.GetFiles(logDir, logSearchMask);
+            var logDir = Path.GetDirectoryName(File);
+            var curFile = Path.GetFileName(File);
+            var logSearchMask = Path.GetFileName(File) + ".*";
+            var files = Directory.GetFiles(logDir, logSearchMask);
             // проверяем каждый - не нужно ли его сжать?
-            foreach (string file in files)
+            foreach (var file in files)
             {
                 // если это текущий лог - сжимать не нужно
                 if (String.Compare(curFile, Path.GetFileName(file), true) == 0)
                     continue;
                 // если файл уже сжат - сжимать не нужно
-                string ext = Path.GetExtension(file);
+                var ext = Path.GetExtension(file);
                 if (ext.ToUpper() == ".ZIP")
                     continue;
                 // сжимаем файл
                 ZipLog(file);
+            }
+            Task.Factory.StartNew(() => DeleteOldZippedLogs(File, logFileAgeDays), TaskCreationOptions.LongRunning);
+        }
+
+        private void DeleteOldZippedLogs(string logFile, int ageDays)
+        {
+            // крайняя дата, до которой старые логи удаляются
+            var utmostDate = DateTime.Now.Date.AddDays(-ageDays);
+            // получаем все zip-файлы из текущего каталога лога, имя которых содержит имя лога
+            var logDir = Path.GetDirectoryName(logFile);
+            var logSearchMask = "*" + Path.GetFileName(logFile) + "*.zip";
+            var files = Directory.GetFiles(logDir, logSearchMask);
+            // проверяем дату каждого - не нужно ли удалить?
+            foreach (var file in files)
+            {
+                var match = logFilesDateRegex.Match(file);
+                if (!match.Success)
+                    return;
+                var dayGroup = match.Groups["day"];
+                var monthGroup = match.Groups["month"];
+                var yearGroup = match.Groups["year"];
+                if (dayGroup.Success && monthGroup.Success && yearGroup.Success)
+                {
+                    var zippedLogDate = new DateTime(int.Parse(yearGroup.Value), int.Parse(monthGroup.Value),
+                                            int.Parse(dayGroup.Value)).Date;
+                    if (zippedLogDate < utmostDate)
+                        try
+                        {
+                            System.IO.File.Delete(file);
+                        }
+                        catch (IOException)
+                        { }
+                        catch (UnauthorizedAccessException)
+                        { }
+                }
             }
         }
 
