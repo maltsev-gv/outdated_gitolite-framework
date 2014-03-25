@@ -75,7 +75,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         public static string PrepareForPrinting(string line)
         {
-            return line.Replace("\u00A0", " ");
+            //return line.Replace("\u00A0", " ");
+            return line;
         }
 
     }
