@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using JetBrains.Annotations;
@@ -209,6 +211,36 @@ namespace Resto.Framework.Common
                 return new string(ellipsis, length);
 
             return str.Substring(0, length - ellipsisString.Length) + ellipsisString;
+        }
+
+        [NotNull, Pure]
+        public static string FormatPairs([NotNull] string resultFormatString,
+                                         [NotNull] IEnumerable<Pair<string, string>> formatStringsWithValues,
+                                         [NotNull] string separator)
+        {
+            if (resultFormatString == null)
+                throw new ArgumentNullException("resultFormatString");
+            if (formatStringsWithValues == null)
+                throw new ArgumentNullException("formatStringsWithValues");
+            if (separator == null)
+                throw new ArgumentNullException("separator");
+
+            return string
+                .Format(resultFormatString, formatStringsWithValues
+                                                .Select(pair => FormatValue(pair.First, pair.Second, separator))
+                                                .ToArray())
+                .Trim(separator.ToCharArray());
+        }
+
+        [NotNull, Pure]
+        private static string FormatValue([CanBeNull] string format, [CanBeNull] string value, [NotNull] string separator)
+        {
+            Debug.Assert(separator != null);
+
+            if (string.IsNullOrWhiteSpace(value))
+                return string.Empty;
+
+            return (format == null ? value : string.Format(format, value)) + separator;
         }
     }
 }

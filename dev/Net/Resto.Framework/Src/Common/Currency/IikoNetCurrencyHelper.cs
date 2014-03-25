@@ -70,11 +70,21 @@ namespace Resto.Framework.Common.Currency
         {
             IsoName = "MDL",
             CentName = "bani",
-            ShortName = "mdl",
-            ShortNameForGui = "mdl",
+            ShortName = "л.",
+            ShortNameForGui = "л.",
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency BelarusianRuble = new SimpleCurrencyImpl()
+        {
+            IsoName = "BYR",
+            ShortName = "бел. руб.",
+            ShortNameForGui = "бел. руб.",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
         };
 
         public static readonly ICurrency DefaultBonusCurrency
@@ -126,11 +136,21 @@ namespace Resto.Framework.Common.Currency
         {
             IsoName = "MDL",
             CentName = "bani",
-            ShortName = "mdl",
-            ShortNameForGui = "mdl",
+            ShortName = "л.",
+            ShortNameForGui = "л.",
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency BelarusianBonusRuble = new SimpleCurrencyImpl()
+        {
+            IsoName = "BYR",
+            ShortName = "бел. руб.",
+            ShortNameForGui = "бел. руб.",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
         };
 
 
@@ -148,7 +168,8 @@ namespace Resto.Framework.Common.Currency
                           { VietnameseDong.IsoName, VietnameseDong }, 
                           { UkrainianHryvnia.IsoName, UkrainianHryvnia},
                           { KazakhstaniTenge.IsoName, KazakhstaniTenge},
-                          { MoldovanLeu.IsoName, MoldovanLeu}
+                          { MoldovanLeu.IsoName, MoldovanLeu},
+                          { BelarusianRuble.IsoName, BelarusianRuble}
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
@@ -159,7 +180,8 @@ namespace Resto.Framework.Common.Currency
                           {VietnameseBonusDong.IsoName, VietnameseBonusDong},
                           {UkrainianBonusHryvnia.IsoName, UkrainianBonusHryvnia},
                           {KazakhstaniBonusTenge.IsoName, KazakhstaniBonusTenge},
-                          {MoldovanLeu.IsoName, MoldovanLeu}
+                          {MoldovanLeu.IsoName, MoldovanLeu},
+                          {BelarusianRuble.IsoName, BelarusianRuble}
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -170,7 +192,8 @@ namespace Resto.Framework.Common.Currency
                           {VietnameseDong.IsoName, VietnameseBonusDong.IsoName},
                           {UkrainianHryvnia.IsoName, UkrainianBonusHryvnia.IsoName},
                           {KazakhstaniTenge.IsoName, KazakhstaniBonusTenge.IsoName},
-                          {MoldovanLeu.IsoName, MoldovanBonusLeu.IsoName}
+                          {MoldovanLeu.IsoName, MoldovanBonusLeu.IsoName},
+                          {BelarusianRuble.IsoName, BelarusianBonusRuble.IsoName}
                       };
         }
 
