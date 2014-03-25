@@ -3,13 +3,14 @@ package resto.licensing;
 import com.google.common.collect.Lists;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
 import org.intellij.lang.annotations.PrintFormat;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigInteger;
 import java.net.Inet4Address;
 import java.net.InetAddress;
@@ -182,9 +183,12 @@ public class HardwareIdHelper {
     public static String getHardwareInfoUsingWmiApi() {
         File vbsFile = null;
         try {
-            String vbsSource = IOUtils.toString(
-                HardwareIdHelper.class.getResourceAsStream("getHardwareInfo.vbs"),
-                "UTF-8");
+            InputStream vbsIn = HardwareIdHelper.class.getResourceAsStream("getHardwareInfo.vbs");
+            Validate.notNull(vbsIn, "Resource not found: getHardwareInfo.vbs");
+            // Если при локальном запуске тут падает NPE,
+            // запустите ClassConverter или ant server-build-without-convert,
+            // чтобы скрипт скопировался в /classes/.
+            String vbsSource = IOUtils.toString(vbsIn, "UTF-8");
 
             // Копируем из jar-ки во временный файл, потому что cscript не умеет принимать команды из потока ввода
             vbsFile = File.createTempFile("iiko", ".vbs");
