@@ -31,7 +31,12 @@ namespace log4net.Appender
         public int LogFileAgeDays
         {
             get { return logFileAgeDays; }
-            set { logFileAgeDays = value; }
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException("value", value, "LogFileAgeDays must be nonnegative value");
+                logFileAgeDays = value;
+            }
         }
 
         public ZippedRollingFileAppender()
@@ -46,6 +51,8 @@ namespace log4net.Appender
         /// <param name="logFileAgeDays">Сколько дней хранятся старые зазипованные логи</param>
         public ZippedRollingFileAppender(bool autoCompress, int logFileAgeDays)
         {
+            if (logFileAgeDays < 0)
+                throw new ArgumentOutOfRangeException("logFileAgeDays", logFileAgeDays, "logFileAgeDays must be nonnegative value");
             this.autoCompress = autoCompress;
             this.logFileAgeDays = logFileAgeDays;
             Init();
@@ -111,7 +118,7 @@ namespace log4net.Appender
         private void DeleteOldZippedLogs(string logFile, int ageDays)
         {
             // крайняя дата, до которой старые логи удаляются
-            var utmostDate = DateTime.Now.Date.AddDays(-ageDays);
+            var utmostDate = DateTime.Today.AddDays(-ageDays);
             // получаем все zip-файлы из текущего каталога лога, имя которых содержит имя лога
             var logDir = Path.GetDirectoryName(logFile);
             var logSearchMask = "*" + Path.GetFileName(logFile) + "*.zip";
@@ -128,7 +135,7 @@ namespace log4net.Appender
                 if (dayGroup.Success && monthGroup.Success && yearGroup.Success)
                 {
                     var zippedLogDate = new DateTime(int.Parse(yearGroup.Value), int.Parse(monthGroup.Value),
-                                            int.Parse(dayGroup.Value)).Date;
+                                            int.Parse(dayGroup.Value));
                     if (zippedLogDate < utmostDate)
                         try
                         {
