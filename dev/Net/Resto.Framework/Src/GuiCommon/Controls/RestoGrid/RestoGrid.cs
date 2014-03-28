@@ -87,6 +87,7 @@ namespace Resto.Framework.UI.Common
         private bool showClipboardMenu;
         private ClipboardMode clipboardMode;
         private bool cacheVisualStateDuringUpdate;
+        private AutoFilterCondition autoFilterCondition;
         private DefaultMenuItemsFactory menuItemsFactory = new DefaultMenuItemsFactory();
 
         /// <summary>
@@ -133,7 +134,6 @@ namespace Resto.Framework.UI.Common
             get { return cacheVisualStateDuringUpdate; }
             set { cacheVisualStateDuringUpdate = value; }
         }
-
 
         /// <summary>
         /// Режим Copy-Paste для Грида.
@@ -260,6 +260,20 @@ namespace Resto.Framework.UI.Common
             set { showContextMenu = value; }
         }
 
+        [Browsable(true)]
+        [Category("Resto properties")]
+        [Description("Условие фильтрации элементов на основании данных в строке автофильтра")]
+        [DefaultValue(AutoFilterCondition.Contains)]
+        public AutoFilterCondition AutoFilterCondition
+        {
+            get { return autoFilterCondition; }
+            set
+            {
+                autoFilterCondition = value;
+                UpdateAutoFilterInColumns();
+            }
+        }
+
         [Category("Resto properties"), MergableProperty(false),
          DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public ToolStripItemCollection ContextMenuItems
@@ -321,6 +335,21 @@ namespace Resto.Framework.UI.Common
         #endregion Events
 
         #region Methods
+
+        /// <summary>
+        /// Применение условия автофильтра
+        /// </summary>
+        private void UpdateAutoFilterInColumns()
+        {
+            var views = Views.OfType<ColumnView>();
+
+            foreach (var view in views)
+            {
+                var columns = view.Columns.OfType<GridColumn>();
+
+                columns.ForEach(col => col.OptionsFilter.AutoFilterCondition = autoFilterCondition);
+            }
+        }
 
         private string GetDefaultLayoutName()
         {
@@ -871,7 +900,6 @@ namespace Resto.Framework.UI.Common
                 y);
         }
 
-
         private void RestoGrid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
             if (MainView != null && clipboard != null)
@@ -1027,8 +1055,6 @@ namespace Resto.Framework.UI.Common
 
             UpdateView(gridView);
         }
-
-
 
         private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
         {
