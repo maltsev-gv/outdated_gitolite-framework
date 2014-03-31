@@ -45,7 +45,7 @@ namespace Resto.Framework.Common
         {
             AppDispatcher.VerifyAccess();
         }
-        
+
         public static bool CheckAccess()
         {
             return AppDispatcher.CheckAccess();
@@ -94,19 +94,6 @@ namespace Resto.Framework.Common
             AppDispatcher.BeginInvoke(DispatcherPriority.Send, action, arg1, arg2, arg3);
         }
 
-        public static void ExecuteAsync<TResult>(this Func<TResult> func, Action<TResult> callback)
-        {
-            Execute(ExecuteAsyncInternal, func, callback);
-        }
-
-        private static void ExecuteAsyncInternal<TResult>(Func<TResult> func, Action<TResult> callback)
-        {
-            using (AppDispatcher.DisableProcessing())
-            {
-                var operation = AppDispatcher.BeginInvoke(DispatcherPriority.Send, func);
-                operation.Completed += (o, e) => callback((TResult)operation.Result);
-            }
-        }
         #endregion
 
         #region ExecuteInUiDispatcher
@@ -258,7 +245,7 @@ namespace Resto.Framework.Common
             public DispatcherTaskException(Exception innerException)
                 : base("Exception in UI AppDispatcher task", innerException)
             {
-                
+
             }
 
             public override string StackTrace

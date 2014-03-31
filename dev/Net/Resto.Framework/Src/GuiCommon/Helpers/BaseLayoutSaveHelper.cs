@@ -184,15 +184,12 @@ namespace Resto.Framework.UI.Common
         private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore)
         {
             treeList = treeListParam;
-            treeList.ColumnWidthChanged += ChangeStateHandler;
-            treeList.ColumnChanged += ChangeStateHandler;
-            treeList.EndSorting += ChangeStateHandler;
             if (restore)
             {
                 try
                 {
                     string filename = GetConfigFileName(treeList.Name, string.Empty);
-                    treeList.RestoreCustomLayoutFromXml(filename);
+                    treeList.RestoreLayoutFromXml(filename);
                 }
                 catch (Exception)
                 {
@@ -200,6 +197,9 @@ namespace Resto.Framework.UI.Common
                         layoutCallback();
                 }
             }
+            treeList.ColumnWidthChanged += ChangeStateHandler;
+            treeList.ColumnChanged += ChangeStateHandler;
+            treeList.EndSorting += ChangeStateHandler;
         }
 
         private void Initialize(GridControl gridControlParam, DefaultLayoutCallback layoutCallback, bool restore)
@@ -242,31 +242,33 @@ namespace Resto.Framework.UI.Common
                 gridView.EndSorting += ChangeStateHandler;
                 gridView.Layout += ChangeStateHandler;
             }
-
         }
 
-        private void Initialize([NotNull] SplitContainerControl control, [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore)
+        private void Initialize([NotNull] SplitContainerControl control,
+                                [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore)
         {
             splitContainerControl = control;
-            splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
 
-            if (!restore) return;
-            try
+            if (restore)
             {
-                ignoreEvent = true;
-                string filename = GetConfigFileName(control.Name, "");
-                splitContainerControl.RestoreLayoutFromXml(filename);
+                try
+                {
+                    ignoreEvent = true;
+                    string filename = GetConfigFileName(control.Name, "");
+                    splitContainerControl.RestoreLayoutFromXml(filename);
+                }
+                catch (Exception e)
+                {
+                    LOG.Warn(e);
+                    if (layoutCallback != null)
+                        layoutCallback();
+                }
+                finally
+                {
+                    ignoreEvent = false;
+                }
             }
-            catch (Exception e)
-            {
-                LOG.Warn(e);
-                if (layoutCallback != null)
-                    layoutCallback();
-            }
-            finally
-            {
-                ignoreEvent = false;
-            }
+            splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
         }
 
         public bool IgnoreEvent

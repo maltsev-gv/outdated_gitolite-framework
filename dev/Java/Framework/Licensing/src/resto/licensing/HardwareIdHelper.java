@@ -1,9 +1,14 @@
 package resto.licensing;
 
 import com.google.common.collect.Lists;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.Logger;
+import org.intellij.lang.annotations.PrintFormat;
 
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.net.Inet4Address;
@@ -18,28 +23,16 @@ import java.util.Enumeration;
 import java.util.List;
 
 /**
+ * TODO при следующем изменении алгоритма hardwareId применять StringUtils.deleteWhitespace(data) перед getBytes;
+ *
  * @see /service/maintance/newHardwareId.jsp
  */
 public class HardwareIdHelper {
-    private static final MessageDigest DIGEST;
     private static final Logger LOG;
+    private static final MessageDigest DIGEST;
+
     private static final List<String> MAC_ADDRESSES = Lists.newArrayList();
-
-    public enum HardwareValue {
-        BASEBOARD(getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber")),
-        CPU(getPropertyFromCmd("wmic", "cpu", "get", "processorid")),
-        BIOS(getPropertyFromCmd("wmic", "bios", "get", "serialnumber"));
-
-        private String value;
-
-        HardwareValue(String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
-    }
+    private static String hardwareInfo = null;
 
     static {
         //Нельзя гарантировать, что LOG4J будет доступен, т.к. этот класс используется в LicenseGenerator
@@ -56,16 +49,20 @@ public class HardwareIdHelper {
         }
         LOG = logger;
 
-        for (HardwareValue value : HardwareValue.values()) {
-            log("%s = %s", value.name(), value.getValue());
+        String info;
+        try {
+            info = getHardwareInfoUsingWmiConsole();
+        } catch (RuntimeException e) {
+            log("wmic.exe not found (%s), using fallback mode...", e.getMessage());
+            info = getHardwareInfoUsingWmiApi();
         }
-    }
+        log("hardwareInfo:%n%s", info);
+        hardwareInfo = info;
 
-    static {
         try {
             DIGEST = MessageDigest.getInstance("MD5");
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("Can't initilaize MD5 algorithm", e);
+            throw new RuntimeException("Can't initialize MD5 algorithm", e);
         }
     }
 
@@ -153,7 +150,7 @@ public class HardwareIdHelper {
     }
 
     @SuppressWarnings({"UseOfSystemOutOrSystemErr"})
-    private static void log(String format, Object... args) {
+    private static void log(@PrintFormat String format, Object... args) {
         if (LOG == null) {
             System.out.printf(format, args);
             System.out.println();
@@ -164,14 +161,53 @@ public class HardwareIdHelper {
         }
     }
 
+    /**
+     * wmic.exe отсутствует в Windows XP Home и Windows XP Embedded POS Ready 2009.
+     *
+     * @since 3.6
+     */
+    public static String getHardwareInfoUsingWmiConsole() {
+        return getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber") +
+               getPropertyFromCmd("wmic", "cpu", "get", "processorid") +
+               getPropertyFromCmd("wmic", "bios", "get", "serialnumber");
+    }
+
+    /**
+     * Имитируем вывод консольной команды wmic. Она делает две гадости:
+     * 1) Дополняет пробелами до фиксированной ширины выводимые значения и названия колонок
+     * 2) Использует в качестве разделителя строк дикую комбинацию \r\r\n
+     * <p/>
+     * WMI и VBScript есть во всех поддерживаемых нами версиях windows.
+     */
+    public static String getHardwareInfoUsingWmiApi() {
+        File vbsFile = null;
+        try {
+            String vbsSource = IOUtils.toString(
+                HardwareIdHelper.class.getResourceAsStream("getHardwareInfo.vbs"),
+                "UTF-8");
+
+            // Копируем из jar-ки во временный файл, потому что cscript не умеет принимать команды из потока ввода
+            vbsFile = File.createTempFile("iiko", ".vbs");
+            try (
+                FileWriter vbsWriter = new FileWriter(vbsFile)
+            ) {
+                // не было времени учить бейсик, чтобы убрать копипаст
+                vbsWriter.write(vbsSource);
+            }
+            String vbsOutput = getPropertyFromCmd("cscript", "//Nologo", vbsFile.getAbsolutePath());
+            vbsOutput = vbsOutput.replaceAll("\r\n", "\r\r\n");
+            return vbsOutput;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            FileUtils.deleteQuietly(vbsFile);
+        }
+    }
+
     public static String hardwareIdFromMacAddress(String mac) {
         BigInteger macInteger = new BigInteger(mac.replace("-", ""), 16);
-        StringBuilder sb = new StringBuilder(macInteger.toString());
-        sb.append(HardwareValue.BASEBOARD.getValue());
-        sb.append(HardwareValue.CPU.getValue());
-        sb.append(HardwareValue.BIOS.getValue());
-
-        return new BigInteger(1, doHash(sb.toString().getBytes())).toString();
+        String hardwareIdString = macInteger.toString() + hardwareInfo;
+        return new BigInteger(1, doHash(hardwareIdString.getBytes())).toString();
     }
 
     public static String getHardwareIdByIpAddress(InetAddress address) {
@@ -207,7 +243,6 @@ public class HardwareIdHelper {
             String paramValue = IOUtils.toString(process.getInputStream());
 
             return paramValue;
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
