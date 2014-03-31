@@ -1,11 +1,15 @@
 ﻿using System;
-using System.Diagnostics.Contracts;
 using System.Globalization;
 
 namespace Resto.Framework.Common.Helpers
 {
     public static class DateTimeHelper
     {
+        public static DateTime StartOfDay(this DateTime a)
+        {
+            return a.Date;
+        }
+
         public static DateTime EndOfDay(this DateTime a)
         {
             return a.AddDays(1).Date.AddMilliseconds(-1.0);

@@ -12,6 +12,9 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class TaskUtils
     {
+        private static readonly Task CompletedTask = GetCompletedTask();
+        private static readonly Task CanceledTask = GetCanceledTask();
+
         /// <summary>
         /// Создаёт консолидированную задачу, объединяющую все задачи из <paramref name="tasks"/>.
         /// Консолидирующая задача заканчивается после завершения всех задач из <paramref name="tasks"/>
@@ -98,23 +101,47 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получить задачу, которая закончится через интервал времени <paramref name="delayInMilliseconds"/>.
+        /// Получить задачу, которая закончится через интервал времени <paramref name="millisecondsDelay"/>.
         /// </summary>
-        /// <param name="delayInMilliseconds">
+        /// <param name="millisecondsDelay">
         /// Задержка, в миллисекундах.
         /// </param>
+        /// <param name="cancellationToken">
+        /// Маркёр отмены.
+        /// </param>
         /// <returns>
-        /// Задача, которая закончится через интервал времени <paramref name="delayInMilliseconds"/>.
+        /// Задача, которая закончится через интервал времени <paramref name="millisecondsDelay"/>.
         /// </returns>
         /// 
         /// <exception cref="ArgumentOutOfRangeException">
-        /// <paramref name="delayInMilliseconds"/><c> &lt; 0</c>
+        /// <paramref name="millisecondsDelay"/><c> &lt; 0</c>
         /// </exception>
-        public static Task GetDelayTask(int delayInMilliseconds)
+        [NotNull]
+        public static Task GetDelayTask(int millisecondsDelay, CancellationToken cancellationToken = default(CancellationToken))
         {
-            if (delayInMilliseconds < 0)
-                throw new ArgumentOutOfRangeException("delayInMilliseconds", delayInMilliseconds, "Delay value must be nonnegative");
-            return GetDelayTask(TimeSpan.FromMilliseconds(delayInMilliseconds));
+            if (millisecondsDelay < 0)
+                throw new ArgumentOutOfRangeException("millisecondsDelay", millisecondsDelay, "Delay value must be nonnegative");
+
+            if (cancellationToken.IsCancellationRequested)
+                return CanceledTask;
+            if (millisecondsDelay == 0)
+                return CompletedTask;
+
+            var tcs = new TaskCompletionSource<object>();
+
+            var timer = new Timer(_ => tcs.TrySetResult(null), null, millisecondsDelay, Timeout.Infinite);
+
+            var ctr = cancellationToken.CanBeCanceled
+                ? cancellationToken.Register(() => tcs.TrySetCanceled(), false)
+                : new CancellationTokenRegistration();
+
+            tcs.Task.ContinueWith(
+                _ =>
+                {
+                    timer.Dispose();
+                    ctr.Dispose();
+                });
+            return tcs.Task;
         }
 
         /// <summary>
@@ -123,6 +150,9 @@ namespace Resto.Framework.Common
         /// <param name="delay">
         /// Задержка.
         /// </param>
+        /// <param name="cancellationToken">
+        /// Маркёр отмены.
+        /// </param>
         /// <returns>
         /// Задача, которая закончится через интервал времени <paramref name="delay"/>.
         /// </returns>
@@ -130,15 +160,14 @@ namespace Resto.Framework.Common
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="delay"/><c> &lt; 0</c>
         /// </exception>
-        public static Task GetDelayTask(TimeSpan delay)
+        [NotNull]
+        public static Task GetDelayTask(TimeSpan delay, CancellationToken cancellationToken = default(CancellationToken))
         {
-            if (delay.TotalMilliseconds < 0)
-                throw new ArgumentOutOfRangeException("delay", delay, "Delay value must be nonnegative");
+            var delayMilliseconds = (long)delay.TotalMilliseconds;
+            if (delayMilliseconds < 0 || delayMilliseconds > int.MaxValue)
+                throw new ArgumentOutOfRangeException("delay", delay, "Delay value must be nonnegative and less or equal to int.MaxValue");
 
-            var tcs = new TaskCompletionSource<object>();
-            var timer = new Timer(_ => tcs.SetResult(null), null, delay, TimeSpan.FromMilliseconds(Timeout.Infinite));
-            tcs.Task.ContinueWith(_ => timer.Dispose());
-            return tcs.Task;
+            return GetDelayTask((int)delay.TotalMilliseconds, cancellationToken);
         }
 
         [NotNull]
@@ -237,6 +266,22 @@ namespace Resto.Framework.Common
             var tcs = new TaskCompletionSource<T>(state);
             tcs.SetResult(result);
             return tcs.Task;
+        }
+
+        [NotNull, Pure]
+        private static Task GetCanceledTask()
+        {
+            var source = new TaskCompletionSource<object>();
+            source.SetCanceled();
+            return source.Task;
+        }
+
+        [NotNull, Pure]
+        private static Task GetCompletedTask()
+        {
+            var source = new TaskCompletionSource<object>();
+            source.SetResult(null);
+            return source.Task;
         }
     }
 }

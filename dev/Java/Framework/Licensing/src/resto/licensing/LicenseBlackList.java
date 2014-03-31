@@ -32,13 +32,18 @@ import java.util.HashSet;
 /**
  * Черный список лицензий (отозванные лицензии).
  */
-public class LicenseBlackList
-{
-    /** Список ключей лицензий. */
+public class LicenseBlackList {
+    /**
+     * Список ключей лицензий.
+     */
     private Collection<String> canceledLicenseKeys = new HashSet<String>();
-    /** Подпись для защиты списка лицензий от модификации. */
+    /**
+     * Подпись для защиты списка лицензий от модификации.
+     */
     private String signature;
-    /** Версия, для контроля подписи, привязаной к версии. */
+    /**
+     * Версия, для контроля подписи, привязаной к версии.
+     */
     private String version = "";
 
     private static final String DIGEST_ALGORITHM = "SHA";
@@ -54,7 +59,7 @@ public class LicenseBlackList
                     throw new IllegalStateException("List digest is incorrect.");
                 }
             } catch (NoSuchAlgorithmException e) {
-                throw new IllegalStateException("Digest algorithm not supported by system.");
+                throw new IllegalStateException("Digest algorithm not supported by system.", e);
             }
         }
     }
@@ -64,43 +69,36 @@ public class LicenseBlackList
         return canceledLicenseKeys.contains(licenseKey);
     }
 
-    public final Collection<String> getCanceledLicenseKeys()
-    {
+    public final Collection<String> getCanceledLicenseKeys() {
         return canceledLicenseKeys;
     }
 
-    public final void setCanceledLicenseKeys(Collection<String> canceledLicenseKeys)
-    {
+    public final void setCanceledLicenseKeys(Collection<String> canceledLicenseKeys) {
         this.canceledLicenseKeys = canceledLicenseKeys;
     }
 
-    public final String getSignature()
-    {
+    public final String getSignature() {
         return signature;
     }
 
-    public final void setSignature(String signature)
-    {
+    public final void setSignature(String signature) {
         this.signature = signature;
     }
 
-    public final String calculateSignature() throws NoSuchAlgorithmException
-    {
+    public final String calculateSignature() throws NoSuchAlgorithmException {
         final String digestInputString = version + '@' + Joiner.on(';').join(getCanceledLicenseKeys());
         return getDigest(digestInputString);
     }
 
-    private String getDigest(String digestInputString) throws NoSuchAlgorithmException
-    {
+    private String getDigest(String digestInputString) throws NoSuchAlgorithmException {
         return Util.convertToHex(
-                MessageDigest.getInstance(DIGEST_ALGORITHM).digest(
-                        digestInputString.getBytes()));
+            MessageDigest.getInstance(DIGEST_ALGORITHM).digest(
+                digestInputString.getBytes()));
     }
 
     public static void main(String[] args)
-            throws NoSuchAlgorithmException, ParserConfigurationException, IOException, SAXException,
-            XPathExpressionException, TransformerException
-    {
+        throws NoSuchAlgorithmException, ParserConfigurationException, IOException, SAXException,
+               XPathExpressionException, TransformerException {
         if (args.length == 0) {
             System.out.println("Usages:");
             System.out.println("  java resto.licensing.LicenseBlackList <command> [<command arguments>]");
@@ -112,21 +110,23 @@ public class LicenseBlackList
             System.out.println("        <version> - full version of system");
             return;
         }
-        
+
         final String command = args[0];
         if (COMMAND_SIGN.equalsIgnoreCase(command)
-                || COMMAND_SIGNATURE.equalsIgnoreCase(command)) {
+            || COMMAND_SIGNATURE.equalsIgnoreCase(command)) {
             // подписываем чёрный список в spring-config-е
-            Preconditions.checkArgument(args.length == 3, "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)");
+            Preconditions.checkArgument(args.length == 3,
+                "Wrong number of arguments for command SIGN\n(expected two arguments: <black-list-spring-file> <version>)");
             final File xmlFile = new File(args[1]);
             final String version = args[2];
             final DocumentBuilder documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
             final Document document = documentBuilder.parse(xmlFile);
             final XPath xPath = XPathFactory.newInstance().newXPath();
 
-            final NodeList valueNodes = (NodeList)
-                    xPath.compile("//bean[@class='resto.licensing.LicenseBlackList']/property[@name='canceledLicenseKeys']//value")
-                    .evaluate(document, XPathConstants.NODESET);
+            final NodeList valueNodes = (NodeList) xPath
+                .compile(
+                    "//bean[@class='resto.licensing.LicenseBlackList']/property[@name='canceledLicenseKeys']//value")
+                .evaluate(document, XPathConstants.NODESET);
 
             LicenseBlackList blackList = new LicenseBlackList();
             blackList.setVersion(version);
@@ -140,9 +140,9 @@ public class LicenseBlackList
 
 
             if (COMMAND_SIGN.equalsIgnoreCase(command)) {
-                final Node blackListBeanNode = (Node)
-                        xPath.compile("//bean[@class='resto.licensing.LicenseBlackList']")
-                                .evaluate(document, XPathConstants.NODE);
+                final Node blackListBeanNode = (Node) xPath
+                    .compile("//bean[@class='resto.licensing.LicenseBlackList']")
+                    .evaluate(document, XPathConstants.NODE);
                 final Attr signatureAttribute = document.createAttribute("p:signature");
                 signatureAttribute.setValue(signature);
                 blackListBeanNode.getAttributes().setNamedItem(signatureAttribute);
@@ -158,13 +158,11 @@ public class LicenseBlackList
         }
     }
 
-    public String getVersion()
-    {
+    public String getVersion() {
         return version;
     }
 
-    public void setVersion(String version)
-    {
+    public void setVersion(String version) {
         this.version = version;
     }
 }
