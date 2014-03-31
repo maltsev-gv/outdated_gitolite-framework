@@ -17,6 +17,11 @@ namespace Resto.Framework.UI.Common
 
         private int maxRowAreaColumnWidthInTreeMode = 30;
         private bool mergeEmptyCellsInRowHeaderArea;
+        private readonly SolidBrush cellBackColorSolidBrush;
+        private readonly SolidBrush customTotalCellBackColorSolidBrush;
+        private readonly Pen linesBackColorPen;
+        private readonly StringFormat emptyStringFormat;
+        private Font totalFont;
 
         #endregion Data members
 
@@ -24,6 +29,11 @@ namespace Resto.Framework.UI.Common
 
         public RestoPivotGrid()
         {
+            cellBackColorSolidBrush = new SolidBrush(PaintAppearance.Cell.BackColor);
+            customTotalCellBackColorSolidBrush = new SolidBrush(PaintAppearance.CustomTotalCell.BackColor);
+            linesBackColorPen = new Pen(PaintAppearance.Lines.BackColor);
+            emptyStringFormat = new StringFormat();
+
             CellFilters = new List<IPivotGridFilter>();
 
             CustomFieldValueCells += OnCustomFieldValueCells;
@@ -179,8 +189,8 @@ namespace Resto.Framework.UI.Common
                 {
                     Rectangle rec = e.Info.Bounds;
                     rec.Offset(-1, -1);
-                    e.Graphics.FillRectangle(new SolidBrush(e.ValueType == PivotGridValueType.Value ? PaintAppearance.Cell.BackColor : PaintAppearance.CustomTotalCell.BackColor), rec);
-                    e.Graphics.DrawRectangle(new Pen(PaintAppearance.Lines.BackColor), rec);
+                    e.Graphics.FillRectangle(e.ValueType == PivotGridValueType.Value ? cellBackColorSolidBrush : customTotalCellBackColorSolidBrush, rec);
+                    e.Graphics.DrawRectangle(linesBackColorPen, rec);
 
                     if (e.Info.Bounds.Width == maxRowAreaColumnWidthInTreeMode && TreeMode)
                     {
@@ -189,15 +199,19 @@ namespace Resto.Framework.UI.Common
                     }
                     else
                     {
-                        Rectangle recCell = new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, rec.Width, rec.Height);
+                        var recCell = new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, rec.Width, rec.Height);
                         if (e.ValueType != PivotGridValueType.Value)
                         {
+                            if (totalFont == null)
+                            {
+                                totalFont = new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold);
+                            }
                             // выделяем итоги жирным шрифтом
-                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold), e.Info.Appearance.GetStringFormat());
+                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, totalFont, e.Info.Appearance.GetStringFormat());
                         }
                         else
-                        {                            
-                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, new StringFormat());
+                        {
+                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, emptyStringFormat);
                         }
                     }
                     e.Painter.DrawIndicator(e.Info);
@@ -226,7 +240,7 @@ namespace Resto.Framework.UI.Common
                 filters.Where(f => f != null).ForEach(f => f.Prepare(e));
             }
 
-            List<FieldValueCell> removedCells = new List<FieldValueCell>();
+            var removedCells = new List<FieldValueCell>();
 
             for (int i = e.GetCellCount(false) - 1; i >= 0; i--)
             {
@@ -271,6 +285,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
+                totalFont = null;
                 if (TreeMode)
                 {
                     BestFit(PivotArea.RowArea);
