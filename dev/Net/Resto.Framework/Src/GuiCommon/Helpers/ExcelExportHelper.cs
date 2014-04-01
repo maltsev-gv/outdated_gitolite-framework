@@ -1,6 +1,6 @@
 // TODO 
-// 1) сделать запись в лог
-// 2) пригодится ли ExportPageDescriptor.HeaderRows ?
+// 1) СЃРґРµР»Р°С‚СЊ Р·Р°РїРёСЃСЊ РІ Р»РѕРі
+// 2) РїСЂРёРіРѕРґРёС‚СЃСЏ Р»Рё ExportPageDescriptor.HeaderRows ?
 
 using System;
 using System.Collections;
@@ -25,53 +25,53 @@ using DevExpress.XtraGrid.Views.BandedGrid;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
-    #region Режимы экспорта
+    #region Р РµР¶РёРјС‹ СЌРєСЃРїРѕСЂС‚Р°
     /// <summary>
-    /// Возможные режимы экспорта (флаги)
+    /// Р’РѕР·РјРѕР¶РЅС‹Рµ СЂРµР¶РёРјС‹ СЌРєСЃРїРѕСЂС‚Р° (С„Р»Р°РіРё)
     /// </summary>
     [Flags]
     public enum ExportModes
     {
         /// <summary>
-        /// Значение не определено 
+        /// Р—РЅР°С‡РµРЅРёРµ РЅРµ РѕРїСЂРµРґРµР»РµРЅРѕ 
         /// </summary>
         Undefined = 0,
         /// <summary>
-        /// Показывать ли Excel после завершения экспорта
+        /// РџРѕРєР°Р·С‹РІР°С‚СЊ Р»Рё Excel РїРѕСЃР»Рµ Р·Р°РІРµСЂС€РµРЅРёСЏ СЌРєСЃРїРѕСЂС‚Р°
         /// </summary>
         ShowExcel = 1,
         /// <summary>
-        /// Экспортировать только выделенные строки
+        /// Р­РєСЃРїРѕСЂС‚РёСЂРѕРІР°С‚СЊ С‚РѕР»СЊРєРѕ РІС‹РґРµР»РµРЅРЅС‹Рµ СЃС‚СЂРѕРєРё
         /// </summary>
         SelectedOnly = 2,
         /// <summary>
-        /// Экспортировать данные грида как текст (не рекомендуется)
+        /// Р­РєСЃРїРѕСЂС‚РёСЂРѕРІР°С‚СЊ РґР°РЅРЅС‹Рµ РіСЂРёРґР° РєР°Рє С‚РµРєСЃС‚ (РЅРµ СЂРµРєРѕРјРµРЅРґСѓРµС‚СЃСЏ)
         /// </summary>
         ExportAsText = 4,
         /// <summary>
-        /// Применить маски GridView к полученному документу Excel
+        /// РџСЂРёРјРµРЅРёС‚СЊ РјР°СЃРєРё GridView Рє РїРѕР»СѓС‡РµРЅРЅРѕРјСѓ РґРѕРєСѓРјРµРЅС‚Сѓ Excel
         /// </summary>
         RestoreMasks = 8,
         /// <summary>
-        /// Выполнить автовыравнивание для столбцов
+        /// Р’С‹РїРѕР»РЅРёС‚СЊ Р°РІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ РґР»СЏ СЃС‚РѕР»Р±С†РѕРІ
         /// </summary>
         HorzAutoFit = 16,
         /// <summary>
-        /// Выполнить автовыравнивание для строк
+        /// Р’С‹РїРѕР»РЅРёС‚СЊ Р°РІС‚РѕРІС‹СЂР°РІРЅРёРІР°РЅРёРµ РґР»СЏ СЃС‚СЂРѕРє
         /// </summary>
         VertAutoFit = 32,
         /// <summary>
-        /// Выполнить автоматический подбор размеров для печати
+        /// Р’С‹РїРѕР»РЅРёС‚СЊ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРёР№ РїРѕРґР±РѕСЂ СЂР°Р·РјРµСЂРѕРІ РґР»СЏ РїРµС‡Р°С‚Рё
         /// </summary>
         AutoScale = 64,
         /// <summary>
-        /// Значение по умолчанию
+        /// Р—РЅР°С‡РµРЅРёРµ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
         /// </summary>
         Default = ShowExcel | RestoreMasks | HorzAutoFit | VertAutoFit | AutoScale
     }
     #endregion
 
-    #region Вспомогательная форма
+    #region Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅР°СЏ С„РѕСЂРјР°
     internal partial class excelExportHelperDummyForm : Form
     {
         public excelExportHelperDummyForm(ExportParams exportParams)
@@ -114,13 +114,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Сгенерировать имя файла для экспорта (в случае необходимости генерации 
-        /// нескольких файлов, к первоначальному названию приписывается индекс)
+        /// РЎРіРµРЅРµСЂРёСЂРѕРІР°С‚СЊ РёРјСЏ С„Р°Р№Р»Р° РґР»СЏ СЌРєСЃРїРѕСЂС‚Р° (РІ СЃР»СѓС‡Р°Рµ РЅРµРѕР±С…РѕРґРёРјРѕСЃС‚Рё РіРµРЅРµСЂР°С†РёРё 
+        /// РЅРµСЃРєРѕР»СЊРєРёС… С„Р°Р№Р»РѕРІ, Рє РїРµСЂРІРѕРЅР°С‡Р°Р»СЊРЅРѕРјСѓ РЅР°Р·РІР°РЅРёСЋ РїСЂРёРїРёСЃС‹РІР°РµС‚СЃСЏ РёРЅРґРµРєСЃ)
         /// </summary>
-        /// <param name="baseFileName">Исходное название</param>
-        /// <param name="page">Номер текущего фрагмента</param>
-        /// <param name="generatedFilesNames">Список сгенерированных имен файлов</param>
-        /// <returns>Название сгенерированного файла</returns>
+        /// <param name="baseFileName">РСЃС…РѕРґРЅРѕРµ РЅР°Р·РІР°РЅРёРµ</param>
+        /// <param name="page">РќРѕРјРµСЂ С‚РµРєСѓС‰РµРіРѕ С„СЂР°РіРјРµРЅС‚Р°</param>
+        /// <param name="generatedFilesNames">РЎРїРёСЃРѕРє СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅРЅС‹С… РёРјРµРЅ С„Р°Р№Р»РѕРІ</param>
+        /// <returns>РќР°Р·РІР°РЅРёРµ СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅРЅРѕРіРѕ С„Р°Р№Р»Р°</returns>
         private static string GenerateNextFileName(string baseFileName, int page, ICollection<string> generatedFilesNames)
         {
             string generatedFileName;
@@ -142,9 +142,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
             return generatedFileName;
         }
 
-        #region Обработка прогресса
+        #region РћР±СЂР°Р±РѕС‚РєР° РїСЂРѕРіСЂРµСЃСЃР°
 
-        #region Поля класса для обеспечения правильного расчета прогресса. Используются несколькими методами
+        #region РџРѕР»СЏ РєР»Р°СЃСЃР° РґР»СЏ РѕР±РµСЃРїРµС‡РµРЅРёСЏ РїСЂР°РІРёР»СЊРЅРѕРіРѕ СЂР°СЃС‡РµС‚Р° РїСЂРѕРіСЂРµСЃСЃР°. РСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ РЅРµСЃРєРѕР»СЊРєРёРјРё РјРµС‚РѕРґР°РјРё
         private int curProgressPosition = -1;
         private int descrInd;
         private int descrCount;
@@ -153,64 +153,64 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         private void ExportProgressHandler(object sender, ProgressEventArgs e)
         {
-            // если не задан обработчик прогресса - ничего считать не будем
+            // РµСЃР»Рё РЅРµ Р·Р°РґР°РЅ РѕР±СЂР°Р±РѕС‚С‡РёРє РїСЂРѕРіСЂРµСЃСЃР° - РЅРёС‡РµРіРѕ СЃС‡РёС‚Р°С‚СЊ РЅРµ Р±СѓРґРµРј
             if (ExportParams.Progress == null)
                 return;
 
-            // линк вызывает собтие OnProgress несколько раз на одну позицию
-            // будем обрабатывать только отличающиеся
+            // Р»РёРЅРє РІС‹Р·С‹РІР°РµС‚ СЃРѕР±С‚РёРµ OnProgress РЅРµСЃРєРѕР»СЊРєРѕ СЂР°Р· РЅР° РѕРґРЅСѓ РїРѕР·РёС†РёСЋ
+            // Р±СѓРґРµРј РѕР±СЂР°Р±Р°С‚С‹РІР°С‚СЊ С‚РѕР»СЊРєРѕ РѕС‚Р»РёС‡Р°СЋС‰РёРµСЃСЏ
             if (curProgressPosition != e.Position)
             {
                 ExportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
                 curProgressPosition = e.Position;
-                // Экспорт идет в две фазы - фаза линка и фаза провайдера,
-                // отведем на фазу линка 75%, на фазу провайдера 25%
+                // Р­РєСЃРїРѕСЂС‚ РёРґРµС‚ РІ РґРІРµ С„Р°Р·С‹ - С„Р°Р·Р° Р»РёРЅРєР° Рё С„Р°Р·Р° РїСЂРѕРІР°Р№РґРµСЂР°,
+                // РѕС‚РІРµРґРµРј РЅР° С„Р°Р·Сѓ Р»РёРЅРєР° 75%, РЅР° С„Р°Р·Сѓ РїСЂРѕРІР°Р№РґРµСЂР° 25%
                 int normalizedPosition = (e.Phase == ExportPhase.Provider) 
                     ? curProgressPosition / 4 * 1 + 75
                     : curProgressPosition / 4 * 3;
-                // скорректируем позицию в соответсвии с текущим дескриптором
+                // СЃРєРѕСЂСЂРµРєС‚РёСЂСѓРµРј РїРѕР·РёС†РёСЋ РІ СЃРѕРѕС‚РІРµС‚СЃРІРёРё СЃ С‚РµРєСѓС‰РёРј РґРµСЃРєСЂРёРїС‚РѕСЂРѕРј
                 normalizedPosition = descrInd * positionsForDescriptor + normalizedPosition / descrCount;
-                // оповестим вызывающую сторону об изменении позиции прогресса
+                // РѕРїРѕРІРµСЃС‚РёРј РІС‹Р·С‹РІР°СЋС‰СѓСЋ СЃС‚РѕСЂРѕРЅСѓ РѕР± РёР·РјРµРЅРµРЅРёРё РїРѕР·РёС†РёРё РїСЂРѕРіСЂРµСЃСЃР°
                 ExportParams.Progress.SetProgress(normalizedPosition);
             }
         }
         #endregion
 
         /// <summary>
-        /// Внутренний метод экспорта
+        /// Р’РЅСѓС‚СЂРµРЅРЅРёР№ РјРµС‚РѕРґ СЌРєСЃРїРѕСЂС‚Р°
         /// </summary>
-        /// <param name="generatedFilesNames">Список имен сгенерированных файлов</param>
+        /// <param name="generatedFilesNames">РЎРїРёСЃРѕРє РёРјРµРЅ СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅРЅС‹С… С„Р°Р№Р»РѕРІ</param>
         private void InnerExportToExcel(ICollection<string> generatedFilesNames)
         {
-            // обнуляем прогресс
+            // РѕР±РЅСѓР»СЏРµРј РїСЂРѕРіСЂРµСЃСЃ
             if (ExportParams.Progress != null)
                 ExportParams.Progress.SetProgress(0);
             GridView mainView = (GridView)gridExportDummy.MainView;
             if (mainView == null)
                 return;
 
-            // строим список описателей правил экспорта
+            // СЃС‚СЂРѕРёРј СЃРїРёСЃРѕРє РѕРїРёСЃР°С‚РµР»РµР№ РїСЂР°РІРёР» СЌРєСЃРїРѕСЂС‚Р°
             ExportMode mode;
             List<ExportPageDescriptor> descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(mainView, ExportParams, out mode);
-            // TODO вставить корректировку ExportParams.ReportsCaptions для многострочных гридов
+            // TODO РІСЃС‚Р°РІРёС‚СЊ РєРѕСЂСЂРµРєС‚РёСЂРѕРІРєСѓ ExportParams.ReportsCaptions РґР»СЏ РјРЅРѕРіРѕСЃС‚СЂРѕС‡РЅС‹С… РіСЂРёРґРѕРІ
             descrCount = descriptors.Count == 0 ? 1 : descriptors.Count;
             positionsForDescriptor = 100 / descrCount;
 
-            // для каждого дескриптора
+            // РґР»СЏ РєР°Р¶РґРѕРіРѕ РґРµСЃРєСЂРёРїС‚РѕСЂР°
             descrInd = 0;
             foreach (ExportPageDescriptor descriptor in descriptors)
             {
                 ExportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
-                // 1) формируем имя файла
+                // 1) С„РѕСЂРјРёСЂСѓРµРј РёРјСЏ С„Р°Р№Р»Р°
                 string fileName = GenerateNextFileName(
                     ExportParams.ExportFileName,
                     descriptors.Count == 1 ? -1 : descrInd, 
                     generatedFilesNames);
-                // 2) сбрасываем предыдущее выделение 
+                // 2) СЃР±СЂР°СЃС‹РІР°РµРј РїСЂРµРґС‹РґСѓС‰РµРµ РІС‹РґРµР»РµРЅРёРµ 
                 mainView.ClearSelection();
-                // 3) выделяем нужный диапазон
+                // 3) РІС‹РґРµР»СЏРµРј РЅСѓР¶РЅС‹Р№ РґРёР°РїР°Р·РѕРЅ
                 descriptor.SelectRows(mainView);
-                // 4) создаем кастомизированный линк      
+                // 4) СЃРѕР·РґР°РµРј РєР°СЃС‚РѕРјРёР·РёСЂРѕРІР°РЅРЅС‹Р№ Р»РёРЅРє      
                 GridViewExportLink link = (GridViewExportLink)mainView.CreateExportLink(new ExportXlsProvider(fileName));
                     /*
                     new OverrideGridViewExportLink(
@@ -222,12 +222,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 link.Progress += ExportProgressHandler;
                 try
                 {
-                    // 5) устанавливаем общие параметры экспорта
+                    // 5) СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј РѕР±С‰РёРµ РїР°СЂР°РјРµС‚СЂС‹ СЌРєСЃРїРѕСЂС‚Р°
                     link.ExpandAll = true;
                     link.ExportDetails = true;
                     link.ExportAll = (mode == ExportMode.Simple);
                     link.ExportCellsAsDisplayText = (ExportParams.Modes & ExportModes.ExportAsText) == ExportModes.ExportAsText;
-                    // 6) экспортируем
+                    // 6) СЌРєСЃРїРѕСЂС‚РёСЂСѓРµРј
                     link.ExportTo(true);
                 }
                 finally
@@ -242,7 +242,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private const int EXCEL_FONT_SHIFT_DELTA = 50;
 
         /// <summary>
-        /// Метод начала экспорта для вызывающей нити
+        /// РњРµС‚РѕРґ РЅР°С‡Р°Р»Р° СЌРєСЃРїРѕСЂС‚Р° РґР»СЏ РІС‹Р·С‹РІР°СЋС‰РµР№ РЅРёС‚Рё
         /// </summary>
         internal void DoExport()
         {
@@ -260,7 +260,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 GridView mainView = (GridView) gridExportDummy.MainView;
                 if (mainView == null)
                     return;
-                // Настраиваем вспомогательный грид так же как исходный
+                // РќР°СЃС‚СЂР°РёРІР°РµРј РІСЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РіСЂРёРґ С‚Р°Рє Р¶Рµ РєР°Рє РёСЃС…РѕРґРЅС‹Р№
                 if (ExportParams.CustomSortDelegate != null)
                     mainView.CustomColumnSort += ExportParams.CustomSortDelegate;
                 if (ExportParams.UnboundDataDelegate != null)
@@ -295,7 +295,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 {
                     gridExportDummy.DataSource = dataSource;
 
-                    #region Отключение авторавнивания колонок грида. Нужно ли это?
+                    #region РћС‚РєР»СЋС‡РµРЅРёРµ Р°РІС‚РѕСЂР°РІРЅРёРІР°РЅРёСЏ РєРѕР»РѕРЅРѕРє РіСЂРёРґР°. РќСѓР¶РЅРѕ Р»Рё СЌС‚Рѕ?
 
                     mainView.OptionsView.ColumnAutoWidth = false;
                     foreach (GridColumn clmn in mainView.Columns)
@@ -312,7 +312,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     mainView.ExpandAllGroups();
                     mainView.OptionsSelection.MultiSelect = true;
 
-                    //#warning Убрать после тестирования
+                    //#warning РЈР±СЂР°С‚СЊ РїРѕСЃР»Рµ С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ
                     /*Top = 0;
                     Left = 0;
                     Visible = true;
@@ -325,7 +325,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     }
                     */
 
-                    // производим экспорт
+                    // РїСЂРѕРёР·РІРѕРґРёРј СЌРєСЃРїРѕСЂС‚
                     InnerExportToExcel(generatedFilesNames);
                 }
 
@@ -343,7 +343,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 //if (ExportParams.CustomColumnDisplayTextDelegate != null)
                 //    gridExportDummyView.CustomColumnDisplayText -= ExportParams.CustomColumnDisplayTextDelegate;
 
-                // показываем результаты
+                // РїРѕРєР°Р·С‹РІР°РµРј СЂРµР·СѓР»СЊС‚Р°С‚С‹
                 ExcelFilesPostprocessor.ProcessFiles(generatedFilesNames, mainView, ExportParams);
 
                 ExportParams.ExportedFilesName = generatedFilesNames;
@@ -370,11 +370,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
     }
     #endregion
 
-    #region
+    #region ThreadPerTaskScheduler
 
     /// <summary>
-    /// Шедулер, всегда создающий задачи в другом потоке
-    /// из http://code.msdn.microsoft.com/ParExtSamples/Release/ProjectReleases.aspx?ReleaseId=4179
+    /// РЁРµРґСѓР»РµСЂ, РІСЃРµРіРґР° СЃРѕР·РґР°СЋС‰РёР№ Р·Р°РґР°С‡Рё РІ РґСЂСѓРіРѕРј РїРѕС‚РѕРєРµ
+    /// РёР· http://code.msdn.microsoft.com/ParExtSamples/Release/ProjectReleases.aspx?ReleaseId=4179
     /// </summary>
     internal sealed class ThreadPerTaskScheduler : TaskScheduler
     {
@@ -391,64 +391,51 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
     }
 
-    #endregion
+    #endregion ThreadPerTaskScheduler
 
     #region ExcelExportHelper
 
 
     /// <summary>
-    /// Класс для экспорта данных из xtraGrid в Excel
+    /// РљР»Р°СЃСЃ РґР»СЏ СЌРєСЃРїРѕСЂС‚Р° РґР°РЅРЅС‹С… РёР· xtraGrid РІ Excel
     /// </summary>
     public static class ExcelExportHelper
     {
         private static readonly ThreadPerTaskScheduler exportTaskScheduler = new ThreadPerTaskScheduler();
 
         /// <summary>
-        /// Выполнить экспорт в Excel данных GridView в синхронном режиме
+        /// 
         /// </summary>
-        /// <param name="view">GridView</param>
-        /// <param name="viewData">Данные GridView</param>
-        /// <param name="filename">Имя файла экспорта</param>
-        /// <param name="reportCaption">Заголовок отчета</param>
-        /// <param name="reportCaptionDetails">Шапка отчета</param>
-        /// <param name="modes">Режимы экспорта</param>
-        /// <param name="showExcel">Показывать ли Excel после эскпорта</param>
-        /// <param name="parentWnd">Родительское окно</param>
-        /// <param name="showProgressForm">Показывать ли прогресс бар при экспорте файла</param>
-        /// <param name="additionalProcessors">Дополнительные обработчики файла, или Null, если они не нужны.</param>        
+        /// <param name="filename">РРјСЏ С„Р°Р№Р»Р° СЌРєСЃРїРѕСЂС‚Р°</param>
+        /// <param name="view">Р’РёРґ РѕС‚РѕР±СЂР°Р¶РµРёСЏ РґР°РЅРЅС‹С… (РЅР° РѕСЃРЅРѕРІРµ GridView)</param>
+        /// <param name="sheetsList">Р”Р°РЅРЅС‹Рµ СЃ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕР№ РёРЅС„РѕСЂРјР°С†РёРµР№</param>
+        /// <param name="modes">Р РµР¶РёРјС‹ СЌРєСЃРїРѕСЂС‚Р°</param>
+        /// <param name="showExcel">РџРѕРєР°Р·С‹РІР°С‚СЊ Р»Рё Excel РїРѕСЃР»Рµ СЌРєСЃРїРѕСЂС‚Р°</param>
+        /// <param name="parentWnd">Handle СЂРѕРґРёС‚РµР»СЊСЃРєРѕРіРѕ РѕРєРЅР°</param>
+        /// <param name="showProgressForm">РџРѕРєР°Р·С‹РІР°С‚СЊ Р»Рё ProgressBar РїСЂРё СЌРєСЃРїРѕСЂС‚Рµ</param>
+        /// <param name="additionalProcessors">Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РѕР±СЂР°Р±РѕС‚С‡РёРєРё С„Р°Р№Р»Р°, РёР»Рё Null, РµСЃР»Рё РѕРЅРё РЅРµ РЅСѓР¶РЅС‹</param>
+        /// <returns></returns>
         public static IList<string> ExportToExcel(
-            GridView view,
-            IList viewData,
             String filename,
-            String reportCaption,
-            IList<string> reportCaptionDetails,
+            GridView view,
+            IList<ExcelSheetInfo> sheetsList,
             ExportModes modes,
             bool showExcel,
             IWin32Window parentWnd,
             bool showProgressForm,
             IEnumerable<IWorkbookPostProcessor> additionalProcessors)
         {
-            return InternalExportToExcel(view, new[] {viewData}, filename, new[] {reportCaption},
-                                         new[] {reportCaptionDetails},
-                                         showProgressForm, modes, showExcel,
-                                         parentWnd, additionalProcessors);
-        }
-
-        public static IList<string> ExportToExcel(
-            GridView view,
-            ICollection<IList> dataSources,
-            String filename,
-            IList<string> reportsCaptions,
-            IList<IList<string>> reportsCaptionDetails,
-            ExportModes modes,
-            bool showExcel,
-            IWin32Window parentWnd,
-            IEnumerable<IWorkbookPostProcessor> additionalProcessors
-            )
-        {
-            return InternalExportToExcel(view, dataSources, filename, reportsCaptions,
-                                         reportsCaptionDetails,
-                                         true, modes, showExcel, parentWnd, additionalProcessors);
+            return InternalExportToExcel(
+                view,
+                sheetsList.Select(sheet => sheet.Data).ToList(),
+                filename,
+                sheetsList.Select(sheet => sheet.Caption).ToList(),
+                sheetsList.Select(sheet => sheet.CaptionDetails).ToList(),
+                showProgressForm, 
+                modes, 
+                showExcel,
+                parentWnd, 
+                additionalProcessors);
         }
 
         private static FieldInfo GetKeyObjectField(Type type, string keyName)
@@ -485,7 +472,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             )
         {
             if (!viewData.Any()) return null;
-            // копируем настройки исходного грида 
+            // РєРѕРїРёСЂСѓРµРј РЅР°СЃС‚СЂРѕР№РєРё РёСЃС…РѕРґРЅРѕРіРѕ РіСЂРёРґР° 
             MemoryStream viewSettings = null;
             Dictionary<string, object> columnsTags = new Dictionary<string, object>();
             var columnsFormatProviders = new Dictionary<string, IFormatProvider>();
@@ -503,7 +490,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
 
             int selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
-            // настройка "экспортировать только выделенные" работает только для сгруппированных гридов
+            // РЅР°СЃС‚СЂРѕР№РєР° "СЌРєСЃРїРѕСЂС‚РёСЂРѕРІР°С‚СЊ С‚РѕР»СЊРєРѕ РІС‹РґРµР»РµРЅРЅС‹Рµ" СЂР°Р±РѕС‚Р°РµС‚ С‚РѕР»СЊРєРѕ РґР»СЏ СЃРіСЂСѓРїРїРёСЂРѕРІР°РЅРЅС‹С… РіСЂРёРґРѕРІ
             bool selectedOnly = (modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly;
             selectedOnly = (selectedOnly) && (view != null) && (view.GroupedColumns.Count > 0);
             if (selectedOnly)
@@ -519,7 +506,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ProgressBarForm progress = showProgressForm ? new ProgressBarForm() : null;
             CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
-            // создаем объект для хранения параметров экспорта
+            // СЃРѕР·РґР°РµРј РѕР±СЉРµРєС‚ РґР»СЏ С…СЂР°РЅРµРЅРёСЏ РїР°СЂР°РјРµС‚СЂРѕРІ СЌРєСЃРїРѕСЂС‚Р°
             ExportParams prms =
                 new ExportParams
                 {
@@ -544,8 +531,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     AdditionalProcessors = additionalProcessors
                 };
 
-            // Стандартный шедулер может выполнить задачу в том же потоке - этого делать нельзя, нужен новый GUI-поток
-            // Поэтому для создания задач используем свой шедулер, гарантированно запускающий каждую задачу в новом потоке
+            // РЎС‚Р°РЅРґР°СЂС‚РЅС‹Р№ С€РµРґСѓР»РµСЂ РјРѕР¶РµС‚ РІС‹РїРѕР»РЅРёС‚СЊ Р·Р°РґР°С‡Сѓ РІ С‚РѕРј Р¶Рµ РїРѕС‚РѕРєРµ - СЌС‚РѕРіРѕ РґРµР»Р°С‚СЊ РЅРµР»СЊР·СЏ, РЅСѓР¶РµРЅ РЅРѕРІС‹Р№ GUI-РїРѕС‚РѕРє
+            // РџРѕСЌС‚РѕРјСѓ РґР»СЏ СЃРѕР·РґР°РЅРёСЏ Р·Р°РґР°С‡ РёСЃРїРѕР»СЊР·СѓРµРј СЃРІРѕР№ С€РµРґСѓР»РµСЂ, РіР°СЂР°РЅС‚РёСЂРѕРІР°РЅРЅРѕ Р·Р°РїСѓСЃРєР°СЋС‰РёР№ РєР°Р¶РґСѓСЋ Р·Р°РґР°С‡Сѓ РІ РЅРѕРІРѕРј РїРѕС‚РѕРєРµ
             TaskFactory factory = new TaskFactory(cancellationTokenSource.Token, TaskCreationOptions.LongRunning,
                                                   TaskContinuationOptions.LongRunning, exportTaskScheduler);
             try
@@ -578,12 +565,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
             return prms.ExportedFilesName;
         }
 
-        #endregion
-
         /// <summary>
-        /// Точка входа в поток экспорта
+        /// РўРѕС‡РєР° РІС…РѕРґР° РІ РїРѕС‚РѕРє СЌРєСЃРїРѕСЂС‚Р°
         /// </summary>
-        /// <param name="exportParam">Параметры экспорта</param>
+        /// <param name="exportParam">РџР°СЂР°РјРµС‚СЂС‹ СЌРєСЃРїРѕСЂС‚Р°</param>
         private static void ExportTask(ExportParams exportParam)
         {
             Exception unhandledException = null;
@@ -623,4 +608,45 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
     }
+
+    #endregion
+
+    #region ExcelSheetInfo
+
+    /// <summary>
+    /// РљРѕРЅС‚РµР№РЅРµСЂ РґР°РЅРЅС‹С… РѕС‚РѕР±СЂР°Р¶Р°РµРјС‹С… РЅР° СЃС‚СЂР°РЅРёС†Рµ Excel (sheet)
+    /// </summary>
+    public class ExcelSheetInfo
+    {
+        /// <summary>
+        /// Р’С‹РІРѕРґРёРјС‹Рµ РЅР° Р·Р°РєР»Р°РґРєРµ РґР°РЅРЅС‹Рµ
+        /// </summary>
+        public IList Data { get; set; }
+
+        /// <summary>
+        /// Р—Р°РіРѕР»РѕРІРѕРє РґР°РЅРЅС‹С… (СЂР°СЃРїРѕР»Р°РіР°РµС‚СЃСЏ РІС‹С€Рµ С‚Р°Р±Р»РёС†С‹)
+        /// </summary>
+        public string Caption { get; set; }
+
+        /// <summary>
+        /// Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ Р·Р°РіРѕР»РѕРІРєР°
+        /// </summary>
+        /// <remarks>
+        /// Р Р°СЃРїРѕР»Р°РіР°РµС‚СЃСЏ РІС‹С€Рµ РґР°РЅРЅС‹С… Рё РЅРёР¶Рµ Р·Р°РіРѕР»РѕРІРєР°. РћС‚РѕР±СЂР°Р¶Р°РµС‚СЃСЏ С€СЂРёС„С‚РѕРј, С‡СѓС‚СЊ РјРµРЅСЊС€Рµ С€СЂРёС„С‚Р° Р·Р°РіРѕР»РѕРІРєР°
+        /// </remarks>
+        public IList<string> CaptionDetails { get; set; }
+
+        public ExcelSheetInfo()
+        {
+        }
+
+        public ExcelSheetInfo(IList data, string caption, IList<string> captionDetails)
+        {
+            Data = data;
+            Caption = caption;
+            CaptionDetails = captionDetails;
+        }
+    }
+
+    #endregion ExcelSheetInfo
 }

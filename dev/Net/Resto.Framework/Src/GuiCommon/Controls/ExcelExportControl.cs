@@ -192,6 +192,13 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Коллекция наборов данных, которые будут представлены на отдельных
+        /// листах Excel (sheet). Вид представления указывается через <see cref="DataSource"/>
+        /// </summary>
+        [DefaultValue(null)]
+        public IList<ExcelSheetInfo> Sheets { get; set; }
+
+        /// <summary>
         /// Задает набор пост-обработчиков книг Excel, которые будут выполнены после экспорта.
         /// Может быть null, если дополнительная обработка не нужна.
         /// </summary>
@@ -590,30 +597,52 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            string header = Header;
-            if (String.IsNullOrEmpty(header))
-            {
-                string tabId = TabManager.INSTANCE.GetCurrentTabId();
-                header = TabManager.INSTANCE.GetTabCaption(tabId);
-            }
-            List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
             // .. вызываем механизм экпорта для гридов
             bool showExcel = !(additionalViews.Count > 0) && showProgressForm;
+
             ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
                                                    ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
 
+            // Если "Sheets" настроены внешним приложением, то используются они, иначе, формируются на основании
+            // собирательных данных: view (data), header, captionDetail
+            IList<ExcelSheetInfo> sheets;
+
+            if (Sheets == null)
+            {
+                string header = Header;
+                if (String.IsNullOrEmpty(header))
+                {
+                    string tabId = TabManager.INSTANCE.GetCurrentTabId();
+                    header = TabManager.INSTANCE.GetTabCaption(tabId);
+                }
+                List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
+
+                // Упаковка данных в объекты "Sheet"
+                sheets = new List<ExcelSheetInfo>
+                {
+                    new ExcelSheetInfo
+                    {
+                        Data = GetVisibleData(view),
+                        Caption = header,
+                        CaptionDetails = captionDetails
+                    }
+                };
+            }
+            else
+            {
+                // Данные настроены внешним модулем
+                sheets = Sheets;
+            }
+
             IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
-                view,
-                GetVisibleData(view),
                 exportFilePath,
-                header,
-                captionDetails,
+                view,
+                sheets,
                 exportModes,
                 showExcel,
                 MainFormInstance.MainForm,
                 showProgressForm,
-                AdditionalProcessors
-                );
+                AdditionalProcessors);
 
             // нет информации о сгенерированых файлах - выходим без добавления
             if ((exportedFiles == null) || (exportedFiles.Count == 0))
@@ -637,17 +666,22 @@ namespace Resto.Framework.UI.Common
             {
                 string addViewFilePath = GetAdditionalFileName(++i);
 
+                var sheetInfo = new ExcelSheetInfo
+                {
+                    Data = GetVisibleData(addView),
+                    Caption = string.Empty,
+                };
+
                 exportedFiles = ExcelExportHelper.ExportToExcel(
+                    addViewFilePath, 
                     addView,
-                    GetVisibleData(addView),
-                    addViewFilePath,
-                    "",
-                    null,
+                    new [] {sheetInfo},
                     ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale,
                     false,
                     MainFormInstance.MainForm,
                     showProgressForm,
                     AdditionalProcessors);
+
                 addViewFiles.AddRange(exportedFiles);
             }
 
