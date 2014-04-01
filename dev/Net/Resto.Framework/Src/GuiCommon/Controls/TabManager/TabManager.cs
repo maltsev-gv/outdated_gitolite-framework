@@ -6,7 +6,7 @@ using Resto.Framework.Common;
 namespace Resto.Framework.UI.Common
 {
     public delegate bool CloseTabHandler(UserControl control);
-    public delegate void FocusTabHandler(UserControl control);
+    public delegate void FocusTabHandler(UserControl control, bool closingTab);
     public delegate void VisibilityUpdated();
 
     public static class TabManager
