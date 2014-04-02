@@ -1159,7 +1159,6 @@
     <Compile Include="Src\WcfCommon\Internationalization\Preference.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\WSI18N.cs" />
     <Compile Include="Src\WcfCommon\ServiceCaller.cs" />
-    <Compile Include="Src\WcfCommon\ServiceHostExtensions.cs" />
     <Compile Include="Src\Web\UrlShortener.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
