@@ -8,6 +8,7 @@ using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Plugin;
 using Resto.Framework.Properties;
+using Resto.Framework.Src.GuiCommon.Layout;
 
 namespace Resto.Framework.UI.Common
 {
@@ -439,9 +440,16 @@ namespace Resto.Framework.UI.Common
             if (userControl == null)
                 return;
 
-            if (userControl is IExtendableControl)
+            var extendableControl = userControl as IExtendableControl;
+            if (extendableControl != null)
             {
-                PluginManager.Instance.InjectSupportedPlugins((IExtendableControl)userControl);
+                PluginManager.Instance.InjectSupportedPlugins(extendableControl);
+            }
+
+            var layoutSavableControl = userControl as ISupportsLayoutSavable;
+            if (layoutSavableControl != null)
+            {
+                layoutSavableControl.RestoreLayout();
             }
 
             tabControl.BeginUpdate();
@@ -484,7 +492,6 @@ namespace Resto.Framework.UI.Common
             if (tabMap.ContainsKey(id))
             {
                 tabControl.SelectedTabPage = tabMap[id];
-                return;
             }
         }
 
@@ -524,6 +531,7 @@ namespace Resto.Framework.UI.Common
 
         private void DeleteTabWithNoCheck(string id)
         {
+            SaveLayoutIfNeeded(id);
             RestoTabPage tabPage = tabMap[id];
             if (tabControl.SelectedTabPage == tabPage && prevSelectedPage.ContainsKey(tabPage) &&
                 tabControl.TabPages.Contains(prevSelectedPage[tabPage]))
@@ -547,6 +555,15 @@ namespace Resto.Framework.UI.Common
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
+        }
+
+        private void SaveLayoutIfNeeded(string tabId)
+        {
+            var layoutSavableControl = controlMap[tabId] as ISupportsLayoutSavable;
+            if (layoutSavableControl != null)
+            {
+                layoutSavableControl.SaveLayout();
+            }
         }
 
         protected virtual bool CheckPermissionForPage(string pageId)

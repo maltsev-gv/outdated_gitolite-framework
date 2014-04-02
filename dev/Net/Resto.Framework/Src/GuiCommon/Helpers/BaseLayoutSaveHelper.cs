@@ -9,7 +9,6 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraTreeList;
 using JetBrains.Annotations;
 using Resto.Framework.UI.Common.SplitContainterControl;
-using Resto.Framework.UI.Common.Tree;
 using log4net;
 using Resto.Framework.Common;
 
@@ -41,19 +40,19 @@ namespace Resto.Framework.UI.Common
 
         #region Constructors
 
-        public BaseLayoutSaveHelper(Control control, string uniqueLayoutName)
+        protected BaseLayoutSaveHelper(Control control, string uniqueLayoutName)
             : this(control, null, uniqueLayoutName)
         {
         }
 
-        public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, string uniqueLayoutName)
+        protected BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, string uniqueLayoutName)
             : this(control, layoutCallback, true, uniqueLayoutName)
         {
         }
 
-        public BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
+        protected BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
-            LayoutName   = uniqueLayoutName;
+            LayoutName = uniqueLayoutName;
             IsSaveLayout = true;
 
             BeforeInitInternal();
@@ -127,6 +126,7 @@ namespace Resto.Framework.UI.Common
         {
             splitContainerControl.SplitterPositionChanged -= ChangeStateHandler;
         }
+
         /// <summary>
         /// Чтение имени файла конфигурации Layout UI элемента
         /// </summary>

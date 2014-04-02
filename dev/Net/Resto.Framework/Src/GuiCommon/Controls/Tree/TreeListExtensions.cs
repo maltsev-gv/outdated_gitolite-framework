@@ -1,15 +1,9 @@
 using System;
 using System.Diagnostics.Contracts;
-using System.IO;
-using System.Text;
-using System.Linq;
 using DevExpress.XtraTreeList;
-using DevExpress.XtraTreeList.Columns;
 using DevExpress.XtraTreeList.Nodes;
 using DevExpress.XtraTreeList.Nodes.Operations;
 using JetBrains.Annotations;
-using Resto.Framework.Common.XmlSerialization;
-using Resto.Framework.Src.GuiCommon.Controls.Tree;
 
 namespace Resto.Framework.UI.Common.Tree
 {
@@ -99,49 +93,6 @@ namespace Resto.Framework.UI.Common.Tree
         {
             var op = new TreeListOperationSetVisibleByCondition(delegate { return visible; });
             treeList.NodesIterator.DoOperation(op);
-        }
-
-        /// <summary>
-        /// Восстанавливает layout контрола <paramref name="treeList"/> из xml-файла <paramref name="fileName"/>
-        /// </summary>
-        /// <param name="treeList">Контрол</param>
-        /// <param name="fileName">Имя XML-файла, хранящего layout</param>
-        public static void RestoreCustomLayoutFromXml(this TreeList treeList, string fileName)
-        {
-            if (!File.Exists(fileName)) return;
-            using (Stream file = new FileStream(fileName, FileMode.Open))
-            {
-                using (TextReader reader = new StreamReader(file, Encoding.UTF8))
-                {
-                    var splitContainerControlSettings =
-                        Serializer.Deserialize<TreeListSettings>(reader.ReadToEnd(), true);
-                    foreach (var columnSettings in splitContainerControlSettings.Columns)
-                    {
-                        treeList.Columns[columnSettings.FieldName].Width = columnSettings.Width;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Сохраняет layout контрола <paramref name="treeList"/> в xml-файл <paramref name="fileName"/>
-        /// </summary>
-        /// <param name="treeList"></param>
-        /// <param name="fileName"></param>
-        public static void SaveCustomLayoutToXml([NotNull] this TreeList treeList, string fileName)
-        {
-            using (Stream file = new FileStream(fileName, FileMode.Create))
-            {
-                using (TextWriter writer = new StreamWriter(file, Encoding.UTF8))
-                {
-                    var columnSettingsCollection =
-                        treeList.Columns.Cast<TreeListColumn>()
-                                .Select(column => new TreeListColumnSettings(column.Name, column.FieldName, column.Width))
-                                .ToList();
-                    var treeListSettings = new TreeListSettings(columnSettingsCollection);
-                    writer.Write(Serializer.GetXmlText(treeListSettings));
-                }
-            }
         }
     }
 }
