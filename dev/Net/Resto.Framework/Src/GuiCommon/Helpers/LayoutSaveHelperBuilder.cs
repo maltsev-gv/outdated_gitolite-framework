@@ -13,16 +13,10 @@ namespace Resto.Framework.UI.Common
                 throw new RestoException("LayoutSaveHelperFactory is null");        
         }
 
-        public static BaseLayoutSaveHelper  CreateLayoutSaveHelper(Control control)
+        public static BaseLayoutSaveHelper CreateLayoutSaveHelper(Control control)
         {
             CheckFactory();
             return Factory.CreateInstance(control);
-        }
-
-        public static BaseLayoutSaveHelper CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, string uniqueLayoutName)
-        {
-            CheckFactory();
-            return Factory.CreateInstance(control, layoutCallback, uniqueLayoutName);
         }
 
         public static BaseLayoutSaveHelper CreateLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
