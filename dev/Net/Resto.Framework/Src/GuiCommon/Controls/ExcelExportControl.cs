@@ -130,12 +130,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Режим отображение компонента (кнопка или выпадающее меню)
+        /// Режим отображения компонента (кнопка или выпадающее меню)
         /// </summary>
         [Browsable(true)]
         [Category("Айко")]
         [DefaultValue(ButtonViewMode.SingleButton)]
-        [Description("Режим отображение компонента (кнопка или выпадающее меню)")]
+        [Description("Режим отображения компонента (кнопка или выпадающее меню)")]
         public ButtonViewMode Mode
         {
             get { return mode; }

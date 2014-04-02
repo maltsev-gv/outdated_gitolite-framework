@@ -25,7 +25,8 @@ using DevExpress.XtraGrid.Views.BandedGrid;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
-    #region Режимы экспорта
+    #region ExportModes
+
     /// <summary>
     /// Возможные режимы экспорта (флаги)
     /// </summary>
@@ -69,12 +70,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// </summary>
         Default = ShowExcel | RestoreMasks | HorzAutoFit | VertAutoFit | AutoScale
     }
+
     #endregion
 
-    #region Вспомогательная форма
-    internal partial class excelExportHelperDummyForm : Form
+    #region ExcelExportHelperDummyForm
+
+    internal partial class ExcelExportHelperDummyForm : Form
     {
-        public excelExportHelperDummyForm(ExportParams exportParams)
+        public ExcelExportHelperDummyForm(ExportParams exportParams)
         {
             if (exportParams == null)
                 throw new RestoException("Export params must be defined");
@@ -368,6 +371,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             }
         }
     }
+
     #endregion
 
     #region ThreadPerTaskScheduler
@@ -407,7 +411,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// 
         /// </summary>
         /// <param name="filename">Имя файла экспорта</param>
-        /// <param name="view">Вид отображеия данных (на основе GridView)</param>
+        /// <param name="view">Вид отображения данных (на основе GridView)</param>
         /// <param name="sheetsList">Данные с дополнительной информацией</param>
         /// <param name="modes">Режимы экспорта</param>
         /// <param name="showExcel">Показывать ли Excel после экспорта</param>
@@ -585,7 +589,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             try
             {
                 WindowsFormsSynchronizationContext.AutoInstall = false;
-                Application.Run(new excelExportHelperDummyForm(exportParam));
+                Application.Run(new ExcelExportHelperDummyForm(exportParam));
                 if (unhandledException != null)
                     throw unhandledException;
             }
