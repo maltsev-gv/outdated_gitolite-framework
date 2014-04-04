@@ -31,7 +31,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public List<FieldValueCell> GetUnnecessaryCell([NotNull] FieldValueCell cell)
         {
-            List<FieldValueCell> result = new List<FieldValueCell>();
+            var result = new List<FieldValueCell>();
 
             if (!enable || cell.Value == null)
             {
