@@ -749,24 +749,13 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>CurrencyResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.en-US.resx">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.resx">
       <SubType>Designer</SubType>
       <CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ExceptionMessage.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.en-US.resx">
-      <SubType>Designer</SubType>
-      <CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
-      <DependentUpon>ActiveButton.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.en-US.resx">
       <DependentUpon>ActiveButton.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -774,15 +763,7 @@
       <DependentUpon>CommonEditDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\CommonEditDialog.en-US.resx">
-      <DependentUpon>CommonEditDialog.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
-      <DependentUpon>DropDownListSelector.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.en-US.resx">
       <DependentUpon>DropDownListSelector.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -790,15 +771,7 @@
       <DependentUpon>DropDownTreeControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownTreeControl.en-US.resx">
-      <DependentUpon>DropDownTreeControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.resx">
-      <DependentUpon>ExcelExportControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.en-US.resx">
       <DependentUpon>ExcelExportControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -806,15 +779,7 @@
       <DependentUpon>LongTaskDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.en-US.resx">
-      <DependentUpon>LongTaskDialog.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.resx">
-      <DependentUpon>FieldChooser.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.en-US.resx">
       <DependentUpon>FieldChooser.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -822,15 +787,7 @@
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.en-US.resx">
-      <DependentUpon>ProgressBarForm.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.resx">
-      <DependentUpon>RestoDoubleList.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.en-US.resx">
       <DependentUpon>RestoDoubleList.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -838,21 +795,10 @@
       <DependentUpon>RestoGrid.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.en-US.resx">
-      <DependentUpon>RestoGrid.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\Tree\RestoTreeList.resx">
       <DependentUpon>RestoTreeList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\Tree\RestoTreeList.en-US.resx">
-      <DependentUpon>RestoTreeList.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\StringEditDialog.resx">
-      <DependentUpon>StringEditDialog.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\StringEditDialog.en-US.resx">
       <DependentUpon>StringEditDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -860,19 +806,8 @@
       <DependentUpon>WizardControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\WizardControl.en-US.resx">
-      <DependentUpon>WizardControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.en-US.resx">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\TimeZones.en-US.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
