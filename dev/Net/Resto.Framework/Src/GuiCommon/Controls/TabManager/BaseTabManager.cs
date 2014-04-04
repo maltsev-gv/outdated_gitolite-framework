@@ -259,15 +259,25 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public bool DeleteTab(string id)
         {
-            CloseTabHandler handler = handlersMap[id];
-            tabControl.SelectedTabPage = tabMap[id];
-            if (handler == null || handler(controlMap[id]))
+            try
             {
-                DeleteTabWithNoCheck(id);
-                UpdateVisibility();
-                return true;
+                tabControl.SelectedPageChanged -= tabControl_SelectedPageChanged;
+                CloseTabHandler handler = handlersMap[id];
+                var prevPage = tabControl.SelectedTabPage;
+                tabControl.SelectedTabPage = tabMap[id];
+                OnSelectedTabPageChanged(prevPage, tabMap[id], true);
+                if (handler == null || handler(controlMap[id]))
+                {
+                    DeleteTabWithNoCheck(id);
+                    UpdateVisibility();
+                    return true;
+                }
+                return false;
             }
-            return false;
+            finally
+            {
+                tabControl.SelectedPageChanged += tabControl_SelectedPageChanged;
+            }
         }
 
         public bool DeleteAllTabs()
@@ -593,24 +603,29 @@ namespace Resto.Framework.UI.Common
         {
             if (e.Page == null || e.Page == e.PrevPage)
                 return;
-            prevSelectedPage[e.Page] = e.PrevPage;
-            UserControl control = GetControlById(e.Page.Tag as string);
+            OnSelectedTabPageChanged(e.PrevPage, e.Page, false);
+        }
+
+        private void OnSelectedTabPageChanged(XtraTabPage prevPage, XtraTabPage page, bool closing)
+        {
+            prevSelectedPage[page] = prevPage;
+            UserControl control = GetControlById(page.Tag as string);
             if (control == null)
                 return;
             SelectedPageChanged(control);
-            if (e.PrevPage != null && lostFocusHandlersMap.ContainsKey((string)e.PrevPage.Tag) &&
-                lostFocusHandlersMap[(string)e.PrevPage.Tag] != null)
+            if (prevPage != null && lostFocusHandlersMap.ContainsKey((string) prevPage.Tag) &&
+                lostFocusHandlersMap[(string) prevPage.Tag] != null)
             {
-                UserControl prevControl = GetControlById(e.PrevPage.Tag as string);
+                UserControl prevControl = GetControlById(prevPage.Tag as string);
                 if (prevControl != null)
                 {
-                    lostFocusHandlersMap[e.PrevPage.Tag as string](prevControl);
+                    lostFocusHandlersMap[prevPage.Tag as string](prevControl);
                 }
             }
-            if (focusHandlersMap.ContainsKey((string)e.Page.Tag) &&
-                focusHandlersMap[(string)e.Page.Tag] != null)
+            if (focusHandlersMap.ContainsKey((string) page.Tag) &&
+                focusHandlersMap[(string) page.Tag] != null)
             {
-                focusHandlersMap[(string)e.Page.Tag](control);
+                focusHandlersMap[(string) page.Tag](control, closing);
             }
             control.Focus();
         }
