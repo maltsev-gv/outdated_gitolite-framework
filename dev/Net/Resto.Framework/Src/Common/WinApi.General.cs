@@ -19,6 +19,229 @@ namespace Resto.Framework.Common
         public const int WM_MOUSEFIRST = 0x0200;
         public const int WM_MOUSELAST = 0x020E;
         public const int WM_SETCURSOR = 0x0020;
+        public const int WM_INPUT = 0x00FF;
+        public const int WM_USB_DEVICECHANGE = 0x0219;
+
+        public const int WH_KEYBOARD = 2;
+        public const int WH_GETMESSAGE = 3;
+        public const int WH_CALLWNDPROC = 4;
+        public const int WH_MOUSE = 7;
+        public const int WH_CALLWNDPROCRET = 12;
+        public const int WH_KEYBOARD_LL = 13;
+
+        public const int WS_CLIPCHILDREN = 0x02000000;
+
+        public const int RIDEV_INPUTSINK = 0x00000100;
+        public const int RID_INPUT = 0x10000003;
+        public const int RIM_TYPEKEYBOARD = 1;
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct TagRawInputDev
+        {
+            public ushort usUsagePage;
+            public ushort usUsage;
+            public uint dwFlags;
+            public IntPtr hwndTarget;
+        };
+
+        [StructLayout(LayoutKind.Explicit)]
+        public struct DeviceInfo
+        {
+            [FieldOffset(0)]
+            public int Size;
+            [FieldOffset(4)]
+            public int Type;
+
+            [FieldOffset(8)]
+            public DeviceInfoMouse MouseInfo;
+            [FieldOffset(8)]
+            public DeviceInfoKeyboard KeyboardInfo;
+            [FieldOffset(8)]
+            public DeviceInfoHID HIDInfo;
+
+            public override string ToString()
+            {
+                return string.Format("DeviceInfo\n Size: {0}\n Type: {1}\n", Size, Type);
+            }
+        }
+
+        public struct DeviceInfoMouse
+        {
+            public uint Id;                         // Identifier of the mouse device
+            public uint NumberOfButtons;            // Number of buttons for the mouse
+            public uint SampleRate;                 // Number of data points per second.
+            public bool HasHorizontalWheel;         // True is mouse has wheel for horizontal scrolling else false.
+
+            public override string ToString()
+            {
+                return string.Format("MouseInfo\n Id: {0}\n NumberOfButtons: {1}\n SampleRate: {2}\n HorizontalWheel: {3}\n", Id, NumberOfButtons, SampleRate, HasHorizontalWheel);
+            }
+        }
+
+        public struct DeviceInfoKeyboard
+        {
+            public uint Type;                       // Type of the keyboard
+            public uint SubType;                    // Subtype of the keyboard
+            public uint KeyboardMode;               // The scan code mode
+            public uint NumberOfFunctionKeys;       // Number of function keys on the keyboard
+            public uint NumberOfIndicators;         // Number of LED indicators on the keyboard
+            public uint NumberOfKeysTotal;          // Total number of keys on the keyboard
+
+            public override string ToString()
+            {
+                return string.Format("DeviceInfoKeyboard\n Type: {0}\n SubType: {1}\n KeyboardMode: {2}\n NumberOfFunctionKeys: {3}\n NumberOfIndicators {4}\n NumberOfKeysTotal: {5}\n", Type, SubType, KeyboardMode, NumberOfFunctionKeys, NumberOfIndicators, NumberOfKeysTotal);
+            }
+        }
+
+        public struct DeviceInfoHID
+        {
+            public uint VendorID;                   // Vendor identifier for the HID
+            public uint ProductID;                  // Product identifier for the HID
+            public uint VersionNumber;              // Version number for the device
+            public ushort UsagePage;                // Top-level collection Usage page for the device
+            public ushort Usage;                    // Top-level collection Usage for the device
+
+            public override string ToString()
+            {
+                return string.Format("HidInfo\n VendorID: {0}\n ProductID: {1}\n VersionNumber: {2}\n UsagePage: {3}\n Usage: {4}\n", VendorID, ProductID, VersionNumber, UsagePage, Usage);
+            }
+        }
+
+        struct BroadcastDeviceInterface
+        {
+            public Int32 dbcc_size;
+            public int BroadcastDeviceType;
+            Int32 dbcc_reserved;
+            public Guid dbcc_classguid;
+            public char dbcc_name;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct Rawinputdevicelist
+        {
+            public IntPtr hDevice;
+            public uint dwType;
+        }
+
+        [StructLayout(LayoutKind.Explicit)]
+        public struct RawData
+        {
+            [FieldOffset(0)]
+            public Rawmouse mouse;
+            [FieldOffset(0)]
+            public Rawkeyboard keyboard;
+            [FieldOffset(0)]
+            public Rawhid hid;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct InputData
+        {
+            public Rawinputheader header;           // 64 bit header size is 24  32 bit the header size is 16
+            public RawData data;                    // Creating the rest in a struct allows the header size to align correctly for 32 or 64 bit
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct Rawinputheader
+        {
+            public uint dwType;                     // Type of raw input (RIM_TYPEHID 2, RIM_TYPEKEYBOARD 1, RIM_TYPEMOUSE 0)
+            public uint dwSize;                     // Size in bytes of the entire input packet of data. This includes RAWINPUT plus possible extra input reports in the RAWHID variable length array. 
+            public IntPtr hDevice;                  // A handle to the device generating the raw input data. 
+            public IntPtr wParam;                   // RIM_INPUT 0 if input occurred while application was in the foreground else RIM_INPUTSINK 1 if it was not.
+
+            public override string ToString()
+            {
+                return string.Format("RawInputHeader\n dwType : {0}\n dwSize : {1}\n hDevice : {2}\n wParam : {3}", dwType, dwSize, hDevice, wParam);
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct Rawhid
+        {
+            public uint dwSizHid;
+            public uint dwCount;
+            public byte bRawData;
+
+            public override string ToString()
+            {
+                return string.Format("Rawhib\n dwSizeHid : {0}\n dwCount : {1}\n bRawData : {2}\n", dwSizHid, dwCount, bRawData);
+            }
+        }
+
+        [StructLayout(LayoutKind.Explicit)]
+        public struct Rawmouse
+        {
+            [FieldOffset(0)]
+            public ushort usFlags;
+            [FieldOffset(4)]
+            public uint ulButtons;
+            [FieldOffset(4)]
+            public ushort usButtonFlags;
+            [FieldOffset(6)]
+            public ushort usButtonData;
+            [FieldOffset(8)]
+            public uint ulRawButtons;
+            [FieldOffset(12)]
+            public int lLastX;
+            [FieldOffset(16)]
+            public int lLastY;
+            [FieldOffset(20)]
+            public uint ulExtraInformation;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct Rawkeyboard
+        {
+            public ushort Makecode;                 // Scan code from the key depression
+            public ushort Flags;                    // One or more of RI_KEY_MAKE, RI_KEY_BREAK, RI_KEY_E0, RI_KEY_E1
+            public ushort Reserved;                 // Always 0    
+            public ushort VKey;                     // Virtual Key Code
+            public uint Message;                    // Corresponding Windows message for exmaple (WM_KEYDOWN, WM_SYASKEYDOWN etc)
+            public uint ExtraInformation;           // The device-specific addition information for the event (seems to always be zero for keyboards)
+
+            public override string ToString()
+            {
+                return string.Format("Rawkeyboard\n Makecode: {0}\n Makecode(hex) : {0:X}\n Flags: {1}\n Reserved: {2}\n VKeyName: {3}\n Message: {4}\n ExtraInformation {5}\n",
+                                                    Makecode, Flags, Reserved, VKey, Message, ExtraInformation);
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawInputDevice
+        {
+            public ushort UsagePage;
+            public ushort Usage;
+            public int Flags;
+            public IntPtr Target;
+
+            public override string ToString()
+            {
+                return string.Format("{0}/{1}, flags: {2}, target: {3}", UsagePage, Usage, Flags, Target);
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct tagRAWINPUTDEVICE
+        {
+            public ushort usUsagePage;
+            public ushort usUsage;
+            public uint dwFlags;
+            public IntPtr hwndTarget;
+        }
+
+        public enum RawInputDeviceInfo : uint
+        {
+            RIDI_DEVICENAME = 0x20000007,
+            RIDI_DEVICEINFO = 0x2000000b,
+            PREPARSEDDATA = 0x20000005
+        }
+
+        public static class HidDeviceType
+        {
+            public const int RimTypemouse = 0;
+            public const int RimTypekeyboard = 1;
+            public const int RimTypeHid = 2;
+        }
 
         public enum MapType : uint
         {
@@ -110,6 +333,20 @@ namespace Resto.Framework.Common
             Logon32ProviderDefault = 0,
         }
 
+        [StructLayout(LayoutKind.Sequential)]
+        public class TagMsg
+        {
+            public IntPtr hwnd;
+            public int message;
+            public IntPtr wParam;
+            public IntPtr lParam;
+            public uint time;
+            private int x;
+            private int y;
+        }
+
+        public delegate int HookDelegate(int ncode, IntPtr wParam, IntPtr lParam);
+
         [DllImport("advapi32.dll", SetLastError = true, EntryPoint = "LogonUserW", CharSet = CharSet.Unicode)]
         public static extern bool LogonUser(
             string userName,
@@ -195,5 +432,36 @@ namespace Resto.Framework.Common
         [DllImport("user32.dll")]
         public static extern int ToUnicodeEx(uint virtualKey, uint scanCode, byte[] keyStates,
             [Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder buffer, int bufferSize, uint flags, IntPtr keyboardLayoutId);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        public static extern IntPtr SetWindowsHookEx(int idHook, HookDelegate lpfn, int hMod, int dwThreadId);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        public static extern int CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        public static extern bool UnhookWindowsHookEx(IntPtr hhk);
+
+        [DllImport("kernel32.dll", ExactSpelling = true, CharSet = CharSet.Auto)]
+        public static extern int GetCurrentThreadId();
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern bool RegisterRawInputDevices(TagRawInputDev[] rawInputDevices, uint numDevices, uint size);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern uint GetRawInputDeviceList(IntPtr pRawInputDeviceList, ref uint numberDevices, uint size);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern uint GetRawInputDeviceInfo(IntPtr hDevice, RawInputDeviceInfo command, IntPtr pData, ref uint size);
+
+        [DllImport("User32.dll", CharSet = CharSet.Ansi, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.I4)]
+        public static extern unsafe int GetRawInputData(void* hRawInput,
+            uint uiCommand,
+            byte* pData,
+            uint* pcbSize,
+            uint cbSizeHeader
+            );
+
     }
 }
