@@ -333,18 +333,6 @@ namespace Resto.Framework.Common
             Logon32ProviderDefault = 0,
         }
 
-        [StructLayout(LayoutKind.Sequential)]
-        public class TagMsg
-        {
-            public IntPtr hwnd;
-            public int message;
-            public IntPtr wParam;
-            public IntPtr lParam;
-            public uint time;
-            private int x;
-            private int y;
-        }
-
         public delegate int HookDelegate(int ncode, IntPtr wParam, IntPtr lParam);
 
         [DllImport("advapi32.dll", SetLastError = true, EntryPoint = "LogonUserW", CharSet = CharSet.Unicode)]
