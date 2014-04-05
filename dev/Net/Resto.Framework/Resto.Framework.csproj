@@ -499,8 +499,6 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
-    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlExtensions.cs" />
-    <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlSettings.cs" />
     <Compile Include="Src\GuiCommon\Helpers\BaseLayoutSaveHelper.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -1219,7 +1217,9 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
     <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Src\GuiCommon\Controls\SplitContainterControl\" />
+  </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

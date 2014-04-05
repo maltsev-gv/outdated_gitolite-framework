@@ -446,12 +446,6 @@ namespace Resto.Framework.UI.Common
                 PluginManager.Instance.InjectSupportedPlugins(extendableControl);
             }
 
-            var layoutSavableControl = userControl as ISupportsLayoutSavable;
-            if (layoutSavableControl != null)
-            {
-                layoutSavableControl.RestoreLayout();
-            }
-
             tabControl.BeginUpdate();
             var tabPage = new RestoTabPage(tabControl, id, name, userControl);
 
@@ -464,6 +458,12 @@ namespace Resto.Framework.UI.Common
             ShortcutHelper.SubscribeToShortcut(userControl, Keys.Control | Keys.F4, DeleteCurrentTab);
 
             AfterAddOrSelectPage(userControl);
+
+            var layoutSavableControl = userControl as ISupportsLayoutSavable;
+            if (layoutSavableControl != null)
+            {
+                layoutSavableControl.RestoreLayout();
+            }
 
             tabControl.EndUpdate();
             tabPage.Focus();

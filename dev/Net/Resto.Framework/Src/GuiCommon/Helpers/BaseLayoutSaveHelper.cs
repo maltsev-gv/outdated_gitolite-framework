@@ -2,13 +2,9 @@
 using System.IO;
 using System.Windows.Forms;
 using DevExpress.Data;
-using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
-using DevExpress.XtraTreeList;
-using JetBrains.Annotations;
-using Resto.Framework.UI.Common.SplitContainterControl;
 using log4net;
 using Resto.Framework.Common;
 
@@ -30,9 +26,7 @@ namespace Resto.Framework.UI.Common
         #region Fields
 
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
-        protected TreeList treeList;
         protected GridControl gridControl;
-        protected SplitContainerControl splitContainerControl;
         protected string savePath;
         protected bool ignoreEvent;
 
@@ -50,6 +44,7 @@ namespace Resto.Framework.UI.Common
         {
         }
 
+        // TODO: перенести логику в Resto.UI.Common.src.Helpers.Layout
         protected BaseLayoutSaveHelper(Control control, DefaultLayoutCallback layoutCallback, bool restore, string uniqueLayoutName)
         {
             LayoutName = uniqueLayoutName;
@@ -59,14 +54,6 @@ namespace Resto.Framework.UI.Common
             if (control is GridControl)
             {
                 Initialize(control as GridControl, layoutCallback, restore);
-            }
-            else if (control is TreeList)
-            {
-                Initialize(control as TreeList, layoutCallback, restore);
-            }
-            else if (control is SplitContainerControl)
-            {
-                Initialize(control as SplitContainerControl, layoutCallback, restore);
             }
             else
             {
@@ -110,21 +97,6 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void CheckSavedLayouts()
         {
-        }
-
-        /// <summary>
-        /// Метод для отписки контрола TreeList от обработчиков событий, вызывающих сохранение layout'а (нужно вызвать перед его финализацией).
-        /// </summary>
-        public void UnsubscribeTreeList()
-        {
-            treeList.ColumnWidthChanged -= ChangeStateHandler;
-            treeList.ColumnChanged -= ChangeStateHandler;
-            treeList.EndSorting -= ChangeStateHandler;
-        }
-
-        public void UnsubscribeSplitContainerControl()
-        {
-            splitContainerControl.SplitterPositionChanged -= ChangeStateHandler;
         }
 
         /// <summary>
@@ -181,27 +153,6 @@ namespace Resto.Framework.UI.Common
             return path2;
         }
 
-        private void Initialize(TreeList treeListParam, DefaultLayoutCallback layoutCallback, bool restore)
-        {
-            treeList = treeListParam;
-            if (restore)
-            {
-                try
-                {
-                    string filename = GetConfigFileName(treeList.Name, string.Empty);
-                    treeList.RestoreLayoutFromXml(filename);
-                }
-                catch (Exception)
-                {
-                    if (layoutCallback != null)
-                        layoutCallback();
-                }
-            }
-            treeList.ColumnWidthChanged += ChangeStateHandler;
-            treeList.ColumnChanged += ChangeStateHandler;
-            treeList.EndSorting += ChangeStateHandler;
-        }
-
         private void Initialize(GridControl gridControlParam, DefaultLayoutCallback layoutCallback, bool restore)
         {
             gridControl = gridControlParam;
@@ -244,33 +195,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void Initialize([NotNull] SplitContainerControl control,
-                                [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore)
-        {
-            splitContainerControl = control;
-
-            if (restore)
-            {
-                try
-                {
-                    ignoreEvent = true;
-                    string filename = GetConfigFileName(control.Name, "");
-                    splitContainerControl.RestoreLayoutFromXml(filename);
-                }
-                catch (Exception e)
-                {
-                    LOG.Warn(e);
-                    if (layoutCallback != null)
-                        layoutCallback();
-                }
-                finally
-                {
-                    ignoreEvent = false;
-                }
-            }
-            splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
-        }
-
         public bool IgnoreEvent
         {
             get { return ignoreEvent; }
@@ -282,7 +206,7 @@ namespace Resto.Framework.UI.Common
         public abstract void SaveLayout();
         public abstract void LoadLayout();
 
-        void gridView_DragObjectDrop(object sender, DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs e)
+        void gridView_DragObjectDrop(object sender, DragObjectDropEventArgs e)
         {
             SaveLayout();
         }
