@@ -75,7 +75,7 @@ namespace Resto.Framework.UI.Common
         private ButtonViewMode mode = ButtonViewMode.SingleButton;
 
         /// <summary>
-        /// Контекстное меню. Отображается в режим элемента <see cref="Menu"/>
+        /// Контекстное меню. Отображается в режиме элемента <see cref="Menu"/>
         /// </summary>
         private ContextMenuStrip popupMenu;
 
@@ -224,7 +224,7 @@ namespace Resto.Framework.UI.Common
         public Func<object, bool> Filter { get; set; }
 
         /// <summary>
-        /// Дополнительный строки, выводимые в шапке отчета
+        /// Дополнительные строки, выводимые в шапке отчета
         /// В отличие от <see cref="Header"/> печатаются более мелким шрифтом
         /// </summary>
         [DefaultValue(null)]
@@ -245,7 +245,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Признак использования форматирования при экспорте в старом формате.
+        /// Признак использования форматирования при экспорта в старом формате.
         /// </summary>
         [DefaultValue(false)]
         public bool UseCurrentFormat { get; set; }
