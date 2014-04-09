@@ -31,9 +31,16 @@ namespace Resto.Framework.Common
 
         public const int WS_CLIPCHILDREN = 0x02000000;
 
+        public const int KEYBOARD_OVERRUN_MAKE_CODE = 0x00FF;
+
         public const int RIDEV_INPUTSINK = 0x00000100;
         public const int RID_INPUT = 0x10000003;
         public const int RIM_TYPEKEYBOARD = 1;
+
+        public const int RI_KEY_MAKE = 0x0000;
+        public const int RI_KEY_BREAK = 0x0001;
+        public const int RI_KEY_E0 = 0x0002;
+        public const int RI_KEY_E1 = 0x0004;
 
         [StructLayout(LayoutKind.Sequential)]
         public struct TagRawInputDev
@@ -220,20 +227,17 @@ namespace Resto.Framework.Common
             }
         }
 
-        [StructLayout(LayoutKind.Sequential)]
-        public struct tagRAWINPUTDEVICE
-        {
-            public ushort usUsagePage;
-            public ushort usUsage;
-            public uint dwFlags;
-            public IntPtr hwndTarget;
-        }
-
         public enum RawInputDeviceInfo : uint
         {
             RIDI_DEVICENAME = 0x20000007,
             RIDI_DEVICEINFO = 0x2000000b,
             PREPARSEDDATA = 0x20000005
+        }
+
+        public enum DataCommand : uint
+        {
+            RID_HEADER = 0x10000005, // Get the header information from the RAWINPUT structure.
+            RID_INPUT = 0x10000003   // Get the raw data from the RAWINPUT structure.
         }
 
         public static class HidDeviceType
@@ -442,14 +446,14 @@ namespace Resto.Framework.Common
         [DllImport("User32.dll", SetLastError = true)]
         public static extern uint GetRawInputDeviceInfo(IntPtr hDevice, RawInputDeviceInfo command, IntPtr pData, ref uint size);
 
-        [DllImport("User32.dll", CharSet = CharSet.Ansi, SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.I4)]
-        public static extern unsafe int GetRawInputData(void* hRawInput,
-            uint uiCommand,
-            byte* pData,
-            uint* pcbSize,
-            uint cbSizeHeader
-            );
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern int GetRawInputData(IntPtr hRawInput, DataCommand command, [Out] out InputData buffer, [In, Out] ref int size, int cbSizeHeader);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern int GetRawInputData(IntPtr hRawInput, DataCommand command, [Out] IntPtr pData, [In, Out] ref int size, int sizeHeader);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern uint SendInput(uint numberOfInputs, InputData[] inputs, int sizeOfInputStructure);
 
     }
 }
