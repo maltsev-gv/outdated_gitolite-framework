@@ -54,8 +54,9 @@ namespace Resto.Framework.UI.Common
 
         /// <summary>
         /// Вызывается при выборе таба
+        /// <paramref name="closing">Признак того, что по факту таб закрывают и его выбрали перед окончательным убийством</paramref>
         /// </summary>
-        public virtual void Focused(UserControl control) { }
+        public virtual void Focused(UserControl control, bool closing) { }
 
         /// <summary>
         /// Вызывается при потери фокуса у таба
