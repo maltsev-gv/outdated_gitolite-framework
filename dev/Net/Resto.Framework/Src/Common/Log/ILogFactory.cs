@@ -9,7 +9,7 @@ namespace Resto.Framework.Common
         void Configure(string logFileName, string logPattern);
         void Configure(string logFileName, string logPattern, FileAppender.LockingModelBase lockingModel);
         void Configure(string logFileName, string logPattern,
-                       FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress);
+                       FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress, int logFileAgeDays);
         void SetLogThreshold(string logThreshold);
         void InitForBack();
     }

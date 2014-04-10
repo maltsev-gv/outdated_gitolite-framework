@@ -18,6 +18,11 @@ namespace Resto.Framework.UI.Common
 
         private int maxRowAreaColumnWidthInTreeMode = 30;
         private bool mergeEmptyCellsInRowHeaderArea;
+        private SolidBrush cellBackColorSolidBrush;
+        private SolidBrush customTotalCellBackColorSolidBrush;
+        private Pen linesBackColorPen;
+        private StringFormat emptyStringFormat;
+        private Font totalFont;
 
         private BaseLayoutSaveHelper layoutHelper;
 
@@ -32,7 +37,7 @@ namespace Resto.Framework.UI.Common
             CustomFieldValueCells += OnCustomFieldValueCells;
             CustomDrawFieldValue += OnCustomDrawFieldValue;  
             FieldAreaChanged += OnFieldAreaChanged;
-            MouseMove += OnMouseMove;            
+            MouseMove += OnMouseMove;          
         }
 
         #endregion Constructor
@@ -94,6 +99,16 @@ namespace Resto.Framework.UI.Common
         #endregion Properties
 
         #region Overriden members
+
+        protected override void OnEndInit()
+        {
+            base.OnEndInit();
+
+            cellBackColorSolidBrush = new SolidBrush(PaintAppearance.Cell.BackColor);
+            customTotalCellBackColorSolidBrush = new SolidBrush(PaintAppearance.CustomTotalCell.BackColor);
+            linesBackColorPen = new Pen(PaintAppearance.Lines.BackColor);
+            emptyStringFormat = new StringFormat();
+        }
 
         protected override PivotGridViewInfoData CreateData()
         {
@@ -182,8 +197,8 @@ namespace Resto.Framework.UI.Common
                 {
                     Rectangle rec = e.Info.Bounds;
                     rec.Offset(-1, -1);
-                    e.Graphics.FillRectangle(new SolidBrush(e.ValueType == PivotGridValueType.Value ? PaintAppearance.Cell.BackColor : PaintAppearance.CustomTotalCell.BackColor), rec);
-                    e.Graphics.DrawRectangle(new Pen(PaintAppearance.Lines.BackColor), rec);
+                    e.Graphics.FillRectangle(e.ValueType == PivotGridValueType.Value ? cellBackColorSolidBrush : customTotalCellBackColorSolidBrush, rec);
+                    e.Graphics.DrawRectangle(linesBackColorPen, rec);
 
                     if (e.Info.Bounds.Width == maxRowAreaColumnWidthInTreeMode && TreeMode)
                     {
@@ -192,15 +207,19 @@ namespace Resto.Framework.UI.Common
                     }
                     else
                     {
-                        Rectangle recCell = new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, rec.Width, rec.Height);
+                        var recCell = new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, rec.Width, rec.Height);
                         if (e.ValueType != PivotGridValueType.Value)
                         {
+                            if (totalFont == null)
+                            {
+                                totalFont = new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold);
+                            }
                             // выделяем итоги жирным шрифтом
-                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold), e.Info.Appearance.GetStringFormat());
+                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, totalFont, e.Info.Appearance.GetStringFormat());
                         }
                         else
-                        {                            
-                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, new StringFormat());
+                        {
+                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, emptyStringFormat);
                         }
                     }
                     e.Painter.DrawIndicator(e.Info);
@@ -219,51 +238,6 @@ namespace Resto.Framework.UI.Common
         #region Public methods
 
         /// <summary>
-        /// Выполняет фильтрацию строк.
-        /// Удалённая ячейка строки, приводит к удалению всей строки.
-        /// </summary>
-        private void CustomFieldValueCellsFilter(PivotCustomFieldValueCellsEventArgs e, List<IPivotGridFilter> filters)
-        {
-            if (filters.Any())
-            {
-                filters.Where(f => f != null).ForEach(f => f.Prepare(e));
-            }
-
-            List<FieldValueCell> removedCells = new List<FieldValueCell>();
-
-            for (int i = e.GetCellCount(false) - 1; i >= 0; i--)
-            {
-                FieldValueCell cell = e.GetCell(false, i);
-
-                if (cell == null || cell.Field == null) continue;
-
-                if (mergeEmptyCellsInRowHeaderArea && Equals(cell.Value, null) && cell.ValueType == PivotGridValueType.CustomTotal)
-                {
-                    // скрываем итоги для пустых ячеек
-                    e.Remove(cell);
-                }
-
-                if (filters.Any())
-                {
-                    foreach (var filter in filters)
-                    {
-                        List<FieldValueCell> unnecessaryCell = filter.GetUnnecessaryCell(cell);
-
-                        if (unnecessaryCell != null)
-                        {
-                            removedCells.AddRange(unnecessaryCell);
-                        }
-                    }
-                }
-            }
-
-            if (removedCells.Any())
-            {
-                removedCells.Distinct().OrderBy(c => c.MinIndex).ForEach(c => e.Remove(c));
-            }
-        }
-
-        /// <summary>
         /// В зависимости от фалага вкл./выкл. компактный режим.
         /// </summary>
         public void EnableTreeMode(bool enable)
@@ -274,6 +248,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
+                totalFont = null;
                 if (TreeMode)
                 {
                     BestFit(PivotArea.RowArea);
@@ -385,6 +360,51 @@ namespace Resto.Framework.UI.Common
             var args = new PivotGridCustomFieldUniqueValuesEventArgs(field);
             OnCustomFieldUniqueValues(args);
             return args.Values;
+        }
+
+        /// <summary>
+        /// Выполняет фильтрацию строк.
+        /// Удалённая ячейка строки, приводит к удалению всей строки.
+        /// </summary>
+        private void CustomFieldValueCellsFilter(PivotCustomFieldValueCellsEventArgs e, List<IPivotGridFilter> filters)
+        {
+            if (filters.Any())
+            {
+                filters.Where(f => f != null).ForEach(f => f.Prepare(e));
+            }
+
+            var removedCells = new List<FieldValueCell>();
+
+            for (int i = e.GetCellCount(false) - 1; i >= 0; i--)
+            {
+                FieldValueCell cell = e.GetCell(false, i);
+
+                if (cell == null || cell.Field == null) continue;
+
+                if (mergeEmptyCellsInRowHeaderArea && Equals(cell.Value, null) && cell.ValueType == PivotGridValueType.CustomTotal)
+                {
+                    // скрываем итоги для пустых ячеек
+                    e.Remove(cell);
+                }
+
+                if (filters.Any())
+                {
+                    foreach (var filter in filters)
+                    {
+                        List<FieldValueCell> unnecessaryCell = filter.GetUnnecessaryCell(cell);
+
+                        if (unnecessaryCell != null)
+                        {
+                            removedCells.AddRange(unnecessaryCell);
+                        }
+                    }
+                }
+            }
+
+            if (removedCells.Any())
+            {
+                removedCells.Distinct().OrderBy(c => c.MinIndex).ForEach(c => e.Remove(c));
+            }
         }
 
         private bool MergeEmptyRowHeaderAreaCells(PivotCustomDrawFieldValueEventArgs e)
