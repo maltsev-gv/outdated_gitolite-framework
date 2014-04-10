@@ -8,6 +8,7 @@ namespace Resto.Framework.Common
 {
     public static partial class WinApi
     {
+        public const int WM_NULL = 0x00;
         public const int WM_TIMER = 0x0113;
         public const int WM_KEYFIRST = 0x0100;
         public const int WM_KEYDOWN = 0x0100;
