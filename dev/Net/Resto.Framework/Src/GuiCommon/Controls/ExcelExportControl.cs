@@ -329,19 +329,46 @@ namespace Resto.Framework.UI.Common
                 ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
-        public static string GetExportFileName()
+        private const string exportFileNameWithDateTimeFormat = "{0}{{{1}}}{2}";
+        private const string exportFileNameFormat = "{0}{1}";
+
+        public static string GetExportFileName(bool fileNameWithDateTime = false)
         {
             string fileName;
             try
             {
-                fileName = TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()) + Resources.ExcelExportControlDefaultExcelFileExtension;
+                if (fileNameWithDateTime)
+                    fileName = string.Format(exportFileNameWithDateTimeFormat,
+                        TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()),
+                        DateTime.Now.ToString("yyyy-MM-dd HH.mm"), Resources.ExcelExportControlDefaultExcelFileExtension);
+                else
+                    fileName = string.Format(exportFileNameFormat,
+                        TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()),
+                        Resources.ExcelExportControlDefaultExcelFileExtension);
             }
             catch
             {
-                fileName = GuidGenerator.Next() + Resources.ExcelExportControlDefaultExcelFileExtension;
+                if (fileNameWithDateTime)
+                    fileName =
+                        string.Format(exportFileNameWithDateTimeFormat,
+                        GuidGenerator.Next(), DateTime.Now.ToString("yyyy-MM-dd HH.mm"), Resources.ExcelExportControlDefaultExcelFileExtension);
+                else
+                    fileName = string.Format(exportFileNameFormat,
+                        GuidGenerator.Next(), Resources.ExcelExportControlDefaultExcelFileExtension);
             }
             return OfficeHelper.GetNormalizeFilePath(OfficeHelper.TEMP_FOLDER_RESTO, fileName);
         }
+
+        private string GetExportFileNameForCurrentControl()
+        {
+            return GetExportFileName(ExportFileNameWithDateTime);
+        }
+
+        /// <summary>
+        /// Задаем имя экспортируемого отчета в виде 'НАЗВАНИЕ_ТАБА{ДАТА_С_МИНУТАМИ}.xls'
+        /// </summary>
+        [DefaultValue(false)]
+        public bool ExportFileNameWithDateTime { get; set; }
 
         private void CheckObsoleteDataSources()
         {
@@ -486,9 +513,9 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private static string GetAdditionalFileName(int num)
+        private string GetAdditionalFileName(int num)
         {
-            string pathToFile = GetExportFileName();
+            string pathToFile = GetExportFileNameForCurrentControl();
             string mainFileName = Path.GetFileNameWithoutExtension(pathToFile);
             string ext = Path.GetExtension(pathToFile);
             string path = Path.GetDirectoryName(pathToFile);
@@ -602,7 +629,7 @@ namespace Resto.Framework.UI.Common
         {
             // формируем имя файла для экпорта
             ExportParams.ChangeFileName = true;
-            DoExport(GetExportFileName(), true, exportToXlsx);
+            DoExport(GetExportFileNameForCurrentControl(), true, exportToXlsx);
         }
 
         /// <summary>
