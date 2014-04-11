@@ -16,3 +16,7 @@ dev/Java/Framework/Licensing/build/
 *.user
 *.suo
 sys$command
+
+#Ресурсные файлы с переводами
+# Обычные ресурсные файлы
+*.??-??.resx

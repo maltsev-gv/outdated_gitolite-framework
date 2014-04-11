@@ -21,7 +21,7 @@ namespace Resto.Framework.UI.Common
 
         protected static decimal? GetDecimal(object value)
         {
-            if (value is decimal || value is float)
+            if (value is decimal || value is float || value is double)
                 return Convert.ToDecimal(value);
             if (value is string)
             {
@@ -55,7 +55,7 @@ namespace Resto.Framework.UI.Common
         {
             if (value is string)
                 return ValueIsValid((string)value);
-            if (value is decimal || value is int || value is float)
+            if (value is decimal || value is int || value is float || value is double)
                 return Convert.ToDecimal(value) <= MaxDecimalValue && Convert.ToDecimal(value) >= MinDecimalValue;
             return false;
         }
