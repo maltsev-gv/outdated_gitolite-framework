@@ -325,10 +325,10 @@ namespace Resto.Framework.Common
 
             var list = new List<string>
             {
-                string.Format("Caption: '{0}'", args.Caption), 
-                "Text", 
-                "-----------------", 
-                string.Format("{0}", args.Text), 
+                string.Format("Caption: '{0}'", args.Caption),
+                "Text",
+                "-----------------",
+                string.Format("{0}", args.Text),
                 "-----------------"
             };
 
@@ -553,6 +553,24 @@ namespace Resto.Framework.Common
         public static void SetTextBackColor(Control control, bool errorCondition)
         {
             control.BackColor = errorCondition ? ErrorBackColor : Color.White;
+        }
+
+        /// <summary>
+        /// Определение масштаба монитора (100%, 125%, 150%, пользовательский)
+        /// </summary>
+        /// <returns></returns>
+        public static int GetScreenScale()
+        {
+            using (Button btn = new Button())
+            {
+                int dpi;
+                using (Graphics g = btn.CreateGraphics())
+                {
+                    dpi = (int)g.DpiX;
+                }
+
+                return (int)Math.Round((dpi * 100) / (decimal)96);
+            }    
         }
 
         #endregion
