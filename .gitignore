@@ -16,3 +16,6 @@ dev/Java/Framework/Licensing/build/
 *.user
 *.suo
 sys$command
+
+#Новый csv, созданные Resgen'ом
+Resources/Translation/resources_new.csv
