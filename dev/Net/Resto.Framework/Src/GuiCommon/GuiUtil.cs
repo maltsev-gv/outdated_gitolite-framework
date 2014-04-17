@@ -558,7 +558,6 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Определение масштаба монитора (100%, 125%, 150%, пользовательский)
         /// </summary>
-        /// <returns></returns>
         public static int GetScreenScale()
         {
             using (Button btn = new Button())
