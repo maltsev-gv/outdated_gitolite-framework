@@ -18,5 +18,10 @@ dev/Java/Framework/Licensing/build/
 sys$command
 
 #Ресурсные файлы с переводами
-# Обычные ресурсные файлы
+#Обычные ресурсные файлы
 *.??-??.resx
+
+#Новый csv, созданный Resgen'ом
+Resources/Translation/resources_new.csv
+
+
