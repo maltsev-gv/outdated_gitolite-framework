@@ -54,9 +54,14 @@ namespace Resto.Framework.UI.Common
         public override bool ValueIsValid(object value)
         {
             if (value is string)
-                return ValueIsValid((string)value);
+            {
+                return ValueIsValid((string) value);
+            }
             if (value is decimal || value is int || value is float || value is double)
-                return Convert.ToDecimal(value) <= MaxDecimalValue && Convert.ToDecimal(value) >= MinDecimalValue;
+            {
+                var dValue = Convert.ToDecimal(value);
+                return dValue <= MaxDecimalValue && dValue >= MinDecimalValue && (dValue >= 0 || AllowNegativNumber);
+            }
             return false;
         }
 
