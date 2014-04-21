@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using Resto.Framework.Data;
 
@@ -102,7 +103,7 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             freezed = true;
 
             if (uninitializedEntities.Count > 0)
-                throw new UnitializedEntitiesAfterDeserializationException();
+                throw new UninitializedEntitiesAfterDeserializationException(uninitializedEntities.Values.Select(entity => new Pair<Guid, Type>(entity.Id, entity.GetType())));
         }
     }
 }
