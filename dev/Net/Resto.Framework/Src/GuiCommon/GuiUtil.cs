@@ -11,11 +11,7 @@ using DevExpress.XtraEditors;
 
 using JetBrains.Annotations;
 
-using Microsoft.Practices.ObjectBuilder2;
-
 using Resto.Framework.Properties;
-
-using RestSharp.Extensions;
 
 namespace Resto.Framework.Common
 {
@@ -169,10 +165,17 @@ namespace Resto.Framework.Common
                             }
                         };
                 }
-                return
-                    dialog.ShowMessageBoxDialog(new XtraMessageBoxArgs(owner, text, caption, buttons,
-                        icon.ToSystemIcon(),
-                        buttons.IndexOf(defaultButton)));
+
+                var args = new XtraMessageBoxArgs(owner, text, caption, buttons,
+                    icon.ToSystemIcon(),
+                    buttons.IndexOf(defaultButton));
+
+                // Контекстное меню для возможности копирование текста из MessageBox
+                var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
+                dialog.ContextMenu = new ContextMenu(new[] { item });
+                dialog.Tag = args;
+
+                return dialog.ShowMessageBoxDialog(args);
             }
         }
 
