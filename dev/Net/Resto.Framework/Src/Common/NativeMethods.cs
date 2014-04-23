@@ -89,6 +89,10 @@ namespace Resto.Framework.Common
         [DllImport("gdiplus.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
         public static extern int GdiplusStartup(out IntPtr token, ref StartupInput input, out StartupOutput output);
 
+        [return: MarshalAs(UnmanagedType.Bool)]
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        public static extern bool GlobalMemoryStatusEx([In] [Out] MemoryStatusEx lpBuffer);
+
         [DllImport("kernel32.dll")]
         public static extern IntPtr CopyMemory(IntPtr destination, IntPtr source, uint length);
 
@@ -223,6 +227,37 @@ namespace Resto.Framework.Common
 
             return result;
         }
+
+        #region Nested type: MemoryStatusEx
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
+        public class MemoryStatusEx
+        {
+            public uint Length;
+
+            public uint MemoryLoad;
+
+            public ulong TotalPhys;
+
+            public ulong AvailPhys;
+
+            public ulong TotalPageFile;
+
+            public ulong AvailPageFile;
+
+            public ulong TotalVirtual;
+
+            public ulong AvailVirtual;
+
+            public ulong AvailExtendedVirtual;
+
+            public MemoryStatusEx()
+            {
+                Length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx));
+            }
+        }
+
+        #endregion Nested type: MemoryStatusEx
 
         #region Nested type: ARGB
 
