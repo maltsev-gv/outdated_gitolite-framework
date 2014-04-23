@@ -7,6 +7,13 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class CommonConstants
     {
+        #region Front Common
+        /// <summary>
+        /// Максимальная длина комментариев во фронте (к удалению блюда, внесению/изъятию, к явкам и т.п.).
+        /// </summary>
+        public const int MaxCommentLength = 255;
+        #endregion
+
         #region Order
 
         /// <summary>
