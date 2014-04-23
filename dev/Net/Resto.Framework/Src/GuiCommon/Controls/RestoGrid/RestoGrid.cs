@@ -603,11 +603,9 @@ namespace Resto.Framework.UI.Common
 
         private void InitializeComponent()
         {
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
-            this.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
-            this.ResumeLayout(false);
-
+            contextMenuItems = new ToolStripItemCollection(
+                menu,
+                new ToolStripItem[0]);
         }
 
         private void RefreshView()
