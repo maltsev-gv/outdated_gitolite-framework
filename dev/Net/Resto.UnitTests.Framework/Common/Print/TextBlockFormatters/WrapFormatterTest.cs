@@ -1,6 +1,7 @@
 ﻿using Moq;
-using Resto.CashServer.Agent.Print.TextBlockFormatters;
 using NUnit.Framework;
+
+using Resto.Framework.Common.Print.TextBlockFormatters;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.TextBlockFormatters

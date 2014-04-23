@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
+
+using JetBrains.Annotations;
+
 using Wintellect.PowerCollections;
-using System.Linq;
 
 namespace Resto.Framework.Common
 {
@@ -364,7 +367,9 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("count", count, "Count must be greater than zero");
 
             var values = dict[key];
-            var valueWithCount = values.FirstOrDefault(v => v.Value.Equals(value));
+
+            var valueWithCount = TryGetValueWithCountFor(values, value);
+
             if (valueWithCount == null)
             {
                 values.Add(new ValueWithCount<TValue>(value, count));
@@ -390,7 +395,7 @@ namespace Resto.Framework.Common
                 return 0;
 
             var values = dict[key];
-            var valueWithCount = values.FirstOrDefault(v => v.Value.Equals(value));
+            var valueWithCount = TryGetValueWithCountFor(values, value);
             return valueWithCount == null ? 0 : valueWithCount.Count;
         }
 
@@ -428,7 +433,8 @@ namespace Resto.Framework.Common
             if (values.Count == 0)
                 throw new ArgumentOutOfRangeException("key", key, "Counting multi dictionary does not contains key 'key'");
 
-            var valueWithCount = values.FirstOrDefault(v => v.Value.Equals(value));
+            var valueWithCount = TryGetValueWithCountFor(values, value);
+
             if (valueWithCount == null || valueWithCount.Count < count)
                 throw new ArgumentOutOfRangeException("count", count, "Count must be less or equal than actual values count");
 
@@ -448,7 +454,29 @@ namespace Resto.Framework.Common
         /// <returns>Список значений для ключа <paramref name="key"/></returns>
         public IList<TValue> Get(TKey key)
         {
-            return dict[key].Select(v => v.Value).ToList();
+            var values = dict[key];
+
+            var result = new List<TValue>(values.Count);
+            // ReSharper disable once LoopCanBeConvertedToQuery
+            foreach (var value in values)
+                result.Add(value.Value);
+
+            return result;
+        }
+
+        [CanBeNull, Pure]
+        private static ValueWithCount<TValue> TryGetValueWithCountFor([NotNull] IEnumerable<ValueWithCount<TValue>> values, TValue value)
+        {
+            Debug.Assert(values != null);
+
+            // ReSharper disable once LoopCanBeConvertedToQuery
+            foreach (var val in values)
+            {
+                if (val.Value.Equals(value))
+                    return val;
+            }
+
+            return null;
         }
         #endregion
 

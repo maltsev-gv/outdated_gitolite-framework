@@ -3,7 +3,7 @@ using System.Linq;
 using System.Text;
 using NUnit.Framework;
 using Moq;
-using Resto.CashServer.Agent.Print.Alignment;
+using Resto.Framework.Common.Print.Alignment;
 using Resto.Framework.Common.Print.VirtualTape;
 using Resto.Framework.Testing;
 

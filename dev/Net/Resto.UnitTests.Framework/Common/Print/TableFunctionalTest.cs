@@ -2,10 +2,10 @@
 using System.Xml.Linq;
 using NUnit.Framework;
 using Moq;
-using Resto.CashServer.Agent.Print.Tags;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.Tags;
+using Resto.Framework.Common.Print.Tags.Xml;
 using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print

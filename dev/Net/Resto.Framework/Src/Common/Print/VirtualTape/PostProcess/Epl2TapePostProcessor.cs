@@ -3,11 +3,10 @@ using System.Linq;
 using System.Text;
 using System.Globalization;
 using System.Collections.Generic;
-using Resto.Framework.Common;
 
 using Debug = System.Diagnostics.Debug;
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 {    
     /// <summary>
     /// Постпроцессор ленты преобразующий строки ленты в команды Epl2

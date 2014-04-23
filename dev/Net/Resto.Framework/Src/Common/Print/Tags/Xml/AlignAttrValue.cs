@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.Framework.Common.Print.Tags.Xml
 {
     internal enum AlignAttrValue
     {

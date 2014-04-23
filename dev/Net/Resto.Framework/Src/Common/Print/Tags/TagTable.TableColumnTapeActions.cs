@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Resto.CashServer.Agent.Print.Tags
+namespace Resto.Framework.Common.Print.Tags
 {
     public sealed partial class TagTable
     {
