@@ -737,6 +737,9 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void PerformDefaultExport(string exportFilePath, bool exportToXlsx = false)
         {
+            if (ExportParams.ChangeFileName)
+                exportFilePath = ExportParams.GetFileNameWithDateTime(exportFilePath);
+
             // .. экпортируем с помощью стандартного механизма DevExpress
             link.CreateDocument();
             try

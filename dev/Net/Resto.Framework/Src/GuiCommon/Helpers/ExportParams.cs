@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -6,12 +6,13 @@ using System.IO;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
     /// <summary>
-    /// Класс-описатель параметров экспорта в Excel.
+    /// РљР»Р°СЃСЃ-РѕРїРёСЃР°С‚РµР»СЊ РїР°СЂР°РјРµС‚СЂРѕРІ СЌРєСЃРїРѕСЂС‚Р° РІ Excel.
     /// </summary>
     internal sealed class ExportParams
     {
@@ -19,38 +20,38 @@ namespace Resto.Framework.UI.Common.ExcelExport
         {
             Modes = ExportModes.Default;
         }
-      
+
         public CancellationTokenSource CancellationTokenSource { get; set; }
 
         /// <summary>
-        /// Поток, содержащий настройки грида из которого нужно произвести экспорт
+        /// РџРѕС‚РѕРє, СЃРѕРґРµСЂР¶Р°С‰РёР№ РЅР°СЃС‚СЂРѕР№РєРё РіСЂРёРґР° РёР· РєРѕС‚РѕСЂРѕРіРѕ РЅСѓР¶РЅРѕ РїСЂРѕРёР·РІРµСЃС‚Рё СЌРєСЃРїРѕСЂС‚
         /// </summary>
-        public Stream LayoutSettings { get; set;}
+        public Stream LayoutSettings { get; set; }
 
         /// <summary>
-        /// Источник данных грида
+        /// РСЃС‚РѕС‡РЅРёРє РґР°РЅРЅС‹С… РіСЂРёРґР°
         /// </summary>
         public ICollection<IList> GridData { get; set; }
 
         /// <summary>
-        /// Индекс выделенной строки в исходном гриде
+        /// РРЅРґРµРєСЃ РІС‹РґРµР»РµРЅРЅРѕР№ СЃС‚СЂРѕРєРё РІ РёСЃС…РѕРґРЅРѕРј РіСЂРёРґРµ
         /// </summary>
-        public int SelectedRowInd { get; set;}
+        public int SelectedRowInd { get; set; }
 
         /// <summary>
-        /// Изменять ли имя файла при экспорте
+        /// РР·РјРµРЅСЏС‚СЊ Р»Рё РёРјСЏ С„Р°Р№Р»Р° РїСЂРё СЌРєСЃРїРѕСЂС‚Рµ
         /// </summary>
         public static bool ChangeFileName { get; set; }
 
         /// <summary>
-        /// Тип грида
+        /// РўРёРї РіСЂРёРґР°
         /// </summary>
         public bool IsBandedGridView { get; set; }
 
         private string exportFileName;
         /// <summary>
-        /// Имя экспортного файла. Если не задано - генерируется случайным образом.
-        /// Если задано - добавляется дата/время для обеспечения уникальности
+        /// РРјСЏ СЌРєСЃРїРѕСЂС‚РЅРѕРіРѕ С„Р°Р№Р»Р°. Р•СЃР»Рё РЅРµ Р·Р°РґР°РЅРѕ - РіРµРЅРµСЂРёСЂСѓРµС‚СЃСЏ СЃР»СѓС‡Р°Р№РЅС‹Рј РѕР±СЂР°Р·РѕРј.
+        /// Р•СЃР»Рё Р·Р°РґР°РЅРѕ - РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РґР°С‚Р°/РІСЂРµРјСЏ РґР»СЏ РѕР±РµСЃРїРµС‡РµРЅРёСЏ СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚Рё
         /// </summary>
         public string ExportFileName
         {
@@ -63,21 +64,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
                 else if (ChangeFileName)
                 {
-                    string dirName = Path.GetDirectoryName(value) + "\\";
-                    if (String.IsNullOrEmpty(dirName))
-                        dirName = OfficeHelper.TEMP_FOLDER_RESTO;
-                    string fileName = Path.GetFileNameWithoutExtension(value);
-                    string extension = Path.GetExtension(value);
-                    if (String.IsNullOrEmpty(extension))
-                    {
-                        extension = OfficeFileExt.ofExcelDocument;
-                    }
-                    exportFileName = String.Concat(
-                        dirName,
-                        fileName,
-                        " ",
-                        DateTime.Now.ToString("dd.MM.yyyy HH.mm.ss"),
-                        extension);
+                    exportFileName = GetFileNameWithDateTime(value);
                 }
                 else
                 {
@@ -87,25 +74,25 @@ namespace Resto.Framework.UI.Common.ExcelExport
         }
 
         /// <summary>
-        /// Прогресс-бар
+        /// РџСЂРѕРіСЂРµСЃСЃ-Р±Р°СЂ
         /// </summary>
         public IProgressForm Progress { get; set; }
 
         /// <summary>
-        /// Показывать ли Excel после экспорта
+        /// РџРѕРєР°Р·С‹РІР°С‚СЊ Р»Рё Excel РїРѕСЃР»Рµ СЌРєСЃРїРѕСЂС‚Р°
         /// </summary>
         public bool ShowExcel { get; set; }
 
         /// <summary>
-        /// Режим экспорта (набор флагов из ExportModes)
+        /// Р РµР¶РёРј СЌРєСЃРїРѕСЂС‚Р° (РЅР°Р±РѕСЂ С„Р»Р°РіРѕРІ РёР· ExportModes)
         /// </summary>
         public ExportModes Modes { get; set; }
 
-        public CustomColumnSortEventHandler CustomSortDelegate { get; set;}
+        public CustomColumnSortEventHandler CustomSortDelegate { get; set; }
 
-        public CustomColumnDataEventHandler UnboundDataDelegate { get; set;}
+        public CustomColumnDataEventHandler UnboundDataDelegate { get; set; }
 
-        public RowCellStyleEventHandler CellStyleDelegate { get; set;}
+        public RowCellStyleEventHandler CellStyleDelegate { get; set; }
 
         public CustomSummaryEventHandler CustomSummaryDelegate { get; set; }
 
@@ -117,18 +104,40 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         public Dictionary<string, IFormatProvider> ColumnsFormatProviders { get; set; }
 
-        public IList<string> ReportsCaptions { get; set;}
+        public IList<string> ReportsCaptions { get; set; }
 
         public IList<IList<string>> ReportsCaptionDetails { get; set; }
 
         /// <summary>
-        /// Коллекция дополнительных обработчиков книг Excel.
-        /// Если коллекция непустая, входящие в нее обработчики будут применены к полученному
-        /// файлу книги Excel.
+        /// РљРѕР»Р»РµРєС†РёСЏ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹С… РѕР±СЂР°Р±РѕС‚С‡РёРєРѕРІ РєРЅРёРі Excel.
+        /// Р•СЃР»Рё РєРѕР»Р»РµРєС†РёСЏ РЅРµРїСѓСЃС‚Р°СЏ, РІС…РѕРґСЏС‰РёРµ РІ РЅРµРµ РѕР±СЂР°Р±РѕС‚С‡РёРєРё Р±СѓРґСѓС‚ РїСЂРёРјРµРЅРµРЅС‹ Рє РїРѕР»СѓС‡РµРЅРЅРѕРјСѓ
+        /// С„Р°Р№Р»Сѓ РєРЅРёРіРё Excel.
         /// </summary>
         public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; set; }
 
         public IList<string> ExportedFilesName { get; set; }
+
+        /// <summary>
+        /// Рљ РёРјРµРЅРё С„Р°Р№Р»Р° РґРѕР±Р°РІР»СЏРµРј РІСЂРµРјСЏ РґР»СЏ РѕР±РµСЃРїРµС‡РµРЅРёСЏ СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚Рё.
+        /// </summary>
+        public static string GetFileNameWithDateTime([NotNull] string pathToFile)
+        {
+            var dirName = Path.GetDirectoryName(pathToFile) + "\\";
+            if (String.IsNullOrEmpty(dirName))
+                dirName = OfficeHelper.TEMP_FOLDER_RESTO;
+            var fileName = Path.GetFileNameWithoutExtension(pathToFile);
+            var extension = Path.GetExtension(pathToFile);
+            if (String.IsNullOrEmpty(extension))
+            {
+                extension = OfficeFileExt.ofExcelDocument;
+            }
+            return String.Concat(
+                dirName,
+                fileName,
+                " ",
+                DateTime.Now.ToString("dd.MM.yyyy HH.mm.ss"),
+                extension);
+        }
 
     }
 }
