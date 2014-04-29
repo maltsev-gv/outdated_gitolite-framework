@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using NUnit.Framework;
 using Resto.Framework.Common;
 using Resto.Framework.Testing;
@@ -38,5 +39,30 @@ namespace Resto.UnitTests.Framework.Common.Helpers
             dic.Remove(pair => true);
             EnumerableAssert.AreEqual(new Dictionary<int, int>(), dic);
         }
+
+        #region TryGetValue
+        [Test]
+        public void DictionaryHelper_TryGetValue_NullArgGoesToException()
+        {
+            Dictionary<int, string> nullDict = null;
+            var dict = new Dictionary<string, string>{ { "1", "One" } };
+
+            Assert.That(() => nullDict.TryGetValue(42), Throws.Exception.InstanceOf<ArgumentNullException>());
+            Assert.That(() => dict.TryGetValue(null), Throws.Exception.InstanceOf<ArgumentNullException>());
+        }
+
+        [Test]
+        public void DictionaryHelper_TryGetValue()
+        {
+            var dict = new Dictionary<string, string> { { "1", "One" } };
+
+            var resultWithValue = dict.TryGetValue("1");
+            var resultWithoutValue = dict.TryGetValue("42");
+
+            Assert.That(resultWithValue.HasValue);
+            Assert.That(resultWithValue.Value, Is.EqualTo("One"));
+            Assert.That(resultWithoutValue.IsEmpty);
+        }
+        #endregion
     }
 }

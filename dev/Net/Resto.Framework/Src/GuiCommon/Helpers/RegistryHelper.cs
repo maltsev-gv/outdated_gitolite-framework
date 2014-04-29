@@ -1,66 +1,89 @@
-using System;
 using System.IO;
 using Microsoft.Win32;
+
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
     public static class RegistryHelper
     {
-        /// <summary>
-        /// Проверка наличия в системе COM-объекта c заданным ProgID
-        /// </summary>
-        /// <param name="progID">ProgID объекта</param>
-        /// <param name="isInprocServer">Является ли объект Inproc-сервером</param>
-        /// <returns>результат проверки</returns>
-        public static bool CheckLibByProgID(string progID, bool isInprocServer)
-        {
-            // проверяем правильность регистрации в реестре
-            string filter = String.Format("{0}\\Clsid", progID);
-            RegistryKey key;
-            string clsid;
-            using (key = Registry.ClassesRoot.OpenSubKey(filter, false))
-            {
-                if (key == null)
-                    return false;
-                clsid = key.GetValue(String.Empty).ToString();
-            }
-            filter = isInprocServer 
-                ? String.Format("CLSID\\{0}\\InprocServer32", clsid) 
-                : String.Format("CLSID\\{0}\\LocalServer32", clsid);
+        #region Methods
 
-            // проверяем наличие на диске
-            string dllPath;
-            using (key = Registry.ClassesRoot.OpenSubKey(filter, false))
+        /// <summary>
+        /// Р§С‚РµРЅРёРµ РєР»СЋС‡Р° СЂРµРµСЃС‚СЂР°
+        /// </summary>
+        /// <remarks>
+        /// РџРѕРёСЃРє РІС‹РїРѕР»РЅСЏРµС‚СЃСЏ РїРѕ Р·Р°РїРёСЃСЏРј СЂРµРµСЃС‚СЂР° РґР»СЏ 32-С… Рё 64-С… Р±РёС‚РЅС‹Рј СЂР°Р·РґРµР»Р°Рј СЂРµРµСЃС‚СЂР°
+        /// </remarks>
+        /// <param name="hive">РЈР·РµР» СЂРµРµСЃС‚Р°</param>
+        /// <param name="filter">РџРѕРґРєР»СЋС‡ СЂРµРµСЃС‚СЂР°</param>
+        /// <returns>Р—РЅР°С‡РµРЅРёРµ РєР»СЋС‡Р°</returns>
+        public static string GetKeyValue(RegistryHive hive, string filter)
+        {
+            var view64 = RegistryKey.OpenBaseKey(RegistryHive.ClassesRoot, RegistryView.Registry64);
+            var view32 = RegistryKey.OpenBaseKey(RegistryHive.ClassesRoot, RegistryView.Registry32);
+
+            using (var key64 = view64.OpenSubKey(filter, false))
             {
-                if (key == null)
-                    return false;
-                dllPath = key.GetValue(String.Empty).ToString().Split('/')[0].Trim(new[]{' ', '\"'});
+                using (var key32 = view32.OpenSubKey(filter, false))
+                {
+                    var key = key64 ?? key32;
+
+                    if (key == null)
+                    {
+                        return null;
+                    }
+
+                    return key.GetValue(string.Empty) as string;
+                }
             }
-            return File.Exists(dllPath);
         }
 
         /// <summary>
-        /// Проверка наличия в системе компонента c заданным CLSID
+        /// РџСЂРѕРІРµСЂРєР° РЅР°Р»РёС‡РёСЏ РІ СЃРёСЃС‚РµРјРµ COM-РѕР±СЉРµРєС‚Р° c Р·Р°РґР°РЅРЅС‹Рј ProgID
         /// </summary>
-        /// <param name="sCLSID">CLSID компонента</param>
-        /// <param name="isInprocServer">Является ли объект Inproc-сервером</param>
-        /// <returns>результат проверки</returns>
-        public static bool CheckLibByCLSID(string sCLSID, bool isInprocServer)
+        /// <param name="progId">ProgID РѕР±СЉРµРєС‚Р°</param>
+        /// <param name="isInprocServer">РЇРІР»СЏРµС‚СЃСЏ Р»Рё РѕР±СЉРµРєС‚ Inproc-СЃРµСЂРІРµСЂРѕРј</param>
+        /// <returns>СЂРµР·СѓР»СЊС‚Р°С‚ РїСЂРѕРІРµСЂРєРё</returns>
+        public static bool CheckLibByProgId(string progId, bool isInprocServer)
         {
-            // проверяем правильность регистрации в реестре
+            var clsid = GetKeyValue(RegistryHive.ClassesRoot, string.Format("{0}\\Clsid", progId));
+
+            if (clsid.IsNullOrEmpty())
+            {
+                return false;
+            }
+
+            return CheckLibByClsid(clsid, isInprocServer);
+        }
+
+        /// <summary>
+        /// РџСЂРѕРІРµСЂРєР° РЅР°Р»РёС‡РёСЏ РІ СЃРёСЃС‚РµРјРµ РєРѕРјРїРѕРЅРµРЅС‚Р° c Р·Р°РґР°РЅРЅС‹Рј CLSID
+        /// </summary>
+        /// <param name="clsid">CLSID РєРѕРјРїРѕРЅРµРЅС‚Р°</param>
+        /// <param name="isInprocServer">РЇРІР»СЏРµС‚СЃСЏ Р»Рё РѕР±СЉРµРєС‚ Inproc-СЃРµСЂРІРµСЂРѕРј</param>
+        /// <returns>СЂРµР·СѓР»СЊС‚Р°С‚ РїСЂРѕРІРµСЂРєРё</returns>
+        public static bool CheckLibByClsid(string clsid, bool isInprocServer)
+        {
+            // РїСЂРѕРІРµСЂСЏРµРј РїСЂР°РІРёР»СЊРЅРѕСЃС‚СЊ СЂРµРіРёСЃС‚СЂР°С†РёРё РІ СЂРµРµСЃС‚СЂРµ
             string filter = isInprocServer
-                ? String.Format("CLSID\\{0}\\InprocServer32", sCLSID)
-                : String.Format("CLSID\\{0}\\LocalServer32", sCLSID);
-            
-            string dllPath;
-            using (RegistryKey key = Registry.ClassesRoot.OpenSubKey(filter, false))
+                ? string.Format("CLSID\\{0}\\InprocServer32", clsid)
+                : string.Format("CLSID\\{0}\\LocalServer32", clsid);
+
+            string dllPath = GetKeyValue(RegistryHive.ClassesRoot, filter);
+
+            if (dllPath.IsNullOrEmpty())
             {
-                if (key == null)
-                    return false;
-                dllPath = key.GetValue(String.Empty).ToString().Split('/')[0].Trim(new[] { ' ', '\"' });
+                return false;
             }
-            // проверяем наличие на диске
+
+            dllPath = dllPath.Split('/')[0].Trim(new[] { ' ', '\"' });
+
+            // РџСЂРѕРІРµСЂСЏРµРј РЅР°Р»РёС‡РёРµ РёСЃРїРѕР»РЅСЏРµРјРѕРіРѕ С„Р°Р№Р»Р° РЅР° РґРёСЃРєРµ.
+            // РџСЂРёР»РѕР¶РµРЅРёРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ СѓСЃС‚Р°РЅРѕРІР»РµРЅРѕ, РЅРѕ СЃР°Рј С„Р°Р№Р» СѓРґР°Р»РµРЅ
             return File.Exists(dllPath);
         }
+
+        #endregion
     }
 }
