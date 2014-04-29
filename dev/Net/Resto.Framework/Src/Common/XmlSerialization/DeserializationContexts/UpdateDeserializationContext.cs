@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using Resto.Framework.Data;
 
@@ -15,6 +16,9 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 
         private readonly Dictionary<Guid, PersistedEntity> uninitializedEntities =
             new Dictionary<Guid, PersistedEntity>();
+
+        // заморожена ли запись в кэш
+        private bool freezed;
 
         public UpdateDeserializationContext([CanBeNull] IBaseEntityManager entityManager)
         {
@@ -36,6 +40,8 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             if (type == null)
                 throw new ArgumentNullException("type");
 
+            VerifyIsNotFreezed();
+
             PersistedEntity result;
             if (persistedEntities.TryGetValue(id, out result))
                 return result;
@@ -54,6 +60,8 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             if (type.IsInterface)
                 throw new ArgumentException("Interfaces are not supported, use class type.");
 
+            VerifyIsNotFreezed();
+
             if (entityManager != null && entityManager.Contains(id))
                 return entityManager.Get(id);
 
@@ -65,15 +73,9 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             if (entity == null)
                 throw new ArgumentNullException("entity");
 
+            VerifyIsNotFreezed();
+
             uninitializedEntities.Remove(entity.Id);
-        }
-
-        public void AddUninitializedEntity([NotNull] PersistedEntity entity)
-        {
-            if (entity == null)
-                throw new ArgumentNullException("entity");
-
-            uninitializedEntities[entity.Id] = entity;
         }
 
         [CanBeNull]
@@ -87,6 +89,21 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
                 return entityManager.Get(id);
 
             return null;
+        }
+
+        private void VerifyIsNotFreezed()
+        {
+            if (freezed)
+                throw new InvalidOperationException("Cache is already freezed.");
+        }
+
+        public void Freeze()
+        {
+            VerifyIsNotFreezed();
+            freezed = true;
+
+            if (uninitializedEntities.Count > 0)
+                throw new UninitializedEntitiesAfterDeserializationException(uninitializedEntities.Values.Select(entity => new Pair<Guid, Type>(entity.Id, entity.GetType())));
         }
     }
 }
