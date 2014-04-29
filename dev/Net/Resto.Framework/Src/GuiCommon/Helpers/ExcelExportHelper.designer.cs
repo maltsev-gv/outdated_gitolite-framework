@@ -2,7 +2,7 @@ using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
-    partial class excelExportHelperDummyForm
+    partial class ExcelExportHelperDummyForm
     {
         /// <summary>
         /// Required designer variable.
@@ -48,7 +48,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             this.ClientSize = new System.Drawing.Size(662, 475);
             this.Controls.Add(this.gridExportDummy);
             this.Location = new System.Drawing.Point(5000, 5000);
-            this.Name = "excelExportHelperDummyForm";
+            this.Name = "ExcelExportHelperDummyForm";
             this.RightToLeftLayout = true;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
