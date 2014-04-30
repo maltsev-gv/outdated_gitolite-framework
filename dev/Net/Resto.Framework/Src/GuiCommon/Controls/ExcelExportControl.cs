@@ -8,28 +8,21 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
+
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraTreeList;
+
+using log4net;
+
 using Resto.Framework.Common;
 using Resto.Framework.Properties;
 using Resto.Framework.UI.Common.ExcelExport;
-using log4net;
 
 namespace Resto.Framework.UI.Common
 {
-    public delegate void ExcelExportCallback(string filename);
-    public delegate void BeforeExport();
-    public delegate void AfterExport();
-
-    public enum ExcelExportControlMode
-    {
-        SINGLE_BUTTON,
-        MENU
-    }
-
     /// <summary>
     /// Позволяет экспортировать данные в файл Microsoft Excel.
     /// 
@@ -46,47 +39,56 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public partial class ExcelExportControl : XtraUserControl
     {
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(ExcelExportControl));
+        #region Enums
 
-        private GridControl _grid;
-        private TreeList _list;
+        public enum ButtonViewMode
+        {
+            /// <summary>
+            /// Элемент отображается в виде кнопки
+            /// </summary>
+            SingleButton,
 
-        private IPrintable dataSource;
+            /// <summary>
+            /// Элемен отображается в виде выпадающего меню
+            /// </summary>
+            Menu
+        }
+
+        #endregion
+
+        #region Fields
+
+        private static readonly ILog LOG = LogManager.GetLogger(typeof (ExcelExportControl));
 
         private readonly IList<GridView> additionalDataSources = new List<GridView>();
 
         private readonly PrintingSystem ps = new PrintingSystem();
+
+        private IPrintable dataSource;
+
+        private GridControl grid;
+
         private PrintableComponentLink link;
-        public event CreateAreaEventHandler Link_CreateDetailArea;
-        public event CreateAreaEventHandler Link_CreateDetailFooterArea;
-        public event CreateAreaEventHandler Link_CreateDetailHeaderArea;
-        public event CreateAreaEventHandler Link_CreateInnerPageFooterArea;
-        public event CreateAreaEventHandler Link_CreateInnerPageHeaderArea;
-        public event CreateAreaEventHandler Link_CreateReportFooterArea;
-        public event CreateAreaEventHandler Link_CreateReportHeaderArea;
-        public event BeforeExport BeforeExport;
-        public event AfterExport AfterExport;
+
+        private TreeList list;
+
+        private ButtonViewMode mode = ButtonViewMode.SingleButton;
+
+        /// <summary>
+        /// Контекстное меню. Отображается в режиме элемента <see cref="Menu"/>
+        /// </summary>
+        private ContextMenuStrip popupMenu;
+
+        #endregion
+
+        #region Constructors
 
         public ExcelExportControl()
         {
             InitializeComponent();
-            DoSetMode(ExcelExportControlMode.SINGLE_BUTTON);
+            DoSetMode(ButtonViewMode.SingleButton);
             Load += ExcelExportControl_Load;
         }
-
-        void ExcelExportControl_Load(object sender, EventArgs e)
-        {
-            Button.Enabled = true;
-        }
-
-        [Localizable(true)]
-        public string Caption
-        {
-            get { return Button.Text; }
-            set { Button.Text = value; }
-        }
-
-        #region Constructor(s)
 
         [Obsolete("Use ExcelExportControl(IPrintable dataSource, string header) constructor")]
         public ExcelExportControl(GridControl grid, string header)
@@ -108,115 +110,48 @@ namespace Resto.Framework.UI.Common
         {
             DataSource = dataSource;
             Header = header;
-        } 
-
-        #endregion
-
-        #region events
-
-        private void link_CreateReportFooterArea(object sender, CreateAreaEventArgs e)
-        {
-            if (Link_CreateReportFooterArea != null)
-                Link_CreateReportFooterArea(sender, e);
-        }
-
-        private void link_CreateInnerPageHeaderArea(object sender, CreateAreaEventArgs e)
-        {
-            if (Link_CreateInnerPageHeaderArea != null)
-                Link_CreateInnerPageHeaderArea(sender, e);
-        }
-
-        private void link_CreateInnerPageFooterArea(object sender, CreateAreaEventArgs e)
-        {
-            if (Link_CreateInnerPageFooterArea != null)
-                Link_CreateInnerPageFooterArea(sender, e);
-        }
-
-        private void link_CreateDetailHeaderArea(object sender, CreateAreaEventArgs e)
-        {
-            if (Link_CreateDetailHeaderArea != null)
-                Link_CreateDetailHeaderArea(sender, e);
-        }
-
-        private void link_CreateDetailFooterArea(object sender, CreateAreaEventArgs e)
-        {
-            if (Link_CreateDetailFooterArea != null)
-                Link_CreateDetailFooterArea(sender, e);
-        }
-
-        private void link_CreateDetailArea(object sender, CreateAreaEventArgs e)
-        {
-            if (Link_CreateDetailArea != null)
-                Link_CreateDetailArea(sender, e);
         }
 
         #endregion
 
-        private void InitPrintableLink(IPrintable printable)
+        #region Properties
+
+        /// <summary>
+        /// Текст, отображаемый на кнопке
+        /// </summary>
+        [Browsable(true)]
+        [Category("Айко")]
+        [Localizable(true)]
+        [Description("Текст, отображаемый на кнопке")]
+        public string Caption
         {
-            link = new PrintableComponentLink(ps) { Component = printable };
-            link.CreateReportHeaderArea += link_CreateReportHeaderArea;
-            link.CreateDetailArea += link_CreateDetailArea;
-            link.CreateDetailFooterArea += link_CreateDetailFooterArea;
-            link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
-            link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
-            link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
-            link.CreateReportFooterArea += link_CreateReportFooterArea;
-            link.Margins = new Margins(10, 10, 10, 10);
-            link.Landscape = true;
+            get { return Button.Text; }
+            set { Button.Text = value; }
         }
 
-        private ExcelExportControlMode mode = ExcelExportControlMode.SINGLE_BUTTON;
-
-        [DefaultValue(ExcelExportControlMode.SINGLE_BUTTON)]
-        public ExcelExportControlMode Mode {
+        /// <summary>
+        /// Режим отображения компонента (кнопка или выпадающее меню)
+        /// </summary>
+        [Browsable(true)]
+        [Category("Айко")]
+        [DefaultValue(ButtonViewMode.SingleButton)]
+        [Description("Режим отображения компонента (кнопка или выпадающее меню)")]
+        public ButtonViewMode Mode
+        {
             get { return mode; }
             set
             {
-                if (mode == value) return;
+                if (mode == value)
+                {
+                    return;
+                }
                 DoSetMode(value);
             }
         }
 
-        private void DoSetMode(ExcelExportControlMode newValue)
-        {
-            switch (newValue)
-            {
-                case ExcelExportControlMode.SINGLE_BUTTON:
-                    if (Button != null)
-                    {
-                        Button.Image = Resources.Excel;
-                        Button.ImageLocation = ImageLocation.Default;
-                        Button.Click -= Button_Click_MenuMode;
-                        Button.Click += Button_Click_SingleMode;
-                        popupMenu = null;
-                    }
-                    break;
-                case ExcelExportControlMode.MENU:
-                    if (Button != null)
-                    {
-                        Button.Image = Resources.Down;
-                        Button.ImageLocation = ImageLocation.MiddleRight;
-                        Button.Click -= Button_Click_SingleMode;
-                        Button.Click += Button_Click_MenuMode;
-
-                        InitPopupMenu();
-                    }
-                    break;
-                default:
-                    throw new NotSupportedException("Unsupported ExcelExportControlMode: " + newValue);
-            }
-
-            mode = newValue;
-        }
-
-        private void InitPopupMenu()
-        {
-            popupMenu = new ContextMenuStrip();
-            popupMenu.Items.Add(new ToolStripMenuItem(Resources.ExcelExportToXLS, null, (s, e) => Export()));
-            popupMenu.Items.Add(new ToolStripMenuItem(Resources.ExcelExportToXLSX, null, (s, e) => Export(true)));
-        }
-
+        /// <summary>
+        /// Элемент печати "Дерево"
+        /// </summary>
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -224,10 +159,13 @@ namespace Resto.Framework.UI.Common
         [Obsolete("Use ExcelExportControl.DataSource property")]
         public TreeList List
         {
-            get { return _list; }
-            set { _list = value; }
+            get { return list; }
+            set { list = value; }
         }
 
+        /// <summary>
+        /// Элемент печати "Таблица"
+        /// </summary>
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -235,10 +173,13 @@ namespace Resto.Framework.UI.Common
         [Obsolete("Use ExcelExportControl.DataSource property")]
         public GridControl Grid
         {
-            get { return _grid; }
-            set { _grid = value; }
+            get { return grid; }
+            set { grid = value; }
         }
 
+        /// <summary>
+        /// Источник данных 
+        /// </summary>
         [DefaultValue(null)]
         public IPrintable DataSource
         {
@@ -251,6 +192,13 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Коллекция наборов данных, которые будут представлены на отдельных
+        /// листах Excel (sheet). Вид представления указывается через <see cref="DataSource"/>
+        /// </summary>
+        [DefaultValue(null)]
+        public IList<ExcelSheetInfo> Sheets { get; set; }
+
+        /// <summary>
         /// Задает набор пост-обработчиков книг Excel, которые будут выполнены после экспорта.
         /// Может быть null, если дополнительная обработка не нужна.
         /// </summary>
@@ -260,14 +208,25 @@ namespace Resto.Framework.UI.Common
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IEnumerable<IWorkbookPostProcessor> AdditionalProcessors { get; set; }
 
+        /// <summary>
+        /// Текст, отображаемый в шапке отчета
+        /// </summary>
+        [Browsable(true)]
+        [Category("Айко")]
         [Localizable(true)]
+        [Description("Текст, отображаемый в шапке отчета")]
         public string Header { get; set; }
+
         /// <summary>
         /// Функция, определяющая фильтрацию выводимых данных
         /// (фильтрация дополнительная к той что отображает грид)
         /// </summary>
         public Func<object, bool> Filter { get; set; }
 
+        /// <summary>
+        /// Дополнительные строки, выводимые в шапке отчета
+        /// В отличие от <see cref="Header"/> печатаются более мелким шрифтом
+        /// </summary>
         [DefaultValue(null)]
         [Browsable(false)]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -286,7 +245,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Признак использования форматирования при экспорте в старом формате.
+        /// Признак использования форматирования при экспорта в старом формате.
         /// </summary>
         [DefaultValue(false)]
         public bool UseCurrentFormat { get; set; }
@@ -297,6 +256,186 @@ namespace Resto.Framework.UI.Common
         [DefaultValue(false)]
         public bool UseDefaultExport { get; set; }
 
+        /// <summary>
+        /// Кнопка элемента 
+        /// Добавлена в свойства для возможности дополнительной настройки при необходимости
+        /// </summary>
+        public SimpleButton ExportButton
+        {
+            get { return Button; }
+        }
+
+        #endregion
+
+        #region Events
+
+        /// <summary>
+        /// Событие генерируется перед формированием отчета
+        /// </summary>
+        public event Action AfterExport;
+
+        /// <summary>
+        /// Событие генерируется после формирования отчета
+        /// </summary>
+        public event Action BeforeExport;
+
+        public event CreateAreaEventHandler LinkCreateDetailArea;
+
+        public event CreateAreaEventHandler LinkCreateDetailFooterArea;
+
+        public event CreateAreaEventHandler LinkCreateDetailHeaderArea;
+
+        public event CreateAreaEventHandler LinkCreateInnerPageFooterArea;
+
+        public event CreateAreaEventHandler LinkCreateInnerPageHeaderArea;
+
+        public event CreateAreaEventHandler LinkCreateReportFooterArea;
+
+        public event CreateAreaEventHandler LinkCreateReportHeaderArea;
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// Завершена инициализация элемента WinForms 
+        /// </summary>
+        private void ExcelExportControl_Load(object sender, EventArgs e)
+        {
+            Button.Enabled = true;
+        }
+
+        /// <summary>
+        /// Генерация события "LinkCreateReportFooterArea"
+        /// </summary>
+        private void link_CreateReportFooterArea(object sender, CreateAreaEventArgs e)
+        {
+            if (LinkCreateReportFooterArea != null)
+            {
+                LinkCreateReportFooterArea(sender, e);
+            }
+        }
+
+        /// <summary>
+        /// Генерация события "LinkCreateInnerPageHeaderArea"
+        /// </summary>
+        private void link_CreateInnerPageHeaderArea(object sender, CreateAreaEventArgs e)
+        {
+            if (LinkCreateInnerPageHeaderArea != null)
+            {
+                LinkCreateInnerPageHeaderArea(sender, e);
+            }
+        }
+
+        /// <summary>
+        /// Генерация события "LinkCreateInnerPageFooterArea"
+        /// </summary>
+        private void link_CreateInnerPageFooterArea(object sender, CreateAreaEventArgs e)
+        {
+            if (LinkCreateInnerPageFooterArea != null)
+            {
+                LinkCreateInnerPageFooterArea(sender, e);
+            }
+        }
+
+        /// <summary>
+        /// Генерация события "LinkCreateDetailHeaderArea"
+        /// </summary>
+        private void link_CreateDetailHeaderArea(object sender, CreateAreaEventArgs e)
+        {
+            if (LinkCreateDetailHeaderArea != null)
+            {
+                LinkCreateDetailHeaderArea(sender, e);
+            }
+        }
+
+        /// <summary>
+        /// Генерация события "LinkCreateDetailFooterArea"
+        /// </summary>
+        private void link_CreateDetailFooterArea(object sender, CreateAreaEventArgs e)
+        {
+            if (LinkCreateDetailFooterArea != null)
+            {
+                LinkCreateDetailFooterArea(sender, e);
+            }
+        }
+
+        /// <summary>
+        /// Генерация события "LinkCreateDetailArea"
+        /// </summary>
+        private void link_CreateDetailArea(object sender, CreateAreaEventArgs e)
+        {
+            if (LinkCreateDetailArea != null)
+            {
+                LinkCreateDetailArea(sender, e);
+            }
+        }
+
+        /// <summary>
+        /// Инициализация модуля генерации печати DevExpress
+        /// </summary>
+        private void InitPrintableLink(IPrintable printable)
+        {
+            link = new PrintableComponentLink(ps) { Component = printable };
+            link.CreateReportHeaderArea += link_CreateReportHeaderArea;
+            link.CreateDetailArea += link_CreateDetailArea;
+            link.CreateDetailFooterArea += link_CreateDetailFooterArea;
+            link.CreateDetailHeaderArea += link_CreateDetailHeaderArea;
+            link.CreateInnerPageFooterArea += link_CreateInnerPageFooterArea;
+            link.CreateInnerPageHeaderArea += link_CreateInnerPageHeaderArea;
+            link.CreateReportFooterArea += link_CreateReportFooterArea;
+            link.Margins = new Margins(10, 10, 10, 10);
+            link.Landscape = true;
+        }
+
+        /// <summary>
+        /// Установка режима отображения компонента
+        /// </summary>
+        private void DoSetMode(ButtonViewMode newValue)
+        {
+            switch (newValue)
+            {
+                case ButtonViewMode.SingleButton:
+                    if (Button != null)
+                    {
+                        Button.Image = Resources.Excel;
+                        Button.ImageLocation = ImageLocation.Default;
+                        Button.Click -= Button_Click_MenuMode;
+                        Button.Click += Button_Click_SingleMode;
+                        popupMenu = null;
+                    }
+                    break;
+                case ButtonViewMode.Menu:
+                    if (Button != null)
+                    {
+                        Button.Image = Resources.Down;
+                        Button.ImageLocation = ImageLocation.MiddleRight;
+                        Button.Click -= Button_Click_SingleMode;
+                        Button.Click += Button_Click_MenuMode;
+
+                        InitPopupMenu();
+                    }
+                    break;
+                default:
+                    throw new NotSupportedException("Unsupported ButtonViewMode: " + newValue);
+            }
+
+            mode = newValue;
+        }
+
+        /// <summary>
+        /// Инициализация контекстного меню
+        /// </summary>
+        private void InitPopupMenu()
+        {
+            popupMenu = new ContextMenuStrip();
+            popupMenu.Items.Add(new ToolStripMenuItem(Resources.ExcelExportToXLS, null, (s, e) => Export()));
+            popupMenu.Items.Add(new ToolStripMenuItem(Resources.ExcelExportToXLSX, null, (s, e) => Export(true)));
+        }
+
+        /// <summary>
+        /// Обработка события "CreateReportHeaderArea"
+        /// </summary>
         private void link_CreateReportHeaderArea(object sender, CreateAreaEventArgs e)
         {
             if (!String.IsNullOrEmpty(Header))
@@ -306,22 +445,34 @@ namespace Resto.Framework.UI.Common
                 //RectangleF rec = new RectangleF(0, 0, e.Graph.ClientPageSize.Width, 30);
                 //e.Graph.DrawString(Header, Color.Black, rec, BorderSide.None);
             }
-            else if (Link_CreateReportHeaderArea != null)
-                Link_CreateReportHeaderArea(sender, e);
+            else if (LinkCreateReportHeaderArea != null)
+            {
+                LinkCreateReportHeaderArea(sender, e);
+            }
         }
 
+        /// <summary>
+        /// Обработка события "Нажата кнопка 'Печать'"
+        /// </summary>
         private void Button_Click_SingleMode(object sender, EventArgs e)
         {
             Export();
         }
 
-        private ContextMenuStrip popupMenu;
-
+        /// <summary>
+        /// Обработка события "Нажата кнопка выпадающего меню"
+        /// </summary>
         private void Button_Click_MenuMode(object sender, EventArgs e)
         {
+            // Отображение выпадающего меню под кнопкой
             popupMenu.Show(Button, 0, Button.Height);
         }
 
+        /// <summary>
+        /// Проверка нажатия кнопки "Shift"
+        /// Используется при проверке режима печати. Если нажат "Shift", 
+        /// то печать выполняется в режиме совместимости со старыми версиями
+        /// </summary>
         private static bool CtrlShiftPressed()
         {
             return
@@ -329,9 +480,13 @@ namespace Resto.Framework.UI.Common
                 ((ModifierKeys & Keys.Control) == Keys.Control);
         }
 
+        /// <summary>
+        /// Генерация имени файла экспрота
+        /// </summary>
         public static string GetExportFileName()
         {
             string fileName;
+
             try
             {
                 fileName = TabManager.INSTANCE.GetTabCaption(TabManager.INSTANCE.GetCurrentTabId()) + Resources.ExcelExportControlDefaultExcelFileExtension;
@@ -340,18 +495,38 @@ namespace Resto.Framework.UI.Common
             {
                 fileName = GuidGenerator.Next() + Resources.ExcelExportControlDefaultExcelFileExtension;
             }
+
             return OfficeHelper.GetNormalizeFilePath(OfficeHelper.TEMP_FOLDER_RESTO, fileName);
         }
 
+        /// <summary>
+        /// Генерация имен файлов для дополнительных (по отношении к основному) таблиц Grid
+        /// настроенных в <see cref="AdditionalDataSources"/>
+        /// </summary>
+        private string GetAdditionalFileName(int num)
+        {
+            string pathToFile = GetExportFileName();
+            string mainFileName = Path.GetFileNameWithoutExtension(pathToFile);
+            string ext = Path.GetExtension(pathToFile);
+            string path = Path.GetDirectoryName(pathToFile);
+
+            return ExcelHelper.ExcelInstalled() ?
+                Path.GetTempFileName() :
+                Path.Combine(path, string.Format("{0}({1}){2}", mainFileName, num, ext));
+        }
+
+        /// <summary>
+        /// Проверка прикрепленных к компоненту источников данных
+        /// </summary>
         private void CheckObsoleteDataSources()
         {
             if (DataSource == null)
             {
-                DataSource = _list;
+                DataSource = list;
             }
             if (dataSource == null)
             {
-                DataSource = _grid;
+                DataSource = grid;
             }
             if (dataSource == null)
             {
@@ -359,51 +534,115 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Приведение типа источника данных к GridView
+        /// </summary>
         private GridView CastDataSourceToGridView()
         {
             if ((link.Component is GridControl) ||
-                (link.Component.GetType().IsSubclassOf(typeof(GridControl))))
+                (link.Component.GetType().IsSubclassOf(typeof (GridControl))))
             {
                 return ((GridControl)link.Component).DefaultView as GridView;
             }
+
             return link.Component as GridView;
         }
 
+        /// <summary>
+        /// Извлечение из view таблицы данных в виде списка
+        /// </summary>
+        private IList GetVisibleData(GridView view)
+        {
+            if (view == null || view.DataSource == null || !(view.DataSource is IList))
+            {
+                return new List<object>();
+            }
+
+            var localDataSource = (IList)view.DataSource;
+
+            var src = localDataSource
+                .Cast<object>()
+                .Where(data => view.GetRowHandle(localDataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data)));
+
+            var type = view.DataSource.GetType();
+
+            if (type.IsGenericType)
+            {
+                var collectionType = typeof (List<>).MakeGenericType(type.GetGenericArguments());
+                var typedCollection = (IList)Activator.CreateInstance(collectionType);
+                src.ForEach(c => typedCollection.Add(c));
+                return typedCollection;
+            }
+
+            return src.ToList();
+        }
+
+        /// <summary> 
+        /// Выполнение экспорта в Excel (с использованием <see cref="ExcelExportHelper"/>
+        /// </summary>
+        /// <remarks>
+        /// Более гибкий вариант настройки внешнего вида результирующего отчета, по отношению к экспорту с 
+        /// использованием всроенных механизнов DevExpress
+        /// </remarks>
         private void PerformGridExport(GridView view, string exportFilePath, ICollection<GridView> additionalViews, bool showProgressForm)
         {
             if (additionalViews == null)
+            {
                 throw new ArgumentNullException("additionalViews");
+            }
 
             if (view.VisibleColumns.Count > ExcelHelper.MAX_XLS_COLUMNS_COUNT)
             {
                 GuiUtil.ShowWarningMessage(this, Resources.ExcelExportControlMaxColumnErrorMessage);
-                return;                
+                return;
             }
 
-            string header = Header;
-            if (String.IsNullOrEmpty(header))
-            {
-                string tabId = TabManager.INSTANCE.GetCurrentTabId();
-                header = TabManager.INSTANCE.GetTabCaption(tabId);
-            }
-            List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
             // .. вызываем механизм экпорта для гридов
             bool showExcel = !(additionalViews.Count > 0) && showProgressForm;
+
             ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
-                ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
+                                                   ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
+
+            // Если "Sheets" настроены внешним приложением, то используются они, иначе, формируются на основании
+            // собирательных данных: view (data), header, captionDetail
+            IList<ExcelSheetInfo> sheets;
+
+            if (Sheets == null)
+            {
+                string header = Header;
+                if (String.IsNullOrEmpty(header))
+                {
+                    string tabId = TabManager.INSTANCE.GetCurrentTabId();
+                    header = TabManager.INSTANCE.GetTabCaption(tabId);
+                }
+                List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
+
+                // Упаковка данных в объекты "Sheet"
+                sheets = new List<ExcelSheetInfo>
+                {
+                    new ExcelSheetInfo
+                    {
+                        Data = GetVisibleData(view),
+                        Caption = header,
+                        CaptionDetails = captionDetails
+                    }
+                };
+            }
+            else
+            {
+                // Данные настроены внешним модулем
+                sheets = Sheets;
+            }
 
             IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
-                view,
-                GetVisibleData(view),
                 exportFilePath,
-                header,
-                captionDetails,
+                view,
+                sheets,
                 exportModes,
                 showExcel,
                 MainFormInstance.MainForm,
                 showProgressForm,
-                AdditionalProcessors
-                );
+                AdditionalProcessors);
 
             // нет информации о сгенерированых файлах - выходим без добавления
             if ((exportedFiles == null) || (exportedFiles.Count == 0))
@@ -412,34 +651,41 @@ namespace Resto.Framework.UI.Common
                 {
                     GuiUtil.ShowErrorMessage(this, Resources.ExcelExportControlNoDataForExport);
                 }
-                return;                 
+                return;
             }
 
             if (additionalViews.Count == 0)
+            {
                 return; // нет дополнительных гридов - выходим
+            }
 
             // берем последний файл для добавления
-            List<string> addViewFiles = new List<string> {exportedFiles[exportedFiles.Count - 1]};
+            List<string> addViewFiles = new List<string> { exportedFiles[exportedFiles.Count - 1] };
             int i = 0;
             foreach (GridView addView in additionalViews)
             {
                 string addViewFilePath = GetAdditionalFileName(++i);
 
+                var sheetInfo = new ExcelSheetInfo
+                {
+                    Data = GetVisibleData(addView),
+                    Caption = string.Empty,
+                };
+
                 exportedFiles = ExcelExportHelper.ExportToExcel(
+                    addViewFilePath, 
                     addView,
-                    GetVisibleData(addView),
-                    addViewFilePath,
-                    "",
-                    null,
+                    new [] {sheetInfo},
                     ExportModes.RestoreMasks | ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale,
                     false,
                     MainFormInstance.MainForm,
                     showProgressForm,
                     AdditionalProcessors);
+
                 addViewFiles.AddRange(exportedFiles);
             }
 
-            if(!ExcelHelper.ExcelInstalled())
+            if (!ExcelHelper.ExcelInstalled())
             {
                 ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(addViewFiles);
                 return;
@@ -486,38 +732,9 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private static string GetAdditionalFileName(int num)
-        {
-            string pathToFile = GetExportFileName();
-            string mainFileName = Path.GetFileNameWithoutExtension(pathToFile);
-            string ext = Path.GetExtension(pathToFile);
-            string path = Path.GetDirectoryName(pathToFile);
-            return ExcelHelper.ExcelInstalled() ? Path.GetTempFileName() : Path.Combine(path, string.Format("{0}({1}){2}", mainFileName, num, ext));
-        }
-
-        private IList GetVisibleData(GridView view)
-        {
-            if (view.DataSource == null || !(view.DataSource is IList))
-            {
-                return new List<object>();
-            }
-            var dataSource = (IList)view.DataSource;
-            var src = dataSource
-                .Cast<object>()
-                .Where(data => view.GetRowHandle(dataSource.IndexOf(data)) > -1 && (Filter == null || Filter(data)));
-
-            Type type = view.DataSource.GetType();
-            if (type.IsGenericType)
-            {
-                var collectionType = typeof (List<>).MakeGenericType(type.GetGenericArguments());
-                var typedCollection = (IList)Activator.CreateInstance(collectionType);
-                src.ForEach(c => typedCollection.Add(c));
-                return typedCollection;
-            }
-            return src.ToList();
-        }
-
-
+        /// <summary>
+        /// Выполнение экспорта в Excel (стандартные средства DevExpress)
+        /// </summary>
         private void PerformDefaultExport(string exportFilePath, bool exportToXlsx = false)
         {
             if (ExportParams.ChangeFileName)
@@ -539,17 +756,19 @@ namespace Resto.Framework.UI.Common
             catch (Exception e)
             {
                 if (LOG.IsErrorEnabled)
+                {
                     LOG.Error(e);
+                }
                 GuiUtil.ShowErrorMessage(this, Resources.ExcelExportControlDefaultExportErrorMessage);
                 return;
             }
 
-            // .. если Excel установлен
+            // Если Excel установлен
             if (ExcelHelper.ExcelInstalled())
             {
                 // .. открываем полученный файл
                 // создаем объект Excel
-                ExcelHelper hlp = new ExcelHelper(false);
+                var hlp = new ExcelHelper(false);
                 object excelObj = null;
                 object workbook = null;
                 object sheet = null;
@@ -571,7 +790,9 @@ namespace Resto.Framework.UI.Common
                     if (!string.IsNullOrEmpty(Header))
                     {
                         if (HeaderDetails == null)
-                            HeaderDetails = new[] {string.Empty};
+                        {
+                            HeaderDetails = new[] { string.Empty };
+                        }
                         ExcelHelper.InsertCaption(excelObj, sheet, Header, new List<string>(HeaderDetails));
                     }
 
@@ -587,15 +808,12 @@ namespace Resto.Framework.UI.Common
                     hlp.Dispose();
                     Thread.CurrentThread.CurrentCulture = oldCulture;
                 }
-
             }
-                // .. если Excel не установлен
             else
             {
-                // .. пытаемся открыть файл с помощью ассоциированной программы
-                ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(new[] {exportFilePath});
+                // Если Excel не установлен пытаемся открыть файл с помощью ассоциированной программы
+                ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(new[] { exportFilePath });
             }
-
         }
 
         /// <summary>
@@ -617,13 +835,18 @@ namespace Resto.Framework.UI.Common
             DoExport(path, showProgressForm, exportToXlsx);
         }
 
+        /// <summary>
+        /// Выполнение экспорта
+        /// </summary>
         private void DoExport(string path, bool showProgressForm, bool exportToXlsx = false)
         {
             OfficeHelper.CreateTempFolderResto();
 
             // вызываем пользовательский обработчик подготовки исходного объекта к экспорту
             if (BeforeExport != null)
+            {
                 BeforeExport();
+            }
 
             try
             {
@@ -641,24 +864,22 @@ namespace Resto.Framework.UI.Common
                 {
                     PerformGridExport(view, path, additionalDataSources, showProgressForm);
                 }
-                // если нужно проэкспортировать не GridView или запрошено использование старого режима
+                    // если нужно проэкспортировать не GridView или запрошено использование старого режима
                 else
                 {
                     PerformDefaultExport(path, exportToXlsx);
-                }                
+                }
             }
             finally
             {
                 // вызываем пользовательский обработчик завершения экспорта
                 if (AfterExport != null)
+                {
                     AfterExport();
+                }
             }
         }
 
-        public SimpleButton ExportButton
-        {
-            get { return Button; }
-        }
+        #endregion
     }
-
 }
