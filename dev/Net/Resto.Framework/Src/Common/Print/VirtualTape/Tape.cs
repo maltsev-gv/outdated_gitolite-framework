@@ -273,7 +273,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         private string GetFormattedLine()
         {
-            var sb = new StringBuilder(currentLine.ToString());
+            var sb = new StringBuilder(currentLine.Replace('\u00A0', ' ').ToString());
             if (Align is AlignJustify)
             {
                 AlignLeft.Instance.Format(sb, CurrentFontWidth, FillSymbols, CharWidthProvider);
