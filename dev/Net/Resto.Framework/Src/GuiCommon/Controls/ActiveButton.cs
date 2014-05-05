@@ -137,7 +137,7 @@ namespace Resto.Framework.UI.Common
             NoChanged();
         }
 
-        private void Changed()
+        public void Changed()
         {
             switch (type)
             {
