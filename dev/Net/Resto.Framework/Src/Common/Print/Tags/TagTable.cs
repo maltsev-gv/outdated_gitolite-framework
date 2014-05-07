@@ -1,29 +1,30 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Dynamic;
 using System.Text;
 using System.Xml;
 using JetBrains.Annotations;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-using Resto.CashServer.Agent.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags
+using Resto.Framework.Common.Print.Tags.Xml;
+using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
+
+namespace Resto.Framework.Common.Print.Tags
 {
     public sealed partial class TagTable : TagBase
     {
-        internal const string COLUMNS_TAG = "columns";
-        internal const string CELLS_TAG = "cells";
-        internal const string COLUMN_TAG = "column";
-        internal const string CELL_TAG = "c";
-        internal const string TEXTCELL_TAG = "ct";
-        internal const string FONT_ATTRIBUTE = "font";
+        internal const string ColumnsTag = "columns";
+        internal const string CellsTag = "cells";
+        internal const string ColumnTag = "column";
+        internal const string CellTag = "c";
+        internal const string TextCellTag = "ct";
+        internal const string FontAttribute = "font";
 
-        internal const string COLSPAN_ATTR = "colspan";
-        internal const string CELLSPACING_ATTR = "cellspacing";
-        internal const string MINWIDTH_ATTR = "minwidth";
-        internal const string MAXWIDTH_ATTR = "maxwidth";
-        internal const string AUTOWIDTH_ATTR = "autowidth";
+        internal const string ColspanAttr = "colspan";
+        internal const string CellspacingAttr = "cellspacing";
+        internal const string MinwidthAttr = "minwidth";
+        internal const string MaxwidthAttr = "maxwidth";
+        internal const string AutowidthAttr = "autowidth";
         internal const string SpaceColumnTagName = "spacecolumn";
 
         private const char LeftToRightMark = '\u200E';
@@ -39,16 +40,16 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
-            var allColumns = ((XmlElement)node).GetElementsByTagName(COLUMNS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
-            var regularColumnsCount = allColumns.Count(c => c.Name == COLUMN_TAG);
-            var cells = ((XmlElement)node).GetElementsByTagName(CELLS_TAG)[0].ChildNodes.OfType<XmlNode>().ToList();
+            var allColumns = ((XmlElement)node).GetElementsByTagName(ColumnsTag)[0].ChildNodes.OfType<XmlNode>().ToList();
+            var regularColumnsCount = allColumns.Count(c => c.Name == ColumnTag);
+            var cells = ((XmlElement)node).GetElementsByTagName(CellsTag)[0].ChildNodes.OfType<XmlNode>().ToList();
 
             if (cells.Count == 0)
                 return;
 
             // Preprocess tags
             PreProcessZeroColSpans(regularColumnsCount, cells);
-            int cellSpacing = GetIntAttr(node, CELLSPACING_ATTR, 1);
+            int cellSpacing = GetIntAttr(node, CellspacingAttr, 1);
             if (cellSpacing != 0 || allColumns.Count != regularColumnsCount)
                 PreProcessCellSpacing(node.OwnerDocument, allColumns, cells, regularColumnsCount, cellSpacing);
             PreProcessAutoWidthColumns(node.OwnerDocument, allColumns, cells);
@@ -85,13 +86,14 @@ namespace Resto.CashServer.Agent.Print.Tags
             return node.Attributes[attrName] != null ? int.Parse(node.Attributes[attrName].Value) : defaultValue;
         }
 
+        [CanBeNull]
         private static Font GetFont(FontPack fontPack, string font)
         {
-            if (font == FontAttr.F0.Value)
+            if (font == FontAttrValue.F0.GetName())
                 return fontPack.Font0;
-            if (font == FontAttr.F1.Value)
+            if (font == FontAttrValue.F1.GetName())
                 return fontPack.Font1;
-            if (font == FontAttr.F2.Value)
+            if (font == FontAttrValue.F2.GetName())
                 return fontPack.Font2;
             return null;
         }
@@ -127,7 +129,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         private static int GetColSpanAttr(XmlNode node)
         {
-            return node.Attributes[COLSPAN_ATTR] != null ? int.Parse(node.Attributes[COLSPAN_ATTR].Value) : 1;
+            return node.Attributes[ColspanAttr] != null ? int.Parse(node.Attributes[ColspanAttr].Value) : 1;
         }
 
         private static void CalculateAllWidths(List<TableColumnTape> columns, ITape tape)

@@ -1,4 +1,4 @@
-﻿namespace Resto.CashServer.Agent.Print.Tags.Xml
+﻿namespace Resto.Framework.Common.Print.Tags.Xml
 {
     /// <summary>Заполнение строки символами (по умолчанию '-').</summary>
     public class Line : Fill

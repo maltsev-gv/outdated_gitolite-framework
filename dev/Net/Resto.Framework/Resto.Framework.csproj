@@ -470,9 +470,9 @@
     <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlockFormatter.cs" />
     <Compile Include="Src\Common\Print\TextBlockFormatters\SplitFormatter.cs" />
     <Compile Include="Src\Common\Print\TextBlockFormatters\WrapFormatter.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\BarCodeFont.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\Font.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\BarCodeFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\Font.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\FontPack.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\Search\Searcher.cs" />
@@ -933,8 +933,8 @@
     <Compile Include="Src\Common\Print\Tags\Xml\Logo.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Pagecut.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\QRCode.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\LogoFont.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\QRCodeFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\LogoFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\QRCodeFont.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.SchemaValidation.cs">
       <DependentUpon>Tape.cs</DependentUpon>
     </Compile>

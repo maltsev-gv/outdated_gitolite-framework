@@ -1,6 +1,6 @@
 ﻿using System.Xml.Linq;
 
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.Framework.Common.Print.Tags.Xml
 {
     /// <summary>Шрифт: первый, средний.</summary>
     public class F1 : XElement

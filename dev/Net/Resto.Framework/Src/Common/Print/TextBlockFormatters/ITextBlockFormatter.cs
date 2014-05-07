@@ -1,4 +1,4 @@
-﻿namespace Resto.CashServer.Agent.Print.TextBlockFormatters
+﻿namespace Resto.Framework.Common.Print.TextBlockFormatters
 {
     public interface ITextBlockFormatter
     {
