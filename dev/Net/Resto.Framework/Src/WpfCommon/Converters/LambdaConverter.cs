@@ -47,13 +47,14 @@ namespace Resto.Framework.WpfCommon.Converters
                 return DependencyProperty.UnsetValue;
 
             var key = GetKey(exprString, value);
-            if (Converters.ContainsKey(key))
-                return Converters[key].DynamicInvoke(value);
+            Delegate func;
+            if (Converters.TryGetValue(key, out func))
+                return func.DynamicInvoke(value);
 
             var expr = DynamicExpression.ParseLambda(GetType(value), typeof(object), exprString);
-            var dlg = expr.Compile();
-            Converters[key] = dlg;
-            return dlg.DynamicInvoke(value);
+            func = expr.Compile();
+            Converters[key] = func;
+            return func.DynamicInvoke(value);
         }
 
         public static object Invoke(string exprString, object[] values)
@@ -62,15 +63,16 @@ namespace Resto.Framework.WpfCommon.Converters
                 return DependencyProperty.UnsetValue;
 
             var key = GetKey(exprString, values);
-            if (Converters.ContainsKey(key))
-                return Converters[key].DynamicInvoke(values);
+            Delegate func;
+            if (Converters.TryGetValue(key, out func))
+                return func.DynamicInvoke(values);
 
             var parameters = values.Select((v, i) => Expression.Parameter(GetType(v), GetName(i))).ToArray();
             var expr = DynamicExpression.ParseLambda(parameters, typeof(object), exprString);
 
-            var dlg = expr.Compile();
-            Converters[key] = dlg;
-            return dlg.DynamicInvoke(values);
+            func = expr.Compile();
+            Converters[key] = func;
+            return func.DynamicInvoke(values);
         }
 
         private static Type GetType(object o)
@@ -86,10 +88,10 @@ namespace Resto.Framework.WpfCommon.Converters
         private static Key GetKey(string exprString, params object[] values)
         {
             //return string.Format("{0}@{1}", exprString, string.Join("@", values.Select(o => o == null ? "System.Object" : o.GetType().FullName).ToArray()));
-            return new Key(exprString, values.Select(v => GetType(v)).ToArray());
+            return new Key(exprString, values.Select(GetType).ToArray());
         }
 
-        private struct Key
+        private struct Key : IEquatable<Key>
         {
             private readonly string expression;
             private readonly Type[] parameterTypes;
@@ -107,7 +109,7 @@ namespace Resto.Framework.WpfCommon.Converters
                 return Equals((Key)obj);
             }
 
-            private bool Equals(Key other)
+            public bool Equals(Key other)
             {
                 return Equals(other.expression, expression) && EqualParameters(other.parameterTypes, parameterTypes);
             }
@@ -119,7 +121,13 @@ namespace Resto.Framework.WpfCommon.Converters
                 if (otherParameterTypes.Length != types.Length)
                     return false;
 
-                return !otherParameterTypes.Where((t, i) => types[i] != t).Any();
+                // ReSharper disable once LoopCanBeConvertedToQuery
+                for (var i = 0; i < otherParameterTypes.Length; i++)
+                {
+                    if (types[i] != otherParameterTypes[i])
+                        return false;
+                }
+                return true;
             }
 
             public override int GetHashCode()
@@ -133,9 +141,10 @@ namespace Resto.Framework.WpfCommon.Converters
             private int GetParameterTypesHashCode()
             {
                 var hashCode = 0;
-                foreach (var type in parameterTypes)
+                // ReSharper disable once ForCanBeConvertedToForeach
+                for (var i = 0; i < parameterTypes.Length; i++)
                 {
-                    hashCode ^= type.GetHashCode();
+                    hashCode ^= parameterTypes[i].GetHashCode();
                     hashCode *= 397;
                 }
                 return hashCode;

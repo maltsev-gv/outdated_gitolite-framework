@@ -18,6 +18,7 @@ namespace Resto.Framework.Common.ObjectPaths
             #region Fields
             private readonly DependencyProperty dependencyProperty;
             private readonly IDependencyPropertyWrapper dependencyPropertyWrapper;
+            private readonly PropertyChangedCallback propertyChangedCallback;
             #endregion
 
             #region Ctor
@@ -27,6 +28,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 this.dependencyProperty = dependencyProperty;
                 dependencyPropertyWrapper = DependencyPropertyWrapper.GetWrapperFor(dependencyProperty);
+                propertyChangedCallback = PropertyChangedCallback;
 
                 Debug.Assert(dependencyPropertyWrapper != null); // TODO Добавить сообщение
             }
@@ -42,14 +44,14 @@ namespace Resto.Framework.Common.ObjectPaths
             {
                 Debug.Assert(dependencyObject != null);
 
-                dependencyPropertyWrapper.AddValueChanged(dependencyObject, PropertyChangedCallback);
+                dependencyPropertyWrapper.AddValueChanged(dependencyObject, propertyChangedCallback);
             }
 
             protected override void UnsubscribeFromChanges([NotNull] DependencyObject dependencyObject)
             {
                 Debug.Assert(dependencyObject != null);
 
-                dependencyPropertyWrapper.RemoveValueChanged(dependencyObject, PropertyChangedCallback);
+                dependencyPropertyWrapper.RemoveValueChanged(dependencyObject, propertyChangedCallback);
             }
 
             protected override IEnumerable<DependencyObject> GetChildrenObjects([NotNull] DependencyObject dependencyObject)

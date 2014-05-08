@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using System.Linq;
 
-namespace Resto.CashServer.Agent.Print.TextBlockFormatters
+namespace Resto.Framework.Common.Print.TextBlockFormatters
 {
     public sealed class SplitFormatter : ITextBlockFormatter
     {
