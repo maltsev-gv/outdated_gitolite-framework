@@ -34,14 +34,17 @@ namespace Resto.Framework.Common
             /// Top level collection Usage page for the raw input device.
             /// </summary>
             public ushort UsagePage;
+
             /// <summary>
             /// Top level collection Usage for the raw input device.
             /// </summary>
-            public RawInputUsage Usage;
+            public HidUsage Usage;
+
             /// <summary>
             /// Mode flag that specifies how to interpret the information provided by <see cref="UsagePage"/>UsagePage and <see cref="Usage"/>
             /// </summary>
             public RawInputDeviceFlags Flags;
+
             /// <summary>
             /// A handle to the target window.
             /// </summary>
@@ -58,6 +61,7 @@ namespace Resto.Framework.Common
             /// A handle to the raw input device.
             /// </summary>
             public IntPtr Device;
+
             /// <summary>
             /// The type of device.
             /// </summary>
@@ -73,15 +77,17 @@ namespace Resto.Framework.Common
             /// <summary>
             /// If the data comes from a mouse, this is the raw input data.
             /// </summary>
-            [FieldOffset(0)] public RawMouse mouse;
+            [FieldOffset(0)] public RawMouse Mouse;
+
             /// <summary>
             /// If the data comes from a keyboard, this is the raw input data.
             /// </summary>
-            [FieldOffset(0)] public RawKeyboard keyboard;
+            [FieldOffset(0)] public RawKeyboard Keyboard;
+
             /// <summary>
             /// If the data comes from an HID, this is the raw input data.
             /// </summary>
-            [FieldOffset(0)] public RawHid hid;
+            [FieldOffset(0)] public RawHid Hid;
         }
 
         /// <summary>
@@ -93,11 +99,12 @@ namespace Resto.Framework.Common
             /// <summary>
             /// Header information that is part of the raw input data.
             /// </summary>
-            public RawInputHeader header;
+            public RawInputHeader Header;
+
             /// <summary>
             /// The raw input data.
             /// </summary>
-            public RawData data;
+            public RawData Data;
         }
 
         /// <summary>
@@ -110,14 +117,17 @@ namespace Resto.Framework.Common
             /// The type of raw input.
             /// </summary>
             public RawInputDeviceType Type;
+
             /// <summary>
             /// The size, in bytes, of the entire input packet of data.
             /// </summary>
             public uint Size;
+
             /// <summary>
             /// A handle to the device generating the raw input data.
             /// </summary>
             public IntPtr Device;
+
             /// <summary>
             /// The value passed in the wParam parameter of the WM_INPUT message.
             /// </summary>
@@ -155,22 +165,27 @@ namespace Resto.Framework.Common
             /// The scan code from the key depression.
             /// </summary>
             public ushort MakeCode;
+
             /// <summary>
             /// Flags for scan code information.
             /// </summary>
             public RawInputScanCodeFlags Flags;
+
             /// <summary>
             /// Reserved; must be zero.
             /// </summary>
             public ushort Reserved;
+
             /// <summary>
             /// Windows message compatible virtual-key code.
             /// </summary>
             public ushort VKey;
+
             /// <summary>
             /// The corresponding window message
             /// </summary>
             public uint Message;
+
             /// <summary>
             /// The device-specific additional information for the event.
             /// </summary>
@@ -242,6 +257,7 @@ namespace Resto.Framework.Common
             /// The device is a keyboard.
             /// </summary>
             RimTypekeyboard = 1,
+
             /// <summary>
             /// The device is an HID that is not a keyboard and not a mouse.
             /// </summary>
@@ -265,6 +281,12 @@ namespace Resto.Framework.Common
             VkOemComma = 0xBC,
             VkOemPeriod = 0xBE,
             VkOem2 = 0xBF,
+        }
+
+        public enum ScanCodes : ushort
+        {
+            LeftShift = 0x2A,
+            RightShift = 0x36,
         }
 
         public enum LogonType
@@ -291,9 +313,17 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Top level collection Usage page for the raw input device.
+        /// </summary>
+        public enum HidUsagePage : ushort
+        {
+            GenericDesktopPage = 0x01,
+        }
+
+        /// <summary>
         /// Top level collection Usage for the raw input device.
         /// </summary>
-        public enum RawInputUsage : ushort
+        public enum HidUsage : ushort
         {
             Keyboard = 0x06
         }
@@ -373,14 +403,8 @@ namespace Resto.Framework.Common
         public static extern bool RegisterRawInputDevices(RawInputDevice[] rawInputDevices, uint numDevices, uint size);
 
         [DllImport("User32.dll", SetLastError = true)]
-        public static extern uint GetRawInputDeviceList(IntPtr rawInputDeviceList, ref uint numDevices, uint size);
-
-        [DllImport("User32.dll", SetLastError = true)]
-        public static extern uint GetRawInputDeviceList([Out] RawInputDeviceList[] x, ref uint numberDevices, uint size);
-
-        [DllImport("User32.dll", SetLastError = true)]
-        public static extern uint GetRawInputDeviceInfo(IntPtr device, RawInputDeviceInfo command, IntPtr data,
-                                                        ref uint size);
+        public static extern uint GetRawInputDeviceList([Out] RawInputDeviceList[] rawInputDeviceList,
+                                                        ref uint numberDevices, uint size);
 
         [DllImport("User32.dll", SetLastError = true)]
         public static extern uint GetRawInputDeviceInfo(IntPtr device, RawInputDeviceInfo command,
@@ -390,9 +414,8 @@ namespace Resto.Framework.Common
         public static extern int GetRawInputData(IntPtr rawInput, RawInputCommand command, [Out] out RawInput buffer,
                                                  [In, Out] ref int size, int sizeHeader);
 
-
         [DllImport("User32.dll", SetLastError = true)]
-        public static extern int GetRawInputData(IntPtr rawInput, RawInputCommand command, [Out] IntPtr data,
+        public static extern int GetRawInputData(IntPtr rawInput, RawInputCommand command, IntPtr buffer,
                                                  [In, Out] ref int size, int sizeHeader);
 
         #endregion
