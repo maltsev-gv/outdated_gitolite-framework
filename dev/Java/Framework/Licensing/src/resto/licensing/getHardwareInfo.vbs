@@ -1,3 +1,10 @@
+'
+' API-based implementation of wmic commands:
+' wmic baseboard get serialnumber
+' wmic cpu get processorid
+' wmic bios get serialnumber
+'
+
 Sub writeLine(columnSize, line)
     WScript.Echo line & String(columnSize - Len(line), " ")
 End Sub
@@ -8,7 +15,9 @@ Set objService = objLocator.ConnectServer(".", "root\cimv2")
 objService.Security_.ImpersonationLevel = 3
 
 
-' =======================================================================
+'
+' wmic baseboard get serialnumber
+'
 Set baseboards = objService.ExecQuery("SELECT * FROM Win32_BaseBoard")
 
 columnName = "SerialNumber"
@@ -25,7 +34,9 @@ Next
 WScript.Echo ""
 
 
-' =======================================================================
+'
+' wmic cpu get processorid
+'
 Set processors = objService.ExecQuery("SELECT * FROM Win32_Processor")
 
 columnName = "ProcessorId"
@@ -42,7 +53,9 @@ Next
 WScript.Echo ""
 
 
-' =======================================================================
+'
+' wmic bios get serialnumber
+'
 Set bioses = objService.ExecQuery("SELECT * FROM Win32_BIOS")
 
 columnName = "SerialNumber"
