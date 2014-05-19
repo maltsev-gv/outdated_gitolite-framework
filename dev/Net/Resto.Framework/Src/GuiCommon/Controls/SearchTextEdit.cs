@@ -1,7 +1,8 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
+using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using DevExpress.XtraGrid;
@@ -14,18 +15,23 @@ namespace Resto.Framework.UI.Common
 {
     public partial class SearchTextEdit : RestoTextEdit
     {
-        private readonly EventHandler ActiveFilter_ChangedEventHandler = null;
+        #region Fields
+
+        private readonly EventHandler activeFilterChangedEventHandler;
+
+        private readonly EventHandler textChangedEventHandler;
+
         private readonly GridColumn gridColumn = new GridColumn();
 
-        private readonly List<char> redirectToGridKeyChars = new List<char>(new char[] {(char) 13});
+        private readonly IEnumerable<char> redirectToGridKeyChars = new List<char> { (char)13 };
 
-        private readonly List<Keys> redirectToGridKeyCodes =
-            new List<Keys>(new Keys[] {Keys.Enter, Keys.Up, Keys.Down, Keys.PageUp, Keys.PageDown});
+        private readonly IEnumerable<Keys> redirectToGridKeyCodes = new List<Keys> { Keys.Enter, Keys.Up, Keys.Down, Keys.PageUp, Keys.PageDown };
 
-        private readonly List<string> searchFieldNames = new List<string>();
+        private readonly IList<string> searchFieldNames = new List<string>();
 
-        private readonly EventHandler textChangedEventHandler = null;
-        private GridControl grid = null;
+        private GridControl grid;
+
+        #endregion
 
         #region Constructors
 
@@ -33,7 +39,7 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
-            ActiveFilter_ChangedEventHandler = ActiveFilter_Changed;
+            activeFilterChangedEventHandler = ActiveFilter_Changed;
 
             textChangedEventHandler = SearchTextEdit_TextChanged;
 
@@ -42,12 +48,7 @@ namespace Resto.Framework.UI.Common
             KeyUp += SearchTextEdit_KeyUp;
             KeyPress += SearchTextEdit_KeyPress;
 
-            ParentChanged += new EventHandler(SearchTextEdit_ParentChanged);
-        }
-
-        private void SearchTextEdit_ParentChanged(object sender, EventArgs e)
-        {
-            ShortcutHelper.SubscribeControl(this, delegate { Focus(); }, SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
+            ParentChanged += SearchTextEdit_ParentChanged;
         }
 
         #endregion
@@ -56,7 +57,7 @@ namespace Resto.Framework.UI.Common
 
         private void InitGrid()
         {
-            if (null == grid || null == grid.Views)
+            if (grid == null || grid.Views == null)
             {
                 return;
             }
@@ -65,25 +66,25 @@ namespace Resto.Framework.UI.Common
             grid.DataSourceChanged += grid_DataSourceChanged;
             AllowHandleGridKeyPress = true;
 
-            foreach (BaseView v in grid.Views)
+            foreach (var view in grid.Views)
             {
-                if (v is GridView)
+                var gridView = view as GridView;
+                if (gridView != null)
                 {
-                    ((GridView) v).ActiveFilter.Changed += ActiveFilter_ChangedEventHandler;
+                    gridView.ActiveFilter.Changed += activeFilterChangedEventHandler;
                 }
             }
         }
 
         public void SetFilter()
         {
-            if (null == grid || null == grid.MainView)
+            if (grid == null || grid.MainView == null)
             {
                 return;
             }
 
-            GridView mainView = (grid.MainView as GridView);
-
-            if (null == mainView)
+            var mainView = grid.MainView as GridView;
+            if (mainView == null)
             {
                 return;
             }
@@ -94,23 +95,22 @@ namespace Resto.Framework.UI.Common
 
         private void SetFilter(ViewFilter filter)
         {
-            if (null == filter || null == searchFieldNames)
+            if (filter == null)
             {
                 return;
             }
 
-            filter.Changed -= ActiveFilter_ChangedEventHandler;
+            filter.Changed -= activeFilterChangedEventHandler;
             try
             {
                 filter.BeginUpdate();
-
                 try
                 {
                     filter.Remove(gridColumn);
 
-                    if (Text != String.Empty && searchFieldNames.Count > 0)
+                    if (!string.IsNullOrEmpty(Text) && searchFieldNames.Any())
                     {
-                        string searchStr = GetSearchString();
+                        var searchStr = GetSearchString();
                         filter.Add(new ViewColumnFilterInfo(gridColumn, new ColumnFilterInfo(searchStr)));
                     }
                 }
@@ -119,42 +119,26 @@ namespace Resto.Framework.UI.Common
                     filter.EndUpdate();
                 }
 
-                if ((Text != String.Empty) && (0 == grid.MainView.DataRowCount))
-                {
-                    BackColor = GuiUtil.ErrorBackColor;
-                }
-                else
-                {
-                    BackColor = SystemColors.Window;
-                }
+                BackColor = !string.IsNullOrEmpty(Text) && grid.MainView.DataRowCount == 0
+                    ? GuiUtil.ErrorBackColor
+                    : SystemColors.Window;
             }
             finally
             {
-                filter.Changed += ActiveFilter_ChangedEventHandler;
+                filter.Changed += activeFilterChangedEventHandler;
             }
         }
 
         private string GetSearchString()
         {
-            if (searchFieldNames.Count < 1)
-            {
-                return String.Empty;
-            }
-
-            string formatStr = "([{0}] LIKE '%{1}%')";
-            string search = String.Format(formatStr, searchFieldNames[0], Text);
-
-            for (int i = 1; i < searchFieldNames.Count; i++)
-            {
-                search += " OR " + String.Format(formatStr, searchFieldNames[i], Text);
-            }
-
-            return search;
+            return searchFieldNames.Any()
+                ? string.Join(" OR ", searchFieldNames.Select(fieldName => string.Format("([{0}] LIKE '%{1}%')", fieldName, Text)))
+                : string.Empty;
         }
 
         private void InvokeGridMember(string name, EventArgs e)
         {
-            if (null == grid)
+            if (grid == null)
             {
                 return;
             }
@@ -164,13 +148,18 @@ namespace Resto.Framework.UI.Common
                 BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.InvokeMethod,
                 null,
                 grid,
-                new Object[] {e}
+                new object[] { e }
                 );
         }
 
         #endregion
 
         #region Event Handlers
+
+        private void SearchTextEdit_ParentChanged(object sender, EventArgs e)
+        {
+            ShortcutHelper.SubscribeControl(this, () => Focus(), SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
+        }
 
         private void grid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
@@ -200,16 +189,14 @@ namespace Resto.Framework.UI.Common
 
         private void ActiveFilter_Changed(object sender, EventArgs e)
         {
-            ViewFilter filter = (sender as ViewFilter);
-            if (null == filter || !Visible)
+            var filter = sender as ViewFilter;
+            if (filter == null || !Visible)
             {
                 return;
             }
 
-            //
-            // ÂÒÎË ÙËÎ¸Ú Û·ËÚ ËÁ‚ÌÂ - ‚ÓÒÒÚ‡ÌÓ‚ËÚ¸
-            //
-            if (null == filter[gridColumn] && (!filter.IsEmpty || filter.Count == 0))
+            // –µ—Å–ª–∏ —Ñ–∏–ª—å—Ç—Ä —É–±–∏—Ç –∏–∑–≤–Ω–µ - –≤–æ—Å—Å—Ç–∞–Ω–æ–≤–∏—Ç—å
+            if (filter[gridColumn] == null && (!filter.IsEmpty || filter.Count == 0))
             {
                 SetFilter(filter);
             }
@@ -221,9 +208,9 @@ namespace Resto.Framework.UI.Common
 
             try
             {
-                if (Text.TrimStart() == String.Empty)
+                if (string.IsNullOrEmpty(Text.TrimStart()))
                 {
-                    Text = String.Empty;
+                    Text = string.Empty;
                     Refresh();
                 }
 
@@ -239,7 +226,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e.KeyCode == Keys.Escape)
             {
-                Text = String.Empty;
+                Text = string.Empty;
             }
             else if (redirectToGridKeyCodes.Contains(e.KeyCode))
             {
@@ -282,7 +269,7 @@ namespace Resto.Framework.UI.Common
         }
 
         [DefaultValue(null)]
-        public List<string> SearchFieldNames
+        public IList<string> SearchFieldNames
         {
             get { return searchFieldNames; }
         }
@@ -290,15 +277,15 @@ namespace Resto.Framework.UI.Common
         public bool AllowHandleGridKeyPress
         {
             set
-            {          
-                if(value)
+            {
+                if (value)
                 {
                     grid.KeyPress += grid_KeyPress;
                 }
                 else
                 {
                     grid.KeyPress -= grid_KeyPress;
-                }                
+                }
             }
         }
         #endregion
@@ -312,8 +299,7 @@ namespace Resto.Framework.UI.Common
 
         public void Add(string fieldName)
         {
-            if (fieldName.Length < 1 ||
-                searchFieldNames.Contains(fieldName))
+            if (string.IsNullOrEmpty(fieldName) || searchFieldNames.Contains(fieldName))
             {
                 return;
             }
@@ -323,8 +309,10 @@ namespace Resto.Framework.UI.Common
 
         public void Add(GridColumn column)
         {
-            if (null != column)
+            if (column != null)
+            {
                 Add(column.FieldName);
+            }
         }
 
         public void Remove(string fieldName)
