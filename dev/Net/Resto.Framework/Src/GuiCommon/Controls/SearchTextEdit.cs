@@ -17,6 +17,8 @@ namespace Resto.Framework.UI.Common
     {
         #region Fields
 
+        private const int DefaultRefreshTimeout = 700;
+
         private readonly EventHandler activeFilterChangedEventHandler;
 
         private readonly EventHandler textChangedEventHandler;
@@ -30,6 +32,8 @@ namespace Resto.Framework.UI.Common
         private readonly IList<string> searchFieldNames = new List<string>();
 
         private GridControl grid;
+
+        private readonly Timer refreshTimer = new Timer { Enabled = false, Interval = DefaultRefreshTimeout };
 
         #endregion
 
@@ -49,6 +53,8 @@ namespace Resto.Framework.UI.Common
             KeyPress += SearchTextEdit_KeyPress;
 
             ParentChanged += SearchTextEdit_ParentChanged;
+
+            refreshTimer.Tick += RefreshTimer_Expired;
         }
 
         #endregion
@@ -214,12 +220,18 @@ namespace Resto.Framework.UI.Common
                     Refresh();
                 }
 
-                SetFilter();
+                RestartRefreshTimer();
             }
             finally
             {
                 TextChanged += textChangedEventHandler;
             }
+        }
+
+        private void RestartRefreshTimer()
+        {
+            refreshTimer.Stop();
+            refreshTimer.Start();
         }
 
         private void SearchTextEdit_KeyDown(object sender, KeyEventArgs e)
@@ -251,6 +263,12 @@ namespace Resto.Framework.UI.Common
                 InvokeGridMember("OnKeyPress", e);
                 e.Handled = true;
             }
+        }
+
+        private void RefreshTimer_Expired(object sender, EventArgs e)
+        {
+            refreshTimer.Stop();
+            SetFilter();
         }
 
         #endregion
@@ -288,6 +306,14 @@ namespace Resto.Framework.UI.Common
                 }
             }
         }
+
+        [DefaultValue(DefaultRefreshTimeout)]
+        public int RefreshTimeout
+        {
+            get { return refreshTimer.Interval; }
+            set { refreshTimer.Interval = value; }
+        }
+
         #endregion
 
         #region Public Methods
