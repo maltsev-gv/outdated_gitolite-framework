@@ -414,10 +414,6 @@ namespace Resto.Framework.Common
         public static extern int GetRawInputData(IntPtr rawInput, RawInputCommand command, [Out] out RawInput buffer,
                                                  [In, Out] ref int size, int sizeHeader);
 
-        [DllImport("User32.dll", SetLastError = true)]
-        public static extern int GetRawInputData(IntPtr rawInput, RawInputCommand command, IntPtr buffer,
-                                                 [In, Out] ref int size, int sizeHeader);
-
         #endregion
     }
 }
