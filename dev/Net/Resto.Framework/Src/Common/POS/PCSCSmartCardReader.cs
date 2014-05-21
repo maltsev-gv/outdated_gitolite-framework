@@ -159,7 +159,7 @@ namespace Resto.Framework.POS
             try
             {
                 APDUResponse resp;
-
+                //нет необходимости проверять название считывателя, т.к. используется только один считыватель через GemCard.dll (reader == deviceName)
                 card.Connect(deviceName, SHARE.Shared, PROTOCOL.T0orT1);
                 try
                 {
