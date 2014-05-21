@@ -154,7 +154,7 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при вставке карты
         /// </summary>
-        private void CardInserted()
+        private void CardInserted(string reader)
         {
             try
             {
@@ -199,7 +199,7 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при извлечении карты
         /// </summary>
-        private void CardRemoved()
+        private void CardRemoved(string reader)
         {
             currentTag = new RFIDTag();
         }
