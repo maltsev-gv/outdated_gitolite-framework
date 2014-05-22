@@ -154,12 +154,12 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при вставке карты
         /// </summary>
-        private void CardInserted()
+        private void CardInserted(string reader)
         {
             try
             {
                 APDUResponse resp;
-
+                //нет необходимости проверять название считывателя, т.к. используется только один считыватель через GemCard.dll (reader == deviceName)
                 card.Connect(deviceName, SHARE.Shared, PROTOCOL.T0orT1);
                 try
                 {
@@ -199,7 +199,7 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при извлечении карты
         /// </summary>
-        private void CardRemoved()
+        private void CardRemoved(string reader)
         {
             currentTag = new RFIDTag();
         }
