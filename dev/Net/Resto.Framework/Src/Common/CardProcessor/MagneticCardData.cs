@@ -15,7 +15,7 @@ namespace Resto.Framework.Common.CardProcessor
         public MagnetTrackData(string track1, string track2, string track3, string secret)
         {
             Track1 = track1;
-            Track2 = track2;
+            Track2 = track2.Replace("/", "");
             Track3 = track3;
             Secret = secret;
         }
