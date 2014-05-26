@@ -98,6 +98,9 @@ namespace Resto.Framework.UI.Common
 
                     if (!data.Cancel)
                     {
+                        // Так как, при обработке события AfterPasteRecord, dataSource может меняться, 
+                        // устанавливаем корректный индекс перед началом вставки
+                        fRowIndex = Math.Min(fRowIndex, gridView.RowCount - 1);
                         dataSource.Insert(fRowIndex, obj);
                         fRowIndex++;
                         int ind = dataSource.IndexOf(obj);
