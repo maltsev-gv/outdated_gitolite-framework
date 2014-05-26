@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using DevExpress.Utils;
+using DevExpress.XtraBars;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Registrator;
@@ -19,7 +20,9 @@ using Resto.Framework.Common;
 using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
+// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
+// ReSharper restore CheckNamespace
 {
     public delegate void GoToNextCell(object sender, GoToNextCellArgs arg);
 
@@ -29,64 +32,51 @@ namespace Resto.Framework.UI.Common
 
     public delegate void ContexMenuShowedDelegate(object sender, EventArgs e, ToolStripItemCollection toolStrip);
 
-    #region ClipboardMode
-
-    /// <summary>
-    /// Режим Copy-Paste данных в гриде.
-    /// </summary>
-    public enum ClipboardMode
-    {
-        Row,
-        Cell
-    }
-
-    #endregion ClipboardMode
-
     public class RestoGrid : GridControl
     {
         #region Constants
-        public const string EXTENDED = "extended";
 
+        /// <summary>
+        /// Tag расширенного режима
+        /// </summary>
+        public const string ExtendedTag = "extended";
 
         #endregion
 
+        #region Enums
+
+
+
+        #endregion Enums
+
         #region Shared Members
 
-        private static readonly Font EMPTY_GRID_FONT = new Font("Verdana", 30);
+        private static readonly Font emptyGridFontDefault = new Font("Verdana", 30);
 
         #endregion Shared Members
 
         #region Data Members
 
-        private readonly MouseEventHandler CompletionClicked;
-        private readonly CancelEventHandler CompletionCloseCancel;
+        private readonly MouseEventHandler completionClicked;
+
+        private readonly CancelEventHandler completionCloseCancel;
+
         private readonly CustomDrawEventHandler drawEmptyGrid;
+
         protected readonly ContextMenuStrip menu = new ContextMenuStrip();
+
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
-        private RestoGridClipboard clipboard;
 
-        private FieldChooser chooser;
-        private Font emptyGridLabelFont = EMPTY_GRID_FONT;
-
-        private bool columnsRemovingAvailable = true;
         protected ToolStripItemCollection contextMenuItems;
-        private string emptyGridLabel = Resources.RestoGridEmpty;
 
         private bool isCompletionClicked;
-        private DefaultLayoutCallback layoutCallBack;
+
         private BaseLayoutSaveHelper layoutHelper;
-        private bool restoreLayout = true;
+
         private bool saveLayout = true;
-        private bool showAddMenuItem;
-        private bool showContextMenu;
-        private bool showDeleteMenuItem;
-        private bool showEditMenuItem;
+
         private MultiColumnSortHelper sortHelper;
-        private bool useFieldChooser;
-        private bool useMultyColumnSortHelper;
-        private bool showClipboardMenu;
-        private ClipboardMode clipboardMode;
-        private bool cacheVisualStateDuringUpdate;
+
         private DefaultMenuItemsFactory menuItemsFactory = new DefaultMenuItemsFactory();
 
         /// <summary>
@@ -105,17 +95,24 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
-            if (DesignMode) return;
+            RestoreLayout = true;
+            ColumnsRemovingAvailable = true;
+            EmptyGridLabelFont = emptyGridFontDefault;
+            EmptyGridLabel = Resources.RestoGridEmpty;
+
+            if (DesignMode)
+            {
+                return;
+            }
 
             ViewRegistered += RestoGrid_ViewRegistered;
             base.ViewRepository.Changed += ViewRepository_Changed;
             KeyDown += RestoGrid_KeyDown;
-            CompletionClicked = ActiveEditor_MouseDown;
-            CompletionCloseCancel = RestoGrid_QueryCloseUp;
+            completionClicked = ActiveEditor_MouseDown;
+            completionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
-            FocusedViewChanged += new ViewFocusEventHandler(RestoGrid_FocusedViewChanged);
+            FocusedViewChanged += RestoGrid_FocusedViewChanged;
         }
-
 
         #endregion Constructors
 
@@ -128,23 +125,14 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         [DefaultValue(false)]
         [Description("Сохранять визуальаное состояние контрола для отрисовки в OnPaint."), Category("Resto properties")]
-        public bool CacheVisualStateDuringUpdate
-        {
-            get { return cacheVisualStateDuringUpdate; }
-            set { cacheVisualStateDuringUpdate = value; }
-        }
-
+        public bool CacheVisualStateDuringUpdate { get; set; }
 
         /// <summary>
         /// Режим Copy-Paste для Грида.
         /// </summary>
         [DefaultValue(ClipboardMode.Row)]
         [Description("Режим Copy-Paste для Грида."), Browsable(true), Category("Resto properties")]
-        public ClipboardMode ClipboardMode
-        {
-            get { return clipboardMode; }
-            set { clipboardMode = value; }
-        }
+        public ClipboardMode ClipboardMode { get; set; }
 
         [DefaultValue(true)]
         [Category("Resto properties")]
@@ -163,118 +151,73 @@ namespace Resto.Framework.UI.Common
 
         [DefaultValue(false)]
         [Category("Resto properties")]
-        public bool UseFieldChooser
-        {
-            get { return useFieldChooser; }
-            set { useFieldChooser = value; }
-        }
+        public bool UseFieldChooser { get; set; }
 
         [Category("Resto properties")]
-        public bool UseMultyColumnSortHelper
-        {
-            get { return useMultyColumnSortHelper; }
-            set { useMultyColumnSortHelper = value; }
-        }
+        public bool UseMultyColumnSortHelper { get; set; }
 
         [Browsable(false)]
-        public RestoGridClipboard Clipboard
-        {
-            get { return clipboard; }
-            set { clipboard = value; }
-        }
+        public RestoGridClipboard Clipboard { get; set; }
 
+        /// <summary>
+        /// Добавление в меню элементов работы с буфером обмена (Копировать/Удалить/Вырезать/Вставить)
+        /// </summary>
         [Category("Resto properties")]
-        public bool ShowClipboardMenu
-        {
-            get
-            {
-                return showClipboardMenu;
-            }
-            set
-            {
-                showClipboardMenu = value;
-            }
-
-        }
+        [Description("Добавление в меню элементов работы с буфером обмена (Копировать/Удалить/Вырезать/Вставить)")]
+        public bool ShowClipboardMenu { get; set; }
 
         [DefaultValue(null)]
         [Category("Resto properties")]
-        public DefaultLayoutCallback LayoutCallBack
-        {
-            get { return layoutCallBack; }
-            set { layoutCallBack = value; }
-        }
+        public DefaultLayoutCallback LayoutCallBack { get; set; }
 
         [Category("Resto properties"), Browsable(false)]
-        public bool RestoreLayout
-        {
-            get { return restoreLayout; }
-            set { restoreLayout = value; }
-        }
+        public bool RestoreLayout { get; set; }
 
         [Description("Определяет можно ли удалять колонки таблицы их перетаскиванием."), Browsable(true),
          Category("Resto properties")]
-        public bool ColumnsRemovingAvailable
-        {
-            get { return columnsRemovingAvailable; }
-            set { columnsRemovingAvailable = value; }
-        }
+        public bool ColumnsRemovingAvailable { get; set; }
 
         [Localizable(true)]
-        public string EmptyGridLabel
-        {
-            get { return emptyGridLabel; }
-            set { emptyGridLabel = value; }
-        }
+        public string EmptyGridLabel { get; set; }
+
         [Browsable(false)]
-        public FieldChooser Chooser
-        {
-            get { return chooser; }
-        }
+        public FieldChooser Chooser { get; private set; }
 
         [Category("Resto properties")]
-        public bool ShowEditMenuItem
-        {
-            get { return showEditMenuItem; }
-            set { showEditMenuItem = value; }
-        }
+        public bool ShowEditMenuItem { get; set; }
 
         [Category("Resto properties")]
-        public bool ShowAddMenuItem
-        {
-            get { return showAddMenuItem; }
-            set { showAddMenuItem = value; }
-        }
+        public bool ShowAddMenuItem { get; set; }
 
         [Category("Resto properties")]
-        public bool ShowDeleteMenuItem
-        {
-            get { return showDeleteMenuItem; }
-            set { showDeleteMenuItem = value; }
-        }
+        public bool ShowDeleteMenuItem { get; set; }
 
         [Category("Resto properties")]
-        public bool ShowContextMenu
-        {
-            get { return showContextMenu; }
-            set { showContextMenu = value; }
-        }
+        public bool ShowContextMenu { get; set; }
 
-        [Category("Resto properties"), MergableProperty(false),
-         DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Category("Resto properties"), MergableProperty(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Obsolete("Вместо Winforms меню нужно использовать DevExpress меню (RestoGrid.Popup)")]
         public ToolStripItemCollection ContextMenuItems
         {
             get { return contextMenuItems; }
         }
 
+        /// <summary>
+        /// Контекстное меню, отображаемое по нажатию на кнопке
+        /// </summary>
+        [Browsable(true)]
+        [Category("Iiko")]
+        [Description("Контекстное меню таблицы")]
+        public PopupMenu PopupMenu { get; set; }
+
         [Description("Шрифт надписи в гриде, когда грид пустой."), Category("Resto properties")]
         [Localizable(true)]
-        public Font EmptyGridLabelFont
-        {
-            get { return emptyGridLabelFont; }
-            set { emptyGridLabelFont = value; }
-        }
+        public Font EmptyGridLabelFont { get; set; }
 
+        /// <summary>
+        /// Фабрика создания пунктов меню
+        /// </summary>
         [Browsable(false)]
         public DefaultMenuItemsFactory MenuItemsFactory
         {
@@ -298,13 +241,20 @@ namespace Resto.Framework.UI.Common
                 return views;
             }
         }
+
         #endregion Properties
 
         #region Events
 
+        /// <summary>
+        /// "DoubleClick" на строке таблицы
+        /// </summary>
         public event RowDoubleClicked RowDoubleClicked;
+
         public event ContextActionDelegate ContextAction;
+
         public event GoToNextCell OnGoToNextCell;
+
         /// <summary>
         /// Возникает перед заполнением контекстного меню элементами
         /// (каждый раз перед тем как меню будет показано пользователю.)
@@ -314,8 +264,19 @@ namespace Resto.Framework.UI.Common
         /// (например AllowCopy), так и добавляя собственные элементы.
         /// </remarks>
         public event ContexMenuShowedDelegate OnPopulateContextMenu;
-        public event ContexMenuShowedDelegate OnShowContextMenu;
+
+        /// <summary>
+        /// Возникает перед показом контекстного меню для возможности отмены
+        /// в пользовательском коде
+        /// </summary>
         public event CancelEventHandler OnShowingContextMenu;
+
+        /// <summary>
+        /// Возникает при показе контекстного меню для возможности смены текстовых
+        /// значений элементов 
+        /// </summary>
+        public event ContexMenuShowedDelegate OnShowContextMenu;
+
         public event EventHandler DefaultLayoutClicked;
 
         #endregion Events
@@ -330,19 +291,19 @@ namespace Resto.Framework.UI.Common
         protected override void CreateMainView()
         {
             base.CreateMainView();
-            if (clipboard == null)
+            if (Clipboard == null)
             {
-                clipboard = new RestoGridClipboard((GridView)MainView);
+                Clipboard = new RestoGridClipboard((GridView)MainView);
 
-                if (clipboardMode == ClipboardMode.Cell)
+                if (ClipboardMode == ClipboardMode.Cell)
                 {
-                    clipboard.CilpboardDataFormer = new RestoGridClipboardDataCellFormer();
-                    clipboard.ClipboardDataLoader = new RestoGridClipboardDataCellLoader();
+                    Clipboard.CilpboardDataFormer = new RestoGridClipboardDataCellFormer();
+                    Clipboard.ClipboardDataLoader = new RestoGridClipboardDataCellLoader();
                 }
             }
             else
             {
-                clipboard.GridView = (GridView)MainView;
+                Clipboard.GridView = (GridView)MainView;
             }
         }
 
@@ -350,10 +311,10 @@ namespace Resto.Framework.UI.Common
         {
             if (LayoutSaveHelperBuilder.Factory != null && layoutHelper == null)
             {
-                if (useFieldChooser)
+                if (UseFieldChooser)
                 {
-                    chooser = new FieldChooser(this, null);
-                    chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                    Chooser = new FieldChooser(this, null);
+                    Chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                 }
             }
         }
@@ -362,15 +323,16 @@ namespace Resto.Framework.UI.Common
         {
             base.RefreshDataSource();
 
-            if (MainView == null) return;
+            if (MainView == null)
+            {
+                return;
+            }
 
             RefreshView();
         }
 
         private static void SetGroupPanelText(string text, GridView view)
         {
-            CheckInitilization();
-
             view.GroupPanelText = String.Empty;
 
             if (view.OptionsCustomization.AllowGroup)
@@ -396,16 +358,16 @@ namespace Resto.Framework.UI.Common
 
         public void CreateFieldChooser(string uniqueLayoutName)
         {
-            if (useFieldChooser)
+            if (UseFieldChooser)
             {
                 // Создание Helpera (если он еще не был создан)
                 if (layoutHelper == null)
                 {
-                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, layoutCallBack, restoreLayout, uniqueLayoutName);
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this, LayoutCallBack, RestoreLayout, uniqueLayoutName);
                 }
 
-                chooser = new FieldChooser(this, layoutHelper);
-                chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
+                Chooser = new FieldChooser(this, layoutHelper);
+                Chooser.DefaultLayoutClicked += chooser_DefaultLayoutClicked;
             }
         }
 
@@ -427,14 +389,14 @@ namespace Resto.Framework.UI.Common
 
                 layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                     this,
-                    layoutCallBack,
-                    restoreLayout,
+                    LayoutCallBack,
+                    RestoreLayout,
                     layoutName);
 
-                if (useFieldChooser)
+                if (UseFieldChooser)
                 {
-                    chooser = new FieldChooser(this, null);
-                    chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                    Chooser = new FieldChooser(this, null);
+                    Chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                 }
             }
         }
@@ -476,14 +438,14 @@ namespace Resto.Framework.UI.Common
                 {
                     layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                         this,
-                        layoutCallBack,
-                        restoreLayout,
+                        LayoutCallBack,
+                        RestoreLayout,
                         uniqueLayoutName ?? (GetDefaultLayoutName()));
 
-                    if (useFieldChooser)
+                    if (UseFieldChooser)
                     {
-                        chooser = new FieldChooser(this, null);
-                        chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
+                        Chooser = new FieldChooser(this, null);
+                        Chooser.SetLayoutSaveHelper(layoutHelper, chooser_DefaultLayoutClicked);
                     }
                 }
             }
@@ -498,20 +460,24 @@ namespace Resto.Framework.UI.Common
         public bool IsAllCellsEqZero(GridColumn column)
         {
             var view = MainView as GridView;
-            if (view != null)
+            if (view == null)
             {
-                for (int i = 0; i < view.RowCount; i++)
+                return false;
+            }
+
+            for (int i = 0; i < view.RowCount; i++)
+            {
+                double val;
+                if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
                 {
-                    double val;
-                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                    if (Math.Abs(val) > Double.Epsilon)
                     {
-                        if (val != 0)
-                            return false;
+                        return false;
                     }
                 }
-                return true;
             }
-            return false;
+
+            return true;
         }
 
         /// <summary>
@@ -532,8 +498,10 @@ namespace Resto.Framework.UI.Common
                         double val;
                         if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
                         {
-                            if (val == 0)
+                            if (Math.Abs(val) < Double.Epsilon)
+                            {
                                 return view.GetRowHandle(i);
+                            }
                         }
                     }
                 }
@@ -583,7 +551,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         internal void SaveGraphicalState()
         {
-            if (cacheVisualStateDuringUpdate)
+            if (CacheVisualStateDuringUpdate)
             {
                 graphicalState = new Bitmap(Width, Height);
                 DrawToBitmap(graphicalState, ClientRectangle);
@@ -595,7 +563,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         internal void ClearGraphicalState()
         {
-            if (cacheVisualStateDuringUpdate)
+            if (CacheVisualStateDuringUpdate)
             {
                 graphicalState = null;
             }
@@ -603,9 +571,7 @@ namespace Resto.Framework.UI.Common
 
         private void InitializeComponent()
         {
-            contextMenuItems = new ToolStripItemCollection(
-                menu,
-                new ToolStripItem[0]);
+            contextMenuItems = new ToolStripItemCollection(menu, new ToolStripItem[0]);
         }
 
         private void RefreshView()
@@ -614,11 +580,7 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (GridView view in ViewCollection)
                 {
-                    view.Appearance.Empty.BackColor = Color.FromArgb(
-                        230,
-                        230,
-                        230);
-
+                    view.Appearance.Empty.BackColor = Color.FromArgb(230, 230, 230);
                     view.CustomDrawEmptyForeground += drawEmptyGrid;
                 }
             }
@@ -637,17 +599,11 @@ namespace Resto.Framework.UI.Common
             gridView.DragObjectOver += gridView_DragObjectOver;
         }
 
-        private static void CheckInitilization()
-        {
-            //            if (!isInitilized)
-            //                throw new RestoException("Not initialized, use UpdateSettings method");
-        }
-
         private static void LoadLayout(string xml, BaseView gridView)
         {
-            using (MemoryStream stream = new MemoryStream())
+            using (var stream = new MemoryStream())
             {
-                using (StreamWriter writer = new StreamWriter(stream))
+                using (var writer = new StreamWriter(stream))
                 {
                     writer.Write(xml);
                     writer.Flush();
@@ -663,11 +619,11 @@ namespace Resto.Framework.UI.Common
 
         private static string SaveLayoutToString(BaseView gridView)
         {
-            using (MemoryStream stream = new MemoryStream())
+            using (var stream = new MemoryStream())
             {
                 gridView.SaveLayoutToStream(stream);
 
-                using (StreamReader reader = new StreamReader(stream))
+                using (var reader = new StreamReader(stream))
                 {
                     stream.Position = 0;
 
@@ -680,8 +636,11 @@ namespace Resto.Framework.UI.Common
         {
             foreach (object o in ViewCollection)
             {
-                GridView view = o as GridView;
-                if (view == null) continue;
+                var view = o as GridView;
+                if (view == null)
+                {
+                    continue;
+                }
 
                 view.ShownEditor += view_ShownEditor;
                 view.HiddenEditor += view_HiddenEditor;
@@ -717,12 +676,12 @@ namespace Resto.Framework.UI.Common
                 view.RowCellStyle += view_RowCellStyle;
             }
 
-            if (useFieldChooser)
+            if (UseFieldChooser)
             {
-                chooser = new FieldChooser(this, null);
+                Chooser = new FieldChooser(this, null);
             }
 
-            if (useMultyColumnSortHelper)
+            if (UseMultyColumnSortHelper)
             {
                 sortHelper = new MultiColumnSortHelper(this);
 
@@ -742,10 +701,18 @@ namespace Resto.Framework.UI.Common
 
             try
             {
-
-                if (val1 == null && val2 == null) return 0;
-                if (val1 == null) return -1;
-                if (val2 == null) return 1;
+                if (val1 == null && val2 == null)
+                {
+                    return 0;
+                }
+                if (val1 == null)
+                {
+                    return -1;
+                }
+                if (val2 == null)
+                {
+                    return 1;
+                }
 
                 var num1String = val1.ToString();
                 var num2String = val2.ToString();
@@ -758,17 +725,17 @@ namespace Resto.Framework.UI.Common
                 {
                     res = num1.CompareTo(num2);
                 }
-                // сравнение дат
+                    // сравнение дат
                 else if (DateTime.TryParse(num1String, out dt1) && DateTime.TryParse(num2String, out dt2))
                 {
                     res = dt1.CompareTo(dt2);
                 }
-                // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
+                    // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
                 else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
                 {
-                    res = num1String.CompareTo(num2String);
+                    res = string.Compare(num1String, num2String, StringComparison.Ordinal);
                 }
-                // если одно из значений равно null
+                    // если одно из значений равно null
                 else
                 {
                     res = string.IsNullOrEmpty(num1String) ? -1 : 1;
@@ -788,7 +755,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="mainUnit">имя валюты</param>
         public void SetCurrencyCaption(string fieldName, string mainUnit)
         {
-            GridView view = MainView as GridView;
+            var view = MainView as GridView;
 
             if (view != null && view.Columns.Count > 0)
             {
@@ -810,7 +777,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
         public IEnumerable<T> GetRows<T>(bool visibleOnly) where T : class
         {
-            GridView view = (GridView)MainView;
+            var view = (GridView)MainView;
 
             if (view != null)
             {
@@ -857,87 +824,77 @@ namespace Resto.Framework.UI.Common
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
             SizeF size = e.Graphics.MeasureString(
-                emptyGridLabel,
-                emptyGridLabelFont);
+                EmptyGridLabel,
+                EmptyGridLabelFont);
 
             int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
             int y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
 
             e.Graphics.DrawString(
-                emptyGridLabel,
-                emptyGridLabelFont,
+                EmptyGridLabel,
+                EmptyGridLabelFont,
                 Brushes.Gray,
                 x,
                 y);
         }
 
-
         private void RestoGrid_FocusedViewChanged(object sender, ViewFocusEventArgs e)
         {
-            if (MainView != null && clipboard != null)
+            if (MainView != null && Clipboard != null)
             {
-                clipboard.GridView = (GridView)MainView;
+                Clipboard.GridView = (GridView)MainView;
             }
         }
 
         private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
         {
-            GridView view = MainView as GridView;
-            bool allowCopy = false;
-            bool allowPaste = false;
-            bool allowCut = false;
+            var view = MainView as GridView;
 
-            if (MainView is RestoGridView)
+            if (view == null)
             {
-                allowCopy = (MainView as RestoGridView).AllowCopy;
-                allowPaste = (MainView as RestoGridView).AllowPaste;
-                allowCut = (MainView as RestoGridView).AllowCut;
-            }
-            else if (MainView is RestoBandedGridView)
-            {
-                allowCopy = (MainView as RestoBandedGridView).AllowCopy;
-                allowPaste = (MainView as RestoBandedGridView).AllowPaste;
-                allowCut = (MainView as RestoBandedGridView).AllowCut;
+                return;
             }
 
-
-            if (view == null) return;
+            var operation = DetectClipboardOperation();
 
             if (e.Control && (e.KeyCode == Keys.Insert || e.KeyCode == Keys.C) &&
-                view.FocusedColumn != null && showClipboardMenu && allowCopy)
+                view.FocusedColumn != null && ShowClipboardMenu && operation.HasFlag(ClipboardOperation.Copy))
             {
                 if (view.GetFocusedRowCellValue(view.FocusedColumn) != null)
                 {
-                    if (clipboard == null || MainView == null)
+                    if (Clipboard == null || MainView == null)
+                    {
                         return;
-                    //else if (clipboard == null && this.MainView != null)
-                    //    clipboard = new RestoGridClipboardContainer((GridView)this.MainView);
-                    clipboard.CopyToClipboard();
-                    //Clipboard.SetText(view.GetFocusedRowCellValue(view.FocusedColumn).ToString());
+                    }
+                    Clipboard.CopyToClipboard();
                     e.Handled = true;
                 }
             }
             else if (((e.Shift && e.KeyCode == Keys.Insert) ||
-                (e.Control && e.KeyCode == Keys.V)) && showClipboardMenu && allowPaste)
+                      (e.Control && e.KeyCode == Keys.V)) && ShowClipboardMenu && operation.HasFlag(ClipboardOperation.Paste))
             {
-                if (clipboard == null || MainView == null)
+                if (Clipboard == null || MainView == null)
+                {
                     return;
+                }
                 MainView.HideEditor();
-                clipboard.PasteFromClipBoard();
+                Clipboard.PasteFromClipBoard();
                 e.Handled = true;
             }
-            else if (e.Control && e.KeyCode == Keys.X && showClipboardMenu && allowCut)
+            else if (e.Control && e.KeyCode == Keys.X && ShowClipboardMenu && operation.HasFlag(ClipboardOperation.Cut))
             {
-                if (clipboard == null || MainView == null)
+                if (Clipboard == null || MainView == null)
+                {
                     return;
-                clipboard.CutToClipBoard();
+                }
+                Clipboard.CutToClipBoard();
                 e.Handled = true;
             }
             else if (e.KeyCode == Keys.Enter)
             {
                 if (OnGoToNextCell != null)
                 {
-                    GoToNextCellArgs arg = new GoToNextCellArgs(
+                    var arg = new GoToNextCellArgs(
                         view.FocusedRowHandle,
                         view.FocusedColumn,
                         false,
@@ -955,7 +912,9 @@ namespace Resto.Framework.UI.Common
                     e.Handled = arg.Handled;
                 }
                 if (ContextAction != null)
+                {
                     ContextAction(this, new ContextMenuActionArgs(view.FocusedRowHandle, ActionType.EDIT));
+                }
             }
             else if (view.FocusedColumn != null)
             {
@@ -1019,7 +978,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_ViewRegistered(object sender, ViewOperationEventArgs e)
         {
-            GridView gridView = e.View as GridView;
+            var gridView = e.View as GridView;
             if (gridView == null)
             {
                 return;
@@ -1028,15 +987,11 @@ namespace Resto.Framework.UI.Common
             UpdateView(gridView);
         }
 
-
-
         private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
         {
-            CheckInitilization();
-
-            //в случае перетаскивания BandedGridColumn, объектом является GridBand
+            // В случае перетаскивания BandedGridColumn, объектом является GridBand
             bool isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
-            if (isColumn && e.DropInfo.Index < 0 && !columnsRemovingAvailable)
+            if (isColumn && e.DropInfo.Index < 0 && !ColumnsRemovingAvailable)
             {
                 e.DropInfo.Valid = false;
             }
@@ -1044,8 +999,11 @@ namespace Resto.Framework.UI.Common
 
         private void view_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
-            GridView view = MainView as GridView;
-            if (view == null) return;
+            var view = MainView as GridView;
+            if (view == null)
+            {
+                return;
+            }
 
             if (view.IsRowSelected(e.RowHandle))
             {
@@ -1058,7 +1016,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (column is GridColumn)
                 {
-                    GridColumn gColumn = column as GridColumn;
+                    var gColumn = column as GridColumn;
                     if (gColumn.Visible && gColumn.OptionsColumn.AllowEdit)
                     {
                         editable = true;
@@ -1083,87 +1041,146 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Определение разрешенных clipboard операций для текущий вида таблицы
+        /// </summary>
+        private ClipboardOperation DetectClipboardOperation()
+        {
+            var operation = ClipboardOperation.None;
+
+            bool allowCopy;
+            bool allowPaste;
+            bool allowCut;
+
+            if (MainView is RestoGridView)
+            {
+                allowCopy = (MainView as RestoGridView).AllowCopy;
+                allowPaste = (MainView as RestoGridView).AllowPaste;
+                allowCut = (MainView as RestoGridView).AllowCut;
+            }
+            else if (MainView is RestoBandedGridView)
+            {
+                allowCopy = (MainView as RestoBandedGridView).AllowCopy;
+                allowPaste = (MainView as RestoBandedGridView).AllowPaste;
+                allowCut = (MainView as RestoBandedGridView).AllowCut;
+            }
+            else
+            {
+                return operation;
+            }
+
+            if (allowCopy)
+            {
+                operation |= ClipboardOperation.Copy;
+            }
+
+            if (allowPaste)
+            {
+                operation |= ClipboardOperation.Paste;
+            }
+
+            if (allowCut)
+            {
+                operation |= ClipboardOperation.Cut;
+            }
+
+            return operation;
+        }
+
+        /// <summary>
+        /// Обработка события "Right Click"
+        /// </summary>
+        /// <summary>Используется для отображения контекстного меню</summary>
         private void view_MouseDown(object sender, MouseEventArgs e)
         {
-            GridView view = MainView as GridView;
-            GridHitInfo info = view.CalcHitInfo(e.Location);
+            var view = MainView as GridView;
+            if (view == null)
+            {
+                return;
+            }
+
+            var info = view.CalcHitInfo(e.Location);
 
             if (IsUsedFieldChooserInColumnPanel(info))
             {
                 return;
             }
 
-            if (e.Button == MouseButtons.Right && showContextMenu && view != null
-                && (showDeleteMenuItem || showEditMenuItem || ShowClipboardMenu
-                    || showAddMenuItem || (contextMenuItems != null && contextMenuItems.Count > 0)))
+            if (e.Button != MouseButtons.Right)
             {
-                var showingContextMenu = OnShowingContextMenu;
-                if (showingContextMenu != null)
+                return;
+            }
+
+            if (ShowContextMenu && (ShowDeleteMenuItem || ShowEditMenuItem || ShowClipboardMenu || ShowAddMenuItem))
+            {
+                var isWinforms = contextMenuItems != null && contextMenuItems.Count != 0;
+                var isDevExpress = PopupMenu != null;
+
+                if (isWinforms == false && isDevExpress == false)
                 {
-                    CancelEventArgs cancelEventArgs = new CancelEventArgs(false);
-                    showingContextMenu(this, cancelEventArgs);
-                    if (cancelEventArgs.Cancel)
-                        return;
+                    return;
                 }
 
+                // Уведомление пользователького кода о предстоящем отображении контекстного меню
+                // В обработке есть возможность отказаться от показа
+                if (OnShowingContextMenu != null)
+                {
+                    var cancelEventArgs = new CancelEventArgs();
+                    OnShowingContextMenu(this, cancelEventArgs);
+                    if (cancelEventArgs.Cancel)
+                    {
+                        return;
+                    }
+                }
+
+                // Предварительная очистка меню
                 menu.Items.Clear();
+
+                // Уведомление пользовательского кода о возможности перестроения меню перед показом
                 RaisePopulateContextMenu(e);
 
-                #region Copy / Paste / Cut
-
-                if (ShowClipboardMenu && info.InRow && Clipboard != null && (MainView is RestoGridView ||
-                                                               MainView is RestoBandedGridView))
+                // Добавление пунктов меню "Копировать/Вырезать/Вставить"
+                if (ShowClipboardMenu && info.InRow 
+                    && Clipboard != null 
+                    && (MainView is RestoGridView || MainView is RestoBandedGridView))
                 {
-                    bool isShowCopy = true;
-                    bool isShowPaste = true;
-                    bool isShowCut = true;
+                    var operation = DetectClipboardOperation();
 
-                    if (MainView is RestoGridView)
+                    // Добавление пунктов меню "Копировать/Вырезать/Удалить"
+                    if (operation.HasFlag(ClipboardOperation.Copy))
                     {
-                        isShowCopy = (MainView as RestoGridView).AllowCopy;
-                        isShowPaste = (MainView as RestoGridView).AllowPaste;
-                        isShowCut = (MainView as RestoGridView).AllowCut;
-                    }
-                    else if (MainView is RestoBandedGridView)
-                    {
-                        isShowCopy = (MainView as RestoBandedGridView).AllowCopy;
-                        isShowPaste = (MainView as RestoBandedGridView).AllowPaste;
-                        isShowCut = (MainView as RestoBandedGridView).AllowCut;
+                        if (isWinforms)
+                        {
+                            var copyItem = menuItemsFactory.CreateCopyItem();
+                            copyItem.Click += delegate { Clipboard.CopyToClipboard(); };
+                            menu.Items.Add(copyItem);
+                        }
+                        else
+                        {
+                            var b = new BarButtonItem();
+                            b.ItemClick += 
+                            var a = PopupMenu.AddItem();
+                            
+                        }
                     }
 
-                    if (isShowCopy)
-                    {
-                        ToolStripMenuItem copyItem = menuItemsFactory.CreateCopyItem();
-                        copyItem.Click += delegate
-                                              {
-                                                  Clipboard.CopyToClipboard();
-                                              };
-                        menu.Items.Add(copyItem);
-                    }
-                    if (isShowCut)
+                    if (operation.HasFlag(ClipboardOperation.Cut))
                     {
                         ToolStripMenuItem cutItem = menuItemsFactory.CreateCutItem();
-                        cutItem.Click += delegate
-                                             {
-                                                 Clipboard.CutToClipBoard();
-                                             };
+                        cutItem.Click += delegate { Clipboard.CutToClipBoard(); };
                         menu.Items.Add(cutItem);
                     }
 
-                    if (isShowPaste)
+                    if (operation.HasFlag(ClipboardOperation.Paste))
                     {
                         ToolStripMenuItem pasteItem = menuItemsFactory.CreatePasteItem();
-                        pasteItem.Click += delegate
-                                               {
-                                                   Clipboard.PasteFromClipBoard();
-                                               };
+                        pasteItem.Click += delegate { Clipboard.PasteFromClipBoard(); };
                         menu.Items.Add(pasteItem);
                     }
                 }
 
-                #endregion Copy / Paste / Cut
-
-                if (showAddMenuItem)
+                // Добавление пункта меню "Добавить"
+                if (ShowAddMenuItem)
                 {
                     if (menu.Items.Count > 0)
                     {
@@ -1173,70 +1190,72 @@ namespace Resto.Framework.UI.Common
                     addItem.Click += delegate
                     {
                         if (ContextAction != null)
+                        {
                             ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.ADD));
+                        }
                     };
                     menu.Items.Add(addItem);
                 }
 
+                // Добавление пунктов меню "Редактировать/Удалить"
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
                     // Добавляем сепаратор.
-                    if (!showAddMenuItem &&
-                        menu.Items.Count > 0 &&
-                        (showEditMenuItem || showDeleteMenuItem))
+                    if (!ShowAddMenuItem && menu.Items.Count > 0 && (ShowEditMenuItem || ShowDeleteMenuItem))
                     {
                         menu.Items.Add("-");
                     }
 
-                    #region Add / Edit / Delete
-
-                    if (showEditMenuItem)
+                    if (ShowEditMenuItem)
                     {
                         ToolStripMenuItem editItem = menuItemsFactory.CreateEditItem();
                         editItem.Click += delegate
-                                              {
-                                                  if (ContextAction != null)
-                                                      ContextAction(this,
-                                                                    new ContextMenuActionArgs(info.RowHandle,
-                                                                                              ActionType.EDIT));
-                                              };
+                        {
+                            if (ContextAction != null)
+                            {
+                                ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.EDIT));
+                            }
+                        };
                         menu.Items.Add(editItem);
                     }
 
-                    if (showDeleteMenuItem)
+                    if (ShowDeleteMenuItem)
                     {
                         ToolStripMenuItem deleteItem = menuItemsFactory.CreateDeleteItem();
                         deleteItem.Click += delegate
-                                                {
-                                                    if (ContextAction != null)
-                                                        ContextAction(this,
-                                                                      new ContextMenuActionArgs(info.RowHandle,
-                                                                                                ActionType.REMOVE));
-                                                };
+                        {
+                            if (ContextAction != null)
+                            {
+                                ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.REMOVE));
+                            }
+                        };
                         menu.Items.Add(deleteItem);
                     }
 
-                    #endregion Add / Edit / Delete
-
-                    if (menu.Items.Count > 0
-                        && contextMenuItems.Count > 0)
+                    if (menu.Items.Count > 0 && contextMenuItems.Count > 0)
                     {
                         menu.Items.Add("-");
                     }
                 }
 
+                // Д
                 foreach (ToolStripItem item in contextMenuItems)
                 {
                     menu.Items.Add(item);
                 }
-                var showContextMenuHandle = OnShowContextMenu;
-                if (showContextMenuHandle != null)
-                    showContextMenuHandle(this, e, menu.Items);
-                menu.Show(this, e.Location);
 
+
+                if (OnShowContextMenu != null)
+                {
+                    OnShowContextMenu(this, e, menu.Items);
+                }
+                menu.Show(this, e.Location);
             }
         }
 
+        /// <summary>
+        /// Генерация события "Будет показано контекстное меню"
+        /// </summary>
         protected void RaisePopulateContextMenu(MouseEventArgs e)
         {
             // Позволяем пользователю повлиять на содержание контекстного меню.
@@ -1251,56 +1270,60 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void view_DoubleClick(object sender, EventArgs e)
         {
-            GridView view = MainView as GridView;
+            var view = MainView as GridView;
             if (view == null)
+            {
                 return;
-            GridHitInfo info = view.CalcHitInfo(PointToClient(Cursor.Position));
+            }
+            var info = view.CalcHitInfo(PointToClient(Cursor.Position));
             if (info.InRowCell && RowDoubleClicked != null && info.RowHandle >= 0 &&
                 view.GetDataSourceRowIndex(info.RowHandle) >= 0)
+            {
                 RowDoubleClicked(this, info.RowHandle);
+            }
         }
 
         private void chooser_DefaultLayoutClicked(object sender, EventArgs e)
         {
             if (DefaultLayoutClicked != null)
+            {
                 DefaultLayoutClicked(sender, e);
+            }
             BaseView view = MainView;
             if (view == null || !oldLayouts.ContainsKey(view))
+            {
                 return;
+            }
             LoadLayout(oldLayouts[view], view);
             layoutHelper.SaveLayout();
         }
 
         private void view_HiddenEditor(object sender, EventArgs e)
         {
-            CheckInitilization();
             if (sender is GridView)
             {
-                GridView view = sender as GridView;
+                var view = sender as GridView;
                 if (view.ActiveEditor is IRestoCompletion)
                 {
-                    view.ActiveEditor.MouseDown -= CompletionClicked;
+                    view.ActiveEditor.MouseDown -= completionClicked;
                 }
             }
         }
 
-
         private void view_ShownEditor(object sender, EventArgs e)
         {
-            CheckInitilization();
             if (sender is RestoGridView)
             {
-                GridView view = sender as GridView;
+                var view = sender as GridView;
                 if (view.ActiveEditor is IRestoCompletion)
                 {
-                    view.ActiveEditor.MouseDown += CompletionClicked;
+                    view.ActiveEditor.MouseDown += completionClicked;
                 }
             }
         }
 
         private void ActiveEditor_MouseDown(object sender, MouseEventArgs e)
         {
-            CheckInitilization();
             if (sender is IRestoCompletion)
             {
                 if (!(sender as IRestoCompletion).IsPopupOpen)
@@ -1308,63 +1331,36 @@ namespace Resto.Framework.UI.Common
                     if (Cursor.Current != Cursors.Arrow)
                     {
                         (sender as IRestoCompletion).ShowPopup();
-                        (sender as IRestoCompletion).QueryCloseUp += CompletionCloseCancel;
+                        (sender as IRestoCompletion).QueryCloseUp += completionCloseCancel;
                     }
                 }
                 else
+                {
                     isCompletionClicked = true;
+                }
             }
         }
 
         private void RestoGrid_QueryCloseUp(object sender, CancelEventArgs e)
         {
-            CheckInitilization();
             e.Cancel = isCompletionClicked;
             isCompletionClicked = false;
-            ((IRestoCompletion)sender).QueryCloseUp -= CompletionCloseCancel;
+            ((IRestoCompletion)sender).QueryCloseUp -= completionCloseCancel;
         }
 
         #endregion Event Handlers
-    }
 
-    /// <summary>
-    /// Аргумент события проверяющего можно ли перейти на следующую ячйку
-    /// </summary>
-    public class GoToNextCellArgs : EventArgs
-    {
-        public GridColumn Column;
-        public bool Handled;
-        public int RowHandle;
-        public bool Stop;
+        #region Nested class ClipboardOperation
 
-        public GoToNextCellArgs(int rowHandle, GridColumn column, bool stop, bool handled)
+        [Flags]
+        private enum ClipboardOperation
         {
-            RowHandle = rowHandle;
-            Column = column;
-            Stop = stop;
-            Handled = handled;
+            None = (0 << 0),
+            Copy = (1 << 0),
+            Paste = (1 << 1),
+            Cut  = (1 << 2),
         }
-    }
 
-    public class ContextMenuActionArgs : EventArgs
-    {
-        public ActionType Action { get; private set; }
-        public int RowHandle { get; private set; }
-
-        public ContextMenuActionArgs(int rowHandle, ActionType action)
-        {
-            this.RowHandle = rowHandle;
-            this.Action = action;
-        }
-    }
-
-    public enum ActionType
-    {
-        ADD,
-        EDIT,
-        REMOVE,
-        COPY,
-        CUT,
-        PASTE
+        #endregion Nested class ClipboardOperation
     }
 }

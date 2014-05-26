@@ -136,6 +136,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.v12.2.dll</HintPath>
     </Reference>
+    <Reference Include="DevExpress.XtraBars.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraEditors.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.v12.2.dll</HintPath>
@@ -496,6 +497,11 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\ActionType.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\ClipboardMode.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\ContextMenuActionArgs.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GoToNextCellArgs.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridMenuItem.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
