@@ -63,7 +63,7 @@ namespace Resto.Framework.UI.Common
 
         private readonly CustomDrawEventHandler drawEmptyGrid;
 
-        protected readonly ContextMenuStrip menu = new ContextMenuStrip();
+        protected ContextMenuStrip menu;
 
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
 
@@ -84,6 +84,12 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private Bitmap graphicalState;
 
+        /// <summary>
+        /// Менеджер контекстного меню DevExpress. Нужен корректного показа контексного меню
+        /// создаваемого в локальной переменной. Хранит в себе элементы BarMenuItem
+        /// </summary>
+        private readonly BarManager barManager = new BarManager();
+
         #endregion Data Members
 
         #region Constructors
@@ -95,6 +101,7 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
+            barManager.Form = this;
             RestoreLayout = true;
             ColumnsRemovingAvailable = true;
             EmptyGridLabelFont = emptyGridFontDefault;
@@ -204,7 +211,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Контекстное меню, отображаемое по нажатию на кнопке
+        /// Контекстное меню таблицы
         /// </summary>
         [Browsable(true)]
         [Category("Iiko")]
@@ -571,6 +578,7 @@ namespace Resto.Framework.UI.Common
 
         private void InitializeComponent()
         {
+            menu = new ContextMenuStrip();
             contextMenuItems = new ToolStripItemCollection(menu, new ToolStripItem[0]);
         }
 
@@ -1111,6 +1119,21 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
+            // Встроенное добавление элементов меню "Работа с буфером обмена" и "Добавление"/"Редактирование"
+            // Меню будет дополнено следующими элементами (в зависимости от настроек, каждый из элементов может не включаться в меню)
+            //
+            // <       Copy       >                     
+            // <       Cut        >
+            // <       Paste      >
+            // < ---------------- >
+            // <       Add        >
+            // <       Edit       >
+            // < ---------------- >
+            //  ------------------
+            // | Пользовательское |
+            // |      меню        |
+            //  ------------------
+
             if (ShowContextMenu && (ShowDeleteMenuItem || ShowEditMenuItem || ShowClipboardMenu || ShowAddMenuItem))
             {
                 var isWinforms = contextMenuItems != null && contextMenuItems.Count != 0;
@@ -1133,11 +1156,11 @@ namespace Resto.Framework.UI.Common
                     }
                 }
 
-                // Предварительная очистка меню
-                menu.Items.Clear();
-
                 // Уведомление пользовательского кода о возможности перестроения меню перед показом
                 RaisePopulateContextMenu(e);
+
+                // Список добавляемых элементов меню 
+                var addedItems = new List<RestoGridMenuItem>();
 
                 // Добавление пунктов меню "Копировать/Вырезать/Вставить"
                 if (ShowClipboardMenu && info.InRow 
@@ -1149,107 +1172,175 @@ namespace Resto.Framework.UI.Common
                     // Добавление пунктов меню "Копировать/Вырезать/Удалить"
                     if (operation.HasFlag(ClipboardOperation.Copy))
                     {
-                        if (isWinforms)
-                        {
-                            var copyItem = menuItemsFactory.CreateCopyItem();
-                            copyItem.Click += delegate { Clipboard.CopyToClipboard(); };
-                            menu.Items.Add(copyItem);
-                        }
-                        else
-                        {
-                            var b = new BarButtonItem();
-                            b.ItemClick += 
-                            var a = PopupMenu.AddItem();
-                            
-                        }
+                        addedItems.Add(new RestoGridMenuItem(
+                            menuItemsFactory.CreateCopyItem(), 
+                            ActionType.COPY, 
+                            () => Clipboard.CopyToClipboard()));
                     }
 
                     if (operation.HasFlag(ClipboardOperation.Cut))
                     {
-                        ToolStripMenuItem cutItem = menuItemsFactory.CreateCutItem();
-                        cutItem.Click += delegate { Clipboard.CutToClipBoard(); };
-                        menu.Items.Add(cutItem);
+                        addedItems.Add(new RestoGridMenuItem(
+                            menuItemsFactory.CreateCutItem(),
+                            ActionType.CUT, 
+                            () => Clipboard.CutToClipBoard()));
                     }
 
                     if (operation.HasFlag(ClipboardOperation.Paste))
                     {
-                        ToolStripMenuItem pasteItem = menuItemsFactory.CreatePasteItem();
-                        pasteItem.Click += delegate { Clipboard.PasteFromClipBoard(); };
-                        menu.Items.Add(pasteItem);
+                        addedItems.Add(new RestoGridMenuItem(
+                            menuItemsFactory.CreatePasteItem(), 
+                            ActionType.PASTE, 
+                            () => Clipboard.PasteFromClipBoard()));
                     }
                 }
 
                 // Добавление пункта меню "Добавить"
                 if (ShowAddMenuItem)
                 {
-                    if (menu.Items.Count > 0)
+                    // Добавление разделителя перед пунктом добавить (если уже существую элементы)
+                    if (addedItems.Count > 0)
                     {
-                        menu.Items.Add("-");
+                        addedItems.Add(new RestoGridMenuItem());
                     }
-                    ToolStripMenuItem addItem = menuItemsFactory.CreateAddItem();
-                    addItem.Click += delegate
-                    {
-                        if (ContextAction != null)
+
+                    addedItems.Add(new RestoGridMenuItem(
+                        menuItemsFactory.CreateAddItem(), 
+                        ActionType.ADD,
+                        () =>
                         {
-                            ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.ADD));
-                        }
-                    };
-                    menu.Items.Add(addItem);
+                            if (ContextAction != null)
+                            {
+                                ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.ADD));
+                            }    
+                        }));
                 }
 
                 // Добавление пунктов меню "Редактировать/Удалить"
                 if (info.RowHandle >= 0 && view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 {
                     // Добавляем сепаратор.
-                    if (!ShowAddMenuItem && menu.Items.Count > 0 && (ShowEditMenuItem || ShowDeleteMenuItem))
+                    if (addedItems.Count > 0 && !ShowAddMenuItem && (ShowEditMenuItem || ShowDeleteMenuItem))
                     {
-                        menu.Items.Add("-");
+                        addedItems.Add(new RestoGridMenuItem());
                     }
 
                     if (ShowEditMenuItem)
                     {
-                        ToolStripMenuItem editItem = menuItemsFactory.CreateEditItem();
-                        editItem.Click += delegate
-                        {
-                            if (ContextAction != null)
+                        addedItems.Add(new RestoGridMenuItem(menuItemsFactory.CreateEditItem(), ActionType.EDIT,
+                            () =>
                             {
-                                ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.EDIT));
-                            }
-                        };
-                        menu.Items.Add(editItem);
+                                if (ContextAction != null)
+                                {
+                                    ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.EDIT));
+                                }
+                            }));
                     }
 
                     if (ShowDeleteMenuItem)
                     {
-                        ToolStripMenuItem deleteItem = menuItemsFactory.CreateDeleteItem();
-                        deleteItem.Click += delegate
-                        {
-                            if (ContextAction != null)
+                        addedItems.Add(new RestoGridMenuItem(menuItemsFactory.CreateDeleteItem(), ActionType.REMOVE,
+                            () =>
                             {
-                                ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.REMOVE));
-                            }
-                        };
-                        menu.Items.Add(deleteItem);
+                                if (ContextAction != null)
+                                {
+                                    ContextAction(this, new ContextMenuActionArgs(info.RowHandle, ActionType.REMOVE));
+                                }
+                            }));
                     }
 
-                    if (menu.Items.Count > 0 && contextMenuItems.Count > 0)
+                    // Добавление финального разделителя перед пользовательским меню
+                    if (addedItems.Count > 0)
                     {
-                        menu.Items.Add("-");
+                        addedItems.Add(new RestoGridMenuItem());
                     }
                 }
 
-                // Д
-                foreach (ToolStripItem item in contextMenuItems)
+                // Показ меню
+                if (isDevExpress)
                 {
-                    menu.Items.Add(item);
+                    // Удаление последнего разделителя, если пользователькое меню не назначено
+                    if (PopupMenu != null && PopupMenu.ItemLinks.Count == 0 && addedItems.Count > 0)
+                    {
+                        addedItems.RemoveAt(addedItems.Count - 1);
+                    }
+
+                    // Предварительная очистка всего составляемого меню
+                    barManager.Items.Clear();
+                    var popupMenu = new PopupMenu(barManager);
+                    bool nextBeginGroup = false;
+
+                    // Составление дополнительного меню
+                    foreach (var item in addedItems)
+                    {
+                        if (item.ActionType == ActionType.NONE)
+                        {
+                            nextBeginGroup = true;
+                        }
+                        else
+                        {
+                            var menuItem = new BarButtonItem { Caption = item.Text };
+                            var tempItem = item;
+                            menuItem.ItemClick += (o, args) => tempItem.Action();
+
+                            popupMenu.AddItem(menuItem).BeginGroup = nextBeginGroup;
+
+                            nextBeginGroup = false;
+                        }
+                    }
+
+                    // Добавление основного меню
+                    foreach (BarItemLink link in PopupMenu.ItemLinks)
+                    {
+                        popupMenu.AddItem(link.Item).BeginGroup = link.BeginGroup || nextBeginGroup;
+                        nextBeginGroup = false;
+                    }
+
+                    // Показ меню
+                    popupMenu.ShowPopup(MousePosition);
                 }
-
-
-                if (OnShowContextMenu != null)
+                else
                 {
-                    OnShowContextMenu(this, e, menu.Items);
+                    // Удаление последнего разделителя, если пользователькое меню не назначено
+                    if (contextMenuItems != null && contextMenuItems.Count == 0 && addedItems.Count > 0)
+                    {
+                        addedItems.RemoveAt(addedItems.Count - 1);    
+                    }
+
+                    // Предварительная очистка всего составляемого меню
+                    menu.Items.Clear();
+
+                    // Составление дополнительного меню
+                    foreach (var item in addedItems)
+                    {
+                        if (item.ActionType == ActionType.NONE)
+                        {
+                            menu.Items.Add(@"-");
+                        }
+                        else
+                        {
+                            var menuItem = new ToolStripMenuItem(item.Text, null);
+                            var tempItem = item;
+                            menuItem.Click += (o, args) => tempItem.Action();
+                            menu.Items.Add(menuItem);
+                        }
+                    }
+
+                    // Добавление основного меню
+                    foreach (ToolStripItem item in contextMenuItems)
+                    {
+                        menu.Items.Add(item);
+                    }
+
+                    if (OnShowContextMenu != null)
+                    {
+                        OnShowContextMenu(this, e, menu.Items);
+                    }
+
+                    // Показ меню
+                    menu.Show(this, e.Location);
+ 
                 }
-                menu.Show(this, e.Location);
             }
         }
 

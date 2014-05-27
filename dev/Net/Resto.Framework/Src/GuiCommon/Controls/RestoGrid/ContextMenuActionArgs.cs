@@ -1,7 +1,5 @@
 ﻿using System;
 
-using Resto.Framework.UI.Common;
-
 // ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
 // ReSharper restore CheckNamespace

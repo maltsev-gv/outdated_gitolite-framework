@@ -744,6 +744,7 @@
     <Compile Include="Src\Triplet.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\TimeZones.resx">
       <SubType>Designer</SubType>
       <Generator>PublicResXFileCodeGenerator</Generator>
@@ -1064,9 +1065,6 @@
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\DefaultMenuItemsFactory.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\IRestoGridRow.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridToolStripMenuItem.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGridViewInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\NodeCheckStateChangedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
