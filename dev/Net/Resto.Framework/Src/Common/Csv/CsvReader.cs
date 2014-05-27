@@ -2029,12 +2029,7 @@ namespace Resto.Framework.Common.IO.Csv
                 return 0;
             }
 
-            string value = this[field];
-
-            if (value == null)
-            {
-                value = string.Empty;
-            }
+            string value = this[field] ?? string.Empty;
 
             Debug.Assert(fieldOffset < int.MaxValue);
 
@@ -2218,7 +2213,7 @@ namespace Resto.Framework.Common.IO.Csv
 
             string value = this[i];
 
-            return Int32.Parse(value == null ? string.Empty : value, CultureInfo.CurrentCulture);
+            return Int32.Parse(value ?? string.Empty, CultureInfo.CurrentCulture);
         }
 
         object IDataRecord.this[string name]
