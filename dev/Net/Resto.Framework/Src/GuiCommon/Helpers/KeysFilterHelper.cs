@@ -21,7 +21,7 @@ namespace Resto.Framework.UI.Common
 
         public void Subscribe(Control sender, VK key, VKFired dlg)
         {
-            sender.Disposed += delegate(object obj, EventArgs e) { filter.Subscribers.Remove((Control)obj); };
+            sender.Disposed += (obj, e) => filter.Subscribers.Remove((Control) obj);
             if (!filter.Subscribers.ContainsKey(sender))
                 filter.Subscribers[sender] = new Dictionary<VK, VKFired>();
             filter.Subscribers[sender][key] = dlg;

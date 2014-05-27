@@ -41,8 +41,8 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
-            _buttonCaptionHandler = delegate(object o) { return o.ToString(); };
-            _listCaptionHandler = delegate(object o) { return o.ToString(); };
+            _buttonCaptionHandler = o => o.ToString();
+            _listCaptionHandler = o => o.ToString();
 
             closeMenuItem =
                 new ToolStripMenuItem(Resources.CloseAction, null,

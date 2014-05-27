@@ -51,7 +51,7 @@ namespace Resto.Framework.Common.Search
             }
             if (needParseDigits)
             {
-                StringOnlyDigits = SearcherUtils.LeaveOnlyDigits(searchString);
+                StringOnlyDigits = searchString.LeaveOnlyDigits();
             }
             if (isPhone)
             {

@@ -47,7 +47,7 @@ namespace Resto.Framework.UI.Common
 
         private void SearchTextEdit_ParentChanged(object sender, EventArgs e)
         {
-            ShortcutHelper.SubscribeControl(this, delegate { Focus(); }, SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
+            ShortcutHelper.SubscribeControl(this, () => Focus(), SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
         }
 
         #endregion
