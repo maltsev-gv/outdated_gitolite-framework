@@ -10,11 +10,6 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
     /// </summary>
     public class DefaultTapePostProcessor : BaseTapePostProcessor
     {
-        public DefaultTapePostProcessor()
-            : base()
-        {
-
-        }        
         /// <summary>
         /// Обработать ленту и вернуть форматированную понятную для соответствующего принтера строку 
         /// </summary>        

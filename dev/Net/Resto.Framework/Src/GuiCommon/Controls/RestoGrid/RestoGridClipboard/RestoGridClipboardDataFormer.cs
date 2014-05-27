@@ -13,14 +13,6 @@ namespace Resto.Framework.UI.Common
     {
         protected GridView gridView;
 
-        #region Constructor
-
-        public RestoGridClipboardDataFormer()
-        {
-        }
-
-        #endregion Constructor
-
         #region IRestoClipboardDataFormer Members
 
         public RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
