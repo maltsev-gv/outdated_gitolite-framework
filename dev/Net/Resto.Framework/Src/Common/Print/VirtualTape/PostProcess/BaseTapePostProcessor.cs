@@ -5,7 +5,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
     /// <summary>
     /// Базовый класс для большинства подпроцессоров 
     /// </summary>
-    /// <remarks>Набор свойств класса фактически повторяет свойства <see cref=PrinterDriver/></remarks>
+    /// <remarks>Набор свойств класса фактически повторяет свойства PrinterDriver</remarks>
     public abstract class BaseTapePostProcessor : ITapePostProcessor
     {
         protected BaseTapePostProcessor() 

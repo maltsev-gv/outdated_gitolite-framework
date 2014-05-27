@@ -833,7 +833,7 @@ namespace Resto.Framework.Common.IO.Csv
         ///     <paramref name="array"/> is <see langword="null"/>.
         /// </exception>
         /// <exception cref="ArgumentException">
-        ///     The number of fields in the record is greater than the available space from <paramref name="index"/> to the end of <paramref name="array"/>.
+        ///     The number of fields in the record is greater than the available space from 0 to the end of <paramref name="array"/>.
         /// </exception>
         public void CopyCurrentRecordTo(string[] array)
         {

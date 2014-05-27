@@ -808,7 +808,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// If no cursor handle address is given and a result set would be returned, the result set is discarded.
         /// </summary>
         /// <param name="hDb">The database handle.</param>
-        /// <param name="queryLanguage">The <see cref="Resto.Framework.Common.DataAccess.BDE.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
+        /// <param name="queryLanguage">The <see cref="QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
         /// <param name="query">The query string, formulated in the appropriate language.</param>
         /// <param name="phCursor">The returned cursor handle.</param>
         /// <returns></returns>
