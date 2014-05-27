@@ -168,7 +168,7 @@ namespace Resto.Framework.UI.Common
             if (!controlButtonKeysAssoc.ContainsKey(ctrl))
             {
                 controlButtonKeysAssoc[ctrl] = new Dictionary<SimpleButton, List<Keys>>();
-                ctrl.Disposed += new EventHandler(control_Disposed);
+                ctrl.Disposed += control_Disposed;
             }
 
             if (!controlButtonKeysAssoc[ctrl].ContainsKey(button) ||
@@ -236,7 +236,7 @@ namespace Resto.Framework.UI.Common
             if (!delegateAssocList.ContainsKey(ctrl))
             {
                 delegateAssocList[ctrl] = new Dictionary<Keys, ShortcutActionDelegate>();
-                ctrl.Disposed += new EventHandler(control_Disposed);
+                ctrl.Disposed += control_Disposed;
             }
             delegateAssocList[ctrl][keys] = dlg;
         }

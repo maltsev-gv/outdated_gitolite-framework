@@ -113,7 +113,7 @@ namespace Resto.Framework.UI.Common
             CompletionClicked = ActiveEditor_MouseDown;
             CompletionCloseCancel = RestoGrid_QueryCloseUp;
             drawEmptyGrid = view_CustomDrawEmptyForeground;
-            FocusedViewChanged += new ViewFocusEventHandler(RestoGrid_FocusedViewChanged);
+            FocusedViewChanged += RestoGrid_FocusedViewChanged;
         }
 
 

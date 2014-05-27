@@ -31,12 +31,12 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
-            this.treeList.GetStateImage += new DevExpress.XtraTreeList.GetStateImageEventHandler(this.treeList1_GetStateImage);
-            this.treeList.MouseDown += new System.Windows.Forms.MouseEventHandler(this.treeList1_MouseDown);
-            this.treeList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.treeList1_KeyDown);
+            this.treeList.GetStateImage += this.treeList1_GetStateImage;
+            this.treeList.MouseDown += this.treeList1_MouseDown;
+            this.treeList.KeyDown += this.treeList1_KeyDown;
 
-            this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
-            this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+            this.popupContainerEdit.Popup += this.popupContainerEditGroup_Popup;
+            this.popupContainerEdit.Closed += popupContainerEditGroup_Closed;
         }
 
         [DefaultValue(true)]
@@ -95,12 +95,12 @@ namespace Resto.Framework.UI.Common
             Size s2 = popupContainerControl.Size;
             popupContainerEdit.Size = new Size(0, 0);
             popupContainerControl.Size = new Size(0, 0);
-            this.popupContainerEdit.Popup -= new System.EventHandler(this.popupContainerEditGroup_Popup);
-            this.popupContainerEdit.Closed -= new ClosedEventHandler(popupContainerEditGroup_Closed);
+            this.popupContainerEdit.Popup -= this.popupContainerEditGroup_Popup;
+            this.popupContainerEdit.Closed -= popupContainerEditGroup_Closed;
             popupContainerEdit.ShowPopup();
             popupContainerEdit.CancelPopup();
-            this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
-            this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+            this.popupContainerEdit.Popup += this.popupContainerEditGroup_Popup;
+            this.popupContainerEdit.Closed += popupContainerEditGroup_Closed;
             popupContainerControl.Size = s2;
             popupContainerEdit.Size = s1;
         }

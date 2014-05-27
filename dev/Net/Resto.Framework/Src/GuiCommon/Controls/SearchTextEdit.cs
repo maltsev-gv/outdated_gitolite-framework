@@ -42,7 +42,7 @@ namespace Resto.Framework.UI.Common
             KeyUp += SearchTextEdit_KeyUp;
             KeyPress += SearchTextEdit_KeyPress;
 
-            ParentChanged += new EventHandler(SearchTextEdit_ParentChanged);
+            ParentChanged += SearchTextEdit_ParentChanged;
         }
 
         private void SearchTextEdit_ParentChanged(object sender, EventArgs e)
