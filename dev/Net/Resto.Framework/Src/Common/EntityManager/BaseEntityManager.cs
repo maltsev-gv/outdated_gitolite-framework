@@ -533,7 +533,7 @@ namespace Resto.Framework.Data
                     // т.к. это чревато большим overhead'ом по памяти
                     var entitiesToRemove = entities.Keys
                         .Except(update.Items.Select(entity => entity.Id))
-                        .Select(id => Get(id))
+                        .Select(Get)
                         .Where(IsServerSideEntity) // удаляем только Entity, которые присылаются с сервера
                         .ToList();
 

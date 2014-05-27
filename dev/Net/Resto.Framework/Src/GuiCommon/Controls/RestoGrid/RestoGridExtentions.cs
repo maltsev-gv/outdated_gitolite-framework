@@ -91,7 +91,7 @@ namespace Resto.Framework.UI.Common
             Contract.Requires(gridView != null);
             Contract.Requires(gridView.IsGroupRow(groupRowHandle));
 
-            return gridView.GetChildHandlesInGroup(groupRowHandle).Select(h => gridView.GetRow<T>(h));
+            return gridView.GetChildHandlesInGroup(groupRowHandle).Select(gridView.GetRow<T>);
         }
 
         private static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)

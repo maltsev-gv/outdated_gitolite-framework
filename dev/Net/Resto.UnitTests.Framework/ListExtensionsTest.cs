@@ -189,8 +189,8 @@ namespace Resto.UnitTests.Framework
         [Test]
         public void Split(string sourceString, int chunksCount, string expectedString)
         {
-            var source = sourceString.Select(c => Convert.ToInt32(c)).ToList();
-            var expected = expectedString.Split(' ').Select(s => s.Select(c => Convert.ToInt32(c)));
+            var source = sourceString.Select(Convert.ToInt32).ToList();
+            var expected = expectedString.Split(' ').Select(s => s.Select(Convert.ToInt32));
 
             var actual = source.Split(chunksCount);
             EnumerableAssert.AreEqual(expected, actual, (x, y) => x.SequenceEqual(y));

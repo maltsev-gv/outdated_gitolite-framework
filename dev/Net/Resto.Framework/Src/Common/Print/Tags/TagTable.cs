@@ -123,7 +123,7 @@ namespace Resto.Framework.Common.Print.Tags
             return cellsNode
                 .Skip(startIndex)
                 .TakeWhile(node => (spanSum += GetColSpanAttr(node)) <= count)
-                .Select(node => GetColSpanAttr(node))
+                .Select(GetColSpanAttr)
                 .ToList();
         }
 
