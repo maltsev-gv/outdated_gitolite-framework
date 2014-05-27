@@ -49,19 +49,19 @@ namespace Resto.Framework.Common.Print.Tags
 
             // Preprocess tags
             PreProcessZeroColSpans(regularColumnsCount, cells);
-            int cellSpacing = GetIntAttr(node, CellspacingAttr, 1);
+            var cellSpacing = GetIntAttr(node, CellspacingAttr, 1);
             if (cellSpacing != 0 || allColumns.Count != regularColumnsCount)
                 PreProcessCellSpacing(node.OwnerDocument, allColumns, cells, regularColumnsCount, cellSpacing);
             PreProcessAutoWidthColumns(node.OwnerDocument, allColumns, cells);
 
             // Prepare formatting
-            List<TableColumnTape> columnTapes = GetColumns(allColumns, tape);
+            var columnTapes = GetColumns(allColumns, tape);
             CalculateAllWidths(columnTapes, tape);
             var rowSpanConfigs = new Dictionary<List<int>, List<TableColumnTape>>(new IntArrayComparer());
             // Format table
             for (var i = 0; i < cells.Count; )
             {
-                List<int> currentRowSpanConfig = GetRowSpanConfig(cells, i, columnTapes.Count);
+                var currentRowSpanConfig = GetRowSpanConfig(cells, i, columnTapes.Count);
                 if (!rowSpanConfigs.ContainsKey(currentRowSpanConfig))
                 {
                     rowSpanConfigs.Add(currentRowSpanConfig, CreateColumnsForRowSpanConfig(columnTapes, currentRowSpanConfig, tape));
@@ -70,8 +70,8 @@ namespace Resto.Framework.Common.Print.Tags
                 var currentColumns = rowSpanConfigs[currentRowSpanConfig];
                 ApplyInheritance(currentColumns, currentRowSpanConfig, tape, columnTapes, cells[i]);
 
-                int cellsInRow = currentRowSpanConfig.Count;
-                for (int j = 0; j < cellsInRow; j++)
+                var cellsInRow = currentRowSpanConfig.Count;
+                for (var j = 0; j < cellsInRow; j++)
                 {
                     base.Format(currentColumns[j], cells[i + j], tags);
                 }
@@ -119,7 +119,7 @@ namespace Resto.Framework.Common.Print.Tags
 
         private static List<int> GetRowSpanConfig(IEnumerable<XmlNode> cellsNode, int startIndex, int count)
         {
-            int spanSum = 0;
+            var spanSum = 0;
             return cellsNode
                 .Skip(startIndex)
                 .TakeWhile(node => (spanSum += GetColSpanAttr(node)) <= count)
@@ -134,7 +134,7 @@ namespace Resto.Framework.Common.Print.Tags
 
         private static void CalculateAllWidths(List<TableColumnTape> columns, ITape tape)
         {
-            int totalWidth = tape.CurrentFont.Width;
+            var totalWidth = tape.CurrentFont.Width;
 
             // Случай, когда все колонки уместить по ширине ленты невозможно
             // (например, ширина ленты — 20, количество колонок — 30),
@@ -148,7 +148,7 @@ namespace Resto.Framework.Common.Print.Tags
             var columnsWithDefinedWidth = columns
                 .Where(ci => ci.WidthType != WidthType.Auto)
                 .ToList();
-            int totalDefinedWidth = columnsWithDefinedWidth.Sum(ci => ci.Width);
+            var totalDefinedWidth = columnsWithDefinedWidth.Sum(ci => ci.Width);
 
             if (columnsWithUndefinedWidth.Count > 0)
             {
@@ -177,7 +177,7 @@ namespace Resto.Framework.Common.Print.Tags
             // ширине колонок с жёстко заданной шириной (баг № 7922).
             if (columnsWithUndefinedWidth.Any(c => c.Width < 1))
             {
-                int summaryWidthSizeToReduce = 0;
+                var summaryWidthSizeToReduce = 0;
                 foreach (var column in columnsWithUndefinedWidth.Where(c => c.Width < 1))
                 {
                     summaryWidthSizeToReduce += 1 - column.Width;
@@ -195,13 +195,13 @@ namespace Resto.Framework.Common.Print.Tags
             if (columnsToDistribute == null)
                 throw new ArgumentNullException("columnsToDistribute");
 
-            int width = Math.Max((widthToDistribute) / columnsToDistribute.Count, 0);
-            int rest = Math.Max(widthToDistribute - columnsToDistribute.Count * width, 0);
+            var width = Math.Max((widthToDistribute) / columnsToDistribute.Count, 0);
+            var rest = Math.Max(widthToDistribute - columnsToDistribute.Count * width, 0);
 
-            for (int i = 0; i < columnsToDistribute.Count - rest; i++)
+            for (var i = 0; i < columnsToDistribute.Count - rest; i++)
                 columnsToDistribute[i].Width = width;
 
-            for (int i = columnsToDistribute.Count - rest; i < columnsToDistribute.Count; i++)
+            for (var i = columnsToDistribute.Count - rest; i < columnsToDistribute.Count; i++)
                 columnsToDistribute[i].Width = width + 1;
         }
 
@@ -229,7 +229,7 @@ namespace Resto.Framework.Common.Print.Tags
             var sortedColumns = columns.OrderByDescending(c => c.Width).ToArray();
             var valuesToChange = AllocateValueInProportion(delta, sortedColumns.Select(c => c.Width).ToArray());
 
-            for (int i = 0; i < sortedColumns.Length; i++)
+            for (var i = 0; i < sortedColumns.Length; i++)
                 sortedColumns[i].Width = sortedColumns[i].Width + sign * valuesToChange[i];
         }
 
@@ -248,7 +248,7 @@ namespace Resto.Framework.Common.Print.Tags
             var allocation = weights.Select(w => (int)(w * valueForUnitOfWeight)).ToArray();
 
             // Остаток от деления распределяем по единице, с начала списка распределённых значений
-            for (int i = 0; i < value - allocation.Sum(); i++)
+            for (var i = 0; i < value - allocation.Sum(); i++)
             {
                 ++allocation[i];
             }
@@ -258,10 +258,10 @@ namespace Resto.Framework.Common.Print.Tags
 
         private static void FillLines(ITape tape, List<TableColumnTape> columns, int columnsCount)
         {
-            List<List<string>> lineBlocks = columns.Select(c => c.GetLines()).ToList();
-            int maxLinesCount = lineBlocks.Max(l => l.Count);
+            var lineBlocks = columns.Select(c => c.GetLines()).ToList();
+            var maxLinesCount = lineBlocks.Max(l => l.Count);
 
-            for (int i = 0; i < columns.Count; i++)
+            for (var i = 0; i < columns.Count; i++)
             {
                 columns[i].FormatVAlign(lineBlocks[i], maxLinesCount);
             }
@@ -274,24 +274,24 @@ namespace Resto.Framework.Common.Print.Tags
             ITape tape, int maxLinesCount, int columnsCount)
         {
             var buffer = new StringBuilder();
-            bool useLeftToRightMarkDefault = tape.RightToLeftSupported && tape.Fonts.Font0.Esc.IsEmpty() && tape.Fonts.Font1.Esc.IsEmpty() && tape.Fonts.Font2.Esc.IsEmpty();
-            for (int i = 0; i < maxLinesCount; i++)
+            var useLeftToRightMarkDefault = tape.RightToLeftSupported && tape.Fonts.Font0.Esc.IsEmpty() && tape.Fonts.Font1.Esc.IsEmpty() && tape.Fonts.Font2.Esc.IsEmpty();
+            for (var i = 0; i < maxLinesCount; i++)
             {
                 // добавляем смену шрифта только для самой внутренней таблицы
                 var firstBlock = lineBlocks[0][i];
                 var tapeFont = tape.Fonts[columns[0].GetLineFont(i).Id];
-                bool useLeftToRightMark = useLeftToRightMarkDefault;
+                var useLeftToRightMark = useLeftToRightMarkDefault;
                 if (!firstBlock.StartsWith(tape.Fonts.Font0.Esc) && !firstBlock.StartsWith(tape.Fonts.Font1.Esc) && !firstBlock.StartsWith(tape.Fonts.Font2.Esc))
                 {
                     buffer.Append(tapeFont.Esc);
                     useLeftToRightMark = tape.RightToLeftSupported;
                 }
-                for (int j = 0; j < columnsCount; j++)
+                for (var j = 0; j < columnsCount; j++)
                 {
                     if (useLeftToRightMark) buffer.Append(LeftToRightMark);
                     buffer.Append(lineBlocks[j][i]);
                 }
-                for (int j = columnsCount; j < columns.Count; j++)
+                for (var j = columnsCount; j < columns.Count; j++)
                 {
                     if (useLeftToRightMark) buffer.Append(LeftToRightMark);
                     buffer.Append(new string(' ', columns[j].Width));
@@ -317,13 +317,13 @@ namespace Resto.Framework.Common.Print.Tags
         private static void UpdateFontWidth(List<TableColumnTape> columns,
             ITape tape, Func<FontPack, Font> fontSelector, Func<TableColumnTape, FontPack> fontPackSelector)
         {
-            int totalFontWidth = fontSelector(tape.Fonts).Width;
-            int totalWidth = tape.CurrentFont.Width;
+            var totalFontWidth = fontSelector(tape.Fonts).Width;
+            var totalWidth = tape.CurrentFont.Width;
 
             columns.ForEach(c => fontSelector(fontPackSelector(c)).Width = (c.Width * totalFontWidth) / totalWidth);
 
-            int rest = totalFontWidth - columns.Sum(c => fontSelector(fontPackSelector(c)).Width);
-            for (int i = columns.Count - rest; i < columns.Count; i++)
+            var rest = totalFontWidth - columns.Sum(c => fontSelector(fontPackSelector(c)).Width);
+            for (var i = columns.Count - rest; i < columns.Count; i++)
             {
                 fontSelector(fontPackSelector(columns[i])).Width++;
             }

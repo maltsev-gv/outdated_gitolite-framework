@@ -18,7 +18,7 @@ namespace Resto.Framework.Data
 
         public static void AddType(Type type)
         {
-            string className = ComputeClassName(type);
+            var className = ComputeClassName(type);
             AddType(type, className);
         }
 
@@ -57,7 +57,7 @@ namespace Resto.Framework.Data
                 return classNames[type.GetGenericTypeDefinition()];
             }
 
-            string assemblyName = type.Assembly.FullName;
+            var assemblyName = type.Assembly.FullName;
             return type.FullName + (assemblyName != null ? ", " + assemblyName.Substring(0, assemblyName.IndexOf(",")) : string.Empty);
         }
 
@@ -76,7 +76,7 @@ namespace Resto.Framework.Data
         {
             get
             {
-                Type[] types = new Type[classNames.Count];
+                var types = new Type[classNames.Count];
                 classNames.Keys.CopyTo(types, 0);
                 return types;
             }

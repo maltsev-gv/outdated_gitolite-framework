@@ -43,7 +43,7 @@ namespace Resto.Framework.Common.Crypto
         /// <param name="settingsNode">узел настроек</param>
         public void Load(XmlNode settingsNode)
         {
-            XmlNode node = settingsNode.SelectSingleNode(CryptoXmlConsts.desSettingsKey);
+            var node = settingsNode.SelectSingleNode(CryptoXmlConsts.desSettingsKey);
             // TODO : чтение ключа
             if ((node.ChildNodes.Count == 0) || 
                 (node.ChildNodes[0].NodeType != XmlNodeType.CDATA))
@@ -59,7 +59,7 @@ namespace Resto.Framework.Common.Crypto
         /// <param name="settingsNode">Родительский узел настроек</param>
         public void Save(XmlNode settingsNode)
         {
-            XmlNode node = XmlHelper.SetNode(settingsNode, CryptoXmlConsts.desSettingsKey, null);
+            var node = XmlHelper.SetNode(settingsNode, CryptoXmlConsts.desSettingsKey, null);
             // TODO : запись ключа
             XmlHelper.AppendCDataSection(node, Convert.ToBase64String(key));
         }

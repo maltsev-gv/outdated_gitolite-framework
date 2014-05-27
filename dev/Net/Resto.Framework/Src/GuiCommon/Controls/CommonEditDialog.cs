@@ -23,8 +23,8 @@ namespace Resto.Framework.UI.Common
                 this.customControl = value;
                 this.customControl.Callback = SetValidationInfo;
 
-                int aW = this.customControl.Width + this.customControl.Margin.Left + this.customControl.Margin.Right;
-                int aH =
+                var aW = this.customControl.Width + this.customControl.Margin.Left + this.customControl.Margin.Right;
+                var aH =
                     this.customControl.Height + this.customControl.Margin.Top + this.customControl.Margin.Bottom +
                     this.panelControlButtons.Height;            
                 this.ClientSize = new Size(aW, aH);

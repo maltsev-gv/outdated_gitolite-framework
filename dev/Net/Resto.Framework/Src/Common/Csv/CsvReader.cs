@@ -351,7 +351,7 @@ namespace Resto.Framework.Common.IO.Csv
 
             if (reader is StreamReader)
             {
-                Stream stream = ((StreamReader) reader).BaseStream;
+                var stream = ((StreamReader) reader).BaseStream;
 
                 if (stream.CanSeek)
                 {
@@ -397,7 +397,7 @@ namespace Resto.Framework.Common.IO.Csv
         /// <param name="e">The <see cref="ParseErrorEventArgs"/> that contains the event data.</param>
         protected virtual void OnParseError(ParseErrorEventArgs e)
         {
-            EventHandler<ParseErrorEventArgs> handler = ParseError;
+            var handler = ParseError;
 
             if (handler != null)
             {
@@ -603,9 +603,9 @@ namespace Resto.Framework.Common.IO.Csv
 
             Debug.Assert(m_fieldHeaders != null, "Field headers must be non null.");
 
-            string[] fieldHeaders = new string[m_fieldHeaders.Length];
+            var fieldHeaders = new string[m_fieldHeaders.Length];
 
-            for (int i = 0; i < fieldHeaders.Length; i++)
+            for (var i = 0; i < fieldHeaders.Length; i++)
             {
                 fieldHeaders[i] = m_fieldHeaders[i];
             }
@@ -737,7 +737,7 @@ namespace Resto.Framework.Common.IO.Csv
                     throw new InvalidOperationException(ExceptionMessage.NoHeaders);
                 }
 
-                int index = GetFieldIndex(field);
+                var index = GetFieldIndex(field);
 
                 if (index < 0)
                 {
@@ -881,7 +881,7 @@ namespace Resto.Framework.Common.IO.Csv
                     "array");
             }
 
-            for (int i = 0; i < m_fieldCount; i++)
+            for (var i = 0; i < m_fieldCount; i++)
             {
                 array[index + i] = this[i];
             }
@@ -972,7 +972,7 @@ namespace Resto.Framework.Common.IO.Csv
 
             // Get number of record to read
 
-            long offset = record - m_currentRecordIndex;
+            var offset = record - m_currentRecordIndex;
 
             if (offset > 0)
             {
@@ -1017,7 +1017,7 @@ namespace Resto.Framework.Common.IO.Csv
                 }
             }
 
-            char c = m_buffer[pos];
+            var c = m_buffer[pos];
 
             // Treat \r as new line only if it's not the delimiter
 
@@ -1078,7 +1078,7 @@ namespace Resto.Framework.Common.IO.Csv
         {
             Debug.Assert(pos < m_bufferLength);
 
-            char c = m_buffer[pos];
+            var c = m_buffer[pos];
 
             if (c == '\n')
             {
@@ -1195,7 +1195,7 @@ namespace Resto.Framework.Common.IO.Csv
 
             CheckDisposed();
 
-            int index = m_nextFieldIndex;
+            var index = m_nextFieldIndex;
 
             while (index < field + 1)
             {
@@ -1210,7 +1210,7 @@ namespace Resto.Framework.Common.IO.Csv
                 }
 
                 string value = null;
-                bool eol = false;
+                var eol = false;
 
                 if (m_missingFieldsFlag)
                 {
@@ -1255,14 +1255,14 @@ namespace Resto.Framework.Common.IO.Csv
                     {
                         // Non-quoted field
 
-                        int start = m_nextFieldStart;
-                        int pos = m_nextFieldStart;
+                        var start = m_nextFieldStart;
+                        var pos = m_nextFieldStart;
 
                         for (; ; )
                         {
                             while (pos < m_bufferLength)
                             {
-                                char c = m_buffer[pos];
+                                var c = m_buffer[pos];
 
                                 if (c == m_delimiter)
                                 {
@@ -1378,17 +1378,17 @@ namespace Resto.Framework.Common.IO.Csv
                         // Quoted field
 
                         // Skip quote
-                        int start = m_nextFieldStart + 1;
-                        int pos = start;
+                        var start = m_nextFieldStart + 1;
+                        var pos = start;
 
-                        bool quoted = true;
-                        bool escaped = false;
+                        var quoted = true;
+                        var escaped = false;
 
                         for (; ; )
                         {
                             while (pos < m_bufferLength)
                             {
-                                char c = m_buffer[pos];
+                                var c = m_buffer[pos];
 
                                 if (escaped)
                                 {
@@ -1636,7 +1636,7 @@ namespace Resto.Framework.Common.IO.Csv
                         m_fieldCount,
                         m_fieldHeaderComparer);
 
-                    for (int i = 0; i < m_fields.Length; i++)
+                    for (var i = 0; i < m_fields.Length; i++)
                     {
                         var filed = m_fields[i];
                         m_fieldHeaders[i] = filed;
@@ -1877,7 +1877,7 @@ namespace Resto.Framework.Common.IO.Csv
                     throw error;
 
                 case ParseErrorAction.RaiseEvent:
-                    ParseErrorEventArgs e = new ParseErrorEventArgs(error, ParseErrorAction.ThrowException);
+                    var e = new ParseErrorEventArgs(error, ParseErrorAction.ThrowException);
                     OnParseError(e);
 
                     switch (e.Action)
@@ -1940,7 +1940,7 @@ namespace Resto.Framework.Common.IO.Csv
 
         m_missingFieldsFlag = true;
 
-        for (int i = fieldIndex + 1; i < m_fieldCount; i++)
+        for (var i = fieldIndex + 1; i < m_fieldCount; i++)
           m_fields[i] = null;
 
         if (value != null)
@@ -2029,7 +2029,7 @@ namespace Resto.Framework.Common.IO.Csv
                 return 0;
             }
 
-            string value = this[field] ?? string.Empty;
+            var value = this[field] ?? string.Empty;
 
             Debug.Assert(fieldOffset < int.MaxValue);
 
@@ -2045,10 +2045,10 @@ namespace Resto.Framework.Common.IO.Csv
             }
             else
             {
-                char[] chars = value.ToCharArray((int)fieldOffset, length);
-                byte[] source = new byte[chars.Length];
+                var chars = value.ToCharArray((int)fieldOffset, length);
+                var source = new byte[chars.Length];
 
-                for (int i = 0; i < chars.Length; i++)
+                for (var i = 0; i < chars.Length; i++)
                 {
                     source[i] = Convert.ToByte(chars[i]);
                 }
@@ -2119,7 +2119,7 @@ namespace Resto.Framework.Common.IO.Csv
             EnsureInitialize();
             ValidateDataReader(DataReaderValidations.IsNotClosed);
 
-            DataTable schema = new DataTable("SchemaTable");
+            var schema = new DataTable("SchemaTable");
             schema.Locale = CultureInfo.InvariantCulture;
             schema.MinimumCapacity = m_fieldCount;
 
@@ -2157,14 +2157,14 @@ namespace Resto.Framework.Common.IO.Csv
             {
                 columnNames = new string[m_fieldCount];
 
-                for (int i = 0; i < m_fieldCount; i++)
+                for (var i = 0; i < m_fieldCount; i++)
                 {
                     columnNames[i] = "Column" + i.ToString(CultureInfo.InvariantCulture);
                 }
             }
 
             // null marks columns that will change for each row
-            object[] schemaRow = new object[] {
+            var schemaRow = new object[] {
                     true,                   // 00- AllowDBNull
                     null,                   // 01- BaseColumnName
                     string.Empty,           // 02- BaseSchemaName
@@ -2190,7 +2190,7 @@ namespace Resto.Framework.Common.IO.Csv
                     false                   // 21- IsRowVersion
               };
 
-            for (int i = 0; i < columnNames.Length; i++)
+            for (var i = 0; i < columnNames.Length; i++)
             {
                 schemaRow[1] = columnNames[i]; // Base column name
                 schemaRow[4] = columnNames[i]; // Column name
@@ -2211,7 +2211,7 @@ namespace Resto.Framework.Common.IO.Csv
             ValidateDataReader(DataReaderValidations.IsInitialized |
                 DataReaderValidations.IsNotClosed);
 
-            string value = this[i];
+            var value = this[i];
 
             return Int32.Parse(value ?? string.Empty, CultureInfo.CurrentCulture);
         }
@@ -2315,9 +2315,9 @@ namespace Resto.Framework.Common.IO.Csv
             ValidateDataReader(DataReaderValidations.IsInitialized |
                 DataReaderValidations.IsNotClosed);
 
-            IDataRecord record = (IDataRecord) this;
+            var record = (IDataRecord) this;
 
-            for (int i = 0; i < m_fieldCount; i++)
+            for (var i = 0; i < m_fieldCount; i++)
             {
                 values[i] = record.GetValue(i);
             }
@@ -2370,7 +2370,7 @@ namespace Resto.Framework.Common.IO.Csv
             ValidateDataReader(DataReaderValidations.IsInitialized |
                 DataReaderValidations.IsNotClosed);
 
-            string value = this[i];
+            var value = this[i];
 
             int result;
 
@@ -2568,7 +2568,7 @@ namespace Resto.Framework.Common.IO.Csv
         /// <param name="e">A <see cref="T:System.EventArgs"/> that contains the event data.</param>
         protected virtual void OnDisposed(EventArgs e)
         {
-            EventHandler handler = Disposed;
+            var handler = Disposed;
 
             if (handler != null)
             {

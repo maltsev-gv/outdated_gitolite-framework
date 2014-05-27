@@ -82,11 +82,11 @@ namespace Resto.Framework.Common
             CheckFileName(sourceFileName);
             CheckOwnerType(ownerType);
             // получаем из заготовки основную часть имени (без расширения)
-            string mainPart = Path.GetFileNameWithoutExtension(sourceFileName);
+            var mainPart = Path.GetFileNameWithoutExtension(sourceFileName);
             // получаем часть для хэша владельца данных
-            string ownerHashPart = Math.Abs(ownerType.Name.GetHashCode()).ToString();
+            var ownerHashPart = Math.Abs(ownerType.Name.GetHashCode()).ToString();
             // получаем расширение (из заготовки)
-            string extension = Path.GetExtension(sourceFileName);
+            var extension = Path.GetExtension(sourceFileName);
             // если генерируется маска - данных уже достаточно, создаем и возвращаем маску
             if (isSearchMask)
             {
@@ -96,9 +96,9 @@ namespace Resto.Framework.Common
                     "*", extension);
             }
             // получаем часть для даты/времени
-            string dateTimePart = DateTime.Now.ToUniversalTime().ToString(DATE_FORMAT_STRING);
+            var dateTimePart = DateTime.Now.ToUniversalTime().ToString(DATE_FORMAT_STRING);
             // формируем и возвращаем полное уникальное имя файла
-            StringBuilder sb = new StringBuilder(50);
+            var sb = new StringBuilder(50);
             sb.Append(mainPart);
             sb.Append(PARTS_SEPARATOR);
             sb.Append(ownerHashPart);
@@ -148,15 +148,15 @@ namespace Resto.Framework.Common
             // инициализируем out параметры
             ownerTypeHash = 0;
             creationDate = DateTime.MinValue;
-            string fileName = Path.GetFileNameWithoutExtension(uniqueFileName);
+            var fileName = Path.GetFileNameWithoutExtension(uniqueFileName);
             // разбиваем имя на составные части
-            string[] fileNameParts = fileName.Split(
+            var fileNameParts = fileName.Split(
                 new[] {PARTS_SEPARATOR}, StringSplitOptions.RemoveEmptyEntries);
-            int partsCount = fileNameParts.Length;
+            var partsCount = fileNameParts.Length;
             // определяем индексы интересующих нас частей
-            int minPartsCount = useSalt ? 4 : 3;
-            int datePartInd = useSalt ? partsCount - 2 : partsCount - 1;
-            int ownerTypeHashInd = useSalt ? partsCount - 3 : partsCount - 2;
+            var minPartsCount = useSalt ? 4 : 3;
+            var datePartInd = useSalt ? partsCount - 2 : partsCount - 1;
+            var ownerTypeHashInd = useSalt ? partsCount - 3 : partsCount - 2;
             // проверяем минимально допустиоме количество частей
             if (partsCount < minPartsCount)
             {

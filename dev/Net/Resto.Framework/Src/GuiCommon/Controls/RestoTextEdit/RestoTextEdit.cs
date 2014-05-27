@@ -96,7 +96,7 @@ namespace Resto.Framework.UI.Common
             parser.MinDecimalValue = MinDecimalValue;
             if (DataType == DataType.Decimal)
             {
-                MaskProperties maskProps = parser.GetMask();
+                var maskProps = parser.GetMask();
                 maskProps.EditMask = this.Properties.EditFormat.FormatString;
                 Mask.Assign(maskProps);
             }
@@ -115,7 +115,7 @@ namespace Resto.Framework.UI.Common
 
         protected override void RaiseEditValueChanging(ChangingEventArgs e)
         {
-            ChangingEventArgs args = new ChangingEventArgs(parser.GetValue(e.OldValue), parser.GetValue(e.NewValue));
+            var args = new ChangingEventArgs(parser.GetValue(e.OldValue), parser.GetValue(e.NewValue));
             base.RaiseEditValueChanging(args);
         }
 
@@ -430,7 +430,7 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnEditorKeyDownProcessNullInputKeys(KeyEventArgs e)
         {
-            int k = 0;
+            var k = 0;
             base.OnEditorKeyDownProcessNullInputKeys(e);
         }
 
@@ -463,7 +463,7 @@ namespace Resto.Framework.UI.Common
                 return true;
             }
                 
-            CancelEventArgs e = new CancelEventArgs();
+            var e = new CancelEventArgs();
             OnValidating(e);
             if (e.Cancel)
             {

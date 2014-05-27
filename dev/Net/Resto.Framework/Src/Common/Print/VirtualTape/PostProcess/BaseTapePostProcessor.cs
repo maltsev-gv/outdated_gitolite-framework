@@ -10,7 +10,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
     {
         protected BaseTapePostProcessor() 
         {                       
-            Encoding ascii = Encoding.ASCII;            
+            var ascii = Encoding.ASCII;            
             this.PagecutEsc = ascii.GetString(new byte[] { 0x6 });
             this.StartEsc = ascii.GetString(new byte[] { 0x7 });
             this.BellEsc = ascii.GetString(new byte[] { 0x8 });                             

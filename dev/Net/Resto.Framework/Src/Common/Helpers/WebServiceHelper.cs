@@ -19,7 +19,7 @@ namespace Resto.Framework.Common.Helpers
             where TService : class
             where TClient : System.ServiceModel.ClientBase<TService>
         {
-            bool success = false;
+            var success = false;
             try
             {
                 // Этот класс используется и в RMS и в iikoNet. Но в iikoNet более новая версия log4net, в которой авторы, 
@@ -31,7 +31,7 @@ namespace Resto.Framework.Common.Helpers
                     client.ClientCredentials.UserName.UserName = login;
                     client.ClientCredentials.UserName.Password = password;
                 }
-                TResult result = func(client);
+                var result = func(client);
                 if (client.State != System.ServiceModel.CommunicationState.Faulted)
                 {
                     client.Close();
@@ -66,7 +66,7 @@ namespace Resto.Framework.Common.Helpers
             where TService : class
             where TClient : System.ServiceModel.ClientBase<TService>
         {
-            bool success = false;
+            var success = false;
             try
             {
                 Trace.TraceInformation("Try call remote service: {0}", client.Endpoint.Address);

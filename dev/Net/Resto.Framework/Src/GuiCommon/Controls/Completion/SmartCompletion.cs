@@ -266,9 +266,9 @@ namespace Resto.Framework.UI.Common
         {
             if (ReferenceEquals(x, y)) return 0;
 
-            foreach (CompletionDataSorting<T> handler in handlers)
+            foreach (var handler in handlers)
             {
-                int result = 0;
+                var result = 0;
                 if (handler.Comparer == null)
                 {
                     if (handler.PlaceNullFirst)

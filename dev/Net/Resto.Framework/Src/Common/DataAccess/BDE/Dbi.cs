@@ -549,16 +549,16 @@ namespace Resto.Framework.Common.DataAccess.BDE
             FLDDesc[] pfldDesc)         // Array of field descriptors
         {
             UInt16 result;
-            int size = Marshal.SizeOf(typeof(FLDDesc));
-            IntPtr ptr = Marshal.AllocHGlobal(size * pfldDesc.Length);
+            var size = Marshal.SizeOf(typeof(FLDDesc));
+            var ptr = Marshal.AllocHGlobal(size * pfldDesc.Length);
 
             try
             {
                 result = GetFieldDescsImpl(hCursor, ptr);
                 if (result == 0)
                 {
-                    IntPtr elem = ptr;
-                    for (int i = 0; i < pfldDesc.Length; ++i, elem = (IntPtr) (elem.ToInt32() + size))
+                    var elem = ptr;
+                    for (var i = 0; i < pfldDesc.Length; ++i, elem = (IntPtr) (elem.ToInt32() + size))
                         pfldDesc[i] = (FLDDesc) Marshal.PtrToStructure(elem, typeof(FLDDesc));
                 }
             }

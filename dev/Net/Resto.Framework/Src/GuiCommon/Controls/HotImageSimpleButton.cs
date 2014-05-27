@@ -37,7 +37,7 @@ namespace Resto.Framework.UI.Common
                 Color c1, c2;
                 c1 = pressed ? Office2003Colors.Default[Office2003Color.Button1Pressed] : Office2003Colors.Default[Office2003Color.Button1Hot];
                 c2 = pressed ? Office2003Colors.Default[Office2003Color.Button2Pressed] : Office2003Colors.Default[Office2003Color.Button2Hot];
-                AppearanceObject obj = GetStyle(e);
+                var obj = GetStyle(e);
                 if (obj.GetBackColor() != Color.Empty && obj.GetBackColor2() != Color.Empty)
                 {
                     c1 = obj.GetBackColor2();

@@ -108,7 +108,7 @@ namespace Resto.Framework.UI.Common
 
                 if (value != null)
                 {
-                    foreach (object o in value)
+                    foreach (var o in value)
                     {
                         this.listTo.Add(new Record(o, this.dataModel.StringHandler));
                     }
@@ -119,7 +119,7 @@ namespace Resto.Framework.UI.Common
             get
             {
                 IList list = new ArrayList();
-                foreach (Record record in this.listTo)
+                foreach (var record in this.listTo)
                 {
                     list.Add(record.Data);
                 }
@@ -193,13 +193,13 @@ namespace Resto.Framework.UI.Common
 
         private void sbAddAll_Click(object sender, EventArgs e)
         {
-            List<Record> ItemsToMove = new List<Record>();
+            var ItemsToMove = new List<Record>();
 
-            for (int i = 0; i < this.listFrom.Count; i++)
+            for (var i = 0; i < this.listFrom.Count; i++)
             {
-                Record record = this.listFrom[i];
+                var record = this.listFrom[i];
 
-                int rowHandle = gvFirst.GetRowHandle(i);
+                var rowHandle = gvFirst.GetRowHandle(i);
                 if (rowHandle >= 0)
                 {
                     ItemsToMove.Add(record);
@@ -208,7 +208,7 @@ namespace Resto.Framework.UI.Common
 
             this.listTo.AddRange(ItemsToMove);
 
-            foreach (Record record in ItemsToMove)
+            foreach (var record in ItemsToMove)
             {
                 this.listFrom.Remove(record);
             }
@@ -224,13 +224,13 @@ namespace Resto.Framework.UI.Common
 
         private void sbRemoveAll_Click(object sender, EventArgs e)
         {
-            List<Record> ItemsToMove = new List<Record>();
+            var ItemsToMove = new List<Record>();
 
-            for (int i = 0; i < this.listTo.Count; i++)
+            for (var i = 0; i < this.listTo.Count; i++)
             {
-                Record record = this.listTo[i];
+                var record = this.listTo[i];
 
-                int rowHandle = gvSecond.GetRowHandle(i);
+                var rowHandle = gvSecond.GetRowHandle(i);
                 if (rowHandle >= 0)
                 {
                     ItemsToMove.Add(record);
@@ -239,7 +239,7 @@ namespace Resto.Framework.UI.Common
 
             this.listFrom.AddRange(ItemsToMove);
 
-            foreach (Record record in ItemsToMove)
+            foreach (var record in ItemsToMove)
             {
                 this.listTo.Remove(record);
             
@@ -265,9 +265,9 @@ namespace Resto.Framework.UI.Common
 
                 if (teFilterFrom.Text != "")
                 {
-                    string filter = "[name] LIKE '%" + teFilterFrom.Text + "%'";
+                    var filter = "[name] LIKE '%" + teFilterFrom.Text + "%'";
 
-                    for (int i = 0; i < Record.Columns.Count; i++)
+                    for (var i = 0; i < Record.Columns.Count; i++)
                     {
                         filter += "OR [Field" + i + "] LIKE '%" + teFilterFrom.Text + "%'";
                     }
@@ -311,8 +311,8 @@ namespace Resto.Framework.UI.Common
 
                 if (teFilterTo.Text != "")
                 {
-                    string filter = "[name] LIKE '%" + teFilterTo.Text + "%'";
-                    for (int i = 0; i < Record.Columns.Count; i++)
+                    var filter = "[name] LIKE '%" + teFilterTo.Text + "%'";
+                    for (var i = 0; i < Record.Columns.Count; i++)
                     {
                         filter += "OR [Field" + i + "] LIKE '%" + teFilterTo.Text + "%'";
                     }
@@ -346,7 +346,7 @@ namespace Resto.Framework.UI.Common
 
         private void gridFrom_DoubleClick(object sender, EventArgs e)
         {
-            GridHitInfo hit = gvFirst.CalcHitInfo(((Control)sender).PointToClient(MousePosition));
+            var hit = gvFirst.CalcHitInfo(((Control)sender).PointToClient(MousePosition));
             if (hit.InRowCell && hit.Column.AbsoluteIndex >= 0)
             {
                 AddSelectedRecord();
@@ -355,7 +355,7 @@ namespace Resto.Framework.UI.Common
 
         private void gridTo_DoubleClick(object sender, EventArgs e)
         {
-            GridHitInfo hit = gvSecond.CalcHitInfo(((Control)sender).PointToClient(MousePosition));
+            var hit = gvSecond.CalcHitInfo(((Control)sender).PointToClient(MousePosition));
             if (hit.InRowCell && hit.Column.AbsoluteIndex >= 0)
             {
                 RemoveSelectedRecord();
@@ -368,28 +368,28 @@ namespace Resto.Framework.UI.Common
 
         private void SortRows(ref CustomColumnSortEventArgs e)
         {
-            CompletionValueType valueType = e.Column.VisibleIndex == 0
+            var valueType = e.Column.VisibleIndex == 0
                                                 ? this.firstColumnValueType
                                                 : Record.Columns[e.Column.VisibleIndex - 1].ValueType;
             switch (valueType)
             {
                 case CompletionValueType.DECIMAL:
-                    Decimal dvalue1 = e.Value1 is Decimal ? (Decimal) e.Value1 : Decimal.Parse((string) e.Value1);
-                    Decimal dvalue2 = e.Value2 is Decimal ? (Decimal) e.Value2 : Decimal.Parse((string) e.Value2);
+                    var dvalue1 = e.Value1 is Decimal ? (Decimal) e.Value1 : Decimal.Parse((string) e.Value1);
+                    var dvalue2 = e.Value2 is Decimal ? (Decimal) e.Value2 : Decimal.Parse((string) e.Value2);
                     e.Result = dvalue1 == dvalue2 ? 0 : (dvalue1 < dvalue2 ? -1 : 1);
                     e.Handled = true;
                     break;
 
                 case CompletionValueType.INT:
-                    int ivalue1 = e.Value1 is int ? (int) e.Value1 : int.Parse((string) e.Value1);
-                    int ivalue2 = e.Value2 is int ? (int) e.Value2 : int.Parse((string) e.Value2);
+                    var ivalue1 = e.Value1 is int ? (int) e.Value1 : int.Parse((string) e.Value1);
+                    var ivalue2 = e.Value2 is int ? (int) e.Value2 : int.Parse((string) e.Value2);
                     e.Result = ivalue1 == ivalue2 ? 0 : (ivalue1 < ivalue2 ? -1 : 1);
                     e.Handled = true;
                     break;
 
                 case CompletionValueType.DATE:
-                    DateTime value1 = e.Value1 is DateTime ? (DateTime)e.Value1 : DateTime.Parse((string)e.Value1);
-                    DateTime value2 = e.Value2 is DateTime ? (DateTime)e.Value2 : DateTime.Parse((string)e.Value2);
+                    var value1 = e.Value1 is DateTime ? (DateTime)e.Value1 : DateTime.Parse((string)e.Value1);
+                    var value2 = e.Value2 is DateTime ? (DateTime)e.Value2 : DateTime.Parse((string)e.Value2);
                     e.Result = value1 == value2 ? 0 : (value1 < value2 ? -1 : 1);
                     e.Handled = true;
                     break;
@@ -507,11 +507,11 @@ namespace Resto.Framework.UI.Common
             if (this.dataModel == null) return;
 
             Record.Columns = this.dataModel.Columns;
-            foreach (object o in this.dataModel.Data)
+            foreach (var o in this.dataModel.Data)
             {
-                bool add = true;
+                var add = true;
 
-                foreach (CompletionDataFilter filter in this.dataModel.SoftFilters)
+                foreach (var filter in this.dataModel.SoftFilters)
                 {
                     if (!filter.IsIncluded(o)) add = false;
                 }
@@ -524,7 +524,7 @@ namespace Resto.Framework.UI.Common
 
             if (this.listTo != null)
             {
-                foreach (Record record in this.listTo)
+                foreach (var record in this.listTo)
                 {
                     if (this.listFrom.Contains(record))
                     {
@@ -555,12 +555,12 @@ namespace Resto.Framework.UI.Common
                 this.firstColumnSortOrder,
                 this.firstColumnValueType));
 
-            for (int i = 0; i < this.dataModel.Columns.Count; i++)
+            for (var i = 0; i < this.dataModel.Columns.Count; i++)
             {
                 gvFirst.Columns.Add(CreateColumn(this.dataModel.Columns[i], i + 1));
             }
 
-            for (int i = 0; i < this.dataModel.Columns.Count; i++)
+            for (var i = 0; i < this.dataModel.Columns.Count; i++)
             {
                 gvSecond.Columns.Add(CreateColumn(this.dataModel.Columns[i], i + 1));
             }
@@ -595,7 +595,7 @@ namespace Resto.Framework.UI.Common
 
         private static GridColumn CreateColumn(CompletionColumn complitionColumn, int id)
         {
-            GridColumn column = CreateColumn(
+            var column = CreateColumn(
                 complitionColumn.Name,
                 id,
                 "",
@@ -612,7 +612,7 @@ namespace Resto.Framework.UI.Common
             CompletionSortOrder sortOrder,
             CompletionValueType valueType)
         {
-            GridColumn column = new GridColumn();
+            var column = new GridColumn();
             if (sortOrder != CompletionSortOrder.NONE)
             {
                 column.SortIndex = id;
@@ -680,10 +680,10 @@ namespace Resto.Framework.UI.Common
             {
                 gvFirst.BeginUpdate();
 
-                int focusedRow = gvFirst.FocusedRowHandle;
-                int d = focusedRow - gvFirst.TopRowIndex;
+                var focusedRow = gvFirst.FocusedRowHandle;
+                var d = focusedRow - gvFirst.TopRowIndex;
 
-                Record o = this.listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
+                var o = this.listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
 
                 AddRecord(o);
 
@@ -692,7 +692,7 @@ namespace Resto.Framework.UI.Common
                     gvFirst.FocusedRowHandle = focusedRow;
                 }
 
-                bool focusedRowVisible = !(gvFirst.IsRowVisible(gvFirst.FocusedRowHandle) == RowVisibleState.Hidden);
+                var focusedRowVisible = !(gvFirst.IsRowVisible(gvFirst.FocusedRowHandle) == RowVisibleState.Hidden);
                 if (focusedRowVisible)
                 {
                     gvFirst.TopRowIndex = gvFirst.FocusedRowHandle - d;
@@ -724,10 +724,10 @@ namespace Resto.Framework.UI.Common
             {
                 gvSecond.BeginUpdate();
 
-                int focusedRow = gvSecond.FocusedRowHandle;
-                int d = focusedRow - gvSecond.TopRowIndex;
+                var focusedRow = gvSecond.FocusedRowHandle;
+                var d = focusedRow - gvSecond.TopRowIndex;
 
-                Record o = this.listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
+                var o = this.listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
 
                 RemoveRecord(o);
 
@@ -736,7 +736,7 @@ namespace Resto.Framework.UI.Common
                     gvSecond.FocusedRowHandle = focusedRow;
                 }
 
-                bool focusedRowVisible = !(gvSecond.IsRowVisible(gvSecond.FocusedRowHandle) == RowVisibleState.Hidden);
+                var focusedRowVisible = !(gvSecond.IsRowVisible(gvSecond.FocusedRowHandle) == RowVisibleState.Hidden);
                 if (focusedRowVisible)
                 {
                     gvSecond.TopRowIndex = gvSecond.FocusedRowHandle - d;

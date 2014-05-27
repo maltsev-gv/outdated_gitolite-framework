@@ -79,12 +79,12 @@ namespace Resto.Framework.Text
             if (charIndex + charCount > chars.Length)
                 throw new ArgumentOutOfRangeException("charIndex + charCount > chars.Length", charIndex + charCount, "Invalid charIndex and charCount specified");
 
-            int bytesCount = GetByteCount(chars, charIndex, charCount);
+            var bytesCount = GetByteCount(chars, charIndex, charCount);
             if (byteIndex + bytesCount < bytes.Length)
                 throw new ArgumentOutOfRangeException("byteIndex + bytesCount > bytes.Length", byteIndex + bytesCount, "Invalid byteIndex and byteCount specified");
 
-            int byteCurIndex = byteIndex;
-            for (int index = charIndex; index < charIndex + charCount; index++)
+            var byteCurIndex = byteIndex;
+            for (var index = charIndex; index < charIndex + charCount; index++)
             {
                 bytes[byteCurIndex++] = ConvertCharToByte(chars[index]);
             }
@@ -154,12 +154,12 @@ namespace Resto.Framework.Text
             if (byteIndex + byteCount > chars.Length)
                 throw new ArgumentOutOfRangeException("byteIndex + byteCount > chars.Length", byteIndex + byteCount, "Invalid byteIndex and byteCount specified");
 
-            int charCount = GetCharCount(bytes, byteIndex, byteCount);
+            var charCount = GetCharCount(bytes, byteIndex, byteCount);
             if (charIndex + charCount < chars.Length)
                 throw new ArgumentOutOfRangeException("charIndex + charCount > chars.Length", charIndex + charCount, "Invalid charIndex and charCount specified");
 
-            int charCurIndex = charIndex;
-            for (int index = byteIndex; index < byteIndex + byteCount; index++)
+            var charCurIndex = charIndex;
+            for (var index = byteIndex; index < byteIndex + byteCount; index++)
             {
                 chars[charCurIndex++] = ConvertByteToChar(bytes[index]);
             }

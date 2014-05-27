@@ -73,7 +73,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <returns>Форматированная строка</returns>
         private string FormatTextByLines(IList<string> lines, StringBuilder sb)
         {
-            int i = 0;
+            var i = 0;
             while (i < lines.Count)
             {
                 // Освобождаем бумагу на новой странице
@@ -83,7 +83,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 }
 
                 // Пустые строки сверху
-                int emptyLines = base.EmptyLinesParam;
+                var emptyLines = base.EmptyLinesParam;
                 if (emptyLines > 0)
                 {
                     sb.Append(base.EmptyLinesEsc);
@@ -91,8 +91,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 }
 
                 // Строки
-                int linesOnPage = base.LinesOnPageParam;
-                for (int j = 0; j < linesOnPage - emptyLines; ++j)
+                var linesOnPage = base.LinesOnPageParam;
+                for (var j = 0; j < linesOnPage - emptyLines; ++j)
                 {
                     sb.Append(lines[i++]);
 

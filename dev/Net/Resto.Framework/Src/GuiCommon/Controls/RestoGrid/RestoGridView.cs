@@ -218,7 +218,7 @@ namespace Resto.Framework.UI.Common
             BeginDataUpdate();
             try
             {
-                TResult result = action();
+                var result = action();
                 RefreshData();
                 return result;
             }
@@ -277,7 +277,7 @@ namespace Resto.Framework.UI.Common
 
             if (IdColumns.Length > 0)
             {
-                foreach (GridColumnSortInfo idColumn in IdColumns)
+                foreach (var idColumn in IdColumns)
                 {
                     if (!SortedColumns.Contains(idColumn.Column))
                     {

@@ -92,17 +92,17 @@ namespace Resto.Framework.Text
             if (charIndex + charCount > chars.Length)
                 throw new ArgumentOutOfRangeException("charIndex + charCount > chars.Length", charIndex + charCount, "Invalid charIndex and charCount specified");
 
-            int bytesCount = GetByteCount(chars, charIndex, charCount);
+            var bytesCount = GetByteCount(chars, charIndex, charCount);
             if (byteIndex + bytesCount < bytes.Length)
                 throw new ArgumentOutOfRangeException("byteIndex + bytesCount > bytes.Length", byteIndex + bytesCount, "Invalid byteIndex and byteCount specified");
 
             const char leftToRightMark = '\u200E';
-            int byteCurIndex = byteIndex;
-            int byteStartIndex = byteCurIndex; //индекс "начала" предложения (leftToRightMark)
-            int byteEndIndex = -1; //индекс "конца" предложения (leftToRightMark)
-            bool isRightToLeft = false;
-            int prevArabicChar = 0; //предыдущий не "прозрачный" арабский символ или 0
-            for (int index = charIndex; index < charIndex + charCount; index++)
+            var byteCurIndex = byteIndex;
+            var byteStartIndex = byteCurIndex; //индекс "начала" предложения (leftToRightMark)
+            var byteEndIndex = -1; //индекс "конца" предложения (leftToRightMark)
+            var isRightToLeft = false;
+            var prevArabicChar = 0; //предыдущий не "прозрачный" арабский символ или 0
+            for (var index = charIndex; index < charIndex + charCount; index++)
             {
                 var symbol = chars[index];
                 if (symbol == leftToRightMark)
@@ -117,15 +117,15 @@ namespace Resto.Framework.Text
                     if (isRightToLeft)
                     {
                         //найти "конец" предложения, исключая пробелы
-                        int lastIndex = charIndex + charCount;
-                        for (int i = index; i < lastIndex && chars[i] != leftToRightMark && chars[i] != '\n'; ++i)
+                        var lastIndex = charIndex + charCount;
+                        for (var i = index; i < lastIndex && chars[i] != leftToRightMark && chars[i] != '\n'; ++i)
                         {
                             if (chars[i] != ' ')
                                 byteEndIndex = i;
                         }
                     }
                 }
-                int bytePos = isRightToLeft && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
+                var bytePos = isRightToLeft && byteEndIndex >= byteCurIndex && byteEndIndex > (byteCurIndex - byteStartIndex)
                             ? byteEndIndex - byteCurIndex + byteStartIndex
                             : byteCurIndex;
                 if (IsLatinOrControl(symbol))
@@ -141,8 +141,8 @@ namespace Resto.Framework.Text
                 else if (tableUnicodeToIbm864.ContainsKey(symbol))
                 {   //символ из Presentation Form A - учет позиции
                     //определить следующий не "прозрачный" арабский символ
-                    int nextArabicChar = 0; //следущий не "прозрачный" арабский символ или 0
-                    for (int i = index + 1; i < charIndex + charCount && (byteEndIndex < byteCurIndex || i < byteEndIndex); ++i)
+                    var nextArabicChar = 0; //следущий не "прозрачный" арабский символ или 0
+                    for (var i = index + 1; i < charIndex + charCount && (byteEndIndex < byteCurIndex || i < byteEndIndex); ++i)
                     {
                         if (!transparentUniSymbol.Contains(chars[i]))
                         {
@@ -260,16 +260,16 @@ namespace Resto.Framework.Text
             if (byteIndex + byteCount > chars.Length)
                 throw new ArgumentOutOfRangeException("byteIndex + byteCount > chars.Length", byteIndex + byteCount, "Invalid byteIndex and byteCount specified");
 
-            int charCount = GetCharCount(bytes, byteIndex, byteCount);
+            var charCount = GetCharCount(bytes, byteIndex, byteCount);
             if (charIndex + charCount < chars.Length)
                 throw new ArgumentOutOfRangeException("charIndex + charCount > chars.Length", charIndex + charCount, "Invalid charIndex and charCount specified");
 
             const byte zeroMark = 0;
-            int charCurIndex = charIndex;
-            int charStartIndex = charCurIndex; //индекс "начала" предложения (zeroMark)
-            int charEndIndex = -1; //индекс "конца" предложения (zeroMark)
-            bool isRightToLeft = false;
-            for (int index = byteIndex; index < byteIndex + byteCount; index++)
+            var charCurIndex = charIndex;
+            var charStartIndex = charCurIndex; //индекс "начала" предложения (zeroMark)
+            var charEndIndex = -1; //индекс "конца" предложения (zeroMark)
+            var isRightToLeft = false;
+            for (var index = byteIndex; index < byteIndex + byteCount; index++)
             {
                 if (bytes[index] == zeroMark)
                 {
@@ -282,15 +282,15 @@ namespace Resto.Framework.Text
                     if (isRightToLeft)
                     {
                         //найти "конец" предложения, исключая пробелы
-                        int lastIndex = charIndex + charCount;
-                        for (int i = index; i < lastIndex && bytes[i] != zeroMark && bytes[i] != '\n'; ++i)
+                        var lastIndex = charIndex + charCount;
+                        for (var i = index; i < lastIndex && bytes[i] != zeroMark && bytes[i] != '\n'; ++i)
                         {
                             if (bytes[i] != ' ')
                                 charEndIndex = i;
                         }
                     }
                 }
-                int charPos = isRightToLeft && charEndIndex >= charCurIndex && charEndIndex > (charCurIndex - charStartIndex)
+                var charPos = isRightToLeft && charEndIndex >= charCurIndex && charEndIndex > (charCurIndex - charStartIndex)
                             ? charEndIndex - charCurIndex + charStartIndex
                             : charCurIndex;
                 chars[charPos] = ConvertByteToChar(bytes[index]);

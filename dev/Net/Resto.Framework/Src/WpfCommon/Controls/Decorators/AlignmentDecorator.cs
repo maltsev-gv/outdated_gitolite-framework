@@ -53,7 +53,7 @@ namespace Resto.Framework.WpfCommon.Controls.Decorators
 
             Child.Arrange(new Rect(0, 0, arrangeSize.Width, arrangeSize.Height));
 
-            Size arrangedSize = GetArrangedSize(Child);
+            var arrangedSize = GetArrangedSize(Child);
 
             //Дочерний элемент занял все место, делать выравнивание не нужно
             if (arrangedSize.Height >= arrangeSize.Height && arrangedSize.Width >= arrangeSize.Width)

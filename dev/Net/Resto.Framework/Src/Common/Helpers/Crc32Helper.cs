@@ -52,8 +52,8 @@ namespace Resto.Framework.Common
         /// <returns>CRC32</returns>
         public static uint CalcCrc32(string sourceFileName)
         {
-            byte[] fileData = File.ReadAllBytes(sourceFileName);
-            uint crc = CalcCrc32(fileData, 0, fileData.Length);
+            var fileData = File.ReadAllBytes(sourceFileName);
+            var crc = CalcCrc32(fileData, 0, fileData.Length);
             return crc;
         }
 
@@ -84,9 +84,9 @@ namespace Resto.Framework.Common
             fixed (byte* pBytes = &bytes[offset])
             fixed (uint* pTable = &CRC_Table[0])
             {
-                byte* p = pBytes;
-                uint* t = pTable;
-                uint x = ~baseCRC32;
+                var p = pBytes;
+                var t = pTable;
+                var x = ~baseCRC32;
                 while (length >= 8)
                 {
                     x = (x >> 8) ^ t[(x & 0xFF) ^ p[0]];

@@ -74,7 +74,7 @@ namespace Resto.UnitTests.Framework
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
 
-            int countToRemove = Rand.GetRandomInt32(1, 4);
+            var countToRemove = Rand.GetRandomInt32(1, 4);
             actual.Take(countToRemove).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
@@ -91,7 +91,7 @@ namespace Resto.UnitTests.Framework
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
 
-            int countToRemove = Rand.GetRandomInt32(1, 4);
+            var countToRemove = Rand.GetRandomInt32(1, 4);
             actual.TakeLast(countToRemove).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
@@ -126,7 +126,7 @@ namespace Resto.UnitTests.Framework
 
             actual.Skip(actual.Count / 2).Take(3).ForEach(i => i.ToDelete = true);
 
-            int removeFromBeginCount = Rand.GetRandomInt32(1, actual.Count / 2 - 1);
+            var removeFromBeginCount = Rand.GetRandomInt32(1, actual.Count / 2 - 1);
 
             actual.Take(removeFromBeginCount).ForEach(i => i.ToDelete = true);
 

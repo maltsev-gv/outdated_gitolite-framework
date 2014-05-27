@@ -10,12 +10,12 @@ namespace Resto.Framework.Common
 
         private static void SetFullAccessRights(EventWaitHandle eventWaitHandle)
         {
-            EventWaitHandleSecurity eventSecurity = new EventWaitHandleSecurity();
+            var eventSecurity = new EventWaitHandleSecurity();
 
-            SecurityIdentifier sidOwner = new SecurityIdentifier(WellKnownSidType.CreatorOwnerSid, null);
-            SecurityIdentifier sidAuthUser = new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null);
+            var sidOwner = new SecurityIdentifier(WellKnownSidType.CreatorOwnerSid, null);
+            var sidAuthUser = new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null);
 
-            EventWaitHandleAccessRule rule = new EventWaitHandleAccessRule(
+            var rule = new EventWaitHandleAccessRule(
                 sidOwner,
                 EventWaitHandleRights.FullControl,
                 AccessControlType.Allow);
@@ -36,7 +36,7 @@ namespace Resto.Framework.Common
         {
             try
             {
-                EventWaitHandle result = EventWaitHandle.OpenExisting(
+                var result = EventWaitHandle.OpenExisting(
                     Win32KernelObjectsHelper.GetKernelObjectName(name, true),
                     EventWaitHandleRights.FullControl);
                 if (reset)
@@ -55,7 +55,7 @@ namespace Resto.Framework.Common
         {
             try
             {
-                EventWaitHandle result = new EventWaitHandle(
+                var result = new EventWaitHandle(
                     false, 
                     EventResetMode.AutoReset, 
                     Win32KernelObjectsHelper.GetKernelObjectName(name, true));

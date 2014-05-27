@@ -26,8 +26,8 @@ namespace Resto.Framework.UI.Common
         {
             protected override void DrawNormal(ObjectInfoArgs e, DevExpress.Utils.AppearanceObject style)
             {
-                System.Drawing.Rectangle r = e.Bounds;
-                StyleObjectInfoArgs ee = e as StyleObjectInfoArgs;
+                var r = e.Bounds;
+                var ee = e as StyleObjectInfoArgs;
                 DrawNormalBorder(ee);
                 e.Cache.Paint.FillRectangle(e.Graphics, GetNormalBackBrush(e), r);
             }

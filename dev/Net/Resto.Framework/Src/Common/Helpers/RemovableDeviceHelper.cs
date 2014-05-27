@@ -124,7 +124,7 @@ namespace Resto.Framework.Common
                 return;
             }
             // поочередно оповещаем всех слушателей
-            foreach (IRemovableDeviceListener listener in listeners)
+            foreach (var listener in listeners)
             {
                 try
                 {
@@ -222,8 +222,8 @@ namespace Resto.Framework.Common
             /// <returns>массив строк с буквами дисков</returns>
             public static string[] GetDrivePaths(int unitMask)
             {
-                StringBuilder sbPaths = new StringBuilder(100);
-                int nVol = 0;
+                var sbPaths = new StringBuilder(100);
+                var nVol = 0;
                 if (unitMask > 0)
                 {
                     while (unitMask != 0)
@@ -251,7 +251,7 @@ namespace Resto.Framework.Common
             {
                 rootPath = null;
                 // получаем из указателя обобщенную структуру DEV_BROADCAST_HEADER
-                DEV_BROADCAST_HEADER commonHeader =
+                var commonHeader =
                     (DEV_BROADCAST_HEADER)Marshal.PtrToStructure(
                         headerPtr, typeof(DEV_BROADCAST_HEADER));
                 // устройство доджно быть логическим томом (Volume)
@@ -260,7 +260,7 @@ namespace Resto.Framework.Common
                 // получаем из указателя структуру DEV_BROADCAST_VOLUME
                 // (выполняется двойной маршалинг одного и того же укзателя, в принципе, 
                 // можно получить только интересующие поля, но так более масштабируемо)
-                DEV_BROADCAST_VOLUME volumeHeader =
+                var volumeHeader =
                     (DEV_BROADCAST_VOLUME) Marshal.PtrToStructure(
                         headerPtr, typeof(DEV_BROADCAST_VOLUME));
                 // устройство должно быть локальным
@@ -269,7 +269,7 @@ namespace Resto.Framework.Common
                 // получаем букву диска
                 rootPath = GetDrivePaths(volumeHeader.dbcv_unitmask)[0];
                 // получаем дополнительную информацию об устройстве
-                DriveInfo di = new DriveInfo(rootPath);
+                var di = new DriveInfo(rootPath);
                 // Устройство должно быть Removable или уже быть извлечено.
                 // На этом шаге отсеиваются различные виртуальные CD-ROМы и т.п.
                 return (di.DriveType == DriveType.Removable) || (di.DriveType == DriveType.NoRootDirectory);
@@ -436,7 +436,7 @@ namespace Resto.Framework.Common
                 case Win32Native.WM_DEVICECHANGE:
                     string rootPath = null;
                     // инициализируем тип события неопределенным значением
-                    DeviceEventType eventType = DeviceEventType.Unknown;
+                    var eventType = DeviceEventType.Unknown;
                     switch (m.WParam.ToInt32())
                     {
                         // устройство добавлено и готово к работе
@@ -585,9 +585,9 @@ namespace Resto.Framework.Common
 
         public static List<DriveInfoEx> GetRemovableDrives()
         {
-            List<DriveInfoEx> result = new List<DriveInfoEx>();
-            DriveInfo[] allDrives = DriveInfo.GetDrives();
-            foreach (DriveInfo drive in allDrives)
+            var result = new List<DriveInfoEx>();
+            var allDrives = DriveInfo.GetDrives();
+            foreach (var drive in allDrives)
             {
                 if (drive.DriveType == DriveType.Removable)
                 {
@@ -599,8 +599,8 @@ namespace Resto.Framework.Common
 
         public static List<DriveInfoEx> GetRestoDrives()
         {
-            List<DriveInfoEx> result = new List<DriveInfoEx>();
-            foreach (DriveInfoEx driveInfo in GetRemovableDrives())
+            var result = new List<DriveInfoEx>();
+            foreach (var driveInfo in GetRemovableDrives())
             {
                 if (IsRestoDevice(driveInfo.RootDirectory.Name))
                 {

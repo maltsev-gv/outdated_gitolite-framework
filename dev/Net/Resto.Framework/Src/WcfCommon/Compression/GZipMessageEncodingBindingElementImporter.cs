@@ -25,7 +25,7 @@ namespace Resto.Framework.WcfCommon.Compression
             }
 
             ICollection<XmlElement> assertions = context.GetBindingAssertions();
-            foreach (XmlElement assertion in assertions)
+            foreach (var assertion in assertions)
             {
                 if ((assertion.NamespaceURI == GZipMessageEncodingPolicyConstants.GZipEncodingNamespace) &&
                     (assertion.LocalName == GZipMessageEncodingPolicyConstants.GZipEncodingName))

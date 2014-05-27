@@ -12,7 +12,7 @@ namespace Resto.Framework.Common.Print.Tags
         private static void PreProcessZeroColSpans(int regularColumnsCount, List<XmlNode> cells)
         {
             // TODO <ap> Подсчитывать количество незанятых ячеек до конца строки
-            foreach (XmlNode cell in cells.Where(cell => GetIntAttr(cell, ColspanAttr, 1) == 0))
+            foreach (var cell in cells.Where(cell => GetIntAttr(cell, ColspanAttr, 1) == 0))
                 cell.Attributes[ColspanAttr].Value = regularColumnsCount.ToString();
         }
 
@@ -21,10 +21,10 @@ namespace Resto.Framework.Common.Print.Tags
             columns.Set(AddSpaceColumns(doc, columns, cellSpacing).ToList());
 
             var newCells = new List<XmlNode>();
-            for (int i = 0; i < cells.Count; )
+            for (var i = 0; i < cells.Count; )
             {
-                int spanSum = 0;
-                int lineLength = cells.Skip(i).TakeWhile(c => (spanSum += GetIntAttr(c, ColspanAttr, 1)) <= regularColumnsCount).Count();
+                var spanSum = 0;
+                var lineLength = cells.Skip(i).TakeWhile(c => (spanSum += GetIntAttr(c, ColspanAttr, 1)) <= regularColumnsCount).Count();
                 if (lineLength == 0)
                     throw new InvalidOperationException("Incorrect row spans.");
                 newCells.AddRange(cells.Skip(i).Take(lineLength).SelectWithSeparator(ExpandCellSpan, (prev, next) => CopyEmptyCell(doc, prev)));
@@ -89,9 +89,9 @@ namespace Resto.Framework.Common.Print.Tags
             if (cellPrev.FirstChild != null && cellPrev.FirstChild.Name == TagFill.Fill.Name)
             {
                 // <c><fill symbols=""><np/></fill></c>
-                XmlNode lineNode = cellNode.AppendChild(doc.CreateElement(TagFill.Fill.Name));
+                var lineNode = cellNode.AppendChild(doc.CreateElement(TagFill.Fill.Name));
                 lineNode.AppendChild(doc.CreateElement(TagNp.Instance.Name));
-                XmlAttribute symbolsAttr = lineNode.Attributes.Append(doc.CreateAttribute(TagFill.SYMBOLS_ATTRIBUTE));
+                var symbolsAttr = lineNode.Attributes.Append(doc.CreateAttribute(TagFill.SYMBOLS_ATTRIBUTE));
                 symbolsAttr.Value = cellPrev.FirstChild.Attributes[TagFill.SYMBOLS_ATTRIBUTE].Value;
             }
             return cellNode;
@@ -103,10 +103,10 @@ namespace Resto.Framework.Common.Print.Tags
                 .Select(column => new AutoWidthColumnInfo { Node = column.Attributes[AutowidthAttr] != null ? column : null })
                 .ToList();
 
-            int span = 0;
+            var span = 0;
             foreach (var cell in cells)
             {
-                AutoWidthColumnInfo columnInfo = columnInfos[span];
+                var columnInfo = columnInfos[span];
                 if (columnInfo.Node != null && cell.Name == TextCellTag && cell.InnerText != null)
                     columnInfo.MaxCellWidth = Math.Max(columnInfo.MaxCellWidth, cell.InnerText.Length);
                 span += GetIntAttr(cell, ColspanAttr, 1);
@@ -116,7 +116,7 @@ namespace Resto.Framework.Common.Print.Tags
 
             foreach (var column in columnInfos.Where(c => c.Node != null))
             {
-                string widthValue = Math.Min(
+                var widthValue = Math.Min(
                     Math.Max(
                         column.MaxCellWidth,
                         GetIntAttr(column.Node, MinwidthAttr, 1)),

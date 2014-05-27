@@ -105,7 +105,7 @@ namespace Resto.Framework.Common.Crypto
         {
             writer.WriteStartElement(CryptoContainerXmlConsts.DataNode);
             // шифруем данные
-            byte[] cryptedData = crypter.EncryptData(data);
+            var cryptedData = crypter.EncryptData(data);
             // пишем размер зашифрованных данных
             WriteXMLAttribute(writer, CryptoContainerXmlConsts.DataSize, cryptedData.Length.ToString());
             // пишем котрольную сумму зашифрованных данных
@@ -157,7 +157,7 @@ namespace Resto.Framework.Common.Crypto
                 }
             }
             // инициализируем XmlWriter
-            XmlWriterSettings settings = new XmlWriterSettings();
+            var settings = new XmlWriterSettings();
             settings.Encoding = Encoding.UTF8;
             settings.CheckCharacters = false;
             settings.CloseOutput = true;
@@ -165,7 +165,7 @@ namespace Resto.Framework.Common.Crypto
             settings.IndentChars = "\t";
             settings.OmitXmlDeclaration = false;
 
-            using (XmlWriter writer = XmlWriter.Create(containerFileName, settings))
+            using (var writer = XmlWriter.Create(containerFileName, settings))
             {
                 try
                 {
@@ -290,7 +290,7 @@ namespace Resto.Framework.Common.Crypto
                 return false;
             }
 
-            string algStr = reader.Value;
+            var algStr = reader.Value;
             switch (algStr)
             {
                 case CryptoXmlConsts.cryptoAlgorithmDES:
@@ -320,7 +320,7 @@ namespace Resto.Framework.Common.Crypto
         private static bool ReadMetadataSection(XmlReader reader, CryptoContainerInfo info, out string error)
         {
             error = null;
-            using (XmlReader rdr = reader.ReadSubtree())
+            using (var rdr = reader.ReadSubtree())
             {
                 if (rdr.Read())
                     info.MetadataStr = rdr.ReadOuterXml();
@@ -373,7 +373,7 @@ namespace Resto.Framework.Common.Crypto
                 error = Resources.CryptoContainerHelperDataSectionNotFound;
                 return false;
             }
-            string dataStr = reader.ReadContentAsString();
+            var dataStr = reader.ReadContentAsString();
 
             info.Data = Convert.FromBase64String(dataStr);
 
@@ -409,15 +409,15 @@ namespace Resto.Framework.Common.Crypto
             try
             {
                 // инициализируем XmlReader
-                XmlReaderSettings settings = new XmlReaderSettings();
+                var settings = new XmlReaderSettings();
                 settings.CheckCharacters = false;
                 settings.CloseInput = true;
                 settings.IgnoreComments = true;
                 settings.IgnoreWhitespace = true;
                 // читаем Xml из файла
-                using (FileStream inputStream = File.OpenRead(containerFileName))
+                using (var inputStream = File.OpenRead(containerFileName))
                 {
-                    using (XmlReader reader = XmlReader.Create(inputStream, settings))
+                    using (var reader = XmlReader.Create(inputStream, settings))
                     {
                         reader.MoveToElement();
                         reader.MoveToContent();

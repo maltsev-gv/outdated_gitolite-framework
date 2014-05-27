@@ -220,7 +220,7 @@ namespace Resto.Framework.UI.Common
             {
                 var newCaption = new StringBuilder(200);
 
-                foreach (object o in _selectedData)
+                foreach (var o in _selectedData)
                 {
                     if(newCaption.Length != 0)
                         newCaption.Append(", ");
@@ -285,7 +285,7 @@ namespace Resto.Framework.UI.Common
 
         private void item_Click(object sender, EventArgs e)
         {
-            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            var item = sender as ToolStripMenuItem;
             if (item == null)
                 return;
 

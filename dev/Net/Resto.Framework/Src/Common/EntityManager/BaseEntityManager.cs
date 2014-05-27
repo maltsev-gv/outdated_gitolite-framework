@@ -377,8 +377,8 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                Type entityType = typeof(TEntity);
-                Type rootType = GetRootType(entityType);
+                var entityType = typeof(TEntity);
+                var rootType = GetRootType(entityType);
 
                 EntityList<PersistedEntity> matchedRootEntities;
                 if (!entitiesByType.TryGetValue(rootType, out matchedRootEntities))

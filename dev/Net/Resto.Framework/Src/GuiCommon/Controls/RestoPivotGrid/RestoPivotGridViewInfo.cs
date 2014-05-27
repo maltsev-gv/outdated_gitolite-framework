@@ -12,7 +12,7 @@ namespace Resto.Framework.UI.Common
 
         private void ProcessTabKey(bool shift)
         {
-            Point newFocusedCell = VisualItems.FocusedCell;
+            var newFocusedCell = VisualItems.FocusedCell;
             // проходим по полям контрола и ставим фокус на следующее поле
             if (shift)
             {

@@ -114,8 +114,8 @@ namespace Resto.Framework.UI.Common
 
         protected override bool ProcessDialogKey(Keys keyData)
         {            
-            Keys key = keyData & (~Keys.Modifiers);
-            Keys modifier = keyData & Keys.Modifiers;
+            var key = keyData & (~Keys.Modifiers);
+            var modifier = keyData & Keys.Modifiers;
 
             if (key == Keys.Tab)
             {
@@ -155,7 +155,7 @@ namespace Resto.Framework.UI.Common
         {
             if (TreeMode)
             {
-                PivotGridHitInfo hi = CalcHitInfo(e.Location);
+                var hi = CalcHitInfo(e.Location);
 
                 if (hi != null && hi.ValueInfo != null && hi.ValueInfo.Field != null)
                 {
@@ -192,7 +192,7 @@ namespace Resto.Framework.UI.Common
                 // перерисовываем RowArea
                 if (e.Area == PivotArea.RowArea)
                 {
-                    Rectangle rec = e.Info.Bounds;
+                    var rec = e.Info.Bounds;
                     rec.Offset(-1, -1);
                     e.Graphics.FillRectangle(e.ValueType == PivotGridValueType.Value ? cellBackColorSolidBrush : customTotalCellBackColorSolidBrush, rec);
                     e.Graphics.DrawRectangle(linesBackColorPen, rec);
@@ -252,14 +252,14 @@ namespace Resto.Framework.UI.Common
                 }
 
                 const int offset = 10;
-                List<PivotGridField> fieldsTree = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag != null).ToList();
-                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag == null).ToList();
+                var fieldsTree = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag != null).ToList();
+                var fields = GetFieldsByArea(PivotArea.RowArea).Where(f => f.Tag == null).ToList();
 
                 if (fieldsTree.Any())
                 {
-                    PivotGridField fieldWithMaxWidth = fieldsTree.MaxBy(f => (f.AreaIndex - fields.Count) * maxRowAreaColumnWidthInTreeMode + f.Width).First();
-                    int maxWidth = (fieldWithMaxWidth.AreaIndex - 1) * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
-                    int maxWidthRowArea = (fieldsTree.Count) * maxRowAreaColumnWidthInTreeMode;
+                    var fieldWithMaxWidth = fieldsTree.MaxBy(f => (f.AreaIndex - fields.Count) * maxRowAreaColumnWidthInTreeMode + f.Width).First();
+                    var maxWidth = (fieldWithMaxWidth.AreaIndex - 1) * maxRowAreaColumnWidthInTreeMode + fieldWithMaxWidth.Width;
+                    var maxWidthRowArea = (fieldsTree.Count) * maxRowAreaColumnWidthInTreeMode;
 
                     foreach (var pivotGridField in fieldsTree)
                     {
@@ -321,9 +321,9 @@ namespace Resto.Framework.UI.Common
 
             var removedCells = new List<FieldValueCell>();
 
-            for (int i = e.GetCellCount(false) - 1; i >= 0; i--)
+            for (var i = e.GetCellCount(false) - 1; i >= 0; i--)
             {
-                FieldValueCell cell = e.GetCell(false, i);
+                var cell = e.GetCell(false, i);
 
                 if (cell == null || cell.Field == null) continue;
 
@@ -337,7 +337,7 @@ namespace Resto.Framework.UI.Common
                 {
                     foreach (var filter in filters)
                     {
-                        List<FieldValueCell> unnecessaryCell = filter.GetUnnecessaryCell(cell);
+                        var unnecessaryCell = filter.GetUnnecessaryCell(cell);
 
                         if (unnecessaryCell != null)
                         {
@@ -364,14 +364,14 @@ namespace Resto.Framework.UI.Common
                     return false;
                 }
 
-                List<PivotGridField> fields = GetFieldsByArea(PivotArea.RowArea);
+                var fields = GetFieldsByArea(PivotArea.RowArea);
 
                 if (e.MaxIndex >= e.MinIndex)
                 {
-                    Rectangle rec = e.Bounds;
-                    int width = 0;
+                    var rec = e.Bounds;
+                    var width = 0;
 
-                    for (int i = e.Field.AreaIndex + 1; i <= fields.Select(f => f.AreaIndex).DefaultIfEmpty(0).Max(); i++)
+                    for (var i = e.Field.AreaIndex + 1; i <= fields.Select(f => f.AreaIndex).DefaultIfEmpty(0).Max(); i++)
                     {
                         var field = GetFieldsByArea(PivotArea.RowArea).First(f => f.AreaIndex == i);
                         if (GetFieldValue(field, e.MinIndex) == null)
@@ -391,7 +391,7 @@ namespace Resto.Framework.UI.Common
                         e.Info.CaptionRect = rec;
                     }
                 }
-                SizeF size = e.Info.Graphics.MeasureString(e.DisplayText, e.Info.Appearance.Font);
+                var size = e.Info.Graphics.MeasureString(e.DisplayText, e.Info.Appearance.Font);
                 e.Info.Caption = (size.Width > e.Info.CaptionRect.Width) && TreeMode ? "" : e.DisplayText;
                 e.Painter.DrawObject(e.Info);
                 e.Handled = true;

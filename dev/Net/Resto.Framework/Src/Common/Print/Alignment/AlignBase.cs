@@ -38,7 +38,7 @@ namespace Resto.Framework.Common.Print.Alignment
         protected static int GetCharsWidth(StringBuilder sb, ICharWidthProvider charWidthProvider)
         {
             var l = 0;
-            for (int i = 0; i < sb.Length; i++)
+            for (var i = 0; i < sb.Length; i++)
                 l += charWidthProvider.GetCharWidth(sb[i]);
             return l;
         }

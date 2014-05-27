@@ -314,11 +314,11 @@ namespace Resto.Framework.Common.IO.Csv
 
                 try
                 {
-                    bool canRead = base.ReadNextRecord(onlyReadHeaders, skipToNextLine);
+                    var canRead = base.ReadNextRecord(onlyReadHeaders, skipToNextLine);
 
                     if (canRead)
                     {
-                        string[] record = new string[this.FieldCount];
+                        var record = new string[this.FieldCount];
                         CopyCurrentRecordTo(record);
 
                         m_records.Add(record);
@@ -388,7 +388,7 @@ namespace Resto.Framework.Common.IO.Csv
             {
                 m_currentRecordIndex = base.CurrentRecordIndex;
 
-                long offset = record - m_currentRecordIndex;
+                var offset = record - m_currentRecordIndex;
 
                 // read to the last record before the one we want
                 while (offset-- > 0 && ReadNextRecord()) ;

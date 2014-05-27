@@ -114,13 +114,13 @@ namespace Resto.Framework.Common
 
         public static IpcClientChannel RegisterClientChannel()
         {
-            string channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
+            var channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
             IDictionary props = new Hashtable
             {
                 {"name", channelName},
                 {"impersonationLevel", TokenImpersonationLevel.Identification}
             };
-            IpcClientChannel clientChannel = new IpcClientChannel(props, null);
+            var clientChannel = new IpcClientChannel(props, null);
 
             ChannelServices.RegisterChannel(clientChannel, true);
 
@@ -129,7 +129,7 @@ namespace Resto.Framework.Common
 
         public static void UnregisterSingletonObject(Type objectInterface, int objectUniqueIdentifier)
         {
-            string channelName = objectInterface.Name + "_" + objectUniqueIdentifier;
+            var channelName = objectInterface.Name + "_" + objectUniqueIdentifier;
 
             var channel = ChannelServices.GetChannel(channelName);
             if (channel != null)
@@ -150,7 +150,7 @@ namespace Resto.Framework.Common
 
         public static T GetObjectFromChannel<T>(string channelName)
         {
-            Type objectType = typeof(T);
+            var objectType = typeof(T);
             return (T)Activator.GetObject(objectType, GetObjectUrl(channelName));
         }
 

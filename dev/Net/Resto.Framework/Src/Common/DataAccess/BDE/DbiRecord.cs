@@ -94,7 +94,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </remarks>
         public void Initialize()
         {
-            UInt16 uiRet = Dbi.InitRecord(m_cursor.RawCursor, record);
+            var uiRet = Dbi.InitRecord(m_cursor.RawCursor, record);
             Dbi.CheckError(uiRet);
         }
 
@@ -110,7 +110,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -132,7 +132,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -151,9 +151,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
             value = value.Replace('Ё', 'Е');
             value = value.Replace('ё', 'е');
 
-            byte[] pSrc = encoding.GetBytes(value);
+            var pSrc = encoding.GetBytes(value);
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -175,7 +175,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -197,9 +197,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            short val = value;
+            var val = value;
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -221,9 +221,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            int val = value;
+            var val = value;
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -245,9 +245,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            ushort val = value;
+            var val = value;
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -269,9 +269,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            uint val = value;
+            var val = value;
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -293,9 +293,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            double val = value;
+            var val = value;
 
-            UInt16 uiRet = Dbi.PutField(
+            var uiRet = Dbi.PutField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -317,7 +317,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
 
             int date;
-            UInt16 uiRet = Dbi.DateEncode(
+            var uiRet = Dbi.DateEncode(
                 (ushort)value.Month,
                 (ushort)value.Day,
                 (short)value.Year,
@@ -341,7 +341,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
 
             int time;
-            UInt16 uiRet = Dbi.TimeEncode(
+            var uiRet = Dbi.TimeEncode(
                 (ushort)value.Hour,
                 (ushort)value.Minute,
                 (ushort)value.Millisecond,
@@ -379,7 +379,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 //
                 // Открываем поле
                 //
-                UInt16 uiRet = Dbi.OpenBlob(
+                var uiRet = Dbi.OpenBlob(
                     m_cursor.RawCursor,
                     record,
                     (ushort)fieldIndex,
@@ -443,7 +443,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 //
                 // Открываем поле
                 //
-                UInt16 uiRet = Dbi.OpenBlob(
+                var uiRet = Dbi.OpenBlob(
                     m_cursor.RawCursor,
                     record,
                     (ushort)fieldIndex,
@@ -497,10 +497,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         {
             if (m_blobField != NO_FIELD)
             {
-                ushort field = (ushort)m_blobField;
+                var field = (ushort)m_blobField;
                 m_blobField = NO_FIELD;
 
-                UInt16 uiRet = Dbi.FreeBlob(
+                var uiRet = Dbi.FreeBlob(
                     m_cursor.RawCursor,
                     record,
                     field);
@@ -525,7 +525,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -553,7 +553,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             short val;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -588,7 +588,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             int val;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -623,7 +623,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             ushort val;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -658,7 +658,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             uint val;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -693,7 +693,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             double val;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -727,7 +727,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             int value;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -773,7 +773,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             int value;
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -821,10 +821,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            byte[] pSrc = new byte[m_cursor[fieldIndex - 1].iLen];
+            var pSrc = new byte[m_cursor[fieldIndex - 1].iLen];
             bool blank;
 
-            UInt16 uiRet = Dbi.GetField(
+            var uiRet = Dbi.GetField(
                 m_cursor.RawCursor,
                 (ushort)fieldIndex,
                 record,
@@ -839,7 +839,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
             else
             {
-                char[] chars = new char[encoding.GetCharCount(pSrc, 0, pSrc.Length)];
+                var chars = new char[encoding.GetCharCount(pSrc, 0, pSrc.Length)];
 
                 encoding.GetChars(
                     pSrc,

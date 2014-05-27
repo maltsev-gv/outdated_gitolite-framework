@@ -72,7 +72,7 @@ namespace Resto.Framework.UI.Common
 
         internal override MaskProperties GetMask()
         {
-            MaskProperties mask = base.GetMask();
+            var mask = base.GetMask();
             mask.MaskType = MaskType.Numeric;
             mask.EditMask = Format;
             return mask;
@@ -84,7 +84,7 @@ namespace Resto.Framework.UI.Common
 
         protected override string ShowValueInternal(bool b, object value)
         {
-            decimal? decValue = GetDecimal(value);
+            var decValue = GetDecimal(value);
             return decValue.HasValue ? decValue.Value.ToString(Format) : "";
         }
     }

@@ -43,7 +43,7 @@ namespace Resto.Framework.Common
             if (assembly == null)
                 return string.Empty;
 
-            AssemblyFileVersionAttribute attr = GetAssemblyCustomAttribute<AssemblyFileVersionAttribute>(assembly);
+            var attr = GetAssemblyCustomAttribute<AssemblyFileVersionAttribute>(assembly);
 
             return attr == null ? string.Empty : attr.Version;
         }

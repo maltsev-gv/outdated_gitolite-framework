@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -292,7 +292,7 @@ namespace Resto.Framework.UI.Common
         {
             get
             {
-                InfoCollection views = base.AvailableViews;
+                var views = base.AvailableViews;
                 views.Add(new RestoBandedGridViewRegistrator());
                 views.Add(new RestoGridInfoRegistrator());
                 return views;
@@ -390,7 +390,7 @@ namespace Resto.Framework.UI.Common
 
         public void CreateFieldChooser()
         {
-            string layoutName = GetDefaultLayoutName();
+            var layoutName = GetDefaultLayoutName();
             CreateFieldChooser(layoutName);
         }
 
@@ -423,7 +423,7 @@ namespace Resto.Framework.UI.Common
         {
             if (LayoutSaveHelperBuilder.Factory != null)
             {
-                string layoutName = GetDefaultLayoutName();
+                var layoutName = GetDefaultLayoutName();
 
                 layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                     this,
@@ -500,7 +500,7 @@ namespace Resto.Framework.UI.Common
             var view = MainView as GridView;
             if (view != null)
             {
-                for (int i = 0; i < view.RowCount; i++)
+                for (var i = 0; i < view.RowCount; i++)
                 {
                     double val;
                     if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
@@ -525,7 +525,7 @@ namespace Resto.Framework.UI.Common
             var view = MainView as GridView;
             if (view != null)
             {
-                for (int i = 0; i < view.RowCount; i++)
+                for (var i = 0; i < view.RowCount; i++)
                 {
                     if (notNullColumn == null || view.GetRowCellValue(view.GetRowHandle(i), notNullColumn) != null)
                     {
@@ -645,9 +645,9 @@ namespace Resto.Framework.UI.Common
 
         private static void LoadLayout(string xml, BaseView gridView)
         {
-            using (MemoryStream stream = new MemoryStream())
+            using (var stream = new MemoryStream())
             {
-                using (StreamWriter writer = new StreamWriter(stream))
+                using (var writer = new StreamWriter(stream))
                 {
                     writer.Write(xml);
                     writer.Flush();
@@ -663,11 +663,11 @@ namespace Resto.Framework.UI.Common
 
         private static string SaveLayoutToString(BaseView gridView)
         {
-            using (MemoryStream stream = new MemoryStream())
+            using (var stream = new MemoryStream())
             {
                 gridView.SaveLayoutToStream(stream);
 
-                using (StreamReader reader = new StreamReader(stream))
+                using (var reader = new StreamReader(stream))
                 {
                     stream.Position = 0;
 
@@ -678,9 +678,9 @@ namespace Resto.Framework.UI.Common
 
         private void UpdateSettingsNew()
         {
-            foreach (object o in ViewCollection)
+            foreach (var o in ViewCollection)
             {
-                GridView view = o as GridView;
+                var view = o as GridView;
                 if (view == null) continue;
 
                 view.ShownEditor += view_ShownEditor;
@@ -788,7 +788,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="mainUnit">имя валюты</param>
         public void SetCurrencyCaption(string fieldName, string mainUnit)
         {
-            GridView view = MainView as GridView;
+            var view = MainView as GridView;
 
             if (view != null && view.Columns.Count > 0)
             {
@@ -810,19 +810,19 @@ namespace Resto.Framework.UI.Common
         /// <param name="visibleOnly">если true, то возвращаются только видимые (раскрытые) элементы</param>
         public IEnumerable<T> GetRows<T>(bool visibleOnly) where T : class
         {
-            GridView view = (GridView)MainView;
+            var view = (GridView)MainView;
 
             if (view != null)
             {
-                for (int i = 0; i < view.RowCount; i++)
+                for (var i = 0; i < view.RowCount; i++)
                 {
-                    int rowHandle = view.GetVisibleRowHandle(i);
+                    var rowHandle = view.GetVisibleRowHandle(i);
 
                     if (view.IsValidRowHandle(rowHandle))
                     {
                         if (!view.IsGroupRow(rowHandle))
                         {
-                            object r = view.GetRow(rowHandle);
+                            var r = view.GetRow(rowHandle);
                             if (r != null)
                             {
                                 yield return (T)r;
@@ -856,12 +856,12 @@ namespace Resto.Framework.UI.Common
         {
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
-            SizeF size = e.Graphics.MeasureString(
+            var size = e.Graphics.MeasureString(
                 emptyGridLabel,
                 emptyGridLabelFont);
 
-            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
-            int y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
+            var x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+            var y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
 
             e.Graphics.DrawString(
                 emptyGridLabel,
@@ -882,10 +882,10 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_KeyDown(object sender, KeyEventArgs e)
         {
-            GridView view = MainView as GridView;
-            bool allowCopy = false;
-            bool allowPaste = false;
-            bool allowCut = false;
+            var view = MainView as GridView;
+            var allowCopy = false;
+            var allowPaste = false;
+            var allowCut = false;
 
             if (MainView is RestoGridView)
             {
@@ -937,7 +937,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (OnGoToNextCell != null)
                 {
-                    GoToNextCellArgs arg = new GoToNextCellArgs(
+                    var arg = new GoToNextCellArgs(
                         view.FocusedRowHandle,
                         view.FocusedColumn,
                         false,
@@ -961,9 +961,9 @@ namespace Resto.Framework.UI.Common
             {
                 if (e.KeyCode == Keys.Left)
                 {
-                    int lastFocusableColumn = 0;
+                    var lastFocusableColumn = 0;
 
-                    for (int i = view.Columns.Count - 1; i >= 0; i--)
+                    for (var i = view.Columns.Count - 1; i >= 0; i--)
                     {
                         if (view.Columns[i].OptionsColumn.AllowFocus &&
                             view.Columns[i].Visible)
@@ -979,9 +979,9 @@ namespace Resto.Framework.UI.Common
                 }
                 else if (e.KeyCode == Keys.Right)
                 {
-                    int lastFocusableColumn = 0;
+                    var lastFocusableColumn = 0;
 
-                    for (int i = 0; i < view.Columns.Count; i++)
+                    for (var i = 0; i < view.Columns.Count; i++)
                     {
                         if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible &&
                             view.Columns[i].VisibleIndex > lastFocusableColumn)
@@ -1019,7 +1019,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGrid_ViewRegistered(object sender, ViewOperationEventArgs e)
         {
-            GridView gridView = e.View as GridView;
+            var gridView = e.View as GridView;
             if (gridView == null)
             {
                 return;
@@ -1035,7 +1035,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
 
             //в случае перетаскивания BandedGridColumn, объектом является GridBand
-            bool isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
+            var isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
             if (isColumn && e.DropInfo.Index < 0 && !columnsRemovingAvailable)
             {
                 e.DropInfo.Valid = false;
@@ -1044,7 +1044,7 @@ namespace Resto.Framework.UI.Common
 
         private void view_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
-            GridView view = MainView as GridView;
+            var view = MainView as GridView;
             if (view == null) return;
 
             if (view.IsRowSelected(e.RowHandle))
@@ -1052,13 +1052,13 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            bool editable = false;
+            var editable = false;
 
-            foreach (object column in view.Columns)
+            foreach (var column in view.Columns)
             {
                 if (column is GridColumn)
                 {
-                    GridColumn gColumn = column as GridColumn;
+                    var gColumn = column as GridColumn;
                     if (gColumn.Visible && gColumn.OptionsColumn.AllowEdit)
                     {
                         editable = true;
@@ -1085,8 +1085,8 @@ namespace Resto.Framework.UI.Common
 
         private void view_MouseDown(object sender, MouseEventArgs e)
         {
-            GridView view = MainView as GridView;
-            GridHitInfo info = view.CalcHitInfo(e.Location);
+            var view = MainView as GridView;
+            var info = view.CalcHitInfo(e.Location);
 
             if (IsUsedFieldChooserInColumnPanel(info))
             {
@@ -1100,7 +1100,7 @@ namespace Resto.Framework.UI.Common
                 var showingContextMenu = OnShowingContextMenu;
                 if (showingContextMenu != null)
                 {
-                    CancelEventArgs cancelEventArgs = new CancelEventArgs(false);
+                    var cancelEventArgs = new CancelEventArgs(false);
                     showingContextMenu(this, cancelEventArgs);
                     if (cancelEventArgs.Cancel)
                         return;
@@ -1114,9 +1114,9 @@ namespace Resto.Framework.UI.Common
                 if (ShowClipboardMenu && info.InRow && Clipboard != null && (MainView is RestoGridView ||
                                                                MainView is RestoBandedGridView))
                 {
-                    bool isShowCopy = true;
-                    bool isShowPaste = true;
-                    bool isShowCut = true;
+                    var isShowCopy = true;
+                    var isShowPaste = true;
+                    var isShowCut = true;
 
                     if (MainView is RestoGridView)
                     {
@@ -1133,7 +1133,7 @@ namespace Resto.Framework.UI.Common
 
                     if (isShowCopy)
                     {
-                        ToolStripMenuItem copyItem = menuItemsFactory.CreateCopyItem();
+                        var copyItem = menuItemsFactory.CreateCopyItem();
                         copyItem.Click += delegate
                                               {
                                                   Clipboard.CopyToClipboard();
@@ -1142,7 +1142,7 @@ namespace Resto.Framework.UI.Common
                     }
                     if (isShowCut)
                     {
-                        ToolStripMenuItem cutItem = menuItemsFactory.CreateCutItem();
+                        var cutItem = menuItemsFactory.CreateCutItem();
                         cutItem.Click += delegate
                                              {
                                                  Clipboard.CutToClipBoard();
@@ -1152,7 +1152,7 @@ namespace Resto.Framework.UI.Common
 
                     if (isShowPaste)
                     {
-                        ToolStripMenuItem pasteItem = menuItemsFactory.CreatePasteItem();
+                        var pasteItem = menuItemsFactory.CreatePasteItem();
                         pasteItem.Click += delegate
                                                {
                                                    Clipboard.PasteFromClipBoard();
@@ -1169,7 +1169,7 @@ namespace Resto.Framework.UI.Common
                     {
                         menu.Items.Add("-");
                     }
-                    ToolStripMenuItem addItem = menuItemsFactory.CreateAddItem();
+                    var addItem = menuItemsFactory.CreateAddItem();
                     addItem.Click += delegate
                     {
                         if (ContextAction != null)
@@ -1192,7 +1192,7 @@ namespace Resto.Framework.UI.Common
 
                     if (showEditMenuItem)
                     {
-                        ToolStripMenuItem editItem = menuItemsFactory.CreateEditItem();
+                        var editItem = menuItemsFactory.CreateEditItem();
                         editItem.Click += delegate
                                               {
                                                   if (ContextAction != null)
@@ -1205,7 +1205,7 @@ namespace Resto.Framework.UI.Common
 
                     if (showDeleteMenuItem)
                     {
-                        ToolStripMenuItem deleteItem = menuItemsFactory.CreateDeleteItem();
+                        var deleteItem = menuItemsFactory.CreateDeleteItem();
                         deleteItem.Click += delegate
                                                 {
                                                     if (ContextAction != null)
@@ -1251,10 +1251,10 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void view_DoubleClick(object sender, EventArgs e)
         {
-            GridView view = MainView as GridView;
+            var view = MainView as GridView;
             if (view == null)
                 return;
-            GridHitInfo info = view.CalcHitInfo(PointToClient(Cursor.Position));
+            var info = view.CalcHitInfo(PointToClient(Cursor.Position));
             if (info.InRowCell && RowDoubleClicked != null && info.RowHandle >= 0 &&
                 view.GetDataSourceRowIndex(info.RowHandle) >= 0)
                 RowDoubleClicked(this, info.RowHandle);
@@ -1264,7 +1264,7 @@ namespace Resto.Framework.UI.Common
         {
             if (DefaultLayoutClicked != null)
                 DefaultLayoutClicked(sender, e);
-            BaseView view = MainView;
+            var view = MainView;
             if (view == null || !oldLayouts.ContainsKey(view))
                 return;
             LoadLayout(oldLayouts[view], view);
@@ -1276,7 +1276,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
             if (sender is GridView)
             {
-                GridView view = sender as GridView;
+                var view = sender as GridView;
                 if (view.ActiveEditor is IRestoCompletion)
                 {
                     view.ActiveEditor.MouseDown -= CompletionClicked;
@@ -1290,7 +1290,7 @@ namespace Resto.Framework.UI.Common
             CheckInitilization();
             if (sender is RestoGridView)
             {
-                GridView view = sender as GridView;
+                var view = sender as GridView;
                 if (view.ActiveEditor is IRestoCompletion)
                 {
                     view.ActiveEditor.MouseDown += CompletionClicked;

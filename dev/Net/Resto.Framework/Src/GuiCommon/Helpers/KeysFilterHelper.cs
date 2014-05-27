@@ -36,7 +36,7 @@ namespace Resto.Framework.UI.Common
             {
                 if (m.Msg == WM_KEYDOWN)
                 {
-                    foreach (KeyValuePair<Control, Dictionary<VK, VKFired>> pair in subscribers)
+                    foreach (var pair in subscribers)
                     {
                         if (pair.Key.Focused && pair.Value.ContainsKey((VK)m.WParam))
                         {

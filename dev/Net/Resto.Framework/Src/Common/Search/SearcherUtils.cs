@@ -14,7 +14,7 @@ namespace Resto.Framework.Common.Search
         public static string LeaveOnlyDigits(this string s)
         {
             var sb = new StringBuilder();
-            for (int i = 0; i < s.Length; ++i)
+            for (var i = 0; i < s.Length; ++i)
                 if (char.IsDigit(s[i]))
                     sb.Append(s[i]);
             return sb.ToString();

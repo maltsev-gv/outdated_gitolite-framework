@@ -48,7 +48,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         public DbiEnvironment(string dllPath)
         {
-            string fileName = "idapi32.dll";
+            var fileName = "idapi32.dll";
 
             if (!String.IsNullOrEmpty(dllPath))
             {
@@ -131,7 +131,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                     // Dirty Hack - calling FreeLibrary in loop to ensure library actually unloaded
                     //
 
-                    HandleRef handle = new HandleRef(null, this.handle);
+                    var handle = new HandleRef(null, this.handle);
 
                     bool ret;
 

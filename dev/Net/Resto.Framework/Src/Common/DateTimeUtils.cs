@@ -17,7 +17,7 @@ namespace Resto.Framework.Common
         public static IDictionary<DayOfWeek, string> GetDaysNames()
         {
             IDictionary<DayOfWeek, string> names = new Dictionary<DayOfWeek, string>();
-            bool firstDayFound = false;
+            var firstDayFound = false;
             var prevGoingDays = new List<DayOfWeek>();
             foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
             {
@@ -121,7 +121,7 @@ namespace Resto.Framework.Common
         {
             if (days >= 10 && days <= 20)
                 return Resources.DayForm3;
-            int lastDigit = days % 10;
+            var lastDigit = days % 10;
             if (lastDigit == 0
                 || lastDigit > 4)
                 return Resources.DayForm3;
@@ -137,8 +137,8 @@ namespace Resto.Framework.Common
         /// <returns>Возраст</returns>
         public static int GetAgeForNow(this DateTime birthday)
         {
-            DateTime now = DateTime.Today;
-            int age = now.Year - birthday.Year;
+            var now = DateTime.Today;
+            var age = now.Year - birthday.Year;
             if (birthday.AddYears(age) > now)
                 age--;
             return age;

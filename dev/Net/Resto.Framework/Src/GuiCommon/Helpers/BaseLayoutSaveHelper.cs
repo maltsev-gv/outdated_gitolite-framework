@@ -149,15 +149,15 @@ namespace Resto.Framework.UI.Common
             // 
             // 2-й формат добавлен по задаче RMS-30917
 
-            string path = SaveDir + LayoutName + '$' + controlName;
+            var path = SaveDir + LayoutName + '$' + controlName;
 
             if (!string.IsNullOrEmpty(viewName))
             {
                 path += '$' + viewName;
             }
 
-            string path1 = path + FileNameSpecificSuffix + ".xml";
-            string path2 = path;
+            var path1 = path + FileNameSpecificSuffix + ".xml";
+            var path2 = path;
             if (!string.IsNullOrEmpty(UserSpecificSuffix))
             {
                 path2 += '$' + UserSpecificSuffix;
@@ -188,7 +188,7 @@ namespace Resto.Framework.UI.Common
             {
                 try
                 {
-                    string filename = GetConfigFileName(treeList.Name, string.Empty);
+                    var filename = GetConfigFileName(treeList.Name, string.Empty);
                     treeList.RestoreLayoutFromXml(filename);
                 }
                 catch (Exception)
@@ -226,7 +226,7 @@ namespace Resto.Framework.UI.Common
                 {
                     try
                     {
-                        string filename = GetConfigFileName(gridControl.Name, gridView.Name);
+                        var filename = GetConfigFileName(gridControl.Name, gridView.Name);
                         RestoreViewLayout(gridView, filename);
                     }
                     catch (Exception)
@@ -254,7 +254,7 @@ namespace Resto.Framework.UI.Common
                 try
                 {
                     ignoreEvent = true;
-                    string filename = GetConfigFileName(control.Name, "");
+                    var filename = GetConfigFileName(control.Name, "");
                     splitContainerControl.RestoreLayoutFromXml(filename);
                 }
                 catch (Exception e)
