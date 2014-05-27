@@ -259,7 +259,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                             symbol == StartEsc ||
                             symbol == BellEsc)
                 {
-                    ; // пропускаем этот тип esc-кода 
+                    // пропускаем этот тип esc-кода 
                 }
                 else
                 {

@@ -2051,7 +2051,7 @@ namespace Resto.Framework.Common.IO.Csv
             else
             {
                 char[] chars = value.ToCharArray((int)fieldOffset, length);
-                byte[] source = new byte[chars.Length]; ;
+                byte[] source = new byte[chars.Length];
 
                 for (int i = 0; i < chars.Length; i++)
                 {
