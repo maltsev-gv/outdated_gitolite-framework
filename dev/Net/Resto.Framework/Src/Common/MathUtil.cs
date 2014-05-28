@@ -9,9 +9,9 @@ namespace Resto.Framework.Common
         private const int base10 = 10;
         private const int asciiDiff = 48;
         private static readonly char[] hexDigits = "0123456789abcdef".ToCharArray();
-        private static readonly char[] cHexa = new[] { 'A', 'B', 'C', 'D', 'E', 'F' };
-        private static readonly int[] iHexaNumeric = new[] { 10, 11, 12, 13, 14, 15 };
-        private static int[] iHexaIndices = new[] { 0, 1, 2, 3, 4, 5 };
+        private static readonly char[] cHexa = { 'A', 'B', 'C', 'D', 'E', 'F' };
+        private static readonly int[] iHexaNumeric = { 10, 11, 12, 13, 14, 15 };
+        private static int[] iHexaIndices = { 0, 1, 2, 3, 4, 5 };
 
         public static string HexSHA1(string str)
         {

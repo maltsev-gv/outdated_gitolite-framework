@@ -68,33 +68,30 @@ namespace Resto.Framework.Common
         // Возможные названия (WindowText) диалога PageSetup 
         // для разных версий Exporer'а и разных локализаций
         private static readonly string[] DIALOG_CAPTIONS =
-            new[]
-                {
-                    "Page Setup",
-                    Resources.MsHtmlHelperPageSetup
-                };
+        {
+            "Page Setup",
+            Resources.MsHtmlHelperPageSetup
+        };
 
         // Возможные названия (WindowText) радиобаттона Partrait 
         // для разных версий Exporer'а и разных локализаций
         private readonly static string[] PORTRAIT_CAPTIONS =
-            new[]
-                {
-                    "Portrait",
-                    "P&ortrait",
-                    Resources.MsHtmlHelperBook,
-                    Resources.MsHtmlHelperBook1
-                };
+        {
+            "Portrait",
+            "P&ortrait",
+            Resources.MsHtmlHelperBook,
+            Resources.MsHtmlHelperBook1
+        };
 
         // Возможные названия (WindowText) радиобаттона Landscape 
         // для разных версий Exporer'а и разных локализаций
         private readonly static string[] LANDSCAPE_CAPTIONS =
-            new[]
-                {
-                    "Landscape",
-                    "L&andscape",
-                    Resources.MsHtmlHelperLandscape,
-                    Resources.MsHtmlHelperLandscape1
-                };
+        {
+            "Landscape",
+            "L&andscape",
+            Resources.MsHtmlHelperLandscape,
+            Resources.MsHtmlHelperLandscape1
+        };
 
         /// <summary>
         /// Найти окно по классу окна и списку возможных заголовков
