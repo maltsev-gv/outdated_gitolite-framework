@@ -735,7 +735,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Выполнение экспорта в Excel (стандартные средства DevExpress)
         /// </summary>
-        private void PerformDefaultExport(string exportFilePath, bool exportToXlsx = false)
+        private void PerformDefaultExport(string exportFilePath, bool isGridView, bool exportToXlsx = false)
         {
             if (ExportParams.ChangeFileName)
                 exportFilePath = ExportParams.GetFileNameWithDateTime(exportFilePath);
@@ -780,9 +780,17 @@ namespace Resto.Framework.UI.Common
 
                     workbook = ExcelHelper.GetFirstWorkbook(excelObj);
                     sheet = ExcelHelper.GetSheet(workbook, 1);
-                    // .. пытаемся применить автовыравнивание
-                    ExcelHelper.AutofitColumns(excelObj, sheet);
-                    ExcelHelper.AutofitRows(excelObj, sheet);
+
+                    // Автовыравнивание в Excel работает только для необъединенных ячеек (http://support.microsoft.com/kb/212010/ru)
+                    // При экспорте TreeView формируются объединенные ячейки, после применения автовыравнивание к котором, получается 
+                    // не наглядный вид
+                    if (isGridView)
+                    {
+                        // .. пытаемся применить автовыравнивание
+                        ExcelHelper.AutofitColumns(excelObj, sheet);
+                        ExcelHelper.AutofitRows(excelObj, sheet);
+                    }
+
                     // .. выбираем ориентацию страницы
                     ExcelHelper.PerformAutoScale(excelObj, sheet);
                     ExcelHelper.ActivateFirstCell(sheet);
@@ -867,7 +875,7 @@ namespace Resto.Framework.UI.Common
                     // если нужно проэкспортировать не GridView или запрошено использование старого режима
                 else
                 {
-                    PerformDefaultExport(path, exportToXlsx);
+                    PerformDefaultExport(path, view != null, exportToXlsx);
                 }
             }
             finally
