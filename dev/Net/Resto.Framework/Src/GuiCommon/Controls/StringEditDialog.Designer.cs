@@ -30,7 +30,6 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(StringEditDialog));
             this.labelMessage = new DevExpress.XtraEditors.LabelControl();
             this.textUserString = new DevExpress.XtraEditors.TextEdit();
             this.buttonCancel = new DevExpress.XtraEditors.SimpleButton();
@@ -40,32 +39,49 @@ namespace Resto.Framework.UI.Common
             // 
             // labelMessage
             // 
-            resources.ApplyResources(this.labelMessage, "labelMessage");
+            this.labelMessage.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;
+            this.labelMessage.Location = new System.Drawing.Point(12, 12);
             this.labelMessage.Name = "labelMessage";
+            this.labelMessage.Size = new System.Drawing.Size(372, 13);
+            this.labelMessage.TabIndex = 0;
+            this.labelMessage.Text = "Message";
             // 
             // textUserString
             // 
-            resources.ApplyResources(this.textUserString, "textUserString");
+            this.textUserString.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.textUserString.Location = new System.Drawing.Point(12, 31);
             this.textUserString.Name = "textUserString";
+            this.textUserString.Size = new System.Drawing.Size(372, 20);
+            this.textUserString.TabIndex = 1;
             // 
             // buttonCancel
             // 
-            resources.ApplyResources(this.buttonCancel, "buttonCancel");
+            this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.buttonCancel.Location = new System.Drawing.Point(309, 57);
             this.buttonCancel.Name = "buttonCancel";
+            this.buttonCancel.Size = new System.Drawing.Size(75, 23);
+            this.buttonCancel.TabIndex = 3;
+            this.buttonCancel.Text = Resources.Cancellation;
             // 
             // buttonOk
             // 
-            resources.ApplyResources(this.buttonOk, "buttonOk");
+            this.buttonOk.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonOk.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.buttonOk.Location = new System.Drawing.Point(228, 57);
             this.buttonOk.Name = "buttonOk";
+            this.buttonOk.Size = new System.Drawing.Size(75, 23);
+            this.buttonOk.TabIndex = 2;
+            this.buttonOk.Text = Resources.OK;
             // 
             // StringEditDialog
             // 
             this.AcceptButton = this.buttonOk;
-            resources.ApplyResources(this, "$this");
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.buttonCancel;
+            this.ClientSize = new System.Drawing.Size(396, 92);
             this.Controls.Add(this.buttonOk);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.textUserString);
