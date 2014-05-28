@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Text;
-
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Common

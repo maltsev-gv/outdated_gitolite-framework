@@ -4,7 +4,6 @@ using System.Globalization;
 
 using DevExpress.Data;
 using DevExpress.Data.Mask;
-using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Utils;

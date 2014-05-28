@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
-using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraEditors.Repository;
 

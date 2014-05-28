@@ -9,7 +9,6 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraTreeList;
 using JetBrains.Annotations;
 using Resto.Framework.UI.Common.SplitContainterControl;
-using Resto.Framework.UI.Common.Tree;
 using log4net;
 using Resto.Framework.Common;
 using DragObjectDropEventArgs = DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs;
