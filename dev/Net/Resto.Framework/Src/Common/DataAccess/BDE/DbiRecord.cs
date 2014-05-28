@@ -1,24 +1,24 @@
-using System;
+п»їusing System;
 using System.Text;
 using System.Diagnostics;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
     /// <summary>
-    /// Запись, соответствущая открытому курсору.
+    /// Р—Р°РїРёСЃСЊ, СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓС‰Р°СЏ РѕС‚РєСЂС‹С‚РѕРјСѓ РєСѓСЂСЃРѕСЂСѓ.
     /// <para>
-    /// При создании записи выделяется необходимый объем памяти
-    /// и инициализируются поля записи в пустые значения или значения
-    /// по умолчанию (зависит от настройки таблицы).
+    /// РџСЂРё СЃРѕР·РґР°РЅРёРё Р·Р°РїРёСЃРё РІС‹РґРµР»СЏРµС‚СЃСЏ РЅРµРѕР±С…РѕРґРёРјС‹Р№ РѕР±СЉРµРј РїР°РјСЏС‚Рё
+    /// Рё РёРЅРёС†РёР°Р»РёР·РёСЂСѓСЋС‚СЃСЏ РїРѕР»СЏ Р·Р°РїРёСЃРё РІ РїСѓСЃС‚С‹Рµ Р·РЅР°С‡РµРЅРёСЏ РёР»Рё Р·РЅР°С‡РµРЅРёСЏ
+    /// РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ (Р·Р°РІРёСЃРёС‚ РѕС‚ РЅР°СЃС‚СЂРѕР№РєРё С‚Р°Р±Р»РёС†С‹).
     /// </para>
     /// <seealso cref="Initialize"/>
     /// </summary>
     /// <exception cref="DbiException">
-    /// Если произошла ошибка при вызове функций BDE.
+    /// Р•СЃР»Рё РїСЂРѕРёР·РѕС€Р»Р° РѕС€РёР±РєР° РїСЂРё РІС‹Р·РѕРІРµ С„СѓРЅРєС†РёР№ BDE.
     /// </exception>
     /// <exception cref="DllNotFoundException">
-    /// Если библиотека BDE не установлена или в систме не указан
-    /// путь до <c>isapi32.dll</c>.
+    /// Р•СЃР»Рё Р±РёР±Р»РёРѕС‚РµРєР° BDE РЅРµ СѓСЃС‚Р°РЅРѕРІР»РµРЅР° РёР»Рё РІ СЃРёСЃС‚РјРµ РЅРµ СѓРєР°Р·Р°РЅ
+    /// РїСѓС‚СЊ РґРѕ <c>isapi32.dll</c>.
     /// </exception>
     public class DbiRecord
     {
@@ -39,13 +39,13 @@ namespace Resto.Framework.Common.DataAccess.BDE
         #region Constructors
 
         /// <summary>
-        /// Внутренний конструктор, вызывается из <see cref="DbiCursor"/>.
+        /// Р’РЅСѓС‚СЂРµРЅРЅРёР№ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ, РІС‹Р·С‹РІР°РµС‚СЃСЏ РёР· <see cref="DbiCursor"/>.
         /// </summary>
-        /// <param name="cursor">Курсор.</param>
-        /// <param name="iRecBufSize">Размер памяти для записи.</param>
+        /// <param name="cursor">РљСѓСЂСЃРѕСЂ.</param>
+        /// <param name="iRecBufSize">Р Р°Р·РјРµСЂ РїР°РјСЏС‚Рё РґР»СЏ Р·Р°РїРёСЃРё.</param>
         internal DbiRecord(DbiCursor cursor, int iRecBufSize)
         {
-            this.m_cursor = cursor;
+            m_cursor = cursor;
             record = new byte[iRecBufSize];
 
             Initialize();
@@ -56,18 +56,18 @@ namespace Resto.Framework.Common.DataAccess.BDE
         #region Properties
 
         /// <summary>
-        /// Получить курсор, который соответствует этой записи.
+        /// РџРѕР»СѓС‡РёС‚СЊ РєСѓСЂСЃРѕСЂ, РєРѕС‚РѕСЂС‹Р№ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚ СЌС‚РѕР№ Р·Р°РїРёСЃРё.
         /// </summary>
-        /// <value>Курсор</value>
+        /// <value>РљСѓСЂСЃРѕСЂ</value>
         public DbiCursor Cursor
         {
             get { return m_cursor; }
         }
 
         /// <summary>
-        /// Низкоуровневый доступ к памяти записи.
+        /// РќРёР·РєРѕСѓСЂРѕРІРЅРµРІС‹Р№ РґРѕСЃС‚СѓРї Рє РїР°РјСЏС‚Рё Р·Р°РїРёСЃРё.
         /// </summary>
-        /// <value>Блок памяти, выделенный для записи.</value>
+        /// <value>Р‘Р»РѕРє РїР°РјСЏС‚Рё, РІС‹РґРµР»РµРЅРЅС‹Р№ РґР»СЏ Р·Р°РїРёСЃРё.</value>
         public byte[] RawRecord
         {
             get { return record; }
@@ -78,19 +78,19 @@ namespace Resto.Framework.Common.DataAccess.BDE
         #region Methods
 
         /// <summary>
-        /// Инициализация записи.
+        /// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ Р·Р°РїРёСЃРё.
         /// <para>
         /// </para>
         /// <para>
-        /// Эта операция рекомендуется перед созданием записи для вставки в таблицу.
-        /// Поля записи инициализируются в пустые значения или значения по умолчанию
-        /// (зависит от настройки таблицы).
+        /// Р­С‚Р° РѕРїРµСЂР°С†РёСЏ СЂРµРєРѕРјРµРЅРґСѓРµС‚СЃСЏ РїРµСЂРµРґ СЃРѕР·РґР°РЅРёРµРј Р·Р°РїРёСЃРё РґР»СЏ РІСЃС‚Р°РІРєРё РІ С‚Р°Р±Р»РёС†Сѓ.
+        /// РџРѕР»СЏ Р·Р°РїРёСЃРё РёРЅРёС†РёР°Р»РёР·РёСЂСѓСЋС‚СЃСЏ РІ РїСѓСЃС‚С‹Рµ Р·РЅР°С‡РµРЅРёСЏ РёР»Рё Р·РЅР°С‡РµРЅРёСЏ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+        /// (Р·Р°РІРёСЃРёС‚ РѕС‚ РЅР°СЃС‚СЂРѕР№РєРё С‚Р°Р±Р»РёС†С‹).
         /// </para>
         /// <seealso cref="Dbi.InitRecord"/>
         /// </summary>
         /// <remarks>
-        /// Этот метод вызывается из конструктора, поэтому обычно повторный вызов
-        /// требуется только для очистки записи.
+        /// Р­С‚РѕС‚ РјРµС‚РѕРґ РІС‹Р·С‹РІР°РµС‚СЃСЏ РёР· РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР°, РїРѕСЌС‚РѕРјСѓ РѕР±С‹С‡РЅРѕ РїРѕРІС‚РѕСЂРЅС‹Р№ РІС‹Р·РѕРІ
+        /// С‚СЂРµР±СѓРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РґР»СЏ РѕС‡РёСЃС‚РєРё Р·Р°РїРёСЃРё.
         /// </remarks>
         public void Initialize()
         {
@@ -99,10 +99,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле <c>NULL</c> или очистить его (зависит от типа поля).
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ <c>NULL</c> РёР»Рё РѕС‡РёСЃС‚РёС‚СЊ РµРіРѕ (Р·Р°РІРёСЃРёС‚ РѕС‚ С‚РёРїР° РїРѕР»СЏ).
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],IntPtr)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
         public void PutNull(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -120,11 +120,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле массив байтов.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ РјР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],byte[])"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Массив байтов.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">РњР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ.</param>
         public void PutBytes(int fieldIndex, byte[] value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -148,8 +148,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 throw new ArgumentOutOfRangeException("fieldIndex");
             }
 
-            value = value.Replace('Ё', 'Е');
-            value = value.Replace('ё', 'е');
+            value = value.Replace('РЃ', 'Р•');
+            value = value.Replace('С‘', 'Рµ');
 
             var pSrc = encoding.GetBytes(value);
 
@@ -163,11 +163,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение строкового типа.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ СЃС‚СЂРѕРєРѕРІРѕРіРѕ С‚РёРїР°.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],string)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutString(int fieldIndex, string value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -185,11 +185,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>short</c> или <c>Int16</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>short</c> РёР»Рё <c>Int16</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref short)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutInt16(int fieldIndex, short value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -209,11 +209,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>int</c> или <c>Int32</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>int</c> РёР»Рё <c>Int32</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref int)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutInt32(int fieldIndex, int value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -233,11 +233,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>ushort</c> или <c>UInt16</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>ushort</c> РёР»Рё <c>UInt16</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref ushort)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutUInt16(int fieldIndex, ushort value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -257,11 +257,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>uint</c> или <c>UInt32</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>uint</c> РёР»Рё <c>UInt32</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref uint)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutUInt32(int fieldIndex, uint value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -281,11 +281,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>double</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>double</c>.
         /// <seealso cref="Dbi.PutField(Dbi.Cursor,ushort,byte[],ref double)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutDouble(int fieldIndex, double value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -305,10 +305,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>Date</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>Date</c>.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutDate(int fieldIndex, DateTime value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -329,10 +329,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать в поле значение типа <c>Time</c>.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ РїРѕР»Рµ Р·РЅР°С‡РµРЅРёРµ С‚РёРїР° <c>Time</c>.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Значение.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ.</param>
         public void PutTime(int fieldIndex, DateTime value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -353,18 +353,18 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Записать массив байтов в поле типа BLOB.
+        /// Р—Р°РїРёСЃР°С‚СЊ РјР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ РІ РїРѕР»Рµ С‚РёРїР° BLOB.
         /// <seealso cref="FlushBlob"/>
         /// <seealso cref="Dbi.OpenBlob"/>
         /// <seealso cref="Dbi.PutBlob"/>
         /// </summary>
         /// <remarks>
-        /// Единовременно в записи может модифицироваться только одно поле с типом
-        /// BLOB. Выполнение данного соглашения возлагается на вызывающую сторону,
-        /// в случае нарушения, в режиме отладки сработает <c>assert</c>.
+        /// Р•РґРёРЅРѕРІСЂРµРјРµРЅРЅРѕ РІ Р·Р°РїРёСЃРё РјРѕР¶РµС‚ РјРѕРґРёС„РёС†РёСЂРѕРІР°С‚СЊСЃСЏ С‚РѕР»СЊРєРѕ РѕРґРЅРѕ РїРѕР»Рµ СЃ С‚РёРїРѕРј
+        /// BLOB. Р’С‹РїРѕР»РЅРµРЅРёРµ РґР°РЅРЅРѕРіРѕ СЃРѕРіР»Р°С€РµРЅРёСЏ РІРѕР·Р»Р°РіР°РµС‚СЃСЏ РЅР° РІС‹Р·С‹РІР°СЋС‰СѓСЋ СЃС‚РѕСЂРѕРЅСѓ,
+        /// РІ СЃР»СѓС‡Р°Рµ РЅР°СЂСѓС€РµРЅРёСЏ, РІ СЂРµР¶РёРјРµ РѕС‚Р»Р°РґРєРё СЃСЂР°Р±РѕС‚Р°РµС‚ <c>assert</c>.
         /// </remarks>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="value">Массив байтов.</param>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="value">РњР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ.</param>
         public void PutBlob(int fieldIndex, byte[] value)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -377,7 +377,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 Debug.Assert(m_blobField == NO_FIELD);
 
                 //
-                // Открываем поле
+                // РћС‚РєСЂС‹РІР°РµРј РїРѕР»Рµ
                 //
                 var uiRet = Dbi.OpenBlob(
                     m_cursor.RawCursor,
@@ -388,12 +388,12 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 Dbi.CheckError(uiRet);
 
                 //
-                // Запоминаем открытое поле
+                // Р—Р°РїРѕРјРёРЅР°РµРј РѕС‚РєСЂС‹С‚РѕРµ РїРѕР»Рµ
                 //
                 m_blobField = fieldIndex;
 
                 //
-                // Устанавливаем значение
+                // РЈСЃС‚Р°РЅР°РІР»РёРІР°РµРј Р·РЅР°С‡РµРЅРёРµ
                 //
                 uiRet = Dbi.PutBlob(
                     m_cursor.RawCursor,
@@ -407,7 +407,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
             catch (DbiException)
             {
-                // Если ошибка и поле уже открыто, то закрываем его
+                // Р•СЃР»Рё РѕС€РёР±РєР° Рё РїРѕР»Рµ СѓР¶Рµ РѕС‚РєСЂС‹С‚Рѕ, С‚Рѕ Р·Р°РєСЂС‹РІР°РµРј РµРіРѕ
                 //
                 if (m_blobField != NO_FIELD)
                 {
@@ -424,10 +424,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа BLOB.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° BLOB.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns>Данные полученные из BLOB или <c>null</c> в случае их отсутвия.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns>Р”Р°РЅРЅС‹Рµ РїРѕР»СѓС‡РµРЅРЅС‹Рµ РёР· BLOB РёР»Рё <c>null</c> РІ СЃР»СѓС‡Р°Рµ РёС… РѕС‚СЃСѓС‚РІРёСЏ.</returns>
         public byte[] GetBlob(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -441,7 +441,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 Debug.Assert(m_blobField == NO_FIELD);
 
                 //
-                // Открываем поле
+                // РћС‚РєСЂС‹РІР°РµРј РїРѕР»Рµ
                 //
                 var uiRet = Dbi.OpenBlob(
                     m_cursor.RawCursor,
@@ -452,7 +452,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 Dbi.CheckError(uiRet);
 
                 //
-                // Запоминаем открытое поле
+                // Р—Р°РїРѕРјРёРЅР°РµРј РѕС‚РєСЂС‹С‚РѕРµ РїРѕР»Рµ
                 //
                 m_blobField = fieldIndex;
 
@@ -469,7 +469,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
             catch (DbiException)
             {
-                // Если ошибка и поле уже открыто, то закрываем его
+                // Р•СЃР»Рё РѕС€РёР±РєР° Рё РїРѕР»Рµ СѓР¶Рµ РѕС‚РєСЂС‹С‚Рѕ, С‚Рѕ Р·Р°РєСЂС‹РІР°РµРј РµРіРѕ
                 //
                 if (m_blobField != NO_FIELD)
                 {
@@ -487,10 +487,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Закрыть поле типа BLOB, если оно было открыто.
+        /// Р—Р°РєСЂС‹С‚СЊ РїРѕР»Рµ С‚РёРїР° BLOB, РµСЃР»Рё РѕРЅРѕ Р±С‹Р»Рѕ РѕС‚РєСЂС‹С‚Рѕ.
         /// <seealso cref="Dbi.FreeBlob"/>
         /// <para>
-        /// Вызывается автоматически после добавления или изменения записи.
+        /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРѕСЃР»Рµ РґРѕР±Р°РІР»РµРЅРёСЏ РёР»Рё РёР·РјРµРЅРµРЅРёСЏ Р·Р°РїРёСЃРё.
         /// </para>
         /// </summary>
         public void FlushBlob()
@@ -510,12 +510,12 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить массив байтов.
+        /// РџРѕР»СѓС‡РёС‚СЊ РјР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="buffer">Массив байтов.</param>
-        /// <returns><c>true</c> - если поле успешно считано,
-        /// <c>false</c> - если поле пустое.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="buffer">РњР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ.</param>
+        /// <returns><c>true</c> - РµСЃР»Рё РїРѕР»Рµ СѓСЃРїРµС€РЅРѕ СЃС‡РёС‚Р°РЅРѕ,
+        /// <c>false</c> - РµСЃР»Рё РїРѕР»Рµ РїСѓСЃС‚РѕРµ.</returns>
         public bool GetBytes(int fieldIndex, byte[] buffer)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -538,11 +538,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>short</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>short</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out short,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public short? GetInt16(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -573,11 +573,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>int</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>int</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out int,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public int? GetInt32(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -608,11 +608,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>ushort</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>ushort</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out ushort,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public ushort? GetUInt16(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -643,11 +643,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>uint</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>uint</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out uint,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public uint? GetUInt32(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -678,11 +678,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>double</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>double</c>.
         /// <seealso cref="Dbi.GetField(Dbi.Cursor,ushort,byte[],out double,out bool)"/>
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public double? GetDouble(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -713,10 +713,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>Date</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>Date</c>.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public DateTime? GetDate(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -759,10 +759,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>Time</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>Time</c>.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns><c>Nullable</c> значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns><c>Nullable</c> Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public DateTime? GetTime(int fieldIndex)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -809,11 +809,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>String</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>String</c>.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <param name="encoding">Кодировка.</param>
-        /// <returns>Значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <param name="encoding">РљРѕРґРёСЂРѕРІРєР°.</param>
+        /// <returns>Р—РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public string GetString(int fieldIndex, Encoding encoding)
         {
             if (0 >= fieldIndex || fieldIndex > m_cursor.m_props.iFields)
@@ -851,10 +851,10 @@ namespace Resto.Framework.Common.DataAccess.BDE
         }
 
         /// <summary>
-        /// Получить значение поля типа <c>String</c>.
+        /// РџРѕР»СѓС‡РёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РїРѕР»СЏ С‚РёРїР° <c>String</c>.
         /// </summary>
-        /// <param name="fieldIndex">Индекс поля.</param>
-        /// <returns>Значение поля.</returns>
+        /// <param name="fieldIndex">РРЅРґРµРєСЃ РїРѕР»СЏ.</param>
+        /// <returns>Р—РЅР°С‡РµРЅРёРµ РїРѕР»СЏ.</returns>
         public string GetString(int fieldIndex)
         {
             return GetString(fieldIndex, ASCIIEncoding.ASCII);

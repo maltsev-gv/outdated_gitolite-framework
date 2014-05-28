@@ -29,13 +29,13 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             var lines = tape.GetLines();
             var sb = new StringBuilder(GetFormattedTextLength(tape.TotalLength, lines));
 
-            sb.Append(base.StartEsc);            
+            sb.Append(StartEsc);            
             if (base.RingBell)
             {
-                sb.Append(base.BellEsc);
+                sb.Append(BellEsc);
             }
 
-            return base.HasLinesParams ? FormatTextByLines(lines, sb) : FormatTextNormal(lines, sb);
+            return HasLinesParams ? FormatTextByLines(lines, sb) : FormatTextNormal(lines, sb);
         }
         /// <summary>
         /// Подсчитать длину форматированного текста
@@ -45,10 +45,10 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <returns>Длина текста в символах</returns>
         private int GetFormattedTextLength(int tapeLength, ICollection<string> lines)
         {
-            return tapeLength + base.StartEsc.Length + Environment.NewLine.Length * lines.Count +
-                   base.PagecutEsc.Length +
-                   (base.HasLinesParams
-                        ? (base.EmptyLinesEsc.Length + 1) * (lines.Count / base.LinesOnPageParam + 1)
+            return tapeLength + StartEsc.Length + Environment.NewLine.Length * lines.Count +
+                   PagecutEsc.Length +
+                   (HasLinesParams
+                        ? (EmptyLinesEsc.Length + 1) * (lines.Count / LinesOnPageParam + 1)
                         : 0);
         }
         /// <summary>
@@ -61,7 +61,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         {
             lines.ForEach(line => sb.AppendLine(line));
             if (base.UsePageEsc && lines.Count > 0)
-                sb.Append(base.PagecutEsc);
+                sb.Append(PagecutEsc);
 
             return sb.ToString();
         }
@@ -79,19 +79,19 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 // Освобождаем бумагу на новой странице
                 if (i > 0 && base.UsePageEsc)
                 {
-                    sb.Append(base.PagecutEsc);
+                    sb.Append(PagecutEsc);
                 }
 
                 // Пустые строки сверху
-                var emptyLines = base.EmptyLinesParam;
+                var emptyLines = EmptyLinesParam;
                 if (emptyLines > 0)
                 {
-                    sb.Append(base.EmptyLinesEsc);
+                    sb.Append(EmptyLinesEsc);
                     sb.Append((char)emptyLines);
                 }
 
                 // Строки
-                var linesOnPage = base.LinesOnPageParam;
+                var linesOnPage = LinesOnPageParam;
                 for (var j = 0; j < linesOnPage - emptyLines; ++j)
                 {
                     sb.Append(lines[i++]);
@@ -100,7 +100,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                     if (i >= lines.Count)
                     {
                         if (base.UsePageEsc)
-                            sb.Append(base.PagecutEsc);
+                            sb.Append(PagecutEsc);
                         break;
                     }
                     sb.Append('\n');

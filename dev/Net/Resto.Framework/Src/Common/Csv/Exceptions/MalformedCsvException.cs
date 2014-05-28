@@ -30,7 +30,7 @@ namespace Resto.Framework.Common.IO.Csv
     /// <summary>
     /// Represents the exception that is thrown when a CSV file is malformed.
     /// </summary>
-    [Serializable()]
+    [Serializable]
     public class MalformedCsvException : Exception
     {
         #region Fields
@@ -199,7 +199,7 @@ namespace Resto.Framework.Common.IO.Csv
         /// </summary>
         /// <param name="info">The <see cref="System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown.</param>
         /// <param name="context">The <see cref="System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination.</param>
-        public override void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+        public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
 

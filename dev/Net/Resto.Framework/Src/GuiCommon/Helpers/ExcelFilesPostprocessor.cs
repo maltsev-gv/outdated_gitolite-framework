@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -267,7 +268,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 try
                 {
-                    System.IO.File.Delete(files[i]);
+                    File.Delete(files[i]);
                 }
                 catch { }
             }

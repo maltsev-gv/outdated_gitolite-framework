@@ -1,7 +1,9 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using DevExpress.Accessibility;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -44,7 +46,7 @@ namespace Resto.Framework.UI.Common
         public static void RegisterRestoTextEdit()
         {
             EditorRegistrationInfo.Default.Editors.Add(new EditorClassInfo(RestoTextEditName, typeof(RestoTextEdit), typeof(RepositoryItemRestoTextEdit), typeof(TextEditViewInfo), new TextEditPainter(), true, EditImageIndexes.TextEdit
-                , typeof(DevExpress.Accessibility.TextEditAccessible)));
+                , typeof(TextEditAccessible)));
         }
 
         public override string EditorTypeName { get { return RestoTextEditName; } }
@@ -97,7 +99,7 @@ namespace Resto.Framework.UI.Common
             if (DataType == DataType.Decimal)
             {
                 var maskProps = parser.GetMask();
-                maskProps.EditMask = this.Properties.EditFormat.FormatString;
+                maskProps.EditMask = Properties.EditFormat.FormatString;
                 Mask.Assign(maskProps);
             }
             else if (DataType != DataType.Text)
@@ -274,7 +276,7 @@ namespace Resto.Framework.UI.Common
         {
             if (Properties.SelectAllOnEnter)
             {
-                System.Diagnostics.Debug.WriteLine("Text:" + SelectedText);
+                Debug.WriteLine("Text:" + SelectedText);
                 SelectAll();
             }
             base.OnGotFocus(e);

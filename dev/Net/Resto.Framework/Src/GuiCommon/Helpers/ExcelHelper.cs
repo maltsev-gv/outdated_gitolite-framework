@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Globalization;
 using System.Text;
@@ -411,9 +412,9 @@ namespace Resto.Framework.UI.Common
                 {
                     ReflectionHelper.SetProperty(pageSetup, "Orientation", ReflectionHelper.GetProperty(pageSetup, "Orientation"));
                 }
-                catch (System.Reflection.TargetInvocationException exc)
+                catch (TargetInvocationException exc)
                 {
-                    if (exc.InnerException is System.Runtime.InteropServices.COMException)
+                    if (exc.InnerException is COMException)
                     {
                         // Логика такая: если мы не смогли установить свойство Orientation по причине того, 
                         // что Excel не поддерживает установку данного свойства в текущих условиях, то выходим

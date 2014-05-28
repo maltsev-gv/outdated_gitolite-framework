@@ -20,6 +20,7 @@
 //  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
@@ -248,7 +249,7 @@ namespace Resto.Framework.Common.IO.Csv
                 }
                 else if (m_currentRecordIndex > -1)
                 {
-                    if (field > -1 && field < this.FieldCount)
+                    if (field > -1 && field < FieldCount)
                     {
                         return m_records[(int)m_currentRecordIndex][field];
                     }
@@ -318,7 +319,7 @@ namespace Resto.Framework.Common.IO.Csv
 
                     if (canRead)
                     {
-                        var record = new string[this.FieldCount];
+                        var record = new string[FieldCount];
                         CopyCurrentRecordTo(record);
 
                         m_records.Add(record);
@@ -406,7 +407,7 @@ namespace Resto.Framework.Common.IO.Csv
             get { return false; }
         }
 
-        System.Collections.IList IListSource.GetList()
+        IList IListSource.GetList()
         {
             return m_bindingList ?? (m_bindingList = new CsvBindingList(this));
         }

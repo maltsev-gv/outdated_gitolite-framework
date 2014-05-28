@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.ServiceModel;
 
 namespace Resto.Framework.Common.Helpers
 {
@@ -9,7 +10,7 @@ namespace Resto.Framework.Common.Helpers
         public static TResult CallWithClient<TResult, TClient, TService>(
             Func<TClient, TResult> func, string login, string password) 
             where TService : class
-            where TClient : System.ServiceModel.ClientBase<TService>, new()
+            where TClient : ClientBase<TService>, new()
         {
             return CallWithClient<TResult, TClient, TService>(new TClient(), func, login, password);
         }
@@ -17,7 +18,7 @@ namespace Resto.Framework.Common.Helpers
         public static TResult CallWithClient<TResult, TClient, TService>(
             TClient client, Func<TClient, TResult> func, string login, string password)
             where TService : class
-            where TClient : System.ServiceModel.ClientBase<TService>
+            where TClient : ClientBase<TService>
         {
             var success = false;
             try
@@ -32,7 +33,7 @@ namespace Resto.Framework.Common.Helpers
                     client.ClientCredentials.UserName.Password = password;
                 }
                 var result = func(client);
-                if (client.State != System.ServiceModel.CommunicationState.Faulted)
+                if (client.State != CommunicationState.Faulted)
                 {
                     client.Close();
                     success = true;
@@ -56,7 +57,7 @@ namespace Resto.Framework.Common.Helpers
         public static void RunWithClient<TClient, TService>(
             Action<TClient> action, string login, string password)
             where TService : class
-            where TClient : System.ServiceModel.ClientBase<TService>, new()
+            where TClient : ClientBase<TService>, new()
         {
             RunWithClient<TClient, TService>(new TClient(), action, login, password);
         }
@@ -64,7 +65,7 @@ namespace Resto.Framework.Common.Helpers
         public static void RunWithClient<TClient, TService>(
             TClient client, Action<TClient> action, string login, string password)
             where TService : class
-            where TClient : System.ServiceModel.ClientBase<TService>
+            where TClient : ClientBase<TService>
         {
             var success = false;
             try
@@ -76,7 +77,7 @@ namespace Resto.Framework.Common.Helpers
                     client.ClientCredentials.UserName.Password = password;
                 }
                 action(client);
-                if (client.State != System.ServiceModel.CommunicationState.Faulted)
+                if (client.State != CommunicationState.Faulted)
                 {
                     client.Close();
                     success = true;

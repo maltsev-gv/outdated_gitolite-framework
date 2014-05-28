@@ -22,8 +22,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
 using Debug = System.Diagnostics.Debug;
 using System.Globalization;
 using System.IO;
@@ -331,7 +333,7 @@ namespace Resto.Framework.Common.IO.Csv
         public CsvReader(TextReader reader, bool hasHeaders, char delimiter, char quote, char escape, char comment, bool trimSpaces, int bufferSize)
         {
 #if DEBUG
-            m_allocStack = new System.Diagnostics.StackTrace();
+            m_allocStack = new StackTrace();
 #endif
 
             if (reader == null)
@@ -933,7 +935,7 @@ namespace Resto.Framework.Common.IO.Csv
                 }
                 else
                 {
-                    return (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.SpaceSeparator);
+                    return (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.SpaceSeparator);
                 }
             }
         }
@@ -2491,9 +2493,9 @@ namespace Resto.Framework.Common.IO.Csv
         /// <exception cref="System.ObjectDisposedException">
         /// The instance has been disposed of.
         /// </exception>
-        public CsvReader.RecordEnumerator GetEnumerator()
+        public RecordEnumerator GetEnumerator()
         {
-            return new CsvReader.RecordEnumerator(this);
+            return new RecordEnumerator(this);
         }
 
         /// <summary>
@@ -2505,7 +2507,7 @@ namespace Resto.Framework.Common.IO.Csv
         /// </exception>
         IEnumerator<string[]> IEnumerable<string[]>.GetEnumerator()
         {
-            return this.GetEnumerator();
+            return GetEnumerator();
         }
 
         #endregion IEnumerable<string[]> Members
@@ -2532,7 +2534,7 @@ namespace Resto.Framework.Common.IO.Csv
         /// <summary>
         /// Contains the stack when the object was allocated.
         /// </summary>
-        private System.Diagnostics.StackTrace m_allocStack;
+        private StackTrace m_allocStack;
 #endif
 
         /// <summary>
@@ -2556,7 +2558,7 @@ namespace Resto.Framework.Common.IO.Csv
         /// <value>
         ///     <see langword="true"/> if the instance has been disposed of; otherwise, <see langword="false"/>.
         /// </value>
-        [System.ComponentModel.Browsable(false)]
+        [Browsable(false)]
         public bool IsDisposed
         {
             get { return m_isDisposed; }
@@ -2589,7 +2591,7 @@ namespace Resto.Framework.Common.IO.Csv
         {
             if (m_isDisposed)
             {
-                throw new ObjectDisposedException(this.GetType().FullName);
+                throw new ObjectDisposedException(GetType().FullName);
             }
         }
 

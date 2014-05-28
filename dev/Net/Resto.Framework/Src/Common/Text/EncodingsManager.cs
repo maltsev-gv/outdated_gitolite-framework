@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using JetBrains.Annotations;
@@ -92,7 +93,7 @@ namespace Resto.Framework.Text
 
                 }
             }
-            System.Diagnostics.Debug.Assert(resultEncoding != null);
+            Debug.Assert(resultEncoding != null);
             return resultEncoding;
         }
 

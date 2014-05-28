@@ -12,6 +12,7 @@ using Resto.Framework.UI.Common.SplitContainterControl;
 using Resto.Framework.UI.Common.Tree;
 using log4net;
 using Resto.Framework.Common;
+using DragObjectDropEventArgs = DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs;
 
 namespace Resto.Framework.UI.Common
 {
@@ -282,7 +283,7 @@ namespace Resto.Framework.UI.Common
         public abstract void SaveLayout();
         public abstract void LoadLayout();
 
-        void gridView_DragObjectDrop(object sender, DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs e)
+        void gridView_DragObjectDrop(object sender, DragObjectDropEventArgs e)
         {
             SaveLayout();
         }

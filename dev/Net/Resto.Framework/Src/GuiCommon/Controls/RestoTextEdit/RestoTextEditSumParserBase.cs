@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Windows.Forms;
 
 using DevExpress.XtraEditors.Mask;
@@ -33,7 +34,7 @@ namespace Resto.Framework.UI.Common
                 // В связи с глючными особенностями DevExpress'а (например, он в событии EditValueChanging
                 // значения передает в текстовом представлении, созданным в инвариантной культуре)
                 // пробуем распарсить значение, используя настройки инвариантной культуры.
-                if (decimal.TryParse((string)value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out result))
+                if (decimal.TryParse((string)value, NumberStyles.Number, CultureInfo.InvariantCulture, out result))
                 {
                     return result;
                 }

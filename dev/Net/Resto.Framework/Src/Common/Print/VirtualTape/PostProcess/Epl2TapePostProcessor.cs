@@ -123,7 +123,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 
             // Обрабатываем полученные строки 
             // Исходим из того что все строки помещаются в этикетку.
-            var freeLabelHeight = this.LabelHeight - commonBarHeight;
+            var freeLabelHeight = LabelHeight - commonBarHeight;
             //Debug.Assert(commonTextHeight <= freeLabelHeight);            
 
             // Расширяем высоту текста если текст умещается в пределах одной этикетки
@@ -222,7 +222,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             }
 
             // Двигаемся по строке в поисках esc-последовательности                        
-            var fonts = this.Tape.Fonts;
+            var fonts = Tape.Fonts;
             var index = 0;
             var spanText = new StringBuilder();            
             while (index < line.Length)
@@ -319,7 +319,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
 
                 // Выравниваем по вертикали относительно середины линии                
-                topPos = this.LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
+                topPos = LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
                                                                        (spanHeight * vertMultiply);
                     
 
@@ -327,20 +327,20 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 if (span.IsBarCodeSpan)
                 {
                     // Подсчитать ширину штрихкода и отцентрировать его 
-                    var barCodeWidth = CalcEan13BarCodeWidth(span.Data, this.NarrowBarWidth);
-                    leftPos = this.LabelWidth / 2 - barCodeWidth / 2;
+                    var barCodeWidth = CalcEan13BarCodeWidth(span.Data, NarrowBarWidth);
+                    leftPos = LabelWidth / 2 - barCodeWidth / 2;
 
                     // Добавляем штрихкод (EAN13)                    
                     printCmd = String.Format(formatCulture,
                                     "B{0},{1},0,E30,{2},0,{3},B,\"{4}\"\n",
-                                    leftPos, topPos, this.NarrowBarWidth,
+                                    leftPos, topPos, NarrowBarWidth,
                                     // Так как в мы выводим штрихкод (EAN-13) вместе с текстом то 
                                     // получается что высота штрихкода чуть выше заданной так как текст 
                                     // рисуется утопленным в штрихкод. и торчит его часть.                 
                                     // 7 - баров(narrow) на символ
                                     // *1.6 - среднее отношение ширины символа к высоте шрифтов Epl2
                                     // /2   - выпирает примерно половина символа                             
-                                    spanHeight - (int)(((7.0 * (double)this.NarrowBarWidth) * 1.6) / 2.0), 
+                                    spanHeight - (int)(((7.0 * (double)NarrowBarWidth) * 1.6) / 2.0), 
                                     span.Data);
                     eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
 
@@ -502,7 +502,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             public LineInfo(List<LineSpan> spans)
             {
                 this.spans = spans;
-                this.height = -1;
+                height = -1;
             }
             /// <summary>
             /// Вернуть набор интервалов линии

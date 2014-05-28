@@ -327,11 +327,11 @@ namespace Resto.Framework.Text
             }
             public override int GetByteCount(char[] chars, int index, int count, bool flush)
             {
-                return this.encoding.GetByteCount(chars, index, count);
+                return encoding.GetByteCount(chars, index, count);
             }
             public override int GetBytes(char[] chars, int charIndex, int charCount, byte[] bytes, int byteIndex, bool flush)
             {
-                return this.encoding.GetBytes(chars, charIndex, charCount, bytes, byteIndex);
+                return encoding.GetBytes(chars, charIndex, charCount, bytes, byteIndex);
             }
         }
         internal class Arabic864Decoder : Decoder
@@ -343,11 +343,11 @@ namespace Resto.Framework.Text
             }
             public override int GetCharCount(byte[] chars, int index, int count)
             {
-                return this.encoding.GetCharCount(chars, index, count);
+                return encoding.GetCharCount(chars, index, count);
             }
             public override int GetChars(byte[] chars, int charIndex, int charCount, char[] bytes, int byteIndex)
             {
-                return this.encoding.GetChars(chars, charIndex, charCount, bytes, byteIndex);
+                return encoding.GetChars(chars, charIndex, charCount, bytes, byteIndex);
             }
         }
 

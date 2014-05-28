@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using DevExpress.Utils;
 using DevExpress.Utils.Drawing;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Drawing;
 using DevExpress.XtraEditors.ViewInfo;
 
 namespace Resto.Framework.UI.Common
@@ -24,9 +25,9 @@ namespace Resto.Framework.UI.Common
             {
             }
 
-            protected override DevExpress.XtraEditors.Drawing.EditorButtonPainter GetButtonPainter()
+            protected override EditorButtonPainter GetButtonPainter()
             {
-                return new DevExpress.XtraEditors.Drawing.EditorButtonPainter(new Office2003HotImageSimpleButtonObjectPainter());
+                return new EditorButtonPainter(new Office2003HotImageSimpleButtonObjectPainter());
             }
         }
 
@@ -65,12 +66,12 @@ namespace Resto.Framework.UI.Common
         [Localizable(true)]
         public Image PressedImage { get; set; }
 
-        protected override DevExpress.XtraEditors.ViewInfo.BaseStyleControlViewInfo CreateViewInfo()
+        protected override BaseStyleControlViewInfo CreateViewInfo()
         {
             return new HotImageSimpleButtonViewInfo(this);
         }
 
-        protected override void OnMouseEnter(System.EventArgs e)
+        protected override void OnMouseEnter(EventArgs e)
         {
             if (HotImage != null)
             {
@@ -82,7 +83,7 @@ namespace Resto.Framework.UI.Common
             base.OnMouseEnter(e);
         }
 
-        protected override void OnMouseLeave(System.EventArgs e)
+        protected override void OnMouseLeave(EventArgs e)
         {
             if (hotMode)
             {

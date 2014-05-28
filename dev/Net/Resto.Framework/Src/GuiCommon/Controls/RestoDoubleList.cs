@@ -72,8 +72,8 @@ namespace Resto.Framework.UI.Common
         {
             set
             {
-                this.dataModel = value;
-                this.dataModel.OnDataChanged += _dataModel_OnDataChanged;
+                dataModel = value;
+                dataModel.OnDataChanged += _dataModel_OnDataChanged;
 
                 FillData();
             }
@@ -81,20 +81,20 @@ namespace Resto.Framework.UI.Common
 
         public bool ShowFromFilter
         {
-            get { return this.showFromFilter; }
+            get { return showFromFilter; }
             set
             {
-                this.showFromFilter = value;
+                showFromFilter = value;
                 HideShowFilters();
             }
         }
 
         public bool ShowToFilter
         {
-            get { return this.showToFilter; }
+            get { return showToFilter; }
             set
             {
-                this.showToFilter = value;
+                showToFilter = value;
                 HideShowFilters();
             }
         }
@@ -104,13 +104,13 @@ namespace Resto.Framework.UI.Common
         {
             set
             {
-                this.listTo.Clear();
+                listTo.Clear();
 
                 if (value != null)
                 {
                     foreach (var o in value)
                     {
-                        this.listTo.Add(new Record(o, this.dataModel.StringHandler));
+                        listTo.Add(new Record(o, dataModel.StringHandler));
                     }
                 }
 
@@ -119,7 +119,7 @@ namespace Resto.Framework.UI.Common
             get
             {
                 IList list = new ArrayList();
-                foreach (var record in this.listTo)
+                foreach (var record in listTo)
                 {
                     list.Add(record.Data);
                 }
@@ -130,20 +130,20 @@ namespace Resto.Framework.UI.Common
         [Localizable(true)]
         public string FirstFieldName
         {
-            get { return this.firstFieldName; }
-            set { this.firstFieldName = value; }
+            get { return firstFieldName; }
+            set { firstFieldName = value; }
         }
 
         public CompletionSortOrder FirstColumnSortOrder
         {
-            get { return this.firstColumnSortOrder; }
-            set { this.firstColumnSortOrder = value; }
+            get { return firstColumnSortOrder; }
+            set { firstColumnSortOrder = value; }
         }
 
         public CompletionValueType FirstColumnValueType
         {
-            get { return this.firstColumnValueType; }
-            set { this.firstColumnValueType = value; }
+            get { return firstColumnValueType; }
+            set { firstColumnValueType = value; }
         }
 
         #endregion
@@ -164,7 +164,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e.IsGetData)
             {
-                GetUnboundData(ref e, this.listTo);
+                GetUnboundData(ref e, listTo);
             }
         }
 
@@ -172,7 +172,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e.IsGetData)
             {
-                GetUnboundData(ref e, this.listFrom);
+                GetUnboundData(ref e, listFrom);
             }
         }
 
@@ -195,9 +195,9 @@ namespace Resto.Framework.UI.Common
         {
             var ItemsToMove = new List<Record>();
 
-            for (var i = 0; i < this.listFrom.Count; i++)
+            for (var i = 0; i < listFrom.Count; i++)
             {
-                var record = this.listFrom[i];
+                var record = listFrom[i];
 
                 var rowHandle = gvFirst.GetRowHandle(i);
                 if (rowHandle >= 0)
@@ -206,11 +206,11 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            this.listTo.AddRange(ItemsToMove);
+            listTo.AddRange(ItemsToMove);
 
             foreach (var record in ItemsToMove)
             {
-                this.listFrom.Remove(record);
+                listFrom.Remove(record);
             }
 
             gvFirst.RefreshData();
@@ -226,9 +226,9 @@ namespace Resto.Framework.UI.Common
         {
             var ItemsToMove = new List<Record>();
 
-            for (var i = 0; i < this.listTo.Count; i++)
+            for (var i = 0; i < listTo.Count; i++)
             {
-                var record = this.listTo[i];
+                var record = listTo[i];
 
                 var rowHandle = gvSecond.GetRowHandle(i);
                 if (rowHandle >= 0)
@@ -237,11 +237,11 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            this.listFrom.AddRange(ItemsToMove);
+            listFrom.AddRange(ItemsToMove);
 
             foreach (var record in ItemsToMove)
             {
-                this.listTo.Remove(record);
+                listTo.Remove(record);
             
             }
             gvFirst.RefreshData();
@@ -369,7 +369,7 @@ namespace Resto.Framework.UI.Common
         private void SortRows(ref CustomColumnSortEventArgs e)
         {
             var valueType = e.Column.VisibleIndex == 0
-                                                ? this.firstColumnValueType
+                                                ? firstColumnValueType
                                                 : Record.Columns[e.Column.VisibleIndex - 1].ValueType;
             switch (valueType)
             {
@@ -414,7 +414,7 @@ namespace Resto.Framework.UI.Common
             if (e.Column.VisibleIndex == 0)
             {
                 e.Value = list[e.ListSourceRowIndex].name;
-                valueType = this.firstColumnValueType;
+                valueType = firstColumnValueType;
             }
             else
             {
@@ -459,7 +459,7 @@ namespace Resto.Framework.UI.Common
 
         private void HideShowFilters()
         {
-            if (this.showFromFilter)
+            if (showFromFilter)
             {
                 labelControl1.Visible = true;
                 teFilterFrom.Visible = true;
@@ -472,7 +472,7 @@ namespace Resto.Framework.UI.Common
                 sbFilterFromClear.Visible = false;
             }
 
-            if (this.showToFilter)
+            if (showToFilter)
             {
                 labelControl2.Visible = true;
                 teFilterTo.Visible = true;
@@ -485,7 +485,7 @@ namespace Resto.Framework.UI.Common
                 sbFilterToClear.Visible = false;
             }
 
-            if (this.showFromFilter || this.showToFilter)
+            if (showFromFilter || showToFilter)
             {
                 tableLayoutPanel1.SetRowSpan(gridFrom, 6);
                 tableLayoutPanel1.SetRowSpan(gridTo, 6);
@@ -502,33 +502,33 @@ namespace Resto.Framework.UI.Common
             gridFrom.DataSource = null;
             gridTo.DataSource = null;
 
-            this.listFrom.Clear();
+            listFrom.Clear();
 
-            if (this.dataModel == null) return;
+            if (dataModel == null) return;
 
-            Record.Columns = this.dataModel.Columns;
-            foreach (var o in this.dataModel.Data)
+            Record.Columns = dataModel.Columns;
+            foreach (var o in dataModel.Data)
             {
                 var add = true;
 
-                foreach (var filter in this.dataModel.SoftFilters)
+                foreach (var filter in dataModel.SoftFilters)
                 {
                     if (!filter.IsIncluded(o)) add = false;
                 }
 
                 if (add)
                 {
-                    this.listFrom.Add(new Record(o, this.dataModel.StringHandler));
+                    listFrom.Add(new Record(o, dataModel.StringHandler));
                 }
             }
 
-            if (this.listTo != null)
+            if (listTo != null)
             {
-                foreach (var record in this.listTo)
+                foreach (var record in listTo)
                 {
-                    if (this.listFrom.Contains(record))
+                    if (listFrom.Contains(record))
                     {
-                        this.listFrom.Remove(record);
+                        listFrom.Remove(record);
                     }
                 }
             }
@@ -542,27 +542,27 @@ namespace Resto.Framework.UI.Common
             gvSecond.Columns.Clear();
 
             gvFirst.Columns.Add(CreateColumn(
-                this.firstFieldName,
+                firstFieldName,
                 0,
                 "name",
-                this.firstColumnSortOrder,
-                this.firstColumnValueType));
+                firstColumnSortOrder,
+                firstColumnValueType));
 
             gvSecond.Columns.Add(CreateColumn(
-                this.firstFieldName,
+                firstFieldName,
                 0,
                 "name",
-                this.firstColumnSortOrder,
-                this.firstColumnValueType));
+                firstColumnSortOrder,
+                firstColumnValueType));
 
-            for (var i = 0; i < this.dataModel.Columns.Count; i++)
+            for (var i = 0; i < dataModel.Columns.Count; i++)
             {
-                gvFirst.Columns.Add(CreateColumn(this.dataModel.Columns[i], i + 1));
+                gvFirst.Columns.Add(CreateColumn(dataModel.Columns[i], i + 1));
             }
 
-            for (var i = 0; i < this.dataModel.Columns.Count; i++)
+            for (var i = 0; i < dataModel.Columns.Count; i++)
             {
-                gvSecond.Columns.Add(CreateColumn(this.dataModel.Columns[i], i + 1));
+                gvSecond.Columns.Add(CreateColumn(dataModel.Columns[i], i + 1));
             }
 
             //gvFirst.SortInfo.ClearAndAddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[]{
@@ -583,8 +583,8 @@ namespace Resto.Framework.UI.Common
             ((ISupportInitialize) (gvSecond)).EndInit();
 
 
-            gridFrom.DataSource = this.listFrom;
-            gridTo.DataSource = this.listTo;
+            gridFrom.DataSource = listFrom;
+            gridTo.DataSource = listTo;
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();
@@ -683,11 +683,11 @@ namespace Resto.Framework.UI.Common
                 var focusedRow = gvFirst.FocusedRowHandle;
                 var d = focusedRow - gvFirst.TopRowIndex;
 
-                var o = this.listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
+                var o = listFrom[gvFirst.GetDataSourceRowIndex(focusedRow)];
 
                 AddRecord(o);
 
-                if (this.listFrom.Count > 0)
+                if (listFrom.Count > 0)
                 {
                     gvFirst.FocusedRowHandle = focusedRow;
                 }
@@ -704,8 +704,8 @@ namespace Resto.Framework.UI.Common
 
         private void AddRecord(Record o)
         {
-            this.listTo.Add(o);
-            this.listFrom.Remove(o);
+            listTo.Add(o);
+            listFrom.Remove(o);
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();
@@ -727,11 +727,11 @@ namespace Resto.Framework.UI.Common
                 var focusedRow = gvSecond.FocusedRowHandle;
                 var d = focusedRow - gvSecond.TopRowIndex;
 
-                var o = this.listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
+                var o = listTo[gvSecond.GetDataSourceRowIndex(gvSecond.FocusedRowHandle)];
 
                 RemoveRecord(o);
 
-                if (this.listTo.Count > 0)
+                if (listTo.Count > 0)
                 {
                     gvSecond.FocusedRowHandle = focusedRow;
                 }
@@ -748,8 +748,8 @@ namespace Resto.Framework.UI.Common
 
         private void RemoveRecord(Record o)
         {
-            this.listFrom.Add(o);
-            this.listTo.Remove(o);
+            listFrom.Add(o);
+            listTo.Remove(o);
 
             gvFirst.RefreshData();
             gvSecond.RefreshData();

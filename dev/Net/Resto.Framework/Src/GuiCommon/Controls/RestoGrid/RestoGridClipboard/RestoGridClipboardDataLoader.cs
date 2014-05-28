@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using DevExpress.Data;
+using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using JetBrains.Annotations;
 
@@ -80,7 +81,7 @@ namespace Resto.Framework.UI.Common
             var result = new List<int>();
             var fRowIndex = gridView.FocusedRowHandle;
             
-            if (fRowIndex == DevExpress.XtraGrid.GridControl.NewItemRowHandle)
+            if (fRowIndex == GridControl.NewItemRowHandle)
             {
                 fRowIndex = gridView.RowCount - 1;
             }

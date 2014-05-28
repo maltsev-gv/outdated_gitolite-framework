@@ -11,9 +11,9 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         protected BaseTapePostProcessor() 
         {                       
             var ascii = Encoding.ASCII;            
-            this.PagecutEsc = ascii.GetString(new byte[] { 0x6 });
-            this.StartEsc = ascii.GetString(new byte[] { 0x7 });
-            this.BellEsc = ascii.GetString(new byte[] { 0x8 });                             
+            PagecutEsc = ascii.GetString(new byte[] { 0x6 });
+            StartEsc = ascii.GetString(new byte[] { 0x7 });
+            BellEsc = ascii.GetString(new byte[] { 0x8 });                             
         }
 
         /// <summary>

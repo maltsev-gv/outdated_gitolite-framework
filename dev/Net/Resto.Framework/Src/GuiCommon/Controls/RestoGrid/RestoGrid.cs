@@ -1353,8 +1353,8 @@ namespace Resto.Framework.UI.Common
 
         public ContextMenuActionArgs(int rowHandle, ActionType action)
         {
-            this.RowHandle = rowHandle;
-            this.Action = action;
+            RowHandle = rowHandle;
+            Action = action;
         }
     }
 

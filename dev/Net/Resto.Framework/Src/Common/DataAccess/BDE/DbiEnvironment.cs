@@ -55,16 +55,16 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 fileName = Path.Combine(dllPath, fileName);
             }
 
-            this.handle = SafeNativeMethods.LoadLibrary(fileName);
+            handle = SafeNativeMethods.LoadLibrary(fileName);
 
-            if (this.handle == IntPtr.Zero)
+            if (handle == IntPtr.Zero)
             {
                 throw new Win32Exception(Resources.DbiEnvironmentBDELibraryNotFoundTryReinstallApplication);
             }
 
             Dbi.CheckError(string.Format(Resources.DbiEnvironmentParadoxDriverInitializationError, Environment.NewLine), Dbi.Init(null));
 
-            this.disposed = false;
+            disposed = false;
         }
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment()
         {
             Dbi.CheckError(Dbi.Init(null));
-            this.disposed = false;
+            disposed = false;
         }
 
         /// <summary>
@@ -85,7 +85,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment(Dbi.Env pEnv)
         {
             Dbi.CheckError(Dbi.Init(pEnv));
-            this.disposed = false;
+            disposed = false;
         }
 
         #endregion

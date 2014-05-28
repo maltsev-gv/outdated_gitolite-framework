@@ -126,7 +126,7 @@ namespace System.Linq.Dynamic
     {
         public override string ToString()
         {
-            var props = this.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public);
+            var props = GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public);
             var sb = new StringBuilder();
             sb.Append("{");
             for (var i = 0; i < props.Length; i++)
@@ -306,7 +306,7 @@ namespace System.Linq.Dynamic
 #endif
                 try
                 {
-                    var tb = this.module.DefineType(typeName, TypeAttributes.Class |
+                    var tb = module.DefineType(typeName, TypeAttributes.Class |
                         TypeAttributes.Public, typeof(DynamicClass));
                     var fields = GenerateProperties(tb, properties);
                     GenerateEquals(tb, fields);
