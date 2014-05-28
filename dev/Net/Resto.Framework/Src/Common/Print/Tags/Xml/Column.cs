@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.Framework.Common.Print.Tags.Xml
 {
     /// <summary>
     /// Разделительный столбец таблицы.

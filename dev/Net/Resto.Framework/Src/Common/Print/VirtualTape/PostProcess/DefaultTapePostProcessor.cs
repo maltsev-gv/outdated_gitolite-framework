@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Text;
 using System.Collections.Generic;
-using Resto.Framework.Common;
 
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 {
     /// <summary>
     /// Подпроцессор обрабатываюший ленту по умолчанию

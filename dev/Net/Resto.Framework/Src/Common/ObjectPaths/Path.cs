@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows;
@@ -49,7 +50,7 @@ namespace Resto.Framework.Common.ObjectPaths
             {
                 Debug.Assert(dependencyObject != null);
 
-                var handlersCopy = handlers.ToList();
+                var handlersCopy = new List<PathDataChangedHandler>(handlers);
 
                 foreach (var handler in handlersCopy)
                 {

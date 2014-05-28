@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using Resto.CashServer.Agent.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags {
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
+
+namespace Resto.Framework.Common.Print.Tags
+{
     public partial class TagTable {
         private sealed class VAlign
         {

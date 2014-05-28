@@ -19,6 +19,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
             #region Fields
             private readonly Func<T, INotifyCollectionChanged> collectionAccessor;
+            private readonly NotifyCollectionChangedEventHandler notifyCollectionChangedEventHandler;
 
             private readonly CountingHashSet<INotifyCollectionChanged> collections = new CountingHashSet<INotifyCollectionChanged>();
             private readonly HashSetMultiDictionary<INotifyCollectionChanged, DependencyObject> collectionToObjects =
@@ -39,6 +40,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 Debug.Assert(collectionAccessor != null);
 
                 this.collectionAccessor = collectionAccessor;
+                notifyCollectionChangedEventHandler = OnCollectionChanged;
             }
             #endregion
 
@@ -64,7 +66,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (HasChildren)
                     collectionToCollectionItems.Add(collection, new Bag<DependencyObject>(EnumerateCollection(collection)));
 
-                collection.CollectionChanged += OnCollectionChanged;
+                collection.CollectionChanged += notifyCollectionChangedEventHandler;
             }
 
             protected override void UnsubscribeFromChanges([NotNull] DependencyObject dependencyObject)
@@ -87,7 +89,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 if (HasChildren)
                     collectionToCollectionItems.Remove(collection);
 
-                collection.CollectionChanged -= OnCollectionChanged;
+                collection.CollectionChanged -= notifyCollectionChangedEventHandler;
             }
 
             protected override IEnumerable<DependencyObject> GetChildrenObjects([NotNull] DependencyObject dependencyObject)

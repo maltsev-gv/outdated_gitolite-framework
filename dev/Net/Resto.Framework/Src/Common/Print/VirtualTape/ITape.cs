@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Xml;
 using System.Xml.Linq;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.Tags;
-using Resto.CashServer.Agent.Print.TextBlockFormatters;
-using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.Tags;
+using Resto.Framework.Common.Print.TextBlockFormatters;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape
 {
     public interface ITape
     {
@@ -21,14 +21,12 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         void AppendTextBlock(string s);
         void AppendRawLine(string s);
-        void Clean();
         void Print(XmlNode node, Dictionary<string, ITag> tags);
         void Print(XNode node, Dictionary<string, ITag> tags);
         List<string> GetLines();
         void NewLine();
         void NewParagraph();
         void Pagecut();
-        void Reset();
         void SetAlign(IAlign align);
         void SetFont(Font font);
         void AppendLineWithoutFormatting(string s);
