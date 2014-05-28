@@ -5,9 +5,8 @@ using System.Reflection;
 using System.Xml;
 using System.Xml.Schema;
 using JetBrains.Annotations;
-using Resto.Framework.Common;
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape
 {
     public partial class Tape
     {

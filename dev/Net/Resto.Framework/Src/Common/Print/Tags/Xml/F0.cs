@@ -1,6 +1,6 @@
 ﻿using System.Xml.Linq;
 
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.Framework.Common.Print.Tags.Xml
 {
     /// <summary>Шрифт: нулевой, мелкий, используется по умолчанию.</summary>
     public class F0 : XElement

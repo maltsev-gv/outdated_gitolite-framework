@@ -1,6 +1,6 @@
 ﻿using System.Xml.Linq;
 
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.Framework.Common.Print.Tags.Xml
 {
     /// <summary>Шрифт: штрихкод.</summary>
     public class BarCode : XElement

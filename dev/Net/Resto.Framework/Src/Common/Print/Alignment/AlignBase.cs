@@ -2,7 +2,7 @@
 using System.Text;
 using Resto.Framework.Common.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Alignment
+namespace Resto.Framework.Common.Print.Alignment
 {
     public abstract class AlignBase : IAlign
     {
