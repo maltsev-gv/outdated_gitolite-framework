@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using Resto.Framework.Common;
 using Resto.Framework.GuiCommon.Controls;
@@ -41,8 +40,8 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
-            _buttonCaptionHandler = delegate(object o) { return o.ToString(); };
-            _listCaptionHandler = delegate(object o) { return o.ToString(); };
+            _buttonCaptionHandler = o => o.ToString();
+            _listCaptionHandler = o => o.ToString();
 
             closeMenuItem =
                 new ToolStripMenuItem(Resources.CloseAction, null,
@@ -220,7 +219,7 @@ namespace Resto.Framework.UI.Common
             {
                 var newCaption = new StringBuilder(200);
 
-                foreach (object o in _selectedData)
+                foreach (var o in _selectedData)
                 {
                     if(newCaption.Length != 0)
                         newCaption.Append(", ");
@@ -285,7 +284,7 @@ namespace Resto.Framework.UI.Common
 
         private void item_Click(object sender, EventArgs e)
         {
-            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            var item = sender as ToolStripMenuItem;
             if (item == null)
                 return;
 

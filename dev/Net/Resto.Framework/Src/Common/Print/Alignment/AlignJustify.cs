@@ -23,7 +23,7 @@ namespace Resto.Framework.Common.Print.Alignment
         
         public override void Format(StringBuilder line, int tapeCurrentWidth, string fillSymbols, ICharWidthProvider charWidthProvider)
         {
-            List<int> spacePositions = GetSpacePositions(line);
+            var spacePositions = GetSpacePositions(line);
             if (spacePositions.Count == 0)
             {
                 AlignLeft.Instance.Format(line, tapeCurrentWidth, fillSymbols, charWidthProvider);

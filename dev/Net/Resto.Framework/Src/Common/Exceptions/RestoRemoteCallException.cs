@@ -23,7 +23,7 @@ namespace Resto.Framework.Common
             this.originalMessage = originalMessage;
         }
 
-        protected RestoRemoteCallException(SerializationInfo info, StreamingContext context)
+        private RestoRemoteCallException(SerializationInfo info, StreamingContext context)
             : base(info, context) { }
 
         #endregion

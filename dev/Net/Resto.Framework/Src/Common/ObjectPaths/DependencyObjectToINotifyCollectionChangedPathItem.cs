@@ -182,7 +182,7 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 if (args.NewItems != null)
                 {
-                    foreach (var childObject in args.NewItems.Cast<object>().Where(item => item != null).Select(item => CastWithCheck(item)))
+                    foreach (var childObject in args.NewItems.Cast<object>().Where(item => item != null).Select(CastWithCheck))
                     {
                         collectionItems.Add(childObject);
                         foreach (var parentObject in referencingObjects)

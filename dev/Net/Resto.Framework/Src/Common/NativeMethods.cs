@@ -207,16 +207,16 @@ namespace Resto.Framework.Common
         public static string[] CommandLineToArgvW(string cmdLine)
         {
             string[] result = null;
-            int numArgs = 0;
-            IntPtr argv = IntPtr.Zero;
+            var numArgs = 0;
+            var argv = IntPtr.Zero;
             try
             {
                 argv = CommandLineToArgvW(cmdLine, out numArgs);
                 result = new string[numArgs];
 
-                for (int i = 0; i < numArgs; i++)
+                for (var i = 0; i < numArgs; i++)
                 {
-                    IntPtr currArg = Marshal.ReadIntPtr(argv, i*Marshal.SizeOf(typeof (IntPtr)));
+                    var currArg = Marshal.ReadIntPtr(argv, i*Marshal.SizeOf(typeof (IntPtr)));
                     result[i] = Marshal.PtrToStringUni(currArg);
                 }
             }

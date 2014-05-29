@@ -82,10 +82,10 @@ namespace Resto.Framework.Src.WcfCommon
                 clientChannel.OperationTimeout = timeout.Value;
 
             var channel = (IChannel)service;
-            bool success = false;
+            var success = false;
             try
             {
-                TResult result = serviceCall(service);
+                var result = serviceCall(service);
                 if (channel.State != CommunicationState.Faulted)
                 {
                     channel.Close();
@@ -206,7 +206,7 @@ namespace Resto.Framework.Src.WcfCommon
             {
                 unchecked
                 {
-                    int hashCode = Contract.GetHashCode();
+                    var hashCode = Contract.GetHashCode();
                     hashCode = (hashCode * 397) ^ (HostName != null ? HostName.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (UserName != null ? UserName.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (Password != null ? Password.GetHashCode() : 0);

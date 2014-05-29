@@ -223,8 +223,8 @@ namespace Resto.Framework.Common
             where TObj : class
         {
             propName = ((MemberExpression)lambda.Body).Member.Name;
-            object param = ((ConstantExpression)((MemberExpression)((MemberExpression)lambda.Body).Expression).Expression).Value;
-            FieldInfo paramProp = param.GetType().GetFields().Single();
+            var param = ((ConstantExpression)((MemberExpression)((MemberExpression)lambda.Body).Expression).Expression).Value;
+            var paramProp = param.GetType().GetFields().Single();
             obj = (TObj)paramProp.GetValue(param);
         }
 

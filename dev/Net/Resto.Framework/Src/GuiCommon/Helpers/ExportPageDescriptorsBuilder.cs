@@ -23,7 +23,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private static void BuildHeaderRowsFromPrevDescriptor(ExportPageDescriptor prevDescriptor, 
             ExportPageDescriptor curDescriptor)
         {
-            foreach (int rowInd in prevDescriptor.HeaderRows)
+            foreach (var rowInd in prevDescriptor.HeaderRows)
                 curDescriptor.HeaderRows.Add(rowInd);
         }
 
@@ -39,14 +39,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
             int stopRowInd, LastLevelGroupRowsInfoCache groupRowsCache)
         {
             // устанавливаем конечный индекс равным начальному
-            int lastInd = firstInd;
+            var lastInd = firstInd;
             // запоминаем количество полей-группировок
-            int groupCount = view.GroupedColumns.Count;
+            var groupCount = view.GroupedColumns.Count;
             // запоминаем родительскую группировку нижнего уровня
-            int lastGroupRow = view.GetParentRowHandle(firstInd);
+            var lastGroupRow = view.GetParentRowHandle(firstInd);
             // инициализируем счетчик обработанных строк
             // уже обработано Количество Группировок (установлено в дескрипторе) + 1 (первая строка)
-            int processedRowsCount = groupCount + 1;
+            var processedRowsCount = groupCount + 1;
             // до тех пор, пока количество обработанных строк не превысит максимально допустимое и 
             // следующая строка не будет находится вне диапазона..
             while ((processedRowsCount < MAX_EXCEL_ROWS)
@@ -57,7 +57,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 lastInd++;
                 processedRowsCount++;
                 // принадлежит ли она предыдущей группировке?
-                int curGroupRow = groupRowsCache.GetParentRowHandle(lastInd);
+                var curGroupRow = groupRowsCache.GetParentRowHandle(lastInd);
                 if (curGroupRow != lastGroupRow)
                 {
                     // если нет - запоминаем группировку
@@ -80,11 +80,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private static void BuildDescriptorsForSimpleMode(GridView view, ExportParams exportParams, 
             ICollection<ExportPageDescriptor> descriptors, int curIndex, int rowsToExport)
         {
-            ExportPageDescriptor descr = new ExportPageDescriptor();
+            var descr = new ExportPageDescriptor();
             if ((exportParams.Modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly)
             {
-                int firstRow = curIndex;
-                int endRow = curIndex;
+                var firstRow = curIndex;
+                var endRow = curIndex;
                 XtraGridHelper.GetDataRowBoundsForGroupMode(view, ref firstRow, ref endRow);
                 descr.FirstRow = firstRow;
                 descr.EndRow = endRow;
@@ -110,7 +110,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // разбиваем строки на страницы, равные максимально допустимому количеству
             while (curIndex < viewRowCount)
             {
-                ExportPageDescriptor descr =
+                var descr =
                     new ExportPageDescriptor
                         {
                             FirstRow = curIndex,
@@ -131,9 +131,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private static void BuildDescriptorsForGroupPagingMode(GridView view, ExportParams exportParams, 
             IList<ExportPageDescriptor> descriptors, int curIndex)
         {
-            int groupCount = view.GroupedColumns.Count;
+            var groupCount = view.GroupedColumns.Count;
 
-            int lastIndex = curIndex;
+            var lastIndex = curIndex;
             if ((exportParams.Modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly)
             {
                 curIndex = XtraGridHelper.GetGroupRow(view, curIndex);
@@ -145,18 +145,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 lastIndex = XtraGridHelper.GetLastDataRowIndInGrid(view);
             }
 
-            int curDescrInd = 0;
-            LastLevelGroupRowsInfoCache groupRowsCache = new LastLevelGroupRowsInfoCache(view);
+            var curDescrInd = 0;
+            var groupRowsCache = new LastLevelGroupRowsInfoCache(view);
             while (curIndex <= lastIndex) //(!XtraGridHelper.IsOutOfRangeRow(view, curIndex))
             {
-                ExportPageDescriptor descr = new ExportPageDescriptor();
+                var descr = new ExportPageDescriptor();
 
                 // если текущая строка - строка данных..
                 bool groupChanged;
                 if (view.IsDataRow(curIndex))
                 {
                     // принадлежит ли она предыдущей группе строк-группировок?
-                    int parentRow = view.GetParentRowHandle(curIndex);
+                    var parentRow = view.GetParentRowHandle(curIndex);
                     groupChanged = (descriptors.Count == 0) || (!descriptors[curDescrInd - 1].HeaderRows.Contains(parentRow));
                 }
                 else
@@ -203,9 +203,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         public static List<ExportPageDescriptor> BuildDescriptors(GridView view, ExportParams exportParams,
             out ExportMode mode)
         {
-            List<ExportPageDescriptor> result = new List<ExportPageDescriptor>();
+            var result = new List<ExportPageDescriptor>();
             int curIndex;
-            int viewRowCount = view.RowCount;
+            var viewRowCount = view.RowCount;
 
             int rowsToExport;
             if ((exportParams.Modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly)

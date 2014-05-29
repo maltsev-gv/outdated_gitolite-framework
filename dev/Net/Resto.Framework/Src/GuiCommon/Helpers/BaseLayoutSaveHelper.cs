@@ -10,9 +10,9 @@ using DevExpress.XtraPivotGrid;
 using DevExpress.XtraTreeList;
 using JetBrains.Annotations;
 using Resto.Framework.UI.Common.SplitContainterControl;
-using Resto.Framework.UI.Common.Tree;
 using log4net;
 using Resto.Framework.Common;
+using DragObjectDropEventArgs = DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs;
 
 namespace Resto.Framework.UI.Common
 {
@@ -155,15 +155,15 @@ namespace Resto.Framework.UI.Common
             // 
             // 2-й формат добавлен по задаче RMS-30917
 
-            string path = SaveDir + LayoutName + '$' + controlName;
+            var path = SaveDir + LayoutName + '$' + controlName;
 
             if (!string.IsNullOrEmpty(viewName))
             {
                 path += '$' + viewName;
             }
 
-            string path1 = path + FileNameSpecificSuffix + ".xml";
-            string path2 = path;
+            var path1 = path + FileNameSpecificSuffix + ".xml";
+            var path2 = path;
             if (!string.IsNullOrEmpty(UserSpecificSuffix))
             {
                 path2 += '$' + UserSpecificSuffix;
@@ -231,7 +231,7 @@ namespace Resto.Framework.UI.Common
                 {
                     try
                     {
-                        string filename = GetConfigFileName(gridControl.Name, gridView.Name);
+                        var filename = GetConfigFileName(gridControl.Name, gridView.Name);
                         RestoreViewLayout(gridView, filename);
                     }
                     catch (Exception)
@@ -277,7 +277,7 @@ namespace Resto.Framework.UI.Common
                 try
                 {
                     ignoreEvent = true;
-                    string filename = GetConfigFileName(control.Name, "");
+                    var filename = GetConfigFileName(control.Name, "");
                     splitContainerControl.RestoreLayoutFromXml(filename);
                 }
                 catch (Exception e)
@@ -305,7 +305,7 @@ namespace Resto.Framework.UI.Common
         public abstract void SaveLayout();
         public abstract void LoadLayout();
 
-        void gridView_DragObjectDrop(object sender, DevExpress.XtraGrid.Views.Base.DragObjectDropEventArgs e)
+        void gridView_DragObjectDrop(object sender, DragObjectDropEventArgs e)
         {
             SaveLayout();
         }

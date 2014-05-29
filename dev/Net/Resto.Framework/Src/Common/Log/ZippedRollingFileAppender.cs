@@ -171,7 +171,7 @@ namespace log4net.Appender
         protected override void Append(LoggingEvent loggingEvent)
         {
             // запоминаем текущее имя файла (1), куда будет сброшен текущий лог
-            string curScheduledName = GetScheduledName();
+            var curScheduledName = GetScheduledName();
             // выполняем метод родительского класса
             base.Append(loggingEvent);
             // если нужно - проверяем, был ли выполнен сброс текущего лога

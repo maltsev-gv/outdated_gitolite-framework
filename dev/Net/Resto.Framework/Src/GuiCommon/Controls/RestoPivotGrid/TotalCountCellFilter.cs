@@ -38,13 +38,13 @@ namespace Resto.Framework.UI.Common
                 return null;
             }
             
-            FieldValueCell parent = cell.Parent;
+            var parent = cell.Parent;
             while (parent != null && parent.Value == null)
             {
                 parent = parent.Parent;
             }
 
-            string cellKey = CreateCellKey(cell);
+            var cellKey = CreateCellKey(cell);
 
             if (cell.ValueType == PivotGridValueType.CustomTotal)
             {

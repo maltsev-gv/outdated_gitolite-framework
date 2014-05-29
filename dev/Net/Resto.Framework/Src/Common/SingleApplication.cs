@@ -34,9 +34,9 @@ namespace Resto.Framework.Common
         {
             windowHandle = (IntPtr)hwnd;
 
-            StringBuilder sbuilder = new StringBuilder(256);
+            var sbuilder = new StringBuilder(256);
             NativeMethods.GetWindowText((int)windowHandle, sbuilder, sbuilder.Capacity);
-            string strTitle = sbuilder.ToString();
+            var strTitle = sbuilder.ToString();
 
             if (strTitle == sTitle)
             {
@@ -55,13 +55,13 @@ namespace Resto.Framework.Common
         /// <returns>returns true if already running</returns>
         private static bool IsAlreadyRunning()
         {
-            StringBuilder longPath = new StringBuilder(255);
+            var longPath = new StringBuilder(255);
             NativeMethods.GetLongPathName(
                 Assembly.GetEntryAssembly().Location,
                 longPath,
                 longPath.Capacity);
 
-            string sExeName = Path.GetFileName(longPath.ToString());
+            var sExeName = Path.GetFileName(longPath.ToString());
 
             mutex = new Mutex(true, sExeName);
 

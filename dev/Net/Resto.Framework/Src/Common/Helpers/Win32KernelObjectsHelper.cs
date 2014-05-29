@@ -45,12 +45,12 @@ namespace Resto.Framework.Common
         public static MutexSecurity CreateFullAccessMutexSecurity()
         {
             // делаем для мьютекса полные права доступа для всех авторизованных пользователей
-            MutexSecurity mutexSecurity = new MutexSecurity();
+            var mutexSecurity = new MutexSecurity();
 
-            SecurityIdentifier sidOwner = new SecurityIdentifier(WellKnownSidType.CreatorOwnerSid, null);
-            SecurityIdentifier sidAuthUser = new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null);
+            var sidOwner = new SecurityIdentifier(WellKnownSidType.CreatorOwnerSid, null);
+            var sidAuthUser = new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null);
 
-            MutexAccessRule rule = new MutexAccessRule(sidOwner, MutexRights.FullControl, AccessControlType.Allow);
+            var rule = new MutexAccessRule(sidOwner, MutexRights.FullControl, AccessControlType.Allow);
             mutexSecurity.AddAccessRule(rule);
 
             rule = new MutexAccessRule(sidAuthUser, MutexRights.FullControl, AccessControlType.Allow);

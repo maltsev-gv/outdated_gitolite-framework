@@ -512,14 +512,14 @@ namespace Resto.UnitTests.Framework.Common.Search
                 .AddProperty(o => o.Price, SearcherPropertyMode.DecimalStartsWith)
                 .Freeze();
             var searcher = new Searcher<Obj>();
-            string str = string.Format("{0} {1} {2} {3} {4}",
+            var str = string.Format("{0} {1} {2} {3} {4}",
                 Rand.GetRandomStringLatin1AlphaNum(10), Rand.GetRandomStringLatin1AlphaNum(12),
                 Rand.GetRandomStringLatin1AlphaNum(6), "1",
                 Rand.GetRandomStringLatin1AlphaNum(18)
                 );
             searcher.Filter(objs, alg, str).Take(1000).ToList(); // warm up
             w.Start();
-            int num = searcher.Filter(objs, alg, str).ToList().Count;
+            var num = searcher.Filter(objs, alg, str).ToList().Count;
             w.Stop();
             throw new Exception(string.Format("Benchmark test: found {0} objects from {1} in {2} ms", num, objs.Count, w.ElapsedMilliseconds));
         }

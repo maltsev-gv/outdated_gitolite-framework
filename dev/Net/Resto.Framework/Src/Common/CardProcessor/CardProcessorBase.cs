@@ -36,7 +36,7 @@ namespace Resto.Framework.Common.CardProcessor
                 return;
             }*/
 
-            foreach (Processor processor in processors)
+            foreach (var processor in processors)
             {
                 Log.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
                 processor.CardRollSucceeded -= ProcessorOnCardRolledHandler;
@@ -49,7 +49,7 @@ namespace Resto.Framework.Common.CardProcessor
 
             AddExternalCardProcessors(config);
 
-            foreach (Processor processor in processors)
+            foreach (var processor in processors)
             {
                 Log.DebugFormat("Subscribing processor [{0}]", processor.GetType());
                 try
@@ -122,7 +122,7 @@ namespace Resto.Framework.Common.CardProcessor
 
         public void Attach()
         {
-            foreach (Processor processor in processors)
+            foreach (var processor in processors)
             {
                 Log.DebugFormat("Attaching processor [{0}]", processor.GetType());
                 try
@@ -164,7 +164,7 @@ namespace Resto.Framework.Common.CardProcessor
         public void Detach()
         {
             claimedProcessors.Clear();
-            foreach (Processor processor in processors)
+            foreach (var processor in processors)
             {
                 if (processor.Claimed)
                 {
@@ -186,7 +186,7 @@ namespace Resto.Framework.Common.CardProcessor
         protected void AddExternalCardProcessors(ICardReaderConfig config)
         {
             var externalProcessors = new List<Processor>();
-            string pluginsDir = String.IsNullOrEmpty(Assembly.GetExecutingAssembly().Location)
+            var pluginsDir = String.IsNullOrEmpty(Assembly.GetExecutingAssembly().Location)
                                     ? AppDomain.CurrentDomain.BaseDirectory
                                     : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             Log.InfoFormat("CardProcessor plugin dir [{0}]", pluginsDir);
@@ -194,7 +194,7 @@ namespace Resto.Framework.Common.CardProcessor
             PluginManager.LoadLibs(externalProcessors, pluginsDir);
             foreach (var processor in externalProcessors)
             {
-                bool active = processor.CheckIsActive(config);
+                var active = processor.CheckIsActive(config);
                 Log.DebugFormat("New processor [{0}] is active: [{1}]", processor.GetType(), active);
                 if (active)
                 {

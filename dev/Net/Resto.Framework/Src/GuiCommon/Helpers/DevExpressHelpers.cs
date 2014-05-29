@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using DevExpress.Data;
 using DevExpress.XtraGrid.Columns;
-using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraEditors.Repository;
 
@@ -45,7 +44,7 @@ namespace Resto.Framework.UI.Common
             if ((view.GroupedColumns.Count == 0) || (!view.IsDataRow(dataRowInd)))
                 return;
 
-            int groupRowInd = view.GetParentRowHandle(dataRowInd);
+            var groupRowInd = view.GetParentRowHandle(dataRowInd);
             while (groupRowInd != BAD_ROW_INDEX)
             {
                 headerRows.Insert(0, groupRowInd);
@@ -73,13 +72,13 @@ namespace Resto.Framework.UI.Common
         /// <returns>кол-во всех подчиненных строк группы</returns>
         private static int CalcAllRowsCountInGroup(GridView view, int rowInd)
         {
-            int childRowInd = view.GetChildRowHandle(rowInd, 0);
-            int childRowCount = view.GetChildRowCount(rowInd);
+            var childRowInd = view.GetChildRowHandle(rowInd, 0);
+            var childRowCount = view.GetChildRowCount(rowInd);
             if (view.IsDataRow(childRowInd))
                 return childRowCount + 1;
 
-            int rowsCount = 1;
-            for (int i = 0; i < childRowCount; i++)
+            var rowsCount = 1;
+            for (var i = 0; i < childRowCount; i++)
             {
                 rowsCount = rowsCount + CalcAllRowsCountInGroup(view, view.GetChildRowHandle(rowInd, i));
             }
@@ -132,7 +131,7 @@ namespace Resto.Framework.UI.Common
             if (view.GroupedColumns.Count == 0)
                 return view.RowCount - 1;
 
-            int rowInd = view.RowCount - 1;
+            var rowInd = view.RowCount - 1;
             while (!view.IsDataRow(rowInd))
             {
                 rowInd--;
@@ -152,7 +151,7 @@ namespace Resto.Framework.UI.Common
             if (!view.IsGroupRow(groupRowInd))
                 return false;
 
-            int firstChildRowInd = view.GetChildRowHandle(groupRowInd, 0);
+            var firstChildRowInd = view.GetChildRowHandle(groupRowInd, 0);
             return view.IsDataRow(firstChildRowInd);
         }
 
@@ -167,7 +166,7 @@ namespace Resto.Framework.UI.Common
             if (IsBottomLevelGroup(view, groupRowInd))
                 return groupRowInd;
 
-            int childRowsCount = view.GetChildRowCount(groupRowInd);
+            var childRowsCount = view.GetChildRowCount(groupRowInd);
             return GetLastBottomLevelGroup(view, view.GetChildRowHandle(groupRowInd, childRowsCount - 1));
         }
 
@@ -180,17 +179,17 @@ namespace Resto.Framework.UI.Common
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static void GetDataRowBoundsForGroupMode(GridView view, ref int startDataRow, ref int endDataRow)
         {
-            int groupRowInd = GetGroupRow(view, startDataRow);
+            var groupRowInd = GetGroupRow(view, startDataRow);
             if (IsBottomLevelGroup(view, groupRowInd))
             {
-                int childsRowCount = view.GetChildRowCount(groupRowInd);
+                var childsRowCount = view.GetChildRowCount(groupRowInd);
                 startDataRow = view.GetChildRowHandle(groupRowInd, 0);
                 endDataRow = view.GetChildRowHandle(groupRowInd, childsRowCount - 1);
                 return;
             }
 
             startDataRow = GetFirstDataRowForGroup(view, groupRowInd);
-            int lastBottomLevelGroupInd = GetLastBottomLevelGroup(view, groupRowInd);
+            var lastBottomLevelGroupInd = GetLastBottomLevelGroup(view, groupRowInd);
             endDataRow = view.GetChildRowHandle(lastBottomLevelGroupInd, view.GetChildRowCount(lastBottomLevelGroupInd) - 1);
        }
 
@@ -200,13 +199,13 @@ namespace Resto.Framework.UI.Common
             {
                 clmn.ColumnEdit = new RepositoryItemImageComboBox();
             }
-            RepositoryItemImageComboBox imagesCombo = (RepositoryItemImageComboBox)clmn.ColumnEdit;
+            var imagesCombo = (RepositoryItemImageComboBox)clmn.ColumnEdit;
             imagesCombo.Items.Clear();
             imagesCombo.Items.AddEnum(enumType);
-            ImageList images = imagesCombo.SmallImages as ImageList;
-            for (int i = 0; i < imagesCombo.Items.Count; i++)
+            var images = imagesCombo.SmallImages as ImageList;
+            for (var i = 0; i < imagesCombo.Items.Count; i++)
             {
-                ImageComboBoxItem item = imagesCombo.Items[i];
+                var item = imagesCombo.Items[i];
                 if ((images != null) && (i < images.Images.Count))
                 {
                     item.ImageIndex = i;
