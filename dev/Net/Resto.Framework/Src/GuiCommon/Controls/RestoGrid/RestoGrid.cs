@@ -216,7 +216,7 @@ namespace Resto.Framework.UI.Common
         [Browsable(true)]
         [Category("Iiko")]
         [Description("Контекстное меню таблицы")]
-        public PopupMenu PopupMenu { get; set; }
+        public RestoPopupMenu PopupMenu { get; set; }
 
         [Description("Шрифт надписи в гриде, когда грид пустой."), Category("Resto properties")]
         [Localizable(true)]
@@ -1160,7 +1160,7 @@ namespace Resto.Framework.UI.Common
                 RaisePopulateContextMenu(e);
 
                 // Список добавляемых элементов меню 
-                var addedItems = new List<RestoGridMenuItem>();
+                var addedItems = new List<RestoGridMenuItemModel>();
 
                 // Добавление пунктов меню "Копировать/Вырезать/Вставить"
                 if (ShowClipboardMenu && info.InRow 
@@ -1172,7 +1172,7 @@ namespace Resto.Framework.UI.Common
                     // Добавление пунктов меню "Копировать/Вырезать/Удалить"
                     if (operation.HasFlag(ClipboardOperation.Copy))
                     {
-                        addedItems.Add(new RestoGridMenuItem(
+                        addedItems.Add(new RestoGridMenuItemModel(
                             menuItemsFactory.CreateCopyItem(), 
                             ActionType.COPY, 
                             () => Clipboard.CopyToClipboard()));
@@ -1180,7 +1180,7 @@ namespace Resto.Framework.UI.Common
 
                     if (operation.HasFlag(ClipboardOperation.Cut))
                     {
-                        addedItems.Add(new RestoGridMenuItem(
+                        addedItems.Add(new RestoGridMenuItemModel(
                             menuItemsFactory.CreateCutItem(),
                             ActionType.CUT, 
                             () => Clipboard.CutToClipBoard()));
@@ -1188,7 +1188,7 @@ namespace Resto.Framework.UI.Common
 
                     if (operation.HasFlag(ClipboardOperation.Paste))
                     {
-                        addedItems.Add(new RestoGridMenuItem(
+                        addedItems.Add(new RestoGridMenuItemModel(
                             menuItemsFactory.CreatePasteItem(), 
                             ActionType.PASTE, 
                             () => Clipboard.PasteFromClipBoard()));
@@ -1201,10 +1201,10 @@ namespace Resto.Framework.UI.Common
                     // Добавление разделителя перед пунктом добавить (если уже существую элементы)
                     if (addedItems.Count > 0)
                     {
-                        addedItems.Add(new RestoGridMenuItem());
+                        addedItems.Add(new RestoGridMenuItemModel());
                     }
 
-                    addedItems.Add(new RestoGridMenuItem(
+                    addedItems.Add(new RestoGridMenuItemModel(
                         menuItemsFactory.CreateAddItem(), 
                         ActionType.ADD,
                         () =>
@@ -1222,12 +1222,12 @@ namespace Resto.Framework.UI.Common
                     // Добавляем сепаратор.
                     if (addedItems.Count > 0 && !ShowAddMenuItem && (ShowEditMenuItem || ShowDeleteMenuItem))
                     {
-                        addedItems.Add(new RestoGridMenuItem());
+                        addedItems.Add(new RestoGridMenuItemModel());
                     }
 
                     if (ShowEditMenuItem)
                     {
-                        addedItems.Add(new RestoGridMenuItem(menuItemsFactory.CreateEditItem(), ActionType.EDIT,
+                        addedItems.Add(new RestoGridMenuItemModel(menuItemsFactory.CreateEditItem(), ActionType.EDIT,
                             () =>
                             {
                                 if (ContextAction != null)
@@ -1239,7 +1239,7 @@ namespace Resto.Framework.UI.Common
 
                     if (ShowDeleteMenuItem)
                     {
-                        addedItems.Add(new RestoGridMenuItem(menuItemsFactory.CreateDeleteItem(), ActionType.REMOVE,
+                        addedItems.Add(new RestoGridMenuItemModel(menuItemsFactory.CreateDeleteItem(), ActionType.REMOVE,
                             () =>
                             {
                                 if (ContextAction != null)
@@ -1252,25 +1252,28 @@ namespace Resto.Framework.UI.Common
                     // Добавление финального разделителя перед пользовательским меню
                     if (addedItems.Count > 0)
                     {
-                        addedItems.Add(new RestoGridMenuItem());
+                        addedItems.Add(new RestoGridMenuItemModel());
                     }
                 }
 
                 // Показ меню
                 if (isDevExpress)
                 {
-                    // Удаление последнего разделителя, если пользователькое меню не назначено
-                    if (PopupMenu != null && PopupMenu.ItemLinks.Count == 0 && addedItems.Count > 0)
-                    {
-                        addedItems.RemoveAt(addedItems.Count - 1);
-                    }
+                    // Удаление предыдущих меню
+                    // формирование списка элементов для удаления
+                    var forDeleted = PopupMenu.Manager.Items
+                        .OfType<RestoGridMenuItem>()
+                        .Cast<BarItem>()
+                        .ToList();
 
-                    // Предварительная очистка всего составляемого меню
-                    barManager.Items.Clear();
-                    var popupMenu = new PopupMenu(barManager);
+                    // Удаление из popup пунктов меню
+                    forDeleted.ForEach(item => PopupMenu.Manager.Items.Remove(item));
+
+                    // Добавление новых в начало пользовательского меню
+                    var newItems = new List<RestoGridMenuItem>();
+                    var newItemsGroup = new List<bool>();
+
                     bool nextBeginGroup = false;
-
-                    // Составление дополнительного меню
                     foreach (var item in addedItems)
                     {
                         if (item.ActionType == ActionType.NONE)
@@ -1279,25 +1282,37 @@ namespace Resto.Framework.UI.Common
                         }
                         else
                         {
-                            var menuItem = new BarButtonItem { Caption = item.Text };
+                            var menuItem = new RestoGridMenuItem(PopupMenu.Manager, item.Text);
                             var tempItem = item;
                             menuItem.ItemClick += (o, args) => tempItem.Action();
 
-                            popupMenu.AddItem(menuItem).BeginGroup = nextBeginGroup;
+                            newItems.Add(menuItem);
+                            newItemsGroup.Add(nextBeginGroup);
 
                             nextBeginGroup = false;
                         }
                     }
 
-                    // Добавление основного меню
-                    foreach (BarItemLink link in PopupMenu.ItemLinks)
+                    // Установка признака "разделителя" для последнего элемента меню
+                    if (nextBeginGroup && PopupMenu.ItemLinks.Count > 0)
                     {
-                        popupMenu.AddItem(link.Item).BeginGroup = link.BeginGroup || nextBeginGroup;
-                        nextBeginGroup = false;
+                        PopupMenu.ItemLinks[0].BeginGroup = true;
+                    }
+
+                    PopupMenu.InsertItems(0, newItems);
+                    for (int i = 0; i < newItemsGroup.Count; i++)
+                    {
+                        PopupMenu.ItemLinks[i].BeginGroup = newItemsGroup[i];
+                    }
+
+                    // Удаление последнего разделителя, если пользователькое меню не назначено
+                    if (PopupMenu.ItemLinks.Count == 0 && addedItems.Count > 0)
+                    {
+                        PopupMenu.ItemLinks[newItemsGroup.Count - 1].BeginGroup = false;
                     }
 
                     // Показ меню
-                    popupMenu.ShowPopup(MousePosition);
+                    PopupMenu.ShowPopup(MousePosition);
                 }
                 else
                 {
@@ -1339,7 +1354,6 @@ namespace Resto.Framework.UI.Common
 
                     // Показ меню
                     menu.Show(this, e.Location);
- 
                 }
             }
         }
@@ -1453,5 +1467,7 @@ namespace Resto.Framework.UI.Common
         }
 
         #endregion Nested class ClipboardOperation
+
+        
     }
 }
