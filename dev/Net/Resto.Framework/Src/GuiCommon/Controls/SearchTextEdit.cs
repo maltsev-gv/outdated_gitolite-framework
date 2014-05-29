@@ -17,6 +17,9 @@ namespace Resto.Framework.UI.Common
     {
         #region Fields
 
+        /// <summary>
+        /// Интервал (задержка) между последним нажатием клавиши в поле ввода и применением введенного текста в качестве фильтра.
+        /// </summary>
         private const int DefaultRefreshTimeout = 700;
 
         private readonly EventHandler activeFilterChangedEventHandler;
