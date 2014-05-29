@@ -6,6 +6,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraPivotGrid;
 using DevExpress.XtraTreeList;
 using JetBrains.Annotations;
 using Resto.Framework.UI.Common.SplitContainterControl;
@@ -33,6 +34,7 @@ namespace Resto.Framework.UI.Common
         private static readonly LogWrapper logWrapper = new LogWrapper(typeof(BaseLayoutSaveHelper));
         protected TreeList treeList;
         protected GridControl gridControl;
+        protected PivotGridControl pivotControl;
         protected SplitContainerControl splitContainerControl;
         protected string savePath;
         protected bool ignoreEvent;
@@ -60,6 +62,10 @@ namespace Resto.Framework.UI.Common
             if (control is GridControl)
             {
                 Initialize(control as GridControl, layoutCallback, restore);
+            }
+            else if (control is PivotGridControl)
+            {
+                Initialize(control as PivotGridControl, layoutCallback, restore);
             }
             else if (control is TreeList)
             {
@@ -112,7 +118,7 @@ namespace Resto.Framework.UI.Common
         protected virtual void CheckSavedLayouts()
         {
         }
-
+        
         /// <summary>
         /// Метод для отписки контрола TreeList от обработчиков событий, вызывающих сохранение layout'а (нужно вызвать перед его финализацией).
         /// </summary>
@@ -188,8 +194,7 @@ namespace Resto.Framework.UI.Common
             {
                 try
                 {
-                    string filename = GetConfigFileName(treeList.Name, string.Empty);
-                    treeList.RestoreLayoutFromXml(filename);
+                    LoadLayout();
                 }
                 catch (Exception)
                 {
@@ -241,6 +246,24 @@ namespace Resto.Framework.UI.Common
                 gridView.EndGrouping += ChangeStateHandler;
                 gridView.EndSorting += ChangeStateHandler;
                 gridView.Layout += ChangeStateHandler;
+            }
+        }
+
+        private void Initialize(PivotGridControl pivotControlParam, DefaultLayoutCallback layoutCallback, bool restore)
+        {
+            pivotControl = pivotControlParam;
+
+            if (restore)
+            {
+                try
+                {
+                    LoadLayout();
+                }
+                catch (Exception)
+                {
+                    if (layoutCallback != null)
+                        layoutCallback();
+                }
             }
         }
 

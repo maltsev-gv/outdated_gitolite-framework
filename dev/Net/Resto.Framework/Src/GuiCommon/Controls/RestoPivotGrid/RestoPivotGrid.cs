@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraPivotGrid.Data;
+using Resto.Framework.GuiCommon.Controls;
 
 namespace Resto.Framework.UI.Common
 {
@@ -22,6 +23,8 @@ namespace Resto.Framework.UI.Common
         private Pen linesBackColorPen;
         private StringFormat emptyStringFormat;
         private Font totalFont;
+
+        private BaseLayoutSaveHelper layoutHelper;
 
         #endregion Data members
 
@@ -299,7 +302,58 @@ namespace Resto.Framework.UI.Common
 
         #endregion Public methods
 
+        #region Методы управления состоянием Layout
+
+        public void LoadLayout(string uniqueLayoutName)
+        {
+            using (this.WithoutLayout())
+            {
+                if (CheckLayoutHelper(uniqueLayoutName))
+                {
+                    layoutHelper.LoadLayout();
+                }
+            }
+        }
+
+        public void SaveLayout(string uniqueLayoutName)
+        {
+            using (this.WithoutLayout())
+            {
+                if (CheckLayoutHelper(uniqueLayoutName))
+                {
+                    layoutHelper.SaveLayout();
+                }
+            }
+        }
+
+        private bool CheckLayoutHelper(string uniqueLayoutName)
+        {
+            if (layoutHelper == null)
+            {
+                try
+                {
+                    layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(this,
+                                                                                  null,
+                                                                                  false,
+                                                                                  uniqueLayoutName ??
+                                                                                  (GetDefaultLayoutName()));
+                }
+                catch (Exception)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        #endregion
+
         #region Private methods
+
+        private string GetDefaultLayoutName()
+        {
+            return Parent != null ? Parent.Name : string.Empty;
+        }
 
         internal object[] GetCustomFieldUniqueValue(PivotGridFieldBase field)
         {
