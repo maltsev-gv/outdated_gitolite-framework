@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Xml;
-using Resto.CashServer.Agent.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags
+using Resto.Framework.Common.Print.VirtualTape;
+
+namespace Resto.Framework.Common.Print.Tags
 {
     /// <summary>
     /// Базовый интерфейс для всех тэгов.

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -7,13 +8,14 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Xsl;
 using JetBrains.Annotations;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.Tags;
-using Resto.CashServer.Agent.Print.TextBlockFormatters;
-using Resto.Framework.Common.Print.VirtualTape;
+
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.Tags;
+using Resto.Framework.Common.Print.TextBlockFormatters;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 using Resto.Framework.Properties;
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape
 {
     public partial class Tape : ITape, ITextBlock
     {
@@ -49,13 +51,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             set
             {
                 if (value == null)
-                {
-                    throw new ArgumentNullException(NullFillSymbols);
-                }
+                    throw new ArgumentNullException("value", NullFillSymbols);
                 if (value == string.Empty)
-                {
-                    throw new ArgumentException(EmptyFillSymbols);
-                }
+                    throw new ArgumentOutOfRangeException("value", EmptyFillSymbols);
+
                 fillSymbols = value;
             }
         }
@@ -64,24 +63,20 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         public FontPack Fonts { get; private set; }
         public ICharWidthProvider CharWidthProvider { get; private set; }
         public ITextBlockFormatter TextBlockFormatter { get; set; }
+
+        [NotNull]
         public Font CurrentFont { get; private set; }
 
         public int TotalLength
         {
-            get
-            {
-                return SummarizedStoredLinesLength + CurrentLineLength;
-            }
+            get { return SummarizedStoredLinesLength + CurrentLineLength; }
         }
 
         public bool RightToLeftSupported { get; private set; }
 
         protected int StoredLinesCount
         {
-            get
-            {
-                return lines.Count;
-            }
+            get { return lines.Count; }
         }
 
         private bool StartLineWithFontEsc { get; set; }
@@ -90,8 +85,9 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         {
             get
             {
-                return Math.Max(Math.Max(Fonts.Font0.Width, Fonts.Font1.Width), Fonts.Font2.Width) +
-                       Math.Max(Math.Max(Fonts.Font0.Esc.Length, Fonts.Font1.Esc.Length), Fonts.Font2.Esc.Length);
+                return
+                    Math.Max(Math.Max(Fonts.Font0.Width, Fonts.Font1.Width), Fonts.Font2.Width) +
+                    Math.Max(Math.Max(Fonts.Font0.Esc.Length, Fonts.Font1.Esc.Length), Fonts.Font2.Esc.Length);
             }
         }
 
@@ -147,22 +143,17 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             StartLineWithFontEsc = true;
         }
 
-        public void AppendTextBlock(string format, object arg0)
+        internal void AppendTextBlock(string format, object arg0)
         {
             AppendTextBlock(string.Format(format, arg0));
         }
 
-        public void AppendTextBlock(string format, object arg0, object arg1)
-        {
-            AppendTextBlock(string.Format(format, arg0, arg1));
-        }
-
-        public void AppendTextBlock(string format, params object[] args)
+        internal void AppendTextBlock(string format, params object[] args)
         {
             AppendTextBlock(string.Format(format, args));
         }
 
-        public void Clean()
+        internal void Clean()
         {
             ClearCurrentLine();
             lines.Clear();
@@ -220,12 +211,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
         public List<string> GetLines()
         {
-            var lines = new List<string>(this.lines);
+            var result = new List<string>(lines);
             if (CurrentLineLength > 0)
-            {
-                lines.Add(GetFormattedLine());
-            }
-            return lines;
+                result.Add(GetFormattedLine());
+            return result;
         }
 
         public void NewLine()
@@ -238,7 +227,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             return CharWidthProvider.GetCharWidth(c);
         }
 
-        public int GetCharsWidth(string s, int start, int width)
+        private int GetCharsWidth(string s, int start, int width)
         {
             return s.Skip(start).Take(width).Sum(c => GetCharWidth(c));
         }
@@ -248,7 +237,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             NewParagraph(false);
         }
 
-        public void Reset()
+        internal void Reset()
         {
             Align = AlignLeft.Instance;
             FillSymbols = Space;
@@ -266,8 +255,11 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             Align = align;
         }
 
-        public virtual void SetFont(Font font)
+        public virtual void SetFont([NotNull] Font font)
         {
+            if (font == null)
+                throw new ArgumentNullException("font");
+
             SetFontInternal(font);
         }
 
@@ -275,23 +267,20 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         {
             var sb = new StringBuilder(currentLine.ToString());
             if (Align is AlignJustify)
-            {
                 AlignLeft.Instance.Format(sb, CurrentFontWidth, FillSymbols, CharWidthProvider);
-            }
             else
-            {
                 Align.Format(sb, CurrentFontWidth, FillSymbols, CharWidthProvider);
-            }
+
             if (StartLineWithFontEsc)
-            {
                 sb.Insert(0, CurrentFont.Esc);
-            }
+
             return sb.ToString();
         }
 
         private void NewLine(bool ignoreIfLineEmpty)
         {
-            if (CurrentLineLength == 0 && ignoreIfLineEmpty) { return; }
+            if (CurrentLineLength == 0 && ignoreIfLineEmpty)
+                return;
 
             Align.Format(currentLine, CurrentFontWidth, FillSymbols, CharWidthProvider);
             if (StartLineWithFontEsc)
@@ -324,12 +313,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
         }
 
-        private void SetFontInternal(Font font)
+        private void SetFontInternal([NotNull] Font font)
         {
-            if (font != Fonts.Font0 && font != Fonts.Font1 && font != Fonts.Font2 && font != Fonts.BarCode && font != Fonts.Logo && font != Fonts.QRCode)
-            {
+            Debug.Assert(font != null);
+
+            if (!Fonts.ContainsFont(font))
                 throw new ArgumentOutOfRangeException(FontOutOfRange);
-            }
+
             NewParagraph(true);
 
             StartLineWithFontEsc = true;

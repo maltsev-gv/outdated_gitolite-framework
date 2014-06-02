@@ -2,7 +2,7 @@ using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
-    partial class excelExportHelperDummyForm
+    partial class ExcelExportHelperDummyForm
     {
         /// <summary>
         /// Required designer variable.
@@ -17,7 +17,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(excelExportHelperDummyForm));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ExcelExportHelperDummyForm));
             this.gridExportDummy = new DevExpress.XtraGrid.GridControl();
             this.gridExportDummyView = new Resto.Framework.UI.Common.RestoGridView();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).BeginInit();
@@ -46,7 +46,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.gridExportDummy);
-            this.Name = "excelExportHelperDummyForm";
+            this.Name = "ExcelExportHelperDummyForm";
             this.ShowInTaskbar = false;
             this.Load += new System.EventHandler(this.excelExportHelperDummyForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).EndInit();

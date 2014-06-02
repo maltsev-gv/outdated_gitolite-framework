@@ -1,4 +1,4 @@
-﻿namespace Resto.CashServer.Agent.Print.VirtualTape
+﻿namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 {  
     /// <summary>
     /// Базовый интерфейс для всех постобработчиков ленты печати.

@@ -28,10 +28,10 @@ namespace Resto.Framework.Common
         }
     }
 
-    public static class EqualityComparerByKey
+    public static class EqualityComparerByKey<TObject>
     {
-        [NotNull]
-        public static IEqualityComparer<TObject> Create<TObject, TKey>([NotNull] Func<TObject, TKey> getKey)
+        [NotNull, Pure]
+        public static IEqualityComparer<TObject> Create<TKey>([NotNull] Func<TObject, TKey> getKey)
         {
             return new EqualityComparerByKey<TObject, TKey>(getKey);
         }

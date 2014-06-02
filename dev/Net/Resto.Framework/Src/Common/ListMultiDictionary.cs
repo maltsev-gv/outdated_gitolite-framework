@@ -76,7 +76,7 @@ namespace Resto.Framework.Common
             if (dict.TryGetValue(key, out values))
                 values.Add(value);
             else
-                dict.Add(key, new List<TValue> { value });
+                dict.Add(key, new List<TValue>(1) { value });
         }
 
         /// <summary>
