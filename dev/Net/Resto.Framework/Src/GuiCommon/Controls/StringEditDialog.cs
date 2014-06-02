@@ -1,3 +1,4 @@
+using System;
 using DevExpress.XtraEditors;
 
 namespace Resto.Framework.UI.Common
@@ -55,7 +56,7 @@ namespace Resto.Framework.UI.Common
         #endregion
 
         #region Event Handlers
-        private void RestoStringEditDialog_Load(object sender, System.EventArgs e)
+        private void RestoStringEditDialog_Load(object sender, EventArgs e)
         {
             if (AutoSelectUserString)
                 textUserString.SelectAll();

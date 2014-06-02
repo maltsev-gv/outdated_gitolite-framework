@@ -24,19 +24,19 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         protected override List<Dictionary<string, object>> GetData(int index, List<IRestoGridClipboardColumn> columns)
         {
-            List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
-            RestoGridColumn column = (RestoGridColumn) gridView.FocusedColumn;
+            var result = new List<Dictionary<string, object>>();
+            var column = (RestoGridColumn) gridView.FocusedColumn;
 
-            object obj = gridView.GetRow(index);
+            var obj = gridView.GetRow(index);
             if (obj == null || column == null)
             {
                 return result;
             }
 
-            Dictionary<string, object> element = new Dictionary<string, object>();
+            var element = new Dictionary<string, object>();
             if (columns.Contains(column) && column.AllowCopy && !string.IsNullOrEmpty(column.Column.FieldName))
             {
-                object fieldValue = column.Column.UnboundType == UnboundColumnType.Bound
+                var fieldValue = column.Column.UnboundType == UnboundColumnType.Bound
                                         ? FillElementField(obj, column.Column.FieldName)
                                         : gridView.GetRowCellValue(index, column.Column);
                 if (fieldValue != null)
@@ -59,9 +59,9 @@ namespace Resto.Framework.UI.Common
         /// <param name="clipboard"></param>
         protected override void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard)
         {
-            IList dataSource = (IList)gridView.DataSource;
+            var dataSource = (IList)gridView.DataSource;
 
-            RestoGridColumn column = (RestoGridColumn)gridView.FocusedColumn;
+            var column = (RestoGridColumn)gridView.FocusedColumn;
             
             if (column != null && dataSource != null)
             {
@@ -70,10 +70,10 @@ namespace Resto.Framework.UI.Common
 
                 foreach (var i in selectedHandles)
                 {
-                    object row = gridView.GetRow(i);
+                    var row = gridView.GetRow(i);
                     if (row != null)
                     {
-                        object obj = ReflectionHelper.GetProperty(row, column.FieldName);
+                        var obj = ReflectionHelper.GetProperty(row, column.FieldName);
 
                         data.FocusedRowHandle = i;
                         data.Item = obj;

@@ -35,9 +35,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         public LastLevelGroupRowsInfoCache(BaseView view)
         {
             // запоминаем все строки-группировки нижнего уровня 
-            GroupRowInfoCollection allGroups = view.DataController.GroupInfo;
+            var allGroups = view.DataController.GroupInfo;
             lastLevelGroupRows = new List<GroupRowInfo>(allGroups.Count);
-            foreach (GroupRowInfo info in allGroups)
+            foreach (var info in allGroups)
             {
                 if (allGroups.IsLastLevel(info))
                 {
@@ -60,9 +60,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <returns></returns>
         private int FindParentGroupInListFragment(int dataRowHandle, int startIndex, int endIndex)
         {
-            for (int i = startIndex; i <= endIndex; i++ )
+            for (var i = startIndex; i <= endIndex; i++ )
             {
-                GroupRowInfo groupInfo = lastLevelGroupRows[i];
+                var groupInfo = lastLevelGroupRows[i];
                 if (groupInfo.ContainsControllerRow(dataRowHandle))
                 {
                     lastUsedGroupInd = i;

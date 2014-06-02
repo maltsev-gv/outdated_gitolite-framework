@@ -65,7 +65,7 @@ namespace Resto.Framework.UI.Common
 
         public static DialogResult ShowDialog(string caption, string message, bool supportsCancellation, Action action)
         {
-            LongTaskDialog dialog = new LongTaskDialog
+            var dialog = new LongTaskDialog
                                         {
                                             Caption = caption,
                                             MessageText = message,

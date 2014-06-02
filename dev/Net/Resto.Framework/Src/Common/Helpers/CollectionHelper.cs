@@ -55,7 +55,7 @@ namespace Resto.Framework.Common
         /// <param name="items">Удаляемые элементы.</param>
         public static void Remove<T>([NotNull] this ICollection<T> list, [NotNull] IEnumerable<T> items)
         {
-            foreach (T item in items)
+            foreach (var item in items)
                 list.Remove(item);
         }
 
@@ -68,7 +68,7 @@ namespace Resto.Framework.Common
         public static void RemoveAndDispose<T>([NotNull] this ICollection<T> list, [NotNull] IEnumerable<T> items)
             where T : IDisposable
         {
-            foreach (T item in items)
+            foreach (var item in items)
             {
                 list.RemoveAndDispose(item);
             }

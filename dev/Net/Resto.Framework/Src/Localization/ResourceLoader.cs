@@ -28,7 +28,7 @@ namespace Resto.Framework.Localization
 
         private static int GetMaxFormatParameterNumber(string str)
         {
-            int max = -1;
+            var max = -1;
             foreach (Match match in bracesCounterEx.Matches(str))
             {
                 int i;
@@ -60,13 +60,13 @@ namespace Resto.Framework.Localization
                     "fileName");
             }
 
-            string localisedFileName = string.Format("{0}_{1}{2}{3}",
+            var localisedFileName = string.Format("{0}_{1}{2}{3}",
                 Path.GetFileNameWithoutExtension(fileName),
                 language,
                 String.IsNullOrEmpty(localeVariant) ? "" : "__" + localeVariant,
                 resourceFileExtension);
 
-            string directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
             var resFileName = Path.Combine(directory, resourceFolder, localisedFileName);
             return resFileName;
@@ -79,7 +79,7 @@ namespace Resto.Framework.Localization
             Contract.Requires(!String.IsNullOrEmpty(cultureName));
             Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
 
-            string extension = Path.GetExtension(fileName);
+            var extension = Path.GetExtension(fileName);
             if (extension == null || !extension.Equals(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
             {
                 throw new ArgumentException(
@@ -91,7 +91,7 @@ namespace Resto.Framework.Localization
                     "fileName");
             }
 
-            string localizedFileName = string.Format("{0}.{1}{2}", Path.GetFileNameWithoutExtension(fileName), cultureName, resourceFileExtension);
+            var localizedFileName = string.Format("{0}.{1}{2}", Path.GetFileNameWithoutExtension(fileName), cultureName, resourceFileExtension);
 
             return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), resourceFolder, localizedFileName);
         }
@@ -103,7 +103,7 @@ namespace Resto.Framework.Localization
             Contract.Requires(!String.IsNullOrEmpty(cultureName));
             Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
 
-            string extension = Path.GetExtension(fileName);
+            var extension = Path.GetExtension(fileName);
             if (extension == null || !extension.Equals(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
             {
                 throw new ArgumentException(
@@ -115,7 +115,7 @@ namespace Resto.Framework.Localization
                     "fileName");
             }
 
-            string localizedFileName = string.Format("{0}.x-{1}-{2}{3}", Path.GetFileNameWithoutExtension(fileName),
+            var localizedFileName = string.Format("{0}.x-{1}-{2}{3}", Path.GetFileNameWithoutExtension(fileName),
                                                      cultureName, localeVariant, resourceFileExtension);
 
             return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), resourceFolder, localizedFileName);
@@ -150,7 +150,7 @@ namespace Resto.Framework.Localization
                     }
                     else
                     {
-                        string error = resourceValue == null
+                        var error = resourceValue == null
                             // Судя по экспериментам, null не может прийти в качестве значения.
                             // В работе ResXResourceReader обнаружен баг - при парсинге файла, содержащего данные в формате
                             // <data name="ResourceKey" xml:space="preserve" /> ридер "проскакивает" и захватывает значение следующего элемента.
@@ -195,7 +195,7 @@ namespace Resto.Framework.Localization
             Contract.Requires(resourceManager != null);
             Contract.Requires(dataStringCache != null);
 
-            LocalizerSettings settings = Localizer.Settings;
+            var settings = Localizer.Settings;
 
             // Первый проход - пытаемся загрузить с диска файл с локализованными ресурсами
             var filePath = GetResxFileNameNetStyle(fileName, settings.CultureName);

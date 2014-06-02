@@ -90,12 +90,12 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             if (items.Count < count)
             {
                 var itemsToAdd = count - items.Count;
-                for (int i = 0; i < itemsToAdd; i++)
+                for (var i = 0; i < itemsToAdd; i++)
                     items.Add(itemsFactory(new GridLength(1, GridUnitType.Star)));
             }
             else
             {
-                for (int i = items.Count - 1; i >= count; i--)
+                for (var i = items.Count - 1; i >= count; i--)
                     items.RemoveAt(i);
             }
         }

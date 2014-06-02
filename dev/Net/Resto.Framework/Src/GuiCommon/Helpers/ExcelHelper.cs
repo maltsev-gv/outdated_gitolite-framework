@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Globalization;
 using System.Text;
@@ -51,7 +51,7 @@ namespace Resto.Framework.UI.Common
                 if (excelInstalledChecked)
                     return excelInstalled;
 
-                using (ExcelHelper hlp = new ExcelHelper())
+                using (var hlp = new ExcelHelper())
                 {
                     excelInstalled = hlp.Installed();
                     excelInstalledChecked = true;
@@ -263,7 +263,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="fileName">имя файла</param>
         public override void SaveChanges(object appObj, object docObj, string fileName)
         {
-            object document = docObj;
+            var document = docObj;
             try
             {
                 if (document == null)
@@ -309,7 +309,7 @@ namespace Resto.Framework.UI.Common
             {
                 // добавляем пустую книгу
                 workbooks = GetWorkbooks(excelObject);
-                object workbook = ReflectionHelper.CallMethod(workbooks, "Add");
+                var workbook = ReflectionHelper.CallMethod(workbooks, "Add");
                 InternalSaveChanges(workbook, fileName);
                 return workbook;
             }
@@ -358,7 +358,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="propName">Название свойства объектной модели для которого нужно вызвать метод автовыравнивания</param>
         private static void AutofitRangeProp(object appObj, object sheet, string propName)
         {
-            object selection = SelectAll(appObj, sheet);
+            var selection = SelectAll(appObj, sheet);
             object prop = null;
             try
             {
@@ -411,9 +411,9 @@ namespace Resto.Framework.UI.Common
                 {
                     ReflectionHelper.SetProperty(pageSetup, "Orientation", ReflectionHelper.GetProperty(pageSetup, "Orientation"));
                 }
-                catch (System.Reflection.TargetInvocationException exc)
+                catch (TargetInvocationException exc)
                 {
-                    if (exc.InnerException is System.Runtime.InteropServices.COMException)
+                    if (exc.InnerException is COMException)
                     {
                         // Логика такая: если мы не смогли установить свойство Orientation по причине того, 
                         // что Excel не поддерживает установку данного свойства в текущих условиях, то выходим
@@ -428,7 +428,7 @@ namespace Resto.Framework.UI.Common
 
                 #endregion
 
-                object pageShift = ReflectionHelper.CallMethod(appObj, "InchesToPoints", 0.5);
+                var pageShift = ReflectionHelper.CallMethod(appObj, "InchesToPoints", 0.5);
                 ReflectionHelper.SetProperty(pageSetup, "HeaderMargin", 0);
                 ReflectionHelper.SetProperty(pageSetup, "FooterMargin", 0);
                 ReflectionHelper.SetProperty(pageSetup, "TopMargin", pageShift);
@@ -436,19 +436,19 @@ namespace Resto.Framework.UI.Common
                 ReflectionHelper.SetProperty(pageSetup, "RightMargin", pageShift);
                 ReflectionHelper.SetProperty(pageSetup, "LeftMargin", pageShift);
                 ReflectionHelper.SetProperty(pageSetup, "PrintHeadings", false);
-                XlPaperSize paperSize = (XlPaperSize)Convert.ToInt32(ReflectionHelper.GetProperty(pageSetup, "PaperSize"));
+                var paperSize = (XlPaperSize)Convert.ToInt32(ReflectionHelper.GetProperty(pageSetup, "PaperSize"));
                 SizeF? inchSize;
                 if ((PageSizeHelper.TryParsePaperSize(paperSize, out inchSize)) && (inchSize != null))
                 {
                     usedRange = ReflectionHelper.GetProperty(sheet, "UsedRange");
-                    double tableWidth = (double)ReflectionHelper.GetProperty(usedRange, "Width");
+                    var tableWidth = (double)ReflectionHelper.GetProperty(usedRange, "Width");
 
-                    double fullWidth = (double)ReflectionHelper.CallMethod(appObj, "InchesToPoints", inchSize.Value.Width);
-                    double leftMargin = (double)ReflectionHelper.GetProperty(pageSetup, "LeftMargin");
-                    double rightMargin = (double)ReflectionHelper.GetProperty(pageSetup, "RightMargin");
-                    double printAreaWidth = fullWidth - leftMargin - rightMargin;
+                    var fullWidth = (double)ReflectionHelper.CallMethod(appObj, "InchesToPoints", inchSize.Value.Width);
+                    var leftMargin = (double)ReflectionHelper.GetProperty(pageSetup, "LeftMargin");
+                    var rightMargin = (double)ReflectionHelper.GetProperty(pageSetup, "RightMargin");
+                    var printAreaWidth = fullWidth - leftMargin - rightMargin;
 
-                    XlPageOrientation orientation = (tableWidth > printAreaWidth)
+                    var orientation = (tableWidth > printAreaWidth)
                                                         ? XlPageOrientation.xlLandscape
                                                         : XlPageOrientation.xlPortrait;
                     ReflectionHelper.SetProperty(pageSetup, "Orientation", orientation);
@@ -475,14 +475,14 @@ namespace Resto.Framework.UI.Common
             try
             {
                 workbooks = GetWorkbooks(appObj);
-                int workbooksCount = GetWorkbooksCount(appObj);
-                for (int curWorkbookInd = 1; curWorkbookInd <= workbooksCount; curWorkbookInd++)
+                var workbooksCount = GetWorkbooksCount(appObj);
+                for (var curWorkbookInd = 1; curWorkbookInd <= workbooksCount; curWorkbookInd++)
                 {
-                    object workbook = GetWorkbook(appObj, curWorkbookInd);
-                    int sheetsCount = GetSheetsCount(workbook);
-                    for (int curSheetInd = 1; curSheetInd <= sheetsCount; curSheetInd++)
+                    var workbook = GetWorkbook(appObj, curWorkbookInd);
+                    var sheetsCount = GetSheetsCount(workbook);
+                    for (var curSheetInd = 1; curSheetInd <= sheetsCount; curSheetInd++)
                     {
-                        object sheet = GetSheet(workbook, curSheetInd);
+                        var sheet = GetSheet(workbook, curSheetInd);
                         PerformAutoScale(appObj, sheet);
                         ReleaseComReference(ref sheet);
                     }
@@ -550,7 +550,7 @@ namespace Resto.Framework.UI.Common
                 // .. пустая строка
                 InsertTopRow(appObj, sheet, "Tahoma", 10, false, String.Empty);
                 // .. строки шапки
-                for (int i = captionDetails.Count - 1; i >= 0; i--)
+                for (var i = captionDetails.Count - 1; i >= 0; i--)
                 {
                     InsertTopRow(appObj, sheet, "Tahoma", 10, false, captionDetails[i]);
                 }
@@ -616,7 +616,7 @@ namespace Resto.Framework.UI.Common
             {
                 range = ReflectionHelper.GetProperty(sheet, "UsedRange");
                 rows = ReflectionHelper.GetProperty(range, "Rows");
-                int rowsCount = (int)ReflectionHelper.GetProperty(rows, "Count");
+                var rowsCount = (int)ReflectionHelper.GetProperty(rows, "Count");
                 return rowsCount;
             }
             finally
@@ -678,7 +678,7 @@ namespace Resto.Framework.UI.Common
             {
                 range = ReflectionHelper.GetProperty(sheet, "UsedRange");
                 rows = ReflectionHelper.GetProperty(range, "Rows");
-                int rowsCount = (int) ReflectionHelper.GetProperty(rows, "Count");
+                var rowsCount = (int) ReflectionHelper.GetProperty(rows, "Count");
                 offset = ReflectionHelper.GetProperty(range, "Offset", rowsCount + 1, 0);
                 cells = ReflectionHelper.GetProperty(offset, "Cells", 1, 1);
             }
@@ -789,8 +789,8 @@ namespace Resto.Framework.UI.Common
         /// <param name="workbook">Книга</param>
         public static void CloseAllSheetsExcludeFirst(object workbook)
         {
-            int sheetsCount = GetSheetsCount(workbook);
-            for (int curSheetInd = sheetsCount; curSheetInd > 1; curSheetInd--)
+            var sheetsCount = GetSheetsCount(workbook);
+            for (var curSheetInd = sheetsCount; curSheetInd > 1; curSheetInd--)
             {
                 CloseSheet(workbook, curSheetInd);
             }
@@ -854,7 +854,7 @@ namespace Resto.Framework.UI.Common
             try
             {
                 workbooks = GetWorkbooks(appObj);
-                int workbooksCount = GetWorkbooksCount(appObj);
+                var workbooksCount = GetWorkbooksCount(appObj);
                 if (workbooksCount == 1)
                     return;
 
@@ -862,7 +862,7 @@ namespace Resto.Framework.UI.Common
                 firstWorkbookSheets = ReflectionHelper.GetProperty(firstWorkbook, "Sheets");
                 firstSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", 1);
 
-                for (int curIndex = 2; curIndex <= workbooksCount; curIndex++)
+                for (var curIndex = 2; curIndex <= workbooksCount; curIndex++)
                 {
                     currentWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", curIndex);
 
@@ -878,7 +878,7 @@ namespace Resto.Framework.UI.Common
                         firstSheetOfCurrentBook = GetSheet(currentWorkbook, 1);
                         // активируем
                         ReflectionHelper.CallMethod(firstSheetOfCurrentBook, "Activate");
-                        string sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
+                        var sheetName = (string)ReflectionHelper.GetProperty(firstSheetOfCurrentBook, "Name");
 
                         if (sameSheet)
                         {
@@ -887,7 +887,7 @@ namespace Resto.Framework.UI.Common
                         else
                         {
                             // определяем лист, который является последним на данный момент
-                            int sheetsCount = (int) ReflectionHelper.GetProperty(firstWorkbookSheets, "Count");
+                            var sheetsCount = (int) ReflectionHelper.GetProperty(firstWorkbookSheets, "Count");
                             lastSheet = ReflectionHelper.GetProperty(firstWorkbookSheets, "Item", sheetsCount);
                             // добавляем новый лист в конец (после текущего последнего листа)
                             newSheet = ReflectionHelper.CallMethod(firstWorkbookSheets, "Add", Type.Missing, lastSheet);
@@ -915,7 +915,7 @@ namespace Resto.Framework.UI.Common
                     }
                 }
 
-                for (int curIndex = workbooksCount; curIndex > 1; curIndex--)
+                for (var curIndex = workbooksCount; curIndex > 1; curIndex--)
                 {
                     currentWorkbook = ReflectionHelper.GetProperty(workbooks, "Item", curIndex);
 
@@ -992,7 +992,7 @@ namespace Resto.Framework.UI.Common
             try
             {
                 workbooks = GetWorkbooks(appObj);
-                object workbook = ReflectionHelper.CallMethod(workbooks, "Add");
+                var workbook = ReflectionHelper.CallMethod(workbooks, "Add");
                 CloseAllSheetsExcludeFirst(workbook);
                 return workbook;
             }
@@ -1013,9 +1013,9 @@ namespace Resto.Framework.UI.Common
             if (!ExcelInstalled()) return;
 
             object excelObj = null;
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            var oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
-            ExcelHelper hlp = new ExcelHelper(false);
+            var hlp = new ExcelHelper(false);
             object emptyWorkbook = null;
             try
             {
@@ -1030,11 +1030,11 @@ namespace Resto.Framework.UI.Common
 
                 emptyWorkbook = PrepareEmptyWorkbook(excelObj);
 
-                List<string> generatedFiles = new List<string>();
+                var generatedFiles = new List<string>();
                 // открываем каждый отчет в своей книге
-                foreach (KeyValuePair<string, string> report in reports)
+                foreach (var report in reports)
                 {
-                    string filePath = Path.GetTempFileName();
+                    var filePath = Path.GetTempFileName();
                     generatedFiles.Add(filePath);
                     File.WriteAllText(filePath, report.Value, Encoding.GetEncoding("Windows-1251"));
                     hlp.OpenHtmlReport(excelObj, report.Key, filePath, null);
@@ -1048,10 +1048,10 @@ namespace Resto.Framework.UI.Common
                 // активируем первый лист
                 ActivateFirstSheet(excelObj);
                 // переименовываем полноценный файл в соответствии с именем группы отчетов
-                string repName = GetReportName(compositeReportName);
+                var repName = GetReportName(compositeReportName);
                 hlp.SaveChanges(excelObj, null, repName);
                 // удаляем временные файлы
-                foreach (string generatedFile in generatedFiles)
+                foreach (var generatedFile in generatedFiles)
                 {
                     try
                     {

@@ -3,10 +3,9 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-
-using DevExpress.Utils;
 using DevExpress.Utils.Drawing;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Drawing;
 using DevExpress.XtraEditors.ViewInfo;
 
 namespace Resto.Framework.UI.Common
@@ -24,9 +23,9 @@ namespace Resto.Framework.UI.Common
             {
             }
 
-            protected override DevExpress.XtraEditors.Drawing.EditorButtonPainter GetButtonPainter()
+            protected override EditorButtonPainter GetButtonPainter()
             {
-                return new DevExpress.XtraEditors.Drawing.EditorButtonPainter(new Office2003HotImageSimpleButtonObjectPainter());
+                return new EditorButtonPainter(new Office2003HotImageSimpleButtonObjectPainter());
             }
         }
 
@@ -37,7 +36,7 @@ namespace Resto.Framework.UI.Common
                 Color c1, c2;
                 c1 = pressed ? Office2003Colors.Default[Office2003Color.Button1Pressed] : Office2003Colors.Default[Office2003Color.Button1Hot];
                 c2 = pressed ? Office2003Colors.Default[Office2003Color.Button2Pressed] : Office2003Colors.Default[Office2003Color.Button2Hot];
-                AppearanceObject obj = GetStyle(e);
+                var obj = GetStyle(e);
                 if (obj.GetBackColor() != Color.Empty && obj.GetBackColor2() != Color.Empty)
                 {
                     c1 = obj.GetBackColor2();
@@ -65,12 +64,12 @@ namespace Resto.Framework.UI.Common
         [Localizable(true)]
         public Image PressedImage { get; set; }
 
-        protected override DevExpress.XtraEditors.ViewInfo.BaseStyleControlViewInfo CreateViewInfo()
+        protected override BaseStyleControlViewInfo CreateViewInfo()
         {
             return new HotImageSimpleButtonViewInfo(this);
         }
 
-        protected override void OnMouseEnter(System.EventArgs e)
+        protected override void OnMouseEnter(EventArgs e)
         {
             if (HotImage != null)
             {
@@ -82,7 +81,7 @@ namespace Resto.Framework.UI.Common
             base.OnMouseEnter(e);
         }
 
-        protected override void OnMouseLeave(System.EventArgs e)
+        protected override void OnMouseLeave(EventArgs e)
         {
             if (hotMode)
             {

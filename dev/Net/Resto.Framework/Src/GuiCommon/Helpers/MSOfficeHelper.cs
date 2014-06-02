@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Collections;
 using System.Runtime.InteropServices;
@@ -62,9 +62,9 @@ namespace Resto.Framework.UI.Common
                 return;
             }
             // пытаемся закрыть объекты
-            foreach (object officeObj in objectsList)
+            foreach (var officeObj in objectsList)
             {
-                object tmpObj = officeObj;
+                var tmpObj = officeObj;
                 CloseOfficeObj(ref tmpObj);
             }
             // очищаем список
@@ -117,9 +117,9 @@ namespace Resto.Framework.UI.Common
             // проверяем корректность файла
             CheckFile(fileName);
             // загружаем Excel
-            object appObj = GetOfficeObject();
+            var appObj = GetOfficeObject();
 
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            var oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
 
             // загружаем файл           
@@ -182,7 +182,7 @@ namespace Resto.Framework.UI.Common
                 }
                 // если не получилось - создаем новый экземпляр
                 // получаем тип объекта
-                Type objectType = Type.GetTypeFromProgID(progID);
+                var objectType = Type.GetTypeFromProgID(progID);
 
                 // если не удалось - генерируем исключение об ошибке
                 if (objectType == null)
@@ -232,7 +232,7 @@ namespace Resto.Framework.UI.Common
             if (obj == null)
                 return;
             // определяем индекс объекта 
-            int index = objectsList.IndexOf(obj);
+            var index = objectsList.IndexOf(obj);
             if (index != -1)
                 // обнуляем указатель во внутреннем списке
                 objectsList[index] = null;
@@ -245,7 +245,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="fileName">Имя файла</param>
         public object CreateEmptyDocument(string fileName)
         {
-            object obj = GetOfficeObject();
+            var obj = GetOfficeObject();
             CreateEmptyDocument(obj, fileName);
             return obj;
         }
@@ -303,7 +303,7 @@ namespace Resto.Framework.UI.Common
         /// <returns>true/false в зависимости от принадлежности расширения</returns>
         private bool CheckFileExt(string fileName)
         {
-            string fileExt = Path.GetExtension(fileName).ToUpper();
+            var fileExt = Path.GetExtension(fileName).ToUpper();
             return string.Compare(fileExt, GetFileExt().ToUpper(), StringComparison.Ordinal) == 0;
         }
 
@@ -360,11 +360,11 @@ namespace Resto.Framework.UI.Common
             // fix #4158: Помимо стандартного набора символов, запрещенных для использования 
             // в именах файлов (Path.GetInvalidChars()), приложения Office, в частности Excel,
             // не понимают квадратные кавычки
-            string result = dir + FileHelper.NormalizeFileName(fileName, '_', new[] {'[', ']'});
+            var result = dir + FileHelper.NormalizeFileName(fileName, '_', new[] {'[', ']'});
             // и файлы с названием длиной более 218 символов
             if (result.Length >= MAX_FILE_NAME_LENGTH)
             {
-                string extension = Path.GetExtension(result);
+                var extension = Path.GetExtension(result);
                 result = 
                     result.Substring(0, MAX_FILE_NAME_LENGTH - extension.Length) + 
                     extension;
@@ -399,8 +399,8 @@ namespace Resto.Framework.UI.Common
             if (GuiUtil.ShowYesNoMessageBox(parent, message, Resources.OfficeHelperInformation) == DialogResult.Yes)
             {
                 path = Path.GetDirectoryName(path);
-                string windir = Environment.GetEnvironmentVariable("WINDIR");
-                Process prc = new Process();
+                var windir = Environment.GetEnvironmentVariable("WINDIR");
+                var prc = new Process();
                 prc.StartInfo.FileName = windir + @"\explorer.exe";
                 prc.StartInfo.Arguments = path;
                 prc.Start();

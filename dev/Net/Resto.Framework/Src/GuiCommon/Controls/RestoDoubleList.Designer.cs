@@ -32,9 +32,6 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RestoDoubleList));
-            Resto.Framework.UI.Common.DefaultMenuItemsFactory defaultMenuItemsFactory2 = new Resto.Framework.UI.Common.DefaultMenuItemsFactory();
-            Resto.Framework.UI.Common.DefaultMenuItemsFactory defaultMenuItemsFactory1 = new Resto.Framework.UI.Common.DefaultMenuItemsFactory();
             this.gridFrom = new Resto.Framework.UI.Common.RestoGrid();
             this.gvFirst = new Resto.Framework.UI.Common.RestoGridView();
             this.sbRemove = new DevExpress.XtraEditors.SimpleButton();
@@ -61,21 +58,21 @@ namespace Resto.Framework.UI.Common
             // 
             // gridFrom
             // 
-            resources.ApplyResources(this.gridFrom, "gridFrom");
+            this.gridFrom.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.SetColumnSpan(this.gridFrom, 3);
-            this.gridFrom.ColumnsRemovingAvailable = true;
-            this.gridFrom.EmptyGridLabel = global::Resto.Framework.Properties.Resources.TheListIsEmpty;
+            this.gridFrom.ColumnsRemovingAvailable= true;
+            this.gridFrom.EmbeddedNavigator.Name = "";
+            this.gridFrom.EmptyGridLabel = Resources.TheListIsEmpty;
+            this.gridFrom.Location = new System.Drawing.Point(3, 3);
             this.gridFrom.MainView = this.gvFirst;
-            this.gridFrom.MenuItemsFactory = defaultMenuItemsFactory2;
             this.gridFrom.Name = "gridFrom";
             this.gridFrom.RestoreLayout = true;
             this.tableLayoutPanel1.SetRowSpan(this.gridFrom, 6);
             this.gridFrom.SaveLayout = false;
-            this.gridFrom.ShowAddMenuItem = false;
-            this.gridFrom.ShowClipboardMenu = false;
-            this.gridFrom.ShowContextMenu = false;
-            this.gridFrom.ShowDeleteMenuItem = false;
-            this.gridFrom.ShowEditMenuItem = false;
+            this.gridFrom.Size = new System.Drawing.Size(252, 488);
+            this.gridFrom.TabIndex = 0;
             this.gridFrom.UseMultyColumnSortHelper = false;
             this.gridFrom.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvFirst});
@@ -83,29 +80,20 @@ namespace Resto.Framework.UI.Common
             // 
             // gvFirst
             // 
-            this.gvFirst.AllowCopy = false;
-            this.gvFirst.AllowCut = false;
-            this.gvFirst.AllowPaste = false;
-            this.gvFirst.Appearance.FocusedCell.BackColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.FocusedCell.BackColor")));
-            this.gvFirst.Appearance.FocusedCell.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.FocusedCell.ForeColor")));
+            this.gvFirst.Appearance.FocusedCell.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvFirst.Appearance.FocusedCell.ForeColor = System.Drawing.Color.Black;
             this.gvFirst.Appearance.FocusedCell.Options.UseBackColor = true;
             this.gvFirst.Appearance.FocusedCell.Options.UseForeColor = true;
-            this.gvFirst.Appearance.FocusedRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.FocusedRow.BackColor")));
-            this.gvFirst.Appearance.FocusedRow.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.FocusedRow.ForeColor")));
+            this.gvFirst.Appearance.FocusedRow.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvFirst.Appearance.FocusedRow.ForeColor = System.Drawing.Color.Black;
             this.gvFirst.Appearance.FocusedRow.Options.UseBackColor = true;
             this.gvFirst.Appearance.FocusedRow.Options.UseForeColor = true;
-            this.gvFirst.Appearance.HideSelectionRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.HideSelectionRow.BackColor")));
-            this.gvFirst.Appearance.HideSelectionRow.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.HideSelectionRow.ForeColor")));
+            this.gvFirst.Appearance.HideSelectionRow.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvFirst.Appearance.HideSelectionRow.ForeColor = System.Drawing.Color.Black;
             this.gvFirst.Appearance.HideSelectionRow.Options.UseBackColor = true;
             this.gvFirst.Appearance.HideSelectionRow.Options.UseForeColor = true;
-            this.gvFirst.Appearance.HorzLine.BackColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.HorzLine.BackColor")));
-            this.gvFirst.Appearance.HorzLine.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.HorzLine.ForeColor")));
-            this.gvFirst.Appearance.HorzLine.Options.UseBackColor = true;
-            this.gvFirst.Appearance.HorzLine.Options.UseForeColor = true;
-            this.gvFirst.Appearance.OddRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.OddRow.BackColor")));
-            this.gvFirst.Appearance.OddRow.Options.UseBackColor = true;
-            this.gvFirst.Appearance.SelectedRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.SelectedRow.BackColor")));
-            this.gvFirst.Appearance.SelectedRow.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvFirst.Appearance.SelectedRow.ForeColor")));
+            this.gvFirst.Appearance.SelectedRow.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvFirst.Appearance.SelectedRow.ForeColor = System.Drawing.Color.Black;
             this.gvFirst.Appearance.SelectedRow.Options.UseBackColor = true;
             this.gvFirst.Appearance.SelectedRow.Options.UseForeColor = true;
             this.gvFirst.GridControl = this.gridFrom;
@@ -120,40 +108,51 @@ namespace Resto.Framework.UI.Common
             this.gvFirst.OptionsMenu.EnableColumnMenu = false;
             this.gvFirst.OptionsMenu.EnableFooterMenu = false;
             this.gvFirst.OptionsMenu.EnableGroupPanelMenu = false;
-            this.gvFirst.OptionsView.EnableAppearanceOddRow = true;
             this.gvFirst.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never;
             this.gvFirst.OptionsView.ShowGroupPanel = false;
             this.gvFirst.OptionsView.ShowIndicator = false;
             // 
             // sbRemove
             // 
-            resources.ApplyResources(this.sbRemove, "sbRemove");
+            this.sbRemove.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.sbRemove.Location = new System.Drawing.Point(261, 63);
             this.sbRemove.Name = "sbRemove";
+            this.sbRemove.Size = new System.Drawing.Size(29, 24);
+            this.sbRemove.TabIndex = 5;
+            this.sbRemove.Text = "<";
             this.sbRemove.Click += new System.EventHandler(this.sbRemove_Click);
             // 
             // sbAdd
             // 
-            resources.ApplyResources(this.sbAdd, "sbAdd");
+            this.sbAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.sbAdd.Location = new System.Drawing.Point(261, 33);
             this.sbAdd.Name = "sbAdd";
+            this.sbAdd.Size = new System.Drawing.Size(29, 24);
+            this.sbAdd.TabIndex = 4;
+            this.sbAdd.Text = ">";
             this.sbAdd.Click += new System.EventHandler(this.sbAdd_Click);
             // 
             // gridTo
             // 
-            resources.ApplyResources(this.gridTo, "gridTo");
+            this.gridTo.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.SetColumnSpan(this.gridTo, 3);
             this.gridTo.ColumnsRemovingAvailable = true;
-            this.gridTo.EmptyGridLabel = global::Resto.Framework.Properties.Resources.TheListIsEmpty;
+            this.gridTo.EmbeddedNavigator.Name = "";
+            this.gridTo.EmptyGridLabel = Resources.TheListIsEmpty;
+            this.gridTo.Location = new System.Drawing.Point(296, 3);
             this.gridTo.MainView = this.gvSecond;
-            this.gridTo.MenuItemsFactory = defaultMenuItemsFactory1;
             this.gridTo.Name = "gridTo";
             this.gridTo.RestoreLayout = true;
             this.tableLayoutPanel1.SetRowSpan(this.gridTo, 6);
             this.gridTo.SaveLayout = false;
-            this.gridTo.ShowAddMenuItem = false;
-            this.gridTo.ShowClipboardMenu = false;
-            this.gridTo.ShowContextMenu = false;
-            this.gridTo.ShowDeleteMenuItem = false;
-            this.gridTo.ShowEditMenuItem = false;
+            this.gridTo.Size = new System.Drawing.Size(253, 488);
+            this.gridTo.TabIndex = 8;
             this.gridTo.UseMultyColumnSortHelper = false;
             this.gridTo.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gvSecond});
@@ -161,29 +160,20 @@ namespace Resto.Framework.UI.Common
             // 
             // gvSecond
             // 
-            this.gvSecond.AllowCopy = false;
-            this.gvSecond.AllowCut = false;
-            this.gvSecond.AllowPaste = false;
-            this.gvSecond.Appearance.FocusedCell.BackColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.FocusedCell.BackColor")));
-            this.gvSecond.Appearance.FocusedCell.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.FocusedCell.ForeColor")));
+            this.gvSecond.Appearance.FocusedCell.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvSecond.Appearance.FocusedCell.ForeColor = System.Drawing.Color.Black;
             this.gvSecond.Appearance.FocusedCell.Options.UseBackColor = true;
             this.gvSecond.Appearance.FocusedCell.Options.UseForeColor = true;
-            this.gvSecond.Appearance.FocusedRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.FocusedRow.BackColor")));
-            this.gvSecond.Appearance.FocusedRow.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.FocusedRow.ForeColor")));
+            this.gvSecond.Appearance.FocusedRow.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvSecond.Appearance.FocusedRow.ForeColor = System.Drawing.Color.Black;
             this.gvSecond.Appearance.FocusedRow.Options.UseBackColor = true;
             this.gvSecond.Appearance.FocusedRow.Options.UseForeColor = true;
-            this.gvSecond.Appearance.HideSelectionRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.HideSelectionRow.BackColor")));
-            this.gvSecond.Appearance.HideSelectionRow.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.HideSelectionRow.ForeColor")));
+            this.gvSecond.Appearance.HideSelectionRow.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvSecond.Appearance.HideSelectionRow.ForeColor = System.Drawing.Color.Black;
             this.gvSecond.Appearance.HideSelectionRow.Options.UseBackColor = true;
             this.gvSecond.Appearance.HideSelectionRow.Options.UseForeColor = true;
-            this.gvSecond.Appearance.HorzLine.BackColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.HorzLine.BackColor")));
-            this.gvSecond.Appearance.HorzLine.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.HorzLine.ForeColor")));
-            this.gvSecond.Appearance.HorzLine.Options.UseBackColor = true;
-            this.gvSecond.Appearance.HorzLine.Options.UseForeColor = true;
-            this.gvSecond.Appearance.OddRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.OddRow.BackColor")));
-            this.gvSecond.Appearance.OddRow.Options.UseBackColor = true;
-            this.gvSecond.Appearance.SelectedRow.BackColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.SelectedRow.BackColor")));
-            this.gvSecond.Appearance.SelectedRow.ForeColor = ((System.Drawing.Color)(resources.GetObject("gvSecond.Appearance.SelectedRow.ForeColor")));
+            this.gvSecond.Appearance.SelectedRow.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.gvSecond.Appearance.SelectedRow.ForeColor = System.Drawing.Color.Black;
             this.gvSecond.Appearance.SelectedRow.Options.UseBackColor = true;
             this.gvSecond.Appearance.SelectedRow.Options.UseForeColor = true;
             this.gvSecond.GridControl = this.gridTo;
@@ -198,7 +188,6 @@ namespace Resto.Framework.UI.Common
             this.gvSecond.OptionsMenu.EnableColumnMenu = false;
             this.gvSecond.OptionsMenu.EnableFooterMenu = false;
             this.gvSecond.OptionsMenu.EnableGroupPanelMenu = false;
-            this.gvSecond.OptionsView.EnableAppearanceOddRow = true;
             this.gvSecond.OptionsView.ShowFilterPanelMode = DevExpress.XtraGrid.Views.Base.ShowFilterPanelMode.Never;
             this.gvSecond.OptionsView.ShowGroupPanel = false;
             this.gvSecond.OptionsView.ShowIndicator = false;
@@ -206,11 +195,12 @@ namespace Resto.Framework.UI.Common
             // teFilterFrom
             // 
             this.teFilterFrom.AllowNegativNumber = true;
-            this.teFilterFrom.AllowNullInput = DevExpress.Utils.DefaultBoolean.True;
-            resources.ApplyResources(this.teFilterFrom, "teFilterFrom");
+            this.teFilterFrom.AllowNullInput = DefaultBoolean.True;
+            this.teFilterFrom.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.teFilterFrom.DataType = Resto.Framework.UI.Common.DataType.Text;
-            this.teFilterFrom.ErrorCaption = global::Resto.Framework.Properties.Resources.InputError;
-            this.teFilterFrom.ErrorMessage = global::Resto.Framework.Properties.Resources.IncorrectlyEnteredData;
+            this.teFilterFrom.ErrorCaption = Resources.InputError;
+            this.teFilterFrom.ErrorMessage = Resources.IncorrectlyEnteredData;
+            this.teFilterFrom.Location = new System.Drawing.Point(43, 499);
             this.teFilterFrom.MaxDecimalValue = new decimal(new int[] {
             100000000,
             0,
@@ -221,50 +211,46 @@ namespace Resto.Framework.UI.Common
             0,
             0,
             -2147483648});
+            this.teFilterFrom.EditValue = "";
             this.teFilterFrom.Name = "teFilterFrom";
-            this.teFilterFrom.Properties.AllowNegativNumber = true;
-            this.teFilterFrom.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.True;
-            this.teFilterFrom.Properties.Appearance.BackColor = ((System.Drawing.Color)(resources.GetObject("teFilterFrom.Properties.Appearance.BackColor")));
+            this.teFilterFrom.Properties.Appearance.BackColor = System.Drawing.SystemColors.Window;
             this.teFilterFrom.Properties.Appearance.Options.UseBackColor = true;
-            this.teFilterFrom.Properties.ClearValueOnProprtiesChange = false;
-            this.teFilterFrom.Properties.DataType = Resto.Framework.UI.Common.DataType.Text;
-            this.teFilterFrom.Properties.ErrorCaption = global::Resto.Framework.Properties.Resources.InputError;
-            this.teFilterFrom.Properties.ErrorMessage = global::Resto.Framework.Properties.Resources.IncorrectlyEnteredData;
-            this.teFilterFrom.Properties.MaxDecimalValue = new decimal(new int[] {
-            100000000,
-            0,
-            0,
-            0});
             this.teFilterFrom.Properties.MaxLength = 100;
-            this.teFilterFrom.Properties.MinDecimalValue = new decimal(new int[] {
-            100000000,
-            0,
-            0,
-            -2147483648});
-            this.teFilterFrom.Properties.SelectAllOnEnter = true;
             this.teFilterFrom.SelectAllOnEnter = true;
+            this.teFilterFrom.Size = new System.Drawing.Size(94, 20);
+            this.teFilterFrom.TabIndex = 2;
             this.teFilterFrom.EditValueChanged += new System.EventHandler(this.teFilterFrom_EditValueChanged);
             // 
             // sbFilterFromClear
             // 
-            resources.ApplyResources(this.sbFilterFromClear, "sbFilterFromClear");
+            this.sbFilterFromClear.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.sbFilterFromClear.Location = new System.Drawing.Point(143, 499);
             this.sbFilterFromClear.Name = "sbFilterFromClear";
+            this.sbFilterFromClear.Size = new System.Drawing.Size(75, 20);
+            this.sbFilterFromClear.TabIndex = 3;
+            this.sbFilterFromClear.Text = Resources.Clean;
             this.sbFilterFromClear.Click += new System.EventHandler(this.sbFilterFromClear_Click);
             // 
             // sbFilterToClear
             // 
-            resources.ApplyResources(this.sbFilterToClear, "sbFilterToClear");
+            this.sbFilterToClear.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.sbFilterToClear.Location = new System.Drawing.Point(436, 499);
             this.sbFilterToClear.Name = "sbFilterToClear";
+            this.sbFilterToClear.Padding = new System.Windows.Forms.Padding(5);
+            this.sbFilterToClear.Size = new System.Drawing.Size(75, 20);
+            this.sbFilterToClear.TabIndex = 11;
+            this.sbFilterToClear.Text = Resources.Clean;
             this.sbFilterToClear.Click += new System.EventHandler(this.sbFilterToClear_Click);
             // 
             // teFilterTo
             // 
             this.teFilterTo.AllowNegativNumber = true;
-            this.teFilterTo.AllowNullInput = DevExpress.Utils.DefaultBoolean.True;
-            resources.ApplyResources(this.teFilterTo, "teFilterTo");
+            this.teFilterTo.AllowNullInput = DefaultBoolean.True;
+            this.teFilterTo.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.teFilterTo.DataType = Resto.Framework.UI.Common.DataType.Text;
-            this.teFilterTo.ErrorCaption = global::Resto.Framework.Properties.Resources.InputError;
-            this.teFilterTo.ErrorMessage = global::Resto.Framework.Properties.Resources.IncorrectlyEnteredData;
+            this.teFilterTo.ErrorCaption = Resources.InputError;
+            this.teFilterTo.ErrorMessage = Resources.IncorrectlyEnteredData;
+            this.teFilterTo.Location = new System.Drawing.Point(336, 499);
             this.teFilterTo.MaxDecimalValue = new decimal(new int[] {
             100000000,
             0,
@@ -275,45 +261,50 @@ namespace Resto.Framework.UI.Common
             0,
             0,
             -2147483648});
+            this.teFilterTo.EditValue = "";
             this.teFilterTo.Name = "teFilterTo";
-            this.teFilterTo.Properties.AllowNegativNumber = true;
-            this.teFilterTo.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.True;
-            this.teFilterTo.Properties.Appearance.BackColor = ((System.Drawing.Color)(resources.GetObject("teFilterTo.Properties.Appearance.BackColor")));
+            this.teFilterTo.Properties.Appearance.BackColor = System.Drawing.SystemColors.Window;
             this.teFilterTo.Properties.Appearance.Options.UseBackColor = true;
-            this.teFilterTo.Properties.ClearValueOnProprtiesChange = false;
-            this.teFilterTo.Properties.DataType = Resto.Framework.UI.Common.DataType.Text;
-            this.teFilterTo.Properties.ErrorCaption = global::Resto.Framework.Properties.Resources.InputError;
-            this.teFilterTo.Properties.ErrorMessage = global::Resto.Framework.Properties.Resources.IncorrectlyEnteredData;
-            this.teFilterTo.Properties.MaxDecimalValue = new decimal(new int[] {
-            100000000,
-            0,
-            0,
-            0});
             this.teFilterTo.Properties.MaxLength = 100;
-            this.teFilterTo.Properties.MinDecimalValue = new decimal(new int[] {
-            100000000,
-            0,
-            0,
-            -2147483648});
-            this.teFilterTo.Properties.SelectAllOnEnter = true;
             this.teFilterTo.SelectAllOnEnter = true;
+            this.teFilterTo.Size = new System.Drawing.Size(94, 20);
+            this.teFilterTo.TabIndex = 10;
             this.teFilterTo.EditValueChanged += new System.EventHandler(this.teFilterTo_EditValueChanged);
             // 
             // sbAddAll
             // 
-            resources.ApplyResources(this.sbAddAll, "sbAddAll");
+            this.sbAddAll.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.sbAddAll.Location = new System.Drawing.Point(261, 93);
             this.sbAddAll.Name = "sbAddAll";
+            this.sbAddAll.Size = new System.Drawing.Size(29, 24);
+            this.sbAddAll.TabIndex = 6;
+            this.sbAddAll.Text = ">>";
             this.sbAddAll.Click += new System.EventHandler(this.sbAddAll_Click);
             // 
             // sbRemoveAll
             // 
-            resources.ApplyResources(this.sbRemoveAll, "sbRemoveAll");
+            this.sbRemoveAll.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.sbRemoveAll.Location = new System.Drawing.Point(261, 123);
             this.sbRemoveAll.Name = "sbRemoveAll";
+            this.sbRemoveAll.Size = new System.Drawing.Size(29, 24);
+            this.sbRemoveAll.TabIndex = 7;
+            this.sbRemoveAll.Text = "<<";
             this.sbRemoveAll.Click += new System.EventHandler(this.sbRemoveAll_Click);
             // 
             // tableLayoutPanel1
             // 
-            resources.ApplyResources(this.tableLayoutPanel1, "tableLayoutPanel1");
+            this.tableLayoutPanel1.ColumnCount = 7;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.Controls.Add(this.sbRemoveAll, 3, 4);
             this.tableLayoutPanel1.Controls.Add(this.sbAddAll, 3, 3);
             this.tableLayoutPanel1.Controls.Add(this.sbRemove, 3, 2);
@@ -326,26 +317,47 @@ namespace Resto.Framework.UI.Common
             this.tableLayoutPanel1.Controls.Add(this.gridTo, 4, 0);
             this.tableLayoutPanel1.Controls.Add(this.labelControl1, 0, 6);
             this.tableLayoutPanel1.Controls.Add(this.labelControl2, 4, 6);
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 6;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(552, 524);
+            this.tableLayoutPanel1.TabIndex = 0;
             // 
             // labelControl1
             // 
-            resources.ApplyResources(this.labelControl1, "labelControl1");
+            this.labelControl1.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelControl1.Location = new System.Drawing.Point(3, 502);
             this.labelControl1.Name = "labelControl1";
+            this.labelControl1.Size = new System.Drawing.Size(34, 13);
+            this.labelControl1.TabIndex = 1;
+            this.labelControl1.Text = Resources.Search;
             // 
             // labelControl2
             // 
-            resources.ApplyResources(this.labelControl2, "labelControl2");
+            this.labelControl2.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.labelControl2.Location = new System.Drawing.Point(296, 502);
             this.labelControl2.Name = "labelControl2";
+            this.labelControl2.Size = new System.Drawing.Size(34, 13);
+            this.labelControl2.TabIndex = 9;
+            this.labelControl2.Text = Resources.Search;
             // 
             // RestoDoubleList
             // 
-            this.Appearance.BackColor = ((System.Drawing.Color)(resources.GetObject("RestoDoubleList.Appearance.BackColor")));
+            this.Appearance.BackColor = System.Drawing.Color.Transparent;
             this.Appearance.Options.UseBackColor = true;
-            resources.ApplyResources(this, "$this");
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "RestoDoubleList";
+            this.Size = new System.Drawing.Size(552, 524);
             ((System.ComponentModel.ISupportInitialize)(this.gridFrom)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvFirst)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridTo)).EndInit();

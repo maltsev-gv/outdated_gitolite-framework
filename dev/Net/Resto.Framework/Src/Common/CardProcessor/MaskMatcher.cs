@@ -108,7 +108,7 @@ namespace Resto.Framework.Common.CardProcessor
             private static void AddRegexItem(StringBuilder buffer, string inputString, ref int index, Func<char, string> regexReplacment, bool isCapture)
             {
                 var symbol = inputString[index];
-                int k = index;
+                var k = index;
                 while (k < inputString.Length && inputString[k] == symbol)
                     k++;
                 buffer.AppendFormat(isCapture ? "({0}{{{1}}})" : "{0}{{{1}}}", regexReplacment(symbol), k - index);

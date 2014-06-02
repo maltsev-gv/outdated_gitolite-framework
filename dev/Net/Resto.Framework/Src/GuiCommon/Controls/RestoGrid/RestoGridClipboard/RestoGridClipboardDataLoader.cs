@@ -3,9 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 using DevExpress.Data;
+using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using JetBrains.Annotations;
 
@@ -44,28 +44,28 @@ namespace Resto.Framework.UI.Common
             gridView = view;
             columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
 
-            IList dataSource = GetDataSource() as IList;
+            var dataSource = GetDataSource() as IList;
             if (dataSource == null || !(dataSource.GetType().IsGenericType))
             {
                 throw new Exception("gridView dataSource isn't List<T>");
             }
 
-            Type[] genericArguments = dataSource.GetType().GetGenericArguments();
+            var genericArguments = dataSource.GetType().GetGenericArguments();
             if (genericArguments.Length < 1)
             {
                 return new List<int>();
             }
 
-            List<object> pastedData = new List<object>();
+            var pastedData = new List<object>();
 
-            foreach (Dictionary<string, object> record in clipboardData.DataSource)
+            foreach (var record in clipboardData.DataSource)
             {
                 if (record.Count == 0)
                 {
                     continue;
                 }
-                Type type = instanceType ?? genericArguments[0];
-                object data = CreateObject(type, record);
+                var type = instanceType ?? genericArguments[0];
+                var data = CreateObject(type, record);
                 pastedData.Add(data);
             }
             return PasteData(pastedData, clipboard);
@@ -77,20 +77,20 @@ namespace Resto.Framework.UI.Common
 
         protected virtual List<int> PasteData(List<object> pastedRecords, RestoGridClipboard clipboard)
         {
-            List<int> result = new List<int>();
-            int fRowIndex = gridView.FocusedRowHandle;
+            var result = new List<int>();
+            var fRowIndex = gridView.FocusedRowHandle;
             
-            if (fRowIndex == DevExpress.XtraGrid.GridControl.NewItemRowHandle)
+            if (fRowIndex == GridControl.NewItemRowHandle)
             {
                 fRowIndex = gridView.RowCount - 1;
             }
 
             if (fRowIndex < 0)
                 fRowIndex = 0;
-            IList dataSource = gridView.DataSource as IList;
+            var dataSource = gridView.DataSource as IList;
             if (dataSource != null)
             {
-                foreach (object obj in pastedRecords)
+                foreach (var obj in pastedRecords)
                 {
                     var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
                     
@@ -100,7 +100,7 @@ namespace Resto.Framework.UI.Common
                     {
                         dataSource.Insert(fRowIndex, obj);
                         fRowIndex++;
-                        int ind = dataSource.IndexOf(obj);
+                        var ind = dataSource.IndexOf(obj);
                         if (ind > -1)
                         {
                             result.Add(ind);
@@ -114,23 +114,23 @@ namespace Resto.Framework.UI.Common
 
         protected virtual object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
         {
-            object result = Activator.CreateInstance(gridDataSourceType, true);
+            var result = Activator.CreateInstance(gridDataSourceType, true);
             try
             {
                 if (result is IClipboardDataRecord)
                 {
                     (result as IClipboardDataRecord).ClipboardStartPasteRecord();
                 }
-                foreach (KeyValuePair<string, object> element in record)
+                foreach (var element in record)
                 {
-                    IRestoGridClipboardColumn column = columns.Find(col => element.Key.Equals(
+                    var column = columns.Find(col => element.Key.Equals(
                                                                                col.BoundedDataId,
                                                                                StringComparison.CurrentCultureIgnoreCase));
                     if (column == null)
                     {
                         continue;
                     }
-                    string fieldName = !string.IsNullOrEmpty(column.BoundedDataId) && column.Column.UnboundType != UnboundColumnType.Bound 
+                    var fieldName = !string.IsNullOrEmpty(column.BoundedDataId) && column.Column.UnboundType != UnboundColumnType.Bound 
                                         ? column.BoundedDataId : column.Column.FieldName;
                     if (column.AllowPaste)
                     {
@@ -150,7 +150,7 @@ namespace Resto.Framework.UI.Common
 
         private object GetDataSource()
         {
-            object dataSource = gridView.DataSource;
+            var dataSource = gridView.DataSource;
             if (dataSource is BindingSource)
             {
                 return (dataSource as BindingSource).DataSource;
@@ -163,9 +163,9 @@ namespace Resto.Framework.UI.Common
 
         private static void SetValueToObject(object data, object value, string fieldName)
         {
-            Type dataType = data.GetType();
-            PropertyInfo[] dataProperties = dataType.GetProperties();
-            foreach (PropertyInfo properties in dataProperties)
+            var dataType = data.GetType();
+            var dataProperties = dataType.GetProperties();
+            foreach (var properties in dataProperties)
             {
                 if (properties.Name == fieldName && properties.CanWrite)
                 {

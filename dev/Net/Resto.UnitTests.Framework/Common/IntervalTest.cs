@@ -19,7 +19,7 @@ namespace Resto.UnitTests.Framework.Common
         [ExpectedException(typeof(ArgumentException))]
         public void Interval_Ctor_ArgumentException_StartGreaterThanEnd()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             new Interval<DateTime>(now.AddDays(1), now);
         }
         
@@ -27,7 +27,7 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Ctor_Success()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
             var start = now;
             var end = now.AddDays(1);
@@ -41,7 +41,7 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Ctor_CreateOnePointInterval_Success()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             var interval = new Interval<DateTime>(now, now);
             Assert.AreEqual(now, interval.Start);
             Assert.AreEqual(now, interval.End);
@@ -55,9 +55,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_True_ProperlyIncluded()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
             Assert.IsTrue(testingInterval.IsIncluded(paramInterval));
         }
 
@@ -65,11 +65,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_True_ImproperlyIncluded_TwoIntervalsEquals()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, end);
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var testingInterval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(start, end);
             Assert.IsTrue(testingInterval.IsIncluded(paramInterval));
         }
 
@@ -77,12 +77,12 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_True_ProperlyIncluded_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, end.AddMilliseconds(10));
+            var testingInterval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(start, end.AddMilliseconds(10));
 
             Assert.IsTrue(testingInterval.IsIncluded(paramInterval));
         }
@@ -91,12 +91,12 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_True_ProperlyIncluded_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start.AddMilliseconds(-10), end);
+            var testingInterval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(start.AddMilliseconds(-10), end);
 
             Assert.IsTrue(testingInterval.IsIncluded(paramInterval));
         }
@@ -105,9 +105,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_False_ProperlyIncludes()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
             Assert.IsFalse(testingInterval.IsIncluded(paramInterval));
         }
 
@@ -115,9 +115,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_False_ProperlyIntersects()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(+23));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(+23));
             Assert.IsFalse(testingInterval.IsIncluded(paramInterval));
         }
 
@@ -125,9 +125,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_False_ProperlyIntersects_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(24));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(24));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
             Assert.IsFalse(testingInterval.IsIncluded(paramInterval));
         }
 
@@ -135,9 +135,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_False_ProperlyIntersects_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(25));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var now = DateTime.Now;
+            var interval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(25));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
             Assert.IsFalse(interval.IsIncluded(paramInterval));
         }
 
@@ -149,8 +149,8 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Point_IsIncluded_True_ProperlyIncluded()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(12));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(12));
 
             var start = now.AddMilliseconds(-24);
             var end = now.AddMilliseconds(24);
@@ -162,11 +162,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_True_ImproperlyIncluded_TwoIntervalsEquals()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
+            var testingInterval = new Interval<DateTime>(start, end);
 
             Assert.IsTrue(testingInterval.IsIncluded(start, end));
         }
@@ -175,11 +175,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_True_ProperlyIncluded_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
+            var testingInterval = new Interval<DateTime>(start, end);
 
             var paramEnd = end.AddMilliseconds(10);
 
@@ -190,11 +190,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_True_ProperlyIncluded_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
+            var testingInterval = new Interval<DateTime>(start, end);
 
             var paramStart = start.AddMilliseconds(-10);
 
@@ -205,8 +205,8 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_False_ProperlyIncludes()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
 
             var start = now.AddMilliseconds(-12);
             var end = now.AddMilliseconds(+12);
@@ -218,9 +218,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_False_ProperlyIntersects()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
 
             var start = now.AddMilliseconds(-25);
             var end = now.AddMilliseconds(+23);
@@ -233,11 +233,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_False_ProperlyIntersects_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
             var end = now.AddMilliseconds(24);
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), end);
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), end);
 
             var paramStart = now.AddMilliseconds(-24);
 
@@ -247,11 +247,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_IsIncluded_Point_False_ProperlyIntersects_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
             var start = now.AddMilliseconds(-24);
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, now.AddMilliseconds(25));
+            var testingInterval = new Interval<DateTime>(start, now.AddMilliseconds(25));
 
             var paramEnd = now.AddMilliseconds(24);
 
@@ -266,10 +266,10 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_True_ProperlyIncludes()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(12));
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(12));
 
             Assert.IsTrue(testingInterval.Includes(paramInterval));
         }
@@ -278,11 +278,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_True_ImproperlyIncludes_TwoIntervalsEquals()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, end);
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var testingInterval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(start, end);
             Assert.IsTrue(testingInterval.Includes(paramInterval));
         }
 
@@ -290,12 +290,12 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_True_ProperlyIncludes_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end.AddMilliseconds(10));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, end);
+            var testingInterval = new Interval<DateTime>(start, end.AddMilliseconds(10));
+            var paramInterval = new Interval<DateTime>(start, end);
 
             Assert.IsTrue(testingInterval.Includes(paramInterval));
         }
@@ -304,12 +304,12 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_True_ProperlyIncludes_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start.AddMilliseconds(-10), end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, end);
+            var testingInterval = new Interval<DateTime>(start.AddMilliseconds(-10), end);
+            var paramInterval = new Interval<DateTime>(start, end);
 
             Assert.IsTrue(testingInterval.Includes(paramInterval));
         }
@@ -318,9 +318,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_False_ProperlyIncluded()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
 
             Assert.IsFalse(testingInterval.Includes(paramInterval));
         }
@@ -329,9 +329,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_False_ProperlyIntersects()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(23));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(23));
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
 
             Assert.IsFalse(testingInterval.Includes(paramInterval));
         }
@@ -340,11 +340,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_False_ProperlyIntersects_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             var end = now.AddMilliseconds(24);
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(-25), end);
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), end);
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(-25), end);
 
             Assert.IsFalse(testingInterval.Includes(paramInterval));
         }
@@ -353,10 +353,10 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_False_ProperlyIntersects_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             var start = now.AddMilliseconds(-24);
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, now.AddMilliseconds(24));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, now.AddMilliseconds(25));
+            var testingInterval = new Interval<DateTime>(start, now.AddMilliseconds(24));
+            var paramInterval = new Interval<DateTime>(start, now.AddMilliseconds(25));
 
             Assert.IsFalse(testingInterval.Includes(paramInterval));
         }
@@ -369,9 +369,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_True_ProperlyIncludes()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-24), now.AddMilliseconds(24));
 
             var start = now.AddMilliseconds(-12);
             var end = now.AddMilliseconds(+12);
@@ -383,11 +383,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_True_ImproperlyIncludes_TwoIntervalsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end);
+            var testingInterval = new Interval<DateTime>(start, end);
 
             Assert.IsTrue(testingInterval.Includes(start, end));
         }
@@ -396,11 +396,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_True_ProperlyIncludes_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start, end.AddMilliseconds(10));
+            var testingInterval = new Interval<DateTime>(start, end.AddMilliseconds(10));
 
             Assert.IsTrue(testingInterval.Includes(start, end));
         }
@@ -409,11 +409,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_True_ProperlyIncludes_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
-            DateTime start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
-            DateTime end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
+            var now = DateTime.Now;
+            var start = now.AddMilliseconds(Rand.GetRandomInt32(10, 50));
+            var end = now.AddMilliseconds(Rand.GetRandomInt32(51, 100));
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(start.AddMilliseconds(-10), end);
+            var testingInterval = new Interval<DateTime>(start.AddMilliseconds(-10), end);
 
             Assert.IsTrue(testingInterval.Includes(start, end));
         }
@@ -422,8 +422,8 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_False_ProperlyIncluded()
         {
-            DateTime now = DateTime.Now;
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
+            var now = DateTime.Now;
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-12), now.AddMilliseconds(+12));
 
             var start = now.AddMilliseconds(-24);
             var end = now.AddMilliseconds(24);
@@ -435,9 +435,9 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_False_ProperlyIntersects()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
-            Interval<DateTime> testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(+23));
+            var testingInterval = new Interval<DateTime>(now.AddMilliseconds(-25), now.AddMilliseconds(+23));
 
             var start = now.AddMilliseconds(-24);
             var end = now.AddMilliseconds(24);
@@ -449,11 +449,11 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_False_ProperlyIntersects_EndPointsEqual()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
 
             var end = now.AddMilliseconds(24);
 
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(-24), end);
+            var interval = new Interval<DateTime>(now.AddMilliseconds(-24), end);
 
             var start = now.AddMilliseconds(-25);
 
@@ -464,10 +464,10 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Includes_Point_False_ProperlyIntersects_StartPointsEqual()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             var start = now.AddMilliseconds(-24);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, now.AddMilliseconds(24));
+            var interval = new Interval<DateTime>(start, now.AddMilliseconds(24));
             var paramEnd = now.AddMilliseconds(25);
 
             Assert.IsFalse(interval.Includes(start, paramEnd));
@@ -483,7 +483,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(-Rand.GetRandomInt32(6, 10)),
+            var interval = new Interval<DateTime>(now.AddMilliseconds(-Rand.GetRandomInt32(6, 10)),
                                                                  now.AddMilliseconds(Rand.GetRandomInt32(6, 10)));
 
             var point = now.AddMilliseconds(Rand.GetRandomInt32(-5, 5));
@@ -498,7 +498,7 @@ namespace Resto.UnitTests.Framework.Common
             var now = DateTime.Now;
 
             var start = now.AddMilliseconds(-Rand.GetRandomInt32(1, 10));
-            Interval<DateTime> interval = new Interval<DateTime>(start,
+            var interval = new Interval<DateTime>(start,
                                                                  now.AddMilliseconds(Rand.GetRandomInt32(1, 10)));
 
             Assert.IsTrue(interval.Includes(start));
@@ -512,7 +512,7 @@ namespace Resto.UnitTests.Framework.Common
 
             var start = now.AddMilliseconds(-Rand.GetRandomInt32(1, 10));
             var end = now.AddMilliseconds(Rand.GetRandomInt32(1, 10));
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
             Assert.IsTrue(interval.Includes(end));
         }
@@ -523,7 +523,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
 
             Assert.IsTrue(interval.Includes(now));
         }
@@ -533,7 +533,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(-Rand.GetRandomInt32(1, 10)),
+            var interval = new Interval<DateTime>(now.AddMilliseconds(-Rand.GetRandomInt32(1, 10)),
                                                                  now.AddMilliseconds(Rand.GetRandomInt32(1, 10)));
 
             var point = now.AddMilliseconds(-Rand.GetRandomInt32(11, 20));
@@ -547,7 +547,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(-Rand.GetRandomInt32(1, 10)),
+            var interval = new Interval<DateTime>(now.AddMilliseconds(-Rand.GetRandomInt32(1, 10)),
                                                                  now.AddMilliseconds(Rand.GetRandomInt32(1, 10)));
 
             var point = now.AddMilliseconds(Rand.GetRandomInt32(11, 20));
@@ -561,7 +561,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
 
             var point = now.AddMilliseconds(-Rand.GetRandomInt32(1, 20));
 
@@ -574,7 +574,7 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
 
             var point = now.AddMilliseconds(Rand.GetRandomInt32(1, 20));
 
@@ -589,10 +589,10 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(-5, -1)),
+            var interval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(-5, -1)),
                                                                  now.AddMilliseconds(Rand.GetRandomInt32(1, 1000)));
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(-20, -10)),
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(-20, -10)),
                                                                       now.AddMilliseconds(Rand.GetRandomInt32(-10, -6)));
 
             Assert.IsFalse(interval.Intersects(paramInterval));
@@ -605,10 +605,10 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(-5, -1)),
+            var interval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(-5, -1)),
                                                                  now.AddMilliseconds(Rand.GetRandomInt32(1, 1000)));
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(1001, 1010)),
+            var paramInterval = new Interval<DateTime>(now.AddMilliseconds(Rand.GetRandomInt32(1001, 1010)),
                                                                       now.AddMilliseconds(Rand.GetRandomInt32(1010, 1020)));
 
             Assert.IsFalse(interval.Intersects(paramInterval));
@@ -625,9 +625,9 @@ namespace Resto.UnitTests.Framework.Common
 
             var end = now.AddMilliseconds(Rand.GetRandomInt32(1, 1000));
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(start, end);
 
             Assert.IsTrue(interval.Intersects(paramInterval));
             Assert.IsTrue(paramInterval.Intersects(interval));
@@ -645,8 +645,8 @@ namespace Resto.UnitTests.Framework.Common
             var paramStart = start.AddMilliseconds(Rand.GetRandomInt32(-4, 1));
             var paramEnd = end.AddMilliseconds(Rand.GetRandomInt32(0, 9));
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(paramStart, paramEnd);
+            var interval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(paramStart, paramEnd);
 
             Assert.IsTrue(interval.Intersects(paramInterval));
             Assert.IsTrue(paramInterval.Intersects(interval));
@@ -663,8 +663,8 @@ namespace Resto.UnitTests.Framework.Common
             var start = paramStart.AddMilliseconds(Rand.GetRandomInt32(-4, 1));
             var end = paramEnd.AddMilliseconds(Rand.GetRandomInt32(0, 9));
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(paramStart, paramEnd);
+            var interval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(paramStart, paramEnd);
 
             Assert.IsTrue(interval.Intersects(paramInterval));
             Assert.IsTrue(paramInterval.Intersects(interval));
@@ -674,15 +674,15 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Intersects_True_ProperlyIntersection_FromLeftSide()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             var start = now.AddMilliseconds(Rand.GetRandomInt32(-100, -20));
             var end = now.AddMilliseconds(Rand.GetRandomInt32(0, 10));
 
             var paramStart = start.AddMilliseconds(Rand.GetRandomInt32(-10, 1));
             var paramEnd = start.AddMilliseconds(Rand.GetRandomInt32(0, 10));
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(paramStart, paramEnd);
+            var interval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(paramStart, paramEnd);
 
             Assert.IsTrue(interval.Intersects(paramInterval));
             Assert.IsTrue(paramInterval.Intersects(interval));
@@ -692,15 +692,15 @@ namespace Resto.UnitTests.Framework.Common
         [Test]
         public void Interval_Intersects_ProperlyIntersection_FromRightSide_True()
         {
-            DateTime now = DateTime.Now;
+            var now = DateTime.Now;
             var start = now.AddMilliseconds(Rand.GetRandomInt32(-100, -20));
             var end = now.AddMilliseconds(Rand.GetRandomInt32(0, 10));
 
             var paramStart = end.AddMilliseconds(Rand.GetRandomInt32(-10, 1));
             var paramEnd = end.AddMilliseconds(Rand.GetRandomInt32(0, 10));
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(paramStart, paramEnd);
+            var interval = new Interval<DateTime>(start, end);
+            var paramInterval = new Interval<DateTime>(paramStart, paramEnd);
 
             Assert.IsTrue(interval.Intersects(paramInterval));
             Assert.IsTrue(paramInterval.Intersects(interval));
@@ -712,8 +712,8 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
-            Interval<DateTime> paramInterval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
+            var paramInterval = new Interval<DateTime>(now, now);
 
             Assert.IsTrue(interval.Intersects(paramInterval));
         }
@@ -724,11 +724,11 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
 
             var paramPoint = now.AddMilliseconds(Rand.GetRandomInt32(-10, -1));
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(paramPoint, paramPoint);
+            var paramInterval = new Interval<DateTime>(paramPoint, paramPoint);
 
             Assert.IsFalse(interval.Intersects(paramInterval));
             Assert.IsFalse(paramInterval.Intersects(interval));
@@ -740,11 +740,11 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
 
             var paramPoint = now.AddMilliseconds(Rand.GetRandomInt32(1, 10));
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(paramPoint, paramPoint);
+            var paramInterval = new Interval<DateTime>(paramPoint, paramPoint);
 
             Assert.IsFalse(interval.Intersects(paramInterval));
             Assert.IsFalse(paramInterval.Intersects(interval));
@@ -757,9 +757,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddMilliseconds(-10);
             var end = now.AddMilliseconds(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
             
-            Interval<DateTime> paramInterval = new Interval<DateTime>(start.AddMilliseconds(Rand.GetRandomInt32(-3, 1)),
+            var paramInterval = new Interval<DateTime>(start.AddMilliseconds(Rand.GetRandomInt32(-3, 1)),
                                                                       end.AddMilliseconds(Rand.GetRandomInt32(0, 5)));
 
             var subtracted = interval.Subtract(paramInterval);
@@ -774,7 +774,7 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddDays(-10);
             var end = now.AddDays(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
             var subtracted = interval.Subtract(interval);
             Assert.AreEqual(0, subtracted.Count);
@@ -787,9 +787,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddMilliseconds(-10);
             var end = now.AddMilliseconds(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
             
-            Interval<DateTime> paramInterval = new Interval<DateTime>(
+            var paramInterval = new Interval<DateTime>(
                                                 start.AddMilliseconds(Rand.GetRandomInt32(-10, -5)), 
                                                 start);
 
@@ -806,9 +806,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddMilliseconds(-10);
             var end = now.AddMilliseconds(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(
+            var paramInterval = new Interval<DateTime>(
                                     start.AddMilliseconds(Rand.GetRandomInt32(-10, -5)),
                                     start.AddMilliseconds(Rand.GetRandomInt32(-6, 1)));
 
@@ -825,9 +825,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddMilliseconds(-10);
             var end = now.AddMilliseconds(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(
+            var paramInterval = new Interval<DateTime>(
                                     start.AddMilliseconds(Rand.GetRandomInt32(-10, 1)),
                                     start.AddMilliseconds(Rand.GetRandomInt32(1, 5)));
 
@@ -844,9 +844,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddDays(-10);
             var end = now.AddDays(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(
+            var paramInterval = new Interval<DateTime>(
                                     start.AddDays(Rand.GetRandomInt32(1, 5)),
                                     start.AddDays(Rand.GetRandomInt32(6, 10)));
 
@@ -864,10 +864,10 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddDays(-10);
             var end = now.AddDays(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
             var point = start.AddDays(Rand.GetRandomInt32(1, 5));
-            Interval<DateTime> paramInterval = new Interval<DateTime>(point, point);
+            var paramInterval = new Interval<DateTime>(point, point);
 
             var subtracted = interval.Subtract(paramInterval);
 
@@ -883,9 +883,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddMilliseconds(-10);
             var end = now.AddMilliseconds(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(
+            var paramInterval = new Interval<DateTime>(
                                     start.AddMilliseconds(Rand.GetRandomInt32(1, 5)),
                                     end.AddMilliseconds(Rand.GetRandomInt32(0, 3)));
 
@@ -902,9 +902,9 @@ namespace Resto.UnitTests.Framework.Common
             var start = now.AddMilliseconds(-10);
             var end = now.AddMilliseconds(10);
 
-            Interval<DateTime> interval = new Interval<DateTime>(start, end);
+            var interval = new Interval<DateTime>(start, end);
 
-            Interval<DateTime> paramInterval = new Interval<DateTime>(
+            var paramInterval = new Interval<DateTime>(
                                     end.AddMilliseconds(Rand.GetRandomInt32(0, 3)),
                                     end.AddMilliseconds(Rand.GetRandomInt32(2, 5)));
 
@@ -917,14 +917,14 @@ namespace Resto.UnitTests.Framework.Common
         public void Interval_IsPoint_True()
         {
             var now = DateTime.Now;
-            Interval<DateTime> interval = new Interval<DateTime>(now, now);
+            var interval = new Interval<DateTime>(now, now);
             Assert.IsTrue(interval.IsPoint);
         }
 
         public void Interval_IsPoint_False()
         {
             var now = DateTime.Now;
-            Interval<DateTime> interval = new Interval<DateTime>(now, now.AddDays(Rand.GetRandomInt32(1, 100)));
+            var interval = new Interval<DateTime>(now, now.AddDays(Rand.GetRandomInt32(1, 100)));
             Assert.IsFalse(interval.IsPoint);
         }
 
@@ -933,8 +933,8 @@ namespace Resto.UnitTests.Framework.Common
             var now = DateTime.Now;
             var end = now.AddDays(Rand.GetRandomInt32(1, 100));
             
-            Interval<DateTime> interval1 = new Interval<DateTime>(now, end);
-            Interval<DateTime> interval2 = new Interval<DateTime>(now, end);
+            var interval1 = new Interval<DateTime>(now, end);
+            var interval2 = new Interval<DateTime>(now, end);
             
             Assert.IsTrue(interval1.Equals(interval2));
             Assert.IsTrue(interval2.Equals(interval1));
@@ -947,8 +947,8 @@ namespace Resto.UnitTests.Framework.Common
             var end1 = now.AddDays(Rand.GetRandomInt32(1, 10));
             var end2 = now.AddDays(Rand.GetRandomInt32(11, 100));
 
-            Interval<DateTime> interval1 = new Interval<DateTime>(now, end1);
-            Interval<DateTime> interval2 = new Interval<DateTime>(now, end2);
+            var interval1 = new Interval<DateTime>(now, end1);
+            var interval2 = new Interval<DateTime>(now, end2);
 
             Assert.IsFalse(interval1.Equals(interval2));
         }
@@ -957,8 +957,8 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
             
-            Interval<DateTime> interval1 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(1, 5)), now);
-            Interval<DateTime> interval2 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(6, 10)), now);
+            var interval1 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(1, 5)), now);
+            var interval2 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(6, 10)), now);
             
             Assert.IsFalse(interval1.Equals(interval2));
             Assert.IsFalse(interval2.Equals(interval1));
@@ -968,8 +968,8 @@ namespace Resto.UnitTests.Framework.Common
         {
             var now = DateTime.Now;
 
-            Interval<DateTime> interval1 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(1, 5)), now.AddDays(Rand.GetRandomInt32(1, 5)));
-            Interval<DateTime> interval2 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(6, 10)), now.AddDays(Rand.GetRandomInt32(6, 10)));
+            var interval1 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(1, 5)), now.AddDays(Rand.GetRandomInt32(1, 5)));
+            var interval2 = new Interval<DateTime>(now.AddDays(-Rand.GetRandomInt32(6, 10)), now.AddDays(Rand.GetRandomInt32(6, 10)));
 
             Assert.IsFalse(interval1.Equals(interval2));
             Assert.IsFalse(interval2.Equals(interval1));
