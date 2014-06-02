@@ -42,7 +42,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             fieldWrappers = EnumerateFields(type)
                 .Where(field => !ignoredFields.Contains(field))
-                .Select(field => FieldWrapper<T>.CreateFieldWrapper(field))
+                .Select(FieldWrapper<T>.CreateFieldWrapper)
                 .ToArray();
 
             fieldWrappersByName = fieldWrappers.ToDictionary(fieldWrapper => fieldWrapper.Name);

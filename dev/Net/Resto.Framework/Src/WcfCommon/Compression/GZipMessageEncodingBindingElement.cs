@@ -135,7 +135,7 @@ namespace Resto.Framework.WcfCommon.Compression
         public override void ApplyConfiguration(BindingElement bindingElement)
         {
             var binding = (GZipMessageEncodingBindingElement)bindingElement;
-            PropertyInformationCollection propertyInfo = ElementInformation.Properties;
+            var propertyInfo = ElementInformation.Properties;
             if (propertyInfo["innerMessageEncoding"].ValueOrigin != PropertyValueOrigin.Default)
             {
                 switch (InnerMessageEncoding)

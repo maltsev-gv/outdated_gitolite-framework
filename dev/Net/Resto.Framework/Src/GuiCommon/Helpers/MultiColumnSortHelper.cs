@@ -59,7 +59,7 @@ namespace Resto.Framework.UI.Common
 
         public void SortByColumn(string boundFieldName, ColumnSortOrder sortOrder)
         {
-            GridColumn column = gridView.Columns[boundFieldName];
+            var column = gridView.Columns[boundFieldName];
             if (column == null)
                 throw new RestoException("MultiColumnSortHelper.SortByColumn(), column '" + boundFieldName + "' was not found.");
             SortByColumn(column, sortOrder);
@@ -93,7 +93,7 @@ namespace Resto.Framework.UI.Common
                 gridView.SortInfo.BeginUpdate();
                 try
                 {
-                    int groups = gridView.SortInfo.GroupCount;
+                    var groups = gridView.SortInfo.GroupCount;
                     gridView.SortInfo.Remove(column);
                     if (mapColumn2SortInfo.ContainsKey(column))
                     {
@@ -102,7 +102,7 @@ namespace Resto.Framework.UI.Common
                     }
                     else
                     {
-                        GridColumnSortInfo sortInfo = new GridColumnSortInfo(column, sortOrder);
+                        var sortInfo = new GridColumnSortInfo(column, sortOrder);
                         gridView.SortInfo.Insert(groups, sortInfo);
                         mapColumn2SortInfo.Add(column, sortInfo);
                     }
@@ -126,10 +126,10 @@ namespace Resto.Framework.UI.Common
         {
             if (!(ea is MouseEventArgs))
                 return;
-            MouseEventArgs e = (MouseEventArgs)ea;
+            var e = (MouseEventArgs)ea;
             if (e.Button != MouseButtons.Left)
                 return;
-            GridHitInfo gridHitInfo = gridView.CalcHitInfo(e.Location);
+            var gridHitInfo = gridView.CalcHitInfo(e.Location);
             if (gridHitInfo != null && gridHitInfo.IsValid &&
                 gridHitInfo.InColumnPanel && gridHitInfo.Column != null &&
                 gridHitInfo.HitTest == GridHitTest.Column)
@@ -140,7 +140,7 @@ namespace Resto.Framework.UI.Common
                     //switch (gridHitInfo.Column.SortOrder)
                     if (!mapColumn2SortInfo.ContainsKey(gridHitInfo.Column))
                     {
-                        GridColumnSortInfo sortInfo = new GridColumnSortInfo(gridHitInfo.Column, ColumnSortOrder.None);
+                        var sortInfo = new GridColumnSortInfo(gridHitInfo.Column, ColumnSortOrder.None);
                         mapColumn2SortInfo.Add(gridHitInfo.Column, sortInfo);
                     }
                     switch (mapColumn2SortInfo[gridHitInfo.Column].SortOrder)
@@ -175,7 +175,7 @@ namespace Resto.Framework.UI.Common
         {
             if (e.Button != MouseButtons.Left)
                 return;
-            GridHitInfo gridHitInfo = gridView.CalcHitInfo(e.Location);
+            var gridHitInfo = gridView.CalcHitInfo(e.Location);
             if (gridHitInfo != null && gridHitInfo.IsValid &&
                 gridHitInfo.InColumnPanel && gridHitInfo.HitTest == GridHitTest.ColumnEdge)
             {
@@ -193,11 +193,11 @@ namespace Resto.Framework.UI.Common
         {
             if (loadingLayout)
             {
-                int groups = gridView.SortInfo.GroupCount;
+                var groups = gridView.SortInfo.GroupCount;
                 if (gridView.SortInfo.Count > groups)
                 {
                     currentSortColumn = gridView.SortInfo[groups].Column.AbsoluteIndex;
-                    for (int i = groups; i < gridView.SortInfo.Count; i++)
+                    for (var i = groups; i < gridView.SortInfo.Count; i++)
                         mapColumn2SortInfo[gridView.SortInfo[i].Column] = gridView.SortInfo[i];
                 }
             }

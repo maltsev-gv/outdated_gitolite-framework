@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -242,7 +242,7 @@ namespace Resto.Framework.UI.Common
         {
             get
             {
-                InfoCollection views = base.AvailableViews;
+                var views = base.AvailableViews;
                 views.Add(new RestoBandedGridViewRegistrator());
                 views.Add(new RestoGridInfoRegistrator());
                 return views;
@@ -359,7 +359,7 @@ namespace Resto.Framework.UI.Common
 
         public void CreateFieldChooser()
         {
-            string layoutName = GetDefaultLayoutName();
+            var layoutName = GetDefaultLayoutName();
             CreateFieldChooser(layoutName);
         }
 
@@ -392,7 +392,7 @@ namespace Resto.Framework.UI.Common
         {
             if (LayoutSaveHelperBuilder.Factory != null)
             {
-                string layoutName = GetDefaultLayoutName();
+                var layoutName = GetDefaultLayoutName();
 
                 layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                     this,
@@ -472,7 +472,7 @@ namespace Resto.Framework.UI.Common
                 return false;
             }
 
-            for (int i = 0; i < view.RowCount; i++)
+            for (var i = 0; i < view.RowCount; i++)
             {
                 double val;
                 if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
@@ -498,7 +498,7 @@ namespace Resto.Framework.UI.Common
             var view = MainView as GridView;
             if (view != null)
             {
-                for (int i = 0; i < view.RowCount; i++)
+                for (var i = 0; i < view.RowCount; i++)
                 {
                     if (notNullColumn == null || view.GetRowCellValue(view.GetRowHandle(i), notNullColumn) != null)
                     {
@@ -642,7 +642,7 @@ namespace Resto.Framework.UI.Common
 
         private void UpdateSettingsNew()
         {
-            foreach (object o in ViewCollection)
+            foreach (var o in ViewCollection)
             {
                 var view = o as GridView;
                 if (view == null)
@@ -789,15 +789,15 @@ namespace Resto.Framework.UI.Common
 
             if (view != null)
             {
-                for (int i = 0; i < view.RowCount; i++)
+                for (var i = 0; i < view.RowCount; i++)
                 {
-                    int rowHandle = view.GetVisibleRowHandle(i);
+                    var rowHandle = view.GetVisibleRowHandle(i);
 
                     if (view.IsValidRowHandle(rowHandle))
                     {
                         if (!view.IsGroupRow(rowHandle))
                         {
-                            object r = view.GetRow(rowHandle);
+                            var r = view.GetRow(rowHandle);
                             if (r != null)
                             {
                                 yield return (T)r;
@@ -831,12 +831,12 @@ namespace Resto.Framework.UI.Common
         {
             e.Graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
-            SizeF size = e.Graphics.MeasureString(
+            var size = e.Graphics.MeasureString(
                 EmptyGridLabel,
                 EmptyGridLabelFont);
 
-            int x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
-            int y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
+            var x = (int)(((GridView)sender).GridControl.Bounds.Width - size.Width) / 2;
+            var y = (int)(((GridView)sender).GridControl.Bounds.Height - size.Height) / 3;
 
             e.Graphics.DrawString(
                 EmptyGridLabel,
@@ -928,9 +928,9 @@ namespace Resto.Framework.UI.Common
             {
                 if (e.KeyCode == Keys.Left)
                 {
-                    int lastFocusableColumn = 0;
+                    var lastFocusableColumn = 0;
 
-                    for (int i = view.Columns.Count - 1; i >= 0; i--)
+                    for (var i = view.Columns.Count - 1; i >= 0; i--)
                     {
                         if (view.Columns[i].OptionsColumn.AllowFocus &&
                             view.Columns[i].Visible)
@@ -946,9 +946,9 @@ namespace Resto.Framework.UI.Common
                 }
                 else if (e.KeyCode == Keys.Right)
                 {
-                    int lastFocusableColumn = 0;
+                    var lastFocusableColumn = 0;
 
-                    for (int i = 0; i < view.Columns.Count; i++)
+                    for (var i = 0; i < view.Columns.Count; i++)
                     {
                         if (view.Columns[i].OptionsColumn.AllowFocus && view.Columns[i].Visible &&
                             view.Columns[i].VisibleIndex > lastFocusableColumn)
@@ -998,7 +998,7 @@ namespace Resto.Framework.UI.Common
         private void gridView_DragObjectOver(object sender, DragObjectOverEventArgs e)
         {
             // В случае перетаскивания BandedGridColumn, объектом является GridBand
-            bool isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
+            var isColumn = e.DragObject is GridColumn || e.DragObject is GridBand;
             if (isColumn && e.DropInfo.Index < 0 && !ColumnsRemovingAvailable)
             {
                 e.DropInfo.Valid = false;
@@ -1018,9 +1018,9 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            bool editable = false;
+            var editable = false;
 
-            foreach (object column in view.Columns)
+            foreach (var column in view.Columns)
             {
                 if (column is GridColumn)
                 {

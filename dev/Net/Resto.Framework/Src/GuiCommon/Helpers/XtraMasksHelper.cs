@@ -4,7 +4,6 @@ using System.Globalization;
 
 using DevExpress.Data;
 using DevExpress.Data.Mask;
-using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Utils;
@@ -25,7 +24,7 @@ namespace Resto.Framework.UI.Common
             switch (clmn.DisplayFormat.FormatType)
             {
                 case FormatType.Numeric:
-                    string xtraMask = NumericFormatter.Expand(
+                    var xtraMask = NumericFormatter.Expand(
                         clmn.DisplayFormat.FormatString, XLS_FORMATTING_CULTURE);
                     if (!String.IsNullOrEmpty(xtraMask))
                     {
@@ -54,7 +53,7 @@ namespace Resto.Framework.UI.Common
 
         internal static Dictionary<int, string> BuildExcelMasksForGridView(GridView view)
         {
-            Dictionary<int, string> result = new Dictionary<int, string>();
+            var result = new Dictionary<int, string>();
             foreach (GridColumn clmn in view.Columns)
             {
                 if ((!clmn.Visible) || (clmn.VisibleIndex < 0) || (clmn.GroupIndex >= 0))

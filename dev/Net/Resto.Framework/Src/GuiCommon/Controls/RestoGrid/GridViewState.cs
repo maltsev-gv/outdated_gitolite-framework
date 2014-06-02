@@ -73,7 +73,7 @@ namespace Resto.Framework.UI.Common
             dataSource = new HashSet<object>();
             if (source != null)
             {
-                foreach (object value in source)
+                foreach (var value in source)
                     dataSource.Add(value);
             }
         }

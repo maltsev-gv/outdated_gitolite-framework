@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using Microsoft.Win32;
 
 using Resto.Framework.Common;
@@ -66,11 +66,11 @@ namespace Resto.Framework.UI.Common
         public static bool CheckLibByClsid(string clsid, bool isInprocServer)
         {
             // проверяем правильность регистрации в реестре
-            string filter = isInprocServer
+            var filter = isInprocServer
                 ? string.Format("CLSID\\{0}\\InprocServer32", clsid)
                 : string.Format("CLSID\\{0}\\LocalServer32", clsid);
 
-            string dllPath = GetKeyValue(RegistryHive.ClassesRoot, filter);
+            var dllPath = GetKeyValue(RegistryHive.ClassesRoot, filter);
 
             if (dllPath.IsNullOrEmpty())
             {

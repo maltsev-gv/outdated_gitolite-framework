@@ -42,12 +42,12 @@ namespace Resto.Framework.UI.Common
             KeyUp += SearchTextEdit_KeyUp;
             KeyPress += SearchTextEdit_KeyPress;
 
-            ParentChanged += new EventHandler(SearchTextEdit_ParentChanged);
+            ParentChanged += SearchTextEdit_ParentChanged;
         }
 
         private void SearchTextEdit_ParentChanged(object sender, EventArgs e)
         {
-            ShortcutHelper.SubscribeControl(this, delegate { Focus(); }, SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
+            ShortcutHelper.SubscribeControl(this, () => Focus(), SearchTextEdit_ParentChanged, (Keys.Control | Keys.F));
         }
 
         #endregion
@@ -81,7 +81,7 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            GridView mainView = (grid.MainView as GridView);
+            var mainView = (grid.MainView as GridView);
 
             if (null == mainView)
             {
@@ -110,7 +110,7 @@ namespace Resto.Framework.UI.Common
 
                     if (Text != String.Empty && searchFieldNames.Count > 0)
                     {
-                        string searchStr = GetSearchString();
+                        var searchStr = GetSearchString();
                         filter.Add(new ViewColumnFilterInfo(gridColumn, new ColumnFilterInfo(searchStr)));
                     }
                 }
@@ -141,10 +141,10 @@ namespace Resto.Framework.UI.Common
                 return String.Empty;
             }
 
-            string formatStr = "([{0}] LIKE '%{1}%')";
-            string search = String.Format(formatStr, searchFieldNames[0], Text);
+            var formatStr = "([{0}] LIKE '%{1}%')";
+            var search = String.Format(formatStr, searchFieldNames[0], Text);
 
-            for (int i = 1; i < searchFieldNames.Count; i++)
+            for (var i = 1; i < searchFieldNames.Count; i++)
             {
                 search += " OR " + String.Format(formatStr, searchFieldNames[i], Text);
             }
@@ -200,7 +200,7 @@ namespace Resto.Framework.UI.Common
 
         private void ActiveFilter_Changed(object sender, EventArgs e)
         {
-            ViewFilter filter = (sender as ViewFilter);
+            var filter = (sender as ViewFilter);
             if (null == filter || !Visible)
             {
                 return;

@@ -36,7 +36,7 @@ namespace Resto.Framework.Common
 
         public static decimal WeightCeiling(this decimal amount)
         {
-            decimal rounded = WeightRound(amount);
+            var rounded = WeightRound(amount);
             return rounded >= amount ? rounded : rounded + MinWeight;
         }
 
@@ -46,7 +46,7 @@ namespace Resto.Framework.Common
                 return 1m;
             var absPower = Math.Abs(power);
             var res = 1m;
-            for (int i = 1; i <= absPower; ++i)
+            for (var i = 1; i <= absPower; ++i)
                 res *= value;
             return power == absPower ? res : 1m / res;
         }

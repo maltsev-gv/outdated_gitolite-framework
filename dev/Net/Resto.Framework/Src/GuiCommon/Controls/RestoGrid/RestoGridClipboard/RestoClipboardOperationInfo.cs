@@ -65,8 +65,8 @@ namespace Resto.Framework.UI.Common
         public RestoClipboardOperationDataInfo(RestoClipboardOperationType operationType,
             List<int> dataIndexes)
         {
-            this.DataIndexes = dataIndexes;
-            this.OperationType = operationType;
+            DataIndexes = dataIndexes;
+            OperationType = operationType;
         }
 
     }

@@ -23,17 +23,17 @@ namespace Resto.Framework.Common.Crypto
         private byte[] ProcessData(byte[] data, bool encrypt)
         {
             byte[] result;
-            using (DESCryptoServiceProvider desProvider = new DESCryptoServiceProvider())
+            using (var desProvider = new DESCryptoServiceProvider())
             {
                 // в зависимости от настроек создаем encrypter или decrypter
-                ICryptoTransform encryptor = encrypt
+                var encryptor = encrypt
                                                  ? desProvider.CreateEncryptor(settings.Key, rgbIV)
                                                  : desProvider.CreateDecryptor(settings.Key, rgbIV);
 
                 // создаем CryptoStream на основе MemoryStream и производим обработку блока данных
-                using (MemoryStream memoryStream = new MemoryStream(data.Length))
+                using (var memoryStream = new MemoryStream(data.Length))
                 {
-                    using (CryptoStream cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
+                    using (var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
                     {
                         cryptoStream.Write(data, 0, data.Length);
                         cryptoStream.FlushFinalBlock();
@@ -74,9 +74,9 @@ namespace Resto.Framework.Common.Crypto
         /// <returns>HASH ключа</returns>
         private string GetKeyHashString()
         {
-            using (SHA1Managed crypter = new SHA1Managed())
+            using (var crypter = new SHA1Managed())
             {
-                byte[] hashBuff = crypter.ComputeHash(settings.Key);
+                var hashBuff = crypter.ComputeHash(settings.Key);
                 return Convert.ToBase64String(hashBuff);
             }
         }
@@ -127,7 +127,7 @@ namespace Resto.Framework.Common.Crypto
             try
             {
                 // проверяем содержимое секции описания алгоритма
-                using (StringReader stringReader = new StringReader(info.CryptoSettingsStr))
+                using (var stringReader = new StringReader(info.CryptoSettingsStr))
                 {
                     using (XmlReader xmlReader = new XmlTextReader(stringReader))
                     {
@@ -156,7 +156,7 @@ namespace Resto.Framework.Common.Crypto
         /// <returns>Ключ в виде byte[]</returns>
         public static byte[] GenerateKey()
         {
-            using (DESCryptoServiceProvider crypto = new DESCryptoServiceProvider())
+            using (var crypto = new DESCryptoServiceProvider())
             {
                 crypto.GenerateKey();
                 return crypto.Key;

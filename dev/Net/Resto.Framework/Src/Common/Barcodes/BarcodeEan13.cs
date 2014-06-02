@@ -230,7 +230,7 @@ namespace Resto.Framework.Common.Barcodes
 
             var checkSum = 0;
 
-            for (int i = 0; i < 12; i++)
+            for (var i = 0; i < 12; i++)
             {
                 checkSum += (barcodeString[i] - ZeroCharCode) * (((i + 1) % 2 == 0) ? 3 : 1);
             }
@@ -257,7 +257,7 @@ namespace Resto.Framework.Common.Barcodes
             if (barcodeString.Length != 13)
                 return false;
 
-            for (int i = 0; i < 13; i++)    // Простой цикл гораздо быстрее LINQ и тем более регулярок
+            for (var i = 0; i < 13; i++)    // Простой цикл гораздо быстрее LINQ и тем более регулярок
             {
                 if (!char.IsDigit(barcodeString[i]))
                     return false;
@@ -274,7 +274,7 @@ namespace Resto.Framework.Common.Barcodes
             if (productArticle.Length != 5)
                 return false;
 
-            for (int i = 0; i < 5; i++)
+            for (var i = 0; i < 5; i++)
             {
                 if (!char.IsDigit(productArticle[i]))
                     return false;

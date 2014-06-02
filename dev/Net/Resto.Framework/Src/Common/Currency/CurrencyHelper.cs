@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -91,7 +91,7 @@ namespace Resto.Framework.Common.Currency
             }
         };
 
-        public static readonly int[] DefaultDenominations = new[] {1, 5, 10, 50, 100, 500, 1000, 5000};
+        public static readonly int[] DefaultDenominations = {1, 5, 10, 50, 100, 500, 1000, 5000};
         private static readonly Dictionary<string, int> currencyToFractionalPartLength = new Dictionary<string, int>();
         private static readonly Dictionary<string, decimal> currencyToMaxPayInOutSum = new Dictionary<string, decimal>();
 

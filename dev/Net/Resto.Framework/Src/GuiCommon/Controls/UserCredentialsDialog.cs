@@ -316,7 +316,7 @@ namespace Resto.Framework.GuiCommon.Controls
         {
             var result = new SecureString();
 
-            for (int i = 0; i < receivedPassword.Length; i++)
+            for (var i = 0; i < receivedPassword.Length; i++)
             {
                 result.AppendChar(receivedPassword[i]);
             }

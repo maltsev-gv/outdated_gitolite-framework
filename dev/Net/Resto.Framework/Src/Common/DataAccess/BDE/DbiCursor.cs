@@ -46,7 +46,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
             try
             {
-                UInt16 retVal = Dbi.OpenTable(
+                var retVal = Dbi.OpenTable(
                     db.RawDb,
                     pszTableName,
                     null,
@@ -87,7 +87,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
             try
             {
-                UInt16 retVal = Dbi.QExecDirect(
+                var retVal = Dbi.QExecDirect(
                     db.RawDb,
                     queryLanguage,
                     query,
@@ -197,7 +197,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// указывает на начало или конец таблицы.</returns>
         public bool GetRecord(DbiRecord record, Dbi.LockType eLock)
         {
-            ushort res = Dbi.GetRecord(
+            var res = Dbi.GetRecord(
                 m_cursor,
                 eLock,
                 record.RawRecord,
@@ -236,7 +236,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// указывает на конец таблицы.</returns>
         public bool GetNextRecord(DbiRecord record, Dbi.LockType eLock)
         {
-            ushort res = Dbi.GetNextRecord(
+            var res = Dbi.GetNextRecord(
                 m_cursor,
                 eLock,
                 record.RawRecord,
@@ -263,7 +263,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// указывает на начало таблицы.</returns>
         public bool GetPriorRecord(DbiRecord record, Dbi.LockType eLock)
         {
-            ushort res = Dbi.GetPriorRecord(
+            var res = Dbi.GetPriorRecord(
                 m_cursor,
                 eLock,
                 record.RawRecord,

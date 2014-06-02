@@ -1,4 +1,4 @@
-// TODO 
+﻿// TODO 
 // 1) сделать запись в лог
 // 2) пригодится ли ExportPageDescriptor.HeaderRows ?
 
@@ -107,7 +107,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         private static void GetFileIndex(ICollection<string> generatedFilesNames, string fileName, ref int? fileIndex)
         {
-            string tmpName = fileIndex == null ? fileName : fileName + "_" + (int) fileIndex;
+            var tmpName = fileIndex == null ? fileName : fileName + "_" + (int) fileIndex;
 
             if (!generatedFilesNames.Contains(tmpName))
                 return;
@@ -129,9 +129,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
             string generatedFileName;
             if (page != -1)
             {
-                string filePath = Path.GetDirectoryName(baseFileName);
-                string fileName = Path.GetFileNameWithoutExtension(baseFileName);
-                string fileExt = Path.GetExtension(baseFileName);
+                var filePath = Path.GetDirectoryName(baseFileName);
+                var fileName = Path.GetFileNameWithoutExtension(baseFileName);
+                var fileExt = Path.GetExtension(baseFileName);
                 generatedFileName = String.Concat(filePath, "\\", fileName, "_", page, fileExt);
             }
             else
@@ -168,7 +168,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 curProgressPosition = e.Position;
                 // Экспорт идет в две фазы - фаза линка и фаза провайдера,
                 // отведем на фазу линка 75%, на фазу провайдера 25%
-                int normalizedPosition = (e.Phase == ExportPhase.Provider) 
+                var normalizedPosition = (e.Phase == ExportPhase.Provider) 
                     ? curProgressPosition / 4 * 1 + 75
                     : curProgressPosition / 4 * 3;
                 // скорректируем позицию в соответсвии с текущим дескриптором
@@ -188,24 +188,24 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // обнуляем прогресс
             if (ExportParams.Progress != null)
                 ExportParams.Progress.SetProgress(0);
-            GridView mainView = (GridView)gridExportDummy.MainView;
+            var mainView = (GridView)gridExportDummy.MainView;
             if (mainView == null)
                 return;
 
             // строим список описателей правил экспорта
             ExportMode mode;
-            List<ExportPageDescriptor> descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(mainView, ExportParams, out mode);
+            var descriptors = ExportPageDescriptorsBuilder.BuildDescriptors(mainView, ExportParams, out mode);
             // TODO вставить корректировку ExportParams.ReportsCaptions для многострочных гридов
             descrCount = descriptors.Count == 0 ? 1 : descriptors.Count;
             positionsForDescriptor = 100 / descrCount;
 
             // для каждого дескриптора
             descrInd = 0;
-            foreach (ExportPageDescriptor descriptor in descriptors)
+            foreach (var descriptor in descriptors)
             {
                 ExportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
                 // 1) формируем имя файла
-                string fileName = GenerateNextFileName(
+                var fileName = GenerateNextFileName(
                     ExportParams.ExportFileName,
                     descriptors.Count == 1 ? -1 : descrInd, 
                     generatedFilesNames);
@@ -214,7 +214,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // 3) выделяем нужный диапазон
                 descriptor.SelectRows(mainView);
                 // 4) создаем кастомизированный линк      
-                GridViewExportLink link = (GridViewExportLink)mainView.CreateExportLink(new ExportXlsProvider(fileName));
+                var link = (GridViewExportLink)mainView.CreateExportLink(new ExportXlsProvider(fileName));
                     /*
                     new OverrideGridViewExportLink(
                         gridExportDummyView,
@@ -256,11 +256,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             {
                 if (ExportParams.IsBandedGridView)
                 {
-                    BandedGridView bandedGridView = new BandedGridView(gridExportDummy);
+                    var bandedGridView = new BandedGridView(gridExportDummy);
                     gridExportDummy.ViewCollection.Add(bandedGridView);
                     gridExportDummy.MainView = bandedGridView;
                 }
-                GridView mainView = (GridView) gridExportDummy.MainView;
+                var mainView = (GridView) gridExportDummy.MainView;
                 if (mainView == null)
                     return;
                 // Настраиваем вспомогательный грид так же как исходный
@@ -293,8 +293,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                         clmn.DisplayFormat.Format = formatProvider;
                 }
 
-                List<string> generatedFilesNames = new List<string>();
-                foreach (IList dataSource in ExportParams.GridData)
+                var generatedFilesNames = new List<string>();
+                foreach (var dataSource in ExportParams.GridData)
                 {
                     gridExportDummy.DataSource = dataSource;
 
@@ -304,8 +304,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     foreach (GridColumn clmn in mainView.Columns)
                     {
                         if (!clmn.Visible) continue;
-                        int curWidth = clmn.Width;
-                        int bestFitWidth = clmn.GetBestWidth() + EXCEL_FONT_SHIFT_DELTA;
+                        var curWidth = clmn.Width;
+                        var bestFitWidth = clmn.GetBestWidth() + EXCEL_FONT_SHIFT_DELTA;
                         if ((curWidth != 0) && (bestFitWidth > curWidth))
                             clmn.Width = Math.Min(bestFitWidth, MAX_BESTFIT_WIDTH);
                     }
@@ -451,11 +451,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
         private static object GetEventDelegate(Component cmp, string keyName)
         {
-            FieldInfo keyInfo = GetKeyObjectField(cmp.GetType(), keyName);
+            var keyInfo = GetKeyObjectField(cmp.GetType(), keyName);
             if (keyInfo == null) return null;
-            object keyObject = keyInfo.GetValue(cmp);
+            var keyObject = keyInfo.GetValue(cmp);
 
-            EventHandlerList events = (EventHandlerList) cmp.GetType().InvokeMember("Events",
+            var events = (EventHandlerList) cmp.GetType().InvokeMember("Events",
                 BindingFlags.GetProperty | BindingFlags.NonPublic | BindingFlags.Instance,
                 null, cmp, null);
 
@@ -478,7 +478,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             if (!viewData.Any()) return null;
             // копируем настройки исходного грида 
             MemoryStream viewSettings = null;
-            Dictionary<string, object> columnsTags = new Dictionary<string, object>();
+            var columnsTags = new Dictionary<string, object>();
             var columnsFormatProviders = new Dictionary<string, IFormatProvider>();
             if (view != null)
             {
@@ -493,13 +493,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
             }
 
-            int selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
+            var selectedRowInd = XtraGridHelper.BAD_ROW_INDEX;
             // настройка "экспортировать только выделенные" работает только для сгруппированных гридов
-            bool selectedOnly = (modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly;
+            var selectedOnly = (modes & ExportModes.SelectedOnly) == ExportModes.SelectedOnly;
             selectedOnly = (selectedOnly) && (view != null) && (view.GroupedColumns.Count > 0);
             if (selectedOnly)
             {
-                int[] selectedRows = view.GetSelectedRows();
+                var selectedRows = view.GetSelectedRows();
                 selectedOnly = (selectedRows != null);
                 if (selectedOnly)
                 {
@@ -507,11 +507,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 }
             }
 
-            ProgressBarForm progress = showProgressForm ? new ProgressBarForm() : null;
-            CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+            var progress = showProgressForm ? new ProgressBarForm() : null;
+            var cancellationTokenSource = new CancellationTokenSource();
 
             // создаем объект для хранения параметров экспорта
-            ExportParams prms =
+            var prms =
                 new ExportParams
                 {
                     LayoutSettings = viewSettings,
@@ -537,11 +537,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             // Стандартный шедулер может выполнить задачу в том же потоке - этого делать нельзя, нужен новый GUI-поток
             // Поэтому для создания задач используем свой шедулер, гарантированно запускающий каждую задачу в новом потоке
-            TaskFactory factory = new TaskFactory(cancellationTokenSource.Token, TaskCreationOptions.LongRunning,
+            var factory = new TaskFactory(cancellationTokenSource.Token, TaskCreationOptions.LongRunning,
                                                   TaskContinuationOptions.LongRunning, exportTaskScheduler);
             try
             {
-                Task exportTask = factory.StartNew(() => ExportTask(prms));
+                var exportTask = factory.StartNew(() => ExportTask(prms));
                 if ((progress != null) && (progress.ShowDialog(parentWnd) == DialogResult.Cancel))
                 {
                     cancellationTokenSource.Cancel();

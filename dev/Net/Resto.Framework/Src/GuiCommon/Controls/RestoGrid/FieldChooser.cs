@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -9,7 +9,6 @@ using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
 using DevExpress.XtraGrid.Views.Grid;
-using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
 using Resto.Framework.Properties;
 
@@ -72,11 +71,11 @@ namespace Resto.Framework.UI.Common
             : this()
         {
             savedGrid = grid;
-            foreach (object o in grid.ViewCollection)
+            foreach (var o in grid.ViewCollection)
             {
                 if (o is GridView)
                 {
-                    foreach (object column in (o as GridView).Columns)
+                    foreach (var column in (o as GridView).Columns)
                     {
                         var clmn = (GridColumn)column;
                         if (clmn.OptionsColumn.ShowInCustomizationForm)
@@ -112,7 +111,7 @@ namespace Resto.Framework.UI.Common
         public void UpdateColumns(List<GridColumn> newColumns)
         {
             columns = new List<GridColumn>();
-            foreach (GridColumn column in newColumns)
+            foreach (var column in newColumns)
             {
                 savedData[column] =
                     new SaveColumnData(column.VisibleIndex, column.Visible);
@@ -134,7 +133,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void UpdateBands()
         {
-            foreach (GridBand band in bands)
+            foreach (var band in bands)
             {
                 if (band.Columns == null || band.Columns.VisibleColumnCount == 0)
                 {
@@ -163,10 +162,10 @@ namespace Resto.Framework.UI.Common
 
         void grid_MouseDown(object sender, MouseEventArgs e)
         {
-            GridHitInfo hitInfo = ((GridView)savedGrid.MainView).CalcHitInfo(e.Location);
+            var hitInfo = ((GridView)savedGrid.MainView).CalcHitInfo(e.Location);
             if (e.Button == MouseButtons.Right)
             {
-                bool show = false;
+                var show = false;
 
                 // проверяется случай BandedGridView
                 if (hitInfo is BandedGridHitInfo)
@@ -209,7 +208,7 @@ namespace Resto.Framework.UI.Common
             if (bands != null && bands.Count > 0)
             {
                 // строится меню в случае наличия band-ов
-                foreach (GridBand band in bands)
+                foreach (var band in bands)
                 {
                     var item = new ToolStripLabel(band.Caption);
                     var f = new Font(item.Font, FontStyle.Bold);
@@ -229,7 +228,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                foreach (GridColumn column in columns)
+                foreach (var column in columns)
                 {
                     AddToolItemByColumn(view, column);
                 }
@@ -306,7 +305,7 @@ namespace Resto.Framework.UI.Common
 
         private void bestFitMenuItem_Click(object sender, EventArgs e)
         {
-            foreach (object o in savedGrid.ViewCollection)
+            foreach (var o in savedGrid.ViewCollection)
             {
                 if (o is GridView)
                     ((GridView)o).BestFitColumns();
@@ -333,7 +332,7 @@ namespace Resto.Framework.UI.Common
             if (lastMouseDownColumn == null)
                 return;
 
-            using (StringEditDialog dialog = new StringEditDialog(Resources.FieldChooserRename, Resources.FieldChooserEnterNewColumnName, lastMouseDownColumn.Caption))
+            using (var dialog = new StringEditDialog(Resources.FieldChooserRename, Resources.FieldChooserEnterNewColumnName, lastMouseDownColumn.Caption))
             {
                 if (dialog.ShowDialog(MainFormInstance.MainForm) == DialogResult.OK)
                     lastMouseDownColumn.Caption = dialog.UserString;
