@@ -12,6 +12,10 @@ namespace Resto.Framework.UI.Common
     {
         #region Constructors
 
+        public RestoPopupMenu()
+        {
+        }
+
         public RestoPopupMenu(IContainer container) : base(container)
         {
         }
