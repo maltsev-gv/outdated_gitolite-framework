@@ -41,7 +41,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             this.gridExportDummyView.Name = "gridExportDummyView";
             this.gridExportDummyView.OptionsSelection.MultiSelect = true;
             // 
-            // excelExportHelperDummyForm
+            // ExcelExportHelperDummyForm
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
