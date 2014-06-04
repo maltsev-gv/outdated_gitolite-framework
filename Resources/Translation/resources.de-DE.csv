@@ -1070,6 +1070,6 @@ Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text
 Net\Resto.Framework\Properties\Resources.resx|ReducedDay;0;{0} T.{Space};
 Net\Resto.Framework\Properties\Resources.resx|ReducedHour;0;{0} h.{Space};
 Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} Min.{Space};
-Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Префикс считывателя карт не должен заканчиваться на символ *;
-Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Суффикс считывателя карт не должен начинаться с символа *;
-Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Скопировать в буфер обмена;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Das Präfix des Kartenlesers darf nicht mit dem Symbol * enden;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Das Suffix des Kartenlesers darf nicht mit dem Symbol * anfangen;
+Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;In die Zwischenablage kopieren;
