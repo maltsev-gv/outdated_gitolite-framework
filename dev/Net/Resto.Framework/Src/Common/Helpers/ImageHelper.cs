@@ -64,9 +64,9 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Массив байт.</returns>
         public static byte[] ToBytes(this Image image, ImageFormat format)
         {
-            using (MemoryStream ms = new MemoryStream())
+            using (var ms = new MemoryStream())
             {
-                using (Bitmap bmp = new Bitmap(image))
+                using (var bmp = new Bitmap(image))
                 {
                     bmp.Save(ms, format);
                     return ms.GetBuffer();
@@ -86,8 +86,8 @@ namespace Resto.Framework.Common.Helpers
         {
             if (image != null)
             {
-                int newHeight = image.Height;
-                int newWidth = image.Width;
+                var newHeight = image.Height;
+                var newWidth = image.Width;
 
                 if (newHeight > maxHeight)
                 {

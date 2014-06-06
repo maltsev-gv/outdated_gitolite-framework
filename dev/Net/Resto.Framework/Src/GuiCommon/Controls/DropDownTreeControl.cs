@@ -31,12 +31,12 @@ namespace Resto.Framework.UI.Common
         {
             InitializeComponent();
 
-            this.treeList.GetStateImage += new DevExpress.XtraTreeList.GetStateImageEventHandler(this.treeList1_GetStateImage);
-            this.treeList.MouseDown += new System.Windows.Forms.MouseEventHandler(this.treeList1_MouseDown);
-            this.treeList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.treeList1_KeyDown);
+            treeList.GetStateImage += treeList1_GetStateImage;
+            treeList.MouseDown += treeList1_MouseDown;
+            treeList.KeyDown += treeList1_KeyDown;
 
-            this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
-            this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+            popupContainerEdit.Popup += popupContainerEditGroup_Popup;
+            popupContainerEdit.Closed += popupContainerEditGroup_Closed;
         }
 
         [DefaultValue(true)]
@@ -90,17 +90,17 @@ namespace Resto.Framework.UI.Common
         {
             //Без этого шаманизма дерево нормально не инициализируется 
             //см. http://www.devexpress.com/Support/Center/p/Q107848.aspx?searchtext=TreeList+DataSource+popup&tid=4b2d6f97-c4ae-48fc-87f6-8c5da6541e40&pid=-1
-            Size s1 = popupContainerEdit.Size;
-            this.popupContainerEdit.Properties.PopupControl = this.popupContainerControl;
-            Size s2 = popupContainerControl.Size;
+            var s1 = popupContainerEdit.Size;
+            popupContainerEdit.Properties.PopupControl = popupContainerControl;
+            var s2 = popupContainerControl.Size;
             popupContainerEdit.Size = new Size(0, 0);
             popupContainerControl.Size = new Size(0, 0);
-            this.popupContainerEdit.Popup -= new System.EventHandler(this.popupContainerEditGroup_Popup);
-            this.popupContainerEdit.Closed -= new ClosedEventHandler(popupContainerEditGroup_Closed);
+            popupContainerEdit.Popup -= popupContainerEditGroup_Popup;
+            popupContainerEdit.Closed -= popupContainerEditGroup_Closed;
             popupContainerEdit.ShowPopup();
             popupContainerEdit.CancelPopup();
-            this.popupContainerEdit.Popup += new System.EventHandler(this.popupContainerEditGroup_Popup);
-            this.popupContainerEdit.Closed += new ClosedEventHandler(popupContainerEditGroup_Closed);
+            popupContainerEdit.Popup += popupContainerEditGroup_Popup;
+            popupContainerEdit.Closed += popupContainerEditGroup_Closed;
             popupContainerControl.Size = s2;
             popupContainerEdit.Size = s1;
         }
@@ -113,8 +113,8 @@ namespace Resto.Framework.UI.Common
         /// <returns>true, если обновление свойства произошло и false в противном случае</returns>
         public bool ResetDataSourceIfNecessary(IEnumerable<TreeNode> newDataSource)
         {
-            IEnumerable<TreeNode> currentDataSource = TreeList.DataSource as IEnumerable<TreeNode>;
-            bool reset = currentDataSource == null
+            var currentDataSource = TreeList.DataSource as IEnumerable<TreeNode>;
+            var reset = currentDataSource == null
                          || !HaveEqualContent(currentDataSource, newDataSource);
             if (reset)
             {
@@ -128,7 +128,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private bool HaveEqualContent(IEnumerable<TreeNode> nodesCollection1, IEnumerable<TreeNode> nodesCollection2)
         {
-            bool result = nodesCollection1 == nodesCollection2;
+            var result = nodesCollection1 == nodesCollection2;
 
             if (!result)
             {
@@ -165,7 +165,7 @@ namespace Resto.Framework.UI.Common
 
         public void UpdateTreeListData(bool bFirstUpdate)
         {
-            for(int i = 0; i < treeList.Nodes.Count; i++)
+            for(var i = 0; i < treeList.Nodes.Count; i++)
             {
                 UpdateNode(treeList.Nodes[i], bFirstUpdate);
             }
@@ -173,7 +173,7 @@ namespace Resto.Framework.UI.Common
 
         private void UpdateNode(TreeListNode node, bool bFirstUpdate)
         {
-            TreeNode treeNode = node.Tag as TreeNode;
+            var treeNode = node.Tag as TreeNode;
             if (!bFirstUpdate || treeNode == null)
             {
                 treeNode = (TreeNode) treeList.GetDataRecordByNode(node);
@@ -183,9 +183,9 @@ namespace Resto.Framework.UI.Common
 
             node.Visible = treeNode.Visible;
 
-            int visibleCount = 0;
-            int countGroupNodes = 0;
-            for (int i = 0; i < node.Nodes.Count; i++)
+            var visibleCount = 0;
+            var countGroupNodes = 0;
+            for (var i = 0; i < node.Nodes.Count; i++)
             {
                 UpdateNode(node.Nodes[i], bFirstUpdate);
                 if (node.Nodes[i].Visible)
@@ -222,7 +222,7 @@ namespace Resto.Framework.UI.Common
 
         private TreeNode GetTreeNode(TreeListNode node)
         {
-            TreeNode treeNode = node.Tag as TreeNode; 
+            var treeNode = node.Tag as TreeNode; 
             if(treeNode != null)
                 return treeNode;
             treeNode = (TreeNode)treeList.GetDataRecordByNode(node);
@@ -281,7 +281,7 @@ namespace Resto.Framework.UI.Common
 
         public void SetCheckedNode(TreeListNode node)
         {
-            CheckState check = GetCheckState(node);
+            var check = GetCheckState(node);
             if (check == CheckState.Indeterminate || check == CheckState.Unchecked)
                 check = CheckState.Checked;
             else
@@ -302,7 +302,7 @@ namespace Resto.Framework.UI.Common
         {
             if (!inheritChecking)
                 return;
-            for (int i = 0; i < node.Nodes.Count; i++)
+            for (var i = 0; i < node.Nodes.Count; i++)
             {
                 //if (!GetTreeNode(node.Nodes[i]).Visible)
                 //    continue;
@@ -312,15 +312,15 @@ namespace Resto.Framework.UI.Common
         }
 
 
-        private void SetCheckedParentNodes(DevExpress.XtraTreeList.Nodes.TreeListNode node, CheckState check)
+        private void SetCheckedParentNodes(TreeListNode node, CheckState check)
         {
             if(!inheritChecking)
                 return;
             if (node.ParentNode != null)
             {
-                bool b = false;
+                var b = false;
                 CheckState state;
-                for (int i = 0; i < node.ParentNode.Nodes.Count; i++)
+                for (var i = 0; i < node.ParentNode.Nodes.Count; i++)
                 {
                     if (!node.ParentNode.Nodes[i].Visible)
                         continue;
@@ -336,9 +336,9 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void treeList1_GetStateImage(object sender, DevExpress.XtraTreeList.GetStateImageEventArgs e)
+        private void treeList1_GetStateImage(object sender, GetStateImageEventArgs e)
         {
-            CheckState check = GetCheckState(e.Node);
+            var check = GetCheckState(e.Node);
             if (check == CheckState.Unchecked)
                 e.NodeImageIndex = 0;
             else if (check == CheckState.Checked)
@@ -346,7 +346,7 @@ namespace Resto.Framework.UI.Common
             else e.NodeImageIndex = 2;
         }
 
-        private void treeList1_KeyDown(object sender, System.Windows.Forms.KeyEventArgs e)
+        private void treeList1_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyData == Keys.Space)
             {
@@ -358,11 +358,11 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void treeList1_MouseDown(object sender, System.Windows.Forms.MouseEventArgs e)
+        private void treeList1_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
-                DevExpress.XtraTreeList.TreeListHitInfo hInfo = treeList.CalcHitInfo(new Point(e.X, e.Y));
+                var hInfo = treeList.CalcHitInfo(new Point(e.X, e.Y));
                 if (hInfo.HitInfoType == HitInfoType.Column)
                 {
                     return;
@@ -393,7 +393,7 @@ namespace Resto.Framework.UI.Common
             protected Guid? parentGuid;
             protected Guid? thisId;
             private Boolean visible = true;
-            private DevExpress.XtraTreeList.Nodes.TreeListNode treeListNode;
+            private TreeListNode treeListNode;
 
             public TreeNode(Guid? thisId, Guid? parentGuid, CheckState inMenu, string name)
             {
@@ -435,7 +435,7 @@ namespace Resto.Framework.UI.Common
                 set { visible = value; }
             }
 
-            public DevExpress.XtraTreeList.Nodes.TreeListNode TreeListNode
+            public TreeListNode TreeListNode
             {
                 get { return treeListNode; }
                 set { treeListNode = value; }

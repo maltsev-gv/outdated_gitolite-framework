@@ -6,12 +6,13 @@ using System.Collections.Generic;
 using System.Xml;
 using NUnit.Framework;
 using Moq;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.Tags;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-using Resto.CashServer.Agent.Print.TextBlockFormatters;
-using Resto.CashServer.Agent.Print.VirtualTape;
+
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.Tags;
+using Resto.Framework.Common.Print.Tags.Xml;
+using Resto.Framework.Common.Print.TextBlockFormatters;
 using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags
@@ -405,7 +406,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             var lines = new List<string>();
             tapeMock.Expect(t => t.AppendRawLine(It.IsAny<string>())).Callback<string>(lines.Add);
 
-            for (int i = 0; i < 4; ++i)
+            for (var i = 0; i < 4; ++i)
                 AppendColumn("10");
 
             var tagMocks = new[] {
@@ -454,7 +455,7 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             foreach (var tagMock in tagMocks)
                 tagMock.VerifyAll();
             Assert.AreEqual(sbs.Count, lines.Count);
-            for (int i = 0; i < sbs.Count; ++i)
+            for (var i = 0; i < sbs.Count; ++i)
                 Assert.AreEqual(tapeMock.Object.CurrentFont.Esc + sbs[i], lines[i]);
         }
 

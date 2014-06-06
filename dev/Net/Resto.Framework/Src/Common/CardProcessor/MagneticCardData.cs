@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Resto.Framework.Common.CardProcessor
+﻿namespace Resto.Framework.Common.CardProcessor
 {
     public class MagnetTrackData : IMagnetTrackData
     {

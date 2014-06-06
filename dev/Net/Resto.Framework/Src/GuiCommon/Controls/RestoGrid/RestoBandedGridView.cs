@@ -88,16 +88,16 @@ namespace Resto.Framework.UI.Common
                 return;
             }
             
-            BandedGridHitInfo hi = CalcHitInfo(e.Location);
+            var hi = CalcHitInfo(e.Location);
             if (hi.HitTest == BandedGridHitTest.Band && Columns!=null && hi.Band != null && hi.Band.Columns.Count > 0)
             {
-                ColumnSortOrder currentSortOrder = hi.Band.Columns[0].SortOrder;
-                for (int i = 0; i < Columns.Count; i++)
+                var currentSortOrder = hi.Band.Columns[0].SortOrder;
+                for (var i = 0; i < Columns.Count; i++)
                 {
                     Columns[i].SortOrder = ColumnSortOrder.None;
                 }
-                ColumnSortOrder newSortOrder = currentSortOrder == ColumnSortOrder.Ascending ? ColumnSortOrder.Descending : ColumnSortOrder.Ascending;
-                for (int i = 0; i < hi.Band.Columns.Count; i++)
+                var newSortOrder = currentSortOrder == ColumnSortOrder.Ascending ? ColumnSortOrder.Descending : ColumnSortOrder.Ascending;
+                for (var i = 0; i < hi.Band.Columns.Count; i++)
                 {
                     hi.Band.Columns[i].SortOrder = newSortOrder;
                 }

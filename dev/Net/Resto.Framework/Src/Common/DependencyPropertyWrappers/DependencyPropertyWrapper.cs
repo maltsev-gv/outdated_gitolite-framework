@@ -116,10 +116,8 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
                 var args = new DependencyPropertyChangedEventArgs(Property, oldValue, newValue);
 
-                foreach (var handler in handlers)
-                {
-                    handler(dependencyObject, args);
-                }
+                for (var i = 0; i < handlers.Count; i++)
+                    handlers[i](dependencyObject, args);
             }
             #endregion
         }
@@ -163,10 +161,8 @@ namespace Resto.Framework.Common.DependencyPropertyWrappers
 
                 var handlers = GetHandlersFor(dependencyObject);
 
-                foreach (var handler in handlers)
-                {
-                    handler(dependencyObject, args);
-                }
+                for (var i = 0; i < handlers.Count; i++)
+                    handlers[i](dependencyObject, args);
             }
             #endregion
         }

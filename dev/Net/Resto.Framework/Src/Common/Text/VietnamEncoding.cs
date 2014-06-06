@@ -79,12 +79,12 @@ namespace Resto.Framework.Text
             if (charIndex + charCount > chars.Length)
                 throw new ArgumentOutOfRangeException("charIndex + charCount > chars.Length", charIndex + charCount, "Invalid charIndex and charCount specified");
 
-            int bytesCount = GetByteCount(chars, charIndex, charCount);
+            var bytesCount = GetByteCount(chars, charIndex, charCount);
             if (byteIndex + bytesCount < bytes.Length)
                 throw new ArgumentOutOfRangeException("byteIndex + bytesCount > bytes.Length", byteIndex + bytesCount, "Invalid byteIndex and byteCount specified");
 
-            int byteCurIndex = byteIndex;
-            for (int index = charIndex; index < charIndex + charCount; index++)
+            var byteCurIndex = byteIndex;
+            for (var index = charIndex; index < charIndex + charCount; index++)
             {
                 bytes[byteCurIndex++] = ConvertCharToByte(chars[index]);
             }
@@ -154,12 +154,12 @@ namespace Resto.Framework.Text
             if (byteIndex + byteCount > chars.Length)
                 throw new ArgumentOutOfRangeException("byteIndex + byteCount > chars.Length", byteIndex + byteCount, "Invalid byteIndex and byteCount specified");
 
-            int charCount = GetCharCount(bytes, byteIndex, byteCount);
+            var charCount = GetCharCount(bytes, byteIndex, byteCount);
             if (charIndex + charCount < chars.Length)
                 throw new ArgumentOutOfRangeException("charIndex + charCount > chars.Length", charIndex + charCount, "Invalid charIndex and charCount specified");
 
-            int charCurIndex = charIndex;
-            for (int index = byteIndex; index < byteIndex + byteCount; index++)
+            var charCurIndex = charIndex;
+            for (var index = byteIndex; index < byteIndex + byteCount; index++)
             {
                 chars[charCurIndex++] = ConvertByteToChar(bytes[index]);
             }
@@ -239,7 +239,8 @@ namespace Resto.Framework.Text
         }
 
 
-        private static readonly char[] uniChars = new[] {
+        private static readonly char[] uniChars =
+        {
             '\x0102', '\x00C2', '\x0110', '\x00CA', '\x00D4', '\x01A0', '\x01AF', '\x0103', '\x00E2', '\x0111',
             '\x00EA', '\x00F4', '\x01A1', '\x01B0', '\x00E0', '\x00E1', '\x1EA1', '\x1EA3', '\x00E3', '\x00C0',
             '\x00C1', '\x1EA0', '\x1EA2', '\x00C3', '\x1EB1', '\x1EAF', '\x1EB7', '\x1EB3', '\x1EB5', '\x1EB0',
@@ -256,7 +257,8 @@ namespace Resto.Framework.Text
             '\x00DD', '\x1EF4', '\x1EF6', '\x1EF8'
         };
 
-        private static readonly char[] ansiChars = new[] {
+        private static readonly char[] ansiChars =
+        {
             '\x88', '\xC2', '\xF1', '\xCA', '\xD4', '\xF7', '\xD0', '\xE6', '\xE2', '\xC7',
             '\xEA', '\xF4', '\xD6', '\xDC', '\xE0', '\xE1', '\xE5', '\xE4', '\xE3', '\x80',
             '\xC1', '\x5B', '\x81', '\x82', '\xA2', '\xA1', '\xA5', '\xA3', '\xA4', '\x8E',

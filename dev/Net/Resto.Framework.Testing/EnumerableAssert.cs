@@ -15,7 +15,7 @@ namespace Resto.Framework.Testing
             where V : IEntity
         {
             var actualEnumerator = actual.GetEnumerator();
-            foreach (U u in expected)
+            foreach (var u in expected)
             {
                 if (!actualEnumerator.MoveNext())
                     return false;
@@ -56,7 +56,7 @@ namespace Resto.Framework.Testing
         {
             var actualEnumerator = actual.GetEnumerator();
             var position = 0;
-            foreach (U u in expected)
+            foreach (var u in expected)
             {
                 Assert.IsTrue(actualEnumerator.MoveNext(), ActualCollectionShorterThanExpectedMessage());
                 var v = actualEnumerator.Current;

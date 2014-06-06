@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Windows.Forms;
 
 using DevExpress.XtraEditors.Mask;
@@ -21,7 +22,7 @@ namespace Resto.Framework.UI.Common
 
         protected static decimal? GetDecimal(object value)
         {
-            if (value is decimal || value is float)
+            if (value is decimal || value is float || value is double)
                 return Convert.ToDecimal(value);
             if (value is string)
             {
@@ -33,7 +34,7 @@ namespace Resto.Framework.UI.Common
                 // В связи с глючными особенностями DevExpress'а (например, он в событии EditValueChanging
                 // значения передает в текстовом представлении, созданным в инвариантной культуре)
                 // пробуем распарсить значение, используя настройки инвариантной культуры.
-                if (decimal.TryParse((string)value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out result))
+                if (decimal.TryParse((string)value, NumberStyles.Number, CultureInfo.InvariantCulture, out result))
                 {
                     return result;
                 }
@@ -55,7 +56,7 @@ namespace Resto.Framework.UI.Common
         {
             if (value is string)
                 return ValueIsValid((string)value);
-            if (value is decimal || value is int || value is float)
+            if (value is decimal || value is int || value is float || value is double)
                 return Convert.ToDecimal(value) <= MaxDecimalValue && Convert.ToDecimal(value) >= MinDecimalValue;
             return false;
         }
@@ -72,7 +73,7 @@ namespace Resto.Framework.UI.Common
 
         internal override MaskProperties GetMask()
         {
-            MaskProperties mask = base.GetMask();
+            var mask = base.GetMask();
             mask.MaskType = MaskType.Numeric;
             mask.EditMask = Format;
             return mask;
@@ -84,7 +85,7 @@ namespace Resto.Framework.UI.Common
 
         protected override string ShowValueInternal(bool b, object value)
         {
-            decimal? decValue = GetDecimal(value);
+            var decValue = GetDecimal(value);
             return decValue.HasValue ? decValue.Value.ToString(Format) : "";
         }
     }

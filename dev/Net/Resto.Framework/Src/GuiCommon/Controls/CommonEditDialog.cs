@@ -1,9 +1,10 @@
 using System.Drawing;
 using System.Windows.Forms;
+using DevExpress.XtraEditors;
 
 namespace Resto.Framework.UI.Common
 {
-    public partial class CommonEditDialog : DevExpress.XtraEditors.XtraForm
+    public partial class CommonEditDialog : XtraForm
     {
         private ValidatedControl customControl = null;
 
@@ -16,22 +17,22 @@ namespace Resto.Framework.UI.Common
         {
             get
             {
-                return this.customControl;
+                return customControl;
             }
             set
             {
-                this.customControl = value;
-                this.customControl.Callback = SetValidationInfo;
+                customControl = value;
+                customControl.Callback = SetValidationInfo;
 
-                int aW = this.customControl.Width + this.customControl.Margin.Left + this.customControl.Margin.Right;
-                int aH =
-                    this.customControl.Height + this.customControl.Margin.Top + this.customControl.Margin.Bottom +
-                    this.panelControlButtons.Height;            
-                this.ClientSize = new Size(aW, aH);
+                var aW = customControl.Width + customControl.Margin.Left + customControl.Margin.Right;
+                var aH =
+                    customControl.Height + customControl.Margin.Top + customControl.Margin.Bottom +
+                    panelControlButtons.Height;            
+                ClientSize = new Size(aW, aH);
 
-                this.panelControlMain.Controls.Add(this.customControl);
+                panelControlMain.Controls.Add(customControl);
 
-                this.customControl.Dock = DockStyle.Fill;
+                customControl.Dock = DockStyle.Fill;
 
 
             }
@@ -39,8 +40,8 @@ namespace Resto.Framework.UI.Common
 
        public void SetValidationInfo()
        {
-           this.simpleButtonOk.Enabled = this.customControl.Valid;
-           this.textValidationInfo.Text = this.customControl.Info;
+           simpleButtonOk.Enabled = customControl.Valid;
+           textValidationInfo.Text = customControl.Info;
        }
     }
 }

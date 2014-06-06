@@ -8,6 +8,7 @@ namespace Resto.Framework.UI.Common
     {
         private bool allowCopy = true;
         private bool allowPaste = true;
+        private bool addToFieldChooser = true;
 
         [Category("Resto properties")]
         public string BoundedDataId { get; set; }
@@ -40,6 +41,16 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Нужно ли добавлять столбец в FieldChooser
+        /// </summary>
+        [DefaultValue(true)]
+        [Category("Resto properties")]
+        public bool AddToFieldChooser
+        {
+            get { return addToFieldChooser; }
+            set { addToFieldChooser = value; }
+        }
 
         public GridColumn Column
         {

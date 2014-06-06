@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Collections.Generic;
+using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -12,7 +13,7 @@ namespace Resto.Framework.Common
     /// </summary>
     /// <typeparam name="TKey">The type of the keys.</typeparam>
     /// <typeparam name="TValue">The of values associated with the keys.</typeparam>
-    public sealed class HashSetMultiDictionary<TKey, TValue> : Wintellect.PowerCollections.MultiDictionaryBase<TKey, TValue>
+    public sealed class HashSetMultiDictionary<TKey, TValue> : MultiDictionaryBase<TKey, TValue>
     {
         #region Fields
         private readonly Dictionary<TKey, HashSet<TValue>> dict = new Dictionary<TKey, HashSet<TValue>>();

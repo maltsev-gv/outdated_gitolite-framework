@@ -19,7 +19,7 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         protected override object CreateObject(Type gridDataSourceType, Dictionary<string, object> record)
         {
-            object result = Activator.CreateInstance(gridDataSourceType, true);
+            var result = Activator.CreateInstance(gridDataSourceType, true);
             try
             {
                 if (result is IClipboardDataRecord)
@@ -27,11 +27,11 @@ namespace Resto.Framework.UI.Common
                     (result as IClipboardDataRecord).ClipboardStartPasteRecord();
                 }
 
-                RestoGridColumn column = (RestoGridColumn) gridView.FocusedColumn;
+                var column = (RestoGridColumn) gridView.FocusedColumn;
 
                 if (column != null && column.AllowPaste)
                 {
-                    foreach (KeyValuePair<string, object> element in record)
+                    foreach (var element in record)
                     {
                         result = element.Value;
                     }
@@ -55,8 +55,8 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         protected override List<int> PasteData(List<object> pastedRecords, RestoGridClipboard clipboard)
         {
-            List<int> result = new List<int>();
-            IList dataSource = gridView.DataSource as IList;            
+            var result = new List<int>();
+            var dataSource = gridView.DataSource as IList;            
 
             if (dataSource != null && gridView.IsValidRowHandle(gridView.FocusedRowHandle)
                 && gridView.FocusedColumn != null)
@@ -65,16 +65,16 @@ namespace Resto.Framework.UI.Common
                 data.FocusedColumn = gridView.FocusedColumn;
                 data.FocusedRowHandle = gridView.FocusedRowHandle;
 
-                Type[] genericArguments = dataSource.GetType().GetGenericArguments();
+                var genericArguments = dataSource.GetType().GetGenericArguments();
 
-                foreach (object obj in pastedRecords)
+                foreach (var obj in pastedRecords)
                 {
                     data.Item = obj;
                     clipboard.BeforePasteObject(data);
 
                     if(!data.Cancel)
                     {
-                        Type type = instanceType ?? genericArguments[0];
+                        var type = instanceType ?? genericArguments[0];
 
                         if (type.GetProperty(gridView.FocusedColumn.FieldName).PropertyType == data.Item.GetType())
                         {

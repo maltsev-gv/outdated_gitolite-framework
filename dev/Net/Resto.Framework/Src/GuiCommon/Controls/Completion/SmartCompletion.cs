@@ -180,14 +180,14 @@ namespace Resto.Framework.UI.Common
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
             ComparerDelegate<T> comparer):this(column,sortOrder)
         {
-            this.Comparer = comparer;
+            Comparer = comparer;
         }
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
             bool placeNullFirst)
             : this(column, sortOrder)
         {
-            this.PlaceNullFirst = placeNullFirst;
+            PlaceNullFirst = placeNullFirst;
         }
 
         public ToStringHandler CompletionColumn
@@ -266,9 +266,9 @@ namespace Resto.Framework.UI.Common
         {
             if (ReferenceEquals(x, y)) return 0;
 
-            foreach (CompletionDataSorting<T> handler in handlers)
+            foreach (var handler in handlers)
             {
-                int result = 0;
+                var result = 0;
                 if (handler.Comparer == null)
                 {
                     if (handler.PlaceNullFirst)

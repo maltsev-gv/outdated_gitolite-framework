@@ -9,7 +9,7 @@ namespace Resto.UnitTests.Framework.Common.Barcodes
     public sealed class BarcodeEan8Test : TestFixtureBase
     {
         private const string BarcodeWithInvalidChecksum = "35967104";
-        private readonly string[] ValidBarcodes = new[] {"12345670", "20123451", "35967101", "57063515"};
+        private readonly string[] ValidBarcodes = {"12345670", "20123451", "35967101", "57063515"};
 
         [Test]
         [ExpectedException(typeof(ArgumentNullException))]

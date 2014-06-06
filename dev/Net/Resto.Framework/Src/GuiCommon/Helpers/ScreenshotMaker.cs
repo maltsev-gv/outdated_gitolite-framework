@@ -136,7 +136,7 @@ namespace Resto.Framework.UI.Common
 
             try
             {
-                IntPtr hDesktopDC = CreateDC("DISPLAY", "", "", "");
+                var hDesktopDC = CreateDC("DISPLAY", "", "", "");
                 MyBitmap = GetMyScreenBitmap(hDesktopDC);
                 //GC.Collect ();
                 //GC.WaitForPendingFinalizers ();
@@ -155,12 +155,12 @@ namespace Resto.Framework.UI.Common
 
         public static byte[] GetBitmapBytes(Bitmap bmp)
         {
-            MemoryStream ms = new MemoryStream();
+            var ms = new MemoryStream();
             // InstanceSave to memory using the Jpeg format
             bmp.Save(ms, ImageFormat.Png);
 
             // read to end
-            byte[] bmpBytes = ms.GetBuffer();
+            var bmpBytes = ms.GetBuffer();
             // Если будут глюки - убрать!
             //bmp.Dispose();
             ms.Close();

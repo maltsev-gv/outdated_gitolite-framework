@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Xml;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-using Resto.CashServer.Agent.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.Tags.Xml;
+using Resto.Framework.Common.Print.VirtualTape;
+
+namespace Resto.Framework.Common.Print.Tags
 {
     /// <summary>
     /// Тэг, задающий параметры выравнивания строк на ленте

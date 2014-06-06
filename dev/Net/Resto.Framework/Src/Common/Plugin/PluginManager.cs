@@ -38,7 +38,7 @@ namespace Resto.Framework.Plugin
 
         public static PluginManager CreateForPath(string path)
         {
-            PluginManager manager = new PluginManager();
+            var manager = new PluginManager();
             manager.LoadAndActivatePlugins(path);
             instance = manager;
             return manager;
@@ -93,12 +93,12 @@ namespace Resto.Framework.Plugin
                 {
                     try
                     {
-                        Assembly assembly = Assembly.LoadFrom(pluginFile);
+                        var assembly = Assembly.LoadFrom(pluginFile);
                         if (assembly != null)
                         {
                             Log.InfoFormat("Assembly full name: {0}", assembly.FullName);
-                            string interfaceFullName = typeof(T).FullName;
-                            foreach (Type type in assembly.GetExportedTypes())
+                            var interfaceFullName = typeof(T).FullName;
+                            foreach (var type in assembly.GetExportedTypes())
                             {
                                 try
                                 {
@@ -153,9 +153,9 @@ namespace Resto.Framework.Plugin
         /// </summary>
         private void Activate()
         {
-            foreach (IPluginAdapter adapter in adapters)
+            foreach (var adapter in adapters)
             {
-                foreach (IPlugin plugin in plugins)
+                foreach (var plugin in plugins)
                 {
                     if (adapter.IsSupportedPlugin(plugin))
                     {
@@ -165,9 +165,9 @@ namespace Resto.Framework.Plugin
                     }
                 }
             }
-            foreach (IPlugin plugin in plugins)
+            foreach (var plugin in plugins)
             {
-                IActivatablePlugin activatablePlugin = plugin as IActivatablePlugin;
+                var activatablePlugin = plugin as IActivatablePlugin;
                 if (activatablePlugin != null)
                 {
                     try
@@ -197,7 +197,7 @@ namespace Resto.Framework.Plugin
         /// </summary>
         public void Deactivate()
         {
-            foreach (IPluginAdapter adapter in adapters)
+            foreach (var adapter in adapters)
             {
                 adapter.Deactivate();
             }

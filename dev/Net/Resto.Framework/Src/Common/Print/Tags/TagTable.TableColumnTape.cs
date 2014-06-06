@@ -1,28 +1,29 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Xml;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-using Resto.CashServer.Agent.Print.TextBlockFormatters;
-using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.Tags.Xml;
+using Resto.Framework.Common.Print.TextBlockFormatters;
 using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 
-namespace Resto.CashServer.Agent.Print.Tags
+namespace Resto.Framework.Common.Print.Tags
 {
     public sealed partial class TagTable
     {
-        internal const string ALIGN_ATTRIBUTE = "align";
-        internal const string FORMATTER_ATTRIBUTE = "formatter";
-        internal const string VALIGN_ATTRIBUTE = "valign";
-        internal const string WIDTH_ATTRIBUTE = "width";
-        internal const string IS_SPACE_ATTRIBUTE = "isSpace";
+        internal const string AlignAttribute = "align";
+        internal const string FormatterAttribute = "formatter";
+        internal const string ValignAttribute = "valign";
+        internal const string WidthAttribute = "width";
+        private const string IsSpaceAttribute = "isSpace";
 
-        private static readonly string VALIGN_TOP = VAlignAttrValue.Top.GetName();
-        private static readonly string VALIGN_CENTER = VAlignAttrValue.Center.GetName();
-        private static readonly string VALIGN_BOTTOM = VAlignAttrValue.Bottom.GetName();
+        private static readonly string ValignTop = VAlignAttrValue.Top.GetName();
+        private static readonly string ValignCenter = VAlignAttrValue.Center.GetName();
+        private static readonly string ValignBottom = VAlignAttrValue.Bottom.GetName();
 
         private static readonly Dictionary<string, string> ManualAttributes =
-            new[] { WIDTH_ATTRIBUTE, AUTOWIDTH_ATTR, MINWIDTH_ATTR, MAXWIDTH_ATTR, IS_SPACE_ATTRIBUTE }.ToDictionary(i => i);
+            new[] { WidthAttribute, AutowidthAttr, MinwidthAttr, MaxwidthAttr, IsSpaceAttribute }.ToDictionary(i => i);
 
         private sealed class TableColumnTape : Tape
         {
@@ -33,16 +34,16 @@ namespace Resto.CashServer.Agent.Print.Tags
             {
                 Actions = new TableColumnTapeActions
                 {
-                    {ALIGN_ATTRIBUTE, TagAlign.Center.Name, t => t.SetAlign(AlignCenter.Instance)},              
-                    {ALIGN_ATTRIBUTE, TagAlign.Justify.Name, t => t.SetAlign(AlignJustify.Instance)},
-                    {ALIGN_ATTRIBUTE, TagAlign.Left.Name, t => t.SetAlign(AlignLeft.Instance)},
-                    {ALIGN_ATTRIBUTE, TagAlign.Right.Name, t => t.SetAlign(AlignRight.Instance)},
-                    {FORMATTER_ATTRIBUTE, TagFormatter.Cut.Name, t => t.TextBlockFormatter = new CutFormatter()},
-                    {FORMATTER_ATTRIBUTE, TagFormatter.Split.Name, t => t.TextBlockFormatter = new SplitFormatter()},
-                    {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, t => t.TextBlockFormatter = new WrapFormatter()},
-                    {VALIGN_ATTRIBUTE, VALIGN_TOP, t => t.VAlign = VAlign.Top},
-                    {VALIGN_ATTRIBUTE, VALIGN_CENTER, t => t.VAlign = VAlign.Center},
-                    {VALIGN_ATTRIBUTE, VALIGN_BOTTOM, t => t.VAlign = VAlign.Bottom}
+                    { AlignAttribute, TagAlign.Center.Name, t => t.SetAlign(AlignCenter.Instance) },
+                    { AlignAttribute, TagAlign.Justify.Name, t => t.SetAlign(AlignJustify.Instance) },
+                    { AlignAttribute, TagAlign.Left.Name, t => t.SetAlign(AlignLeft.Instance) },
+                    { AlignAttribute, TagAlign.Right.Name, t => t.SetAlign(AlignRight.Instance) },
+                    { FormatterAttribute, TagFormatter.Cut.Name, t => t.TextBlockFormatter = new CutFormatter() },
+                    { FormatterAttribute, TagFormatter.Split.Name, t => t.TextBlockFormatter = new SplitFormatter() },
+                    { FormatterAttribute, TagFormatter.Wrap.Name, t => t.TextBlockFormatter = new WrapFormatter() },
+                    { ValignAttribute, ValignTop, t => t.VAlign = VAlign.Top },
+                    { ValignAttribute, ValignCenter, t => t.VAlign = VAlign.Center },
+                    { ValignAttribute, ValignBottom, t => t.VAlign = VAlign.Bottom }
                 };
             }
 
@@ -101,8 +102,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                 var ci = new TableColumnTape(tape.Fonts, tape.CharWidthProvider);
 
                 InheritValues(ci, tape);
-                foreach (var attr in columnNode.Attributes.Cast<XmlAttribute>()
-                    .Where(a => !ManualAttributes.ContainsKey(a.Name)))
+                foreach (var attr in columnNode.Attributes.Cast<XmlAttribute>().Where(a => !ManualAttributes.ContainsKey(a.Name)))
                 {
                     Actions[attr.Name, attr.Value](ci);
                 }
@@ -130,12 +130,12 @@ namespace Resto.CashServer.Agent.Print.Tags
 
             private static void SetIsSpaceColumn(TableColumnTape tableColumnTape, XmlNode columnNode)
             {
-                tableColumnTape.IsSpaceColumn = columnNode.Attributes[IS_SPACE_ATTRIBUTE] == null;
+                tableColumnTape.IsSpaceColumn = columnNode.Attributes[IsSpaceAttribute] == null;
             }
 
             private static void SetWidth(TableColumnTape ci, XmlNode node, int totalWidth)
             {
-                var widthAttr = node.Attributes[WIDTH_ATTRIBUTE];
+                var widthAttr = node.Attributes[WidthAttribute];
 
                 if (widthAttr == null) { return; }
 
@@ -158,7 +158,6 @@ namespace Resto.CashServer.Agent.Print.Tags
                 // tape inheritance
                 TextBlockFormatter = parentTape.TextBlockFormatter;
                 SetAlign(parentTape.Align);
-                var currentFont = GetFont(OriginalFontsPack, parentTape.CurrentFont.Id);
 
                 // column inheritance
                 if (sourceColumnTape != null)
@@ -169,9 +168,10 @@ namespace Resto.CashServer.Agent.Print.Tags
                 }
 
                 // cell font override
-                var rowFontRaw = firstCell != null && firstCell.Attributes[FONT_ATTRIBUTE] != null ? firstCell.Attributes[FONT_ATTRIBUTE].Value : null;
+                var rowFontRaw = firstCell != null && firstCell.Attributes[FontAttribute] != null ? firstCell.Attributes[FontAttribute].Value : null;
                 // шрифты в таблице "замораживаются", если это не таблица с одной колонкой на всю ширину
-                currentFont = GetFont(OriginalFontsPack, rowFontRaw) ?? currentFont;
+                var currentFont = GetFont(OriginalFontsPack, rowFontRaw) ?? GetFont(OriginalFontsPack, parentTape.CurrentFont.Id);
+                Debug.Assert(currentFont != null);
                 if (needToFreezeFonts)
                 {
                     Fonts.Font0.Width = currentFont.Width;
@@ -189,6 +189,7 @@ namespace Resto.CashServer.Agent.Print.Tags
                     Fonts.Font2.Esc = OriginalFontsPack.Font2.Esc;
                 }
                 currentFont = GetFont(Fonts, currentFont.Id);
+                Debug.Assert(currentFont != null);
                 InitialFont = currentFont;
                 LineFonts[0] = currentFont;
                 SetFont(currentFont);

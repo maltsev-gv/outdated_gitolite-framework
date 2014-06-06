@@ -5,60 +5,19 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+
 using DevExpress.Utils.Controls;
 using DevExpress.XtraEditors;
+
 using JetBrains.Annotations;
-using Microsoft.Practices.Unity;
+
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
 {
-    public static class GuiUtilFactory
-    {
-        public static IGuiUtil Instance
-        {
-            get { return UnityHelper.GetFactoryContainer().Resolve<IGuiUtil>(); }
-        }
-    }
-
-    public interface IGuiUtil
-    {
-        void ShowErrorMessage(IWin32Window owner, string text, string caption);
-        void ShowErrorMessage(IWin32Window owner, string text);
-        DialogResult ShowYesNoMessageBox(IWin32Window owner, string message);
-
-        DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-                                    MessageBoxButtons buttons, MessageBoxIcon icon,
-                                    MessageBoxDefaultButton defButton);
-    }
-
-    internal class GuiUtilInternal : IGuiUtil
-    {
-        #region IGuiUtil Members
-
-        public void ShowErrorMessage(IWin32Window owner, string text, string caption)
-        {
-            GuiUtil.ShowErrorMessage(owner, text, caption);
-        }
-
-        public void ShowErrorMessage(IWin32Window owner, string text)
-        {
-            GuiUtil.ShowErrorMessage(owner, text);
-        }
-
-        public DialogResult ShowYesNoMessageBox(IWin32Window owner, string message)
-        {
-            return GuiUtil.ShowYesNoMessageBox(owner, message);
-        }
-
-        public DialogResult ShowMessageBox(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defButton)
-        {
-            return GuiUtil.ShowMessageBox(owner, text, caption, buttons, icon, defButton);
-        }
-
-        #endregion
-    }
-
+    /// <summary>
+    /// Вывод разных видов MessageBox
+    /// </summary>
     public static class GuiUtil
     {
         #region Delegates
@@ -69,8 +28,24 @@ namespace Resto.Framework.Common
 
         #endregion
 
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(GuiUtil));
+        #region Fields
+
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof (GuiUtil));
+
         public static ShowErrorFormDelegate ShowErrorForm;
+
+        #endregion
+
+        #region Properties
+
+        public static Color ErrorBackColor
+        {
+            get { return Color.Pink; }
+        }
+
+        #endregion
+
+        #region Methods
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, CallingConvention = CallingConvention.Winapi)]
         internal static extern IntPtr GetFocus();
@@ -79,17 +54,19 @@ namespace Resto.Framework.Common
         {
             Control focusedControl = null;
             // To get hold of the focused control:
-            IntPtr focusedHandle = GetFocus();
+            var focusedHandle = GetFocus();
             if (focusedHandle != IntPtr.Zero)
+            {
                 // Note that if the focused Control is not a .Net control, then this will return null.
                 focusedControl = Control.FromHandle(focusedHandle);
+            }
             return focusedControl;
         }
 
         public static Form GetParentForm(Control childControl)
         {
-            Form form = MainFormInstance.MainForm;
-            for (Control control = childControl; control != null; control = control.Parent)
+            var form = MainFormInstance.MainForm;
+            for (var control = childControl; control != null; control = control.Parent)
             {
                 if (control is Form)
                 {
@@ -106,7 +83,7 @@ namespace Resto.Framework.Common
         /// <param name="runnable"></param>
         public static void InvokeLater(Runnable runnable)
         {
-            Form form = MainFormInstance.MainForm;
+            var form = MainFormInstance.MainForm;
             if (form == null || form.Disposing)
             {
                 runnable();
@@ -125,7 +102,7 @@ namespace Resto.Framework.Common
                         {
                             logWrapper.Log.Error(
                                 string.Format("GuiUtil.ExecLater failed for {0}:{1}", runnable.Target,
-                                              runnable.Method), e);
+                                    runnable.Method), e);
                         }
                     });
             }
@@ -135,13 +112,11 @@ namespace Resto.Framework.Common
         {
             var checkControl = control as ICheckForClose;
             if (checkControl == null)
+            {
                 return true;
+            }
             return checkControl.CheckForClose();
         }
-
-        #region Dialogs
-
-        #region General
 
         /// <summary>
         /// Выводит модальный диалог.
@@ -157,10 +132,10 @@ namespace Resto.Framework.Common
         /// которые не будут перечислены будет использован текст по умолчанию.</param>
         /// <returns>Результат, нажатой кнопки.</returns>
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-                                                  [NotNull] DialogResult[] buttons,
-                                                  MessageBoxIcon icon, DialogResult defaultButton,
-                                                  DialogResult cancelButton,
-                                                  [NotNull] IDictionary<DialogResult, string> buttonCaptions)
+            [NotNull] DialogResult[] buttons,
+            MessageBoxIcon icon, DialogResult defaultButton,
+            DialogResult cancelButton,
+            [NotNull] IDictionary<DialogResult, string> buttonCaptions)
         {
             using (var dialog = new XtraMessageBoxForm())
             {
@@ -190,16 +165,19 @@ namespace Resto.Framework.Common
                             }
                         };
                 }
-                return
-                    dialog.ShowMessageBoxDialog(new XtraMessageBoxArgs(owner, text, caption, buttons,
-                                                                       icon.ToSystemIcon(),
-                                                                       buttons.IndexOf(defaultButton)));
+
+                var args = new XtraMessageBoxArgs(owner, text, caption, buttons,
+                    icon.ToSystemIcon(),
+                    buttons.IndexOf(defaultButton));
+
+                // Контекстное меню для возможности копирование текста из MessageBox
+                var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
+                dialog.ContextMenu = new ContextMenu(new[] { item });
+                dialog.Tag = args;
+
+                return dialog.ShowMessageBoxDialog(args);
             }
         }
-
-        #endregion
-
-        #region Confirmation
 
         /// <summary>
         /// Показывает модальный диалог с кнопками подтверждения и отмены с заголовком диалога по умолчанию.
@@ -208,10 +186,10 @@ namespace Resto.Framework.Common
         /// <param name="message">Текст для отображения в диалоге.</param>
         /// <param name="confirmButtonCaption">Текст для отображения в кнопке подтверждения.</param>
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string message,
-                                                          string confirmButtonCaption)
+            string confirmButtonCaption)
         {
             return ShowConfirmationDialog(owner, message, Resources.DefaultConfirmationDialogCaption,
-                                          confirmButtonCaption);
+                confirmButtonCaption);
         }
 
         /// <summary>
@@ -223,11 +201,11 @@ namespace Resto.Framework.Common
         /// <param name="confirmButtonCaption"></param>
         /// <returns></returns>
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string text, string caption,
-                                                          string confirmButtonCaption)
+            string confirmButtonCaption)
         {
             return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.Cancel },
-                                  MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                                  new Dictionary<DialogResult, string> { { DialogResult.Yes, confirmButtonCaption } });
+                MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                new Dictionary<DialogResult, string> { { DialogResult.Yes, confirmButtonCaption } });
         }
 
         /// <summary>
@@ -241,11 +219,11 @@ namespace Resto.Framework.Common
         /// <param name="noButtonCaption"></param>
         /// <returns></returns>
         public static DialogResult ShowExtraConfirmationDialog(IWin32Window owner, string text, string caption,
-                                                               string yesButtonCaption, string noButtonCaption)
+            string yesButtonCaption, string noButtonCaption)
         {
             return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
-                                  MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                                  new Dictionary<DialogResult, string> { { DialogResult.Yes, yesButtonCaption }, { DialogResult.No, noButtonCaption } });
+                MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                new Dictionary<DialogResult, string> { { DialogResult.Yes, yesButtonCaption }, { DialogResult.No, noButtonCaption } });
         }
 
         /// <summary>
@@ -253,15 +231,12 @@ namespace Resto.Framework.Common
         /// Заголовок всех кнопок можно менять.
         /// </summary>
         public static DialogResult ShowExtraConfirmationDialog(IWin32Window owner, string text, string caption,
-                                                               string yesButtonCaption, string noButtonCaption, string cancelButtonCaption)
+            string yesButtonCaption, string noButtonCaption, string cancelButtonCaption)
         {
             return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
-                                  MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                                  new Dictionary<DialogResult, string> { { DialogResult.Yes, yesButtonCaption }, { DialogResult.No, noButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
+                MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                new Dictionary<DialogResult, string> { { DialogResult.Yes, yesButtonCaption }, { DialogResult.No, noButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
         }
-        #endregion
-
-        #region Yes/No
 
         /// <summary>
         /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
@@ -284,8 +259,8 @@ namespace Resto.Framework.Common
         {
             return
                 ShowMessageBox(owner, message, caption, new[] { DialogResult.Yes, DialogResult.No },
-                               MessageBoxIcon.Question, DialogResult.Yes, DialogResult.No,
-                               new Dictionary<DialogResult, string>());
+                    MessageBoxIcon.Question, DialogResult.Yes, DialogResult.No,
+                    new Dictionary<DialogResult, string>());
         }
 
         /// <summary>
@@ -295,9 +270,9 @@ namespace Resto.Framework.Common
         {
             return
                 ShowMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption,
-                               new[] { DialogResult.Yes, DialogResult.Cancel },
-                               MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                               new Dictionary<DialogResult, string>());
+                    new[] { DialogResult.Yes, DialogResult.Cancel },
+                    MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                    new Dictionary<DialogResult, string>());
         }
 
         /// <summary>
@@ -307,14 +282,10 @@ namespace Resto.Framework.Common
         {
             return
                 ShowMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption,
-                               new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
-                               MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                               new Dictionary<DialogResult, string>());
+                    new[] { DialogResult.Yes, DialogResult.No, DialogResult.Cancel },
+                    MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
+                    new Dictionary<DialogResult, string>());
         }
-
-        #endregion
-
-        #region Ok/Cancel
 
         /// <summary>
         /// Показывает модальный диалог с кнопками "ОК" и "Отмена", в котором
@@ -326,9 +297,9 @@ namespace Resto.Framework.Common
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message, string caption)
         {
             return ShowMessageBox(owner, message, caption,
-                                 new[] { DialogResult.OK, DialogResult.Cancel },
-                                 MessageBoxIcon.Question, DialogResult.OK, DialogResult.Cancel,
-                                 new Dictionary<DialogResult, string>());
+                new[] { DialogResult.OK, DialogResult.Cancel },
+                MessageBoxIcon.Question, DialogResult.OK, DialogResult.Cancel,
+                new Dictionary<DialogResult, string>());
         }
 
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message)
@@ -336,14 +307,54 @@ namespace Resto.Framework.Common
             return ShowOkCancelMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption);
         }
 
+        /// <summary>
+        /// Копирование данных c MessageBox в буфер обмена
+        /// </summary>
+        private static void CopyToClipboardAsText(object sender, EventArgs e)
+        {
+            var item = sender as MenuItem;
 
-        #endregion
+            if (item == null)
+            {
+                return;
+            }
 
+            var args = item.Tag as XtraMessageBoxArgs;
+
+            if (args == null)
+            {
+                return;
+            }
+
+            var list = new List<string>
+            {
+                string.Format("Caption: '{0}'", args.Caption),
+                "Text",
+                "-----------------",
+                string.Format("{0}", args.Text),
+                "-----------------"
+            };
+
+            var text = list.Join(Environment.NewLine);
+
+            Clipboard.SetText(text);
+        }
+
+        /// <summary>
+        /// Основной методы вывод MessageBox
+        /// </summary>
+        /// <param name="owner">Handle окна-владельца</param>
+        /// <param name="text">Текст сообщения</param>
+        /// <param name="caption">Текст заголовка окна</param>
+        /// <param name="buttons">Кнопки диалога</param>
+        /// <param name="icon">Иконка диалога</param>
+        /// <param name="defaultButton">Индекс кнопки по умолчанию в массиве <see cref="buttons"/></param>
+        /// <returns>Результат нажатия</returns>
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-                                                  DialogResult[] buttons, Icon icon, int defaultButton,
-                                                  MessageBoxIcon messageBeepSound)
+            DialogResult[] buttons, Icon icon, int defaultButton)
         {
             var form = new XtraMessageBoxForm();
+
             form.KeyDown +=
                 (sender, e) =>
                 {
@@ -353,19 +364,30 @@ namespace Resto.Framework.Common
                         form.Close();
                     }
                 };
+
+            var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
+
+            // Контекстное меню для возможности копирование текста из MessageBox
+            var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
+            form.ContextMenu = new ContextMenu(new[] { item });
+
             form.FormBorderStyle = FormBorderStyle.FixedSingle;
             form.StartPosition = FormStartPosition.CenterParent;
             form.ControlBox = true;
-            return
-                form.ShowMessageBoxDialog(
-                    new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton));
+            form.Tag = args;
+
+            return form.ShowMessageBoxDialog(args);
         }
 
+        /// <summary>
+        /// Показ окна MessageBox (с указанием кнопки по умолчанию в виде enum)
+        /// </summary>
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-                                                  MessageBoxButtons buttons, MessageBoxIcon icon,
-                                                  MessageBoxDefaultButton defButton)
+            MessageBoxButtons buttons, MessageBoxIcon icon,
+            MessageBoxDefaultButton defButton)
         {
             int defButtonIndex;
+
             switch (defButton)
             {
                 case MessageBoxDefaultButton.Button2:
@@ -378,17 +400,23 @@ namespace Resto.Framework.Common
                     defButtonIndex = 0;
                     break;
             }
-            return ShowMessageBox(owner, text, caption, buttons.ToDialogResults(), icon.ToSystemIcon(), defButtonIndex,
-                                  MessageBoxIcon.None);
+
+            return ShowMessageBox(owner, text, caption, buttons.ToDialogResults(), icon.ToSystemIcon(), defButtonIndex);
         }
 
+        /// <summary>
+        /// Показ окна MessageBox (общая форма без указания кнопки по умолчанию)
+        /// </summary>
         public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-                                                  MessageBoxButtons buttons, MessageBoxIcon icon)
+            MessageBoxButtons buttons, MessageBoxIcon icon)
         {
             return ShowMessageBox(owner, text, caption, buttons, icon, MessageBoxDefaultButton.Button1);
         }
 
-        private static DialogResult[] ToDialogResults(this MessageBoxButtons buttons)
+        /// <summary>
+        /// Преобразование перечисления <see cref="MessageBoxButtons"/> в массив <see cref="DialogResult"/>
+        /// </summary>
+        public static DialogResult[] ToDialogResults(this MessageBoxButtons buttons)
         {
             switch (buttons)
             {
@@ -409,8 +437,10 @@ namespace Resto.Framework.Common
             }
         }
 
-
-        private static Icon ToSystemIcon(this MessageBoxIcon icon)
+        /// <summary>
+        /// Получение системной иконки по типу
+        /// </summary>
+        public static Icon ToSystemIcon(this MessageBoxIcon icon)
         {
             switch (icon)
             {
@@ -423,7 +453,7 @@ namespace Resto.Framework.Common
                 case MessageBoxIcon.Information:
                     return SystemIcons.Information;
                 default:
-                    return SystemIcons.Information;
+                    return null;
             }
         }
 
@@ -436,8 +466,7 @@ namespace Resto.Framework.Common
         /// <param name="caption">Заголовок окна сообщения.</param>
         public static void ShowErrorMessage(IWin32Window owner, string text, string caption)
         {
-            ShowMessageBox(owner, text, caption, new[] { DialogResult.OK },
-                           SystemIcons.Error, 0, MessageBoxIcon.Error);
+            ShowMessageBox(owner, text, caption, new[] { DialogResult.OK }, SystemIcons.Error, 0);
         }
 
         /// <summary>
@@ -458,8 +487,8 @@ namespace Resto.Framework.Common
         public static DialogResult ShowWarningMessage(IWin32Window owner, string text)
         {
             return ShowMessageBox(owner, text, Resources.GuiUtilWarningMessageCaption,
-                                  new[] { DialogResult.Yes, DialogResult.Cancel },
-                                  SystemIcons.Warning, 0, MessageBoxIcon.Warning);
+                new[] { DialogResult.Yes, DialogResult.Cancel },
+                SystemIcons.Warning, 0);
         }
 
         /// <summary>
@@ -471,7 +500,7 @@ namespace Resto.Framework.Common
         public static void ShowInfoMessage(IWin32Window owner, string text, string caption)
         {
             ShowMessageBox(owner, text, caption, new[] { DialogResult.OK },
-                           SystemIcons.Information, 0, MessageBoxIcon.Information);
+                SystemIcons.Information, 0);
         }
 
         /// <summary>
@@ -482,54 +511,68 @@ namespace Resto.Framework.Common
         public static void ShowInfoMessage(IWin32Window owner, string text)
         {
             ShowMessageBox(owner, text, Resources.GuiUtilInfoMessageCaption, new[] { DialogResult.OK },
-                           SystemIcons.Information, 0, MessageBoxIcon.Information);
+                SystemIcons.Information, 0);
         }
 
+        /// <summary>
+        /// Показывает модальный диалог ">Несохраненные изменения будут утеряны. Продолжить?"
+        /// </summary>
         public static DialogResult ContinueWithUnsavedData(IWin32Window owner)
         {
             return ShowConfirmationDialog(owner, Resources.GuiUtilContinueWithUnsavedDataMessage,
-                                          Resources.GuiUtilWarningMessageCaption, Resources.Yes);
+                Resources.GuiUtilWarningMessageCaption, Resources.Yes);
         }
 
+        /// <summary>
+        /// Показывает модальный диалог "Сохранить изменения?"
+        /// </summary>
         public static DialogResult SaveDataQuestion(IWin32Window owner)
         {
             return ShowMessageBox(owner, Resources.GuiUtilSaveDataQuestionMessage,
-                                  Resources.GuiUtilWarningMessageCaption, MessageBoxButtons.YesNoCancel,
-                                  MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
-        }
-
-        #endregion
-
-        #region Работа с Color
-
-        public static Color ErrorBackColor
-        {
-            get { return Color.Pink; }
+                Resources.GuiUtilWarningMessageCaption, MessageBoxButtons.YesNoCancel,
+                MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
         }
 
         public static Color MakeDarker(Color color)
         {
             const double factor = 0.7;
-            int a = Math.Max(0, (int)(color.A * factor));
-            int r = Math.Max(0, (int)(color.R * factor));
-            int g = Math.Max(0, (int)(color.G * factor));
-            int b = Math.Max(0, (int)(color.B * factor));
+            var a = Math.Max(0, (int)(color.A * factor));
+            var r = Math.Max(0, (int)(color.R * factor));
+            var g = Math.Max(0, (int)(color.G * factor));
+            var b = Math.Max(0, (int)(color.B * factor));
             return Color.FromArgb(a, r, g, b);
         }
 
         public static Color MakeBrighter(Color color)
         {
             const double factor = 0.7;
-            int a = Math.Min(255, (int)(color.A / factor));
-            int r = Math.Min(255, (int)(color.R / factor));
-            int g = Math.Min(255, (int)(color.G / factor));
-            int b = Math.Min(255, (int)(color.B / factor));
+            var a = Math.Min(255, (int)(color.A / factor));
+            var r = Math.Min(255, (int)(color.R / factor));
+            var g = Math.Min(255, (int)(color.G / factor));
+            var b = Math.Min(255, (int)(color.B / factor));
             return Color.FromArgb(a, r, g, b);
         }
 
         public static void SetTextBackColor(Control control, bool errorCondition)
         {
             control.BackColor = errorCondition ? ErrorBackColor : Color.White;
+        }
+
+        /// <summary>
+        /// Определение масштаба монитора (100%, 125%, 150%, пользовательский)
+        /// </summary>
+        public static int GetScreenScale()
+        {
+            using (var btn = new Button())
+            {
+                int dpi;
+                using (var g = btn.CreateGraphics())
+                {
+                    dpi = (int)g.DpiX;
+                }
+
+                return (int)Math.Round((dpi * 100) / (decimal)96);
+            }    
         }
 
         #endregion

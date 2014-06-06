@@ -61,7 +61,7 @@ namespace Resto.Framework.Localization
             {
                 Contract.Requires(value != null);
 
-                LocalizerSettings oldSettings = settings;
+                var oldSettings = settings;
                 if (value.Equals(oldSettings))
                     return;
 
@@ -101,7 +101,7 @@ namespace Resto.Framework.Localization
             Contract.Requires(String.IsNullOrEmpty(rmNamespace));
             Contract.Requires(assembly != null);
 
-            Localizer localizer = new Localizer(fileName, rmNamespace, assembly);
+            var localizer = new Localizer(fileName, rmNamespace, assembly);
             lock (localizerListSync)
             {
                 if (!loadedLocalizers.Contains(localizer))
@@ -237,7 +237,7 @@ namespace Resto.Framework.Localization
 
         public override bool Equals(object obj)
         {
-            Localizer other = obj as Localizer;
+            var other = obj as Localizer;
             if (other == null)
             {
                 return false;

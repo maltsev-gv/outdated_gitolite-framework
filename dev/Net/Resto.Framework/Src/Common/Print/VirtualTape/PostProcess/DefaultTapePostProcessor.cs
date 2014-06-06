@@ -1,21 +1,15 @@
 ﻿using System;
 using System.Text;
 using System.Collections.Generic;
-using Resto.Framework.Common;
 
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 {
     /// <summary>
     /// Подпроцессор обрабатываюший ленту по умолчанию
     /// </summary>
     public class DefaultTapePostProcessor : BaseTapePostProcessor
     {
-        public DefaultTapePostProcessor()
-            : base()
-        {
-
-        }        
         /// <summary>
         /// Обработать ленту и вернуть форматированную понятную для соответствующего принтера строку 
         /// </summary>        
@@ -35,13 +29,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             var lines = tape.GetLines();
             var sb = new StringBuilder(GetFormattedTextLength(tape.TotalLength, lines));
 
-            sb.Append(base.StartEsc);            
+            sb.Append(StartEsc);            
             if (base.RingBell)
             {
-                sb.Append(base.BellEsc);
+                sb.Append(BellEsc);
             }
 
-            return base.HasLinesParams ? FormatTextByLines(lines, sb) : FormatTextNormal(lines, sb);
+            return HasLinesParams ? FormatTextByLines(lines, sb) : FormatTextNormal(lines, sb);
         }
         /// <summary>
         /// Подсчитать длину форматированного текста
@@ -51,10 +45,10 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <returns>Длина текста в символах</returns>
         private int GetFormattedTextLength(int tapeLength, ICollection<string> lines)
         {
-            return tapeLength + base.StartEsc.Length + Environment.NewLine.Length * lines.Count +
-                   base.PagecutEsc.Length +
-                   (base.HasLinesParams
-                        ? (base.EmptyLinesEsc.Length + 1) * (lines.Count / base.LinesOnPageParam + 1)
+            return tapeLength + StartEsc.Length + Environment.NewLine.Length * lines.Count +
+                   PagecutEsc.Length +
+                   (HasLinesParams
+                        ? (EmptyLinesEsc.Length + 1) * (lines.Count / LinesOnPageParam + 1)
                         : 0);
         }
         /// <summary>
@@ -67,7 +61,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         {
             lines.ForEach(line => sb.AppendLine(line));
             if (base.UsePageEsc && lines.Count > 0)
-                sb.Append(base.PagecutEsc);
+                sb.Append(PagecutEsc);
 
             return sb.ToString();
         }
@@ -79,26 +73,26 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// <returns>Форматированная строка</returns>
         private string FormatTextByLines(IList<string> lines, StringBuilder sb)
         {
-            int i = 0;
+            var i = 0;
             while (i < lines.Count)
             {
                 // Освобождаем бумагу на новой странице
                 if (i > 0 && base.UsePageEsc)
                 {
-                    sb.Append(base.PagecutEsc);
+                    sb.Append(PagecutEsc);
                 }
 
                 // Пустые строки сверху
-                int emptyLines = base.EmptyLinesParam;
+                var emptyLines = EmptyLinesParam;
                 if (emptyLines > 0)
                 {
-                    sb.Append(base.EmptyLinesEsc);
+                    sb.Append(EmptyLinesEsc);
                     sb.Append((char)emptyLines);
                 }
 
                 // Строки
-                int linesOnPage = base.LinesOnPageParam;
-                for (int j = 0; j < linesOnPage - emptyLines; ++j)
+                var linesOnPage = LinesOnPageParam;
+                for (var j = 0; j < linesOnPage - emptyLines; ++j)
                 {
                     sb.Append(lines[i++]);
 
@@ -106,7 +100,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     if (i >= lines.Count)
                     {
                         if (base.UsePageEsc)
-                            sb.Append(base.PagecutEsc);
+                            sb.Append(PagecutEsc);
                         break;
                     }
                     sb.Append('\n');

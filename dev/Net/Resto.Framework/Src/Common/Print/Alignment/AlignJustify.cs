@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Resto.Framework.Common.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Alignment
+namespace Resto.Framework.Common.Print.Alignment
 {
     public sealed class AlignJustify : AlignBase
     {
@@ -23,7 +23,7 @@ namespace Resto.CashServer.Agent.Print.Alignment
         
         public override void Format(StringBuilder line, int tapeCurrentWidth, string fillSymbols, ICharWidthProvider charWidthProvider)
         {
-            List<int> spacePositions = GetSpacePositions(line);
+            var spacePositions = GetSpacePositions(line);
             if (spacePositions.Count == 0)
             {
                 AlignLeft.Instance.Format(line, tapeCurrentWidth, fillSymbols, charWidthProvider);

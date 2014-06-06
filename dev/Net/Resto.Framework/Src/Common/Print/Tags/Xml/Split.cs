@@ -1,6 +1,6 @@
 ﻿using System.Xml.Linq;
 
-namespace Resto.CashServer.Agent.Print.Tags.Xml
+namespace Resto.Framework.Common.Print.Tags.Xml
 {
     /// <summary>Разбить текст на строки, перенося на пробельных символах (пробел, табуляция и др.).</summary>
     public class Split : XElement

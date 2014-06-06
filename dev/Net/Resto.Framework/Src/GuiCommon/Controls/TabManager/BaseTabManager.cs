@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
@@ -112,16 +112,16 @@ namespace Resto.Framework.UI.Common
             if (tabMap.ContainsKey(lastId))
             {
                 tabMap[lastId].Tag = newId;
-                RestoTabPage page = tabMap[lastId];
+                var page = tabMap[lastId];
                 tabMap.Remove(lastId);
                 tabMap.Add(newId, page);
-                UserControl control = controlMap[lastId];
+                var control = controlMap[lastId];
                 controlMap.Remove(lastId);
                 controlMap.Add(newId, control);
-                CloseTabHandler handler = handlersMap[lastId];
+                var handler = handlersMap[lastId];
                 handlersMap.Remove(lastId);
                 handlersMap.Add(newId, handler);
-                FocusTabHandler focusHandler = focusHandlersMap[lastId];
+                var focusHandler = focusHandlersMap[lastId];
                 focusHandlersMap.Remove(lastId);
                 focusHandlersMap.Add(newId, focusHandler);
                 helpMap[newId] = helpMap[lastId];
@@ -130,7 +130,7 @@ namespace Resto.Framework.UI.Common
 
         public void SelectNexTabPage()
         {
-            int index = tabControl.SelectedTabPageIndex;
+            var index = tabControl.SelectedTabPageIndex;
             tabControl.SelectedTabPageIndex = (index == tabControl.TabPages.Count - 1) ? 0 : index + 1;
         }
 
@@ -200,7 +200,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void AsyncUpdateTabPages()
         {
-            foreach (UserControl control in controlMap.Values)
+            foreach (var control in controlMap.Values)
             {
                 if (control is ISupportAsyncUpdate)
                 {
@@ -214,7 +214,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void DeleteCurrentTab()
         {
-            string id = tabControl.SelectedTabPage.Tag.ToString();
+            var id = tabControl.SelectedTabPage.Tag.ToString();
             DeleteTab(id);
         }
 
@@ -223,13 +223,13 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public void DeleteCurrentTabWithNoCheck()
         {
-            string id = tabControl.SelectedTabPage.Tag.ToString();
+            var id = tabControl.SelectedTabPage.Tag.ToString();
             DeleteTabWithNoCheck(id);
         }
 
         public string GetTabIdByControl(UserControl control)
         {
-            foreach (string id in tabMap.Keys)
+            foreach (var id in tabMap.Keys)
             {
                 if (tabMap[id].UserControl == control)
                 {
@@ -241,7 +241,7 @@ namespace Resto.Framework.UI.Common
 
         public void DeleteTab(UserControl control)
         {
-            string id = GetTabIdByControl(control);
+            var id = GetTabIdByControl(control);
             if (id != null)
                 DeleteTab(id);
         }
@@ -262,7 +262,7 @@ namespace Resto.Framework.UI.Common
             try
             {
                 tabControl.SelectedPageChanged -= tabControl_SelectedPageChanged;
-                CloseTabHandler handler = handlersMap[id];
+                var handler = handlersMap[id];
                 var prevPage = tabControl.SelectedTabPage;
                 tabControl.SelectedTabPage = tabMap[id];
                 OnSelectedTabPageChanged(prevPage, tabMap[id], true);
@@ -283,9 +283,9 @@ namespace Resto.Framework.UI.Common
         public bool DeleteAllTabs()
         {
             var tabsReadyToDelete = new List<string>();
-            foreach (string id in AllTabIds)
+            foreach (var id in AllTabIds)
             {
-                CloseTabHandler handler = handlersMap[id];
+                var handler = handlersMap[id];
                 if (handler == null || handler(GetControlById(id)))
                 {
                     tabsReadyToDelete.Add(id);
@@ -296,7 +296,7 @@ namespace Resto.Framework.UI.Common
                 return false;
             }
 
-            foreach (string id in tabsReadyToDelete)
+            foreach (var id in tabsReadyToDelete)
             {
                 DeleteTabWithNoCheck(id);
             }
@@ -342,7 +342,7 @@ namespace Resto.Framework.UI.Common
 
         public void AddOrSelectPage(BaseTabPage page)
         {
-            string id = page.GetTabPageId();
+            var id = page.GetTabPageId();
 
             if (id != null && tabMap.ContainsKey(id))
             {
@@ -363,11 +363,11 @@ namespace Resto.Framework.UI.Common
                     return;
                 }
             }
-            UserControl control = page.CreateControl();
+            var control = page.CreateControl();
             if (control == null)
                 return;
 
-            string name = page.GetTabPageName();
+            var name = page.GetTabPageName();
             id = page.GetTabPageId(); //для поддержки того если id известен только после создания контрола
 
             if (CheckPermissionForPage(id))
@@ -524,7 +524,7 @@ namespace Resto.Framework.UI.Common
 
         private void DeleteTabWithNoCheck(string id)
         {
-            RestoTabPage tabPage = tabMap[id];
+            var tabPage = tabMap[id];
             if (tabControl.SelectedTabPage == tabPage && prevSelectedPage.ContainsKey(tabPage) &&
                 tabControl.TabPages.Contains(prevSelectedPage[tabPage]))
             {
@@ -560,7 +560,7 @@ namespace Resto.Framework.UI.Common
 
         private void UpdateVisibility()
         {
-            bool state = tabControl.Visible;
+            var state = tabControl.Visible;
             updatetingVisibility = true;
             if (tabControl.TabPages.Count > 0)
             {
@@ -609,14 +609,14 @@ namespace Resto.Framework.UI.Common
         private void OnSelectedTabPageChanged(XtraTabPage prevPage, XtraTabPage page, bool closing)
         {
             prevSelectedPage[page] = prevPage;
-            UserControl control = GetControlById(page.Tag as string);
+            var control = GetControlById(page.Tag as string);
             if (control == null)
                 return;
             SelectedPageChanged(control);
             if (prevPage != null && lostFocusHandlersMap.ContainsKey((string) prevPage.Tag) &&
                 lostFocusHandlersMap[(string) prevPage.Tag] != null)
             {
-                UserControl prevControl = GetControlById(prevPage.Tag as string);
+                var prevControl = GetControlById(prevPage.Tag as string);
                 if (prevControl != null)
                 {
                     lostFocusHandlersMap[prevPage.Tag as string](prevControl);
@@ -637,7 +637,7 @@ namespace Resto.Framework.UI.Common
 
         private void tabControl_MouseMove(object sender, MouseEventArgs e)
         {
-            XtraTabHitInfo hi = tabControl.CalcHitInfo(e.Location);
+            var hi = tabControl.CalcHitInfo(e.Location);
             if (hi.HitTest != XtraTabHitTest.PageHeader || hi.Page == tabControl.SelectedTabPage)
             {
                 tabControl.Cursor = Cursors.Default;
@@ -655,7 +655,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="e"></param>
         private void tabControl_MouseDown(object sender, MouseEventArgs e)
         {
-            XtraTabHitInfo hi = tabControl.CalcHitInfo(e.Location);
+            var hi = tabControl.CalcHitInfo(e.Location);
             if (hi.HitTest == XtraTabHitTest.PageHeader && e.Button == MouseButtons.Middle)
             {
                 DeleteTab((string) hi.Page.Tag);
@@ -684,7 +684,7 @@ namespace Resto.Framework.UI.Common
             if (tabControl.SelectedTabPage == null)
                 return;
             var keys = new List<string>(tabMap.Keys);
-            foreach (string tabPagesId in keys)
+            foreach (var tabPagesId in keys)
             {
                 DeleteTab(tabPagesId);
             }
@@ -695,7 +695,7 @@ namespace Resto.Framework.UI.Common
             if (tabControl.SelectedTabPage == null)
                 return;
             var curTab = (RestoTabPage)tabControl.SelectedTabPage;
-            string curId = "";
+            var curId = "";
             foreach (var tabs in tabMap)
                 if (tabs.Value.Equals(curTab))
                 {
@@ -704,7 +704,7 @@ namespace Resto.Framework.UI.Common
                 }
 
             var keys = new List<string>(tabMap.Keys);
-            foreach (string tabPagesId in keys)
+            foreach (var tabPagesId in keys)
                 if (!tabPagesId.Equals(curId))
                     DeleteTab(tabPagesId);
         }

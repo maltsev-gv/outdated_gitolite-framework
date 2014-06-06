@@ -426,4 +426,7 @@
   <data name="CardProcessorInvalidSuffix" xml:space="preserve">
     <value>Суффикс считывателя карт не должен начинаться с символа *</value>
   </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Скопировать в буфер обмена</value>
+  </data>
 </root>
