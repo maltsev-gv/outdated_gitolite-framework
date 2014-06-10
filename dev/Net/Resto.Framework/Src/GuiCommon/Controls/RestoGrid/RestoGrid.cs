@@ -419,17 +419,15 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Создание класса-помошника загрузки/сохранения Layout UI
         /// </summary>
-        public void CreateLayoutHelper()
+        public void CreateLayoutHelper(string layoutName = null)
         {
             if (LayoutSaveHelperBuilder.Factory != null)
             {
-                var layoutName = GetDefaultLayoutName();
-
                 layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                     this,
                     layoutCallBack,
                     restoreLayout,
-                    layoutName);
+                    layoutName ?? GetDefaultLayoutName());
 
                 if (useFieldChooser)
                 {
