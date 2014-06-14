@@ -429,4 +429,7 @@
   <data name="CopyToClipboard" xml:space="preserve">
     <value>Скопировать в буфер обмена</value>
   </data>
+  <data name="DeleteSelectedItemsQuestion" xml:space="preserve">
+    <value>Удалить выбранные элементы</value>
+  </data>
 </root>

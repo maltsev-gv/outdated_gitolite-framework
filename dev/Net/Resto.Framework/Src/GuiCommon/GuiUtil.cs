@@ -251,10 +251,6 @@ namespace Resto.Framework.Common
         /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
         /// клавиша Escape работает как нажатие кнопки "Нет"
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="message"></param>
-        /// <param name="caption"></param>
-        /// <returns></returns>
         public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message, string caption)
         {
             return
@@ -291,9 +287,6 @@ namespace Resto.Framework.Common
         /// Показывает модальный диалог с кнопками "ОК" и "Отмена", в котором
         /// клавиша Escape работает как нажатие кнопки "Отмена"
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="message"></param>
-        /// <param name="caption"></param>
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message, string caption)
         {
             return ShowMessageBox(owner, message, caption,
@@ -305,6 +298,19 @@ namespace Resto.Framework.Common
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message)
         {
             return ShowOkCancelMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption);
+        }
+
+        /// <summary>
+        /// Показывает диалог вопроса удаления элементов
+        /// </summary>
+        /// <returns>true - Пользователь подтвердил продолжение удаления</returns>
+        public static bool ShowDeleteMessageBox(IWin32Window owner)
+        {
+            var result = ShowYesNoMessageBox(owner,
+                Resources.DeleteSelectedItemsQuestion,
+                Resources.GuiUtilWarningMessageCaption);
+
+            return result == DialogResult.Yes;
         }
 
         /// <summary>
