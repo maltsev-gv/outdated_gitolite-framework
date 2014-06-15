@@ -432,4 +432,26 @@
   <data name="DeleteSelectedItemsQuestion" xml:space="preserve">
     <value>Удалить выбранные элементы</value>
   </data>
+  <data name="YearShortText" xml:space="preserve">
+    <value>г.</value>
+  </data>
+  <data name="MonthShortText" xml:space="preserve">
+    <value>мес.</value>
+  </data>
+  <data name="WeekShortText" xml:space="preserve">
+    <value>нед.</value>
+  </data>
+  <data name="DayShortText" xml:space="preserve">
+    <value>д.</value>
+  </data>
+  <data name="HourShortText" xml:space="preserve">
+    <value>ч.</value>
+  </data>
+  <data name="MinuteShortText" xml:space="preserve">
+    <value>мин.</value>
+  </data>
+  <data name="SecondShortText" xml:space="preserve">
+    <value>сек.</value>
+  </data>
+    
 </root>
