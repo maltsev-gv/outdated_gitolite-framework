@@ -36,8 +36,8 @@ namespace Resto.Framework.UI.Common
             this.treeList = new DevExpress.XtraTreeList.TreeList();
             this.listColumn = new DevExpress.XtraTreeList.Columns.TreeListColumn();
             this.imageCheckMarks = new System.Windows.Forms.ImageList(this.components);
-            this.popupContainerEdit = new PopupContainerEdit();
-            this.popupContainerControl = new PopupContainerControl();
+            this.popupContainerEdit = new DevExpress.XtraEditors.PopupContainerEdit();
+            this.popupContainerControl = new DevExpress.XtraEditors.PopupContainerControl();
             ((System.ComponentModel.ISupportInitialize)(this.treeList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.popupContainerEdit.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.popupContainerControl)).BeginInit();
@@ -49,10 +49,9 @@ namespace Resto.Framework.UI.Common
             this.treeList.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
             this.treeList.Columns.AddRange(new DevExpress.XtraTreeList.Columns.TreeListColumn[] {
             this.listColumn});
-            this.treeList.Dock = System.Windows.Forms.DockStyle.Fill;
+            resources.ApplyResources(this.treeList, "treeList");
             this.treeList.ImageIndexFieldName = "InMenu";
             this.treeList.KeyFieldName = "Id";
-            this.treeList.Location = new System.Drawing.Point(0, 0);
             this.treeList.Name = "treeList";
             this.treeList.OptionsBehavior.AllowExpandOnDblClick = false;
             this.treeList.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -60,22 +59,16 @@ namespace Resto.Framework.UI.Common
             this.treeList.OptionsView.ShowIndicator = false;
             this.treeList.ParentFieldName = "ParentId";
             this.treeList.SelectImageList = this.imageCheckMarks;
-            this.treeList.Size = new System.Drawing.Size(474, 210);
-            this.treeList.TabIndex = 1;
             // 
             // listColumn
             // 
-            this.listColumn.Caption = Resources.Developments;
+            this.listColumn.Caption = global::Resto.Framework.Properties.Resources.Developments;
             this.listColumn.FieldName = "Name";
-            this.listColumn.MinWidth = 82;
+            resources.ApplyResources(this.listColumn, "listColumn");
             this.listColumn.Name = "listColumn";
             this.listColumn.OptionsColumn.AllowEdit = false;
             this.listColumn.OptionsColumn.AllowMove = false;
             this.listColumn.OptionsColumn.AllowSort = false;
-            this.listColumn.SortOrder = System.Windows.Forms.SortOrder.Ascending;
-            this.listColumn.Visible = true;
-            this.listColumn.VisibleIndex = 0;
-            this.listColumn.Width = 178;
             // 
             // imageCheckMarks
             // 
@@ -87,34 +80,26 @@ namespace Resto.Framework.UI.Common
             // 
             // popupContainerEdit
             // 
-            this.popupContainerEdit.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.popupContainerEdit.Location = new System.Drawing.Point(0, 0);
-            this.popupContainerEdit.Margin = new System.Windows.Forms.Padding(0);
+            resources.ApplyResources(this.popupContainerEdit, "popupContainerEdit");
             this.popupContainerEdit.Name = "popupContainerEdit";
             this.popupContainerEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            new DevExpress.XtraEditors.Controls.EditorButton(((DevExpress.XtraEditors.Controls.ButtonPredefines)(resources.GetObject("popupContainerEdit.Properties.Buttons"))))});
             this.popupContainerEdit.Properties.PopupControl = this.popupContainerControl;
             this.popupContainerEdit.Properties.UsePopupControlMinSize = true;
-            this.popupContainerEdit.Size = new System.Drawing.Size(290, 20);
-            this.popupContainerEdit.TabIndex = 1;
             // 
             // popupContainerControl
             // 
-            this.popupContainerControl.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            resources.ApplyResources(this.popupContainerControl, "popupContainerControl");
             this.popupContainerControl.Controls.Add(this.treeList);
-            this.popupContainerControl.Location = new System.Drawing.Point(216, 86);
             this.popupContainerControl.Name = "popupContainerControl";
-            this.popupContainerControl.Size = new System.Drawing.Size(474, 210);
-            this.popupContainerControl.TabIndex = 4;
             // 
             // DropDownTreeControl
             // 
-            this.Appearance.BackColor = System.Drawing.Color.White;
+            this.Appearance.BackColor = ((System.Drawing.Color)(resources.GetObject("DropDownTreeControl.Appearance.BackColor")));
             this.Appearance.Options.UseBackColor = true;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            resources.ApplyResources(this, "$this");
             this.Controls.Add(this.popupContainerEdit);
             this.Name = "DropDownTreeControl";
-            this.Size = new System.Drawing.Size(290, 22);
             ((System.ComponentModel.ISupportInitialize)(this.treeList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.popupContainerEdit.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.popupContainerControl)).EndInit();

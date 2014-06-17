@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.Utils;
 using DevExpress.XtraEditors.Mask;
@@ -37,9 +36,9 @@ namespace Resto.Framework.UI.Common
                 case DataType.Amount:
                     return new RestoTextEditAmountParser();
                 case DataType.Sum:
-                    return new RestoTextEditSumParser(); ;
+                    return new RestoTextEditSumParser();
                 case DataType.Integer:
-                    return new RestoTextEditIntegerParser(); ;
+                    return new RestoTextEditIntegerParser();
                 case DataType.Decimal:
                     return new RestoTextEditDecimalParser();                
                 default:

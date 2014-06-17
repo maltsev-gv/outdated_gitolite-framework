@@ -28,24 +28,21 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ExcelExportControl));
             this.Button = new DevExpress.XtraEditors.SimpleButton();
             this.SuspendLayout();
             // 
             // Button
             // 
-            this.Button.Dock = System.Windows.Forms.DockStyle.Fill;
+            resources.ApplyResources(this.Button, "Button");
             this.Button.Image = global::Resto.Framework.Properties.Resources.Excel;
-            this.Button.Location = new System.Drawing.Point(0, 0);
             this.Button.Name = "Button";
-            this.Button.Size = new System.Drawing.Size(98, 30);
-            this.Button.TabIndex = 0;
-            this.Button.Text = "Excel...";
             // 
             // ExcelExportControl
             // 
             this.Controls.Add(this.Button);
             this.Name = "ExcelExportControl";
-            this.Size = new System.Drawing.Size(98, 30);
+            resources.ApplyResources(this, "$this");
             this.ResumeLayout(false);
 
         }

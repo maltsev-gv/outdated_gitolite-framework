@@ -49,14 +49,14 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private void CheckBottomLevelGroups(ICollection<int> bottomLevelGroups, List<int> rowsForDelete,
             ICollection<int> bottomLevelGroupsForLive)
         {
-            List<int> forResurrect = new List<int>();
-            foreach (int bottomLevelGroup in bottomLevelGroups)
+            var forResurrect = new List<int>();
+            foreach (var bottomLevelGroup in bottomLevelGroups)
             {
-                bool isFantom = true;
-                int childCount = view.GetChildRowCount(bottomLevelGroup);
-                for (int i = childCount - 1; i >= 0; i--)
+                var isFantom = true;
+                var childCount = view.GetChildRowCount(bottomLevelGroup);
+                for (var i = childCount - 1; i >= 0; i--)
                 {
-                    int childInd = view.GetChildRowHandle(bottomLevelGroup, i);
+                    var childInd = view.GetChildRowHandle(bottomLevelGroup, i);
                     if (rowsForDelete.BinarySearch(childInd) < 0)
                     {
                         isFantom = false;
@@ -67,7 +67,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     forResurrect.Add(bottomLevelGroup);
 
             }
-            foreach (int resurrectedGroup in forResurrect)
+            foreach (var resurrectedGroup in forResurrect)
             {
                 bottomLevelGroups.Remove(resurrectedGroup);
                 if (!bottomLevelGroupsForLive.Contains(resurrectedGroup))
@@ -96,7 +96,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     allGroups.Remove(groupRowInd);
             }
 
-            int parentGroupInd = view.GetParentRowHandle(groupRowInd);
+            var parentGroupInd = view.GetParentRowHandle(groupRowInd);
             if (parentGroupInd == XtraGridHelper.BAD_ROW_INDEX)
                 return;
             MoveToTopLevelGroup(allGroups, action, parentGroupInd);
@@ -112,12 +112,12 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ICollection<int> topLevelGroupsForDelete, IEnumerable<int> bottomLevelGroupsForLive)
         {
             // добавляем все группировки верхнего уровня, достижимые из удаляемых нижнего уровня
-            foreach (int bottomLevelGroup in bottomLevelGroupsForDelete)
+            foreach (var bottomLevelGroup in bottomLevelGroupsForDelete)
             {
                 MoveToTopLevelGroup(topLevelGroupsForDelete, ListAction.Add, bottomLevelGroup);
             }
             // удаляем из этого списка все группировки верхнего уровня, достижимые из живых группировок нижнего уровня
-            foreach (int bottomLevelGroup in bottomLevelGroupsForLive)
+            foreach (var bottomLevelGroup in bottomLevelGroupsForLive)
             {
                 MoveToTopLevelGroup(topLevelGroupsForDelete, ListAction.Remove, bottomLevelGroup);
             }
@@ -130,10 +130,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
         private void ProcessRowsCache()
         {
             // создаем списки элементов, подлежащих удалению
-            List<int> rowsForDelete = new List<int>();
-            List<int> groupsForDelete = new List<int>();
-            List<int> fantomGroupsList = new List<int>();
-            List<int> groupsForLive = new List<int>();
+            var rowsForDelete = new List<int>();
+            var groupsForDelete = new List<int>();
+            var fantomGroupsList = new List<int>();
+            var groupsForLive = new List<int>();
             // для каждой строки из родительского кэша..
             foreach (int rowInd in fRows)
             {
@@ -143,9 +143,9 @@ namespace Resto.Framework.UI.Common.ExcelExport
                     continue;
                 }
                 // если входит в нужный нам диапазон - тоже не нужно
-                bool needDelete = !((rowInd >= exportDescriptor.FirstRow) && (rowInd <= exportDescriptor.EndRow));
+                var needDelete = !((rowInd >= exportDescriptor.FirstRow) && (rowInd <= exportDescriptor.EndRow));
                // получаем родительскую строку нижнего уровня
-               int parentRowInd = view.GetParentRowHandle(rowInd);
+               var parentRowInd = view.GetParentRowHandle(rowInd);
 
                if (needDelete)
                {
@@ -177,7 +177,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // 2) сортируем его для использования бинарного поиска
             rowsForDelete.Sort();
             // 3) формируем новый кэш строк, который будет помещен в родительский класс
-            ArrayList newRows = new ArrayList(fRows.Count);
+            var newRows = new ArrayList(fRows.Count);
             // 4) добавляем туда только те строки из начального кэша, которых нет в нашем списке удаления
             foreach (int rowInd in fRows)
             {

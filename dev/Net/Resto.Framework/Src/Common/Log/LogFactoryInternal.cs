@@ -85,7 +85,7 @@ namespace Resto.Framework.Common
             FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress, int logFileAgeDays)
         {
             Close();
-            PatternLayout layout = new PatternLayout(logPattern);
+            var layout = new PatternLayout(logPattern);
             consoleAppender = new ConsoleAppender { Layout = layout };
 
             fileAppender = !useAutoSplit ? new FileAppender() : new ZippedRollingFileAppender(useAutoCompress, logFileAgeDays);

@@ -2,9 +2,10 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using DevExpress.Data;
+using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
-using System.Diagnostics.Contracts;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
@@ -184,7 +185,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        protected override void RaiseCustomDrawCell(DevExpress.XtraGrid.Views.Base.RowCellCustomDrawEventArgs e)
+        protected override void RaiseCustomDrawCell(RowCellCustomDrawEventArgs e)
         {
             if(e.CellValue != null && !string.IsNullOrEmpty(e.CellValue.ToString()) && string.IsNullOrEmpty(e.DisplayText))
             {
@@ -194,7 +195,7 @@ namespace Resto.Framework.UI.Common
             base.RaiseCustomDrawCell(e);
         }
 
-        internal new void SetGridControl(DevExpress.XtraGrid.GridControl grid)
+        internal new void SetGridControl(GridControl grid)
         {
             base.SetGridControl(grid);
         }
@@ -218,7 +219,7 @@ namespace Resto.Framework.UI.Common
             BeginDataUpdate();
             try
             {
-                TResult result = action();
+                var result = action();
                 RefreshData();
                 return result;
             }
@@ -277,7 +278,7 @@ namespace Resto.Framework.UI.Common
 
             if (IdColumns.Length > 0)
             {
-                foreach (GridColumnSortInfo idColumn in IdColumns)
+                foreach (var idColumn in IdColumns)
                 {
                     if (!SortedColumns.Contains(idColumn.Column))
                     {

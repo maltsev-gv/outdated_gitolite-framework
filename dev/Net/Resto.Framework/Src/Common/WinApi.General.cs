@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.ConstrainedExecution;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -8,41 +9,285 @@ namespace Resto.Framework.Common
 {
     public static partial class WinApi
     {
+        #region Const
+
+        public const int WM_NULL = 0x00;
         public const int WM_TIMER = 0x0113;
         public const int WM_KEYFIRST = 0x0100;
         public const int WM_KEYDOWN = 0x0100;
         public const int WM_KEYUP = 0x0101;
         public const int WM_CHAR = 0x0102;
-        public const int WM_SYSKEYDOWN = 0x0104;
-        public const int WM_SYSKEYUP = 0x0105;
         public const int WM_KEYLAST = 0x0109;
-        public const int WM_MOUSEFIRST = 0x0200;
-        public const int WM_MOUSELAST = 0x020E;
-        public const int WM_SETCURSOR = 0x0020;
+        public const int WM_INPUT = 0x00FF;
+        public const int WM_DEVICE_CHANGE = 0x0219;
+
+        #endregion
+
+        #region Struct
+
+        /// <summary>
+        /// Defines information for the raw input devices.
+        /// </summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawInputDevice
+        {
+            /// <summary>
+            /// Top level collection Usage page for the raw input device.
+            /// </summary>
+            public ushort UsagePage;
+
+            /// <summary>
+            /// Top level collection Usage for the raw input device.
+            /// </summary>
+            public HidUsage Usage;
+
+            /// <summary>
+            /// Mode flag that specifies how to interpret the information provided by <see cref="UsagePage"/>UsagePage and <see cref="Usage"/>
+            /// </summary>
+            public RawInputDeviceFlags Flags;
+
+            /// <summary>
+            /// A handle to the target window.
+            /// </summary>
+            public IntPtr Target;
+        }
+
+        /// <summary>
+        /// Contains information about a raw input device.
+        /// </summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawInputDeviceList
+        {
+            /// <summary>
+            /// A handle to the raw input device.
+            /// </summary>
+            public IntPtr Device;
+
+            /// <summary>
+            /// The type of device.
+            /// </summary>
+            public RawInputDeviceType Type;
+        }
+
+        /// <summary>
+        /// The raw input data.
+        /// </summary>
+        [StructLayout(LayoutKind.Explicit)]
+        public struct RawData
+        {
+            /// <summary>
+            /// If the data comes from a mouse, this is the raw input data.
+            /// </summary>
+            [FieldOffset(0)] public RawMouse Mouse;
+
+            /// <summary>
+            /// If the data comes from a keyboard, this is the raw input data.
+            /// </summary>
+            [FieldOffset(0)] public RawKeyboard Keyboard;
+
+            /// <summary>
+            /// If the data comes from an HID, this is the raw input data.
+            /// </summary>
+            [FieldOffset(0)] public RawHid Hid;
+        }
+
+        /// <summary>
+        /// Contains the raw input from a device.
+        /// </summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawInput
+        {
+            /// <summary>
+            /// Header information that is part of the raw input data.
+            /// </summary>
+            public RawInputHeader Header;
+
+            /// <summary>
+            /// The raw input data.
+            /// </summary>
+            public RawData Data;
+        }
+
+        /// <summary>
+        /// Contains the header information that is part of the raw input data.
+        /// </summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawInputHeader
+        {
+            /// <summary>
+            /// The type of raw input.
+            /// </summary>
+            public RawInputDeviceType Type;
+
+            /// <summary>
+            /// The size, in bytes, of the entire input packet of data.
+            /// </summary>
+            public uint Size;
+
+            /// <summary>
+            /// A handle to the device generating the raw input data.
+            /// </summary>
+            public IntPtr Device;
+
+            /// <summary>
+            /// The value passed in the wParam parameter of the WM_INPUT message.
+            /// </summary>
+            public IntPtr wParam;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawHid
+        {
+            public uint SizeHid;
+            public uint Count;
+            public byte RawData;
+        }
+
+        [StructLayout(LayoutKind.Explicit)]
+        public struct RawMouse
+        {
+            [FieldOffset(0)] public ushort Flags;
+            [FieldOffset(4)] public uint Buttons;
+            [FieldOffset(4)] public ushort ButtonFlags;
+            [FieldOffset(6)] public ushort ButtonData;
+            [FieldOffset(8)] public uint RawButtons;
+            [FieldOffset(12)] public int LastX;
+            [FieldOffset(16)] public int LastY;
+            [FieldOffset(20)] public uint ExtraInformation;
+        }
+
+        /// <summary>
+        /// Contains information about the state of the keyboard.
+        /// </summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RawKeyboard
+        {
+            /// <summary>
+            /// The scan code from the key depression.
+            /// </summary>
+            public ushort MakeCode;
+
+            /// <summary>
+            /// Flags for scan code information.
+            /// </summary>
+            public RawInputScanCodeFlags Flags;
+
+            /// <summary>
+            /// Reserved; must be zero.
+            /// </summary>
+            public ushort Reserved;
+
+            /// <summary>
+            /// Windows message compatible virtual-key code.
+            /// </summary>
+            public ushort VKey;
+
+            /// <summary>
+            /// The corresponding window message
+            /// </summary>
+            public uint Message;
+
+            /// <summary>
+            /// The device-specific additional information for the event.
+            /// </summary>
+            public uint ExtraInformation;
+        }
+
+        #endregion
+
+        #region Enum
+
+        /// <summary>
+        /// Mode flag that specifies how to interpret the information provided by usUsagePage and usUsage
+        /// </summary>
+        [Flags]
+        public enum RawInputDeviceFlags : uint
+        {
+            /// <summary>
+            /// Enables the caller to receive the input even when the caller is not in the foreground. 
+            /// </summary>
+            RidevInputsink = 0x00000100,
+        }
+
+        /// <summary>
+        /// Flags for scan code information
+        /// </summary>
+        [Flags]
+        public enum RawInputScanCodeFlags : ushort
+        {
+            /// <summary>
+            /// The key is up.
+            /// </summary>
+            RiKeyBreak = 1,
+
+            /// <summary>
+            /// This is the left version of the key.
+            /// </summary>
+            RiKeyE0 = 2,
+        }
+
+        /// <summary>
+        /// Specifies what data will be returned 
+        /// </summary>
+        public enum RawInputDeviceInfo : uint
+        {
+            /// <summary>
+            /// String that contains the device name will be returned
+            /// </summary>
+            RidiDeviceName = 0x20000007,
+        }
+
+        /// <summary>
+        /// The command flag
+        /// </summary>
+        public enum RawInputCommand : uint
+        {
+            /// <summary>
+            /// Get the raw data from the RAWINPUT structure.
+            /// </summary>
+            RidInput = 0x10000003,
+        }
+
+        /// <summary>
+        /// The type of device.
+        /// </summary>
+        [Flags]
+        public enum RawInputDeviceType
+        {
+            /// <summary>
+            /// The device is a keyboard.
+            /// </summary>
+            RimTypekeyboard = 1,
+
+            /// <summary>
+            /// The device is an HID that is not a keyboard and not a mouse.
+            /// </summary>
+            RimTypeHid = 2,
+        }
 
         public enum MapType : uint
         {
             VkToVsc = 0x00,
             VscToVk = 0x01,
-            VkToChar = 0x02,
-            VscToVkEx = 0x03,
-            VkToVscEx = 0x04
         }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1034:NestedTypesShouldNotBeVisible")]
-        public static class KEYS
+        public enum Keys
         {
-            public const int VK_RETURN = 0x0D;
-            public const int VK_SHIFT = 0x10;
-            public const int VK_CONTROL = 0x11;
-            public const int VK_OEM_1 = 0xBA;
-            public const int VK_OEM_2 = 0xBF;
-            public const int VK_OEM_3 = 0xC0;
-            public const int VK_OEM_COMMA = 0xBC;
-            public const int VK_OEM_PERIOD = 0xBE;  // '.' на клавиатуре
-            public const int VK_DECIMAL = 0x6E;     // '.' на цифровой клавиатуре
-            public const int VK_F12 = 0x7B;
-            public const int VK_OEM_PLUS = 0xBB; //+
+
+            VkShift = 0x10,
+            VkControl = 0x11,
+            VkReturn = 0x0D,
+            VkOemPlus = 0xBB,
+            VkOemComma = 0xBC,
+            VkOemPeriod = 0xBE,
+            VkOem2 = 0xBF,
+        }
+
+        public enum ScanCodes : ushort
+        {
+            LeftShift = 0x2A,
+            RightShift = 0x36,
         }
 
         public enum LogonType
@@ -55,48 +300,6 @@ namespace Resto.Framework.Common
             /// such as a mail server.
             /// </summary>
             Logon32LogonInteractive = 2,
-
-            /// <summary>
-            /// This logon type is intended for high performance servers to authenticate plaintext passwords.
-            /// The LogonUser function does not cache credentials for this logon type.
-            /// </summary>
-            Logon32LogonNetwork = 3,
-
-            /// <summary>
-            /// This logon type is intended for batch servers, where processes may be executing on behalf of a user without
-            /// their direct intervention. This type is also for higher performance servers that process many plaintext
-            /// authentication attempts at a time, such as mail or Web servers.
-            /// The LogonUser function does not cache credentials for this logon type.
-            /// </summary>
-            Logon32LogonBatch = 4,
-
-            /// <summary>
-            /// Indicates a service-type logon. The account provided must have the service privilege enabled.
-            /// </summary>
-            Logon32LogonService = 5,
-
-            /// <summary>
-            /// This logon type is for GINA DLLs that log on users who will be interactively using the computer.
-            /// This logon type can generate a unique audit record that shows when the workstation was unlocked.
-            /// </summary>
-            Logon32LogonUnlock = 7,
-
-            /// <summary>
-            /// This logon type preserves the name and password in the authentication package, which allows the server to make
-            /// connections to other network servers while impersonating the client. A server can accept plaintext credentials
-            /// from a client, call LogonUser, verify that the user can access the system across the network, and still
-            /// communicate with other servers.
-            /// NOTE: Windows NT:  This value is not supported.
-            /// </summary>
-            Logon32LogonNetworkCleartext = 8,
-
-            /// <summary>
-            /// This logon type allows the caller to clone its current token and specify new credentials for outbound connections.
-            /// The new logon session has the same local identifier but uses different credentials for other network connections.
-            /// NOTE: This logon type is supported only by the LOGON32_PROVIDER_WINNT50 logon provider.
-            /// NOTE: Windows NT:  This value is not supported.
-            /// </summary>
-            Logon32LogonNewCredentials = 9,
         }
 
         public enum LogonProvider
@@ -110,12 +313,31 @@ namespace Resto.Framework.Common
             Logon32ProviderDefault = 0,
         }
 
+        /// <summary>
+        /// Top level collection Usage page for the raw input device.
+        /// </summary>
+        public enum HidUsagePage : ushort
+        {
+            GenericDesktopPage = 0x01,
+        }
+
+        /// <summary>
+        /// Top level collection Usage for the raw input device.
+        /// </summary>
+        public enum HidUsage : ushort
+        {
+            Keyboard = 0x06
+        }
+
+        #endregion
+
+        #region Methods
+
         [DllImport("advapi32.dll", SetLastError = true, EntryPoint = "LogonUserW", CharSet = CharSet.Unicode)]
         public static extern bool LogonUser(
             string userName,
             string domain,
-            [MarshalAs(UnmanagedType.SysInt)]
-            IntPtr password,
+            [MarshalAs(UnmanagedType.SysInt)] IntPtr password,
             LogonType logonType,
             LogonProvider logonProvider,
             out IntPtr token);
@@ -130,7 +352,8 @@ namespace Resto.Framework.Common
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         public static extern bool SetDllDirectory(string pathName);
 
-        [ReliabilityContract(Consistency.WillNotCorruptState, Cer.Success), DllImport("kernel32.dll", SetLastError = true)]
+        [ReliabilityContract(Consistency.WillNotCorruptState, Cer.Success),
+         DllImport("kernel32.dll", SetLastError = true)]
         internal static extern void ZeroMemory(IntPtr handle, uint length);
 
         [DllImport("user32.dll", EntryPoint = "SetTimer")]
@@ -144,12 +367,12 @@ namespace Resto.Framework.Common
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool PostMessage(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam);
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1045:DoNotPassTypesByReference", MessageId = "0#")]
+        [SuppressMessage("Microsoft.Design", "CA1045:DoNotPassTypesByReference", MessageId = "0#")]
         [DllImport("user32.dll", EntryPoint = "TranslateMessage")]
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool TranslateMessage(ref MSG msg);
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1045:DoNotPassTypesByReference", MessageId = "0#")]
+        [SuppressMessage("Microsoft.Design", "CA1045:DoNotPassTypesByReference", MessageId = "0#")]
         [DllImport("user32.dll", EntryPoint = "DispatchMessageW")]
         public static extern IntPtr DispatchMessage(ref MSG msg);
 
@@ -161,16 +384,6 @@ namespace Resto.Framework.Common
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool SetKeyboardState(byte[] state);
 
-        /// <summary>
-        /// Translates (maps) a virtual-key code into a scan code or character value, or translates a scan code into a virtual-key code.
-        /// </summary>
-        /// <param name="uCode">The virtual key code or scan code for a key. How this value is interpreted depends on the value of the <paramref name="uMapType"/> parameter.</param>
-        /// <param name="uMapType">The translation to be performed. The value of this parameter depends on the value of the <paramref name="uCode"/> parameter.</param>
-        /// <remarks>To specify a handle to the keyboard layout to use for translating the specified code, use the <see cref="MapVirtualKeyEx"/>.</remarks>
-        /// <returns>
-        /// The return value is either a scan code, a virtual-key code, or a character value, depending on the value of <paramref name="uCode"/> and <paramref name="uMapType"/>. 
-        /// If there is no translation, the return value is zero.
-        /// </returns>
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern uint MapVirtualKey(uint uCode, MapType uMapType);
 
@@ -180,20 +393,26 @@ namespace Resto.Framework.Common
         [DllImport("user32.dll")]
         public static extern short VkKeyScan(char ch);
 
-        /// <summary>
-        /// Translates the specified virtual-key code and keyboard state to the corresponding Unicode character or characters.
-        /// </summary>
-        /// <param name="virtualKey">The virtual-key code to be translated.</param>
-        /// <param name="scanCode">The hardware scan code of the key to be translated. The high-order bit of this value is set if the key is up.</param>
-        /// <param name="keyStates">A pointer to a 256-byte array that contains the current keyboard state.
-        /// Each element (byte) in the array contains the state of one key. If the high-order bit of a byte is set, the key is down.</param>
-        /// <param name="buffer">The buffer that receives the translated Unicode character or characters.
-        /// However, this buffer may be returned without being null-terminated even though the variable name suggests that it is null-terminated.</param>
-        /// <param name="bufferSize">The size, in characters, of the buffer pointed to by the <paramref name="buffer"/>.</param>
-        /// <param name="flags">The behavior of the function. If bit 0 is set, a menu is active. Bits 1 through 31 are reserved.</param>
-        /// <param name="keyboardLayoutId">The input locale identifier used to translate the specified code.</param>
         [DllImport("user32.dll")]
         public static extern int ToUnicodeEx(uint virtualKey, uint scanCode, byte[] keyStates,
-            [Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder buffer, int bufferSize, uint flags, IntPtr keyboardLayoutId);
+                                             [Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder buffer, int bufferSize,
+                                             uint flags, IntPtr keyboardLayoutId);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern bool RegisterRawInputDevices(RawInputDevice[] rawInputDevices, uint numDevices, uint size);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern uint GetRawInputDeviceList([Out] RawInputDeviceList[] rawInputDeviceList,
+                                                        ref uint numberDevices, uint size);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern uint GetRawInputDeviceInfo(IntPtr device, RawInputDeviceInfo command,
+                                                        [In, Out] StringBuilder data, ref uint size);
+
+        [DllImport("User32.dll", SetLastError = true)]
+        public static extern int GetRawInputData(IntPtr rawInput, RawInputCommand command, [Out] out RawInput buffer,
+                                                 [In, Out] ref int size, int sizeHeader);
+
+        #endregion
     }
 }

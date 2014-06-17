@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using DevExpress.XtraEditors;
@@ -27,7 +27,7 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
                     var splitContainerControlSettings =
                         Serializer.Deserialize<SplitContainerControlSettings>(reader.ReadToEnd(), true);
                     splitContainerControl.PanelVisibility = splitContainerControlSettings.PanelVisibility;
-                    int splitterPosition = splitContainerControl.Horizontal
+                    var splitterPosition = splitContainerControl.Horizontal
                                                ? (int)
                                                  (splitContainerControl.Width*
                                                   splitContainerControlSettings.SplitterPositionPercentage)
