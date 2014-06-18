@@ -8,10 +8,6 @@ namespace Resto.Framework.WcfCommon.Internationalization
     [DataContract(Name=WSI18N.ElementNames.International, Namespace=WSI18N.NamespaceURI)]  
     public class International
     {
-        public International()
-        {
-        }
-
         [DataMember(Name=WSI18N.ElementNames.Locale)]
         public string Locale { get; set; }
 

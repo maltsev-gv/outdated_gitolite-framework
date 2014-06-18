@@ -68,33 +68,30 @@ namespace Resto.Framework.Common
         // Возможные названия (WindowText) диалога PageSetup 
         // для разных версий Exporer'а и разных локализаций
         private static readonly string[] DIALOG_CAPTIONS =
-            new[]
-                {
-                    "Page Setup",
-                    Resources.MsHtmlHelperPageSetup
-                };
+        {
+            "Page Setup",
+            Resources.MsHtmlHelperPageSetup
+        };
 
         // Возможные названия (WindowText) радиобаттона Partrait 
         // для разных версий Exporer'а и разных локализаций
         private readonly static string[] PORTRAIT_CAPTIONS =
-            new[]
-                {
-                    "Portrait",
-                    "P&ortrait",
-                    Resources.MsHtmlHelperBook,
-                    Resources.MsHtmlHelperBook1
-                };
+        {
+            "Portrait",
+            "P&ortrait",
+            Resources.MsHtmlHelperBook,
+            Resources.MsHtmlHelperBook1
+        };
 
         // Возможные названия (WindowText) радиобаттона Landscape 
         // для разных версий Exporer'а и разных локализаций
         private readonly static string[] LANDSCAPE_CAPTIONS =
-            new[]
-                {
-                    "Landscape",
-                    "L&andscape",
-                    Resources.MsHtmlHelperLandscape,
-                    Resources.MsHtmlHelperLandscape1
-                };
+        {
+            "Landscape",
+            "L&andscape",
+            Resources.MsHtmlHelperLandscape,
+            Resources.MsHtmlHelperLandscape1
+        };
 
         /// <summary>
         /// Найти окно по классу окна и списку возможных заголовков
@@ -107,8 +104,8 @@ namespace Resto.Framework.Common
         private static IntPtr FindWindowByCaption(
             IntPtr parentWnd, string className, IEnumerable<string> captions)
         {
-            IntPtr result = IntPtr.Zero;
-            foreach (string caption in captions)
+            var result = IntPtr.Zero;
+            foreach (var caption in captions)
             {
                 result = Win32Native.FindWindowEx(parentWnd, IntPtr.Zero, className, caption);
                 if (result != IntPtr.Zero) break;
@@ -124,13 +121,13 @@ namespace Resto.Framework.Common
         {
             try
             {
-                SearchParams searchParams = (SearchParams)prms;
+                var searchParams = (SearchParams)prms;
                 while (true)
                 {
                     // немного ждем
                     Thread.Sleep(100);
                     // ищем окно диалога Page Setup
-                    IntPtr dlg = FindWindowByCaption(
+                    var dlg = FindWindowByCaption(
                         IntPtr.Zero, DIALOG_CLASS_NAME, DIALOG_CAPTIONS);
 
                     if (dlg == IntPtr.Zero) continue;
@@ -139,7 +136,7 @@ namespace Resto.Framework.Common
                     IEnumerable<string> captions = 
                         searchParams.Orientation == Orientation.Horizontal ?
                         LANDSCAPE_CAPTIONS : PORTRAIT_CAPTIONS;
-                    IntPtr radioButton = FindWindowByCaption(
+                    var radioButton = FindWindowByCaption(
                         dlg, RADION_BUTTON_CLASS_NAME, captions);
 
                     if (radioButton == IntPtr.Zero) continue;
@@ -167,7 +164,7 @@ namespace Resto.Framework.Common
             IntPtr parentWnd, Orientation orientation)
         {
             spiderThread = new Thread(SpiderThreadEntry) {Priority = ThreadPriority.BelowNormal};
-            SearchParams prms = new SearchParams {ParentWnd = parentWnd, Orientation = orientation}; 
+            var prms = new SearchParams {ParentWnd = parentWnd, Orientation = orientation}; 
             spiderThread.Start(prms);
         }
 

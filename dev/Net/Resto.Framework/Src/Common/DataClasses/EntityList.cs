@@ -20,7 +20,7 @@ namespace Resto.Framework.Data
 
         public void AddAll<SEntity>(ICollection<SEntity> coll) where SEntity : TEntity
         {
-            foreach (SEntity e in coll) Add(e);
+            foreach (var e in coll) Add(e);
         }
 
         public TEntity Get(Guid id)

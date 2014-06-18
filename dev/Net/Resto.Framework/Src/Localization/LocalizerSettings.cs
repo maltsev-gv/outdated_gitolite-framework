@@ -81,7 +81,7 @@ namespace Resto.Framework.Localization
 
         public override bool Equals(object obj)
         {
-            LocalizerSettings other = obj as LocalizerSettings;
+            var other = obj as LocalizerSettings;
             return (other != null) ? Equals(other) : false;
         }
 
@@ -97,7 +97,7 @@ namespace Resto.Framework.Localization
         {
             unchecked
             {
-                int result = (twoLetterLanguage != null ? twoLetterLanguage.GetHashCode() : 0);
+                var result = (twoLetterLanguage != null ? twoLetterLanguage.GetHashCode() : 0);
                 result = (result*397) ^ (localeVariant != null ? localeVariant.GetHashCode() : 0);
                 result = (result*397) ^ (cultureName != null ? cultureName.GetHashCode() : 0);
                 return result;

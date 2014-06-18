@@ -14,14 +14,7 @@ namespace Resto.Framework.Common
 
         public ILog Log
         {
-            get
-            {
-                if (innerLog == null)
-                {
-                    innerLog = LogFactory.Instance.GetLogger(loggedType);
-                }
-                return innerLog;
-            }
+            get { return innerLog ?? (innerLog = LogFactory.Instance.GetLogger(loggedType)); }
         }
 
         public Type Type

@@ -199,7 +199,6 @@ Net\Resto.Framework\Properties\Resources.resx|Algorithm;0;Algoritmus;
 Net\Resto.Framework\Properties\Resources.resx|TypeEncryptionAlgorithm;0;Typ šifrovacího algoritmu;
 Net\Resto.Framework\Properties\Resources.resx|EncryptionOptions;0;Nastavení šifrování;
 Net\Resto.Framework\Properties\Resources.resx|SpecificParameters;0;Specifická nastavení vybraného šifrovacího algoritmu;
-Net\Resto.Framework\Properties\Resources.resx|ОК;0;OK;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLS;0;Export do XLS;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLSX;0;Export do XLSX;
 Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonCancel.Text;0;Zrušit;
@@ -363,469 +362,469 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|ZwlNumber;0;Zimbabwský Do
 Net\Resto.Framework\Properties\CurrencyResources.resx|PlnNumber;0;Zlotý;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|XofNumber;0;Východoafrický Cfa Frank;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|XafNumber;0;Středoafrický Cfa Frank;CZ - nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Dirham (UAE)
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Dirham (UAE)
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Dirham (UAE)
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Dirham (UAE)
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Afghani
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Afghani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Afghani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Afghani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Afghani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Afghani
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Afghani
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Afghani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Afghani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Afghani
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lek
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lek
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lek
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lek
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Lek
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Lek
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lek
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lek
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lek
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lek
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Armenian dram
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Armenian dram
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Armenian dram
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Armenian dram
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Armenian dram
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Armenian dram
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kwanza
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kwanza
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kwanza
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kwanza
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Kwanza
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Kwanza
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kwanza
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kwanza
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kwanza
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kwanza
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Aruba guilder
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Aruba guilder
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Aruba guilder
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Aruba guilder
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Aruba guilder
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Aruba guilder
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Azerbaijani manat
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Azerbaijani manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Azerbaijani manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Azerbaijani manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Azerbaijani manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Azerbaijani manat
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Azerbaijani manat
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Azerbaijani manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Azerbaijani manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Azerbaijani manat
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Taka
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Taka
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Taka
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Taka
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Taka
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Taka
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Taka
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Taka
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Taka
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Taka
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Bulgarian lev
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Bulgarian lev
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Bulgarian lev
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Bulgarian lev
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Bulgarian lev
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Bulgarian lev
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Bulgarian lev
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Bulgarian lev
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Bulgarian lev
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Bulgarian lev
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Bahraini dinar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Bahraini dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Bahraini dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Bahraini dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Bahraini dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Bahraini dinar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Bahraini dinar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Bahraini dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Bahraini dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Bahraini dinar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Boliviano
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Boliviano
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Boliviano
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Boliviano
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Boliviano
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Boliviano
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Brazilian real
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Brazilian real
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Brazilian real
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Brazilian real
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Brazilian real
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Brazilian real
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ngultrum
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ngultrum
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ngultrum
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ngultrum
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Ngultrum
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Ngultrum
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ngultrum
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ngultrum
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ngultrum
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ngultrum
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Pula
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Pula
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Pula
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Pula
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Pula
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Pula
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Pula
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Pula
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Pula
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Pula
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Chinese yuan
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Chinese yuan
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Chinese yuan
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Chinese yuan
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Chinese yuan
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Chinese yuan
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Chinese yuan
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Chinese yuan
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Chinese yuan
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Chinese yuan
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Costa Rican colon
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Costa Rican colon
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Costa Rican colon
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Costa Rican colon
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Costa Rican colon
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Costa Rican colon
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Cape Verde escudo
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Cape Verde escudo
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Cape Verde escudo
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Cape Verde escudo
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Cape Verde escudo
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Cape Verde escudo
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Czech koruna
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Czech koruna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Czech koruna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Czech koruna
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Danish krone
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Danish krone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Danish krone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Danish krone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Danish krone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Danish krone
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Danish krone
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Danish krone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Danish krone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Danish krone
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Algerian dinar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Algerian dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Algerian dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Algerian dinar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Egyptian pound
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Egyptian pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Egyptian pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Egyptian pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Egyptian pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Egyptian pound
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Egyptian pound
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Egyptian pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Egyptian pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Egyptian pound
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Nakfa
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Nakfa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Nakfa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Nakfa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Nakfa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Nakfa
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ethiopian birr
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ethiopian birr
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ethiopian birr
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ethiopian birr
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Ethiopian birr
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Ethiopian birr
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Euro
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Euro
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Euro
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Euro
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Euro
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Euro
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Euro
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Euro
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Euro
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Euro
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lari
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lari
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lari
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lari
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Lari
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Lari
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lari
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lari
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lari
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lari
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Cedi
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Cedi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Cedi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Cedi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Cedi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Cedi
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Cedi
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Cedi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Cedi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Cedi
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Dalasi
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Dalasi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Dalasi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Dalasi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Dalasi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Dalasi
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Dalasi
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Dalasi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Dalasi
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Dalasi
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Quetzal
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Quetzal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Quetzal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Quetzal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Quetzal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Quetzal
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lempira
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lempira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lempira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lempira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Lempira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Lempira
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Croatian kuna
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Croatian kuna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Croatian kuna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Croatian kuna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Croatian kuna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Croatian kuna
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Croatian kuna
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Croatian kuna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Croatian kuna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Croatian kuna
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Gourde
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Gourde
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Gourde
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Gourde
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Gourde
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Gourde
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Forint
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Forint
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Forint
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Forint
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Forint
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Forint
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Forint
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Forint
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Forint
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Forint
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Rupee
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Rupee
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Rupee
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Rupee
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Israeli New shekel
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Israeli New shekel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Israeli New shekel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Israeli New shekel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Israeli New shekel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Israeli New shekel
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Israeli New shekel
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Israeli New shekel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Israeli New shekel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Israeli New shekel
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Indian rupee
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Indian rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Indian rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Indian rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Indian rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Indian rupee
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Indian rupee
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Indian rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Indian rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Indian rupee
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Iranian rial
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Iranian rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Iranian rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Iranian rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Iranian rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Iranian rial
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Iranian rial
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Iranian rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Iranian rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Iranian rial
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Yen
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Yen
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Yen
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Yen
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Yen
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Yen
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Yen
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Yen
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Yen
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Yen
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Som
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Som
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Som
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Som
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Riel
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Riel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Riel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Riel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Riel
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Riel
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;North Korean won
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};North Korean won
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;North Korean won
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;North Korean won
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;North Korean won
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;North Korean won
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;North Korean won
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};North Korean won
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;North Korean won
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;North Korean won
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tenge
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tenge
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tenge
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tenge
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Tenge
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Tenge
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tenge
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tenge
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tenge
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tenge
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kip
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kip
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kip
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kip
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Kip
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Kip
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kip
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kip
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kip
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kip
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Sri Lanka rupee
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Sri Lanka rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Sri Lanka rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Sri Lanka rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Sri Lanka rupee
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Sri Lanka rupee
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Loti
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Loti
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Loti
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Loti
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Loti
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Loti
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Loti
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Loti
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Loti
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Loti
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lithuanian litas
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lithuanian litas
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lithuanian litas
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lithuanian litas
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Lithuanian litas
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Lithuanian litas
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Latvian lat
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Latvian lat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Latvian lat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Latvian lat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Latvian lat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Latvian lat
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Libyan dinar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Libyan dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Libyan dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Libyan dinar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Moroccan dirham
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Moroccan dirham
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Moroccan dirham
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Moroccan dirham
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Moroccan dirham
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Moroccan dirham
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Moroccan dirham
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Moroccan dirham
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Moroccan dirham
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Moroccan dirham
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Moldovan leu
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Moldovan leu
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Moldovan leu
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Moldovan leu
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Moldovan leu
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Moldovan leu
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Moldovan leu
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Moldovan leu
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Moldovan leu
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Moldovan leu
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Malagasy ariary
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Malagasy ariary
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Malagasy ariary
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Malagasy ariary
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Malagasy ariary
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Malagasy ariary
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Malagasy ariary
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Malagasy ariary
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Malagasy ariary
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Malagasy ariary
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Denar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Denar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Denar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Denar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Denar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Denar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Denar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Denar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Denar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Denar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kyat
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kyat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kyat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kyat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Kyat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Kyat
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kyat
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kyat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kyat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kyat
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tugrik
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tugrik
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tugrik
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tugrik
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Tugrik
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Tugrik
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tugrik
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tugrik
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tugrik
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tugrik
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Pataca macao
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Pataca macao
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Pataca macao
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Pataca macao
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Pataca macao
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Pataca macao
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Pataca macao
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Pataca macao
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Pataca macao
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Pataca macao
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ouguiya
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ouguiya
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ouguiya
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ouguiya
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Ouguiya
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Ouguiya
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ouguiya
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ouguiya
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ouguiya
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ouguiya
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Rufiyaa
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Rufiyaa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Rufiyaa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Rufiyaa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Rufiyaa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Rufiyaa
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Rufiyaa
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Rufiyaa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Rufiyaa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Rufiyaa
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kwacha
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Kwacha
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kwacha
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kwacha
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Malaysian ringgit
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Malaysian ringgit
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Malaysian ringgit
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Malaysian ringgit
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Malaysian ringgit
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Malaysian ringgit
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Metical
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Metical
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Metical
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Metical
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Metical
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Metical
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Naira
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Naira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Naira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Naira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Naira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Naira
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Naira
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Naira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Naira
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Naira
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Gold cordoba
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Gold cordoba
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Gold cordoba
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Gold cordoba
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Gold cordoba
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Gold cordoba
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Omani rial
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Omani rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Omani rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Omani rial
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Balboa
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Balboa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Balboa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Balboa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Balboa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Balboa
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Balboa
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Balboa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Balboa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Balboa
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Nuevo sol
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Nuevo sol
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Nuevo sol
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Nuevo sol
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Nuevo sol
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Nuevo sol
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kina
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kina
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kina
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kina
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Kina
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Kina
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Kina
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Kina
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Kina
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Kina
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Philippine peso
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Philippine peso
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Philippine peso
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Philippine peso
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Philippine peso
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Philippine peso
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Philippine peso
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Philippine peso
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Philippine peso
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Philippine peso
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Zloty
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Zloty
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Zloty
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Zloty
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Zloty
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Zloty
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Zloty
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Zloty
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Zloty
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Zloty
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Guarani
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Guarani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Guarani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Guarani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Guarani
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Guarani
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Serbian dinar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Serbian dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Serbian dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Serbian dinar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Russian ruble
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Russian ruble
@@ -834,7 +833,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubAccusa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubAccusativeOne;0;RU - accusative singular, Example: I can see one Czech koruna lying on the staircase.;Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubDativeMany;0;RU - dative plural, Example: They gave more color to the Czech korunas. (usage makes little sense);Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubDativeOne;0;RU - dative singular, Example: We have to admit to the Czech koruna that it's pretty stable.;Russian ruble
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;iiko.NET ruble
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;iiko.NET ruble
@@ -845,99 +844,99 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNe
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeOne;0;RU - dative singular, Example: We have to admit to the Czech koruna that it's pretty stable.;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalMany;0;RU - instrumental plural, Example: The Czech Republic is the only place you can pay with the Czech korunas.;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalOne;0;RU - Instrumental singular, Example: I was walking down the street with one Czech koruna in my pocket.;iiko.NET ruble
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;iiko.NET ruble
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetPrepositionalOne;0;RU - prepositional singular, Example: All amounts in the Czech koruna.;iiko.NET ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubInstrumentalMany;0;RU - instrumental plural, Example: The Czech Republic is the only place you can pay with the Czech korunas.;Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubInstrumentalOne;0;RU - Instrumental singular, Example: I was walking down the street with one Czech koruna in my pocket.;Russian ruble
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Russian ruble
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Russian ruble
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubPrepositionalOne;0;RU - prepositional singular, Example: All amounts in the Czech koruna.;Russian ruble
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ruanda franc
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ruanda franc
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ruanda franc
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ruanda franc
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Ruanda franc
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Ruanda franc
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ruanda franc
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ruanda franc
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ruanda franc
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ruanda franc
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Saudi riyal
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Saudi riyal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Saudi riyal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Saudi riyal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Saudi riyal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Saudi riyal
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Saudi riyal
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Saudi riyal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Saudi riyal
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Saudi riyal
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Singapor dollar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Singapor dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Singapor dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Singapor dollar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Leone
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Leone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Leone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Leone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Leone
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Leone
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Somali shilling
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Somali shilling
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Somali shilling
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Somali shilling
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Somali shilling
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Somali shilling
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Dobra
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Dobra
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Dobra
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Dobra
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Dobra
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Dobra
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Lilangeni
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Lilangeni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Lilangeni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Lilangeni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Lilangeni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Lilangeni
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Baht
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Baht
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Baht
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Baht
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Baht
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Baht
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Baht
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Baht
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Baht
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Baht
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Somoni
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Somoni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Somoni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Somoni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Somoni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Somoni
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Somoni
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Somoni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Somoni
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Somoni
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;New manat
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};New manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;New manat
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;New manat
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tunisian dinar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tunisian dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tunisian dinar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tunisian dinar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Pa'anga
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Pa'anga
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Pa'anga
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Pa'anga
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Pa'anga
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Pa'anga
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Pa'anga
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Pa'anga
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Pa'anga
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Pa'anga
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Turkish pound
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Turkish pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Turkish pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Turkish pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Turkish pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Turkish pound
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Turkish pound
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Turkish pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Turkish pound
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Turkish pound
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Ukrainian hryvnia
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Ukrainian hryvnia
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Ukrainian hryvnia
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Ukrainian hryvnia
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Ukrainian hryvnia
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Ukrainian hryvnia
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;iiko.NET hryvna
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;iiko.NET hryvna
@@ -948,66 +947,66 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNe
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeOne;0;RU - dative singular, Example: We have to admit to the Czech koruna that it's pretty stable.;iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalMany;0;RU - instrumental plural, Example: The Czech Republic is the only place you can pay with the Czech korunas.;iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalOne;0;RU - Instrumental singular, Example: I was walking down the street with one Czech koruna in my pocket.;iiko.NET hryvna
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;iiko.NET hryvna
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;iiko.NET hryvna
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetPrepositionalOne;0;RU - prepositional singular, Example: All amounts in the Czech koruna.;iiko.NET hryvna
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;U.S. dollar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};U.S. dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;U.S. dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;U.S. dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;U.S. dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;U.S. dollar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;U.S. dollar
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};U.S. dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;U.S. dollar
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;U.S. dollar
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Uzbek som
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Uzbek som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Uzbek som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Uzbek som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Uzbek som
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Uzbek som
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Bolivar fuerte
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Bolivar fuerte
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Bolivar fuerte
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Bolivar fuerte
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Bolivar fuerte
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Bolivar fuerte
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Dong
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Dong
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Dong
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Dong
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Dong
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Dong
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Dong
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Dong
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Dong
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Dong
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Bata
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Bata
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Bata
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Bata
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Bata
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Bata
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tala
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tala
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tala
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tala
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Tala
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Tala
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Tala
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Tala
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Tala
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Tala
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Yemeni rial
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Yemeni rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Yemeni rial
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Yemeni rial
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Rand
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Rand
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Rand
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Rand
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Rand
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Rand
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Zambian kwacha
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Zambian kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Zambian kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Zambian kwacha
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro. ;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion1;0;milion;CZ - nominative singular, After number: 1
@@ -1025,49 +1024,52 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBillion3;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThousand1;0;tisíc;CZ - nominative singular, After number: 1
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThousand2;0;tisíce;CZ - nominative plural, After number: 2,3,4
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThousand3;0;tisíc;CZ - genitive plural, After number: 5-…
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber100;0;jedno sto ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber200;0;dvě stě ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber300;0;tři sta ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber400;0;čtyři sta ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber500;0;pět set ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber600;0;šest set ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber700;0;sedm set ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber800;0;osm set ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber900;0;devět set ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber10;0;deset ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber20;0;dvacet ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber30;0;třicet ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber40;0;čtyřicet ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber50;0;padesát ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber60;0;šedesát ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber70;0;sedmdesát ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber80;0;osmdesát ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber90;0;devadesát ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber1;0;jedna ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber2;0;dvě ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber3;0;tři ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber4;0;čtyři ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber5;0;pět ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber6;0;šest ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber7;0;sedm ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber8;0;osm ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber9;0;devět ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber10i;0;deset ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber11;0;jedenáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber12;0;dvanáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber13;0;třináct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber14;0;čtrnáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber15;0;patnáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber16;0;šestnáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber17;0;sedmnáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber18;0;osmnáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber19;0;devatenáct ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberOneFem;0;jedna ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberTwoFem;0;dvě ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZero;0;nula ;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMinus;0;mínus ;
-Net\Resto.Framework\Properties\Resources.resx|DbiEnvironmentParadoxDriverInitializationError;0;Chyba inicializace ovladače Paradox.{0}Mohou být spuštěné jiné aplikace, které vyžadují tento ovladač (např. UCS StoreHouse ImportRK).{0}Zavřete tyto aplikace a zkuste to znovu.{0}{0}Kód chyby: ;
-Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;Probíhá operace... ;
-Net\Resto.Framework\Properties\Resources.resx|ReducedDay;0;{0} d ;
-Net\Resto.Framework\Properties\Resources.resx|ReducedHour;0;{0} h ;
-Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} min ;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber100;0;jedno sto{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber200;0;dvě stě{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber300;0;tři sta{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber400;0;čtyři sta{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber500;0;pět set{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber600;0;šest set{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber700;0;sedm set{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber800;0;osm set{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber900;0;devět set{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber10;0;deset{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber20;0;dvacet{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber30;0;třicet{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber40;0;čtyřicet{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber50;0;padesát{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber60;0;šedesát{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber70;0;sedmdesát{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber80;0;osmdesát{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber90;0;devadesát{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber1;0;jedna{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber2;0;dvě{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber3;0;tři{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber4;0;čtyři{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber5;0;pět{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber6;0;šest{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber7;0;sedm{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber8;0;osm{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber9;0;devět{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber10i;0;deset{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber11;0;jedenáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber12;0;dvanáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber13;0;třináct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber14;0;čtrnáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber15;0;patnáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber16;0;šestnáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber17;0;sedmnáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber18;0;osmnáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber19;0;devatenáct{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberOneFem;0;jedna{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberTwoFem;0;dvě{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZero;0;nula{Space};
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMinus;0;mínus{Space};
+Net\Resto.Framework\Properties\Resources.resx|DbiEnvironmentParadoxDriverInitializationError;0;Chyba inicializace ovladače Paradox.{0}Mohou být spuštěné jiné aplikace, které vyžadují tento ovladač (např. UCS StoreHouse ImportRK).{0}Zavřete tyto aplikace a zkuste to znovu.{0}{0}Kód chyby:{Space};
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;Probíhá operace...{Space};
+Net\Resto.Framework\Properties\Resources.resx|ReducedDay;0;{0} d{Space};
+Net\Resto.Framework\Properties\Resources.resx|ReducedHour;0;{0} h{Space};
+Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} min{Space};
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Předpona čtečky karty nesmí končit na *;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Přípona čtečky karty nesmí začínat na *;
+Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Zkopírovat do schránky;

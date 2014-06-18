@@ -215,7 +215,7 @@ namespace Resto.Framework.Testing
 
             for (var i = 0; i < length; i++)
             {
-                int charType = GetRandomInt32Internal(0, 3);
+                var charType = GetRandomInt32Internal(0, 3);
                 RandomStringBuilder.Append(GetRandomCharInternal(minMaxValues[charType][0], minMaxValues[charType][1]));
             }
             return WriteLog("Random Latin1 alphanumeric string: ", RandomStringBuilder.ToString());

@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Windows.Forms;
+using DevExpress.XtraEditors;
 
 namespace Resto.Framework.UI.Common
 {
@@ -10,7 +11,7 @@ namespace Resto.Framework.UI.Common
         void CloseProgress();
     }
 
-    public partial class ProgressBarForm : DevExpress.XtraEditors.XtraForm, IProgressForm
+    public partial class ProgressBarForm : XtraForm, IProgressForm
     {
         private bool closingStarted;
         private readonly SynchronizationContext uiContext;

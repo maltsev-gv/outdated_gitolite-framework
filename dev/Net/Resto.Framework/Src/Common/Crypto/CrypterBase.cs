@@ -47,7 +47,7 @@ namespace Resto.Framework.Common.Crypto
         #region Static
         public static CrypterBase InitFromSettings(XmlNode cryptoSettingsNode)
         {
-            CryptoSettings settings = new CryptoSettings();
+            var settings = new CryptoSettings();
             settings.Load(cryptoSettingsNode);
             return InitFromSettings(settings);
         }

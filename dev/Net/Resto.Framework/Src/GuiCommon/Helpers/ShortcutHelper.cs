@@ -26,7 +26,7 @@ namespace Resto.Framework.UI.Common
 
         static ShortcutHelper()
         {
-            Form mainForm = MainFormInstance.MainForm;
+            var mainForm = MainFormInstance.MainForm;
 
             if (mainForm != null)
             {
@@ -57,7 +57,7 @@ namespace Resto.Framework.UI.Common
             handlingKeyDown = true;
             try
             {
-                UserControl curControl = TabManager.INSTANCE.GetCurrentControl();
+                var curControl = TabManager.INSTANCE.GetCurrentControl();
                 if (curControl == null)
                 {
                     return;
@@ -65,11 +65,11 @@ namespace Resto.Framework.UI.Common
 
                 if (controlButtonKeysAssoc.ContainsKey(curControl))
                 {
-                    Dictionary<SimpleButton, List<Keys>> buttonKeysAssoc = controlButtonKeysAssoc[curControl];
+                    var buttonKeysAssoc = controlButtonKeysAssoc[curControl];
 
-                    foreach (SimpleButton button in buttonKeysAssoc.Keys)
+                    foreach (var button in buttonKeysAssoc.Keys)
                     {
-                        List<Keys> keysList = buttonKeysAssoc[button];
+                        var keysList = buttonKeysAssoc[button];
                         if (keysList != null && keysList.Contains(e.KeyData))
                         {
                             button.PerformClick();
@@ -106,8 +106,8 @@ namespace Resto.Framework.UI.Common
         {
             while (parent != null)
             {
-                XtraTabPage page = parent.Parent as XtraTabPage;
-                UserControl ctrl = parent as UserControl;
+                var page = parent.Parent as XtraTabPage;
+                var ctrl = parent as UserControl;
                 if (ctrl != null)
                 {
                     if (page != null)
@@ -135,8 +135,8 @@ namespace Resto.Framework.UI.Common
         {
             while (parent != null)
             {
-                XtraTabPage page = parent.Parent as XtraTabPage;
-                UserControl ctrl = parent as UserControl;
+                var page = parent.Parent as XtraTabPage;
+                var ctrl = parent as UserControl;
                 if (ctrl != null)
                 {
                     if (page != null)
@@ -168,7 +168,7 @@ namespace Resto.Framework.UI.Common
             if (!controlButtonKeysAssoc.ContainsKey(ctrl))
             {
                 controlButtonKeysAssoc[ctrl] = new Dictionary<SimpleButton, List<Keys>>();
-                ctrl.Disposed += new EventHandler(control_Disposed);
+                ctrl.Disposed += control_Disposed;
             }
 
             if (!controlButtonKeysAssoc[ctrl].ContainsKey(button) ||
@@ -184,16 +184,16 @@ namespace Resto.Framework.UI.Common
 
         private static void control_Disposed(object sender, EventArgs e)
         {
-            UserControl control = (UserControl)sender;
+            var control = (UserControl)sender;
             if (controlButtonKeysAssoc.ContainsKey(control))
             {
-                Dictionary<SimpleButton, List<Keys>> shortcuts = controlButtonKeysAssoc[control];
+                var shortcuts = controlButtonKeysAssoc[control];
                 if (shortcuts != null && shortcuts.Count > 0)
                 {
                     // Так как при вызове UnSubscribeToShortcut коллекция изменяется, предварительно копируем элементы.
-                    SimpleButton[] buttons = new SimpleButton[shortcuts.Keys.Count];
+                    var buttons = new SimpleButton[shortcuts.Keys.Count];
                     shortcuts.Keys.CopyTo(buttons, 0);
-                    foreach (SimpleButton button in buttons)
+                    foreach (var button in buttons)
                     {
                         UnSubscribeToShortcut(control, button);
                     }
@@ -236,7 +236,7 @@ namespace Resto.Framework.UI.Common
             if (!delegateAssocList.ContainsKey(ctrl))
             {
                 delegateAssocList[ctrl] = new Dictionary<Keys, ShortcutActionDelegate>();
-                ctrl.Disposed += new EventHandler(control_Disposed);
+                ctrl.Disposed += control_Disposed;
             }
             delegateAssocList[ctrl][keys] = dlg;
         }
@@ -262,9 +262,9 @@ namespace Resto.Framework.UI.Common
         /// <returns></returns>
         private static string KeysToString(Keys keys)
         {
-            string str = string.Empty;
+            var str = string.Empty;
 
-            foreach (Keys altKey in altKeys.Keys)
+            foreach (var altKey in altKeys.Keys)
             {
                 if ((keys & altKey) != altKey)
                 {
@@ -303,19 +303,19 @@ namespace Resto.Framework.UI.Common
                 return string.Empty;
             }
 
-            List<Keys> keysList = controlButtonKeysAssoc[control][button];
+            var keysList = controlButtonKeysAssoc[control][button];
 
             if (keysList == null)
             {
                 return string.Empty;
             }
 
-            string str = string.Empty;
-            List<string> usedStrings = new List<string>();
+            var str = string.Empty;
+            var usedStrings = new List<string>();
 
-            foreach (Keys keys in keysList)
+            foreach (var keys in keysList)
             {
-                string keyString = KeysToString(keys);
+                var keyString = KeysToString(keys);
                 if (keyString != string.Empty && !usedStrings.Contains(keyString))
                 {
                     if (str != String.Empty)

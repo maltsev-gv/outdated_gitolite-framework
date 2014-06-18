@@ -89,7 +89,14 @@ namespace Resto.Framework.UI.Common
             this.width = width;
         }
 
-        public CompletionColumn(string name, ToStringHandler handler, int? width, bool searchable) : this(name, width, handler)
+        public CompletionColumn(string name, int? width, ToStringHandler handler, HorzAlignment alignment)
+            : this(name, width, handler)
+        {
+            this.alignment = alignment;
+        }
+
+        public CompletionColumn(string name, ToStringHandler handler, int? width, bool searchable)
+            : this(name, width, handler)
         {
             this.searchable = searchable;
         }
@@ -109,7 +116,8 @@ namespace Resto.Framework.UI.Common
             HorzAlignment alignment,
             ToStringHandler handler,
             CompletionSortOrder sortOrder,
-            CompletionValueType valueType) : this(name, handler, sortOrder, valueType)
+            CompletionValueType valueType)
+            : this(name, handler, sortOrder, valueType)
         {
             this.alignment = alignment;
         }
@@ -180,14 +188,14 @@ namespace Resto.Framework.UI.Common
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
             ComparerDelegate<T> comparer):this(column,sortOrder)
         {
-            this.Comparer = comparer;
+            Comparer = comparer;
         }
 
         public CompletionDataSorting(ToStringHandler column, CompletionSortOrder sortOrder,
             bool placeNullFirst)
             : this(column, sortOrder)
         {
-            this.PlaceNullFirst = placeNullFirst;
+            PlaceNullFirst = placeNullFirst;
         }
 
         public ToStringHandler CompletionColumn
@@ -209,7 +217,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Размещает значение null самым верхним в комбобоксе. Справедливо для случая, когда делегат Comparer == null
+        /// Р Р°Р·РјРµС‰Р°РµС‚ Р·РЅР°С‡РµРЅРёРµ null СЃР°РјС‹Рј РІРµСЂС…РЅРёРј РІ РєРѕРјР±РѕР±РѕРєСЃРµ. РЎРїСЂР°РІРµРґР»РёРІРѕ РґР»СЏ СЃР»СѓС‡Р°СЏ, РєРѕРіРґР° РґРµР»РµРіР°С‚ Comparer == null
         /// </summary>
         public bool PlaceNullFirst
         {
@@ -231,13 +239,13 @@ namespace Resto.Framework.UI.Common
         ToStringHandler StringHandler { get; set; }
 
         /// <summary>
-        /// Жёсткие фильтры которые работают и при полном совпадении,
-        /// но если в поле уже изначально было отфильтрованное значение то оно отображается
+        /// Р–С‘СЃС‚РєРёРµ С„РёР»СЊС‚СЂС‹ РєРѕС‚РѕСЂС‹Рµ СЂР°Р±РѕС‚Р°СЋС‚ Рё РїСЂРё РїРѕР»РЅРѕРј СЃРѕРІРїР°РґРµРЅРёРё,
+        /// РЅРѕ РµСЃР»Рё РІ РїРѕР»Рµ СѓР¶Рµ РёР·РЅР°С‡Р°Р»СЊРЅРѕ Р±С‹Р»Рѕ РѕС‚С„РёР»СЊС‚СЂРѕРІР°РЅРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ С‚Рѕ РѕРЅРѕ РѕС‚РѕР±СЂР°Р¶Р°РµС‚СЃСЏ
         /// </summary>
         List<CompletionDataFilter> HardFilters { get; }
 
         /// <summary>
-        /// Мягкие фильтры которые игнорируются при полном совпадении
+        /// РњСЏРіРєРёРµ С„РёР»СЊС‚СЂС‹ РєРѕС‚РѕСЂС‹Рµ РёРіРЅРѕСЂРёСЂСѓСЋС‚СЃСЏ РїСЂРё РїРѕР»РЅРѕРј СЃРѕРІРїР°РґРµРЅРёРё
         /// </summary>
         List<CompletionDataFilter> SoftFilters { get; }
 
@@ -266,9 +274,9 @@ namespace Resto.Framework.UI.Common
         {
             if (ReferenceEquals(x, y)) return 0;
 
-            foreach (CompletionDataSorting<T> handler in handlers)
+            foreach (var handler in handlers)
             {
-                int result = 0;
+                var result = 0;
                 if (handler.Comparer == null)
                 {
                     if (handler.PlaceNullFirst)

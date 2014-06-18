@@ -74,7 +74,7 @@ namespace Resto.UnitTests.Framework
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
 
-            int countToRemove = Rand.GetRandomInt32(1, 4);
+            var countToRemove = Rand.GetRandomInt32(1, 4);
             actual.Take(countToRemove).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
@@ -91,7 +91,7 @@ namespace Resto.UnitTests.Framework
                                                   .Select(i => new ListElement { SourceIndex = i })
                                                   .ToList();
 
-            int countToRemove = Rand.GetRandomInt32(1, 4);
+            var countToRemove = Rand.GetRandomInt32(1, 4);
             actual.TakeLast(countToRemove).ForEach(i => i.ToDelete = true);
 
             var expected = actual.Where(i => !i.ToDelete).ToList();
@@ -126,7 +126,7 @@ namespace Resto.UnitTests.Framework
 
             actual.Skip(actual.Count / 2).Take(3).ForEach(i => i.ToDelete = true);
 
-            int removeFromBeginCount = Rand.GetRandomInt32(1, actual.Count / 2 - 1);
+            var removeFromBeginCount = Rand.GetRandomInt32(1, actual.Count / 2 - 1);
 
             actual.Take(removeFromBeginCount).ForEach(i => i.ToDelete = true);
 
@@ -189,8 +189,8 @@ namespace Resto.UnitTests.Framework
         [Test]
         public void Split(string sourceString, int chunksCount, string expectedString)
         {
-            var source = sourceString.Select(c => Convert.ToInt32(c)).ToList();
-            var expected = expectedString.Split(' ').Select(s => s.Select(c => Convert.ToInt32(c)));
+            var source = sourceString.Select(Convert.ToInt32).ToList();
+            var expected = expectedString.Split(' ').Select(s => s.Select(Convert.ToInt32));
 
             var actual = source.Split(chunksCount);
             EnumerableAssert.AreEqual(expected, actual, (x, y) => x.SequenceEqual(y));

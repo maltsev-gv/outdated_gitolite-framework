@@ -86,8 +86,8 @@ namespace Resto.Framework.UI.Common
            }
            else
            {
-              Type t = o.GetType();
-              foreach (PropertyInfo p in t.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+              var t = o.GetType();
+              foreach (var p in t.GetProperties(BindingFlags.Public | BindingFlags.Instance))
               {
                  sb.Append("<li><b>" + p.Name + ":</b> ");
                  object val = null;
@@ -104,23 +104,23 @@ namespace Resto.Framework.UI.Common
   
                  if (val != null)
                  {
-                    Array arr = val as Array;
+                    var arr = val as Array;
                     if (arr == null)
                     {
-                       NameValueCollection nv = val as NameValueCollection;
+                       var nv = val as NameValueCollection;
                        if (nv == null)
                       {
-                         IEnumerable ie = val as IEnumerable;
+                         var ie = val as IEnumerable;
                          if (ie == null)
                             sb.Append(val.ToString());
                          else
-                            foreach (object oo in ie)
+                            foreach (var oo in ie)
                                DumpObjectToHtml(oo, sb);
                       }
                       else
                       {
                          sb.Append("<ul>");
-                         foreach (string key in nv.AllKeys)
+                         foreach (var key in nv.AllKeys)
                          {
                             sb.AppendFormat("<li>{0} = ", key);
                             DumpObjectToHtml(nv[key],sb,false);
@@ -130,7 +130,7 @@ namespace Resto.Framework.UI.Common
                       }
                    }
                    else
-                      foreach (object oo in arr)
+                      foreach (var oo in arr)
                          DumpObjectToHtml(oo, sb);
                 }
                 else
