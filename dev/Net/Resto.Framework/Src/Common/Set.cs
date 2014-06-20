@@ -59,21 +59,21 @@ namespace System.Collections.Generic
 
         public void AddRange(IEnumerable<T> range)
         {
-            foreach (T a in range)
+            foreach (var a in range)
                 Add(a);
         }
 
         public Set<U> ConvertAll<U>(Converter<T, U> converter)
         {
-            Set<U> result = new Set<U>(Count);
-            foreach (T element in this)
+            var result = new Set<U>(Count);
+            foreach (var element in this)
                 result.Add(converter(element));
             return result;
         }
 
         public bool TrueForAll(Predicate<T> predicate)
         {
-            foreach (T element in this)
+            foreach (var element in this)
                 if (!predicate(element))
                     return false;
             return true;
@@ -81,8 +81,8 @@ namespace System.Collections.Generic
 
         public Set<T> FindAll(Predicate<T> predicate)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in this)
+            var result = new Set<T>();
+            foreach (var element in this)
                 if (predicate(element))
                     result.Add(element);
             return result;
@@ -90,7 +90,7 @@ namespace System.Collections.Generic
 
         public void ForEach(Action<T> action)
         {
-            foreach (T element in this)
+            foreach (var element in this)
                 action(element);
         }
 
@@ -126,7 +126,7 @@ namespace System.Collections.Generic
 
         public static Set<T> operator |(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>(a);
+            var result = new Set<T>(a);
             result.AddRange(b);
             return result;
         }
@@ -138,8 +138,8 @@ namespace System.Collections.Generic
 
         public static Set<T> operator &(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in a)
+            var result = new Set<T>();
+            foreach (var element in a)
                 if (b.Contains(element))
                     result.Add(element);
             return result;
@@ -152,8 +152,8 @@ namespace System.Collections.Generic
 
         public static Set<T> operator -(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in a)
+            var result = new Set<T>();
+            foreach (var element in a)
                 if (!b.Contains(element))
                     result.Add(element);
             return result;
@@ -166,11 +166,11 @@ namespace System.Collections.Generic
 
         public static Set<T> operator ^(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in a)
+            var result = new Set<T>();
+            foreach (var element in a)
                 if (!b.Contains(element))
                     result.Add(element);
-            foreach (T element in b)
+            foreach (var element in b)
                 if (!a.Contains(element))
                     result.Add(element);
             return result;
@@ -188,7 +188,7 @@ namespace System.Collections.Generic
 
         public static bool operator <=(Set<T> a, Set<T> b)
         {
-            foreach (T element in a)
+            foreach (var element in a)
                 if (!b.Contains(element))
                     return false;
             return true;
@@ -221,8 +221,8 @@ namespace System.Collections.Generic
 
         public override bool Equals(object obj)
         {
-            Set<T> a = this;
-            Set<T> b = obj as Set<T>;
+            var a = this;
+            var b = obj as Set<T>;
             if (b == null)
                 return false;
             return (a.Count == b.Count) && (a <= b);
@@ -230,8 +230,8 @@ namespace System.Collections.Generic
 
         public override int GetHashCode()
         {
-            int hashcode = 0;
-            foreach (T element in this)
+            var hashcode = 0;
+            foreach (var element in this)
                 hashcode ^= element.GetHashCode();
             return hashcode;
         }
@@ -258,7 +258,7 @@ namespace System.Collections.Generic
 
         public static Set<T> Singleton(T value)
         {
-            Set<T> result = new Set<T>();
+            var result = new Set<T>();
             result.Add(value);
             return result;
         }
@@ -306,10 +306,10 @@ namespace System.Collections.Generic
         public FixedList<T> FindAll(Predicate<T> match)
         {
             IList resList = new List<T>();
-            FixedList<T> result = new FixedList<T>(resList);
+            var result = new FixedList<T>(resList);
             if (list.Count == 0)
                 return result;
-            for (int i = 0; i < list.Count; i++)
+            for (var i = 0; i < list.Count; i++)
                 if (match.Invoke((T)list[i]))
                     resList.Add((T)list[i]);
             return result;

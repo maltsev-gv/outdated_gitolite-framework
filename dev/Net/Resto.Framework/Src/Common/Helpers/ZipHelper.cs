@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.IO;
 using System.Text;
 using Ionic.Zip;
@@ -58,7 +58,7 @@ namespace Resto.Framework.Common
         {
             using (var zipFile = Ionic.Zip.ZipFile.Read(zipFileName))
             {
-                string newSourceFile = string.Format("{0}({1})", sourceFile, zipFile.Entries.Count + 1);
+                var newSourceFile = string.Format("{0}({1})", sourceFile, zipFile.Entries.Count + 1);
                 File.Copy(sourceFile, newSourceFile);
                 zipFile.AddFile(newSourceFile, Path.DirectorySeparatorChar.ToString());
                 zipFile.Save();

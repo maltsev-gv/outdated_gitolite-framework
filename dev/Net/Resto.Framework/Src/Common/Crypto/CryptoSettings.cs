@@ -42,7 +42,7 @@ namespace Resto.Framework.Common.Crypto
         /// <param name="settingsNode">узел настроек</param>
         public void Load(XmlNode settingsNode)        
         {
-            string algorithmStr = XmlHelper.GetAttrValue(
+            var algorithmStr = XmlHelper.GetAttrValue(
                 settingsNode, CryptoXmlConsts.cryptoAlgorithm, String.Empty);
             switch (algorithmStr)
             {
@@ -75,7 +75,7 @@ namespace Resto.Framework.Common.Crypto
                         settingsNode, 
                         CryptoXmlConsts.cryptoAlgorithm,
                         CryptoXmlConsts.cryptoAlgorithmDES);
-                    XmlNode node = XmlHelper.SetNode(settingsNode, CryptoXmlConsts.desSettingsRootNode, null);
+                    var node = XmlHelper.SetNode(settingsNode, CryptoXmlConsts.desSettingsRootNode, null);
                     AlgorithmSettings.Save(node);
                     break;
                 case CryptoAlgorithmType.None:

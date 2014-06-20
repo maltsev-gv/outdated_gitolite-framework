@@ -37,7 +37,7 @@ namespace Resto.UnitTests.Framework.Common.Helpers
         {
             const int roundValue = 15;
 
-            int value = DateTimeHelper.CalculateMinutesToAddForRound(0, roundValue);
+            var value = DateTimeHelper.CalculateMinutesToAddForRound(0, roundValue);
             Assert.AreEqual(0, value);
 
             value = DateTimeHelper.CalculateMinutesToAddForRound(1, roundValue);
@@ -88,7 +88,7 @@ namespace Resto.UnitTests.Framework.Common.Helpers
         {
             const int roundValue = 7;
 
-            int value = DateTimeHelper.CalculateMinutesToAddForRound(0, roundValue);
+            var value = DateTimeHelper.CalculateMinutesToAddForRound(0, roundValue);
             Assert.AreEqual(value, 0);
 
             value = DateTimeHelper.CalculateMinutesToAddForRound(1, roundValue);
@@ -120,7 +120,7 @@ namespace Resto.UnitTests.Framework.Common.Helpers
         public void DateTimeHelper_CalculateMinutesToAddForRound_ForRoundValue16()
         {
             const int roundValue = 16;
-            int value = DateTimeHelper.CalculateMinutesToAddForRound(0, roundValue);
+            var value = DateTimeHelper.CalculateMinutesToAddForRound(0, roundValue);
             Assert.AreEqual(value, 0);
 
             value = DateTimeHelper.CalculateMinutesToAddForRound(1, roundValue);
@@ -144,8 +144,8 @@ namespace Resto.UnitTests.Framework.Common.Helpers
         {
             const int roundValue = 15;
 
-            DateTime source = Rand.GetRandomDateTime();
-            DateTime dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, 1, 32);
+            var source = Rand.GetRandomDateTime();
+            var dateTime = new DateTime(source.Year, source.Month, source.Day, source.Hour, 1, 32);
             dateTime = DateTimeHelper.RoundToMinutes(dateTime, roundValue);
             Assert.AreEqual(0, dateTime.Minute);
 
@@ -176,8 +176,8 @@ namespace Resto.UnitTests.Framework.Common.Helpers
         {
             const int roundValue = 15;
             
-            TimeSpan timeSpan = new TimeSpan(0, 0, roundValue, 0);
-            TimeSpan actual = DateTimeHelper.RoundToMinutes(timeSpan, roundValue);
+            var timeSpan = new TimeSpan(0, 0, roundValue, 0);
+            var actual = DateTimeHelper.RoundToMinutes(timeSpan, roundValue);
             Assert.AreEqual(new TimeSpan(0, 0, roundValue, 0), actual);
 
             timeSpan = new TimeSpan(0, 0, roundValue + 7, 0);

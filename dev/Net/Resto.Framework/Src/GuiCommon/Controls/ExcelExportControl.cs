@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -505,10 +505,10 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         private string GetAdditionalFileName(int num)
         {
-            string pathToFile = GetExportFileName();
-            string mainFileName = Path.GetFileNameWithoutExtension(pathToFile);
-            string ext = Path.GetExtension(pathToFile);
-            string path = Path.GetDirectoryName(pathToFile);
+            var pathToFile = GetExportFileName();
+            var mainFileName = Path.GetFileNameWithoutExtension(pathToFile);
+            var ext = Path.GetExtension(pathToFile);
+            var path = Path.GetDirectoryName(pathToFile);
 
             return ExcelHelper.ExcelInstalled() ?
                 Path.GetTempFileName() :
@@ -598,9 +598,9 @@ namespace Resto.Framework.UI.Common
             }
 
             // .. вызываем механизм экпорта для гридов
-            bool showExcel = !(additionalViews.Count > 0) && showProgressForm;
+            var showExcel = !(additionalViews.Count > 0) && showProgressForm;
 
-            ExportModes exportModes = !showExcel ? ExportModes.RestoreMasks |
+            var exportModes = !showExcel ? ExportModes.RestoreMasks |
                                                    ExportModes.HorzAutoFit | ExportModes.VertAutoFit | ExportModes.AutoScale : ExportModes.Default;
 
             // Если "Sheets" настроены внешним приложением, то используются они, иначе, формируются на основании
@@ -609,13 +609,13 @@ namespace Resto.Framework.UI.Common
 
             if (Sheets == null)
             {
-                string header = Header;
+                var header = Header;
                 if (String.IsNullOrEmpty(header))
                 {
-                    string tabId = TabManager.INSTANCE.GetCurrentTabId();
+                    var tabId = TabManager.INSTANCE.GetCurrentTabId();
                     header = TabManager.INSTANCE.GetTabCaption(tabId);
                 }
-                List<string> captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
+                var captionDetails = HeaderDetails == null ? null : new List<string>(HeaderDetails);
 
                 // Упаковка данных в объекты "Sheet"
                 sheets = new List<ExcelSheetInfo>
@@ -634,7 +634,7 @@ namespace Resto.Framework.UI.Common
                 sheets = Sheets;
             }
 
-            IList<string> exportedFiles = ExcelExportHelper.ExportToExcel(
+            var exportedFiles = ExcelExportHelper.ExportToExcel(
                 exportFilePath,
                 view,
                 sheets,
@@ -660,11 +660,11 @@ namespace Resto.Framework.UI.Common
             }
 
             // берем последний файл для добавления
-            List<string> addViewFiles = new List<string> { exportedFiles[exportedFiles.Count - 1] };
-            int i = 0;
-            foreach (GridView addView in additionalViews)
+            var addViewFiles = new List<string> { exportedFiles[exportedFiles.Count - 1] };
+            var i = 0;
+            foreach (var addView in additionalViews)
             {
-                string addViewFilePath = GetAdditionalFileName(++i);
+                var addViewFilePath = GetAdditionalFileName(++i);
 
                 var sheetInfo = new ExcelSheetInfo
                 {
@@ -690,9 +690,9 @@ namespace Resto.Framework.UI.Common
                 ExcelFilesPostprocessor.OpenXlsFilesWithoutExcel(addViewFiles);
                 return;
             }
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            var oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
-            ExcelHelper hlp = new ExcelHelper(false);
+            var hlp = new ExcelHelper(false);
             object appObj = null;
             try
             {
@@ -702,14 +702,14 @@ namespace Resto.Framework.UI.Common
 
                 foreach (var fileName in addViewFiles)
                 {
-                    object workbook = hlp.LoadFile(appObj, fileName, false);
+                    var workbook = hlp.LoadFile(appObj, fileName, false);
                     OfficeHelper.ReleaseComReference(ref workbook);
                 }
                 // мерджим все открытые книги в одну (первую)
                 ExcelHelper.MergeWorkbooks(appObj, true);
 
                 ExcelHelper.ActivateFirstSheet(appObj);
-                object firstWorkbook = ExcelHelper.GetFirstWorkbook(appObj);
+                var firstWorkbook = ExcelHelper.GetFirstWorkbook(appObj);
                 hlp.SaveChanges(appObj, firstWorkbook, addViewFiles[0]);
                 OfficeHelper.ReleaseComReference(ref firstWorkbook);
 
@@ -735,7 +735,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Выполнение экспорта в Excel (стандартные средства DevExpress)
         /// </summary>
-        private void PerformDefaultExport(string exportFilePath, bool exportToXlsx = false)
+        private void PerformDefaultExport(string exportFilePath, bool isGridView, bool exportToXlsx = false)
         {
             if (ExportParams.ChangeFileName)
                 exportFilePath = ExportParams.GetFileNameWithDateTime(exportFilePath);
@@ -772,7 +772,7 @@ namespace Resto.Framework.UI.Common
                 object excelObj = null;
                 object workbook = null;
                 object sheet = null;
-                CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+                var oldCulture = Thread.CurrentThread.CurrentCulture;
                 try
                 {
                     excelObj = hlp.OpenFile(exportFilePath, false, false);
@@ -780,9 +780,17 @@ namespace Resto.Framework.UI.Common
 
                     workbook = ExcelHelper.GetFirstWorkbook(excelObj);
                     sheet = ExcelHelper.GetSheet(workbook, 1);
-                    // .. пытаемся применить автовыравнивание
-                    ExcelHelper.AutofitColumns(excelObj, sheet);
-                    ExcelHelper.AutofitRows(excelObj, sheet);
+
+                    // Автовыравнивание в Excel работает только для необъединенных ячеек (http://support.microsoft.com/kb/212010/ru)
+                    // При экспорте TreeView формируются объединенные ячейки, после применения автовыравнивание к котором, получается 
+                    // не наглядный вид
+                    if (isGridView)
+                    {
+                        // .. пытаемся применить автовыравнивание
+                        ExcelHelper.AutofitColumns(excelObj, sheet);
+                        ExcelHelper.AutofitRows(excelObj, sheet);
+                    }
+
                     // .. выбираем ориентацию страницы
                     ExcelHelper.PerformAutoScale(excelObj, sheet);
                     ExcelHelper.ActivateFirstCell(sheet);
@@ -856,7 +864,7 @@ namespace Resto.Framework.UI.Common
 
                 // пытаемся преобразовать компонент с данными для экспорта к типу GridView
                 // (для этого типа доступные наиболее продвинутые опции экспорта)
-                GridView view = CastDataSourceToGridView();
+                var view = CastDataSourceToGridView();
 
                 // если нужно проэкпортировать GridView и не запрошено использование старого режима
                 // (не нажато Ctrl + Shift + Pressed)..
@@ -867,7 +875,7 @@ namespace Resto.Framework.UI.Common
                     // если нужно проэкспортировать не GridView или запрошено использование старого режима
                 else
                 {
-                    PerformDefaultExport(path, exportToXlsx);
+                    PerformDefaultExport(path, view != null, exportToXlsx);
                 }
             }
             finally

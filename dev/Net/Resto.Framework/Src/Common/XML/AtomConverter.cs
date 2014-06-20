@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Xml;
 
 namespace Resto.Framework.Xml
@@ -6,12 +7,12 @@ namespace Resto.Framework.Xml
     [Obsolete]
     public abstract class AtomConverter : ITypeConverter
     {
-        protected static readonly System.Globalization.NumberFormatInfo NumberFormatInfo;
+        protected static readonly NumberFormatInfo NumberFormatInfo;
 
         static AtomConverter()
         {
-            var ci = System.Globalization.CultureInfo.InstalledUICulture;
-            NumberFormatInfo = (System.Globalization.NumberFormatInfo)ci.NumberFormat.Clone();
+            var ci = CultureInfo.InstalledUICulture;
+            NumberFormatInfo = (NumberFormatInfo)ci.NumberFormat.Clone();
             NumberFormatInfo.NumberDecimalSeparator = ".";
         }
 

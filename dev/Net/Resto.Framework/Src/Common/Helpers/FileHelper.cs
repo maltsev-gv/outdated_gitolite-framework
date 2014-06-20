@@ -40,14 +40,14 @@ namespace Resto.Framework.Common
         /// <returns>Результирующее имя файла</returns>
         public static string NormalizeFileName(string fileName, char replaceChar, char[] additionalInvalidChars)
         {
-            List<char> invalidChars = new List<char>(Path.GetInvalidFileNameChars());
+            var invalidChars = new List<char>(Path.GetInvalidFileNameChars());
             if (additionalInvalidChars != null)
             {
                 invalidChars.AddRange(additionalInvalidChars);
             }
-            foreach (char badChar in invalidChars)
+            foreach (var badChar in invalidChars)
             {
-                int ind = fileName.IndexOf(badChar);
+                var ind = fileName.IndexOf(badChar);
                 if (ind >= 0)
                     fileName = fileName.Replace(badChar, replaceChar);
             }

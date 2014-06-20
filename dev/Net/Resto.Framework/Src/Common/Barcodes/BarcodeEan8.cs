@@ -89,7 +89,7 @@ namespace Resto.Framework.Common.Barcodes
 
             var checkSum = 0;
 
-            for (int i = 0; i < 7; i++)
+            for (var i = 0; i < 7; i++)
             {
                 checkSum += (barcodeString[i] - ZeroCharCode) * (((i + 1) % 2 != 0) ? 3 : 1);
             }
@@ -116,7 +116,7 @@ namespace Resto.Framework.Common.Barcodes
             if (barcodeString.Length != 8)
                 return false;
 
-            for (int i = 0; i < 8; i++)    // Простой цикл гораздо быстрее LINQ и тем более регулярок
+            for (var i = 0; i < 8; i++)    // Простой цикл гораздо быстрее LINQ и тем более регулярок
             {
                 if (!char.IsDigit(barcodeString[i]))
                     return false;

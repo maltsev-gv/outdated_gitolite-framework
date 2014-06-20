@@ -154,12 +154,12 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при вставке карты
         /// </summary>
-        private void CardInserted()
+        private void CardInserted(string reader)
         {
             try
             {
                 APDUResponse resp;
-
+                //нет необходимости проверять название считывателя, т.к. используется только один считыватель через GemCard.dll (reader == deviceName)
                 card.Connect(deviceName, SHARE.Shared, PROTOCOL.T0orT1);
                 try
                 {
@@ -172,7 +172,7 @@ namespace Resto.Framework.POS
                             //tags.Add(new RFIDTag(resp.Data, null, DateTime.Now));
                             //QueueEvent(new DataEventArgs(0));
                             currentTag = new RFIDTag(resp.Data, new byte[0], DateTime.Now);
-                            DataEventHandler handler = DataEvent;
+                            var handler = DataEvent;
                             if (handler != null)
                             {
                                 handler.Invoke(this, new DataEventArgs(0));
@@ -188,7 +188,7 @@ namespace Resto.Framework.POS
             catch (Exception e)
             {
                 //ErrorEvent.Invoke(this, new DeviceErrorEventArgs(ErrorCode.Failure, GetLastError(), ErrorLocus.Input, ErrorResponse.Clear));
-                EventHandler<EventArgs<string>> handler = ErrorStringEvent;
+                var handler = ErrorStringEvent;
                 if (handler != null)
                 {
                     handler.Invoke(this, new EventArgs<string>(string.Format(Resources.PCSCSmartCardReaderDeviceError, e.Message)));
@@ -199,7 +199,7 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при извлечении карты
         /// </summary>
-        private void CardRemoved()
+        private void CardRemoved(string reader)
         {
             currentTag = new RFIDTag();
         }

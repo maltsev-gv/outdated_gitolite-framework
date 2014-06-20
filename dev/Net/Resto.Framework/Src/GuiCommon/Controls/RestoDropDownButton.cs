@@ -21,7 +21,7 @@ namespace Resto.UI
 
         protected override void OnClick(EventArgs e)
         {
-            bool isOpened = IsOpened;
+            var isOpened = IsOpened;
             base.OnClick(e);
 
             // Если базовый клик не изменил состояние попапа

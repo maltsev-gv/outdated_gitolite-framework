@@ -29,9 +29,9 @@ namespace Resto.Framework.Common
                 {
                     throw new RestoException("Too long custom uuid string: " + text);
                 }
-                for (int i = 1; i < text.Length - 1; i++)
+                for (var i = 1; i < text.Length - 1; i++)
                 {
-                    char c = text[i];
+                    var c = text[i];
                     if ((c & 0xFF) != c)
                     {
                         throw new RestoException("Char out of range: '" + c + "'");
