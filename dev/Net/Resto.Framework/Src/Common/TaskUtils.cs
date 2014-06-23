@@ -112,7 +112,17 @@ namespace Resto.Framework.Common
                         else if (task.IsFaulted && task.Exception != null)
                             tcs.SetException(task.Exception);
                         else
-                            tcs.SetResult(convertFunc(task.Result));
+                        {
+                            try
+                            {
+                                var result = convertFunc(task.Result);
+                                tcs.SetResult(result);
+                            }
+                            catch (Exception e)
+                            {
+                                tcs.SetException(e);
+                            }
+                        }
                     });
             return tcs.Task;
         }
