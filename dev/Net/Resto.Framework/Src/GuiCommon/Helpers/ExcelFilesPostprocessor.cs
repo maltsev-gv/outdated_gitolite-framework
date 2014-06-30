@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -42,8 +43,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
             if (rowNum%1000 == 0)
             {
-                int percentForColumn = 100 / masksCount;
-                double percentForRow = (double)100 / rowsInSheet / masksCount;
+                var percentForColumn = 100 / masksCount;
+                var percentForRow = (double)100 / rowsInSheet / masksCount;
 
                 progress.SetProgress(percentForColumn * curMaskIndex
                     + (int) Math.Round(rowNum * percentForRow));
@@ -63,13 +64,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
             KeyValuePair<int, string> maskDescriptor, int rowsInSheet,
             int masksCount, int curMaskIndex, IProgressForm progress)
         {
-            for (int rowNum = 1; rowNum <= rowsInSheet; rowNum++)
+            for (var rowNum = 1; rowNum <= rowsInSheet; rowNum++)
             {
                 object cell = null;
                 try
                 {
                     cell = ReflectionHelper.GetProperty(sheet, "Cells", rowNum, maskDescriptor.Key);
-                    bool mergeCells = (bool) ReflectionHelper.GetProperty(cell, "MergeCells");
+                    var mergeCells = (bool) ReflectionHelper.GetProperty(cell, "MergeCells");
                     if (!mergeCells)
                         ReflectionHelper.SetProperty(cell, "NumberFormat", maskDescriptor.Value);
 
@@ -96,13 +97,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
             if ((masks == null) || (masks.Count == 0))
                 return;
 
-            int rowsInSheet = ExcelHelper.GetSheetRowsCount(sheet);
+            var rowsInSheet = ExcelHelper.GetSheetRowsCount(sheet);
 
             if ((mergedCellsPresent) && (progress != null))
                 progress.SetProgress(0);
 
-            int curMaskIndex = 0;
-            foreach (KeyValuePair<int, string> maskDescr in masks)
+            var curMaskIndex = 0;
+            foreach (var maskDescr in masks)
             {
                 if (mergedCellsPresent)
                     ApplayColumnMaskForMergedColumn(sheet, maskDescr, rowsInSheet,
@@ -124,7 +125,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="fileName">Имя файла</param>
         private static bool OpenXlsFileWithoutExcel(string fileName)
         {
-            Process process = new Process {StartInfo = {FileName = fileName}};
+            var process = new Process {StartInfo = {FileName = fileName}};
             try
             {
                 process.Start();
@@ -142,10 +143,10 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <param name="files">Список имен файлов</param>
         public static void OpenXlsFilesWithoutExcel(IEnumerable<string> files)
         {
-            StringBuilder sb = new StringBuilder();
-            string pathToFile = string.Empty;
+            var sb = new StringBuilder();
+            var pathToFile = string.Empty;
 
-            foreach (string fileName in files)
+            foreach (var fileName in files)
             {
                  if (!OpenXlsFileWithoutExcel(fileName))
                  {
@@ -229,8 +230,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ExportParams exportParams)
         {
             // загружаем результат экспорта
-            object workbook = hlp.LoadFile(appObj, fileName, false);
-            object sheet = ExcelHelper.GetSheet(workbook, 1);
+            var workbook = hlp.LoadFile(appObj, fileName, false);
+            var sheet = ExcelHelper.GetSheet(workbook, 1);
             // применяем дополнительное форматирование
             try
             {
@@ -263,11 +264,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             ExcelHelper.MergeWorkbooks(appObj, false);
 
             // .. удаляем все экспортные файлы, кроме одного (первого)
-            for (int i = 1; i < files.Count; i++)
+            for (var i = 1; i < files.Count; i++)
             {
                 try
                 {
-                    System.IO.File.Delete(files[i]);
+                    File.Delete(files[i]);
                 }
                 catch { }
             }
@@ -293,13 +294,13 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 return;
             }
 
-            Dictionary<int, string> masks = XtraMasksHelper.BuildExcelMasksForGridView(view);
-            bool mergedCellsPresent = view.GroupedColumns.Count > 0;
-            int columnsCount = view.VisibleColumns.Count;
+            var masks = XtraMasksHelper.BuildExcelMasksForGridView(view);
+            var mergedCellsPresent = view.GroupedColumns.Count > 0;
+            var columnsCount = view.VisibleColumns.Count;
 
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            var oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
-            ExcelHelper hlp = new ExcelHelper(false);
+            var hlp = new ExcelHelper(false);
             object appObj = null;
             try
             {
@@ -309,18 +310,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 ExcelHelper.SetUserControl(appObj, false);
 
                 // .. применяем форматирование
-                for (int fileIndex = 0; fileIndex < files.Count; fileIndex++ )
+                for (var fileIndex = 0; fileIndex < files.Count; fileIndex++ )
                     //foreach (string fileName in files)
                 {
                     exportParams.CancellationTokenSource.Token.ThrowIfCancellationRequested();
-                    string fileName = files[fileIndex];
+                    var fileName = files[fileIndex];
                     ProcessFile(fileName, fileIndex, hlp, appObj, masks, mergedCellsPresent, columnsCount, exportParams);
                 }
                 // мерджим все открытые книги в одну (первую)
                 MergeWorkbooks(files, appObj);
 
                 ExcelHelper.ActivateFirstSheet(appObj);
-                object firstWorkbook = ExcelHelper.GetFirstWorkbook(appObj);
+                var firstWorkbook = ExcelHelper.GetFirstWorkbook(appObj);
                 hlp.SaveChanges(appObj, firstWorkbook, files[0]);
                 OfficeHelper.ReleaseComReference(ref firstWorkbook);
 

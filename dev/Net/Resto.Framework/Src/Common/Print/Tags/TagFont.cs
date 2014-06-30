@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Xml;
-using Resto.CashServer.Agent.Print.Tags.Xml;
-using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.Tags.Xml;
+using Resto.Framework.Common.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 
-namespace Resto.CashServer.Agent.Print.Tags
+namespace Resto.Framework.Common.Print.Tags
 {
     public sealed class TagFont : TagBase
     {

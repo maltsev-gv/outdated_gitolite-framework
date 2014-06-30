@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
 {
@@ -12,7 +13,7 @@ namespace Resto.Framework.Common
     /// </summary>
     /// <typeparam name="TKey">The type of the keys.</typeparam>
     /// <typeparam name="TValue">The of values associated with the keys.</typeparam>
-    public sealed class ListMultiDictionary<TKey, TValue> : Wintellect.PowerCollections.MultiDictionaryBase<TKey, TValue>
+    public sealed class ListMultiDictionary<TKey, TValue> : MultiDictionaryBase<TKey, TValue>
     {
         #region Fields
         private readonly Dictionary<TKey, List<TValue>> dict = new Dictionary<TKey, List<TValue>>();
@@ -76,7 +77,7 @@ namespace Resto.Framework.Common
             if (dict.TryGetValue(key, out values))
                 values.Add(value);
             else
-                dict.Add(key, new List<TValue> { value });
+                dict.Add(key, new List<TValue>(1) { value });
         }
 
         /// <summary>

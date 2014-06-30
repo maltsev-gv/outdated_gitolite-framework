@@ -1,4 +1,5 @@
-using System.Windows.Forms;
+п»їusing System.Windows.Forms;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -19,12 +20,12 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Контрол для помешения на отдельный tab
+        /// РљРѕРЅС‚СЂРѕР» РґР»СЏ РїРѕРјРµС€РµРЅРёСЏ РЅР° РѕС‚РґРµР»СЊРЅС‹Р№ tab
         /// </summary>
         public abstract UserControl CreateControl();
 
         /// <summary>
-        /// Имя таба отображаемое на закладке
+        /// РРјСЏ С‚Р°Р±Р° РѕС‚РѕР±СЂР°Р¶Р°РµРјРѕРµ РЅР° Р·Р°РєР»Р°РґРєРµ
         /// </summary>
         public virtual string GetTabPageName()
         {
@@ -32,14 +33,14 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Уникальный Id данного контрола, чтобы нельзя было открыть второй раз.
-        /// Если это необходимо то можно, для того чтобы открыть несколько окон одного контрола назначайте им разный Id
-        /// Вызываеться два раза, до вызова GetControl() и после.
+        /// РЈРЅРёРєР°Р»СЊРЅС‹Р№ Id РґР°РЅРЅРѕРіРѕ РєРѕРЅС‚СЂРѕР»Р°, С‡С‚РѕР±С‹ РЅРµР»СЊР·СЏ Р±С‹Р»Рѕ РѕС‚РєСЂС‹С‚СЊ РІС‚РѕСЂРѕР№ СЂР°Р·.
+        /// Р•СЃР»Рё СЌС‚Рѕ РЅРµРѕР±С…РѕРґРёРјРѕ С‚Рѕ РјРѕР¶РЅРѕ, РґР»СЏ С‚РѕРіРѕ С‡С‚РѕР±С‹ РѕС‚РєСЂС‹С‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ РѕРєРѕРЅ РѕРґРЅРѕРіРѕ РєРѕРЅС‚СЂРѕР»Р° РЅР°Р·РЅР°С‡Р°Р№С‚Рµ РёРј СЂР°Р·РЅС‹Р№ Id
+        /// Р’С‹Р·С‹РІР°РµС‚СЊСЃСЏ РґРІР° СЂР°Р·Р°, РґРѕ РІС‹Р·РѕРІР° GetControl() Рё РїРѕСЃР»Рµ.
         /// </summary>
         public abstract string GetTabPageId();
 
         /// <summary>
-        /// Возвращает идентификатор топика из хэлпа.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ С‚РѕРїРёРєР° РёР· С…СЌР»РїР°.
         /// </summary>
         /// <returns>id</returns>
         public virtual string GetTabPageHelpId()
@@ -48,31 +49,36 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Метод используется для пост-загрузки данных, после того как контрол уже был создан и отбразился.
+        /// РњРµС‚РѕРґ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РїРѕСЃС‚-Р·Р°РіСЂСѓР·РєРё РґР°РЅРЅС‹С…, РїРѕСЃР»Рµ С‚РѕРіРѕ РєР°Рє РєРѕРЅС‚СЂРѕР» СѓР¶Рµ Р±С‹Р» СЃРѕР·РґР°РЅ Рё РѕС‚Р±СЂР°Р·РёР»СЃСЏ.
         /// </summary>
-        public abstract bool LoadData(UserControl control);
+        public virtual bool LoadData(UserControl control)
+        {
+            return true;
+        }
 
         /// <summary>
-        /// Вызывается при выборе таба
-        /// <paramref name="closing">Признак того, что по факту таб закрывают и его выбрали перед окончательным убийством</paramref>
+        /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё РІС‹Р±РѕСЂРµ С‚Р°Р±Р°
+        /// <paramref name="closing">РџСЂРёР·РЅР°Рє С‚РѕРіРѕ, С‡С‚Рѕ РїРѕ С„Р°РєС‚Сѓ С‚Р°Р± Р·Р°РєСЂС‹РІР°СЋС‚ Рё РµРіРѕ РІС‹Р±СЂР°Р»Рё РїРµСЂРµРґ РѕРєРѕРЅС‡Р°С‚РµР»СЊРЅС‹Рј СѓР±РёР№СЃС‚РІРѕРј</paramref>
         /// </summary>
         public virtual void Focused(UserControl control, bool closing) { }
 
         /// <summary>
-        /// Вызывается при потери фокуса у таба
+        /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё РїРѕС‚РµСЂРё С„РѕРєСѓСЃР° Сѓ С‚Р°Р±Р°
         /// </summary>
         public virtual void LostFocus(UserControl control)
         {
             
         }
 
-
         /// <summary>
-        /// Вызываеться при закрытии таба
-        /// если возврашает true то таб закрываеться если false то не закрываеться
+        /// Р’С‹Р·С‹РІР°РµС‚СЊСЃСЏ РїСЂРё Р·Р°РєСЂС‹С‚РёРё С‚Р°Р±Р°
+        /// РµСЃР»Рё РІРѕР·РІСЂР°С€Р°РµС‚ true С‚Рѕ С‚Р°Р± Р·Р°РєСЂС‹РІР°РµС‚СЊСЃСЏ РµСЃР»Рё false С‚Рѕ РЅРµ Р·Р°РєСЂС‹РІР°РµС‚СЊСЃСЏ
         /// </summary>
-        /// <param name="control">Контрол который был создан через метод <see cref="CreateControl"/></param>
-        public abstract bool Closed(UserControl control);
+        /// <param name="control">РљРѕРЅС‚СЂРѕР» РєРѕС‚РѕСЂС‹Р№ Р±С‹Р» СЃРѕР·РґР°РЅ С‡РµСЂРµР· РјРµС‚РѕРґ <see cref="CreateControl"/></param>
+        public virtual bool Closed(UserControl control)
+        {
+            return GuiUtil.CheckForClose(control);
+        }
 
         public string TabBaseName
         {

@@ -2,7 +2,7 @@ using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common.ExcelExport
 {
-    partial class excelExportHelperDummyForm
+    partial class ExcelExportHelperDummyForm
     {
         /// <summary>
         /// Required designer variable.
@@ -17,6 +17,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ExcelExportHelperDummyForm));
             this.gridExportDummy = new DevExpress.XtraGrid.GridControl();
             this.gridExportDummyView = new Resto.Framework.UI.Common.RestoGridView();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).BeginInit();
@@ -25,34 +26,28 @@ namespace Resto.Framework.UI.Common.ExcelExport
             // 
             // gridExportDummy
             // 
-            this.gridExportDummy.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridExportDummy.EmbeddedNavigator.Name = "";
-            this.gridExportDummy.Location = new System.Drawing.Point(0, 0);
+            resources.ApplyResources(this.gridExportDummy, "gridExportDummy");
             this.gridExportDummy.MainView = this.gridExportDummyView;
             this.gridExportDummy.Name = "gridExportDummy";
-            this.gridExportDummy.Size = new System.Drawing.Size(662, 475);
-            this.gridExportDummy.TabIndex = 0;
             this.gridExportDummy.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
             this.gridExportDummyView});
             // 
             // gridExportDummyView
             // 
+            this.gridExportDummyView.AllowCopy = false;
+            this.gridExportDummyView.AllowCut = false;
+            this.gridExportDummyView.AllowPaste = false;
             this.gridExportDummyView.GridControl = this.gridExportDummy;
             this.gridExportDummyView.Name = "gridExportDummyView";
             this.gridExportDummyView.OptionsSelection.MultiSelect = true;
             // 
-            // excelExportHelperDummyForm
+            // ExcelExportHelperDummyForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(662, 475);
             this.Controls.Add(this.gridExportDummy);
-            this.Location = new System.Drawing.Point(5000, 5000);
-            this.Name = "excelExportHelperDummyForm";
-            this.RightToLeftLayout = true;
+            this.Name = "ExcelExportHelperDummyForm";
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = Resources.ExportToMSExcel;
             this.Load += new System.EventHandler(this.excelExportHelperDummyForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummy)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridExportDummyView)).EndInit();

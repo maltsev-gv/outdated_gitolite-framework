@@ -36,7 +36,7 @@ namespace Resto.Framework.Common
         {
             get
             {
-                return this.name;
+                return name;
             }
         }
 
@@ -44,13 +44,13 @@ namespace Resto.Framework.Common
         {
             get
             {
-                return this.val;
+                return val;
             }
         }
 
         public override string ToString()
         {
-            return this.name;
+            return name;
         }
 
         public override bool Equals(object obj)
@@ -63,23 +63,23 @@ namespace Resto.Framework.Common
             {
                 return false;
             }
-            else if ((obj as NamedValue).Value == null && this.Value == null)
+            else if ((obj as NamedValue).Value == null && Value == null)
             {
                 return true;
             }
-            else if ((obj as NamedValue).Value == null || this.Value == null)
+            else if ((obj as NamedValue).Value == null || Value == null)
             {
                 return false;
             }
             else
             {
-                return this.Value.ToString() == (obj as NamedValue).Value.ToString();
+                return Value.ToString() == (obj as NamedValue).Value.ToString();
             }
         }
 
         public override int GetHashCode()
         {
-            return this.Name.GetHashCode();
+            return Name.GetHashCode();
         }
 
         #region ICloneable Members

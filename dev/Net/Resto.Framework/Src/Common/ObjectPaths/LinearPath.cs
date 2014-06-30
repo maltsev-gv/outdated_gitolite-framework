@@ -43,7 +43,7 @@ namespace Resto.Framework.Common.ObjectPaths
                 pathItems.AddRange(linearPath.pathItems.Select(pi => pi.Clone()));
                 pathItems.Add(pathItem);
 
-                for (int i = 0; i < pathItems.Count - 1; i++)
+                for (var i = 0; i < pathItems.Count - 1; i++)
                 {
                     pathItems[i].AddChild(pathItems[i + 1]);
                 }

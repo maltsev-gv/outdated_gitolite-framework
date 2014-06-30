@@ -3,11 +3,10 @@ using System.Linq;
 using System.Text;
 using System.Globalization;
 using System.Collections.Generic;
-using Resto.Framework.Common;
 
 using Debug = System.Diagnostics.Debug;
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 {    
     /// <summary>
     /// Постпроцессор ленты преобразующий строки ленты в команды Epl2
@@ -124,7 +123,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
 
             // Обрабатываем полученные строки 
             // Исходим из того что все строки помещаются в этикетку.
-            var freeLabelHeight = this.LabelHeight - commonBarHeight;
+            var freeLabelHeight = LabelHeight - commonBarHeight;
             //Debug.Assert(commonTextHeight <= freeLabelHeight);            
 
             // Расширяем высоту текста если текст умещается в пределах одной этикетки
@@ -132,7 +131,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             {                 
                 for (var index = 0; index < lineInfos.Count; index++)
                 {
-                    LineInfo line = lineInfos[index];
+                    var line = lineInfos[index];
 
                     // Увеличиваем пропорционально высоту каждой линии стараясь полностью
                     // заполнить высоту этикетки. Пропускаем линии содержащие штрихкод
@@ -223,13 +222,13 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             }
 
             // Двигаемся по строке в поисках esc-последовательности                        
-            var fonts = this.Tape.Fonts;
+            var fonts = Tape.Fonts;
             var index = 0;
             var spanText = new StringBuilder();            
             while (index < line.Length)
             {
                 // Находим начало интервала                                
-                string symbol = GetNextEscToken(line,index);
+                var symbol = GetNextEscToken(line,index);
                 if (symbol == fonts.Font0.Esc)
                 {
                     currSpanType = 0;
@@ -260,7 +259,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                             symbol == StartEsc ||
                             symbol == BellEsc)
                 {
-                    ; // пропускаем этот тип esc-кода 
+                    // пропускаем этот тип esc-кода 
                 }
                 else
                 {
@@ -291,28 +290,28 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         private int ProcessLine(LineInfo line, int linePos, List<byte> eplBuilder)
         {            
             // Добавляем команды печати текста или штрихкода
-            int leftPos = LabelMarginHor; // координата начала прорисовки текста
-            int topPos = 0; // координата начала прорисовки текста           
-            int maxSpanHeight = line.MaxSpanHeight;
+            var leftPos = LabelMarginHor; // координата начала прорисовки текста
+            var topPos = 0; // координата начала прорисовки текста           
+            var maxSpanHeight = line.MaxSpanHeight;
 
             // Проверяем можно ли растянуть по вертикали текст и корректируем максимальную высоту интервала 
-            int vertMultiply = line.HasBarCode == false ? ((maxSpanHeight > 0) ? (line.Height / maxSpanHeight) : 1) : 1;
+            var vertMultiply = line.HasBarCode == false ? ((maxSpanHeight > 0) ? (line.Height / maxSpanHeight) : 1) : 1;
             vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
             maxSpanHeight *= vertMultiply;
 
             //maxSpanHeight *= (line.HasBarCode == false && (line.Height / maxSpanHeight >= 2)) ? 2 : 1;
 
-            Encoding win1251Encoder = Encoding.GetEncoding("windows-1251");
-            Encoding asciiEncoding = Encoding.ASCII;
-            CultureInfo formatCulture = CultureInfo.InvariantCulture;
+            var win1251Encoder = Encoding.GetEncoding("windows-1251");
+            var asciiEncoding = Encoding.ASCII;
+            var formatCulture = CultureInfo.InvariantCulture;
             string printCmd;
-            foreach (LineSpan span in line.Spans)
+            foreach (var span in line.Spans)
             {                
                 // Считаем координату вывода текста форматируя относительно самого большого шрифта
                 // Выравниваем по вертикали относительно верхней границы линии
                 //topPos = linePos + maxSpanHeight - span.Height;                
                 
-                int spanHeight = span.Height;
+                var spanHeight = span.Height;
 
                 // Смотрим позволяет ли высота линии растянуть вертикально текст в 2 раза 
                 // если да то учитываем это при расчете верхней точки
@@ -320,7 +319,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
 
                 // Выравниваем по вертикали относительно середины линии                
-                topPos = this.LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
+                topPos = LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
                                                                        (spanHeight * vertMultiply);
                     
 
@@ -328,20 +327,20 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 if (span.IsBarCodeSpan)
                 {
                     // Подсчитать ширину штрихкода и отцентрировать его 
-                    int barCodeWidth = CalcEan13BarCodeWidth(span.Data, this.NarrowBarWidth);
-                    leftPos = this.LabelWidth / 2 - barCodeWidth / 2;
+                    var barCodeWidth = CalcEan13BarCodeWidth(span.Data, NarrowBarWidth);
+                    leftPos = LabelWidth / 2 - barCodeWidth / 2;
 
                     // Добавляем штрихкод (EAN13)                    
                     printCmd = String.Format(formatCulture,
                                     "B{0},{1},0,E30,{2},0,{3},B,\"{4}\"\n",
-                                    leftPos, topPos, this.NarrowBarWidth,
+                                    leftPos, topPos, NarrowBarWidth,
                                     // Так как в мы выводим штрихкод (EAN-13) вместе с текстом то 
                                     // получается что высота штрихкода чуть выше заданной так как текст 
                                     // рисуется утопленным в штрихкод. и торчит его часть.                 
                                     // 7 - баров(narrow) на символ
                                     // *1.6 - среднее отношение ширины символа к высоте шрифтов Epl2
                                     // /2   - выпирает примерно половина символа                             
-                                    spanHeight - (int)(((7.0 * (double)this.NarrowBarWidth) * 1.6) / 2.0), 
+                                    spanHeight - (int)(((7.0 * (double)NarrowBarWidth) * 1.6) / 2.0), 
                                     span.Data);
                     eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
 
@@ -371,7 +370,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                     eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
                     
                     // Удаляем пробельные символы в конце 
-                    string spanText = span.Data.TrimEnd(new char[] {' ', '\t'});
+                    var spanText = span.Data.TrimEnd(new char[] {' ', '\t'});
 
                     // меняем \ на \\ 
                     spanText = spanText.Replace("\\", "\\\\");                    
@@ -430,8 +429,8 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
                 this.spanData = spanData;
                 if (spanType == 4) //QR код - корректировать высоту
                 {
-                    string delim = ",";
-                    string size = spanData.Split(delim.ToCharArray(), 4).Select(x => x.Trim()).FirstOrDefault(y => y.StartsWith("s"));
+                    var delim = ",";
+                    var size = spanData.Split(delim.ToCharArray(), 4).Select(x => x.Trim()).FirstOrDefault(y => y.StartsWith("s"));
                     int val;
                     if (!string.IsNullOrEmpty(size) && Int32.TryParse(size.Substring(1), out val) && val > 4)
                         this.spanHeight = (spanHeight * val) / 4;
@@ -503,7 +502,7 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
             public LineInfo(List<LineSpan> spans)
             {
                 this.spans = spans;
-                this.height = -1;
+                height = -1;
             }
             /// <summary>
             /// Вернуть набор интервалов линии

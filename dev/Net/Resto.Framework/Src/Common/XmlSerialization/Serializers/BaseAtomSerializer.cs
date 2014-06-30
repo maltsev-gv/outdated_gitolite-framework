@@ -75,6 +75,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 {
                     case XmlNodeType.Text:
                     case XmlNodeType.CDATA:
+                    case XmlNodeType.Whitespace:
                         value += reader.Value;
                         break;
                     case XmlNodeType.Element:

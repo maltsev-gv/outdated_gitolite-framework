@@ -1,10 +1,11 @@
 ﻿using Moq;
-using Resto.CashServer.Agent.Print.Tags;
 using NUnit.Framework;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.VirtualTape;
 using System.Xml;
 using System.Collections.Generic;
+
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.Tags;
+using Resto.Framework.Common.Print.VirtualTape;
 using Resto.Framework.Testing;
 
 namespace Resto.UnitTests.Framework.Common.Print.Tags

@@ -1,12 +1,13 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using DevExpress.Accessibility;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.Drawing;
-using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraEditors.Registrator;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
@@ -44,7 +45,7 @@ namespace Resto.Framework.UI.Common
         public static void RegisterRestoTextEdit()
         {
             EditorRegistrationInfo.Default.Editors.Add(new EditorClassInfo(RestoTextEditName, typeof(RestoTextEdit), typeof(RepositoryItemRestoTextEdit), typeof(TextEditViewInfo), new TextEditPainter(), true, EditImageIndexes.TextEdit
-                , typeof(DevExpress.Accessibility.TextEditAccessible)));
+                , typeof(TextEditAccessible)));
         }
 
         public override string EditorTypeName { get { return RestoTextEditName; } }
@@ -96,8 +97,8 @@ namespace Resto.Framework.UI.Common
             parser.MinDecimalValue = MinDecimalValue;
             if (DataType == DataType.Decimal)
             {
-                MaskProperties maskProps = parser.GetMask();
-                maskProps.EditMask = this.Properties.EditFormat.FormatString;
+                var maskProps = parser.GetMask();
+                maskProps.EditMask = Properties.EditFormat.FormatString;
                 Mask.Assign(maskProps);
             }
             else if (DataType != DataType.Text)
@@ -115,7 +116,7 @@ namespace Resto.Framework.UI.Common
 
         protected override void RaiseEditValueChanging(ChangingEventArgs e)
         {
-            ChangingEventArgs args = new ChangingEventArgs(parser.GetValue(e.OldValue), parser.GetValue(e.NewValue));
+            var args = new ChangingEventArgs(parser.GetValue(e.OldValue), parser.GetValue(e.NewValue));
             base.RaiseEditValueChanging(args);
         }
 
@@ -274,7 +275,7 @@ namespace Resto.Framework.UI.Common
         {
             if (Properties.SelectAllOnEnter)
             {
-                System.Diagnostics.Debug.WriteLine("Text:" + SelectedText);
+                Debug.WriteLine("Text:" + SelectedText);
                 SelectAll();
             }
             base.OnGotFocus(e);
@@ -430,7 +431,7 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnEditorKeyDownProcessNullInputKeys(KeyEventArgs e)
         {
-            int k = 0;
+            var k = 0;
             base.OnEditorKeyDownProcessNullInputKeys(e);
         }
 
@@ -463,7 +464,7 @@ namespace Resto.Framework.UI.Common
                 return true;
             }
                 
-            CancelEventArgs e = new CancelEventArgs();
+            var e = new CancelEventArgs();
             OnValidating(e);
             if (e.Cancel)
             {

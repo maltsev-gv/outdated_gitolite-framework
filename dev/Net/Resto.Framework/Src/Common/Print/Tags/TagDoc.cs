@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Xml;
-using Resto.CashServer.Agent.Print.Alignment;
-using Resto.CashServer.Agent.Print.TextBlockFormatters;
-using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.Alignment;
+using Resto.Framework.Common.Print.TextBlockFormatters;
+using Resto.Framework.Common.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags
+namespace Resto.Framework.Common.Print.Tags
 {
     public sealed class TagDoc : TagBase
     {

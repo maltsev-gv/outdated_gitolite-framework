@@ -32,6 +32,7 @@ namespace Resto.Framework.UI.Common
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DropDownListSelector));
             this.Button = new DevExpress.XtraEditors.SimpleButton();
             this.Menu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.SuspendLayout();
@@ -41,26 +42,22 @@ namespace Resto.Framework.UI.Common
             this.Button.Appearance.Options.UseTextOptions = true;
             this.Button.Appearance.TextOptions.Trimming = DevExpress.Utils.Trimming.EllipsisCharacter;
             this.Button.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.NoWrap;
-            this.Button.Dock = System.Windows.Forms.DockStyle.Fill;
+            resources.ApplyResources(this.Button, "Button");
             this.Button.Image = global::Resto.Framework.Properties.Resources.Down;
             this.Button.ImageLocation = DevExpress.XtraEditors.ImageLocation.MiddleRight;
-            this.Button.Location = new System.Drawing.Point(0, 0);
             this.Button.Name = "Button";
-            this.Button.Size = new System.Drawing.Size(130, 36);
-            this.Button.TabIndex = 0;
-            this.Button.Text = Resources.Select;
             this.Button.Click += new System.EventHandler(this.Button_Click);
             // 
             // Menu
             // 
             this.Menu.Name = "Menu";
-            this.Menu.Size = new System.Drawing.Size(61, 4);
+            resources.ApplyResources(this.Menu, "Menu");
             // 
             // DropDownListSelector
             // 
             this.Controls.Add(this.Button);
             this.Name = "DropDownListSelector";
-            this.Size = new System.Drawing.Size(130, 36);
+            resources.ApplyResources(this, "$this");
             this.ResumeLayout(false);
 
         }

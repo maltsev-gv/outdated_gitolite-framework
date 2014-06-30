@@ -125,7 +125,7 @@ namespace Resto.Framework.UI.Common.Tree
 
         private void AddCheckImages()
         {
-            Size size = new Size(16, 16);
+            var size = new Size(16, 16);
             imageList.Images.Add("checked", DrawUtil.DrawCheckBox(size, true));
             imageList.Images.Add("unchecked", DrawUtil.DrawCheckBox(size, false));
             imageList.Images.Add("indeterminate", DrawUtil.DrawCheckBox(size, null));
@@ -157,8 +157,8 @@ namespace Resto.Framework.UI.Common.Tree
         {
             if (node.ParentNode != null)
             {
-                bool indeterminate = node.ParentNode.Nodes.Cast<TreeListNode>().Any(child => state != GetCheckState(child));
-                CheckState parentState = indeterminate ? CheckState.Indeterminate : state;
+                var indeterminate = node.ParentNode.Nodes.Cast<TreeListNode>().Any(child => state != GetCheckState(child));
+                var parentState = indeterminate ? CheckState.Indeterminate : state;
                 if (GetCheckState(node.ParentNode) != parentState)
                 {
                     checkedNodes[node.ParentNode] = parentState;
@@ -205,7 +205,7 @@ namespace Resto.Framework.UI.Common.Tree
         {
             if (e.Button == MouseButtons.Left)
             {
-                TreeListHitInfo hitInfo = CalcHitInfo(new Point(e.X, e.Y));
+                var hitInfo = CalcHitInfo(new Point(e.X, e.Y));
                 if (hitInfo.HitInfoType == HitInfoType.StateImage)
                     ChangeCheckState(hitInfo.Node);
             }

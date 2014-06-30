@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.IO;
 using System.Collections;
 using System.Runtime.InteropServices;
@@ -18,7 +18,7 @@ namespace Resto.Framework.UI.Common
     }
 
     /// <summary>
-    /// Базовый абстрактный класс для работы с объектами MS Office
+    /// Р‘Р°Р·РѕРІС‹Р№ Р°Р±СЃС‚СЂР°РєС‚РЅС‹Р№ РєР»Р°СЃСЃ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РѕР±СЉРµРєС‚Р°РјРё MS Office
     /// </summary>
     public abstract class OfficeHelper : DisposableObject
     {
@@ -27,63 +27,63 @@ namespace Resto.Framework.UI.Common
 
         protected static readonly object staticSyncObj = new object();
 
-        // список proxy загруженных объектов, некоторые могут быть невалидны (закрыты пользователем)
+        // СЃРїРёСЃРѕРє proxy Р·Р°РіСЂСѓР¶РµРЅРЅС‹С… РѕР±СЉРµРєС‚РѕРІ, РЅРµРєРѕС‚РѕСЂС‹Рµ РјРѕРіСѓС‚ Р±С‹С‚СЊ РЅРµРІР°Р»РёРґРЅС‹ (Р·Р°РєСЂС‹С‚С‹ РїРѕР»СЊР·РѕРІР°С‚РµР»РµРј)
         protected ArrayList objectsList = new ArrayList();
 
         /// <summary>
-        /// Использовать ли для подключения существующий экземпляр Excel
+        /// РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ Р»Рё РґР»СЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ СЌРєР·РµРјРїР»СЏСЂ Excel
         /// </summary>
         public bool ConnectToExistingObject { get; set; }
 
         /// <summary>
-        /// Параметризованный конструктор
+        /// РџР°СЂР°РјРµС‚СЂРёР·РѕРІР°РЅРЅС‹Р№ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ
         /// </summary>
-        /// <param name="connectToExistingObject">Использовать ли для подключения существующий экземпляр Excel</param>
+        /// <param name="connectToExistingObject">РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ Р»Рё РґР»СЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ СЌРєР·РµРјРїР»СЏСЂ Excel</param>
         protected OfficeHelper(bool connectToExistingObject)
         {
             ConnectToExistingObject = connectToExistingObject;
         }
 
         /// <summary>
-        /// Конструктор без параметров (будет использовано подключения к существующему объекту)
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ Р±РµР· РїР°СЂР°РјРµС‚СЂРѕРІ (Р±СѓРґРµС‚ РёСЃРїРѕР»СЊР·РѕРІР°РЅРѕ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµРјСѓ РѕР±СЉРµРєС‚Сѓ)
         /// </summary>
         protected OfficeHelper() : this(true)
         {
         }
 
         /// <summary>
-        /// Очистка ресурсов
+        /// РћС‡РёСЃС‚РєР° СЂРµСЃСѓСЂСЃРѕРІ
         /// </summary>
         protected override void InternalDispose()
         {
-            // если список созданных объектов пуст - ничего не делаем
+            // РµСЃР»Рё СЃРїРёСЃРѕРє СЃРѕР·РґР°РЅРЅС‹С… РѕР±СЉРµРєС‚РѕРІ РїСѓСЃС‚ - РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
             if (objectsList.Count == 0)
             {
                 return;
             }
-            // пытаемся закрыть объекты
-            foreach (object officeObj in objectsList)
+            // РїС‹С‚Р°РµРјСЃСЏ Р·Р°РєСЂС‹С‚СЊ РѕР±СЉРµРєС‚С‹
+            foreach (var officeObj in objectsList)
             {
-                object tmpObj = officeObj;
+                var tmpObj = officeObj;
                 CloseOfficeObj(ref tmpObj);
             }
-            // очищаем список
+            // РѕС‡РёС‰Р°РµРј СЃРїРёСЃРѕРє
             objectsList.Clear();
-            // Вызываем сборщик мусора для немедленной очистки памяти
+            // Р’С‹Р·С‹РІР°РµРј СЃР±РѕСЂС‰РёРє РјСѓСЃРѕСЂР° РґР»СЏ РЅРµРјРµРґР»РµРЅРЅРѕР№ РѕС‡РёСЃС‚РєРё РїР°РјСЏС‚Рё
             GC.Collect();
         }
 
         /// <summary>
-        /// Инсталлировано ли приложение
+        /// РРЅСЃС‚Р°Р»Р»РёСЂРѕРІР°РЅРѕ Р»Рё РїСЂРёР»РѕР¶РµРЅРёРµ
         /// </summary>
-        /// <returns>true - инсталлировано, false - нет</returns>
+        /// <returns>true - РёРЅСЃС‚Р°Р»Р»РёСЂРѕРІР°РЅРѕ, false - РЅРµС‚</returns>
         public bool Installed()
         {
-            return RegistryHelper.CheckLibByProgID(GetProgID(), false);
+            return RegistryHelper.CheckLibByProgId(GetProgID(), false);
         }
 
         /// <summary>
-        /// Текущий Locale ID - требуется некоторым функциям в качестве параметра
+        /// РўРµРєСѓС‰РёР№ Locale ID - С‚СЂРµР±СѓРµС‚СЃСЏ РЅРµРєРѕС‚РѕСЂС‹Рј С„СѓРЅРєС†РёСЏРј РІ РєР°С‡РµСЃС‚РІРµ РїР°СЂР°РјРµС‚СЂР°
         /// </summary>
         public static int CurrentLCID
         {
@@ -91,46 +91,46 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Абстрактный метод получения ProgID объекта MS Office. Используется для
-        /// создания объектов. Должен быть реализован в потомках.
+        /// РђР±СЃС‚СЂР°РєС‚РЅС‹Р№ РјРµС‚РѕРґ РїРѕР»СѓС‡РµРЅРёСЏ ProgID РѕР±СЉРµРєС‚Р° MS Office. РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ
+        /// СЃРѕР·РґР°РЅРёСЏ РѕР±СЉРµРєС‚РѕРІ. Р”РѕР»Р¶РµРЅ Р±С‹С‚СЊ СЂРµР°Р»РёР·РѕРІР°РЅ РІ РїРѕС‚РѕРјРєР°С….
         /// </summary>
-        /// <returns>ProgID объекта MS Office, например для Excel это будет "Excel.Application"</returns>
+        /// <returns>ProgID РѕР±СЉРµРєС‚Р° MS Office, РЅР°РїСЂРёРјРµСЂ РґР»СЏ Excel СЌС‚Рѕ Р±СѓРґРµС‚ "Excel.Application"</returns>
         protected abstract string GetProgID();
 
         /// <summary>
-        /// Абстрактный метод получения расширения файлов для объекта MS Office.
-        /// Используется для проверки корректности передаваемых в параметрах имен файлов.
-        /// Должен быть реализован в потомках.
+        /// РђР±СЃС‚СЂР°РєС‚РЅС‹Р№ РјРµС‚РѕРґ РїРѕР»СѓС‡РµРЅРёСЏ СЂР°СЃС€РёСЂРµРЅРёСЏ С„Р°Р№Р»РѕРІ РґР»СЏ РѕР±СЉРµРєС‚Р° MS Office.
+        /// РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РїСЂРѕРІРµСЂРєРё РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚Рё РїРµСЂРµРґР°РІР°РµРјС‹С… РІ РїР°СЂР°РјРµС‚СЂР°С… РёРјРµРЅ С„Р°Р№Р»РѕРІ.
+        /// Р”РѕР»Р¶РµРЅ Р±С‹С‚СЊ СЂРµР°Р»РёР·РѕРІР°РЅ РІ РїРѕС‚РѕРјРєР°С….
         /// </summary>
-        /// <returns>Расширение файла, например для Excel это будет ".xls"</returns>
+        /// <returns>Р Р°СЃС€РёСЂРµРЅРёРµ С„Р°Р№Р»Р°, РЅР°РїСЂРёРјРµСЂ РґР»СЏ Excel СЌС‚Рѕ Р±СѓРґРµС‚ ".xls"</returns>
         public abstract string GetFileExt();
 
         /// <summary>
-        /// Метод открытия документа MS Office
+        /// РњРµС‚РѕРґ РѕС‚РєСЂС‹С‚РёСЏ РґРѕРєСѓРјРµРЅС‚Р° MS Office
         /// </summary>
-        /// <param name="fileName">Имя файла с документом</param>
-        /// <param name="openReadOnly">признак "открыть только для чтения"</param>
-        /// <param name="show">показать объект MS Office после открытия</param>
-        /// <returns>указатель на объект MS Office</returns>
+        /// <param name="fileName">РРјСЏ С„Р°Р№Р»Р° СЃ РґРѕРєСѓРјРµРЅС‚РѕРј</param>
+        /// <param name="openReadOnly">РїСЂРёР·РЅР°Рє "РѕС‚РєСЂС‹С‚СЊ С‚РѕР»СЊРєРѕ РґР»СЏ С‡С‚РµРЅРёСЏ"</param>
+        /// <param name="show">РїРѕРєР°Р·Р°С‚СЊ РѕР±СЉРµРєС‚ MS Office РїРѕСЃР»Рµ РѕС‚РєСЂС‹С‚РёСЏ</param>
+        /// <returns>СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РѕР±СЉРµРєС‚ MS Office</returns>
         public object OpenFile(string fileName, bool openReadOnly, bool show)
         {
-            // проверяем корректность файла
+            // РїСЂРѕРІРµСЂСЏРµРј РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚СЊ С„Р°Р№Р»Р°
             CheckFile(fileName);
-            // загружаем Excel
-            object appObj = GetOfficeObject();
+            // Р·Р°РіСЂСѓР¶Р°РµРј Excel
+            var appObj = GetOfficeObject();
 
-            CultureInfo oldCulture = Thread.CurrentThread.CurrentCulture;
+            var oldCulture = Thread.CurrentThread.CurrentCulture;
             Thread.CurrentThread.CurrentCulture = new CultureInfo("en-US");
 
-            // загружаем файл           
+            // Р·Р°РіСЂСѓР¶Р°РµРј С„Р°Р№Р»           
             LoadFile(appObj, fileName, openReadOnly);
 
             Thread.CurrentThread.CurrentCulture = oldCulture;
 
-            // показываем Excel если необходимо
+            // РїРѕРєР°Р·С‹РІР°РµРј Excel РµСЃР»Рё РЅРµРѕР±С…РѕРґРёРјРѕ
             if (show)
                 SetObjectVisible(appObj, true);
-            // возвращаем указатель на объект для дальнейшей работы
+            // РІРѕР·РІСЂР°С‰Р°РµРј СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РѕР±СЉРµРєС‚ РґР»СЏ РґР°Р»СЊРЅРµР№С€РµР№ СЂР°Р±РѕС‚С‹
             return appObj;
         }
 
@@ -139,11 +139,11 @@ namespace Resto.Framework.UI.Common
         protected bool isConnected;
 
         /// <summary>
-        /// Создать объект MS Office по заданному ProgID
+        /// РЎРѕР·РґР°С‚СЊ РѕР±СЉРµРєС‚ MS Office РїРѕ Р·Р°РґР°РЅРЅРѕРјСѓ ProgID
         /// </summary>
         /// <param name="progID">ProgID</param>
-        /// <param name="connectToExisting">Использовать ли подключения к существующему объекту</param>
-        /// <returns>объект MS Office</returns>
+        /// <param name="connectToExisting">РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ Р»Рё РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµРјСѓ РѕР±СЉРµРєС‚Сѓ</param>
+        /// <returns>РѕР±СЉРµРєС‚ MS Office</returns>
         public static object GetOfficeObject(string progID, bool connectToExisting)
         {
             bool isConnected;
@@ -151,18 +151,18 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Создать объект MS Office
+        /// РЎРѕР·РґР°С‚СЊ РѕР±СЉРµРєС‚ MS Office
         /// </summary>
-        /// <param name="progID">Prog ID объекта</param>
-        /// <param name="connectToExisting">Подключиться к существующему экземпляру или создать новый</param>
-        /// <param name="isConnected">Было ли выполнено подключения к сущесвующему экземпляру</param>
-        /// <returns>объект MS Office</returns>
+        /// <param name="progID">Prog ID РѕР±СЉРµРєС‚Р°</param>
+        /// <param name="connectToExisting">РџРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ Рє СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµРјСѓ СЌРєР·РµРјРїР»СЏСЂСѓ РёР»Рё СЃРѕР·РґР°С‚СЊ РЅРѕРІС‹Р№</param>
+        /// <param name="isConnected">Р‘С‹Р»Рѕ Р»Рё РІС‹РїРѕР»РЅРµРЅРѕ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє СЃСѓС‰РµСЃРІСѓСЋС‰РµРјСѓ СЌРєР·РµРјРїР»СЏСЂСѓ</param>
+        /// <returns>РѕР±СЉРµРєС‚ MS Office</returns>
         private static object GetOfficeObject(string progID, bool connectToExisting, out bool isConnected)
         {
             lock (staticSyncObj)
             {
                 object obj = null;
-                // если нужно подключится к существующему объекту - ищем его в Running Objects Table (ROT)
+                // РµСЃР»Рё РЅСѓР¶РЅРѕ РїРѕРґРєР»СЋС‡РёС‚СЃСЏ Рє СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµРјСѓ РѕР±СЉРµРєС‚Сѓ - РёС‰РµРј РµРіРѕ РІ Running Objects Table (ROT)
                 isConnected = false;
                 if (connectToExisting)
                 {
@@ -172,7 +172,7 @@ namespace Resto.Framework.UI.Common
                     }
                     catch
                     {
-                        // нет запущенных объектов
+                        // РЅРµС‚ Р·Р°РїСѓС‰РµРЅРЅС‹С… РѕР±СЉРµРєС‚РѕРІ
                     }
                     if (obj != null)
                     {
@@ -180,22 +180,22 @@ namespace Resto.Framework.UI.Common
                         return obj;
                     }
                 }
-                // если не получилось - создаем новый экземпляр
-                // получаем тип объекта
-                Type objectType = Type.GetTypeFromProgID(progID);
+                // РµСЃР»Рё РЅРµ РїРѕР»СѓС‡РёР»РѕСЃСЊ - СЃРѕР·РґР°РµРј РЅРѕРІС‹Р№ СЌРєР·РµРјРїР»СЏСЂ
+                // РїРѕР»СѓС‡Р°РµРј С‚РёРї РѕР±СЉРµРєС‚Р°
+                var objectType = Type.GetTypeFromProgID(progID);
 
-                // если не удалось - генерируем исключение об ошибке
+                // РµСЃР»Рё РЅРµ СѓРґР°Р»РѕСЃСЊ - РіРµРЅРµСЂРёСЂСѓРµРј РёСЃРєР»СЋС‡РµРЅРёРµ РѕР± РѕС€РёР±РєРµ
                 if (objectType == null)
                     throw new RestoException(String.Format("Error on '{0}' type creation", progID));
-                // создаем объект MS Office
+                // СЃРѕР·РґР°РµРј РѕР±СЉРµРєС‚ MS Office
                 obj = Activator.CreateInstance(objectType);
-                // возвращаем указатель для дальнейшей работы
+                // РІРѕР·РІСЂР°С‰Р°РµРј СѓРєР°Р·Р°С‚РµР»СЊ РґР»СЏ РґР°Р»СЊРЅРµР№С€РµР№ СЂР°Р±РѕС‚С‹
                 return obj;
             }
         }
 
         /// <summary>
-        /// Создание объекта MS Office
+        /// РЎРѕР·РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° MS Office
         /// </summary>
         /// <returns></returns>
         public virtual object GetOfficeObject()
@@ -204,14 +204,14 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Освобождение COM-ссылки на объект MS Ofiice
+        /// РћСЃРІРѕР±РѕР¶РґРµРЅРёРµ COM-СЃСЃС‹Р»РєРё РЅР° РѕР±СЉРµРєС‚ MS Ofiice
         /// </summary>
-        /// <param name="obj">объект MS Ofiice</param>
+        /// <param name="obj">РѕР±СЉРµРєС‚ MS Ofiice</param>
         public static void ReleaseComReference(ref object obj)
         {
             try
             {
-                // пытаемся уничтожить COM-объект
+                // РїС‹С‚Р°РµРјСЃСЏ СѓРЅРёС‡С‚РѕР¶РёС‚СЊ COM-РѕР±СЉРµРєС‚
                 if ((obj != null) && (Marshal.IsComObject(obj)))
                     Marshal.ReleaseComObject(obj);
             }
@@ -222,96 +222,96 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Закрыть объект MS Office. Уничтожает proxy com-объекта, специфические процедуры
-        /// закрытия (как правило Quit c разными наборами параметров должны вызываться в потомках)
+        /// Р—Р°РєСЂС‹С‚СЊ РѕР±СЉРµРєС‚ MS Office. РЈРЅРёС‡С‚РѕР¶Р°РµС‚ proxy com-РѕР±СЉРµРєС‚Р°, СЃРїРµС†РёС„РёС‡РµСЃРєРёРµ РїСЂРѕС†РµРґСѓСЂС‹
+        /// Р·Р°РєСЂС‹С‚РёСЏ (РєР°Рє РїСЂР°РІРёР»Рѕ Quit c СЂР°Р·РЅС‹РјРё РЅР°Р±РѕСЂР°РјРё РїР°СЂР°РјРµС‚СЂРѕРІ РґРѕР»Р¶РЅС‹ РІС‹Р·С‹РІР°С‚СЊСЃСЏ РІ РїРѕС‚РѕРјРєР°С…)
         /// </summary>
-        /// <param name="obj">Указатель на объект MS Office</param>
+        /// <param name="obj">РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РѕР±СЉРµРєС‚ MS Office</param>
         public virtual void CloseOfficeObj(ref object obj)
         {
-            // если указатель невалиден - выходим
+            // РµСЃР»Рё СѓРєР°Р·Р°С‚РµР»СЊ РЅРµРІР°Р»РёРґРµРЅ - РІС‹С…РѕРґРёРј
             if (obj == null)
                 return;
-            // определяем индекс объекта 
-            int index = objectsList.IndexOf(obj);
+            // РѕРїСЂРµРґРµР»СЏРµРј РёРЅРґРµРєСЃ РѕР±СЉРµРєС‚Р° 
+            var index = objectsList.IndexOf(obj);
             if (index != -1)
-                // обнуляем указатель во внутреннем списке
+                // РѕР±РЅСѓР»СЏРµРј СѓРєР°Р·Р°С‚РµР»СЊ РІРѕ РІРЅСѓС‚СЂРµРЅРЅРµРј СЃРїРёСЃРєРµ
                 objectsList[index] = null;
             ReleaseComReference(ref obj);
         }
 
         /// <summary>
-        /// Создать пустой документ MS Office и сохранить его по указанному адресу
+        /// РЎРѕР·РґР°С‚СЊ РїСѓСЃС‚РѕР№ РґРѕРєСѓРјРµРЅС‚ MS Office Рё СЃРѕС…СЂР°РЅРёС‚СЊ РµРіРѕ РїРѕ СѓРєР°Р·Р°РЅРЅРѕРјСѓ Р°РґСЂРµСЃСѓ
         /// </summary>
-        /// <param name="fileName">Имя файла</param>
+        /// <param name="fileName">РРјСЏ С„Р°Р№Р»Р°</param>
         public object CreateEmptyDocument(string fileName)
         {
-            object obj = GetOfficeObject();
+            var obj = GetOfficeObject();
             CreateEmptyDocument(obj, fileName);
             return obj;
         }
 
         /// <summary>
-        /// Создать пустой документ
+        /// РЎРѕР·РґР°С‚СЊ РїСѓСЃС‚РѕР№ РґРѕРєСѓРјРµРЅС‚
         /// </summary>
-        /// <param name="appObj">Объект приложения</param>
-        /// <param name="fileName">Путь у файлу</param>
+        /// <param name="appObj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
+        /// <param name="fileName">РџСѓС‚СЊ Сѓ С„Р°Р№Р»Сѓ</param>
         /// <returns></returns>
         public abstract object CreateEmptyDocument(object appObj, string fileName);
 
 
         /// <summary>
-        /// Показать/скрыть объект MS Office
+        /// РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РѕР±СЉРµРєС‚ MS Office
         /// </summary>
-        /// <param name="obj">объект MS Office</param>
-        /// <param name="visible">признак видимости</param>
+        /// <param name="obj">РѕР±СЉРµРєС‚ MS Office</param>
+        /// <param name="visible">РїСЂРёР·РЅР°Рє РІРёРґРёРјРѕСЃС‚Рё</param>
         public static void SetObjectVisible(object obj, bool visible)
         {
             ReflectionHelper.SetProperty(obj, "Visible", visible);
         }
 
         /// <summary>
-        /// Установить уровень оповещения пользователя о прдупреждениях
+        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ СѓСЂРѕРІРµРЅСЊ РѕРїРѕРІРµС‰РµРЅРёСЏ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ Рѕ РїСЂРґСѓРїСЂРµР¶РґРµРЅРёСЏС…
         /// </summary>
-        /// <param name="obj">Объект приложения</param>
-        /// <param name="displayAlert">true - показывать диалоги предупреждений / false - не показывать</param>
+        /// <param name="obj">РћР±СЉРµРєС‚ РїСЂРёР»РѕР¶РµРЅРёСЏ</param>
+        /// <param name="displayAlert">true - РїРѕРєР°Р·С‹РІР°С‚СЊ РґРёР°Р»РѕРіРё РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёР№ / false - РЅРµ РїРѕРєР°Р·С‹РІР°С‚СЊ</param>
         public abstract void SetDisplayAlert(object obj, bool displayAlert);
 
         /// <summary>
-        /// Запретить/разрешить обновление окна
+        /// Р—Р°РїСЂРµС‚РёС‚СЊ/СЂР°Р·СЂРµС€РёС‚СЊ РѕР±РЅРѕРІР»РµРЅРёРµ РѕРєРЅР°
         /// </summary>
-        /// <param name="obj">объект MS Office</param>
-        /// <param name="updating">значение</param>
+        /// <param name="obj">РѕР±СЉРµРєС‚ MS Office</param>
+        /// <param name="updating">Р·РЅР°С‡РµРЅРёРµ</param>
         public static void SetScreenUpdating(object obj, bool updating)
         {
             ReflectionHelper.SetProperty(obj, "ScreenUpdating", updating);
         }
 
         /// <summary>
-        /// Получить версию приложения
+        /// РџРѕР»СѓС‡РёС‚СЊ РІРµСЂСЃРёСЋ РїСЂРёР»РѕР¶РµРЅРёСЏ
         /// </summary>
-        /// <param name="obj">объект MS Office</param>
-        /// <returns>значение</returns>
+        /// <param name="obj">РѕР±СЉРµРєС‚ MS Office</param>
+        /// <returns>Р·РЅР°С‡РµРЅРёРµ</returns>
         public static string GetVersion(object obj)
         {
             return (string)ReflectionHelper.GetProperty(obj, "Version");
         }
 
         /// <summary>
-        /// Проверка расширения файла. Используется для проверки корректности параметров методов
+        /// РџСЂРѕРІРµСЂРєР° СЂР°СЃС€РёСЂРµРЅРёСЏ С„Р°Р№Р»Р°. РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РїСЂРѕРІРµСЂРєРё РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚Рё РїР°СЂР°РјРµС‚СЂРѕРІ РјРµС‚РѕРґРѕРІ
         /// </summary>
-        /// <param name="fileName">имя фалйа</param>
-        /// <returns>true/false в зависимости от принадлежности расширения</returns>
+        /// <param name="fileName">РёРјСЏ С„Р°Р»Р№Р°</param>
+        /// <returns>true/false РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РїСЂРёРЅР°РґР»РµР¶РЅРѕСЃС‚Рё СЂР°СЃС€РёСЂРµРЅРёСЏ</returns>
         private bool CheckFileExt(string fileName)
         {
-            string fileExt = Path.GetExtension(fileName).ToUpper();
+            var fileExt = Path.GetExtension(fileName).ToUpper();
             return string.Compare(fileExt, GetFileExt().ToUpper(), StringComparison.Ordinal) == 0;
         }
 
         /// <summary>
-        /// Проверка имени файла на существование и принадлежность к объекту данного типа (по расширению).
-        /// Используется для проверки параметров функций
+        /// РџСЂРѕРІРµСЂРєР° РёРјРµРЅРё С„Р°Р№Р»Р° РЅР° СЃСѓС‰РµСЃС‚РІРѕРІР°РЅРёРµ Рё РїСЂРёРЅР°РґР»РµР¶РЅРѕСЃС‚СЊ Рє РѕР±СЉРµРєС‚Сѓ РґР°РЅРЅРѕРіРѕ С‚РёРїР° (РїРѕ СЂР°СЃС€РёСЂРµРЅРёСЋ).
+        /// РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РїСЂРѕРІРµСЂРєРё РїР°СЂР°РјРµС‚СЂРѕРІ С„СѓРЅРєС†РёР№
         /// </summary>
-        /// <param name="fileName">имя файла</param>
+        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р°</param>
         protected void CheckFile(string fileName)
         {
             if (String.IsNullOrEmpty(fileName))
@@ -323,9 +323,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Может ли файл быть обработан хэлпером
+        /// РњРѕР¶РµС‚ Р»Рё С„Р°Р№Р» Р±С‹С‚СЊ РѕР±СЂР°Р±РѕС‚Р°РЅ С…СЌР»РїРµСЂРѕРј
         /// </summary>
-        /// <param name="fileName">имя файла</param>
+        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р°</param>
         /// <returns>true/false</returns>
         public bool IsApplicableFile(string fileName)
         {
@@ -341,30 +341,30 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сохранить изменения
+        /// РЎРѕС…СЂР°РЅРёС‚СЊ РёР·РјРµРЅРµРЅРёСЏ
         /// </summary>
-        /// <param name="appObj">Объект Office</param>
-        /// <param name="docObj">документ</param>
-        /// <param name="fileName">имя файла</param>
+        /// <param name="appObj">РћР±СЉРµРєС‚ Office</param>
+        /// <param name="docObj">РґРѕРєСѓРјРµРЅС‚</param>
+        /// <param name="fileName">РёРјСЏ С„Р°Р№Р»Р°</param>
         public abstract void SaveChanges(object appObj, object docObj, string fileName);
 
 
         /// <summary>
-        /// Заменить все недопустимые символы в имени файла на подчеркивание
+        /// Р—Р°РјРµРЅРёС‚СЊ РІСЃРµ РЅРµРґРѕРїСѓСЃС‚РёРјС‹Рµ СЃРёРјРІРѕР»С‹ РІ РёРјРµРЅРё С„Р°Р№Р»Р° РЅР° РїРѕРґС‡РµСЂРєРёРІР°РЅРёРµ
         /// </summary>
-        /// <param name="dir">Каталог для сохранения</param>
-        /// <param name="fileName">Исходное имя файла</param>
-        /// <returns>Нормализованное имя файла</returns>
+        /// <param name="dir">РљР°С‚Р°Р»РѕРі РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ</param>
+        /// <param name="fileName">РСЃС…РѕРґРЅРѕРµ РёРјСЏ С„Р°Р№Р»Р°</param>
+        /// <returns>РќРѕСЂРјР°Р»РёР·РѕРІР°РЅРЅРѕРµ РёРјСЏ С„Р°Р№Р»Р°</returns>
         public static string GetNormalizeFilePath(string dir, string fileName)
         {
-            // fix #4158: Помимо стандартного набора символов, запрещенных для использования 
-            // в именах файлов (Path.GetInvalidChars()), приложения Office, в частности Excel,
-            // не понимают квадратные кавычки
-            string result = dir + FileHelper.NormalizeFileName(fileName, '_', new[] {'[', ']'});
-            // и файлы с названием длиной более 218 символов
+            // fix #4158: РџРѕРјРёРјРѕ СЃС‚Р°РЅРґР°СЂС‚РЅРѕРіРѕ РЅР°Р±РѕСЂР° СЃРёРјРІРѕР»РѕРІ, Р·Р°РїСЂРµС‰РµРЅРЅС‹С… РґР»СЏ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ 
+            // РІ РёРјРµРЅР°С… С„Р°Р№Р»РѕРІ (Path.GetInvalidChars()), РїСЂРёР»РѕР¶РµРЅРёСЏ Office, РІ С‡Р°СЃС‚РЅРѕСЃС‚Рё Excel,
+            // РЅРµ РїРѕРЅРёРјР°СЋС‚ РєРІР°РґСЂР°С‚РЅС‹Рµ РєР°РІС‹С‡РєРё
+            var result = dir + FileHelper.NormalizeFileName(fileName, '_', new[] {'[', ']'});
+            // Рё С„Р°Р№Р»С‹ СЃ РЅР°Р·РІР°РЅРёРµРј РґР»РёРЅРѕР№ Р±РѕР»РµРµ 218 СЃРёРјРІРѕР»РѕРІ
             if (result.Length >= MAX_FILE_NAME_LENGTH)
             {
-                string extension = Path.GetExtension(result);
+                var extension = Path.GetExtension(result);
                 result = 
                     result.Substring(0, MAX_FILE_NAME_LENGTH - extension.Length) + 
                     extension;
@@ -373,7 +373,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Создает временную папку Resto в которой создаются *.xls, *.html файлы отчётов и другой информации.
+        /// РЎРѕР·РґР°РµС‚ РІСЂРµРјРµРЅРЅСѓСЋ РїР°РїРєСѓ Resto РІ РєРѕС‚РѕСЂРѕР№ СЃРѕР·РґР°СЋС‚СЃСЏ *.xls, *.html С„Р°Р№Р»С‹ РѕС‚С‡С‘С‚РѕРІ Рё РґСЂСѓРіРѕР№ РёРЅС„РѕСЂРјР°С†РёРё.
         /// </summary>
         public static void CreateTempFolderResto()
         {
@@ -384,7 +384,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Открывает временную папку Resto.
+        /// РћС‚РєСЂС‹РІР°РµС‚ РІСЂРµРјРµРЅРЅСѓСЋ РїР°РїРєСѓ Resto.
         /// </summary>
         /// <param name="parent"></param>
         /// <param name="message"></param>
@@ -399,8 +399,8 @@ namespace Resto.Framework.UI.Common
             if (GuiUtil.ShowYesNoMessageBox(parent, message, Resources.OfficeHelperInformation) == DialogResult.Yes)
             {
                 path = Path.GetDirectoryName(path);
-                string windir = Environment.GetEnvironmentVariable("WINDIR");
-                Process prc = new Process();
+                var windir = Environment.GetEnvironmentVariable("WINDIR");
+                var prc = new Process();
                 prc.StartInfo.FileName = windir + @"\explorer.exe";
                 prc.StartInfo.Arguments = path;
                 prc.Start();

@@ -96,7 +96,7 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Округленное значение</returns>
         public static DateTime RoundToMinutes(DateTime current, int minutesRoundValue)
         {
-            int addMinutes = CalculateMinutesToAddForRound(current.Minute, minutesRoundValue);
+            var addMinutes = CalculateMinutesToAddForRound(current.Minute, minutesRoundValue);
             return current.AddMinutes(addMinutes);
         }
 
@@ -110,7 +110,7 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Округленное значение</returns>
         public static TimeSpan RoundToMinutes(TimeSpan current, int minutesRoundValue)
         {
-            int addMinutes = CalculateMinutesToAddForRound((int)current.TotalMinutes, minutesRoundValue);
+            var addMinutes = CalculateMinutesToAddForRound((int)current.TotalMinutes, minutesRoundValue);
             return current.Add(new TimeSpan(0, 0, addMinutes, 0));
         }
 
@@ -122,12 +122,12 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Первый день недели.</returns>
         public static DateTime FirstDateOfWeek(int year, int weekOfYear)
         {
-            DateTime jan1 = new DateTime(year, 1, 1);
-            int daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
+            var jan1 = new DateTime(year, 1, 1);
+            var daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
 
-            DateTime firstThursday = jan1.AddDays(daysOffset);
+            var firstThursday = jan1.AddDays(daysOffset);
             var cal = CultureInfo.CurrentCulture.Calendar;
-            int firstWeek = cal.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            var firstWeek = cal.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 
             var weekNum = weekOfYear;
             if (firstWeek <= 1)

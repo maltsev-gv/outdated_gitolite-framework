@@ -37,7 +37,7 @@ namespace Resto.Framework.Common.Helpers
         public static Visual GetRootParent(this Visual visual)
         {
             DependencyObject root = visual;
-            for (DependencyObject d = root; d != null; d = VisualTreeHelper.GetParent(d))
+            for (var d = root; d != null; d = VisualTreeHelper.GetParent(d))
                 root = d;
             return (Visual)root;
         }
@@ -51,12 +51,12 @@ namespace Resto.Framework.Common.Helpers
         public static TControl FindChild<TControl, TProp>(this Visual parent, DependencyProperty prop, TProp value)
             where TControl : DependencyObject
         {
-            foreach (DependencyObject child in parent.GetChildren())
+            foreach (var child in parent.GetChildren())
             {
-                object propValue = child.GetValue(prop);
+                var propValue = child.GetValue(prop);
                 if (child is TControl && (propValue is TProp || Equals(propValue, null)) && Equals((TProp)propValue, value))
                     return (TControl)child;
-                TControl result = child is Visual ? FindChild<TControl, TProp>((Visual)child, prop, value) : null;
+                var result = child is Visual ? FindChild<TControl, TProp>((Visual)child, prop, value) : null;
                 if (result != null)
                     return result;
             }
@@ -86,7 +86,7 @@ namespace Resto.Framework.Common.Helpers
 
             public IEnumerator<DependencyObject> GetEnumerator()
             {
-                for (int i = 0; i < Count; i++)
+                for (var i = 0; i < Count; i++)
                     yield return VisualTreeHelper.GetChild(Visual, i);
             }
 
