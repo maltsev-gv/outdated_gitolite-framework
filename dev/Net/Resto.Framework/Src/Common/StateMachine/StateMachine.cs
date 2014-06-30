@@ -7,13 +7,14 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.StateMachine
 {
-    public abstract class StateMachine<TState, TEvent>
+    public abstract class StateMachine<TState, TEvent> : IDisposable
     {
         #region Private Fields
 
         private readonly Subject<TEvent> internalEventsSubject = new Subject<TEvent>();
         private readonly IObservable<TState> internalStatesObservable;
         private readonly Object gate = new Object();
+        private bool disposed;
 
         #endregion
 
@@ -25,6 +26,7 @@ namespace Resto.Framework.Common.StateMachine
             internalStatesObservable = internalEventsObservable
                 .Scan(initialState, ProcessEventAndGetNextState)
                 .DistinctUntilChanged()
+                .Do(StateEntry)
                 .Publish()
                 .RefCount();
         }
@@ -46,7 +48,18 @@ namespace Resto.Framework.Common.StateMachine
         #endregion
 
         #region Public Methods
+        
+        public void Dispose()
+        {
+            lock (gate)
+            {
+                if (disposed)
+                    return;
+                DisposeManaged();
+                disposed = true;
+            }
 
+        }
         protected IDisposable Subscribe(Action<TState> handler)
         {
             return internalStatesObservable.Subscribe(handler);
@@ -56,10 +69,28 @@ namespace Resto.Framework.Common.StateMachine
         {
             lock (gate)
             {
+                if (disposed)
+                    return;
                 internalEventsSubject.OnNext(e);
             }
         }
 
+        #endregion
+
+        #region Protected Methods
+        /// <summary>
+        /// Метод вызывается при переходе в новое состояние
+        /// </summary>
+        /// <param name="newState">Новое состояние</param>
+        protected virtual void StateEntry(TState newState)
+        {
+
+        }
+
+        protected virtual void DisposeManaged()
+        {
+            internalEventsSubject.Dispose();
+        }
         #endregion
 
         #region Properties
