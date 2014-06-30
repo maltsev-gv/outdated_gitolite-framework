@@ -87,6 +87,15 @@ namespace Resto.Framework.Common.StateMachine
 
         }
 
+        /// <summary>
+        /// Метод вызывается перед выходом из состояния
+        /// </summary>
+        /// <param name="oldState">Старое состояние</param>
+        protected virtual void StateLeave(TState oldState)
+        {
+
+        }
+
         protected virtual void DisposeManaged()
         {
             internalEventsSubject.Dispose();
