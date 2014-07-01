@@ -14,6 +14,7 @@ namespace Resto.Framework.Common.StateMachine
         private readonly Subject<TEvent> internalEventsSubject = new Subject<TEvent>();
         private readonly IObservable<TState> internalStatesObservable;
         private readonly Object gate = new Object();
+        private readonly IDisposable subscription;
         private bool disposed;
 
         #endregion
@@ -26,9 +27,9 @@ namespace Resto.Framework.Common.StateMachine
             internalStatesObservable = internalEventsObservable
                 .Scan(initialState, ProcessEventAndGetNextState)
                 .DistinctUntilChanged()
-                .Do(StateEntry)
                 .Publish()
                 .RefCount();
+            subscription = internalStatesObservable.Subscribe(StateEntry);
         }
 
         #endregion
@@ -60,10 +61,6 @@ namespace Resto.Framework.Common.StateMachine
             }
 
         }
-        protected IDisposable Subscribe(Action<TState> handler)
-        {
-            return internalStatesObservable.Subscribe(handler);
-        }
 
         protected void Fire(TEvent e)
         {
@@ -89,6 +86,7 @@ namespace Resto.Framework.Common.StateMachine
 
         protected virtual void DisposeManaged()
         {
+            subscription.Dispose();
             internalEventsSubject.Dispose();
         }
         #endregion
