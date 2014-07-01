@@ -21,7 +21,7 @@ namespace Resto.Framework.Common.Phone
             @"^(\+\d{1,3})? ?(\d{0,3})[ -]?(\d{1,2})[ -]?(\d{2})$";
 
         private static readonly Regex PhoneRegex = new Regex(PhoneRegexString, RegexOptions.Compiled | RegexOptions.Singleline);
-        private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString, 
+        private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString,
             RegexOptions.Compiled | RegexOptions.Singleline);
 
         private static readonly Regex UncompletedPhoneRegex = new Regex(UncompletedPhoneRegexString,
@@ -182,7 +182,7 @@ namespace Resto.Framework.Common.Phone
         /// <param name="phone">Строка для проверки</param>
         public static bool IsMatchFullOrWithoutCountryCodeOrShortNumber([NotNull] string phone)
         {
-            return IsMatch(phone) || IsMatchNumberWithoutCountryCode(phone)|| IsMatchShortNumber(phone);
+            return IsMatch(phone) || IsMatchNumberWithoutCountryCode(phone) || IsMatchShortNumber(phone);
         }
 
         /// <summary>
