@@ -12,7 +12,6 @@ namespace Resto.Framework.Common.StateMachine
         #region Private Fields
 
         private readonly Subject<TEvent> internalEventsSubject = new Subject<TEvent>();
-        private readonly IObservable<TState> internalStatesObservable;
         private readonly Object gate = new Object();
         private readonly IDisposable subscription;
         private bool disposed;
@@ -23,13 +22,10 @@ namespace Resto.Framework.Common.StateMachine
 
         protected StateMachine(TState initialState)
         {
-            var internalEventsObservable = internalEventsSubject.AsObservable();
-            internalStatesObservable = internalEventsObservable
+            subscription = internalEventsSubject
                 .Scan(initialState, ProcessEventAndGetNextState)
                 .DistinctUntilChanged()
-                .Publish()
-                .RefCount();
-            subscription = internalStatesObservable.Subscribe(StateEntry);
+                .Subscribe();
         }
 
         #endregion
@@ -42,24 +38,26 @@ namespace Resto.Framework.Common.StateMachine
                 TransitionTable
                     .FirstOrDefault(
                         item =>
-                        item.Key.First == currentState.GetHashCode() && item.Key.Second == e.GetHashCode());
+                            item.Key.First == currentState.GetHashCode() && item.Key.Second == e.GetHashCode());
             return transitionItem.Value == null ? currentState : transitionItem.Value(currentState, e);
         }
 
         #endregion
 
         #region Public Methods
-        
+
         public void Dispose()
         {
             lock (gate)
             {
                 if (disposed)
                     return;
-                DisposeManaged();
-                disposed = true;
-            }
 
+                DisposeManaged();
+
+                if (!disposed)
+                    throw new RestoException("Internal error: incorrect object disposal");
+            }
         }
 
         protected void Fire(TEvent e)
@@ -68,6 +66,7 @@ namespace Resto.Framework.Common.StateMachine
             {
                 if (disposed)
                     return;
+
                 internalEventsSubject.OnNext(e);
             }
         }
@@ -75,20 +74,14 @@ namespace Resto.Framework.Common.StateMachine
         #endregion
 
         #region Protected Methods
-        /// <summary>
-        /// Метод вызывается при переходе в новое состояние
-        /// </summary>
-        /// <param name="newState">Новое состояние</param>
-        protected virtual void StateEntry(TState newState)
-        {
-
-        }
 
         protected virtual void DisposeManaged()
         {
             subscription.Dispose();
             internalEventsSubject.Dispose();
+            disposed = true;
         }
+
         #endregion
 
         #region Properties
