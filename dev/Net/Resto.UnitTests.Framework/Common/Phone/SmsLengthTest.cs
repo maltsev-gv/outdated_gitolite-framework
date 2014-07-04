@@ -1,4 +1,6 @@
-﻿using NUnit.Framework;
+﻿using System;
+using System.Text.RegularExpressions;
+using NUnit.Framework;
 using Resto.Framework.Common.Phone;
 
 namespace Resto.UnitTests.Framework.Common.Phone
@@ -6,27 +8,55 @@ namespace Resto.UnitTests.Framework.Common.Phone
     [TestFixture]
     public sealed class SmsLengthTest
     {
-        private const string oneRussianSms = @"одна русская смска должна состоять из 70 символов. а аглицкие - из 160";
+        private static readonly Regex NonLatinRegex = new Regex(@"(?=\w)(?![a-zA-Z\d]).");
+        /// <summary>
+        /// Сообщение из не больше 70 интернациональных символов передается одной SMS.
+        /// </summary>
+        private static readonly string OneNonLatinSms = GetStringWithNonLatinSymbols(70);
 
-        private const string twoRussianSms =
-            @"A вот смска, состоящая из 2 частей, должна быть длинной 134 символа, в то время как аглицкие могут быть и длиннее - 306. Some English.";
+        /// <summary>
+        /// Сообщение из не более 134 интернациональных символов передается двумя SMS.
+        /// </summary>
+        private static readonly string TwoNonLatinSms = GetStringWithNonLatinSymbols(134);
 
-        private const string thirdPartRussianSms = @"Это третья часть смс. Ей допустимо быть длиной не более 67 символов";
+        /// <summary>
+        /// Строка из 67 интернациональных символов, которая полностью заполняет третью и последующую SMS при отправке сообщения длиной больше 134 интернациональных символов.
+        /// </summary>
+        private static readonly string ThirdNonLatinSms = GetStringWithNonLatinSymbols(67);
 
-        private const string oneEnglishSms = @"One english sms m@y contain 160 symbols.";
+        /// <summary>
+        /// Сообщение из 160 английских символов, которое отправляется одной SMS.
+        /// </summary>
+        private readonly static string OneEnglishSms = Resto.Framework.Testing.Rand.GetRandomStringLatin1AlphaNum(160);
 
-        private const string twoEnglishSms =
-            "Two-part english sms may contain 306 symbols and not contain Russian symbol.";
+        /// <summary>
+        /// Сообщение из 306 английских символов, которое отправляется двумя SMS.
+        /// </summary>
+        private readonly static string TwoEnglishSms = Resto.Framework.Testing.Rand.GetRandomStringLatin1AlphaNum(306);
 
-        private const string thirdEngPart = "third english part may contain 153 symbols. it's !!";
+        /// <summary>
+        /// Строка из 153 английских символов, которая полностью заполняет третью и последующую SMS при отправке сообщения длиной больше 306 символов.
+        /// </summary>
+        private readonly static string ThirdEngPart = Resto.Framework.Testing.Rand.GetRandomStringLatin1AlphaNum(153);
+        
+        private static string GetStringWithNonLatinSymbols(int length)
+        {
+            int i = 10;
+            while(i>0)
+            {
+                var result = Resto.Framework.Testing.Rand.GetRandomString(length);
+                if (NonLatinRegex.IsMatch(result))
+                    return result;
+                i--;
+            } 
+            throw new InvalidOperationException(@"Could not generate not latin string");
+        }
+
         [Test]
         public void LengthEstimationTest()
         {
-            CheckEstimation(oneRussianSms, twoRussianSms, thirdPartRussianSms);
-            const string oneEng = oneEnglishSms + oneEnglishSms + oneEnglishSms + oneEnglishSms; //160
-            const string twoEng = twoEnglishSms + twoEnglishSms + twoEnglishSms + twoEnglishSms + ".."; //306
-            const string thirdEng = thirdEngPart + thirdEngPart + thirdEngPart;
-            CheckEstimation(oneEng, twoEng, thirdEng);
+            CheckEstimation(OneNonLatinSms, TwoNonLatinSms, ThirdNonLatinSms);
+            CheckEstimation(OneEnglishSms, TwoEnglishSms, ThirdEngPart);
         }
 
         private static void CheckEstimation(string oneSms, string twoSms, string thirdSmsPart)
