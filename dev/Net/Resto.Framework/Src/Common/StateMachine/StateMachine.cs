@@ -24,7 +24,8 @@ namespace Resto.Framework.Common.StateMachine
         {
             subscription = internalEventsSubject
                 .Scan(initialState, ProcessEventAndGetNextState)
-                .Subscribe();
+                .DistinctUntilChanged()
+                .Subscribe(StateEntry);
         }
 
         #endregion
@@ -33,11 +34,8 @@ namespace Resto.Framework.Common.StateMachine
 
         private TState ProcessEventAndGetNextState([NotNull] TState currentState, [NotNull] TEvent e)
         {
-            var transitionItem =
-                TransitionTable
-                    .FirstOrDefault(
-                        item =>
-                            currentState.Equals(item.Key.First) && e.Equals(item.Key.Second));
+            var transitionItem = TransitionTable
+                .FirstOrDefault(item => currentState.Equals(item.Key.First) && e.Equals(item.Key.Second));
             return transitionItem.Value == null ? currentState : transitionItem.Value(currentState, e);
         }
 
@@ -58,6 +56,14 @@ namespace Resto.Framework.Common.StateMachine
             }
         }
 
+        #endregion
+
+        #region Protected Methods
+
+        protected virtual void DisposeManaged()
+        {
+        }
+
         protected void Fire(TEvent e)
         {
             lock (gate)
@@ -69,19 +75,16 @@ namespace Resto.Framework.Common.StateMachine
             }
         }
 
-        #endregion
-
-        #region Protected Methods
-
-        protected virtual void DisposeManaged()
+        protected virtual void StateEntry([NotNull] TState state)
         {
+            
         }
 
         #endregion
 
         #region Properties
 
-        protected abstract Dictionary<Pair<int, int>, Func<TState, TEvent, TState>> TransitionTable { get; }
+        protected abstract Dictionary<Pair<TState, TEvent>, Func<TState, TEvent, TState>> TransitionTable { get; }
 
         #endregion
     }

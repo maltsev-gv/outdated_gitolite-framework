@@ -100,33 +100,6 @@ namespace Resto.Framework.Common
             return tcs.Task;
         }
 
-        public static Task<TResult> ConvertResult<TSource, TResult>(this Task<TSource> task,
-                                                                   Func<TSource, TResult> convertFunc)
-        {
-            var tcs = new TaskCompletionSource<TResult>();
-            task.ContinueWith(
-                _ =>
-                    {
-                        if (task.IsCanceled)
-                            tcs.SetCanceled();
-                        else if (task.IsFaulted && task.Exception != null)
-                            tcs.SetException(task.Exception);
-                        else
-                        {
-                            try
-                            {
-                                var result = convertFunc(task.Result);
-                                tcs.SetResult(result);
-                            }
-                            catch (Exception e)
-                            {
-                                tcs.SetException(e);
-                            }
-                        }
-                    });
-            return tcs.Task;
-        }
-
         /// <summary>
         /// Получить задачу, которая закончится через интервал времени <paramref name="millisecondsDelay"/>.
         /// </summary>
