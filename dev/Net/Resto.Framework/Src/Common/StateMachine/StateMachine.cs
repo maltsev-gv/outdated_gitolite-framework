@@ -24,7 +24,6 @@ namespace Resto.Framework.Common.StateMachine
         {
             subscription = internalEventsSubject
                 .Scan(initialState, ProcessEventAndGetNextState)
-                .DistinctUntilChanged()
                 .Subscribe();
         }
 
@@ -38,7 +37,7 @@ namespace Resto.Framework.Common.StateMachine
                 TransitionTable
                     .FirstOrDefault(
                         item =>
-                            item.Key.First == currentState.GetHashCode() && item.Key.Second == e.GetHashCode());
+                            currentState.Equals(item.Key.First) && e.Equals(item.Key.Second));
             return transitionItem.Value == null ? currentState : transitionItem.Value(currentState, e);
         }
 
@@ -52,11 +51,10 @@ namespace Resto.Framework.Common.StateMachine
             {
                 if (disposed)
                     return;
-
+                subscription.Dispose();
+                internalEventsSubject.Dispose();
                 DisposeManaged();
-
-                if (!disposed)
-                    throw new RestoException("Internal error: incorrect object disposal");
+                disposed = true;
             }
         }
 
@@ -77,9 +75,6 @@ namespace Resto.Framework.Common.StateMachine
 
         protected virtual void DisposeManaged()
         {
-            subscription.Dispose();
-            internalEventsSubject.Dispose();
-            disposed = true;
         }
 
         #endregion
