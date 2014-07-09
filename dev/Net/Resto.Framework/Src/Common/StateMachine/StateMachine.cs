@@ -12,9 +12,13 @@ namespace Resto.Framework.Common.StateMachine
         #region Private Fields
 
         private readonly Subject<TEvent> internalEventsSubject = new Subject<TEvent>();
-        private readonly Object gate = new Object();
         private readonly IDisposable subscription;
-        private bool disposed;
+        #endregion
+
+        #region Protected Fields
+
+        protected readonly Object Gate = new Object();
+        protected bool Disposed;
 
         #endregion
 
@@ -45,14 +49,17 @@ namespace Resto.Framework.Common.StateMachine
 
         public void Dispose()
         {
-            lock (gate)
+            lock (Gate)
             {
-                if (disposed)
+                if (Disposed)
                     return;
+                
+                DisposeManaged();
+
                 subscription.Dispose();
                 internalEventsSubject.Dispose();
-                DisposeManaged();
-                disposed = true;
+
+                Disposed = true;
             }
         }
 
@@ -64,20 +71,24 @@ namespace Resto.Framework.Common.StateMachine
         {
         }
 
+        protected virtual void StateEntry(TState state)
+        {
+        }
+
         protected void Fire(TEvent e)
         {
-            lock (gate)
+            lock (Gate)
             {
-                if (disposed)
+                if (Disposed)
                     return;
 
                 internalEventsSubject.OnNext(e);
             }
         }
 
-        protected virtual void StateEntry([NotNull] TState state)
+        protected void CompleteSequence()
         {
-            
+            internalEventsSubject.OnCompleted();
         }
 
         #endregion
