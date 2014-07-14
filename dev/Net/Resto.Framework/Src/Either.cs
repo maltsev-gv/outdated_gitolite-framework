@@ -10,82 +10,164 @@ namespace Resto.Framework.Src
     /// </summary>
     /// <typeparam name="TLeft">Тип левого значения.</typeparam>
     /// <typeparam name="TRight">Тип правого значения.</typeparam>
-    public struct Either<TLeft, TRight> : IEquatable<Either<TLeft, TRight>>
+    // ReSharper disable CSharpWarnings::CS0660
+    public abstract class Either<TLeft, TRight> : IEquatable<Either<TLeft, TRight>>
+    // ReSharper restore CSharpWarnings::CS0660
     {
-        #region Fields
-        private readonly bool isRight;
-        private readonly TLeft left;
-        private readonly TRight right;
+        #region Inner Types
+        private sealed class Left : Either<TLeft, TRight>
+        {
+            #region Fields
+            private readonly TLeft value;
+            #endregion
+
+            #region Ctor
+            public Left(TLeft value)
+            {
+                this.value = value;
+            }
+            #endregion
+
+            #region Methods
+            public override TResult Case<TResult>([NotNull] Func<TLeft, TResult> ofLeft, [NotNull] Func<TRight, TResult> ofRight)
+            {
+                if (ofLeft == null)
+                    throw new ArgumentNullException("ofLeft");
+                if (ofRight == null)
+                    throw new ArgumentNullException("ofRight");
+
+                return ofLeft(value);
+            }
+
+            public override void Case([NotNull] Action<TLeft> ofLeft, [NotNull] Action<TRight> ofRight)
+            {
+                if (ofLeft == null)
+                    throw new ArgumentNullException("ofLeft");
+                if (ofRight == null)
+                    throw new ArgumentNullException("ofRight");
+
+                ofLeft(value);
+            }
+
+            public override string ToString()
+            {
+                return value == null ? "Left(null)" : string.Format("Left({0})", value);
+            }
+            #endregion
+
+            #region Equality
+            public override bool Equals([CanBeNull] Either<TLeft, TRight> other)
+            {
+                var left = other as Left;
+
+                return
+                    left != null && 
+                    EqualityComparer<TLeft>.Default.Equals(value, left.value);
+            }
+
+            public override bool Equals(object obj)
+            {
+                if (ReferenceEquals(null, obj))
+                    return false;
+                if (ReferenceEquals(this, obj))
+                    return true;
+
+                return
+                    obj is Left &&
+                    EqualityComparer<TLeft>.Default.Equals(value, ((Left)obj).value);
+            }
+
+            public override int GetHashCode()
+            {
+                return EqualityComparer<TLeft>.Default.GetHashCode(value);
+            }
+            #endregion
+        }
+
+        private sealed class Right : Either<TLeft, TRight>
+        {
+            #region Fields
+            private readonly TRight value;
+            #endregion
+
+            #region Ctor
+            public Right(TRight value)
+            {
+                this.value = value;
+            }
+            #endregion
+
+            #region Methods
+            public override TResult Case<TResult>([NotNull] Func<TLeft, TResult> ofLeft, [NotNull] Func<TRight, TResult> ofRight)
+            {
+                if (ofLeft == null)
+                    throw new ArgumentNullException("ofLeft");
+                if (ofRight == null)
+                    throw new ArgumentNullException("ofRight");
+
+                return ofRight(value);
+            }
+
+            public override void Case([NotNull] Action<TLeft> ofLeft, [NotNull] Action<TRight> ofRight)
+            {
+                if (ofLeft == null)
+                    throw new ArgumentNullException("ofLeft");
+                if (ofRight == null)
+                    throw new ArgumentNullException("ofRight");
+
+                ofRight(value);
+            }
+
+            public override string ToString()
+            {
+                return value == null ? "Right(null)" : string.Format("Right({0})", value);
+            }
+            #endregion
+
+            #region Equality
+            public override bool Equals([CanBeNull] Either<TLeft, TRight> other)
+            {
+                var right = other as Right;
+
+                return
+                    right != null &&
+                    EqualityComparer<TRight>.Default.Equals(value, right.value);
+            }
+
+            public override bool Equals(object obj)
+            {
+                if (ReferenceEquals(null, obj))
+                    return false;
+                if (ReferenceEquals(this, obj))
+                    return true;
+
+                return
+                    obj is Right &&
+                    EqualityComparer<TRight>.Default.Equals(value, ((Right)obj).value);
+            }
+
+            public override int GetHashCode()
+            {
+                return EqualityComparer<TRight>.Default.GetHashCode(value);
+            }
+            #endregion
+        }
         #endregion
 
         #region Ctor & Factory Methods
-        private Either(bool isRight, TLeft left = default(TLeft), TRight right = default(TRight))
-        {
-            this.isRight = isRight;
-            this.left = left;
-            this.right = right;
-        }
+        private Either()
+        {}
 
+        [NotNull]
         public static Either<TLeft, TRight> CreateLeft(TLeft value)
         {
-            return new Either<TLeft, TRight>(false, value);
+            return new Left(value);
         }
 
+        [NotNull]
         public static Either<TLeft, TRight> CreateRight(TRight value)
         {
-            return new Either<TLeft, TRight>(true, right: value);
-        }
-        #endregion
-
-        #region Props
-        /// <summary>
-        /// Возвращает флаг наличия левого значения.
-        /// </summary>
-        public bool IsLeft
-        {
-            get { return !isRight; }
-        }
-
-        /// <summary>
-        /// Возвращает флаг наличия правого значения.
-        /// </summary>
-        public bool IsRight
-        {
-            get { return isRight; }
-        }
-
-        /// <summary>
-        /// Левое значение.
-        /// </summary>
-        /// <exception cref="InvalidOperationException">
-        /// Левого значения нет, а есть правое.
-        /// </exception>
-        public TLeft Left
-        {
-            get
-            {
-                if (isRight)
-                    throw new InvalidOperationException();
-
-                return left;
-            }
-        }
-
-        /// <summary>
-        /// Правое значение.
-        /// </summary>
-        /// <exception cref="InvalidOperationException">
-        /// Правого значения нет, а есть левое.
-        /// </exception>
-        public TRight Right
-        {
-            get
-            {
-                if (!isRight)
-                    throw new InvalidOperationException();
-
-                return right;
-            }
+            return new Right(value);
         }
         #endregion
 
@@ -97,76 +179,26 @@ namespace Resto.Framework.Src
         /// <param name="ofLeft">Функция для левого значения.</param>
         /// <param name="ofRight">Функция для правого значения.</param>
         /// <returns>Результат, который вернула вызванная функция.</returns>
-        public TResult Case<TResult>([NotNull] Func<TLeft, TResult> ofLeft, [NotNull] Func<TRight, TResult> ofRight)
-        {
-            if (ofLeft == null)
-                throw new ArgumentNullException("ofLeft");
-            if (ofRight == null)
-                throw new ArgumentNullException("ofRight");
-
-            return isRight ? ofRight(right) : ofLeft(left);
-        }
+        public abstract TResult Case<TResult>([NotNull] Func<TLeft, TResult> ofLeft, [NotNull] Func<TRight, TResult> ofRight);
 
         /// <summary>
         /// В зависимости от того, какое значение хранится, вызывает соответствующее действие.
         /// </summary>
         /// <param name="ofLeft">Действие для левого значения.</param>
         /// <param name="ofRight">Действие для правого значения.</param>
-        public void Case([NotNull] Action<TLeft> ofLeft, [NotNull] Action<TRight> ofRight)
-        {
-            if (ofLeft == null)
-                throw new ArgumentNullException("ofLeft");
-            if (ofRight == null)
-                throw new ArgumentNullException("ofRight");
-
-            if (isRight)
-                ofRight(right);
-            else
-                ofLeft(left);
-        }
-
-        public override string ToString()
-        {
-            return isRight
-                ? (right == null ? "Right(null)" : string.Format("Right({0})", right))
-                : (left == null ? "Left(null)" : string.Format("Left({0})", left));
-        }
+        public abstract void Case([NotNull] Action<TLeft> ofLeft, [NotNull] Action<TRight> ofRight);
 
         #region Equality
-        public bool Equals(Either<TLeft, TRight> other)
-        {
-            return isRight
-                ? other.isRight && EqualityComparer<TRight>.Default.Equals(right, other.right)
-                : !other.isRight && EqualityComparer<TLeft>.Default.Equals(left, other.left);
-        }
-
-        public override bool Equals(object obj)
-        {
-            if (ReferenceEquals(null, obj))
-                return false;
-
-            return obj is Either<TLeft, TRight> && Equals((Either<TLeft, TRight>)obj);
-        }
-
-        public override int GetHashCode()
-        {
-            unchecked
-            {
-                var hashCode = isRight.GetHashCode();
-                hashCode = (hashCode * 397) ^ EqualityComparer<TLeft>.Default.GetHashCode(left);
-                hashCode = (hashCode * 397) ^ EqualityComparer<TRight>.Default.GetHashCode(right);
-                return hashCode;
-            }
-        }
+        public abstract bool Equals(Either<TLeft, TRight> other);
 
         public static bool operator ==(Either<TLeft, TRight> left, Either<TLeft, TRight> right)
         {
-            return left.Equals(right);
+            return Equals(left, right);
         }
 
         public static bool operator !=(Either<TLeft, TRight> left, Either<TLeft, TRight> right)
         {
-            return !left.Equals(right);
+            return !Equals(left, right);
         }
         #endregion
 
