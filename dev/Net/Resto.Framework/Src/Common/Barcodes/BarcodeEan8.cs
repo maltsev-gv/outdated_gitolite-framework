@@ -125,5 +125,14 @@ namespace Resto.Framework.Common.Barcodes
             return GetCheckSum(barcodeString) == barcodeString[7];
         }
         #endregion
+
+        /// <summary>
+        /// Возвращает штрих-код для заданного числа
+        /// </summary>     
+        public static string GetBarcode(int value)
+        {
+            var barCode = value.ToString("0000000");
+            return barCode + GetCheckSum(barCode);
+        }
     }
 }
