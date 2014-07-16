@@ -501,6 +501,7 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
+    <Compile Include="Src\GuiCommon\GridUtils.cs" />
     <Compile Include="Src\GuiCommon\GuiUtilInternal.cs" />
     <Compile Include="Src\GuiCommon\GuiUtilFactory.cs" />
     <Compile Include="Src\GuiCommon\IGuiUtil.cs" />

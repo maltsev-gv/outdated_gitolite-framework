@@ -141,7 +141,7 @@ namespace Resto.Framework.UI.Common
         private string GetSearchString()
         {
             return searchFieldNames.Any()
-                ? string.Join(" OR ", searchFieldNames.Select(fieldName => string.Format("([{0}] LIKE '%{1}%')", fieldName, Text)))
+                ? string.Join(" OR ", searchFieldNames.Select(fieldName => string.Format("([{0}] LIKE '%{1}%')", fieldName, GridUtils.FormatToLikeFilter(Text))))
                 : string.Empty;
         }
 
