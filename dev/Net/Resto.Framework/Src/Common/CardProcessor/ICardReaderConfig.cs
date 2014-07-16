@@ -32,10 +32,7 @@ namespace Resto.Framework.Common.CardProcessor
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
 
-        string WebCamName { get; set; }
-        bool UseWebCamBarcodeScanner { get; set; }
-        int WebCamBarcodeScannerPeriod { get; set; }
-	string WebCamBarcodes { get; set; }
-
+        string PCSCCardReaderName { get; set; }
+        byte? PCSCCardUIDLength { get; set; }
     }
 }
