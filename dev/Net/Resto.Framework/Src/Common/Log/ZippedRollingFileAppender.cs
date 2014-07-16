@@ -107,7 +107,7 @@ namespace log4net.Appender
                     continue;
                 // если файл уже сжат - сжимать не нужно
                 var ext = Path.GetExtension(file);
-                if (ext.ToUpper() == ".ZIP")
+                if (string.IsNullOrEmpty(ext) || ext.ToUpper() == ".ZIP")
                     continue;
                 // сжимаем файл
                 ZipLog(file);
@@ -119,32 +119,37 @@ namespace log4net.Appender
         {
             // крайняя дата, до которой старые логи удаляются
             var utmostDate = DateTime.Today.AddDays(-ageDays);
-            // получаем все zip-файлы из текущего каталога лога, имя которых содержит имя лога
-            var logDir = Path.GetDirectoryName(logFile);
-            var logSearchMask = "*" + Path.GetFileName(logFile) + "*.zip";
-            var files = Directory.GetFiles(logDir, logSearchMask);
-            // проверяем дату каждого - не нужно ли удалить?
-            foreach (var file in files)
+            using (var redirection = new DisablePathRedirection(true))
             {
-                var match = logFilesDateRegex.Match(file);
-                if (!match.Success)
-                    return;
-                var dayGroup = match.Groups["day"];
-                var monthGroup = match.Groups["month"];
-                var yearGroup = match.Groups["year"];
-                if (dayGroup.Success && monthGroup.Success && yearGroup.Success)
+                // получаем все zip-файлы из текущего каталога лога, имя которых содержит имя лога
+                var logDir = Path.GetDirectoryName(logFile);
+                var logSearchMask = "*" + Path.GetFileName(logFile) + "*.zip";
+                var files = Directory.GetFiles(logDir, logSearchMask);
+                // проверяем дату каждого - не нужно ли удалить?
+                foreach (var file in files)
                 {
-                    var zippedLogDate = new DateTime(int.Parse(yearGroup.Value), int.Parse(monthGroup.Value),
-                                            int.Parse(dayGroup.Value));
-                    if (zippedLogDate < utmostDate)
-                        try
-                        {
-                            System.IO.File.Delete(file);
-                        }
-                        catch (IOException)
-                        { }
-                        catch (UnauthorizedAccessException)
-                        { }
+                    var match = logFilesDateRegex.Match(file);
+                    if (!match.Success)
+                        return;
+                    var dayGroup = match.Groups["day"];
+                    var monthGroup = match.Groups["month"];
+                    var yearGroup = match.Groups["year"];
+                    if (dayGroup.Success && monthGroup.Success && yearGroup.Success)
+                    {
+                        var zippedLogDate = new DateTime(int.Parse(yearGroup.Value), int.Parse(monthGroup.Value),
+                                                         int.Parse(dayGroup.Value));
+                        if (zippedLogDate < utmostDate)
+                            try
+                            {
+                                System.IO.File.Delete(file);
+                            }
+                            catch (IOException)
+                            {
+                            }
+                            catch (UnauthorizedAccessException)
+                            {
+                            }
+                    }
                 }
             }
         }
@@ -154,11 +159,14 @@ namespace log4net.Appender
             Task.Factory.StartNew(
                 state =>
                 {
-                    var fileName = (string)state;
-                    // архивируем файл
-                    ZipHelper.ZipFile(GetZipFileName(fileName), fileName);
-                    // удаляем файл
-                    System.IO.File.Delete(fileName);
+                    using (var redirection = new DisablePathRedirection(true))
+                    {
+                        var fileName = (string) state;
+                        // архивируем файл
+                        ZipHelper.ZipFile(GetZipFileName(fileName), fileName);
+                        // удаляем файл
+                        System.IO.File.Delete(fileName);
+                    }
                 },
                 logName, TaskCreationOptions.LongRunning
             ).ContinueWith(task => { }, TaskContinuationOptions.OnlyOnFaulted);

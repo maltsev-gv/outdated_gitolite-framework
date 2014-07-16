@@ -22,7 +22,8 @@ namespace Resto.Framework.Common
 
         public void RevertPathRedirection()
         {
-            RevertWow64FsRedirection(oldValRedirect);
+            if (disableRedirection)
+                RevertWow64FsRedirection(oldValRedirect);
         }
 
         [DllImport("Kernel32.Dll", EntryPoint = "Wow64DisableWow64FsRedirection")]
