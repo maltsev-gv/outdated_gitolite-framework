@@ -294,6 +294,7 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
+    <Compile Include="Src\Common\Helpers\DisablePathRedirection.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
