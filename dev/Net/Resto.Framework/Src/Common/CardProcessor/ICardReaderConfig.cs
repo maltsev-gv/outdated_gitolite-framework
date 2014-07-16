@@ -31,5 +31,8 @@ namespace Resto.Framework.Common.CardProcessor
 
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
+
+        string PCSCCardReaderName { get; set; }
+        byte? PCSCCardUIDLength { get; set; }
     }
 }
