@@ -34,6 +34,11 @@ namespace Resto.Framework.POS
         /// </summary>
         private readonly string deviceName;
 
+        /// <summary>
+        /// Длина считываемого UID карты (байт), если не удалось считать через APDU
+        /// </summary>
+        private readonly byte uidLength;
+
         //private readonly List<RFIDTag> tags = new List<RFIDTag>();
         /// <summary>
         /// Последний считанный RFID-тег (содержит UID и пользовательские данные)
@@ -48,6 +53,14 @@ namespace Resto.Framework.POS
         public PCSCSmartCardReader(string deviceName)
         {
             this.deviceName = deviceName;
+            this.uidLength = 0;
+            DevicePath = Properties.DeviceDescription = deviceName;
+        }
+
+        public PCSCSmartCardReader(string deviceName, byte uidLength)
+        {
+            this.deviceName = deviceName;
+            this.uidLength = uidLength;
             DevicePath = Properties.DeviceDescription = deviceName;
         }
 
@@ -163,10 +176,13 @@ namespace Resto.Framework.POS
                 card.Connect(deviceName, SHARE.Shared, PROTOCOL.T0orT1);
                 try
                 {
+                    var attrib = card.GetAttribute(SCARD_ATTR_VALUE.ATR_STRING);
+                    LOG.Debug("Card ATR: " + attrib.ToHexString());
                     resp = card.Transmit(CommandAPDUGetUIDLength);
-                    if (resp.GetLengthOK())
+                    byte dataLength = resp.GetLengthOK() ? resp.GetRecievedLength() : (resp.GetDataOK() ? uidLength : (byte) 0);
+                    if (dataLength > 0)
                     {
-                        resp = card.Transmit(CommandAPDUGetUID(resp.GetRecievedLength()));
+                        resp = card.Transmit(CommandAPDUGetUID(dataLength));
                         if (resp.GetDataOK())
                         {
                             //tags.Add(new RFIDTag(resp.Data, null, DateTime.Now));
@@ -178,6 +194,8 @@ namespace Resto.Framework.POS
                                 handler.Invoke(this, new DataEventArgs(0));
                             }
                         }
+                        else
+                            LOG.Debug("Read card UID failed, response: " + resp);
                     }
                 }
                 finally

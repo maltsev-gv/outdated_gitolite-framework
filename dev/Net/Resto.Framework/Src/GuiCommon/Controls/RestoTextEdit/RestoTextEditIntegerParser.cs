@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.Windows.Forms;
 using DevExpress.XtraEditors.Mask;
 
 namespace Resto.Framework.UI.Common
@@ -13,9 +14,14 @@ namespace Resto.Framework.UI.Common
         public override bool ValueIsValid(object value)
         {
             if (value is string)
-                return ValueIsValid((string)value);
+            {
+                return ValueIsValid((string) value);
+            }
             if (value is int || value is short)
-                return (int)value <= MaxDecimalValue && (int)value >= MinDecimalValue;
+            {
+                var dValue = Convert.ToInt32(value);
+                return dValue <= MaxDecimalValue && dValue >= MinDecimalValue && (dValue >= 0 || AllowNegativNumber);
+            }
             return false;
         }
 
