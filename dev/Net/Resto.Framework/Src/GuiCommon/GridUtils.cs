@@ -46,7 +46,7 @@ namespace Resto.Framework.Common
             // Экранирование символов <'>
             text = FormatToEscapeFilter(text);
 
-            // Обрамление символов '[', ']', '%', '_' квадратными кавычками
+            // Обрамление символов '[', ']', '%', '_' квадратными скобками
             return Regex.Replace(text, @"\[|\]|%|_+", delegate(Match match)
             {
                 string v = match.ToString();
