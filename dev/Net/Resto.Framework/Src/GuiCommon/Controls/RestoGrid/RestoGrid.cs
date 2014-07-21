@@ -1067,17 +1067,6 @@ namespace Resto.Framework.UI.Common
             if (!e.Column.OptionsColumn.AllowEdit && editable)
             {
                 e.Appearance.BackColor = Color.WhiteSmoke;
-
-                switch (e.Column.DisplayFormat.FormatType)
-                {
-                    case FormatType.Numeric:
-                        e.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
-                        break;
-
-                    case FormatType.DateTime:
-                        e.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
-                        break;
-                }
             }
         }
 
