@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 using JetBrains.Annotations;
 
-namespace Resto.Framework.Src
+namespace Resto.Framework.Common
 {
     /// <summary>
     /// Тип-обёртка для одного из двух значений, левого или правого.

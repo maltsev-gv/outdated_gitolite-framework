@@ -4,8 +4,6 @@ using System.Diagnostics.Contracts;
 using System.Linq;
 using JetBrains.Annotations;
 
-using Resto.Framework.Src;
-
 using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
