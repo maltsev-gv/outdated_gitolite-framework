@@ -1,41 +1,215 @@
 using System;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.Drawing;
 using System.Windows.Forms;
-using DevExpress.Accessibility;
+
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using DevExpress.XtraEditors.Drawing;
-using DevExpress.XtraEditors.Registrator;
-using DevExpress.XtraEditors.Repository;
-using DevExpress.XtraEditors.ViewInfo;
 
 using Resto.Framework.Properties;
 
+// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
+// ReSharper restore CheckNamespace
 {
     public class RestoTextEdit : TextEdit
     {
-        private const char decimalSeparator = ',';
+        #region Constants
+
+        public const char DecimalSeparator = ',';
+
+        #endregion
+
+        #region Fields
 
         private bool shouldSelectAllOnMouseUp = true;
+
         private bool suppresCheckValue;
+
+        #endregion
+
+        #region Constructors
 
         static RestoTextEdit()
         {
             RepositoryItemRestoTextEdit.RegisterRestoTextEdit();
         }
 
-        public override string EditorTypeName { get { return RepositoryItemRestoTextEdit.RestoTextEditName; } }
-
         public RestoTextEdit()
         {
-            Properties.Appearance.BackColor = SystemColors.Window;
-            Properties.MaxLength = 100;
             UpdateEvents();
         }
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        /// Свойство необходимое по требованям DevExpress при создании собственного редактора
+        /// </summary>
+        public override string EditorTypeName
+        {
+            get { return RepositoryItemRestoTextEdit.RestoTextEditName; }
+        }
+
+        /// <summary>
+        /// Редактируемого значение
+        /// </summary>
+        public override object EditValue
+        {
+            get { return Properties.Parser.GetValue(base.EditValue); }
+            set { base.EditValue = Properties.Parser.GetValue(value); }
+        }
+
+        /// <summary>
+        /// Тип данных
+        /// </summary>
+        [Description("Тип данных"), Category("Resto properties")]
+        [DefaultValue(RepositoryItemRestoTextEdit.DataTypeDefault)]
+        public DataType DataType
+        {
+            get { return Properties.DataType; }
+            set { Properties.DataType = value; }
+        }
+
+        /// <summary>
+        /// Выделение всего текста при получении фокуса 
+        /// </summary>
+        [Description("Выделение всего текста при получении фокуса"), Category("Resto properties")]
+        [DefaultValue(RepositoryItemRestoTextEdit.SelectAllOnEnterDefault)]
+        public bool SelectAllOnEnter
+        {
+            get { return Properties.SelectAllOnEnter; }
+            set { Properties.SelectAllOnEnter = value; }
+        }
+
+        /// <summary>
+        /// Разрешается ввод null-значений
+        /// </summary>
+        [Description("Разрешается ввод null-значений"), Category("Resto properties")]
+        [DefaultValue(DefaultBoolean.Default)]
+        public DefaultBoolean AllowNullInput
+        {
+            get { return Properties.AllowNullInput; }
+            set { Properties.AllowNullInput = value; }
+        }
+
+        /// <summary>
+        /// Допускаются отрицательные значения
+        /// </summary>
+        [Description("Допускаются отрицательные значения"), Category("Resto properties")]
+        [DefaultValue(RepositoryItemRestoTextEdit.AllowNegativNumberDefault)]
+        public bool AllowNegativNumber
+        {
+            get { return Properties.AllowNegativNumber; }
+            set { Properties.AllowNegativNumber = value; }
+        }
+
+        /// <summary>
+        /// Текст заголовка ошибки
+        /// </summary>
+        [Description("Текст заголовка ошибки"), Category("Resto properties")]
+        [LocalizedDefaultValue(@"RepositoryItemRestoTextEditInputError", typeof(Resources))]
+        [Localizable(true)]
+        public string ErrorCaption
+        {
+            get { return Properties.ErrorCaption; }
+            set { Properties.ErrorCaption = value; }
+        }
+
+        /// <summary>
+        /// Текст заголовка ошибки
+        /// </summary>
+        [Description("Текст ошибки"), Category("Resto properties")]
+        [LocalizedDefaultValue(@"RepositoryItemRestoTextEditEnteredIncorrectData", typeof(Resources))]
+        [Localizable(true)]
+        public string ErrorMessage
+        {
+            get { return Properties.ErrorMessage; }
+            set { Properties.ErrorMessage = value; }
+        }
+
+        /// <summary>
+        /// Максимальное значение при вводе дробных чисел
+        /// </summary>
+        [Description("Максимальное значение при вводе дробных чисел"), Category("Resto properties")]
+        [DefaultValue(typeof(decimal), RepositoryItemRestoTextEdit.MaxDecimalValueDefault)]
+        public decimal MaxDecimalValue
+        {
+            get { return Properties.MaxDecimalValue; }
+            set { Properties.MaxDecimalValue = value; }
+        }
+
+        /// <summary>
+        /// Минимальное значение при вводе дробных чисел
+        /// </summary>
+        [Description("Минимальное значение при вводе дробных чисел"), Category("Resto properties")]
+        [DefaultValue(typeof(decimal), RepositoryItemRestoTextEdit.MinDecimalValueDefault)]
+        public decimal MinDecimalValue
+        {
+            get { return Properties.MinDecimalValue; }
+            set { Properties.MinDecimalValue = value; }
+        }
+
+        /// <summary>
+        /// Сброс значения при изменении других свойств
+        /// </summary>
+        [Description("Сброс значения при других свойств"), Category("Resto properties")]
+        [DefaultValue(RepositoryItemRestoTextEdit.ClearValueOnProprtiesChangeDefault)]
+        public bool ClearValueOnProprtiesChange
+        {
+            get { return Properties.ClearValueOnProprtiesChange; }
+            set { Properties.ClearValueOnProprtiesChange = value; }
+        }
+
+        /// <summary>
+        /// Максимальная длина данных
+        /// </summary>
+        [Description("Максимальная длина данных")]
+        [DefaultValue(RepositoryItemRestoTextEdit.MaxLengthDefault)]
+        public int MaxLength
+        {
+            get { return Properties.MaxLength; }
+            set { Properties.MaxLength = value; }
+        }
+
+        /// <summary>
+        /// Текстовое представление содержимого
+        /// </summary>
+        public override string Text
+        {
+            get { return Properties.Parser.ShowValue(base.EditValue); }
+            set
+            {
+                base.Text = value;
+                if (!Properties.Parser.ValueIsValid(value))
+                {
+                    base.EditValue = null;
+                    base.Text = Properties.Parser.ShowValue(base.EditValue);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Количество десятичных цифр (при редактировании дробных значений)
+        /// </summary>
+        public int DecimalDigits
+        {
+            get { return Properties.Parser.DecimalDigits; }
+        }
+
+        /// <summary>
+        /// Переопределение RepositoryItem
+        /// </summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        public new RepositoryItemRestoTextEdit Properties
+        {
+            get { return base.Properties as RepositoryItemRestoTextEdit; }
+        }
+
+        #endregion
+
+        #region Methods
 
         private void UpdateEvents()
         {
@@ -57,13 +231,13 @@ namespace Resto.Framework.UI.Common
         {
             if (Properties.SelectAllOnEnter)
             {
-                Debug.WriteLine("Text:" + SelectedText);
                 SelectAll();
             }
+
             base.OnGotFocus(e);
         }
 
-        void Properties_PropertiesAssigned(object sender, EventArgs e)
+        private void Properties_PropertiesAssigned(object sender, EventArgs e)
         {
             if (Properties.ClearValueOnProprtiesChange)
             {
@@ -74,12 +248,10 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        void Properties_Changed(object sender, EventArgs e)
+        private void Properties_Changed(object sender, EventArgs e)
         {
             base.Text = Properties.Parser.ShowValue(EditValue);
         }
-
-        #region RestoTextEdit Event Handlers
 
         private void RestoTextEdit_KeyDown(object sender, KeyEventArgs e)
         {
@@ -105,7 +277,7 @@ namespace Resto.Framework.UI.Common
 
         private void RestoTextEdit_Validating(object sender, CancelEventArgs e)
         {
-            shouldSelectAllOnMouseUp = true;            
+            shouldSelectAllOnMouseUp = true;
         }
 
         private void RestoTextEdit_MouseUp(object sender, MouseEventArgs e)
@@ -119,83 +291,6 @@ namespace Resto.Framework.UI.Common
                     SelectAll();
                 }
             }
-        }
-
-        #endregion
-
-        #region Properties
-
-        [Obsolete]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public object MyEditValue
-        {
-            get { return Properties.Parser.GetValue(base.EditValue); }
-            set { base.EditValue = Properties.Parser.GetValue(value); }
-        }
-
-        public override object EditValue
-        {
-            get { return Properties.Parser.GetValue(base.EditValue); }
-            set { base.EditValue = Properties.Parser.GetValue(value); }
-        }
-
-
-        [Description(""), Category("Resto properties")]
-        public DataType DataType
-        {
-            get { return Properties.DataType; }
-            set { Properties.DataType = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        public bool SelectAllOnEnter
-        {
-            get { return Properties.SelectAllOnEnter; }
-            set { Properties.SelectAllOnEnter = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        public DefaultBoolean AllowNullInput
-        {
-            get { return Properties.AllowNullInput; }
-            set { Properties.AllowNullInput = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        public bool AllowNegativNumber
-        {
-            get { return Properties.AllowNegativNumber; }
-            set { Properties.AllowNegativNumber = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        [Localizable(true)]
-        public string ErrorCaption
-        {
-            get { return Properties.ErrorCaption; }
-            set { Properties.ErrorCaption = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        [Localizable(true)]
-        public string ErrorMessage
-        {
-            get { return Properties.ErrorMessage; }
-            set { Properties.ErrorMessage = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        public decimal MaxDecimalValue
-        {
-            get { return Properties.MaxDecimalValue; }
-            set { Properties.MaxDecimalValue = value; }
-        }
-
-        [Description(""), Category("Resto properties")]
-        public decimal MinDecimalValue
-        {
-            get { return Properties.MinDecimalValue; }
-            set { Properties.MinDecimalValue = value; }
         }
 
         protected override void OnEditValueChanging(ChangingEventArgs e)
@@ -245,7 +340,7 @@ namespace Resto.Framework.UI.Common
             {
                 return true;
             }
-                
+
             var e = new CancelEventArgs();
             OnValidating(e);
             if (e.Cancel)
@@ -254,38 +349,6 @@ namespace Resto.Framework.UI.Common
             }
             OnValidated(EventArgs.Empty);
             return true;
-        }
-
-        public override string Text
-        {
-            get { return Properties.Parser.ShowValue(base.EditValue); }
-            set
-            {
-                base.Text = value;
-                if (!Properties.Parser.ValueIsValid(value))
-                {
-                    base.EditValue = null;
-                    base.Text = Properties.Parser.ShowValue(base.EditValue);
-                }
-            }
-        }
-
-        public int DecimalDigits
-        {
-            get { return Properties.Parser.DecimalDigits; }
-        }
-
-        public static char DecimalSeparator
-        {
-            get { return decimalSeparator; }
-        }
-
-        //Override the Properties property
-        //Simply type-cast the object to the custom repository item type
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
-        public new RepositoryItemRestoTextEdit Properties
-        {
-            get { return base.Properties as RepositoryItemRestoTextEdit; }
         }
 
         #endregion
