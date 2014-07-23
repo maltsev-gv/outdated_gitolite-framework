@@ -10,9 +10,7 @@ namespace Resto.Framework.Common
     /// </summary>
     /// <typeparam name="TLeft">Тип левого значения.</typeparam>
     /// <typeparam name="TRight">Тип правого значения.</typeparam>
-    // ReSharper disable CSharpWarnings::CS0660
     public abstract class Either<TLeft, TRight> : IEquatable<Either<TLeft, TRight>>
-    // ReSharper restore CSharpWarnings::CS0660
     {
         #region Inner Types
         private sealed class Left : Either<TLeft, TRight>
@@ -63,18 +61,6 @@ namespace Resto.Framework.Common
                 return
                     left != null && 
                     EqualityComparer<TLeft>.Default.Equals(value, left.value);
-            }
-
-            public override bool Equals(object obj)
-            {
-                if (ReferenceEquals(null, obj))
-                    return false;
-                if (ReferenceEquals(this, obj))
-                    return true;
-
-                return
-                    obj is Left &&
-                    EqualityComparer<TLeft>.Default.Equals(value, ((Left)obj).value);
             }
 
             public override int GetHashCode()
@@ -134,18 +120,6 @@ namespace Resto.Framework.Common
                     EqualityComparer<TRight>.Default.Equals(value, right.value);
             }
 
-            public override bool Equals(object obj)
-            {
-                if (ReferenceEquals(null, obj))
-                    return false;
-                if (ReferenceEquals(this, obj))
-                    return true;
-
-                return
-                    obj is Right &&
-                    EqualityComparer<TRight>.Default.Equals(value, ((Right)obj).value);
-            }
-
             public override int GetHashCode()
             {
                 return EqualityComparer<TRight>.Default.GetHashCode(value);
@@ -189,6 +163,20 @@ namespace Resto.Framework.Common
         public abstract void Case([NotNull] Action<TLeft> ofLeft, [NotNull] Action<TRight> ofRight);
 
         #region Equality
+        public sealed override bool Equals(object obj)
+        {
+            if (ReferenceEquals(null, obj))
+                return false;
+            if (ReferenceEquals(this, obj))
+                return true;
+
+            return
+                obj is Either<TLeft, TRight> &&
+                Equals((Either<TLeft, TRight>)obj);
+        }
+
+        public abstract override int GetHashCode();
+
         public abstract bool Equals(Either<TLeft, TRight> other);
 
         public static bool operator ==(Either<TLeft, TRight> left, Either<TLeft, TRight> right)
