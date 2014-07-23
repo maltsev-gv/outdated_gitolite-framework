@@ -265,8 +265,15 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public static void RegisterRestoTextEdit()
         {
-            EditorRegistrationInfo.Default.Editors.Add(new EditorClassInfo(RestoTextEditName, typeof(RestoTextEdit), typeof(RepositoryItemRestoTextEdit), typeof(TextEditViewInfo), new TextEditPainter(), true, EditImageIndexes.TextEdit
-                , typeof(TextEditAccessible)));
+            EditorRegistrationInfo.Default.Editors.Add(new EditorClassInfo(
+                RestoTextEditName, 
+                typeof(RestoTextEdit), 
+                typeof(RepositoryItemRestoTextEdit),
+                typeof(RestoTextEditViewInfo), 
+                new TextEditPainter(), 
+                true, 
+                EditImageIndexes.TextEdit, 
+                typeof(TextEditAccessible)));
         }
 
         /// <summary>
