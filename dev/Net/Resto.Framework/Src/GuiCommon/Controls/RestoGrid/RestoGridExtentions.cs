@@ -42,16 +42,7 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            var list = (IList)view.DataSource;
-
-            var dataSourceIndex = list.IndexOf(value);
-
-            if (dataSourceIndex < 0)
-            {
-                return;
-            }
-
-            int rowHandle = view.GetRowHandle(dataSourceIndex);
+            int rowHandle = view.DataController.FindRowByRowValue(value);
 
             if (rowHandle < 0)
             {
