@@ -25,14 +25,10 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             this.entityManager = entityManager;
         }
 
-        public Dictionary<Guid, PersistedEntity> UninitializedEntities
+        [NotNull]
+        public IEnumerable<PersistedEntity> UninitializedEntities
         {
-            get { return uninitializedEntities; }
-        }
-
-        public Dictionary<Guid, PersistedEntity> PersistedEntities
-        {
-            get { return persistedEntities; }
+            get { return uninitializedEntities.Values; }
         }
 
         public override PersistedEntity CreatePersistedEntity(Guid id, [NotNull] Type type)
@@ -97,13 +93,19 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
                 throw new InvalidOperationException("Cache is already freezed.");
         }
 
-        public void Freeze()
+        public void Freeze([NotNull] Type typeOfUninitializedEntitiesToIgnore)
         {
+            // TODO Параметр «typeOfUninitializedEntitiesToIgnore» — временное решение, для RMS-35982.
+            // TODO Удалить при реализации RMS-35369. 
+
+            if (typeOfUninitializedEntitiesToIgnore == null)
+                throw new ArgumentNullException("typeOfUninitializedEntitiesToIgnore");
+
             VerifyIsNotFreezed();
             freezed = true;
 
-            if (uninitializedEntities.Count > 0)
-                throw new UninitializedEntitiesAfterDeserializationException(uninitializedEntities.Values.Select(entity => new Pair<Guid, Type>(entity.Id, entity.GetType())));
+            if (uninitializedEntities.Values.Any(entity => entity.GetType() != typeOfUninitializedEntitiesToIgnore))
+                throw new UninitializedEntitiesAfterDeserializationException(uninitializedEntities.Values.Select(entity => Tuples.Pair(entity.Id, entity.GetType())));
         }
     }
 }
