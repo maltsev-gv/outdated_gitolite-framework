@@ -388,17 +388,15 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Создание класса-помошника загрузки/сохранения Layout UI
         /// </summary>
-        public void CreateLayoutHelper()
+        public void CreateLayoutHelper(string layoutName = null)
         {
             if (LayoutSaveHelperBuilder.Factory != null)
             {
-                var layoutName = GetDefaultLayoutName();
-
                 layoutHelper = LayoutSaveHelperBuilder.CreateLayoutSaveHelper(
                     this,
                     LayoutCallBack,
                     RestoreLayout,
-                    layoutName);
+                    layoutName ?? GetDefaultLayoutName());
 
                 if (UseFieldChooser)
                 {
@@ -733,17 +731,17 @@ namespace Resto.Framework.UI.Common
                 {
                     res = num1.CompareTo(num2);
                 }
-                    // сравнение дат
+                // сравнение дат
                 else if (DateTime.TryParse(num1String, out dt1) && DateTime.TryParse(num2String, out dt2))
                 {
                     res = dt1.CompareTo(dt2);
                 }
-                    // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
+                // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
                 else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
                 {
                     res = string.Compare(num1String, num2String, StringComparison.Ordinal);
                 }
-                    // если одно из значений равно null
+                // если одно из значений равно null
                 else
                 {
                     res = string.IsNullOrEmpty(num1String) ? -1 : 1;
