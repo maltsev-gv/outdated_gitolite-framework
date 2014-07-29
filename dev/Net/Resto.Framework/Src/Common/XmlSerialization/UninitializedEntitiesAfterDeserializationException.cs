@@ -1,20 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization
 {
     public sealed class UninitializedEntitiesAfterDeserializationException : Exception
     {
-        private readonly IEnumerable<Pair<Guid, Type>> uninitializedEntities;
+        private readonly List<Pair<Guid, Type>> uninitializedEntities;
 
+        [NotNull]
         public IEnumerable<Pair<Guid, Type>> UninitializedEntities
         {
             get { return uninitializedEntities; }
         }
 
-        public UninitializedEntitiesAfterDeserializationException(IEnumerable<Pair<Guid, Type>> uninitializedEntities)
+        public UninitializedEntitiesAfterDeserializationException([NotNull] IEnumerable<Pair<Guid, Type>> uninitializedEntities)
         {
-            this.uninitializedEntities = uninitializedEntities;
+            if (uninitializedEntities == null)
+                throw new ArgumentNullException("uninitializedEntities");
+
+            this.uninitializedEntities = uninitializedEntities.ToList();
         }
 
         public UninitializedEntitiesAfterDeserializationException(string message)
