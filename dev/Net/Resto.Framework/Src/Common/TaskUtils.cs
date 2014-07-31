@@ -268,6 +268,28 @@ namespace Resto.Framework.Common
             return tcs.Task;
         }
 
+        /// <summary>
+        /// Обёртывает <paramref name="exception"/> в задачу <see cref="Task{T}"/> в состоянии Faulted
+        /// </summary>
+        /// <typeparam name="T">Тип результата.</typeparam>
+        /// <param name="exception">Исключение, которое содержит возвращаемая задача.</param>
+        /// <returns>Задача в состоянии Faulted со свойством<see cref="Task{T}.Exception"/> равным 
+        /// параметру<paramref name="exception"/>,обернутым в AggregateException.</returns>
+        /// 
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="exception"/>exception<c> == null</c>.
+        /// </exception>
+        [NotNull]
+        [Pure]
+        public static Task<T> ToFaultedTask<T>(Exception exception)
+        {
+            if (exception == null)
+                throw new ArgumentNullException("exception");
+            var tcs = new TaskCompletionSource<T>();
+            tcs.SetException(exception);
+            return tcs.Task;
+        }
+
         [NotNull, Pure]
         private static Task GetCanceledTask()
         {
