@@ -265,6 +265,9 @@ namespace Resto.Framework.UI.Common
                         layoutCallback();
                 }
             }
+            pivotControl.FieldAreaChanged += ChangeStateHandler;
+            pivotControl.FieldFilterChanged += ChangeStateHandler;
+            pivotControl.Layout += ChangeStateHandler;
         }
 
         private void Initialize([NotNull] SplitContainerControl control,
