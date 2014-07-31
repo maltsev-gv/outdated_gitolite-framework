@@ -262,13 +262,14 @@ namespace Resto.Framework.UI.Common
 
                 gvFirst.ActiveFilter.Clear();
 
-                if (teFilterFrom.Text != "")
+                if (teFilterFrom.Text != string.Empty)
                 {
-                    var filter = "[name] LIKE '%" + teFilterFrom.Text + "%'";
+                    var text = GridUtils.FormatToLikeFilter(teFilterFrom.Text);
+                    var filter = "[name] LIKE '%" + text + "%'";
 
                     for (var i = 0; i < Record.Columns.Count; i++)
                     {
-                        filter += "OR [Field" + i + "] LIKE '%" + teFilterFrom.Text + "%'";
+                        filter += "OR [Field" + i + "] LIKE '%" + text + "%'";
                     }
 
                     gvFirst.ActiveFilter.Add(
@@ -310,10 +311,11 @@ namespace Resto.Framework.UI.Common
 
                 if (teFilterTo.Text != "")
                 {
-                    var filter = "[name] LIKE '%" + teFilterTo.Text + "%'";
+                    var text = GridUtils.FormatToLikeFilter(teFilterTo.Text);
+                    var filter = "[name] LIKE '%" + text + "%'";
                     for (var i = 0; i < Record.Columns.Count; i++)
                     {
-                        filter += "OR [Field" + i + "] LIKE '%" + teFilterTo.Text + "%'";
+                        filter += "OR [Field" + i + "] LIKE '%" + text + "%'";
                     }
 
                     gvSecond.ActiveFilter.Add(

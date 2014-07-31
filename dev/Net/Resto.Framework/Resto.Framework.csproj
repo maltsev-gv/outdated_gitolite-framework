@@ -298,6 +298,7 @@
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
+    <Compile Include="Src\Common\StateMachine\StateMachine.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
@@ -498,22 +499,12 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
     <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
-    <Compile Include="Src\GuiCommon\Controls\PopupMenu\RestoPopupMenu.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\ActionType.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridMenuItem.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\ClipboardMode.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\ContextMenuActionArgs.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\GoToNextCellArgs.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridMenuItemModel.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
+    <Compile Include="Src\GuiCommon\GridUtils.cs" />
     <Compile Include="Src\GuiCommon\GuiUtilInternal.cs" />
     <Compile Include="Src\GuiCommon\GuiUtilFactory.cs" />
     <Compile Include="Src\GuiCommon\IGuiUtil.cs" />
@@ -1071,6 +1062,9 @@
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\DefaultMenuItemsFactory.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\IRestoGridRow.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridToolStripMenuItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGridViewInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\NodeCheckStateChangedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IClipboardDataRecord.cs" />
