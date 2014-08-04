@@ -1,40 +1,38 @@
 using System.Windows.Forms;
 using Resto.Framework.Properties;
 
-// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
-// ReSharper restore CheckNamespace
 {
     public class DefaultMenuItemsFactory
     {
-        public virtual string CreateCopyItem()
+        public virtual ToolStripMenuItem CreateCopyItem()
         {
-            return Resources.Copy;
+            return new RestoGridToolStripMenuItem(Resources.Copy, ActionType.COPY);
         }
 
-        public virtual string CreateCutItem()
+        public virtual ToolStripMenuItem CreateCutItem()
         {
-            return Resources.Cut;
+            return new RestoGridToolStripMenuItem(Resources.Cut, ActionType.CUT);
         }
 
-        public virtual string CreatePasteItem()
+        public virtual ToolStripMenuItem CreatePasteItem()
         {
-            return Resources.Paste;
+            return new RestoGridToolStripMenuItem(Resources.Paste, ActionType.PASTE);
         }
 
-        public virtual string CreateAddItem()
+        public virtual ToolStripMenuItem CreateAddItem()
         {
-            return Resources.Add;
+            return new RestoGridToolStripMenuItem(Resources.Add, ActionType.ADD);
         }
 
-        public virtual string CreateEditItem()
+        public virtual ToolStripMenuItem CreateEditItem()
         {
-            return Resources.Edit;
+            return new RestoGridToolStripMenuItem(Resources.Edit, ActionType.EDIT);
         }
 
-        public virtual string CreateDeleteItem()
+        public virtual ToolStripMenuItem CreateDeleteItem()
         {
-            return Resources.Delete;
+            return new RestoGridToolStripMenuItem(Resources.Delete, ActionType.REMOVE);
         }
     }
 }
