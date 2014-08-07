@@ -25,6 +25,7 @@ namespace Resto.Framework.UI.Common
         private Font totalFont;
 
         private BaseLayoutSaveHelper layoutHelper;
+        private bool isSaveLayout = true;
 
         #endregion Data members
 
@@ -95,6 +96,21 @@ namespace Resto.Framework.UI.Common
         [Category("Resto")]
         [Description("Событие получения уникальных значений поля.")]
         public event EventHandler<PivotGridCustomFieldUniqueValuesEventArgs> CustomFieldUniqueValues;
+
+        [DefaultValue(true)]
+        [Category("Resto")]
+        public bool IsSaveLayout
+        {
+            get { return isSaveLayout; }
+            set
+            {
+                isSaveLayout = value;
+                if (layoutHelper != null)
+                {
+                    layoutHelper.IsSaveLayout = value;
+                }
+            }
+        }
 
         #endregion Properties
 
@@ -303,8 +319,7 @@ namespace Resto.Framework.UI.Common
         #endregion Public methods
 
         #region Методы управления состоянием Layout
-
-        public void LoadLayout(string uniqueLayoutName)
+        public void LoadLayout(string uniqueLayoutName = null)
         {
             using (this.WithoutLayout())
             {
@@ -315,7 +330,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        public void SaveLayout(string uniqueLayoutName)
+        public void SaveLayout(string uniqueLayoutName = null)
         {
             using (this.WithoutLayout())
             {
@@ -337,6 +352,7 @@ namespace Resto.Framework.UI.Common
                                                                                   false,
                                                                                   uniqueLayoutName ??
                                                                                   (GetDefaultLayoutName()));
+                    layoutHelper.IsSaveLayout = isSaveLayout;
                 }
                 catch (Exception)
                 {
