@@ -153,7 +153,7 @@
   <Currency Name="Aoa" IsoName="AOA" Comment="Кванза" Male="false" FracPart="2" MaxPayInOut="99999999.99m" />
   <Currency Name="Bgn" IsoName="BGN" Comment="Болгарский лев" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
   <Currency Name="Cdf" ResName="Rwf" IsoName="CDF" Comment="Конголезский франк" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
-  <Currency Name="Вам" IsoName="ВАМ" Comment="Конвертируемая марка" Male="false" FracPart="2" MaxPayInOut="99999999.99m" />    
+  <Currency Name="Bam" IsoName="BAM" Comment="Конвертируемая марка" Male="false" FracPart="2" MaxPayInOut="99999999.99m" />    
   <Currency Name="Gel" IsoName="GEL" Comment="Лари" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
   <Currency Name="Pln" IsoName="PLN" Comment="Злотый" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
   <Currency Name="Brl" ResKopName="Php" IsoName="BRL" Comment="Бразильский реал" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />

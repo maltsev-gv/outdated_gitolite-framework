@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Resto.Framework.Src
+namespace Resto.Framework.Common
 {
     /// <summary>
     /// Тип-обёртка для значений. Допускает отсутствие значения (<see cref="Empty"/>).

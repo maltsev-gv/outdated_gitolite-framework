@@ -141,7 +141,7 @@ namespace Resto.Framework.Common
             var age = now.Year - birthday.Year;
             if (birthday.AddYears(age) > now)
                 age--;
-            return age;
+            return age < 0 ? 0 : age;
         }
 
         /// <summary>

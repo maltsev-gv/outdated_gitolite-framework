@@ -442,7 +442,7 @@ namespace Resto.Framework.Common.Currency
     public sealed class CdfNumber { public static string IsoName = "CDF"; }
 
     ///<summary>Конвертируемая марка</summary>
-    public sealed class ВамNumber { public static string IsoName = "ВАМ"; }
+    public sealed class BamNumber { public static string IsoName = "BAM"; }
 
     ///<summary>Лари</summary>
     public sealed class GelNumber { public static string IsoName = "GEL"; }
@@ -3991,28 +3991,28 @@ namespace Resto.Framework.Common.Currency
                 "CurrencyConverterRwfPrepositionalOne");
                 
 			//ВАМ - Конвертируемая марка
-            Register(ВамNumber.IsoName, 
+            Register(BamNumber.IsoName, 
 				2, 
 				99999999.99m, 
 				true, 
-				"ВамNumber", 
+				"BamNumber", 
 				false,
-                "CurrencyConverterВам1", 
-                "CurrencyConverterВам2", 
-                "CurrencyConverterВам3", 
-                "CurrencyConverterВам4", 
-                "CurrencyConverterВам5",
-                "CurrencyConverterВамKop1",  
-                "CurrencyConverterВамKop2", 
-                "CurrencyConverterВамKop3",
-                
-                "CurrencyConverterВамDativeOne",
-                "CurrencyConverterВамDativeMany",
-                "CurrencyConverterВамAccusativeOne",
-                "CurrencyConverterВамAccusativeMany",
-                "CurrencyConverterВамInstrumentalOne",
-                "CurrencyConverterВамInstrumentalMany",
-                "CurrencyConverterВамPrepositionalOne");
+                "CurrencyConverterBam1",
+                "CurrencyConverterBam2",
+                "CurrencyConverterBam3",
+                "CurrencyConverterBam4",
+                "CurrencyConverterBam5",
+                "CurrencyConverterBamKop1",
+                "CurrencyConverterBamKop2",
+                "CurrencyConverterBamKop3",
+
+                "CurrencyConverterBamDativeOne",
+                "CurrencyConverterBamDativeMany",
+                "CurrencyConverterBamAccusativeOne",
+                "CurrencyConverterBamBamAccusativeMany",
+                "CurrencyConverterBamInstrumentalOne",
+                "CurrencyConverterBamInstrumentalMany",
+                "CurrencyConverterBamPrepositionalOne");
                 
 			//GEL - Лари
             Register(GelNumber.IsoName, 

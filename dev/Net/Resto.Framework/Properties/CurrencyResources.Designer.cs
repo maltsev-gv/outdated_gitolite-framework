@@ -151,6 +151,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Конвертируемая марка.
+        /// </summary>
+        public static string BamNumber {
+            get {
+                return ResourceManager.GetString("BamNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Барбадосский доллар.
         /// </summary>
         public static string BbdNumber {
@@ -750,6 +759,78 @@ namespace Resto.Framework.Properties {
         public static string CurrencyConverterAznKop3 {
             get {
                 return ResourceManager.GetString("CurrencyConverterAznKop3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to марка.
+        /// </summary>
+        public static string CurrencyConverterBam1 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBam1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to марки.
+        /// </summary>
+        public static string CurrencyConverterBam2 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBam2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to маркок.
+        /// </summary>
+        public static string CurrencyConverterBam3 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBam3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to марках.
+        /// </summary>
+        public static string CurrencyConverterBam4 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBam4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to марки.
+        /// </summary>
+        public static string CurrencyConverterBam5 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBam5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to фенинг.
+        /// </summary>
+        public static string CurrencyConverterBamKop1 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBamKop1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to фенинга.
+        /// </summary>
+        public static string CurrencyConverterBamKop2 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBamKop2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to фенингов.
+        /// </summary>
+        public static string CurrencyConverterBamKop3 {
+            get {
+                return ResourceManager.GetString("CurrencyConverterBamKop3", resourceCulture);
             }
         }
         
@@ -6262,78 +6343,6 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to марка.
-        /// </summary>
-        public static string CurrencyConverterВам1 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВам1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to марки.
-        /// </summary>
-        public static string CurrencyConverterВам2 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВам2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to маркок.
-        /// </summary>
-        public static string CurrencyConverterВам3 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВам3", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to марках.
-        /// </summary>
-        public static string CurrencyConverterВам4 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВам4", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to марки.
-        /// </summary>
-        public static string CurrencyConverterВам5 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВам5", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to фенинг.
-        /// </summary>
-        public static string CurrencyConverterВамKop1 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВамKop1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to фенинга.
-        /// </summary>
-        public static string CurrencyConverterВамKop2 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВамKop2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to фенингов.
-        /// </summary>
-        public static string CurrencyConverterВамKop3 {
-            get {
-                return ResourceManager.GetString("CurrencyConverterВамKop3", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to один .
         /// </summary>
         public static string CurrencyNumber1 {
@@ -7824,15 +7833,6 @@ namespace Resto.Framework.Properties {
         public static string ZwlNumber {
             get {
                 return ResourceManager.GetString("ZwlNumber", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Конвертируемая марка.
-        /// </summary>
-        public static string ВамNumber {
-            get {
-                return ResourceManager.GetString("ВамNumber", resourceCulture);
             }
         }
     }
