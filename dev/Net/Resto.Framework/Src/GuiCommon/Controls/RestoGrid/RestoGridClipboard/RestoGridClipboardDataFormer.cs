@@ -24,7 +24,7 @@ namespace Resto.Framework.UI.Common
             var columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
             var result = new RestoClipboardData();
             var selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
-            var gridDataSource = (IList) gridView.DataSource;
+            selectedRowIndexes.Sort();
             foreach (var ind in selectedRowIndexes)
             {
                 var dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
