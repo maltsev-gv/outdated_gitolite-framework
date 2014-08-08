@@ -12,10 +12,13 @@ namespace Resto.Framework.UI.Common
 {
     public static class RestoGridExtentions
     {
-        #region Consts
-        public static Color COLOR_NEGATIVE = Color.Red;
-        public static Color COLOR_DELETED = Color.Gray;
-        public static Color COLOR_REGULAR = Color.Black;
+        #region Fields
+
+        public static readonly Color ColorNegative = Color.Red;
+        public static readonly Color ColorDeleted = Color.Gray;
+        public static readonly Color ColorRegular = Color.Black;
+        public static readonly Color ColorNotInPeriod = Color.FromArgb(255, 100, 100, 100);
+
         #endregion
 
         public static int GetGroupRowsCount(this GridView gridView)
@@ -263,8 +266,8 @@ namespace Resto.Framework.UI.Common
             if (condition)
             {
                 appearance.Font = new Font(appearance.Font, appearance.Font.Style | FontStyle.Strikeout);
-                if (appearance.ForeColor != COLOR_NEGATIVE)
-                    appearance.ForeColor = COLOR_DELETED;
+                if (appearance.ForeColor != ColorNegative)
+                    appearance.ForeColor = ColorDeleted;
             }
         }
 
