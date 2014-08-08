@@ -231,6 +231,7 @@ namespace Resto.Framework.Common
 
         public static int MaxGuestNameLength = 255;
 
+        public static int MaxCustomerOpinionLength = 1000;
         #endregion
 
         #region Diagnostics
