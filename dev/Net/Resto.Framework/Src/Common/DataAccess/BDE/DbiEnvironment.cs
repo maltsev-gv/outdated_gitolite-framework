@@ -30,7 +30,13 @@ namespace Resto.Framework.Common.DataAccess.BDE
             public static extern IntPtr LoadLibrary(string libFilename);
 
             [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+            public static extern IntPtr LoadLibraryEx(string libFilename, IntPtr handle, int flag);
+
+            [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
             public static extern bool FreeLibrary(HandleRef hModule);
+
+            [DllImport("kernel32.dll")]
+            public static extern int FormatMessage(int dwFlags, int lpSource, int dwMessageId, int dwLanguageId, ref String lpBuffer, int nSize, int Arguments);
         }
 
         #region Data Members
@@ -48,6 +54,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         public DbiEnvironment(string dllPath)
         {
+            int LOAD_LIBRARY_AS_DATAFILE = 0x00000002;
+
             var fileName = "idapi32.dll";
 
             if (!String.IsNullOrEmpty(dllPath))
@@ -55,11 +63,13 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 fileName = Path.Combine(dllPath, fileName);
             }
 
-            handle = SafeNativeMethods.LoadLibrary(fileName);
+            handle = SafeNativeMethods.LoadLibraryEx(fileName, new IntPtr(), LOAD_LIBRARY_AS_DATAFILE);
+
+            string result = GetErrorMessage(Marshal.GetLastWin32Error());
 
             if (handle == IntPtr.Zero)
             {
-                throw new Win32Exception(Resources.DbiEnvironmentBDELibraryNotFoundTryReinstallApplication);
+                throw new Win32Exception(string.Format("{0}\n{1}", Resources.DbiEnvironmentBDELibraryNotFoundTryReinstallApplication, result));
             }
 
             Dbi.CheckError(string.Format(Resources.DbiEnvironmentParadoxDriverInitializationError, Environment.NewLine), Dbi.Init(null));
@@ -111,6 +121,27 @@ namespace Resto.Framework.Common.DataAccess.BDE
             Dbi.CheckError(Dbi.AddPassword(pszPassword));
         }
 
+        private static string GetErrorMessage(int errorCode)
+        {
+            int FORMAT_MESSAGE_ALLOCATE_BUFFER = 0x00000100;
+            int FORMAT_MESSAGE_IGNORE_INSERTS = 0x00000200;
+            int FORMAT_MESSAGE_FROM_SYSTEM = 0x00001000;
+
+            int messageSize = 255;
+            string lpMsgBuf = "";
+            int dwFlags = FORMAT_MESSAGE_ALLOCATE_BUFFER
+               | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS;
+
+            int retVal = SafeNativeMethods.FormatMessage(dwFlags, 0, errorCode, 0, ref lpMsgBuf, messageSize, 0);
+            if (0 == retVal)
+            {
+                return null;
+            }
+            else
+            {
+                return lpMsgBuf;
+            }
+        }
         #endregion
 
         #region IDisposable Members
