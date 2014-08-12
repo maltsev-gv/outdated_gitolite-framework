@@ -4,8 +4,6 @@ using System.Diagnostics.Contracts;
 using System.Linq;
 using JetBrains.Annotations;
 
-using Resto.Framework.Src;
-
 using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
@@ -14,7 +12,7 @@ namespace Resto.Framework.Common
     {
         public static Dictionary<TValue, TKey> Invert<TKey, TValue>(this Dictionary<TKey, TValue> dic)
         {
-            var res = new Dictionary<TValue, TKey>();
+            var res = new Dictionary<TValue, TKey>(dic.Count);
             res.AddRange(dic.Select(pair => new KeyValuePair<TValue, TKey>(pair.Value, pair.Key)));
             return res;
         }
