@@ -1,61 +1,78 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Windows.Forms;
+
 using DevExpress.Data;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
-using DevExpress.XtraGrid.Registrator;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
 using DevExpress.XtraGrid.Views.Base;
 
+// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
+// ReSharper restore CheckNamespace
 {
+    /// <summary>
+    /// Наследник <see cref="GridControl"/> в реализации Айко
+    /// </summary>
     public class RestoBandedGridView : BandedGridView
     {
-        private bool allowCopy;
-        private bool allowPaste;
-        private bool allowCut;
-        private bool supportSorting;
+        #region Fields
+
+        #endregion
+
+        #region Constructors
 
         public RestoBandedGridView()
         {
-            supportSorting = false;
-            FocusedColumnChanged += RestoBandedGridView_FocusedColumnChanged;
             MouseDown += RestoBandedGridView_MouseDown;
         }
 
-        #region Properties
-        [Browsable(true)]
-        public bool SupportSorting
-        {
-            get { return supportSorting; }
-            set { supportSorting = value; }
-        }
-
-        [Browsable(true)]
-        public bool AllowCopy
-        {
-            get { return allowCopy; }
-            set { allowCopy = value; }
-        }
-
-        [Browsable(true)]
-        public bool AllowPaste
-        {
-            get { return allowPaste; }
-            set { allowPaste = value; }
-        }
-
-        [Browsable(true)]
-        public bool AllowCut
-        {
-            get { return allowCut; }
-            set { allowCut = value; }
-        }
         #endregion
 
-        #region Public Methods
+        #region Properties
+
+        /// <summary>
+        /// Разрешена сортировка
+        /// </summary>
+        [Browsable(true)]
+        [DefaultValue(false)]
+        [Description("Разрешена сортировка")]
+        [Category("Айко")]
+        public bool SupportSorting { get; set; }
+
+        /// <summary>
+        /// Разрешена встроеннная операция Copy
+        /// </summary>
+        [Browsable(true)]
+        [DefaultValue(false)]
+        [Description("Разрешена встроеннная операция Copy")]
+        [Category("Айко")]
+        public bool AllowCopy { get; set; }
+
+        /// <summary>
+        /// Разрешена встроеннная операция Paste
+        /// </summary>
+        [Browsable(true)]
+        [DefaultValue(false)]
+        [Description("Разрешена встроеннная операция Paste")]
+        [Category("Айко")]
+        public bool AllowPaste { get; set; }
+
+        /// <summary>
+        /// Разрешена встроеннная операция Cut
+        /// </summary>
+        [Browsable(true)]
+        [DefaultValue(false)]
+        [Description("Разрешена встроеннная операция Cut")]
+        [Category("Айко")]
+        public bool AllowCut { get; set; }
+
+        #endregion
+
+        #region Methods
+
         /// <summary>
         /// Проверяет корректность указателя на строку.
         /// </summary>
@@ -75,21 +92,18 @@ namespace Resto.Framework.UI.Common
             return IsValidDataRow(FocusedRowHandle);
         }
 
-        public void SetCurrencyName(string findPattern, string currencyName)
-        {
-            SetCurrencyNameInternal(Bands,findPattern,currencyName);
-        }
-        #endregion
-
+        /// <summary>
+        /// Обработка события "MouseDown" (для встроенной сортировки <see cref="SupportSorting"/>)
+        /// </summary>
         private void RestoBandedGridView_MouseDown(object sender, MouseEventArgs e)
         {
-            if(!supportSorting)
+            if (!SupportSorting)
             {
                 return;
             }
-            
+
             var hi = CalcHitInfo(e.Location);
-            if (hi.HitTest == BandedGridHitTest.Band && Columns!=null && hi.Band != null && hi.Band.Columns.Count > 0)
+            if (hi.HitTest == BandedGridHitTest.Band && Columns != null && hi.Band != null && hi.Band.Columns.Count > 0)
             {
                 var currentSortOrder = hi.Band.Columns[0].SortOrder;
                 for (var i = 0; i < Columns.Count; i++)
@@ -107,26 +121,26 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private void RestoBandedGridView_FocusedColumnChanged(object sender, FocusedColumnChangedEventArgs e)
-        {
-            //GridViewInfo info = this.GetViewInfo() as GridViewInfo;
-            //if (this.FocusedColumn != null && this.FocusedRowHandle >= 0)
-            //{
-            //    GridCellInfo cell = info.GetGridCellInfo(this.FocusedRowHandle,
-            //                                             this.FocusedColumn.AbsoluteIndex);
-            //    if (cell != null && !cell.ColumnInfo.Column.ReadOnly)
-            //    {
-            //        this.ActivateEditor(cell);
-            //    }
-            //}
-        }
-
+        /// <summary>
+        /// Создание коллекции колонок (нужно переопределять по правилам DevExpress при реализации собственного наследника BandedGridView)
+        /// </summary>
         protected override GridColumnCollection CreateColumnCollection()
         {
             return new RestoBandedGridColumnCollection(this);
         }
 
-        private static void SetCurrencyNameInternal(GridBandCollection bandCollection, string findPattern, string currencyName)
+        /// <summary>
+        /// Замена в заголовках Band-ов названий валют на конкретные значения
+        /// </summary>
+        public void SetCurrencyName(string findPattern, string currencyName)
+        {
+            SetCurrencyNameInternal(Bands, findPattern, currencyName);
+        }
+
+        /// <summary>
+        /// Замена в заголовках Band-ов названий валют на конкретные значения
+        /// </summary>
+        private void SetCurrencyNameInternal(GridBandCollection bandCollection, string findPattern, string currencyName)
         {
             foreach (GridBand band in bandCollection)
             {
@@ -139,16 +153,8 @@ namespace Resto.Framework.UI.Common
                     SetCurrencyNameInternal(band.Children, findPattern, currencyName);
                 }
             }
-            
         }
-    }
 
-    public class RestoBandedGridViewRegistrator : GridInfoRegistrator
-    {        
-        public override string ViewName { get { return "RestoBandedGridView"; } }
-        public override BaseView CreateView(GridControl grid)
-        {
-            return new RestoBandedGridView {GridControl = grid};
-        }
+        #endregion
     }
 }
