@@ -168,5 +168,13 @@ namespace Resto.Framework.Common
             }
             return new DateTime(year, date.Month, date.Day);
         }
+
+        /// <summary>
+        /// Получение понедельника (начала недели) для текущей даты
+        /// </summary>
+        public static DateTime GetMonday(this DateTime day)
+        {
+            return day.AddDays(-GetDayOfWeekNumber(day.DayOfWeek)).Date;
+        }
     }
 }

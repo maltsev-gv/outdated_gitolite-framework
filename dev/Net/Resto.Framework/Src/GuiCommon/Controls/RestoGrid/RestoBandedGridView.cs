@@ -7,7 +7,6 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
-using DevExpress.XtraGrid.Views.Base;
 
 // ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
@@ -18,15 +17,12 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public class RestoBandedGridView : BandedGridView
     {
-        #region Fields
-
-        #endregion
-
         #region Constructors
 
         public RestoBandedGridView()
         {
             MouseDown += RestoBandedGridView_MouseDown;
+            EndGrouping += RestoBandedGridView_EndGrouping;
         }
 
         #endregion
@@ -72,6 +68,21 @@ namespace Resto.Framework.UI.Common
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// После переноса колонок в GroupPanel они не удаляются из текущего вида
+        /// Решение: Скрывать колонки после окончания группировки
+        /// </summary>
+        /// <remarks>
+        /// http://www.devexpress.com/Support/Center/Question/Details/A2282
+        /// </remarks>
+        private void RestoBandedGridView_EndGrouping(object sender, EventArgs e)
+        {
+            foreach (BandedGridColumn column in GroupedColumns)
+            {
+                column.OwnerBand = null;
+            }
+        }
 
         /// <summary>
         /// Проверяет корректность указателя на строку.
