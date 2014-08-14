@@ -92,10 +92,7 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (var obj in pastedRecords)
                 {
-                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste)
-                        {
-                            Item = obj
-                        };
+                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
                     
                     clipboard.BeforePasteObject(data);
 
