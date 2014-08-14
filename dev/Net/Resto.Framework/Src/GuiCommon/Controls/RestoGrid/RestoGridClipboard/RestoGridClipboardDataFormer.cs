@@ -15,7 +15,7 @@ namespace Resto.Framework.UI.Common
 
         #region IRestoClipboardDataFormer Members
 
-        public RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
+        public virtual RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
             GridView gridView)
         {
             this.gridView = gridView;
