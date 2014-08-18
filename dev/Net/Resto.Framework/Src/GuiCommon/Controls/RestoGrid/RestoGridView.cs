@@ -58,7 +58,7 @@ namespace Resto.Framework.UI.Common
             set { allowPaste = value; }
         }
 
-        public RowCellStyleEventHandler AfterRowCellStyle;
+        public event RowCellStyleEventHandler AfterRowCellStyle;
 
         #endregion Properties
 
@@ -74,6 +74,14 @@ namespace Resto.Framework.UI.Common
         #endregion Constructor
 
         #region Methods
+
+        public void RaiseAfterRowCellStyle(RowCellStyleEventArgs e)
+        {
+            if (AfterRowCellStyle != null)
+            {
+                AfterRowCellStyle(this, e);
+            }
+        }
 
         protected override GridColumnCollection CreateColumnCollection()
         {

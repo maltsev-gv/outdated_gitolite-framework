@@ -1085,9 +1085,9 @@ namespace Resto.Framework.UI.Common
 
             // Пользовательский обработчик
             var restoGridView = view as RestoGridView;
-            if (restoGridView != null && restoGridView.AfterRowCellStyle != null)
+            if (restoGridView != null)
             {
-                restoGridView.AfterRowCellStyle(this, e);
+                restoGridView.RaiseAfterRowCellStyle(e);
             }
         }
 
