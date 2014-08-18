@@ -58,6 +58,8 @@ namespace Resto.Framework.UI.Common
             set { allowPaste = value; }
         }
 
+        public RowCellStyleEventHandler AfterRowCellStyle;
+
         #endregion Properties
 
         #region Constructor
