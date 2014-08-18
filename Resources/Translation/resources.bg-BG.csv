@@ -892,9 +892,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNe
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalMany;0;гривнами iiko.NET;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalOne;0;гривной iiko.NET;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetPrepositionalOne;0;гривне iiko.NET;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;копейка;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop2;0;копейки;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;копеек;
 Net\Resto.Framework\Properties\TimeZones.resx|Zone1;0;(UTC-12:00) Линия перемены дат;Display name for timezone with .net framework id: [Dateline Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone2;0;(UTC-11:00) Время в формате UTC -11;Display name for timezone with .net framework id: [UTC-11]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone3;0;(UTC-10:00) Гавайи;Display name for timezone with .net framework id: [Hawaiian Standard Time]
@@ -996,19 +994,14 @@ Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петроп�
 Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Нукуалофа;Display name for timezone with .net framework id: [Tonga Standard Time]
 Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Самоа;Display name for timezone with .net framework id: [Samoa Standard Time]
-Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;Отмена;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;Пожалуйста, подождите...;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|$this.Text;0;Выполнение;
 Net\Resto.Framework\Properties\Resources.resx|RecordedUsingAStandardTypeOfMetadata;0;Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.;
-Net\Resto.Framework\Properties\Resources.resx|Cancellation;0;Отмена;
 Net\Resto.Framework\Properties\Resources.resx|Save;0;Сохранить;
 Net\Resto.Framework\Properties\Resources.resx|Select;0;Выберите;
 Net\Resto.Framework\Properties\Resources.resx|Developments;0;События;
 Net\Resto.Framework\Properties\Resources.resx|ReportGenerationIsPerformed;0;Выполняется формирование отчета...;
 Net\Resto.Framework\Properties\Resources.resx|ExportToMSExcel;0;Экспорт в MS Excel;
-Net\Resto.Framework\Properties\Resources.resx|TheListIsEmpty;0;Список пуст;
-Net\Resto.Framework\Properties\Resources.resx|InputError;0;Ошибка ввода;
-Net\Resto.Framework\Properties\Resources.resx|IncorrectlyEnteredData;0;Введены неверные данные;
 Net\Resto.Framework\Properties\Resources.resx|Clean;0;Очистить;
 Net\Resto.Framework\Properties\Resources.resx|Search;0;Поиск:;
 Net\Resto.Framework\Properties\Resources.resx|OK;0;ОК;
@@ -1022,7 +1015,6 @@ Net\Resto.Framework\Properties\Resources.resx|EncryptionOptions;0;Парамет
 Net\Resto.Framework\Properties\Resources.resx|SpecificParameters;0;Специфические параметры выбранного алгоритма шифрования;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLS;0;Экспорт в XLS;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLSX;0;Экспорт в XLSX;
-Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonCancel.Text;0;Отмена;
 Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonOk.Text;0;Сохранить;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber100;0;сто{Space};
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber200;0;двеста{Space};
@@ -1073,14 +1065,22 @@ Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} мин.{Space}
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Префикс считывателя карт не должен заканчиваться на символ *;
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Суффикс считывателя карт не должен начинаться с символа *;
 Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Скопировать в буфер обмена;
-Net\Resto.Framework\Properties\Resources.resx|No;0;Нет;
 Net\Resto.Framework\Src\GuiCommon\Controls\DropDownListSelector.resx|Button.Text;0;Выберите;
-Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;Отмена;
 Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|labelInfo.Text;0;Выполняется формирование отчета...;
 Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|$this.Text;0;Экспорт в MS Excel;
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterFromClear.Text;0;Очистить;
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterToClear.Text;0;Очистить;
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Text;0;Поиск:;
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;Поиск:;
-Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Отмена;
 Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;ОК;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;копейки;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;копейки;
+Net\Resto.Framework\Properties\Resources.resx|Cancellation;0;Отмяна;
+Net\Resto.Framework\Properties\Resources.resx|TheListIsEmpty;0;Списъкът е празен;
+Net\Resto.Framework\Properties\Resources.resx|InputError;0;Грешка при въвеждането;
+Net\Resto.Framework\Properties\Resources.resx|IncorrectlyEnteredData;0;Въведените данни са неверни;
+Net\Resto.Framework\Properties\Resources.resx|No;0;Не;
+Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonCancel.Text;0;Отмяна;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;Отмяна;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;Отмяна;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Отмяна;
