@@ -20,6 +20,7 @@ namespace Resto.Framework.Common.CardProcessor
         string ComCardReaderPrefix { get; set; }
         string ComCardReaderSuffix { get; set; }
         bool ComCardReaderHex { get; set; }
+        int? ComCardReaderHexToDec { get; set; }
 
         string ZReaderPort { get; set; }
         int? ZReaderPortType { get; set; }
