@@ -170,11 +170,35 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Получение понедельника (начала недели) для текущей даты
+        /// Первый день недели (понедельник) для указанной даты
         /// </summary>
-        public static DateTime GetMonday(this DateTime day)
+        public static DateTime FirstDayOfWeek(this DateTime day)
         {
             return day.AddDays(-GetDayOfWeekNumber(day.DayOfWeek)).Date;
+        }
+
+        /// <summary>
+        /// Последний день недели (воскресенье) для указанной даты
+        /// </summary>
+        public static DateTime LastDayOfWeek(this DateTime day)
+        {
+            return day.FirstDayOfWeek().AddDays(7).AddSeconds(-1);
+        }
+
+        /// <summary>
+        /// Первый день месяца
+        /// </summary>
+        public static DateTime FirstDayOfMonth(this DateTime day)
+        {
+            return new DateTime(day.Year, day.Month, 1);
+        }
+
+        /// <summary>
+        /// Последний день месяца
+        /// </summary>
+        public static DateTime LastDayOfMonth(this DateTime day)
+        {
+            return new DateTime(day.Year, day.Month, 1).AddMonths(1).AddSeconds(-1);
         }
     }
 }
