@@ -7,13 +7,10 @@ using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors.Drawing;
 using DevExpress.XtraEditors.Registrator;
 using DevExpress.XtraEditors.Repository;
-using DevExpress.XtraEditors.ViewInfo;
 
 using Resto.Framework.Properties;
 
-// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
-// ReSharper restore CheckNamespace
 {
     [UserRepositoryItem("RegisterRestoTextEdit")]
     public sealed class RepositoryItemRestoTextEdit : RepositoryItemTextEdit

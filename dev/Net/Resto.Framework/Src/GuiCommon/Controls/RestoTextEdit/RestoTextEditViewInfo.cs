@@ -2,9 +2,7 @@
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
 
-// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
-// ReSharper restore CheckNamespace
 {
     /// <summary>
     /// Специальное представление стиля текста в <see cref="RestoTextEdit"/>

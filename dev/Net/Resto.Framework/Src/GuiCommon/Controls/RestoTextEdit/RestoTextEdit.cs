@@ -8,9 +8,7 @@ using DevExpress.XtraEditors.Controls;
 
 using Resto.Framework.Properties;
 
-// ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
-// ReSharper restore CheckNamespace
 {
     public class RestoTextEdit : TextEdit
     {
@@ -45,7 +43,7 @@ namespace Resto.Framework.UI.Common
         #region Properties
 
         /// <summary>
-        /// Свойство необходимое по требованям DevExpress при создании собственного редактора
+        /// РЎРІРѕР№СЃС‚РІРѕ РЅРµРѕР±С…РѕРґРёРјРѕРµ РїРѕ С‚СЂРµР±РѕРІР°РЅСЏРј DevExpress РїСЂРё СЃРѕР·РґР°РЅРёРё СЃРѕР±СЃС‚РІРµРЅРЅРѕРіРѕ СЂРµРґР°РєС‚РѕСЂР°
         /// </summary>
         public override string EditorTypeName
         {
@@ -53,7 +51,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Редактируемого значение
+        /// Р РµРґР°РєС‚РёСЂСѓРµРјРѕРіРѕ Р·РЅР°С‡РµРЅРёРµ
         /// </summary>
         public override object EditValue
         {
@@ -62,9 +60,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Тип данных
+        /// РўРёРї РґР°РЅРЅС‹С…
         /// </summary>
-        [Description("Тип данных"), Category("Resto properties")]
+        [Description("РўРёРї РґР°РЅРЅС‹С…"), Category("Resto properties")]
         [DefaultValue(RepositoryItemRestoTextEdit.DataTypeDefault)]
         public DataType DataType
         {
@@ -73,9 +71,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Выделение всего текста при получении фокуса 
+        /// Р’С‹РґРµР»РµРЅРёРµ РІСЃРµРіРѕ С‚РµРєСЃС‚Р° РїСЂРё РїРѕР»СѓС‡РµРЅРёРё С„РѕРєСѓСЃР° 
         /// </summary>
-        [Description("Выделение всего текста при получении фокуса"), Category("Resto properties")]
+        [Description("Р’С‹РґРµР»РµРЅРёРµ РІСЃРµРіРѕ С‚РµРєСЃС‚Р° РїСЂРё РїРѕР»СѓС‡РµРЅРёРё С„РѕРєСѓСЃР°"), Category("Resto properties")]
         [DefaultValue(RepositoryItemRestoTextEdit.SelectAllOnEnterDefault)]
         public bool SelectAllOnEnter
         {
@@ -84,9 +82,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Разрешается ввод null-значений
+        /// Р Р°Р·СЂРµС€Р°РµС‚СЃСЏ РІРІРѕРґ null-Р·РЅР°С‡РµРЅРёР№
         /// </summary>
-        [Description("Разрешается ввод null-значений"), Category("Resto properties")]
+        [Description("Р Р°Р·СЂРµС€Р°РµС‚СЃСЏ РІРІРѕРґ null-Р·РЅР°С‡РµРЅРёР№"), Category("Resto properties")]
         [DefaultValue(DefaultBoolean.Default)]
         public DefaultBoolean AllowNullInput
         {
@@ -95,9 +93,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Допускаются отрицательные значения
+        /// Р”РѕРїСѓСЃРєР°СЋС‚СЃСЏ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ
         /// </summary>
-        [Description("Допускаются отрицательные значения"), Category("Resto properties")]
+        [Description("Р”РѕРїСѓСЃРєР°СЋС‚СЃСЏ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ Р·РЅР°С‡РµРЅРёСЏ"), Category("Resto properties")]
         [DefaultValue(RepositoryItemRestoTextEdit.AllowNegativNumberDefault)]
         public bool AllowNegativNumber
         {
@@ -106,9 +104,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Текст заголовка ошибки
+        /// РўРµРєСЃС‚ Р·Р°РіРѕР»РѕРІРєР° РѕС€РёР±РєРё
         /// </summary>
-        [Description("Текст заголовка ошибки"), Category("Resto properties")]
+        [Description("РўРµРєСЃС‚ Р·Р°РіРѕР»РѕРІРєР° РѕС€РёР±РєРё"), Category("Resto properties")]
         [LocalizedDefaultValue(@"RepositoryItemRestoTextEditInputError", typeof(Resources))]
         [Localizable(true)]
         public string ErrorCaption
@@ -118,9 +116,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Текст заголовка ошибки
+        /// РўРµРєСЃС‚ Р·Р°РіРѕР»РѕРІРєР° РѕС€РёР±РєРё
         /// </summary>
-        [Description("Текст ошибки"), Category("Resto properties")]
+        [Description("РўРµРєСЃС‚ РѕС€РёР±РєРё"), Category("Resto properties")]
         [LocalizedDefaultValue(@"RepositoryItemRestoTextEditEnteredIncorrectData", typeof(Resources))]
         [Localizable(true)]
         public string ErrorMessage
@@ -130,9 +128,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Максимальное значение при вводе дробных чисел
+        /// РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ РїСЂРё РІРІРѕРґРµ РґСЂРѕР±РЅС‹С… С‡РёСЃРµР»
         /// </summary>
-        [Description("Максимальное значение при вводе дробных чисел"), Category("Resto properties")]
+        [Description("РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ РїСЂРё РІРІРѕРґРµ РґСЂРѕР±РЅС‹С… С‡РёСЃРµР»"), Category("Resto properties")]
         [DefaultValue(typeof(decimal), RepositoryItemRestoTextEdit.MaxDecimalValueDefault)]
         public decimal MaxDecimalValue
         {
@@ -141,9 +139,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Минимальное значение при вводе дробных чисел
+        /// РњРёРЅРёРјР°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ РїСЂРё РІРІРѕРґРµ РґСЂРѕР±РЅС‹С… С‡РёСЃРµР»
         /// </summary>
-        [Description("Минимальное значение при вводе дробных чисел"), Category("Resto properties")]
+        [Description("РњРёРЅРёРјР°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ РїСЂРё РІРІРѕРґРµ РґСЂРѕР±РЅС‹С… С‡РёСЃРµР»"), Category("Resto properties")]
         [DefaultValue(typeof(decimal), RepositoryItemRestoTextEdit.MinDecimalValueDefault)]
         public decimal MinDecimalValue
         {
@@ -152,9 +150,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сброс значения при изменении других свойств
+        /// РЎР±СЂРѕСЃ Р·РЅР°С‡РµРЅРёСЏ РїСЂРё РёР·РјРµРЅРµРЅРёРё РґСЂСѓРіРёС… СЃРІРѕР№СЃС‚РІ
         /// </summary>
-        [Description("Сброс значения при других свойств"), Category("Resto properties")]
+        [Description("РЎР±СЂРѕСЃ Р·РЅР°С‡РµРЅРёСЏ РїСЂРё РґСЂСѓРіРёС… СЃРІРѕР№СЃС‚РІ"), Category("Resto properties")]
         [DefaultValue(RepositoryItemRestoTextEdit.ClearValueOnProprtiesChangeDefault)]
         public bool ClearValueOnProprtiesChange
         {
@@ -163,9 +161,9 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Максимальная длина данных
+        /// РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РґР»РёРЅР° РґР°РЅРЅС‹С…
         /// </summary>
-        [Description("Максимальная длина данных")]
+        [Description("РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РґР»РёРЅР° РґР°РЅРЅС‹С…")]
         [DefaultValue(RepositoryItemRestoTextEdit.MaxLengthDefault)]
         public int MaxLength
         {
@@ -174,7 +172,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Текстовое представление содержимого
+        /// РўРµРєСЃС‚РѕРІРѕРµ РїСЂРµРґСЃС‚Р°РІР»РµРЅРёРµ СЃРѕРґРµСЂР¶РёРјРѕРіРѕ
         /// </summary>
         public override string Text
         {
@@ -191,7 +189,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Количество десятичных цифр (при редактировании дробных значений)
+        /// РљРѕР»РёС‡РµСЃС‚РІРѕ РґРµСЃСЏС‚РёС‡РЅС‹С… С†РёС„СЂ (РїСЂРё СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёРё РґСЂРѕР±РЅС‹С… Р·РЅР°С‡РµРЅРёР№)
         /// </summary>
         public int DecimalDigits
         {
@@ -199,7 +197,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Переопределение RepositoryItem
+        /// РџРµСЂРµРѕРїСЂРµРґРµР»РµРЅРёРµ RepositoryItem
         /// </summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
         public new RepositoryItemRestoTextEdit Properties
@@ -319,16 +317,16 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Производит валидацию значения редактора.
+        /// РџСЂРѕРёР·РІРѕРґРёС‚ РІР°Р»РёРґР°С†РёСЋ Р·РЅР°С‡РµРЅРёСЏ СЂРµРґР°РєС‚РѕСЂР°.
         /// </summary>
-        /// <param name="force"><code>true</code> для проведения принудительной валидации, иначе - <code>false</code></param>
-        /// <returns><code>true</code> в случае успешной валидации, иначе - <code>false</code>.</returns>
+        /// <param name="force"><code>true</code> РґР»СЏ РїСЂРѕРІРµРґРµРЅРёСЏ РїСЂРёРЅСѓРґРёС‚РµР»СЊРЅРѕР№ РІР°Р»РёРґР°С†РёРё, РёРЅР°С‡Рµ - <code>false</code></param>
+        /// <returns><code>true</code> РІ СЃР»СѓС‡Р°Рµ СѓСЃРїРµС€РЅРѕР№ РІР°Р»РёРґР°С†РёРё, РёРЅР°С‡Рµ - <code>false</code>.</returns>
         /// <remarks>
-        /// Если <paramref name="force"/> равен <code>false</code>, метод ведет себя так же как <see cref="RestoTextEdit.DoValidate(bool)"/>
-        ///  - валидация производится, если значение контрола изменялось после последней валидации (<see cref="RestoTextEdit.IsModified"/>
-        /// равен <code>true</code>).
-        /// Если <paramref name="force"/> равен <code>true</code>, метод производит валидацию (вызов соответсвующих событий)
-        /// в любом случае.
+        /// Р•СЃР»Рё <paramref name="force"/> СЂР°РІРµРЅ <code>false</code>, РјРµС‚РѕРґ РІРµРґРµС‚ СЃРµР±СЏ С‚Р°Рє Р¶Рµ РєР°Рє <see cref="RestoTextEdit.DoValidate(bool)"/>
+        ///  - РІР°Р»РёРґР°С†РёСЏ РїСЂРѕРёР·РІРѕРґРёС‚СЃСЏ, РµСЃР»Рё Р·РЅР°С‡РµРЅРёРµ РєРѕРЅС‚СЂРѕР»Р° РёР·РјРµРЅСЏР»РѕСЃСЊ РїРѕСЃР»Рµ РїРѕСЃР»РµРґРЅРµР№ РІР°Р»РёРґР°С†РёРё (<see cref="RestoTextEdit.IsModified"/>
+        /// СЂР°РІРµРЅ <code>true</code>).
+        /// Р•СЃР»Рё <paramref name="force"/> СЂР°РІРµРЅ <code>true</code>, РјРµС‚РѕРґ РїСЂРѕРёР·РІРѕРґРёС‚ РІР°Р»РёРґР°С†РёСЋ (РІС‹Р·РѕРІ СЃРѕРѕС‚РІРµС‚СЃРІСѓСЋС‰РёС… СЃРѕР±С‹С‚РёР№)
+        /// РІ Р»СЋР±РѕРј СЃР»СѓС‡Р°Рµ.
         /// </remarks>
         public bool DoValidate(bool force)
         {

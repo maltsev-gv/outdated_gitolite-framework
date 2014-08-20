@@ -1,6 +1,4 @@
-﻿// ReSharper disable CheckNamespace
-namespace Resto.Framework.UI.Common
-// ReSharper restore CheckNamespace
+﻿namespace Resto.Framework.UI.Common
 {    
     /// <summary>
     /// Тип данных для элемента <see cref="RestoTextEdit"/>
