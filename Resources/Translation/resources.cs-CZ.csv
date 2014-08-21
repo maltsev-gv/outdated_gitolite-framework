@@ -237,7 +237,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|ChineseNumber;0;Čínský 
 Net\Resto.Framework\Properties\CurrencyResources.resx|CopNumber;0;Kolumbijské Peso;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|KmfNumber;0;Komorský Frank;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CdfNumber;0;Cfa Frank;CZ - nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|ВамNumber;0;Konvertibilní Marka;CZ - nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BamNumber;0;Konvertibilní Marka;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CrcNumber;0;Kostarický Colón;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|HrkNumber;0;Chorvatská Kuna;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CupNumber;0;Kubánské Peso;CZ - nominative singular
@@ -1001,14 +1001,14 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar5;0;RU
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Zambian kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Zambian kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Zambian kwacha
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion1;0;milion;CZ - nominative singular, After number: 1
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion2;0;milion;CZ - nominative plural, After number: 2,3,4
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion3;0;miliony;CZ - genitive plural, After number: 5-…
@@ -1073,3 +1073,14 @@ Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} min{Space};
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Předpona čtečky karty nesmí končit na *;
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Přípona čtečky karty nesmí začínat na *;
 Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Zkopírovat do schránky;
+Net\Resto.Framework\Properties\Resources.resx|No;0;Ne;
+Net\Resto.Framework\Src\GuiCommon\Controls\DropDownListSelector.resx|Button.Text;0;Vybrat;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;Zrušit;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|labelInfo.Text;0;Probíhá vytváření výkazu...;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|$this.Text;0;Export do MS Excel;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterFromClear.Text;0;Vymazat;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterToClear.Text;0;Vymazat;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Text;0;Hledat:;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;Hledat:;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Zrušit;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;OK;
