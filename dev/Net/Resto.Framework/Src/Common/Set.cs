@@ -1,4 +1,4 @@
-// Copyright (c) 2002,2003,2004, Rudiger Klaehn
+п»ї// Copyright (c) 2002,2003,2004, Rudiger Klaehn
 // All rights reserved.
 // 
 // Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
@@ -16,7 +16,7 @@ using System.Linq;
 namespace System.Collections.Generic
 {
     [Serializable]
-    [Obsolete("Используйте HashSet<T>")]
+    [Obsolete("РСЃРїРѕР»СЊР·СѓР№С‚Рµ HashSet<T>")]
     public class Set<T> : ICollection<T>, ICollection
     {
         private struct Dummy

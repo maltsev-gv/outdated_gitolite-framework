@@ -14,10 +14,8 @@ namespace Resto.Framework.Data
         {
             if (entity == null)
                 throw new ArgumentNullException("entity");
-            if (entities.Contains(entity))
+            if (!entities.Add(entity))
                 throw new ArgumentException("Entity " + entity.GetType().Name + " with this id already exists: " + entity.Id);
-
-            entities.Add(entity);
         }
 
         public bool Remove(TEntity entity)

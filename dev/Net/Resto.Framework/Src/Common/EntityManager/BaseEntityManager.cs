@@ -356,7 +356,7 @@ namespace Resto.Framework.Data
 
                 EntityList<PersistedEntity> matchedRootEntities;
                 if (!entitiesByType.TryGetValue(rootType, out matchedRootEntities))
-                    return new List<TEntity>().AsReadOnly();
+                    return new TEntity[0].AsReadOnly();
 
                 var entitiesForSearch = entityType == rootType
                                         ? matchedRootEntities.Cast<TEntity>()
