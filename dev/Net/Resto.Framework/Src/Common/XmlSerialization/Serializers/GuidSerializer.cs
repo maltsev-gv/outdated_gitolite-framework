@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class GuidSerializer : BasePrimitiveValueTypeSerializer<Guid>
+    internal sealed class GuidSerializer : BasePrimitiveValueTypeSerializer<Guid>
     {
         [NotNull]
         [Pure]

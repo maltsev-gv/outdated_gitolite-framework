@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class XElementSerializer : BaseNullableAtomSerializer<XElement>
+    internal sealed class XElementSerializer : BaseNullableAtomSerializer<XElement>
     {
         [NotNull]
         [Pure]
