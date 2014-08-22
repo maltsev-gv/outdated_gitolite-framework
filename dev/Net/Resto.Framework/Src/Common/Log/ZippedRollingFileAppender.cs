@@ -157,7 +157,11 @@ namespace log4net.Appender
                     System.IO.File.Delete(fileName);
                 },
                 logName, TaskCreationOptions.LongRunning
-            ).ContinueWith(task => { }, TaskContinuationOptions.OnlyOnFaulted);
+            ).ContinueWith(task =>
+            {
+                // ReSharper disable once UnusedVariable
+                var ignoredException = task.Exception;
+            }, TaskContinuationOptions.OnlyOnFaulted);
         }
 
         /// <summary>
