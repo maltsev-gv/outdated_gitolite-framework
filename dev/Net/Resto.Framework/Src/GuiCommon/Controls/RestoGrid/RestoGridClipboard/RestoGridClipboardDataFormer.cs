@@ -15,7 +15,7 @@ namespace Resto.Framework.UI.Common
 
         #region IRestoClipboardDataFormer Members
 
-        public RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
+        public virtual RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
             GridView gridView)
         {
             this.gridView = gridView;
@@ -24,7 +24,7 @@ namespace Resto.Framework.UI.Common
             var columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
             var result = new RestoClipboardData();
             var selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
-            var gridDataSource = (IList) gridView.DataSource;
+            selectedRowIndexes.Sort();
             foreach (var ind in selectedRowIndexes)
             {
                 var dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
