@@ -30,6 +30,11 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             childEntities[entityId] = entity;
         }
 
+        public void ClearChildEntities()
+        {
+            childEntities.Clear();
+        }
+
         public T TryGetPersistedEntity<T>(Guid id) where T : PersistedEntity
         {
             return id != Guid.Empty ? (T)GetPersistedEntity(id, typeof(T)) : null;

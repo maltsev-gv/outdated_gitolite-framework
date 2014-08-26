@@ -3,7 +3,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class SetSerializer<T> : BaseCollectionSerializer<Set<T>, T>
+    internal sealed class SetSerializer<T> : BaseCollectionSerializer<Set<T>, T>
     {
         protected override bool ByValue
         {
@@ -16,7 +16,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class ByValueListSerializer<T> : BaseCollectionSerializer<ByValueList<T>, T> where T : PersistedEntity
+    internal sealed class ByValueListSerializer<T> : BaseCollectionSerializer<ByValueList<T>, T> where T : PersistedEntity
     {
         protected override bool ByValue
         {
@@ -29,7 +29,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class ArbitraryGenericCollectionSerializer<T, TItem> : BaseCollectionSerializer<T, TItem> where T : class, ICollection<TItem>, new()
+    internal sealed class ArbitraryGenericCollectionSerializer<T, TItem> : BaseCollectionSerializer<T, TItem> where T : class, ICollection<TItem>, new()
     {
         protected override bool ByValue
         {

@@ -7,7 +7,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class PersistedEntitySerializer<T> : BaseCompoundSerializer<T>, IPersistedEntityFactory where T : PersistedEntity
+    internal sealed class PersistedEntitySerializer<T> : BaseCompoundSerializer<T>, IPersistedEntityFactory where T : PersistedEntity
     {
         [CanBeNull]
         public override T DeepClone([CanBeNull] T value, bool byValue, [NotNull] IDeserializationContext context)
@@ -23,7 +23,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
 
             var result = (T)context.CreatePersistedEntity(value.Id, typeof(T));
-            DeepCopyFields(value, result, new AggregateDeserializationContext(context));
+            DeepCopyFields(value, result, context);
+            context.ClearChildEntities();
             context.OnDeserialized(result);
             result.AfterDeserialization();
             return result;
@@ -42,10 +43,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             if (!byValue)
             {
-                // проверяется, содержится ли объект в кэше
-                PersistedEntityCheck(value);
-                var idStr = GuidGenerator.FormatGuid(value.Id);
-                writer.WriteString(idStr);
+                writer.WriteString(GuidGenerator.FormatGuid(value.Id));
                 return;
             }
 
@@ -79,7 +77,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             var result = (T)context.CreatePersistedEntity(id, typeof(T));
 
-            ReadFields(reader, result, new AggregateDeserializationContext(context));
+            ReadFields(reader, result, context);
+            context.ClearChildEntities();
             context.OnDeserialized(result);
             result.AfterDeserialization();
             return result;
