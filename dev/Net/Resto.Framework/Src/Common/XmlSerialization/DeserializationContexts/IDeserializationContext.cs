@@ -18,6 +18,8 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 
         void SetChildEntity(Guid entityId, Entity entity);
 
+        void ClearChildEntities();
+
         [CanBeNull]
         T TryGetPersistedEntity<T>(Guid id) where T : PersistedEntity;
 

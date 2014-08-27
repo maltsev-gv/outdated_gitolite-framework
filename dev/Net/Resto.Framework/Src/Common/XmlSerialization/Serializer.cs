@@ -40,31 +40,6 @@ namespace Resto.Framework.Common.XmlSerialization
         }
         #endregion
 
-        #region Проверка PersistedEntity
-        // Делегат по умолчанию для проверки PersistedEntity.
-        private static readonly Action<PersistedEntity> DefaultPersistedEntityCheck = entity => { };
-
-        // Перегруженный делегат для проверки PersistedEntity.
-        private static Action<PersistedEntity> overridenPersistedEntityCheck;
-
-        /// <summary>
-        /// Инициализация делегата для проверки PersistedEntity.
-        /// </summary>
-        /// <param name="check"></param>
-        public static void OverridePersistedEntityCheck(Action<PersistedEntity> check)
-        {
-            overridenPersistedEntityCheck = check;
-        }
-
-        /// <summary>
-        /// Делегат для проверки PersistedEntity.
-        /// </summary>
-        protected static Action<PersistedEntity> PersistedEntityCheck
-        {
-            get { return overridenPersistedEntityCheck ?? DefaultPersistedEntityCheck; }
-        }
-        #endregion
-
         #region Игнорируемые поля
         protected static readonly Dictionary<Type, HashSet<FieldInfo>> TypesWithIgnoredFields = new Dictionary<Type, HashSet<FieldInfo>>();
 

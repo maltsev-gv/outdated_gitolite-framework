@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class RMSColorSerializer : BasePrimitiveValueTypeSerializer<Color>
+    internal sealed class RMSColorSerializer : BasePrimitiveValueTypeSerializer<Color>
     {
         [NotNull]
         [Pure]
