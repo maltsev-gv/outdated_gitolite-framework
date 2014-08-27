@@ -294,6 +294,8 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
+    <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
@@ -368,7 +370,6 @@
     <Compile Include="Src\Common\DisposableObject.cs" />
     <Compile Include="Src\Common\EntityManager\EntityEventListeners.cs" />
     <Compile Include="Src\Common\EntityManager\EntityManager.cs" />
-    <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
     <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
@@ -489,7 +490,7 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
-    <Compile Include="Src\Common\XmlSerialization\UninitializedEntitiesAfterDeserializationException.cs" />
+    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandAloneDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />

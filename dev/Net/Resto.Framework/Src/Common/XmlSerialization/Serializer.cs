@@ -230,7 +230,7 @@ namespace Resto.Framework.Common.XmlSerialization
 
         public static T Deserialize<T>(XmlReader reader, bool byValue)
         {
-            return Deserialize<T>(reader, new SimpleDeserializationContext(EntityManager.INSTANCE), byValue);
+            return Deserialize<T>(reader, new SimpleDeserializationContext(EntityManager.EntitiesProvider), byValue);
         }
 
         public static T Deserialize<T>(XmlReader reader, IDeserializationContext context, bool byValue)
@@ -402,7 +402,7 @@ namespace Resto.Framework.Common.XmlSerialization
             // ReSharper restore CompareNonConstrainedGenericWithNull
 
             var serializer = SerializersManager.GetSerializer(obj.GetType());
-            var clone = serializer.DeepClone(obj, true, new UpdateDeserializationContext(EntityManager.INSTANCE));
+            var clone = serializer.DeepClone(obj, true, new UpdateDeserializationContext(EntityManager.EntitiesProvider));
             Debug.Assert(clone != null);
             return (T)clone;
         }

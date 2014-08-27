@@ -1,44 +1,63 @@
-using Resto.Framework.Common;
+using System;
+using System.Diagnostics;
+
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Data
 {
     public static class EntityManager
     {
-        private static IBaseEntityManager instance;
+        [CanBeNull]
+        private static IEntitiesProviderFactory entitiesProviderFactory;
 
-        private static EntityManagerAbstractFactory entityManagerFactory;
-        public static EntityManagerAbstractFactory EntityManagerFactory
+        [CanBeNull]
+        public static IEntitiesProviderFactory EntitiesProviderFactory
         {
-            get
-            {
-                if (entityManagerFactory == null)
-                    throw new RestoException("EntityManagerFactory is null");
-                return entityManagerFactory;
-            }
-            set
-            {
-                entityManagerFactory = value;
-            }
+            get { return entitiesProviderFactory; }
+            set { entitiesProviderFactory = value; }
         }
 
+        [CanBeNull]
+        private static IEntitiesProvider entitiesProvider;
+        [CanBeNull]
+        private static IBaseEntityManager entityManager;
 
         public static void ResetInstance()
         {
-            instance = EntityManagerFactory.CreateInstance();
+            if (entitiesProviderFactory == null)
+                throw new InvalidOperationException("Entity provider factory has not been setted.");
+
+            entitiesProvider = entitiesProviderFactory.Create();
+            entityManager = entitiesProvider as IBaseEntityManager;
         }
 
+        [NotNull]
+        public static IEntitiesProvider EntitiesProvider
+        {
+            get
+            {
+                if (entitiesProvider == null)
+                    ResetInstance();
+
+                Debug.Assert(entitiesProvider != null);
+
+                return entitiesProvider;
+            }
+        }
+
+        [NotNull]
         public static IBaseEntityManager INSTANCE
         {
             get
             {
-                if (instance == null)
-                {
+                if (entitiesProvider == null)
                     ResetInstance();
-                }
-                return instance;
+
+                if (entityManager == null)
+                    throw new InvalidOperationException("Entity provider does not implement IBaseEntityManager interface.");
+
+                return entityManager;
             }
         }
-
     }
-
 }

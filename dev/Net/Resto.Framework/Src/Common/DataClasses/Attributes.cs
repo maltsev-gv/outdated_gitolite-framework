@@ -48,33 +48,16 @@ namespace Resto.Framework.Data
     public sealed class DontSerializeIfDefaultValueAttribute : Attribute
     {}
 
-    public class Transient : Attribute
+    public class TransientAttribute : Attribute
     {}
 
-    public class EnumClass : Attribute
+    public class EnumClassAttribute : Attribute
     {}
 
-    public class RootEntity : Attribute
-    {
-        private readonly bool cached;
+    public class RootEntityAttribute : Attribute
+    {}
 
-        public RootEntity()
-        {
-            cached = true;
-        }
-
-        public RootEntity(bool cached)
-        {
-            this.cached = cached;
-        }
-
-        public bool Cached
-        {
-            get { return cached; }
-        }
-    }
-
-    public class HasDefaultValue : Attribute
+    public class HasDefaultValueAttribute : Attribute
     {}
 
     public class DataClassAttribute : Attribute

@@ -10,7 +10,7 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.Data
 {
-    public interface IBaseEntityManager
+    public interface IBaseEntityManager : IEntitiesProvider
     {
         /// <summary>
         /// Текущая версия PE
@@ -34,7 +34,7 @@ namespace Resto.Framework.Data
         [CanBeNull]
         ParsedEntitiesUpdate LoadEntites();
         /// <summary>
-        /// Разбирает оновление пришедшее с сервера
+        /// Разбирает обновление, пришедшее с сервера
         /// </summary>
         /// <param name="update">Апдейт</param>
         /// <returns>Разобранные PE</returns>
@@ -66,10 +66,10 @@ namespace Resto.Framework.Data
         /// <returns></returns>
         bool Contains(PersistedEntity entity);
         /// <summary>
-        /// Получение не типизированного объекта из EM
+        /// Получение нетипизированного объекта из EM
         /// </summary>
         /// <param name="id"></param>
-        /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
+        /// <exception cref="RestoException">Если был передан Id объекта, который отсутствует в кэше</exception>
         /// <returns></returns>
         [NotNull]
         PersistedEntity Get(Guid id);
@@ -248,6 +248,21 @@ namespace Resto.Framework.Data
             }
         }
 
+        public PersistedEntity TryGet(Guid id)
+        {
+            accessLock.EnterReadLock();
+            try
+            {
+                PersistedEntity entity;
+                entities.TryGetValue(id, out entity);
+                return entity;
+            }
+            finally
+            {
+                accessLock.ExitReadLock();
+            }
+        }
+
         [NotNull]
         public virtual PersistedEntity Get(Guid id)
         {
@@ -290,7 +305,7 @@ namespace Resto.Framework.Data
             var rootType = entityType;
             while (rootType != null)
             {
-                if (rootType.IsDefined(typeof(RootEntity), false))
+                if (rootType.IsDefined(typeof(RootEntityAttribute), false))
                     return rootType;
 
                 rootType = rootType.BaseType;

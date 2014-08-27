@@ -99,7 +99,7 @@ namespace Resto.Framework.Common.XmlSerialization
             if (type.IsEnum)
                 return CreateGenericTypeSerializer(typeof(EnumSerializer<>), type);
 
-            if (type.IsDefined(typeof(EnumClass), false))
+            if (type.IsDefined(typeof(EnumClassAttribute), false))
                 return CreateGenericTypeSerializer(typeof(EnumClassSerializer<>), type);
 
             if (typeof(IDictionary).IsAssignableFrom(type))

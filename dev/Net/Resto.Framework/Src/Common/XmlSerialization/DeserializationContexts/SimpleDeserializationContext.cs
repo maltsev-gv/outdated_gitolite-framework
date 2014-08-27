@@ -8,14 +8,14 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
     {
         private readonly bool supportDifferentEntitiesWithEmptyId;
         [NotNull]
-        private readonly IBaseEntityManager entityManager;
+        private readonly IEntitiesProvider entitiesProvider;
 
-        public SimpleDeserializationContext([NotNull] IBaseEntityManager entityManager, bool supportDifferentEntitiesWithEmptyId = false)
+        public SimpleDeserializationContext([NotNull] IEntitiesProvider entitiesProvider, bool supportDifferentEntitiesWithEmptyId = false)
         {
-            if (entityManager == null)
-                throw new ArgumentNullException("entityManager");
+            if (entitiesProvider == null)
+                throw new ArgumentNullException("entitiesProvider");
 
-            this.entityManager = entityManager;
+            this.entitiesProvider = entitiesProvider;
             this.supportDifferentEntitiesWithEmptyId = supportDifferentEntitiesWithEmptyId;
         }
 
@@ -26,7 +26,7 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 
         public override PersistedEntity GetPersistedEntity(Guid id, [NotNull] Type type)
         {
-            return entityManager.Get(id);
+            return entitiesProvider.Get(id);
         }
 
         public override void SetChildEntity(Guid entityId, Entity entity)
