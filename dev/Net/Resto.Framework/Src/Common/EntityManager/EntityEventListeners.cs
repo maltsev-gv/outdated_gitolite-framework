@@ -1,5 +1,7 @@
 using System;
 
+using JetBrains.Annotations;
+
 namespace Resto.Framework.Data
 {
     public enum EntityEventType
@@ -61,9 +63,11 @@ namespace Resto.Framework.Data
     {
         private readonly EntityEventListener listener;
 
-        public EntityEventListenersNoGenImpl(EntityEventListener listener)
+        public EntityEventListenersNoGenImpl([NotNull] EntityEventListener listener)
         {
-            if (listener == null) throw new NullReferenceException("listener == null");
+            if (listener == null)
+                throw new ArgumentNullException("listener");
+
             this.listener = listener;
         }
 
@@ -74,7 +78,8 @@ namespace Resto.Framework.Data
 
         public override bool Equals(object obj)
         {
-            return obj is EntityEventListenersNoGenImpl && listener.Equals(((EntityEventListenersNoGenImpl)obj).listener);
+            var other = obj as EntityEventListenersNoGenImpl;
+            return other != null && listener.Equals(other.listener);
         }
 
         public override int GetHashCode()
@@ -90,9 +95,11 @@ namespace Resto.Framework.Data
     {
         private readonly EntityEventListener<T> listener;
 
-        public EntityEventListenersNoGenImpl(EntityEventListener<T> listener)
+        public EntityEventListenersNoGenImpl([NotNull] EntityEventListener<T> listener)
         {
-            if (listener == null) throw new NullReferenceException("listener == null");
+            if (listener == null)
+                throw new ArgumentNullException("listener");
+
             this.listener = listener;
         }
 
@@ -103,7 +110,8 @@ namespace Resto.Framework.Data
 
         public override bool Equals(object obj)
         {
-            return obj is EntityEventListenersNoGenImpl<T> && listener.Equals(((EntityEventListenersNoGenImpl<T>)obj).listener);
+            var other = obj as EntityEventListenersNoGenImpl<T>;
+            return other != null && listener.Equals(other.listener);
         }
 
         public override int GetHashCode()
@@ -111,5 +119,4 @@ namespace Resto.Framework.Data
             return listener.GetHashCode();
         }
     }
-
 }
