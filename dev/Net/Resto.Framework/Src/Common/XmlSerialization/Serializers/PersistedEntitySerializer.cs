@@ -43,6 +43,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             if (!byValue)
             {
+                // проверяется, содержится ли объект в кэше
+                PersistedEntityCheck(value);
                 writer.WriteString(GuidGenerator.FormatGuid(value.Id));
                 return;
             }
