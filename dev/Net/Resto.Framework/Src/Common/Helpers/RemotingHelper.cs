@@ -8,15 +8,12 @@ using System.Runtime.Remoting.Channels.Ipc;
 using System.Security.Principal;
 using System.Threading;
 using JetBrains.Annotations;
-using log4net;
 
 namespace Resto.Framework.Common
 {
     public static class RemotingHelper
     {
         #region Shared Members
-
-        private static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(RemotingHelper));
         private static readonly Dictionary<string, Mutex> CreatedMutexes = new Dictionary<string, Mutex>();
 
         #endregion Shared Members
@@ -100,7 +97,7 @@ namespace Resto.Framework.Common
 
             CreatedMutexes.Add(channelName, mutex);
 
-            Log.DebugFormat("Type {0} has been registered on channel {1} as interface {2}", typeof(TService).Name, "", typeof(TInterface).Name);
+            LogFactory.Instance.GetLogger(typeof(RemotingHelper)).DebugFormat("Type {0} has been registered on channel {1} as interface {2}", typeof(TService).Name, "", typeof(TInterface).Name);
         }
 
         [NotNull]
