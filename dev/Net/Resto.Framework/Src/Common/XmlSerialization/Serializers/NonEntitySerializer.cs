@@ -7,7 +7,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class NonEntitySerializer<T> : BaseCompoundSerializer<T> where T : class
+    internal sealed class NonEntitySerializer<T> : BaseCompoundSerializer<T> where T : class
     {
         public NonEntitySerializer()
         {
