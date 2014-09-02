@@ -13,27 +13,27 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         #endregion
 
         #region Ctor
-        public SerializationMetadata([NotNull] Type defaultCollectionItemType)
+        internal SerializationMetadata([NotNull] Type defaultCollectionItemType)
         {
             Debug.Assert(defaultCollectionItemType != null);
 
             this.defaultCollectionItemType = defaultCollectionItemType;
         }
 
-        public static SerializationMetadata Empty
+        internal static SerializationMetadata Empty
         {
             get { return new SerializationMetadata(); }
         }
         #endregion
 
         #region Props
-        public bool IsDefaultCollectionItemType
+        internal bool IsDefaultCollectionItemType
         {
             get { return defaultCollectionItemType != null; }
         }
 
         [NotNull]
-        public Type DefaultCollectionItemType
+        internal Type DefaultCollectionItemType
         {
             get
             {

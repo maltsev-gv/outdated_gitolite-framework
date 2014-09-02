@@ -17,7 +17,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class DoubleSerializer : BasePrimitiveValueTypeSerializer<double>
+    internal sealed class DoubleSerializer : BasePrimitiveValueTypeSerializer<double>
     {
         [NotNull]
         [Pure]
@@ -35,7 +35,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class DecimalSerializer : BasePrimitiveValueTypeSerializer<decimal>
+    internal sealed class DecimalSerializer : BasePrimitiveValueTypeSerializer<decimal>
     {
         [NotNull]
         [Pure]
@@ -53,7 +53,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class ByteSerializer : BasePrimitiveValueTypeSerializer<Byte>
+    internal sealed class ByteSerializer : BasePrimitiveValueTypeSerializer<Byte>
     {
         [Pure]
         protected override byte DeserializeFromString([NotNull] string text)
@@ -64,7 +64,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class FloatSerializer : BasePrimitiveValueTypeSerializer<float>
+    internal sealed class FloatSerializer : BasePrimitiveValueTypeSerializer<float>
     {
         [NotNull]
         [Pure]
@@ -82,7 +82,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class IntSerializer : BasePrimitiveValueTypeSerializer<int>
+    internal sealed class IntSerializer : BasePrimitiveValueTypeSerializer<int>
     {
         [Pure]
         protected override int DeserializeFromString([NotNull] string text)
@@ -93,7 +93,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
     }
 
-    public sealed class LongSerializer : BasePrimitiveValueTypeSerializer<long>
+    internal sealed class LongSerializer : BasePrimitiveValueTypeSerializer<long>
     {
         [Pure]
         protected override long DeserializeFromString([NotNull] string text)
