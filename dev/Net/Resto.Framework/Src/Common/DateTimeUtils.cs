@@ -174,7 +174,8 @@ namespace Resto.Framework.Common
         /// </summary>
         public static DateTime FirstDayOfWeek(this DateTime day)
         {
-            return day.AddDays(-GetDayOfWeekNumber(day.DayOfWeek)).Date;
+            int delta = CultureInfo.CurrentUICulture.DateTimeFormat.FirstDayOfWeek - day.DayOfWeek;
+            return day.AddDays(delta).Date;
         }
 
         /// <summary>

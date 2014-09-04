@@ -40,7 +40,6 @@ namespace Resto.Framework.UI.Common
             set { stateSaver.OnGetActualObject = value; }
         }
 
-
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GridColumnSortInfo[] IdColumns { get; set; }
 
@@ -58,9 +57,13 @@ namespace Resto.Framework.UI.Common
             set { allowPaste = value; }
         }
 
+        #endregion Properties
+
+        #region Events
+
         public event RowCellStyleEventHandler AfterRowCellStyle;
 
-        #endregion Properties
+        #endregion
 
         #region Constructor
 
