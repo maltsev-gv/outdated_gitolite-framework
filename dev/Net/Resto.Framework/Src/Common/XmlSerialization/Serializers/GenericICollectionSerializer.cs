@@ -7,7 +7,7 @@ using Resto.Framework.Common.XmlSerialization.SerializationContexts;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class GenericICollectionSerializer<T> : ISerializer<ICollection<T>>
+    internal sealed class GenericICollectionSerializer<T> : ISerializer<ICollection<T>>
     {
         #region Fields
         [NotNull]

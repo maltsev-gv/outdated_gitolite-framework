@@ -279,12 +279,6 @@
   <data name="XmlHelperImpossibleSaveFile" xml:space="preserve">
     <value>Невозможно сохранить файл {0}:{1}</value>
   </data>
-  <data name="XmlValidatorFileIsNotFound" xml:space="preserve">
-    <value>Файл '{0}' не найден</value>
-  </data>
-  <data name="XmlValidatorImpossibleDownloadXMLDocument" xml:space="preserve">
-    <value>Невозможно загрузить XML документ: {0}</value>
-  </data>
   <data name="SubscribedControlWrapAddControlMustBeInheritedFrom" xml:space="preserve">
     <value>Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common.</value>
   </data>

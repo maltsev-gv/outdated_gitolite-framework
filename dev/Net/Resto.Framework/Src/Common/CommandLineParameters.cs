@@ -59,9 +59,10 @@ namespace Resto.Framework.Common
         public override string ToString()
         {
             var sb = new StringBuilder();
-            parameters
-                .Where(parameter => !parameter.Value.IsNullOrWhiteSpace())
-                .ForEach(parameter => sb.AppendFormat(parameter.Value.Contains(' ') ? "/{0}=\"{1}\" " : "/{0}={1} ", parameter.Key, parameter.Value));
+            foreach (var kvp in parameters.Where(parameter => !parameter.Value.IsNullOrWhiteSpace()))
+            {
+                sb.AppendFormat(kvp.Value.Contains(' ') ? "/{0}=\"{1}\" " : "/{0}={1} ", kvp.Key, kvp.Value);
+            }
             return sb.ToString(0, sb.Length - 1);
         }
     }

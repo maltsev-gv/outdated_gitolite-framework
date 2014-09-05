@@ -5,7 +5,11 @@
 ' wmic bios get serialnumber
 '
 
+' Print padded line
 Sub writeLine(columnSize, line)
+    If IsNull(line) Then
+        line = ""
+    End If
     WScript.Echo line & String(columnSize - Len(line), " ")
 End Sub
 

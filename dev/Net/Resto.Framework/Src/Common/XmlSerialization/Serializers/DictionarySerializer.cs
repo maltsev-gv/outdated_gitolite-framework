@@ -10,7 +10,7 @@ using Resto.Framework.Common.XmlSerialization.Serializers.Wrappers;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class DictionarySerializer<T, TKey, TValue> : BaseReferenceTypeSerializer<T> where T : class, IDictionary<TKey, TValue>, new()
+    internal sealed class DictionarySerializer<T, TKey, TValue> : BaseReferenceTypeSerializer<T> where T : class, IDictionary<TKey, TValue>, new()
     {
         private const string KeyTag = "k";
         private const string ValTag = "v";
