@@ -274,7 +274,7 @@ namespace Resto.Framework.Common.Print.Tags
             ITape tape, int maxLinesCount, int columnsCount)
         {
             var buffer = new StringBuilder();
-            var useLeftToRightMarkDefault = tape.RightToLeftSupported && tape.Fonts.Font0.Esc.IsEmpty() && tape.Fonts.Font1.Esc.IsEmpty() && tape.Fonts.Font2.Esc.IsEmpty();
+            var useLeftToRightMarkDefault = tape.RightToLeftSupported && tape.Fonts.Font0.Esc.IsNullOrEmpty() && tape.Fonts.Font1.Esc.IsNullOrEmpty() && tape.Fonts.Font2.Esc.IsNullOrEmpty();
             for (var i = 0; i < maxLinesCount; i++)
             {
                 // добавляем смену шрифта только для самой внутренней таблицы
