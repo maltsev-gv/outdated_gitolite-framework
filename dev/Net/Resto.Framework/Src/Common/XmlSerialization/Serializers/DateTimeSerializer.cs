@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class DateTimeSerializer : BasePrimitiveValueTypeSerializer<DateTime>
+    internal sealed class DateTimeSerializer : BasePrimitiveValueTypeSerializer<DateTime>
     {
         private static readonly DateTimeFormatInfo WriteFormatInfo = new DateTimeFormatInfo { FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fffzzz" };
         private static readonly DateTimeFormatInfo ReadFormatInfo = new DateTimeFormatInfo { FullDateTimePattern = "yyyy-MM-dd'T'HH:mm:ss.fff", ShortDatePattern = "yyyy-MM-dd" };
