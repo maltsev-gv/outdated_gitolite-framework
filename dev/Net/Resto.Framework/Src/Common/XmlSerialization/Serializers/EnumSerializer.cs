@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class EnumSerializer<T> : BasePrimitiveValueTypeSerializer<T> where T : struct 
+    internal sealed class EnumSerializer<T> : BasePrimitiveValueTypeSerializer<T> where T : struct 
     {
         private const string OldSeparator = "|";
         private readonly Dictionary<T, string> valueToString;

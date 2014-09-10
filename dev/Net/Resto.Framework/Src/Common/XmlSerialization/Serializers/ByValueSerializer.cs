@@ -8,7 +8,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class ByValueSerializer<T> : BaseSerializer<ByValue<T>> where T : CachedEntity
+    internal sealed class ByValueSerializer<T> : BaseSerializer<ByValue<T>> where T : CachedEntity
     {
         [CanBeNull]
         private readonly ISerializer<T> valueSerializer;
