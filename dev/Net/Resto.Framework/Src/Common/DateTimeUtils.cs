@@ -175,7 +175,7 @@ namespace Resto.Framework.Common
             {
                 age--;
             }
-            return age;
+            return age < 0 ? 0 : age;
         }
 
         /// <summary>

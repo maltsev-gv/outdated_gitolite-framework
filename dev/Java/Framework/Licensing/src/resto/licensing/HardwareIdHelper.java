@@ -1,11 +1,16 @@
 package resto.licensing;
 
+import com.google.common.base.Function;
+import com.google.common.collect.Iterators;
 import com.google.common.collect.Lists;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
 import org.intellij.lang.annotations.PrintFormat;
+import resto.RestoException;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -16,24 +21,43 @@ import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
+import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * TODO при следующем изменении алгоритма hardwareId применять StringUtils.deleteWhitespace(data) перед getBytes;
+ * Изменения синхронизировать с newHardwareId.jsp!
  *
  * @see /service/maintance/newHardwareId.jsp
  */
 public class HardwareIdHelper {
     private static final Logger LOG;
     private static final MessageDigest DIGEST;
+    private static final Charset TERMINAL_CHARSET;
 
     private static final List<String> MAC_ADDRESSES = Lists.newArrayList();
     private static String hardwareInfo = null;
+
+    /**
+     * Шаблон правильного вывода wmic.exe.
+     * Успешный запуск wmic.exe от неуспешного нельзя отличить по формальным признакам.
+     */
+    private static final Pattern WMIC_EXE_PATTERN = Pattern.compile(
+        "SerialNumber[ ]*  [\r\n]+" +
+        "[0-9a-zA-Z]*[ ]*  [\r\n]+" +
+        "ProcessorId[ ]*  [\r\n]+" +
+        "[0-9a-zA-Z]*[ ]*  [\r\n]+" +
+        "SerialNumber[ ]*  [\r\n]+" +
+        "[0-9a-zA-Z ]*[ ]*  [\r\n]+");
 
     static {
         //Нельзя гарантировать, что LOG4J будет доступен, т.к. этот класс используется в LicenseGenerator
@@ -50,15 +74,10 @@ public class HardwareIdHelper {
         }
         LOG = logger;
 
-        String info;
-        try {
-            info = getHardwareInfoUsingWmiConsole();
-        } catch (RuntimeException e) {
-            log("wmic.exe not found (%s), using fallback mode...", e.getMessage());
-            info = getHardwareInfoUsingWmiApi();
-        }
-        log("hardwareInfo:%n%s", info);
-        hardwareInfo = info;
+        // TODO: найти способ определять кодировку терминала Windows. Hint: это НЕ file.encoding.
+        TERMINAL_CHARSET = Charset.forName("CP866");
+
+        hardwareInfo = getHardwareInfo();
 
         try {
             DIGEST = MessageDigest.getInstance("MD5");
@@ -163,20 +182,79 @@ public class HardwareIdHelper {
     }
 
     /**
+     * <ol>
+     * <li>Eсли wmic.exe нет (как на windows xp), или vbasic не сработал ---
+     * пользуемся другим оставшимся вариантом.</li>
+     * <li>Если wmic.exe и vbasic дают одинаковый результат --- пользуемся им.</li>
+     * <li>Если результат разный, пользуемся wmic.exe.</li>
+     * </ol>
+     * <p/>
+     * Хотя вызов api через vbasic надежнее, нам нужно, чтобы результат совпадал со старыми версиями.
+     */
+    public static String getHardwareInfo() {
+        Set<String> infoVersions = new LinkedHashSet<>();
+
+        try {
+            infoVersions.add(getHardwareInfoUsingWmiApi());
+        } catch (RuntimeException e) {
+            log("wmic api call failed:%n%s", e.getMessage());
+        }
+
+        try {
+            infoVersions.add(getHardwareInfoUsingWmiConsole());
+        } catch (RuntimeException e) {
+            log("wmic.exe call failed:%n%s", e.getMessage());
+        }
+
+        Iterator<String> iterator = infoVersions.iterator();
+
+        if (!iterator.hasNext()) {
+            throw new RestoException("Cannot get hardware info. See full.log for details.");
+        }
+
+        String info = iterator.next();
+
+        if (iterator.hasNext()) {
+            log("Ambiguous hardwareInfo!%nUsing:%n%s%nIgnoring:%n%s",
+                info,
+                StringUtils.join(
+                    Iterators.transform(iterator, new Function<String, String>() {
+                        @Override
+                        public String apply(String input) {
+                            return StringEscapeUtils.escapeJava(input);
+                        }
+                    }), System.lineSeparator()));
+        } else {
+            log("hardwareInfo:%n%s", StringEscapeUtils.escapeJava(info));
+        }
+
+        return info;
+    }
+
+    /**
      * wmic.exe отсутствует в Windows XP Home и Windows XP Embedded POS Ready 2009.
      *
      * @since 3.6
      */
     public static String getHardwareInfoUsingWmiConsole() {
-        return getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber") +
-               getPropertyFromCmd("wmic", "cpu", "get", "processorid") +
-               getPropertyFromCmd("wmic", "bios", "get", "serialnumber");
+        String info =
+            getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber") +
+            getPropertyFromCmd("wmic", "cpu", "get", "processorid") +
+            getPropertyFromCmd("wmic", "bios", "get", "serialnumber");
+
+        if (!WMIC_EXE_PATTERN.matcher(info).matches()) {
+            throw new RestoException("wmic output is corrupted, ignoring:%n%s",
+                StringEscapeUtils.escapeJava(info));
+        }
+
+        return info;
     }
 
     /**
      * Имитируем вывод консольной команды wmic. Она делает две гадости:
      * 1) Дополняет пробелами до фиксированной ширины выводимые значения и названия колонок
      * 2) Использует в качестве разделителя строк дикую комбинацию \r\r\n
+     * 3) Причем на Windows XP разделители другие
      * <p/>
      * WMI и VBScript есть во всех поддерживаемых нами версиях windows.
      */
@@ -200,6 +278,12 @@ public class HardwareIdHelper {
             }
             String vbsOutput = getPropertyFromCmd("cscript", "//Nologo", vbsFile.getAbsolutePath());
             vbsOutput = vbsOutput.replaceAll("\r\n", "\r\r\n");
+
+            // вывод wmic.exe получается разным на XP и семерке
+            if ("Windows XP".equals(System.getProperty("os.name"))) {
+                vbsOutput = vbsOutput.replaceAll("\r\r\n\r\r\n", "\r\r\n\r\n");
+            }
+
             return vbsOutput;
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -243,11 +327,17 @@ public class HardwareIdHelper {
             process.getOutputStream().close();
 
             // читаем все в строку - с именем параметра, его значением и переносами строк
-            //noinspection UnnecessaryLocalVariable
-            String paramValue = IOUtils.toString(process.getInputStream());
+            String paramValue = IOUtils.toString(process.getInputStream(), TERMINAL_CHARSET.name());
+            String errorValue = IOUtils.toString(process.getErrorStream(), TERMINAL_CHARSET.name());
+            int exitValue = process.waitFor();
+
+            if ((exitValue != 0) || !errorValue.isEmpty()) {
+                throw new RestoException("Command execution failed (exit code %d):%n%s%n%s",
+                    exitValue, errorValue, paramValue);
+            }
 
             return paramValue;
-        } catch (IOException e) {
+        } catch (InterruptedException | IOException e) {
             throw new RuntimeException(e);
         }
     }

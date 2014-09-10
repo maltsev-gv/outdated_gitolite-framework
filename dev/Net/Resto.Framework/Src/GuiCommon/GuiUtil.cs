@@ -356,33 +356,39 @@ namespace Resto.Framework.Common
         /// <param name="icon">Иконка диалога</param>
         /// <param name="defaultButton">Индекс кнопки по умолчанию в массиве <see cref="buttons"/></param>
         /// <returns>Результат нажатия</returns>
-        public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-            DialogResult[] buttons, Icon icon, int defaultButton)
+        public static DialogResult ShowMessageBox(
+            IWin32Window owner, 
+            string text, 
+            string caption,
+            DialogResult[] buttons, 
+            Icon icon, 
+            int defaultButton)
         {
-            var form = new XtraMessageBoxForm();
+            using (var form = new XtraMessageBoxForm())
+            {
+                form.KeyDown +=
+                    (sender, e) =>
+                        {
+                            if (e.KeyCode == Keys.Escape)
+                            {
+                                form.DialogResult = DialogResult.No;
+                                form.Close();
+                            }
+                        };
 
-            form.KeyDown +=
-                (sender, e) =>
-                {
-                    if (e.KeyCode == Keys.Escape)
-                    {
-                        form.DialogResult = DialogResult.No;
-                        form.Close();
-                    }
-                };
+                var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
 
-            var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
+                // Контекстное меню для возможности копирование текста из MessageBox
+                var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
+                form.ContextMenu = new ContextMenu(new[] { item });
 
-            // Контекстное меню для возможности копирование текста из MessageBox
-            var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
-            form.ContextMenu = new ContextMenu(new[] { item });
+                form.FormBorderStyle = FormBorderStyle.FixedSingle;
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.ControlBox = true;
+                form.Tag = args;
 
-            form.FormBorderStyle = FormBorderStyle.FixedSingle;
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ControlBox = true;
-            form.Tag = args;
-
-            return form.ShowMessageBoxDialog(args);
+                return form.ShowMessageBoxDialog(args);
+            }
         }
 
         /// <summary>

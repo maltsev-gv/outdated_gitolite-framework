@@ -313,43 +313,43 @@
     <value>копеек</value>
   </data>
   <data name="RusRubIikoNetNumber" xml:space="preserve">
-    <value>Рубль iiko.NET</value>
+    <value>Рубль iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNet1" xml:space="preserve">
-    <value>рубль iiko.NET</value>
+    <value>рубль iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNet2" xml:space="preserve">
-    <value>рубля iiko.NET</value>
+    <value>рубля iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNet3" xml:space="preserve">
-    <value>рублей iiko.NET</value>
+    <value>рублей iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNet4" xml:space="preserve">
-    <value>рублях iiko.NET</value>
+    <value>рублях iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNet5" xml:space="preserve">
-    <value>рубли iiko.NET</value>
+    <value>рубли iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetAccusativeMany" xml:space="preserve">
-    <value>рубли iiko.NET</value>
+    <value>рубли iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetAccusativeOne" xml:space="preserve">
-    <value>рубль iiko.NET</value>
+    <value>рубль iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetDativeMany" xml:space="preserve">
-    <value>рублям iiko.NET</value>
+    <value>рублям iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetDativeOne" xml:space="preserve">
-    <value>рублю iiko.NET</value>
+    <value>рублю iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetInstrumentalMany" xml:space="preserve">
-    <value>рублями iiko.NET</value>
+    <value>рублями iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetInstrumentalOne" xml:space="preserve">
-    <value>рублем iiko.NET</value>
+    <value>рублем iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetPrepositionalOne" xml:space="preserve">
-    <value>рубле iiko.NET</value>
+    <value>рубле iiko.net</value>
   </data>
   <data name="CurrencyConverterRubIikoNetKop1" xml:space="preserve">
     <value>копейка</value>
@@ -361,43 +361,43 @@
     <value>копеек</value>
   </data>
   <data name="UkrainianHryvniaIikoNetNumber" xml:space="preserve">
-    <value>Гривна iiko.NET</value>
+    <value>Гривна iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNet1" xml:space="preserve">
-    <value>гривна iiko.NET</value>
+    <value>гривна iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNet2" xml:space="preserve">
-    <value>гривни iiko.NET</value>
+    <value>гривни iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNet3" xml:space="preserve">
-    <value>гривней iiko.NET</value>
+    <value>гривней iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNet4" xml:space="preserve">
-    <value>гривнах iiko.NET</value>
+    <value>гривнах iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNet5" xml:space="preserve">
-    <value>гривны iiko.NET</value>
+    <value>гривны iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetAccusativeMany" xml:space="preserve">
-    <value>гривны iiko.NET</value>
+    <value>гривны iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetAccusativeOne" xml:space="preserve">
-    <value>гривна iiko.NET</value>
+    <value>гривна iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetDativeMany" xml:space="preserve">
-    <value>гривнам iiko.NET</value>
+    <value>гривнам iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetDativeOne" xml:space="preserve">
-    <value>гривне iiko.NET</value>
+    <value>гривне iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetInstrumentalMany" xml:space="preserve">
-    <value>гривнами iiko.NET</value>
+    <value>гривнами iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetInstrumentalOne" xml:space="preserve">
-    <value>гривной iiko.NET</value>
+    <value>гривной iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetPrepositionalOne" xml:space="preserve">
-    <value>гривне iiko.NET</value>
+    <value>гривне iiko.net</value>
   </data>
   <data name="CurrencyConverterUahIikoNetKop1" xml:space="preserve">
     <value>копейка</value>
@@ -1011,7 +1011,7 @@
   <data name="CdfNumber" xml:space="preserve">
     <value>Конголезский франк</value>
   </data>
-  <data name="ВамNumber" xml:space="preserve">
+  <data name="BamNumber" xml:space="preserve">
     <value>Конвертируемая марка</value>
   </data>
   <data name="GelNumber" xml:space="preserve">
@@ -2571,28 +2571,28 @@
   <data name="CurrencyConverterBgnKop3" xml:space="preserve">
     <value>стотинкок</value>
   </data>
-  <data name="CurrencyConverterВам1" xml:space="preserve">
+  <data name="CurrencyConverterBam1" xml:space="preserve">
     <value>марка</value>
   </data>
-  <data name="CurrencyConverterВам2" xml:space="preserve">
+  <data name="CurrencyConverterBam2" xml:space="preserve">
     <value>марки</value>
   </data>
-  <data name="CurrencyConverterВам3" xml:space="preserve">
+  <data name="CurrencyConverterBam3" xml:space="preserve">
     <value>маркок</value>
   </data>
-  <data name="CurrencyConverterВам4" xml:space="preserve">
+  <data name="CurrencyConverterBam4" xml:space="preserve">
     <value>марках</value>
   </data>
-  <data name="CurrencyConverterВам5" xml:space="preserve">
+  <data name="CurrencyConverterBam5" xml:space="preserve">
     <value>марки</value>
   </data>
-  <data name="CurrencyConverterВамKop1" xml:space="preserve">
+  <data name="CurrencyConverterBamKop1" xml:space="preserve">
     <value>фенинг</value>
   </data>
-  <data name="CurrencyConverterВамKop2" xml:space="preserve">
+  <data name="CurrencyConverterBamKop2" xml:space="preserve">
     <value>фенинга</value>
   </data>
-  <data name="CurrencyConverterВамKop3" xml:space="preserve">
+  <data name="CurrencyConverterBamKop3" xml:space="preserve">
     <value>фенингов</value>
   </data>
   <data name="CurrencyConverterGel1" xml:space="preserve">

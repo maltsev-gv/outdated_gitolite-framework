@@ -45,8 +45,11 @@ namespace Resto.Framework.UI.Common
     public class RestoGrid : GridControl
     {
         #region Constants
-        public const string EXTENDED = "extended";
 
+        /// <summary>
+        /// Tag расширенного режима
+        /// </summary>
+        public const string EXTENDED = "extended";
 
         #endregion
 

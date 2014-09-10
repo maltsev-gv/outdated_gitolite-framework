@@ -92,12 +92,18 @@ namespace Resto.Framework.UI.Common
             {
                 foreach (var obj in pastedRecords)
                 {
-                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
+                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste)
+                        {
+                            Item = obj
+                        };
                     
                     clipboard.BeforePasteObject(data);
 
                     if (!data.Cancel)
                     {
+                        // Так как, при обработке события AfterPasteRecord, dataSource может меняться, 
+                        // устанавливаем корректный индекс перед началом вставки
+                        fRowIndex = Math.Min(fRowIndex, gridView.RowCount - 1);
                         dataSource.Insert(fRowIndex, obj);
                         fRowIndex++;
                         var ind = dataSource.IndexOf(obj);
