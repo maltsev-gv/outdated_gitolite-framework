@@ -6,7 +6,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class EnumClassSerializer<T> : BaseNullableAtomSerializer<T> where T : class
+    internal sealed class EnumClassSerializer<T> : BaseNullableAtomSerializer<T> where T : class
     {
         private readonly Func<string, T> parse;
         private readonly Func<T, string> getValue;

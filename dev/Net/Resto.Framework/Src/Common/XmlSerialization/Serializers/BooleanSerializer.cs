@@ -3,7 +3,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class BooleanSerializer : BasePrimitiveValueTypeSerializer<bool>
+    internal sealed class BooleanSerializer : BasePrimitiveValueTypeSerializer<bool>
     {
         [NotNull]
         [Pure]

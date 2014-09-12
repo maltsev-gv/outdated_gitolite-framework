@@ -7,7 +7,7 @@ using Resto.Framework.Common.XmlSerialization.SerializationContexts;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class NullableValueTypeSerializer<T> : BaseSerializer<T?> where T : struct
+    internal sealed class NullableValueTypeSerializer<T> : BaseSerializer<T?> where T : struct
     {
         [NotNull]
         private readonly ISerializer<T> serializer;
