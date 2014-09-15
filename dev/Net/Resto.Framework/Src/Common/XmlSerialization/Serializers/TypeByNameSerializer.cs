@@ -5,7 +5,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class TypeByNameSerializer : BaseNullableAtomSerializer<Type>
+    internal sealed class TypeByNameSerializer : BaseNullableAtomSerializer<Type>
     {
         [NotNull]
         [Pure]

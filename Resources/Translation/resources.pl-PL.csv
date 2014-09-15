@@ -1,0 +1,1086 @@
+﻿Key;Revision;Value;Comment
+Net\Resto.Framework\Properties\CurrencyResources.resx|AedNumber;0;Dirham (ZEA);nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AfnNumber;0;Afgani;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AllNumber;0;Lek;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AngNumber;0;Gulden antylski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AoaNumber;0;Kwanza;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ArmeniaNumber;0;Dram armeński;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ArsNumber;0;Peso argentyńskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AudNumber;0;Dolar australijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AwgNumber;0;Gulden arubijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|AznNumber;0;Manat azerbejdżański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BbdNumber;0;Dolar barbadoski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BdtNumber;0;Taka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BelarusNumber;0;Rubel białoruski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BgnNumber;0;Lewa bułgarska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BhdNumber;0;Dinar bahrajński;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BifNumber;0;Frank burundyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BmdNumber;0;Dolar bermudzki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BndNumber;0;Dolar brunejski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BobNumber;0;Boliviano;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BrlNumber;0;Real brazylijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BsdNumber;0;Dinar bahamski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BtnNumber;0;Ngultrum;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BwpNumber;0;Pula;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BzdNumber;0;Dolar belizejski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CadNumber;0;Dolar kanadyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CdfNumber;0;Frank kongijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ChfNumber;0;Frank szwajcarski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ChineseNumber;0;Juan chiński;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ClpNumber;0;Peso chilijskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CopNumber;0;Peso kolumbijskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CrcNumber;0;Colon kostarykański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CupNumber;0;Peso kubańskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop1;0;fils;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop2;0;fils;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAedKop3;0;filsów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn1;0;afgani;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn2;0;afgani;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn3;0;afgani;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn4;0;afgani;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfn5;0;afgani;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop1;0;pulów;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop2;0;pula;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAfnKop3;0;pulów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll1;0;lek;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll2;0;lek;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll3;0;lek;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll4;0;lek;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAll5;0;lek;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop1;0;qindarka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop2;0;qindarka;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAllKop3;0;qindarka;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd1;0;dram;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd2;0;dram;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd3;0;dram;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd4;0;dram;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAmd5;0;dram;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa1;0;kwanza;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa2;0;kwanza;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa3;0;kwanza;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa4;0;kwanza;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoa5;0;kwanza;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop1;0;centym;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop2;0;centym;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAoaKop3;0;centym;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg1;0;gulden;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg2;0;gulden;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg3;0;guldenów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg4;0;guldenów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAwg5;0;guldenów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn1;0;manat;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn2;0;manat;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn3;0;manatów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn4;0;manatów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAzn5;0;manatów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop1;0;gopik;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop2;0;gopik;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterAznKop3;0;gopików;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt1;0;taka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt2;0;taka;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt3;0;taka;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt4;0;taka;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdt5;0;taka;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop1;0;pice;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop2;0;pice;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBdtKop3;0;pice;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn1;0;lew;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn2;0;lew;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn3;0;lewów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn4;0;lewów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn5;0;lewów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop1;0;stotinka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop2;0;stotinek;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop3;0;stotinek;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd1;0;dinar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd2;0;dinar;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd3;0;dinarów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd4;0;dinarów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhd5;0;dinarów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop1;0;fils;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop2;0;fils;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBhdKop3;0;filsów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBillion1;0;miliard;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBillion2;0;miliard;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBillion3;0;miliardy;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob1;0;boliviano;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob2;0;boliviano;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob3;0;boliviano;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob4;0;boliviano;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBob5;0;boliviano;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl1;0;real;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl2;0;real;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl3;0;reali;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl4;0;reali;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBrl5;0;reali;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn1;0;ngultrum;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn2;0;ngultrum;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn3;0;ngultrum;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn4;0;ngultrum;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtn5;0;ngultrum;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop1;0;chetrum;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop2;0;chetrum;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBtnKop3;0;chetrum;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp1;0;pula;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp2;0;pula;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp3;0;pulów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp4;0;pulów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwp5;0;pula;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop1;0;thebe;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop2;0;thebe;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBwpKop3;0;thebe;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConvertercCurrencyNotRegistered;0;Waluta '{0} nie została zarejestrowana;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny1;0;juan;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny2;0;juan;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny3;0;juan;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny4;0;juan;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCny5;0;juan;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop1;0;mao;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop2;0;mao;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCnyKop3;0;mao;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc1;0;colonów;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc2;0;colonów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc3;0;colon;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc4;0;colonów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCrc5;0;colonów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve1;0;escudo;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve2;0;escudo;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve3;0;escudo;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve4;0;escudo;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCve5;0;escudo;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop1;0;halerzy;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop2;0;halerz;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterCzkKop3;0;halerzy;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk1;0;korona;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk2;0;koron;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk3;0;koron;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk4;0;koron;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkk5;0;koron;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop1;0;oera;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop2;0;oera;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDkkKop3;0;oera;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop1;0;centym;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop2;0;centymów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterDzdKop3;0;centymów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp1;0;funt;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp2;0;funt;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp3;0;funtów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp4;0;funtów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgp5;0;funtów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop1;0;piastr;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop2;0;piastr;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEgpKop3;0;piastrów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn1;0;nafka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn2;0;nafka;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn3;0;nafka;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn4;0;nafka;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterErn5;0;nafka;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb1;0;birr;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb2;0;birr;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb3;0;birr;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb4;0;birrów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEtb5;0;birr;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur1;0;euro;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur2;0;euro;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur3;0;euro;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur4;0;euro;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEur5;0;euro;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop1;0;eurocent;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop2;0;eurocentów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterEurKop3;0;eurocentów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel1;0;lari;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel2;0;lari;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel3;0;lari;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel4;0;lari;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel5;0;lari;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop1;0;tetri;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop2;0;tetri;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGelKop3;0;tetri;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs1;0;cedi;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs2;0;cedi;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs3;0;cedi;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs4;0;cedi;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhs5;0;cedi;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop1;0;pesewa;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop2;0;pesewa;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGhsKop3;0;pesewa;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd1;0;dalasi;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd2;0;dalasi;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd3;0;dalasi;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd4;0;dalasi;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmd5;0;dalasi;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop1;0;butut;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop2;0;butut;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGmdKop3;0;butut;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq1;0;quetzal;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq2;0;quetzal;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq3;0;quetzal;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq4;0;quetzal;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGtq5;0;quetzal;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl1;0;lempira;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl2;0;lempirów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl3;0;lempirów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl4;0;lempirów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHnl5;0;lempirów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk1;0;kuna;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk2;0;kun;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk3;0;kun;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk4;0;kun;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrk5;0;kun;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop1;0;lipa;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop2;0;lip;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHrkKop3;0;lip;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg1;0;gourde;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg2;0;gourde;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg3;0;gourde;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg4;0;gourde;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHtg5;0;gourde;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf1;0;forint;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf2;0;forint;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf3;0;forintów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf4;0;forintów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHuf5;0;forintów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop1;0;filler;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop2;0;filler;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterHufKop3;0;fillerów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr1;0;rupia;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr2;0;rupii;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr3;0;rupii;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr4;0;rupii;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdr5;0;rupii;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop1;0;seng;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop2;0;seng;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIdrKop3;0;sengów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls1;0;szekel;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls2;0;szekel;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls3;0;szekelów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls4;0;szekelów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIls5;0;szekelów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop1;0;agora;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop2;0;agora;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIlsKop3;0;agor;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr1;0;rupia;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr2;0;rupii;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr3;0;rupii;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr4;0;rupii;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInr5;0;rupii;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop1;0;pice;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop2;0;pice;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterInrKop3;0;pice;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr1;0;rial;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr2;0;rial;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr3;0;rialów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr4;0;rialów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrr5;0;rialów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop1;0;dinar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop2;0;dinar;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterIrrKop3;0;dinarów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy1;0;jen;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy2;0;jen;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy3;0;jen;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy4;0;jen;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpy5;0;jen;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop1;0;seng;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop2;0;seng;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterJpyKop3;0;seng;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs1;0;som;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs2;0;som;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs3;0;somów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs4;0;somów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgs5;0;somów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop1;0;tyiyn;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop2;0;tyiyn;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKgsKop3;0;tyiynów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr1;0;riel;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr2;0;rielów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr3;0;rielów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr4;0;rielów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKhr5;0;rielów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw1;0;won;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw2;0;wonów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw3;0;wonów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw4;0;wonów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpw5;0;wonów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop1;0;chon;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop2;0;chon;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKpwKop3;0;chonów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt1;0;tenge;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt2;0;tenge;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt3;0;tenge;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt4;0;tenge;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKzt5;0;tenge;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop1;0;tiyn;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop2;0;tiyn;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterKztKop3;0;tiyn;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak1;0;kip;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak2;0;kip;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak3;0;kipów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak4;0;kipów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLak5;0;kipów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop1;0;at;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop2;0;at;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLakKop3;0;at;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr1;0;rupia;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr2;0;rupii;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr3;0;rupii;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr4;0;rupii;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLkr5;0;rupii;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl1;0;loti;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl2;0;loti;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl3;0;loti;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl4;0;loti;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLsl5;0;loti;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop1;0;sente;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop2;0;sente;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLslKop3;0;sente;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl1;0;lit;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl2;0;lit;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl3;0;litów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl4;0;litów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLtl5;0;litów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl1;0;łat;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl2;0;łat;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl3;0;łatów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl4;0;łatów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLvl5;0;łatów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop1;0;dirham;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop2;0;dirham;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterLydKop3;0;dirhamów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad1;0;dirham;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad2;0;dirham;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad3;0;dirhamów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad4;0;dirhamów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMad5;0;dirhamów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop1;0;centym;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop2;0;centym;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMadKop3;0;centymów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl1;0;lej;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl2;0;lej;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl3;0;lej;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl4;0;lej;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdl5;0;lej;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop1;0;bani;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop2;0;bani;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMdlKop3;0;bani;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga1;0;ariary;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga2;0;ariary;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga3;0;ariary;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga4;0;ariary;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMga5;0;ariary;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop1;0;iraimbilanja;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop2;0;iraimbilanja;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMgaKop3;0;iraimbilanja;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion1;0;milion;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion2;0;milion;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion3;0;miliony;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMinus;0;minus;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd1;0;denar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd2;0;denar;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd3;0;denarów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd4;0;denarów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkd5;0;denarów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop1;0;deni;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop2;0;deni;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMkdKop3;0;deni;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk1;0;kiatów;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk2;0;kiat;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk3;0;kiatów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk4;0;kiatów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmk5;0;kiatów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop1;0;pya;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop2;0;pya;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMmkKop3;0;pya;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt1;0;tugrik;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt2;0;tugrik;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt3;0;tugrików;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt4;0;tugrików;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMnt5;0;tugrików;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop1;0;mongo;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop2;0;mongo;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMntKop3;0;mongo;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop1;0;pataca;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop2;0;pataca;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop3;0;pataca;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop4;0;pataca;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMop5;0;pataca;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop1;0;avo;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop2;0;avo;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMopKop3;0;avo;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro1;0;ugija;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro2;0;ugija;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro3;0;ugija;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro4;0;ugija;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMro5;0;ugija;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop1;0;khoum;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop2;0;khoum;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMroKop3;0;khoum;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr1;0;rupia;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr2;0;rupii;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr3;0;rupii;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr4;0;rupii;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvr5;0;rupii;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop1;0;laari;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop2;0;laari;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMvrKop3;0;laari;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk1;0;kwacha;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk2;0;kwacha;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk3;0;kwacha;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk4;0;kwacha;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwk5;0;kwacha;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop1;0;tambala;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop2;0;tambala;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMwkKop3;0;tambala;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr1;0;ringgit;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr2;0;ringgit;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr3;0;ringgitów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr4;0;ringgitów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMyr5;0;ringgitów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn1;0;metical;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn2;0;metical;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn3;0;meticali;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn4;0;meticali;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMzn5;0;meticali;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn1;0;naira;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn2;0;naira;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn3;0;nair;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn4;0;nair;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgn5;0;naira;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop1;0;kobo;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop2;0;kobo;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNgnKop3;0;kobo;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio1;0;cordoba;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio2;0;cordoba;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio3;0;cordob;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio4;0;cordob;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterNio5;0;cordoba;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop1;0;baiza;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop2;0;baiza;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop3;0;baiza;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab1;0;balboa;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab2;0;balboa;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab3;0;balboa;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab4;0;balboa;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPab5;0;balboa;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop1;0;centesimo;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop2;0;centesimo;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPabKop3;0;centesimo;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen1;0;sol;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen2;0;sol;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen3;0;soli;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen4;0;soli;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPen5;0;soli;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk1;0;kina;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk2;0;kina;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk3;0;kina;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk4;0;kina;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgk5;0;kina;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop1;0;toea;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop2;0;toea;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPgkKop3;0;toea;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp1;0;peso;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp2;0;peso;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp3;0;peso;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp4;0;peso;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhp5;0;peso;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop1;0;centavo;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop2;0;centavo;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPhpKop3;0;centavo;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln1;0;złoty;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln2;0;złoty;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln3;0;złotych;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln4;0;złotych;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPln5;0;złotych;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop1;0;grosz;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop2;0;grosz;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPlnKop3;0;groszy;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg1;0;guarani;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg2;0;guarani;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg3;0;guarani;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg4;0;guarani;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterPyg5;0;guarani;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop1;0;para;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop2;0;para;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRsdKop3;0;para;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub1;0;rubel;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub2;0;rubli;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub3;0;rubli;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub4;0;rubli;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRub5;0;rubli;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubAccusativeMany;0;rubli;accusative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubAccusativeOne;0;rubel;accusative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubDativeMany;0;rubli;dative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubDativeOne;0;rubel;dative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet1;0;iiko.NET rubel;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet2;0;iiko.NET rubel;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet3;0;iiko.NET ruble;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet4;0;iiko.NET ruble;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet5;0;iiko.NET ruble;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetAccusativeMany;0;iiko.NET ruble;accusative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetAccusativeOne;0;iiko.NET rubel;accusative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeMany;0;iiko.NET ruble;dative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeOne;0;iiko.NET rubel;dative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalMany;0;iiko.NET ruble;ablative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalOne;0;iiko.NET rubel;ablative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop1;0;kopiejek;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop2;0;kopiejek;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop3;0;kopiejek;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetPrepositionalOne;0;iiko.NET rubel;prepositional singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubInstrumentalMany;0;rubli;ablative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubInstrumentalOne;0;rubel;ablative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop1;0;kopiejek;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop2;0;kopiejek;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop3;0;kopiejek;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubPrepositionalOne;0;rubel;prepositional singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf1;0;frank;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf2;0;frank;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf3;0;franków;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf4;0;franków;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwf5;0;franków;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop1;0;centym;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop2;0;centymów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRwfKop3;0;centymów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar1;0;siyal;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar2;0;siyal;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar3;0;siyalów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar4;0;siyalów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSar5;0;siyalów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop1;0;halala;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop2;0;halala;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSarKop3;0;halala;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop1;0;pens;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop2;0;pens;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSgdKop3;0;pensów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll1;0;leone;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll2;0;leone;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll3;0;leone;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll4;0;leone;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSll5;0;leone;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos1;0;szyling;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos2;0;szyling;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos3;0;szylingów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos4;0;szylingów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSos5;0;szylingów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd1;0;dobra;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd2;0;dobra;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd3;0;dobr;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd4;0;dobr;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterStd5;0;dobra;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl1;0;lilangeni;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl2;0;lilangeni;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl3;0;lilangeni;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl4;0;lilangeni;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterSzl5;0;lilangeni;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb1;0;bat;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb2;0;bat;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb3;0;batów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb4;0;batów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThb5;0;batów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop1;0;satang;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop2;0;satang;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThbKop3;0;satangów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThousand1;0;tysiąc;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThousand2;0;tysiące;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterThousand3;0;tysięcy;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs1;0;somoni;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs2;0;somoni;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs3;0;somoni;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs4;0;somoni;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjs5;0;somoni;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop1;0;diram;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop2;0;diram;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTjsKop3;0;diramów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop1;0;tenesi;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop2;0;tenesi;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTmtKop3;0;tenesi;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop1;0;milim;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop2;0;milim;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop3;0;milimów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop1;0;pa'anga;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop2;0;pa'anga;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop3;0;pa'anga;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop4;0;pa'anga;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTop5;0;pa'anga;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop1;0;seniti;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop2;0;seniti;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTopKop3;0;seniti;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTrilliard1;0;biliard;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTrilliard2;0;biliard;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTrilliard3;0;biliardy;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTrillion1;0;bilion;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTrillion2;0;bilion;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTrillion3;0;biliony;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry1;0;lira;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry2;0;lir;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry3;0;lir;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry4;0;lir;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTry5;0;lir;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop1;0;kurus;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop2;0;kurus;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTryKop3;0;kurusów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah1;0;hrywna;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah2;0;hrywna;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah3;0;hrywna;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah4;0;hrywna;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah5;0;hrywna;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet1;0;iiko.NET hrywna;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet2;0;iiko.NET hrywna;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet3;0;iiko.NET hrywien;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet4;0;iiko.NET hrywien;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet5;0;iiko.NET hrywna;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeMany;0;iiko.NET hrywna;accusative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeOne;0;iiko.NET hrywna;accusative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeMany;0;iiko.NET hrywien;dative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeOne;0;iiko.NET hrywna;dative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalMany;0;iiko.NET hrywien;ablative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalOne;0;iiko.NET hrywna;ablative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;kopiejka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop2;0;kopiejka;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;kopiejek;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetPrepositionalOne;0;iiko.NET hrywna;prepositional singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd1;0;dolar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd2;0;dolarów;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd3;0;dolarów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd4;0;dolarów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd5;0;dolarów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop1;0;cent;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop2;0;centy;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsdKop3;0;centy;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs1;0;sum;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs2;0;sum;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs3;0;sum;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs4;0;sum;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUzs5;0;sum;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef1;0;boliwar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef2;0;boliwar;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef3;0;boliwar;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef4;0;boliwar;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVef5;0;boliwar;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd1;0;dong;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd2;0;dong;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd3;0;dongów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd4;0;dongów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVnd5;0;dongów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop1;0;hao;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop2;0;hao;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVndKop3;0;hao;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv1;0;bata;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv2;0;bata;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv3;0;bata;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv4;0;bata;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterVuv5;0;bata;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst1;0;tala;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst2;0;tala;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst3;0;tala;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst4;0;tala;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWst5;0;tala;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop1;0;senе;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop2;0;senе;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterWstKop3;0;senе;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop1;0;fils;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop2;0;fils;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterYerKop3;0;filsów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar1;0;rand;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar2;0;rand;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar3;0;randów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar4;0;randów;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar5;0;randów;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZero;0;zero;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop1;0;ngwee;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop2;0;ngwee;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop3;0;ngwee;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam1;0;marka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam2;0;marka;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam3;0;marek;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam4;0;marek;prepositional plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam5;0;marka;nominative plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop1;0;fenig;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop2;0;fenig;genitive singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop3;0;fenigów;genitive plural
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber1;0;jeden;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber10;0;dziesięć;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber100;0;sto;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber10i;0;dziesięć;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber11;0;jedenaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber12;0;dwanaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber13;0;trzynaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber14;0;czternaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber15;0;piętnaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber16;0;szesnaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber17;0;siedemnaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber18;0;osiemnaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber19;0;dziewiętnaście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber2;0;dwa;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber20;0;dwadzieścia;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber200;0;dwieście;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber3;0;trzy;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber30;0;trzydzieści;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber300;0;trzysta;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber4;0;cztery;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber40;0;czterdzieści;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber400;0;czterysta;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber5;0;pięć;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber50;0;pięćdziesiąt;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber500;0;pięćset;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber6;0;sześć;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber60;0;sześćdziesiąt;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber600;0;sześćset;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber7;0;siedem;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber70;0;siedemdziesiąt;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber700;0;siedemset;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber8;0;osiem;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber80;0;osiemdziesiąt;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber800;0;osiemset;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber9;0;dziewięć;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber90;0;dziewięćdziesiąt;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber900;0;dziewięćset;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberOneFem;0;jeden;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberParemeterCantBeNegative;0;Parametr nie może mieć ujemnej wartości;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberTwoFem;0;dwa;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CveNumber;0;Escudo zielonoprzylądkowe;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|CzkNumber;0;Korona czeska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|DjfNumber;0;Frank dżibutyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|DkkNumber;0;Korona duńska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|DopNumber;0;Peso dominikańskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|DzdNumber;0;Dinar algierski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|EgpNumber;0;Funt egipski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ErnNumber;0;Nakfa;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|EtbNumber;0;Birr etiopski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|EuroNumber;0;Euro;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|FjdNumber;0;Dolar fidżijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|FkpNumber;0;Fund falklandzki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GbpNumber;0;Funt brytyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GelNumber;0;Lari;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GhsNumber;0;Cedi;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GipNumber;0;Funt gibraltarski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GmdNumber;0;Dalasi;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GnfNumber;0;Frank gwinejski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GtqNumber;0;Quetzal;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|GydNumber;0;Dolar gujański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|HkdNumber;0;Dolar hongkoński;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|HnlNumber;0;Lempira;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|HrkNumber;0;Kuna chorwacka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|HtgNumber;0;Gourde;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|HufNumber;0;Forint;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|IdrNumber;0;Rupia;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|IlsNumber;0;Nowy szekel izraelski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|InrNumber;0;Rupia indyjska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|IqdNumber;0;Dinar iracki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|IrrNumber;0;Rial irański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|IskNumber;0;Korona islandzka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|JmdNumber;0;Dolar jamajski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|JodNumber;0;Dinar jordański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|JpyNumber;0;Jen;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KesNumber;0;Szyling kenijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KgsNumber;0;Som;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KhrNumber;0;Riel;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KmfNumber;0;Frank komoryjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KpwNumber;0;Won północnokoreański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KrwNumber;0;Won;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KwdNumber;0;Dinar kuwejcki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KydNumber;0;Dolar kajmański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|KztNumber;0;Tenge;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LakNumber;0;Kip;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LbpNumber;0;Funt libański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LkrNumber;0;Rupia Sri Lanki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LrdNumber;0;Dolar liberyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LslNumber;0;Loti;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LtlNumber;0;Lit litewski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LvlNumber;0;Łat łotewski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|LydNumber;0;Dinar libijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MadNumber;0;Dirham marokański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MgaNumber;0;Ariary malgaskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MkdNumber;0;Denar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MmkNumber;0;Kiat;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MntNumber;0;Tugrik;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MoldovaNumber;0;Lej mołdawski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MopNumber;0;Pataca Makau;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MroNumber;0;Ugija;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MurNumber;0;Rupia maurytyjska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MvrNumber;0;Rupia malediwska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MwkNumber;0;Kwacha;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MxnNumber;0;Peso meksykańskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MyrNumber;0;Ringgit malajski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|MznNumber;0;Metical;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|NadNumber;0;Dolar namibijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|NgnNumber;0;Naira;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|NioNumber;0;Córdoba;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|NokNumber;0;Korona norweska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|NprNumber;0;Rupia nepalska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|NzdNumber;0;Dolar nowozelandzki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|OmrNumber;0;Rial omański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PabNumber;0;Balboa;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PenNumber;0;Nowy sol;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PgkNumber;0;Kina;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PhpNumber;0;Peso filipińskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PkrNumber;0;Rupia pakistańska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PlnNumber;0;Złoty;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|PygNumber;0;Guarani;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|QarNumber;0;Rial katarski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|RonNumber;0;Nowy lej;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|RsdNumber;0;Dinar serbski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|RusNumber;0;Rubel rosyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|RusRubIikoNetNumber;0;iiko.NET rubel;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|RusWoKopNumber;0;Rubel rosyjski bez kopiejek;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|RwfNumber;0;Frank rwandyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SarNumber;0;Rial saudyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SbdNumber;0;Dolar salomoński;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ScrNumber;0;Rupia seszelska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SdgNumber;0;Funt sudański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SekNumber;0;Korona szwedzka;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SgdNumber;0;Dolar singapurski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShpNumber;0;Funt Św. Heleny;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SllNumber;0;Leone;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SosNumber;0;Szyling somalijski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SrdNumber;0;Dolar surinamski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|StdNumber;0;Dobra;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SypNumber;0;Funt syryjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|SzlNumber;0;Lilangeni;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ThbNumber;0;Bat;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TjsNumber;0;Somoni;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TmtNumber;0;Nowy manat;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TndNumber;0;Dinar tunezyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TopNumber;0;Pa'anga;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TryNumber;0;Funt turecki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TtdNumber;0;Dolar Trynidad i Tobago;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TwdNumber;0;Nowy dolar tajwański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|TzsNumber;0;Szyling tanzański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|UgxNumber;0;Szyling ugandyjski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|UkrainianHryvniaIikoNetNumber;0;iiko.NET hrywna;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|UkrainianNumber;0;Hrywna ukraińska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|USANumber;0;Dolar amerykański;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|UyuNumber;0;Peso urugwajskie;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|UzbekistanNumber;0;Som uzbecki;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|VefNumber;0;Boliwar;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|VndNumber;0;Dong;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|VuvNumber;0;Bata;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|WstNumber;0;Tala;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|XafNumber;0;Frank CFA ВЕАС;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|XcdNumber;0;Dolar wschodniokaraibski;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|XofNumber;0;Frank CFA ВCЕАO;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|XpfNumber;0;Frank CFP;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|YerNumber;0;Rial jemeński;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ZarNumber;0;Rand;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ZmkNumber;0;Kwacha zambijska;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|ZwlNumber;0;Dolar Zimbabwe;nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BamNumber;0;Marka zamienna;nominative singular
+Net\Resto.Framework\Properties\Resources.resx|Add;0;Dodaj...;
+Net\Resto.Framework\Properties\Resources.resx|Algorithm;0;Algorytm;
+Net\Resto.Framework\Properties\Resources.resx|All;0;Wszystko;
+Net\Resto.Framework\Properties\Resources.resx|Apply;0;Zastosuj;
+Net\Resto.Framework\Properties\Resources.resx|BaseTabManagerCloseAll;0;Zamknij wszystkie;
+Net\Resto.Framework\Properties\Resources.resx|BaseTabManagerCloseAllExceptCurrent;0;Zamknij wszystkie poza bieżącym;
+Net\Resto.Framework\Properties\Resources.resx|BaseTabManagerNoRightsToViewInformation;0;Twoje uprawnienia nie pozwalają na wyświetlenie tych informacji.;
+Net\Resto.Framework\Properties\Resources.resx|Cancellation;0;Anuluj;
+Net\Resto.Framework\Properties\Resources.resx|ChildObjectConverter_ConvertTo;0;[nie określono wartości];
+Net\Resto.Framework\Properties\Resources.resx|Clean;0;Wyczyść;
+Net\Resto.Framework\Properties\Resources.resx|ClearAllAction;0;Wyczyść wszystko;
+Net\Resto.Framework\Properties\Resources.resx|CloseAction;0;Zamknij;
+Net\Resto.Framework\Properties\Resources.resx|Copy;0;Kopiuj;
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperDataSectionNotFound;0;Brak sekcji danych;
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperFileProcessingError;0;Błąd przy przetwarzaniu pliku: {0};
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperInvalidFileFormat;0;Błędny format pliku.;
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperInvalidFileFormatAttributeNotFound;0;Błędny format pliku: nie znaleziono atrybutu '{0}'.;
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperInvalidFileFormatCanNotInterpretValue;0;Błędny format pliku: niezrozumiała wartość '{0}'.;
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperInvalidXMLFormat;0;Nieprawidłowy format XML:{0};
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperUnknownContainerVersion;0;Niezdefiniowana wersja kontenera '{0}';
+Net\Resto.Framework\Properties\Resources.resx|CryptoContainerHelperUnsupportedAttributeValue;0;Nieobsługiwana wartość '{0}' atrybutu '{1}';
+Net\Resto.Framework\Properties\Resources.resx|Cut;0;Wytnij;
+Net\Resto.Framework\Properties\Resources.resx|DayForm1;0;dzień;nominative singular
+Net\Resto.Framework\Properties\Resources.resx|DayForm2;0;dnia;genitive singular
+Net\Resto.Framework\Properties\Resources.resx|DayForm3;0;dni;genitive plural
+Net\Resto.Framework\Properties\Resources.resx|DbiEnvironmentBDELibraryNotFoundTryReinstallApplication;0;Nie można znaleźć biblioteki BDE. Spróbuj zainstalować aplikację ponownie.;
+Net\Resto.Framework\Properties\Resources.resx|DbiEnvironmentParadoxDriverInitializationError;0;Błąd inicjalizacji sterownika Paradox.{0}Być może działają inne wymagające go aplikacje (np. UCS StoreHouse ImportRK).{0}Zamknij je i spróbuj ponownie.{0}{0}Kod błędu:;
+Net\Resto.Framework\Properties\Resources.resx|DefaultConfirmationDialogCaption;0;Potwierdzenie;
+Net\Resto.Framework\Properties\Resources.resx|Delete;0;Usuń...;
+Net\Resto.Framework\Properties\Resources.resx|Developments;0;Zdarzenia;
+Net\Resto.Framework\Properties\Resources.resx|Edit;0;Edytuj...;
+Net\Resto.Framework\Properties\Resources.resx|EncryptionOptions;0;Ustawienia szyfrowania;
+Net\Resto.Framework\Properties\Resources.resx|ErrorMessageCaption;0;Błąd;
+Net\Resto.Framework\Properties\Resources.resx|ExcelExportControlDefaultExportErrorMessage;1;Eksport niemożliwy. Liczba kolumn przekracza dozwoloną wartość maksymalną - 256.;
+Net\Resto.Framework\Properties\Resources.resx|ExcelExportControlMaxColumnErrorMessage;0;Eksport niemożliwy. Liczba kolumn przekracza dozwoloną wartość maksymalną - 256.;
+Net\Resto.Framework\Properties\Resources.resx|ExcelExportControlNoDataForExport;0;brak danych do wyeksportowania;
+Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLS;0;Eksportuj do XLS;
+Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLSX;0;Eksportuj do XLSX;
+Net\Resto.Framework\Properties\Resources.resx|ExcelFilesPostprocessorFailedOpenFile;0;Nie można otworzyć pliku/plików:;
+Net\Resto.Framework\Properties\Resources.resx|ExportToMSExcel;0;Eksportuj do MS Excel;
+Net\Resto.Framework\Properties\Resources.resx|FieldChooserDefault;0;Domyślnie;
+Net\Resto.Framework\Properties\Resources.resx|FieldChooserEnterNewColumnName;0;Podaj nową nazwę kolumny:;
+Net\Resto.Framework\Properties\Resources.resx|FieldChooserOptimalWidth;0;Szerokość optymalna;
+Net\Resto.Framework\Properties\Resources.resx|FieldChooserRename;0;Zmień nazwę...;
+Net\Resto.Framework\Properties\Resources.resx|GuiUtilContinueWithUnsavedDataMessage;0;Niezapisane zmiany zostaną utracone. Kontynuować?;
+Net\Resto.Framework\Properties\Resources.resx|GuiUtilInfoMessageCaption;0;Komunikat;
+Net\Resto.Framework\Properties\Resources.resx|GuiUtilSaveDataQuestionMessage;0;Zapisać zmiany?;
+Net\Resto.Framework\Properties\Resources.resx|GuiUtilWarningMessageCaption;0;Ostrzeżenie;
+Net\Resto.Framework\Properties\Resources.resx|HelpFileNameIsNull;0;{0} nie może być puste.;
+Net\Resto.Framework\Properties\Resources.resx|HelpHelperClassMustBeInitialize;0;Klasę należy zainicjować wywołaniem metody Initialize().;
+Net\Resto.Framework\Properties\Resources.resx|HelpHelperShowPopupRestaurantSettings;1;Konfiguracja;
+Net\Resto.Framework\Properties\Resources.resx|IncorrectlyEnteredData;0;Wprowadzono nieprawidłowe dane;
+Net\Resto.Framework\Properties\Resources.resx|InputError;0;Błąd wprowadzania;
+Net\Resto.Framework\Properties\Resources.resx|Key;0;Klawisz;
+Net\Resto.Framework\Properties\Resources.resx|KodosRDProcessor_SerialPortDataReceivedPrefix;0;Prefiks KODOS nie może kończyć się *;
+Net\Resto.Framework\Properties\Resources.resx|KodosRDProcessor_SerialPortDataReceivedSuffix;0;Sufiks KODOS nie może zaczynać się *;
+Net\Resto.Framework\Properties\Resources.resx|MsHtmlHelperBook;0;Pionowo;
+Net\Resto.Framework\Properties\Resources.resx|MsHtmlHelperBook1;0;Pi&onowo;
+Net\Resto.Framework\Properties\Resources.resx|MsHtmlHelperLandscape;0;Poziomo;
+Net\Resto.Framework\Properties\Resources.resx|MsHtmlHelperLandscape1;0;Po&ziomo;
+Net\Resto.Framework\Properties\Resources.resx|MsHtmlHelperPageSetup;0;Parametry strony;
+Net\Resto.Framework\Properties\Resources.resx|OfficeHelperInformation;0;Informacja;
+Net\Resto.Framework\Properties\Resources.resx|OfficeHelperNoAnyApplicationAssociatedWithThatFileType;0;Być może nie zainstalowano aplikacji powiązanych z tym typem plików.;
+Net\Resto.Framework\Properties\Resources.resx|OfficeHelperOpenFolderWithSavedFile;0;Otworzyć folder, w którym zapisano plik?;
+Net\Resto.Framework\Properties\Resources.resx|OK;0;OK;
+Net\Resto.Framework\Properties\Resources.resx|OlapHelperNo;0;Nie;
+Net\Resto.Framework\Properties\Resources.resx|OlapHelperYes;0;Tak;
+Net\Resto.Framework\Properties\Resources.resx|Paste;0;Wklej;
+Net\Resto.Framework\Properties\Resources.resx|PCSCSmartCardReaderDeviceError;0;Błąd urządzenia. {0};
+Net\Resto.Framework\Properties\Resources.resx|RecordedUsingAStandardTypeOfMetadata;0;Zarejestrowano właściwość zależności '{0}', korzystając ze standardowego typu metadanych, ale nie ma ona zdefiniowanego wrapera w formie właściwości publicznej. Zdefiniuj wraper lub użyj typu metadanych 'HandleChangesPropertyMetadata'.;
+Net\Resto.Framework\Properties\Resources.resx|ReducedDay;0;{0} d{Space};
+Net\Resto.Framework\Properties\Resources.resx|ReducedHour;0;{0} h{Space};
+Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} min{Space};
+Net\Resto.Framework\Properties\Resources.resx|Refresh;0;Aktualizuj;
+Net\Resto.Framework\Properties\Resources.resx|ReportGenerationIsPerformed;0;Trwa tworzenie raportu...;
+Net\Resto.Framework\Properties\Resources.resx|RepositoryItemRestoTextEditEnteredIncorrectData;0;Wprowadzono nieprawidłowe dane;
+Net\Resto.Framework\Properties\Resources.resx|RepositoryItemRestoTextEditInputError;0;Błąd wprowadzania;
+Net\Resto.Framework\Properties\Resources.resx|RestoDoubleListName;0;Nazwa;
+Net\Resto.Framework\Properties\Resources.resx|RestoGridClipboardDataCellFormerError;0;Brak wspólnej reguły pozwalającej wykonać tę operację. Użyj zdarzenia BeforeCuttingObject. Błąd: {0};
+Net\Resto.Framework\Properties\Resources.resx|RestoGridEmpty;0;Lista jest pusta;
+Net\Resto.Framework\Properties\Resources.resx|RestoGridViewDragColumnTitlesToGroupData;0;Przeciągnij tu tytuły kolumn, według których powinny być klasyfikowane dane;
+Net\Resto.Framework\Properties\Resources.resx|Save;0;Zapisz;
+Net\Resto.Framework\Properties\Resources.resx|Search;0;Szukaj:;
+Net\Resto.Framework\Properties\Resources.resx|Select;0;Wybierz;
+Net\Resto.Framework\Properties\Resources.resx|SelectAllAction;0;Zaznacz wszystko;
+Net\Resto.Framework\Properties\Resources.resx|SpecificParameters;0;Ustawienia wybranego algorytmu szyfrowania;
+Net\Resto.Framework\Properties\Resources.resx|SubscribedControlWrapAddControlMustBeInheritedFrom;0;Dodawane elementy sterujące muszą być dziedziczone po BaseEdit BaseCheckedListBoxControl z DevExpress.XtraEditors lub implementować interfejs IChangeable z Resto.Framework.UI.Common.;
+Net\Resto.Framework\Properties\Resources.resx|TheListIsEmpty;0;Lista jest pusta;
+Net\Resto.Framework\Properties\Resources.resx|TypeEncryptionAlgorithm;0;Rodzaj algorytmu szyfrującego;
+Net\Resto.Framework\Properties\Resources.resx|WizardControlLastNextText;0;Zakończono;
+Net\Resto.Framework\Properties\Resources.resx|WizardControlNextText;0;Dalej >;
+Net\Resto.Framework\Properties\Resources.resx|XmlHelperImpossibleSaveFile;0;Nie można zapisać pliku {0}:{1};
+Net\Resto.Framework\Properties\Resources.resx|XmlValidatorFileIsNotFound;0;Nie znaleziono pliku '{0}';
+Net\Resto.Framework\Properties\Resources.resx|XmlValidatorImpossibleDownloadXMLDocument;0;Nie można załadować dokumentu XML: {0};
+Net\Resto.Framework\Properties\Resources.resx|Yes;0;Tak;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;OK;
+Net\Resto.Framework\Properties\TimeZones.resx|Zone1;0;(UTC-12:00) Linia zmiany dat;Display name for timezone with .net framework id: [Dateline Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone10;0;(UTC-06:00) Guadalajara, Meksyk, Monterrey;Display name for timezone with .net framework id: [Central Standard Time (Mexico)]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Nukuʻalofa;Display name for timezone with .net framework id: [Tonga Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Samoa;Display name for timezone with .net framework id: [Samoa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone11;0;(UTC-06:00) Саскачеван;Display name for timezone with .net framework id: [Canada Central Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone12;0;(UTC-06:00) Центральная Америка;Display name for timezone with .net framework id: [Central America Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone13;0;(UTC-06:00) Центральное время (США и Канада);Display name for timezone with .net framework id: [Central Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone14;0;(UTC-05:00) Богота Кито Лима;Display name for timezone with .net framework id: [SA Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone15;0;(UTC-05:00) Восточное время (США и Канада);Display name for timezone with .net framework id: [Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone16;0;(UTC-05:00) Индиана (восток);Display name for timezone with .net framework id: [US Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone17;0;(UTC-04:30) Каракас;Display name for timezone with .net framework id: [Venezuela Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone18;0;(UTC-04:00) Асунсьон;Display name for timezone with .net framework id: [Paraguay Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone19;0;(UTC-04:00) Атлантическое время (Канада);Display name for timezone with .net framework id: [Atlantic Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone2;0;(UTC-11:00) Время в формате UTC -11;Display name for timezone with .net framework id: [UTC-11]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone20;0;(UTC-04:00) Джорджтаун Ла-Пас Манаус Сан-Хуан;Display name for timezone with .net framework id: [SA Western Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone21;0;(UTC-04:00) Куяба;Display name for timezone with .net framework id: [Central Brazilian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone22;0;(UTC-04:00) Сантьяго;Display name for timezone with .net framework id: [Pacific SA Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone23;0;(UTC-03:30) Ньюфаундленд;Display name for timezone with .net framework id: [Newfoundland Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone24;0;(UTC-03:00) Бразилия;Display name for timezone with .net framework id: [E. South America Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone25;0;(UTC-03:00) Буэнос-Айрес;Display name for timezone with .net framework id: [Argentina Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone26;0;(UTC-03:00) Гренландия;Display name for timezone with .net framework id: [Greenland Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone27;0;(UTC-03:00) Кайенна Форталеза;Display name for timezone with .net framework id: [SA Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone28;0;(UTC-03:00) Монтевидео;Display name for timezone with .net framework id: [Montevideo Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone29;0;(UTC-03:00) Сальвадор;Display name for timezone with .net framework id: [Bahia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone3;0;(UTC-10:00) Гавайи;Display name for timezone with .net framework id: [Hawaiian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone30;0;(UTC-02:00) Время в формате UTC -02;Display name for timezone with .net framework id: [UTC-02]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone31;0;(UTC-02:00) Среднеатлантическое время;Display name for timezone with .net framework id: [Mid-Atlantic Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone32;0;(UTC-01:00) Азорские о-ва;Display name for timezone with .net framework id: [Azores Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone33;0;(UTC-01:00) О-ва Зеленого Мыса;Display name for timezone with .net framework id: [Cape Verde Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone34;0;(UTC) Время в формате UTC;Display name for timezone with .net framework id: [UTC]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone35;0;(UTC) Дублин Лиссабон Лондон Эдинбург;Display name for timezone with .net framework id: [GMT Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone36;0;(UTC) Касабланка;Display name for timezone with .net framework id: [Morocco Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone37;0;(UTC) Монровия Рейкьявик;Display name for timezone with .net framework id: [Greenwich Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone38;0;(UTC+01:00) Амстердам Берлин Берн Вена Рим Стокгольм;Display name for timezone with .net framework id: [W. Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone39;0;(UTC+01:00) Белград Братислава Будапешт Любляна Прага;Display name for timezone with .net framework id: [Central Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone4;0;(UTC-09:00) Аляска;Display name for timezone with .net framework id: [Alaskan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone40;0;(UTC+01:00) Брюссель Копенгаген Мадрид Париж;Display name for timezone with .net framework id: [Romance Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone41;0;(UTC+01:00) Варшава Загреб Сараево Скопье;Display name for timezone with .net framework id: [Central European Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone42;0;(UTC+01:00) Виндхук;Display name for timezone with .net framework id: [Namibia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone43;0;(UTC+01:00) Западная Центральная Африка;Display name for timezone with .net framework id: [W. Central Africa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone44;0;(UTC+02:00) Амман;Display name for timezone with .net framework id: [Jordan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone45;0;(UTC+02:00) Афины Бухарест;Display name for timezone with .net framework id: [GTB Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone46;0;(UTC+02:00) Бейрут;Display name for timezone with .net framework id: [Middle East Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone47;0;(UTC+02:00) Вильнюс Киев Рига София Таллин Хельсинки;Display name for timezone with .net framework id: [FLE Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone48;0;(UTC+02:00) Дамаск;Display name for timezone with .net framework id: [Syria Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone49;0;(UTC+02:00) Иерусалим;Display name for timezone with .net framework id: [Israel Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone5;0;(UTC-08:00) Нижняя Калифорния;Display name for timezone with .net framework id: [Pacific Standard Time (Mexico)]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone50;0;(UTC+02:00) Каир;Display name for timezone with .net framework id: [Egypt Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone51;0;(UTC+02:00) Никосия;Display name for timezone with .net framework id: [E. Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone52;0;(UTC+02:00) Стамбул;Display name for timezone with .net framework id: [Turkey Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone53;0;(UTC+02:00) Хараре Претория;Display name for timezone with .net framework id: [South Africa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone54;0;(UTC+03:00) Багдад;Display name for timezone with .net framework id: [Arabic Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone55;0;(UTC+03:00) Калиниград Минск;Display name for timezone with .net framework id: [Kaliningrad Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone56;0;(UTC+03:00) Кувейт Эр-Рияд;Display name for timezone with .net framework id: [Arab Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone57;0;(UTC+03:00) Найроби;Display name for timezone with .net framework id: [E. Africa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone58;0;(UTC+03:30) Тегеран;Display name for timezone with .net framework id: [Iran Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone59;0;(UTC+04:00) Абу-Даби Мускат;Display name for timezone with .net framework id: [Arabian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone6;0;(UTC-08:00) Тихоокеанское время (США и Канада);Display name for timezone with .net framework id: [Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone60;0;(UTC+04:00) Баку;Display name for timezone with .net framework id: [Azerbaijan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone61;0;(UTC+04:00) Волгоград Москва Санкт-Петербург;Display name for timezone with .net framework id: [Russian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone62;0;(UTC+04:00) Ереван;Display name for timezone with .net framework id: [Caucasus Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone63;0;(UTC+04:00) Порт-Луи;Display name for timezone with .net framework id: [Mauritius Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone64;0;(UTC+04:00) Тбилиси;Display name for timezone with .net framework id: [Georgian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone65;0;(UTC+04:30) Кабул;Display name for timezone with .net framework id: [Afghanistan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone66;0;(UTC+05:00) Исламабад Карачи;Display name for timezone with .net framework id: [Pakistan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone67;0;(UTC+05:00) Ташкент;Display name for timezone with .net framework id: [West Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone68;0;(UTC+05:30) Колката Мумбаи Нью-Дели Ченнай;Display name for timezone with .net framework id: [India Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone69;0;(UTC+05:30) Шри-Джаявардене-пура-Котте;Display name for timezone with .net framework id: [Sri Lanka Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone7;0;(UTC-07:00) Аризона;Display name for timezone with .net framework id: [US Mountain Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone70;0;(UTC+05:45) Катманду;Display name for timezone with .net framework id: [Nepal Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone71;0;(UTC+06:00) Астана;Display name for timezone with .net framework id: [Central Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone72;0;(UTC+06:00) Дакка;Display name for timezone with .net framework id: [Bangladesh Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone73;0;(UTC+06:00) Екатеринбург;Display name for timezone with .net framework id: [Ekaterinburg Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone74;0;(UTC+06:30) Янгон;Display name for timezone with .net framework id: [Myanmar Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone75;0;(UTC+07:00) Бангкок Джакарта Ханой;Display name for timezone with .net framework id: [SE Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone76;0;(UTC+07:00) Новосибирск;Display name for timezone with .net framework id: [N. Central Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone77;0;(UTC+08:00) Гонконг Пекин Урумчи Чунцин;Display name for timezone with .net framework id: [China Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone78;0;(UTC+08:00) Красноярск;Display name for timezone with .net framework id: [North Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone79;0;(UTC+08:00) Куала-Лумпур Сингапур;Display name for timezone with .net framework id: [Singapore Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone8;0;(UTC-07:00) Горное время (США и Канада);Display name for timezone with .net framework id: [Mountain Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone80;0;(UTC+08:00) Перт;Display name for timezone with .net framework id: [W. Australia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone81;0;(UTC+08:00) Тайбэй;Display name for timezone with .net framework id: [Taipei Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone82;0;(UTC+08:00) Улан-Батор;Display name for timezone with .net framework id: [Ulaanbaatar Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone83;0;(UTC+09:00) Иркутск;Display name for timezone with .net framework id: [North Asia East Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone84;0;(UTC+09:00) Осака Саппоро Токио;Display name for timezone with .net framework id: [Tokyo Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone85;0;(UTC+09:00) Сеул;Display name for timezone with .net framework id: [Korea Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone86;0;(UTC+09:30) Аделаида;Display name for timezone with .net framework id: [Cen. Australia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone87;0;(UTC+09:30) Дарвин;Display name for timezone with .net framework id: [AUS Central Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone88;0;(UTC+10:00) Брисбен;Display name for timezone with .net framework id: [E. Australia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone89;0;(UTC+10:00) Гуам Порт-Морсби;Display name for timezone with .net framework id: [West Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone9;0;(UTC-07:00) Ла-Пас Мазатлан Чихуахуа;Display name for timezone with .net framework id: [Mountain Standard Time (Mexico)]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone90;0;(UTC+10:00) Канберра Мельбурн Сидней;Display name for timezone with .net framework id: [AUS Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone91;0;(UTC+10:00) Хобарт;Display name for timezone with .net framework id: [Tasmania Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone92;0;(UTC+10:00) Якутск;Display name for timezone with .net framework id: [Yakutsk Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone93;0;(UTC+11:00) Владивосток;Display name for timezone with .net framework id: [Vladivostok Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone94;0;(UTC+11:00) Соломоновы о-ва Нов. Каледония;Display name for timezone with .net framework id: [Central Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone95;0;(UTC+12:00) Веллингтон Окленд;Display name for timezone with .net framework id: [New Zealand Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone96;0;(UTC+12:00) Время в формате UTC +12;Display name for timezone with .net framework id: [UTC+12]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone97;0;(UTC+12:00) Магадан;Display name for timezone with .net framework id: [Magadan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петропавловск-Камчатский — устаревшее;Display name for timezone with .net framework id: [Kamchatka Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]
+Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonCancel.Text;0;Anuluj;
+Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonOk.Text;0;Zapisz;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|$this.Text;0;Wydajność;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text;0;Anuluj;
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;Wykonywanie...{Space};
+Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;Czekaj...;
+Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonBack.Text;0;< Wróć;
+Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonCancel.Text;0;Anuluj;
+Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonNext.Text;0;Dalej >;
+Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageCaption.Text;0;Wybór komputera;
+Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageDescription.Text;0;Wybierz z listy nazwę sieciową komputera podłączonego do dodatkowego urządzenia.  Jeżeli jej nie znasz, skontaktuj się ze swoim administratorem.;
+Net\Resto.Framework\Properties\Resources.resx|No;0;Nie;
+Net\Resto.Framework\Src\GuiCommon\Controls\DropDownListSelector.resx|Button.Text;0;Wybierz;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;Anuluj;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|labelInfo.Text;0;Trwa tworzenie raportu...;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|$this.Text;0;Eksportuj do MS Excel;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterFromClear.Text;0;Wyczyść;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterToClear.Text;0;Wyczyść;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Text;0;Szukaj:;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;Szukaj:;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Anuluj;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Prefiks czytnika kart nie musi kończyć się *;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Sufiks czytnika kart nie musi zaczynać sie *;
+Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Kopiuj do schowka;
