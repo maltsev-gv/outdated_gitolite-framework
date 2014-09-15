@@ -313,6 +313,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to д..
+        /// </summary>
+        public static string DayShortText {
+            get {
+                return ResourceManager.GetString("DayShortText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Библиотеки BDE не найдены. Попробуйте переустановить приложение..
         /// </summary>
         public static string DbiEnvironmentBDELibraryNotFoundTryReinstallApplication {
@@ -345,6 +354,15 @@ namespace Resto.Framework.Properties {
         public static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Удалить выбранные элементы.
+        /// </summary>
+        public static string DeleteSelectedItemsQuestion {
+            get {
+                return ResourceManager.GetString("DeleteSelectedItemsQuestion", resourceCulture);
             }
         }
         
@@ -606,6 +624,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ч..
+        /// </summary>
+        public static string HourShortText {
+            get {
+                return ResourceManager.GetString("HourShortText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Введены неверные данные.
         /// </summary>
         public static string IncorrectlyEnteredData {
@@ -647,6 +674,24 @@ namespace Resto.Framework.Properties {
         public static string KodosRDProcessor_SerialPortDataReceivedSuffix {
             get {
                 return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedSuffix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to мин..
+        /// </summary>
+        public static string MinuteShortText {
+            get {
+                return ResourceManager.GetString("MinuteShortText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to мес..
+        /// </summary>
+        public static string MonthShortText {
+            get {
+                return ResourceManager.GetString("MonthShortText", resourceCulture);
             }
         }
         
@@ -903,6 +948,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to сек..
+        /// </summary>
+        public static string SecondShortText {
+            get {
+                return ResourceManager.GetString("SecondShortText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Выберите.
         /// </summary>
         public static string Select {
@@ -967,6 +1021,15 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to нед..
+        /// </summary>
+        public static string WeekShortText {
+            get {
+                return ResourceManager.GetString("WeekShortText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Завершить.
         /// </summary>
         public static string WizardControlLastNextText {
@@ -990,6 +1053,15 @@ namespace Resto.Framework.Properties {
         public static string XmlHelperImpossibleSaveFile {
             get {
                 return ResourceManager.GetString("XmlHelperImpossibleSaveFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to г..
+        /// </summary>
+        public static string YearShortText {
+            get {
+                return ResourceManager.GetString("YearShortText", resourceCulture);
             }
         }
         
