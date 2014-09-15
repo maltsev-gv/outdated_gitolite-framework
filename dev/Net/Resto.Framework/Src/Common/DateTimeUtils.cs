@@ -235,5 +235,7 @@ namespace Resto.Framework.Common
         {
             return new DateTime(day.Year, day.Month, 1).AddMonths(1).AddSeconds(-1);
         }
+
+        #endregion
     }
 }
