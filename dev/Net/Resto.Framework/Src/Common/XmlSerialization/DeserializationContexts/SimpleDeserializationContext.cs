@@ -10,11 +10,7 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
         [NotNull]
         private readonly IBaseEntityManager entityManager;
 
-        public SimpleDeserializationContext([NotNull] IBaseEntityManager entityManager)
-            : this(entityManager, false)
-        {}
-
-        public SimpleDeserializationContext([NotNull] IBaseEntityManager entityManager, bool supportDifferentEntitiesWithEmptyId)
+        public SimpleDeserializationContext([NotNull] IBaseEntityManager entityManager, bool supportDifferentEntitiesWithEmptyId = false)
         {
             if (entityManager == null)
                 throw new ArgumentNullException("entityManager");

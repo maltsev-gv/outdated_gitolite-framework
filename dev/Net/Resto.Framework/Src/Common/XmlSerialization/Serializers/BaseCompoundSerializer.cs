@@ -13,7 +13,7 @@ using log4net.Core;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public abstract class BaseCompoundSerializer<T> : BaseReferenceTypeSerializer<T>, IShallowCopySerializer where T : class
+    internal abstract class BaseCompoundSerializer<T> : BaseReferenceTypeSerializer<T>, IShallowCopySerializer where T : class
     {
         #region Fields
         [NotNull]
