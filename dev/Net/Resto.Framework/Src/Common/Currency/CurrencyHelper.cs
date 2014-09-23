@@ -289,9 +289,24 @@ namespace Resto.Framework.Common.Currency
             }
         }
 
+        private static decimal? currentCurrencyMinimumDenominationOverride;
+
+        public static void SetCurrentCurrencyMinimumDenominationOverride(decimal minimumDenomination)
+        {
+            if (minimumDenomination <= 0m)
+                throw new ArgumentOutOfRangeException("minimumDenomination", minimumDenomination, "minimumDenomination must be positive");
+
+            currentCurrencyMinimumDenominationOverride = minimumDenomination;
+        }
+
+        public static void ResetCurrentCurrencyMinimumDenominationOverride()
+        {
+            currentCurrencyMinimumDenominationOverride = null;
+        }
+
         public static decimal CurrentCurrencyMinimumDenomination
         {
-            get { return CurrencyProvider.Currency.MinimumDenomination; }
+            get { return currentCurrencyMinimumDenominationOverride ?? CurrencyProvider.Currency.MinimumDenomination; }
         }
 
         public static ICollection<int> CurrencyDenominations
