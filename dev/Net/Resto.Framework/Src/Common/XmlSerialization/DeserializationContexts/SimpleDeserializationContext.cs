@@ -19,14 +19,14 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             this.supportDifferentEntitiesWithEmptyId = supportDifferentEntitiesWithEmptyId;
         }
 
-        public override PersistedEntity CreatePersistedEntity(Guid id, [NotNull] Type type)
+        public override TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>(Guid id, Type type)
         {
             throw new NotSupportedException();
         }
 
-        public override PersistedEntity GetPersistedEntity(Guid id, [NotNull] Type type)
+        public override TRootEntityBaseType GetRootEntity<TRootEntityBaseType>(Guid id, Type type)
         {
-            return entitiesProvider.Get(id);
+            return entitiesProvider.GetEntities<TRootEntityBaseType>().Get(id);
         }
 
         public override void SetChildEntity(Guid entityId, Entity entity)
@@ -37,7 +37,7 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             base.SetChildEntity(entityId, entity);
         }
 
-        public override void OnDeserialized([NotNull] PersistedEntity entity)
+        public override void OnDeserialized([NotNull] IRootEntity entity)
         {
             throw new NotSupportedException();
         }

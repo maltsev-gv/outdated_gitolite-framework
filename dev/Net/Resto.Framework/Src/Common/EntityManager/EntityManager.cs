@@ -19,8 +19,6 @@ namespace Resto.Framework.Data
 
         [CanBeNull]
         private static IEntitiesProvider entitiesProvider;
-        [CanBeNull]
-        private static IBaseEntityManager entityManager;
 
         public static void ResetInstance()
         {
@@ -28,7 +26,6 @@ namespace Resto.Framework.Data
                 throw new InvalidOperationException("Entity provider factory has not been setted.");
 
             entitiesProvider = entitiesProviderFactory.Create();
-            entityManager = entitiesProvider as IBaseEntityManager;
         }
 
         [NotNull]
@@ -53,10 +50,9 @@ namespace Resto.Framework.Data
                 if (entitiesProvider == null)
                     ResetInstance();
 
-                if (entityManager == null)
-                    throw new InvalidOperationException("Entity provider does not implement IBaseEntityManager interface.");
+                Debug.Assert(entitiesProvider != null);
 
-                return entityManager;
+                return entitiesProvider.EntityManager;
             }
         }
     }

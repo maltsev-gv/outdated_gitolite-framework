@@ -48,19 +48,25 @@ namespace Resto.Framework.Data
     public sealed class DontSerializeIfDefaultValueAttribute : Attribute
     {}
 
-    public class TransientAttribute : Attribute
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
+    public sealed class TransientAttribute : Attribute
     {}
 
-    public class EnumClassAttribute : Attribute
+    [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
+    public sealed class EnumClassAttribute : Attribute
     {}
 
-    public class RootEntityAttribute : Attribute
+    [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
+    [BaseTypeRequired(typeof(Entity))]
+    public sealed class RootEntityAttribute : Attribute
     {}
 
-    public class HasDefaultValueAttribute : Attribute
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
+    public sealed class HasDefaultValueAttribute : Attribute
     {}
 
-    public class DataClassAttribute : Attribute
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Interface | AttributeTargets.Enum, AllowMultiple = false)]
+    public sealed class DataClassAttribute : Attribute
     {
         private readonly string name;
 

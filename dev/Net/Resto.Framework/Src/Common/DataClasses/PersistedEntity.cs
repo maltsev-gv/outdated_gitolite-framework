@@ -3,7 +3,7 @@ using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
 {
-    public class PersistedEntity : CachedEntity
+    public class PersistedEntity : CachedEntity, IRootEntity
     {
         private bool deleted;
 
@@ -67,6 +67,6 @@ namespace Resto.Framework.Data
         }
 
         public virtual void AfterDeserialization()
-        { }
+        {}
     }
 }

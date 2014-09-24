@@ -1,42 +1,40 @@
 ﻿using System;
 using System.Collections.Generic;
 
-using JetBrains.Annotations;
-
 using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 {
     public sealed class StandAloneDeserializationContext : BaseDeserializationContext
     {
-        private readonly Dictionary<Guid, PersistedEntity> persistedEntities = new Dictionary<Guid, PersistedEntity>();
+        private readonly Dictionary<Guid, Entity> rootEntities = new Dictionary<Guid, Entity>();
 
-        public override PersistedEntity CreatePersistedEntity(Guid id, [NotNull] Type type)
+        public override TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>(Guid id, Type type)
         {
             if (type == null)
                 throw new ArgumentNullException("type");
 
-            PersistedEntity result;
-            if (persistedEntities.TryGetValue(id, out result))
-                return result;
+            Entity existingEntity;
+            if (rootEntities.TryGetValue(id, out existingEntity))
+                return (TRootEntityBaseType)existingEntity;
 
-            result = Serializer.CreatePersistedEntity(type);
+            var result = Serializer.CreateRootEntity<TRootEntityBaseType>(type);
             result.Id = id;
-            persistedEntities[id] = result;
+            rootEntities[id] = result;
             return result;
         }
 
-        public override PersistedEntity GetPersistedEntity(Guid id, [NotNull] Type type)
+        public override TRootEntityBaseType GetRootEntity<TRootEntityBaseType>(Guid id, Type type)
         {
             if (type == null)
                 throw new ArgumentNullException("type");
             if (type.IsInterface)
                 throw new ArgumentException("Interfaces are not supported, use class type.");
 
-            return CreatePersistedEntity(id, type);
+            return CreateRootEntity<TRootEntityBaseType>(id, type);
         }
 
-        public override void OnDeserialized(PersistedEntity entity)
+        public override void OnDeserialized(IRootEntity entity)
         {}
     }
 }

@@ -40,6 +40,31 @@ namespace Resto.Framework.Common.XmlSerialization
         }
         #endregion
 
+        #region Проверка PersistedEntity
+        // Делегат по умолчанию для проверки PersistedEntity.
+        private static readonly Action<PersistedEntity> DefaultPersistedEntityCheck = entity => { };
+
+        // Перегруженный делегат для проверки PersistedEntity.
+        private static Action<PersistedEntity> overridenPersistedEntityCheck;
+
+        /// <summary>
+        /// Инициализация делегата для проверки PersistedEntity.
+        /// </summary>
+        /// <param name="check"></param>
+        public static void OverridePersistedEntityCheck(Action<PersistedEntity> check)
+        {
+            overridenPersistedEntityCheck = check;
+        }
+
+        /// <summary>
+        /// Делегат для проверки PersistedEntity.
+        /// </summary>
+        protected static Action<PersistedEntity> PersistedEntityCheck
+        {
+            get { return overridenPersistedEntityCheck ?? DefaultPersistedEntityCheck; }
+        }
+        #endregion
+
         #region Игнорируемые поля
         protected static readonly Dictionary<Type, HashSet<FieldInfo>> TypesWithIgnoredFields = new Dictionary<Type, HashSet<FieldInfo>>();
 
@@ -408,18 +433,15 @@ namespace Resto.Framework.Common.XmlSerialization
         }
         #endregion
 
-        #region Persisted Entity Creation
-        [NotNull]
-        public static PersistedEntity CreatePersistedEntity([NotNull] Type type)
+        #region Root Entity Creation
+        public static TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>([NotNull] Type type) where TRootEntityBaseType : Entity, IRootEntity
         {
             if (type == null)
                 throw new ArgumentNullException("type");
-            if (!typeof(PersistedEntity).IsAssignableFrom(type))
-                throw new ArgumentException(string.Format("Type {0} not derived from PersistedEntity", type), "type");
+            if (!typeof(TRootEntityBaseType).IsAssignableFrom(type))
+                throw new ArgumentException(string.Format("Type {0} not derived from {1}", type, typeof(TRootEntityBaseType)), "type");
 
-
-            var factory = (IPersistedEntityFactory)SerializersManager.GetSerializer(type);
-
+            var factory = (IRootEntityFactory<TRootEntityBaseType>)SerializersManager.GetSerializer(type);
             return factory.Create();
         }
         #endregion

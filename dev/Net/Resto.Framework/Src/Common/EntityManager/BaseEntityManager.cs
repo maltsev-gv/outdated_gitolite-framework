@@ -120,7 +120,7 @@ namespace Resto.Framework.Data
         void RemoveListener<T>(EntityEventListener<T> listener) where T : PersistedEntity;
     }
 
-    public abstract class BaseEntityManager : IBaseEntityManager
+    public abstract class BaseEntityManager : IBaseEntityManager, IRootEntitiesProvider<PersistedEntity>
     {
         protected static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(BaseEntityManager));
 
@@ -248,7 +248,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        public PersistedEntity TryGet(Guid id)
+        PersistedEntity IRootEntitiesProvider<PersistedEntity>.TryGet(Guid id)
         {
             accessLock.EnterReadLock();
             try
@@ -261,6 +261,11 @@ namespace Resto.Framework.Data
             {
                 accessLock.ExitReadLock();
             }
+        }
+
+        PersistedEntity IRootEntitiesProvider<PersistedEntity>.Get(Guid id)
+        {
+            return Get(id);
         }
 
         [NotNull]
@@ -671,5 +676,20 @@ namespace Resto.Framework.Data
             }
         }
         #endregion Listeners
+
+        #region IEntitiesProvider
+        public IBaseEntityManager EntityManager
+        {
+            get { return this; }
+        }
+
+        public IRootEntitiesProvider<TRootEntityBaseType> GetEntities<TRootEntityBaseType>() where TRootEntityBaseType : Entity, IRootEntity
+        {
+            if (typeof(TRootEntityBaseType) == typeof(PersistedEntity))
+                return (IRootEntitiesProvider<TRootEntityBaseType>)this;
+
+            throw new NotSupportedException();
+        }
+        #endregion
     }
 }
