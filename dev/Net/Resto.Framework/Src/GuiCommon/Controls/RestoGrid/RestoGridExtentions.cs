@@ -48,6 +48,7 @@ namespace Resto.Framework.UI.Common
 
             view.SelectRow(rowHandle);
             view.FocusedRowHandle = rowHandle;
+            view.MakeRowVisible(rowHandle, false);
         }
 
         /// <summary>
