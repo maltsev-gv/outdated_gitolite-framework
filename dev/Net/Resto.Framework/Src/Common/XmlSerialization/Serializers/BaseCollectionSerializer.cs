@@ -9,7 +9,7 @@ using Resto.Framework.Common.XmlSerialization.Serializers.Wrappers;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public abstract class BaseCollectionSerializer<T, TItem> : BaseReferenceTypeSerializer<T> where T : class, ICollection<TItem>, new()
+    internal abstract class BaseCollectionSerializer<T, TItem> : BaseReferenceTypeSerializer<T> where T : class, ICollection<TItem>, new()
     {
         private const string ItemTag = "i";
 

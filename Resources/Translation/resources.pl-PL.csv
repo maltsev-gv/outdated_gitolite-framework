@@ -1071,9 +1071,6 @@ Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonCancel.Text;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonNext.Text;0;Dalej >;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageCaption.Text;0;Wybór komputera;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageDescription.Text;0;Wybierz z listy nazwę sieciową komputera podłączonego do dodatkowego urządzenia.  Jeżeli jej nie znasz, skontaktuj się ze swoim administratorem.;
-Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Префикс считывателя карт не должен заканчиваться на символ *;
-Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Суффикс считывателя карт не должен начинаться с символа *;
-Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Скопировать в буфер обмена;
 Net\Resto.Framework\Properties\Resources.resx|No;0;Nie;
 Net\Resto.Framework\Src\GuiCommon\Controls\DropDownListSelector.resx|Button.Text;0;Wybierz;
 Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;Anuluj;
@@ -1084,3 +1081,6 @@ Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterToClear.
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Text;0;Szukaj:;
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;Szukaj:;
 Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Anuluj;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Prefiks czytnika kart nie musi kończyć się *;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Sufiks czytnika kart nie musi zaczynać sie *;
+Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Kopiuj do schowka;

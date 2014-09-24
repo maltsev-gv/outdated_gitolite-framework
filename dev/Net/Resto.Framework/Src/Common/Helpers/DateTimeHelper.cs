@@ -137,5 +137,17 @@ namespace Resto.Framework.Common.Helpers
             var result = firstThursday.AddDays(weekNum * 7);
             return result.AddDays(-3);
         }
+
+        /// <summary>
+        /// Обертка над библиотечным методом DateTime.AddDays для вычитания дней.
+        /// Сделана для повышения читаемости кода: SubstractDays(n) эквивалентно AddDays(-n)
+        /// </summary>
+        /// <param name="dateTime"></param>
+        /// <param name="days"></param>
+        /// <returns></returns>
+        public static DateTime SubstractDays(this DateTime dateTime, int days)
+        {
+            return dateTime.AddDays(-days);
+        }
     }
 }
