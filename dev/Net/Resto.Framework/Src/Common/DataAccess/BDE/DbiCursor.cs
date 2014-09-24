@@ -242,7 +242,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                 record.RawRecord,
                 null);
 
-            if (res != Dbi.DBIERR_EOF)
+            if (res != Dbi.DBIERR_EOF && res != Dbi.DBIERR_BOF)
             {
                 Dbi.CheckError(res);
                 return true;
