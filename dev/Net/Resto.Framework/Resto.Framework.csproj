@@ -1095,6 +1095,7 @@
     <Compile Include="Src\WpfCommon\Converters\IntegerToGridLengthConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\LambdaConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ListToItemByIndexConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\MultiBooleanToVisibilityConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\MultiLambdaConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\NotConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToBoolConverter.cs" />
