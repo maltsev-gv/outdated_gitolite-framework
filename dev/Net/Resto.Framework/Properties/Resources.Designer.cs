@@ -786,7 +786,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} д. .
+        ///   Looks up a localized string similar to {0} д.
         /// </summary>
         public static string ReducedDay {
             get {
@@ -795,7 +795,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} ч. .
+        ///   Looks up a localized string similar to {0} ч.
         /// </summary>
         public static string ReducedHour {
             get {
@@ -804,7 +804,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} мин. .
+        ///   Looks up a localized string similar to {0} мин.
         /// </summary>
         public static string ReducedMinute {
             get {
@@ -944,6 +944,15 @@ namespace Resto.Framework.Properties {
         public static string TheListIsEmpty {
             get {
                 return ResourceManager.GetString("TheListIsEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to . .
+        /// </summary>
+        public static string TimeSpanSuffix {
+            get {
+                return ResourceManager.GetString("TimeSpanSuffix", resourceCulture);
             }
         }
         
