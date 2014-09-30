@@ -3,7 +3,7 @@ using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
 {
-    public class PersistedEntity : CachedEntity
+    public class PersistedEntity : CachedEntity, IDeletable
     {
         private bool deleted;
 
