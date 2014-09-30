@@ -81,7 +81,7 @@ namespace Resto.Framework.Common.Barcodes
         }
 
         #region Helpers
-        private static char GetCheckSum([NotNull] string barcodeString)
+        public static char GetCheckSum([NotNull] string barcodeString)
         {
             Debug.Assert(barcodeString != null);
             Debug.Assert(barcodeString.Length == 8);
