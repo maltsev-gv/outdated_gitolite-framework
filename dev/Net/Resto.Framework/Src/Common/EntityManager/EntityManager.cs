@@ -8,13 +8,9 @@ namespace Resto.Framework.Data
     public static class EntityManager
     {
         [CanBeNull]
-        private static IEntitiesProviderFactory entitiesProviderFactory;
-
-        [CanBeNull]
         public static IEntitiesProviderFactory EntitiesProviderFactory
         {
-            get { return entitiesProviderFactory; }
-            set { entitiesProviderFactory = value; }
+            get; set;
         }
 
         [CanBeNull]
@@ -22,10 +18,10 @@ namespace Resto.Framework.Data
 
         public static void ResetInstance()
         {
-            if (entitiesProviderFactory == null)
-                throw new InvalidOperationException("Entity provider factory has not been setted.");
+            if (EntitiesProviderFactory == null)
+                throw new InvalidOperationException("Entity provider factory has not been set.");
 
-            entitiesProvider = entitiesProviderFactory.Create();
+            entitiesProvider = EntitiesProviderFactory.Create();
         }
 
         [NotNull]

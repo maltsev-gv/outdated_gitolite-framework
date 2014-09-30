@@ -492,7 +492,7 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
-    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandAloneDeserializationContext.cs" />
+    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandaloneDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />

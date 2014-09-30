@@ -5,7 +5,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 {
-    public sealed class StandAloneDeserializationContext : BaseDeserializationContext
+    public sealed class StandaloneDeserializationContext : BaseDeserializationContext
     {
         private readonly Dictionary<Guid, Entity> rootEntities = new Dictionary<Guid, Entity>();
 

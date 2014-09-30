@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 
 using JetBrains.Annotations;
 
@@ -7,49 +7,49 @@ namespace Resto.Framework.Data
     public enum EntityEventType
     {
         /// <summary>
-        /// Тип события "объект создан".
+        /// РўРёРї СЃРѕР±С‹С‚РёСЏ "РѕР±СЉРµРєС‚ СЃРѕР·РґР°РЅ".
         /// </summary>
         CREATED,
         /// <summary>
-        /// Тип события "объект изменен".
+        /// РўРёРї СЃРѕР±С‹С‚РёСЏ "РѕР±СЉРµРєС‚ РёР·РјРµРЅРµРЅ".
         /// </summary>
         UPDATED,
         /// <summary>
-        /// Тип события "объект удален".
+        /// РўРёРї СЃРѕР±С‹С‚РёСЏ "РѕР±СЉРµРєС‚ СѓРґР°Р»РµРЅ".
         /// </summary>
         REMOVED,
         /// <summary>
-        /// Тип события "объект откатили".
+        /// РўРёРї СЃРѕР±С‹С‚РёСЏ "РѕР±СЉРµРєС‚ РѕС‚РєР°С‚РёР»Рё".
         /// </summary>
         ROLLBACK,
         /// <summary>
-        /// Тип события "объект освобожден".
+        /// РўРёРї СЃРѕР±С‹С‚РёСЏ "РѕР±СЉРµРєС‚ РѕСЃРІРѕР±РѕР¶РґРµРЅ".
         /// </summary>
         RELEASED
     }
 
     /// <summary>
-    /// Вызывается после обновления объектов с сервера
+    /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїРѕСЃР»Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ РѕР±СЉРµРєС‚РѕРІ СЃ СЃРµСЂРІРµСЂР°
     /// </summary>
     public delegate void EntitiesUpdateFinished();
 
     /// <summary>
-    /// Вызывается при создании, обновлении или удалении объекта.
+    /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё СЃРѕР·РґР°РЅРёРё, РѕР±РЅРѕРІР»РµРЅРёРё РёР»Рё СѓРґР°Р»РµРЅРёРё РѕР±СЉРµРєС‚Р°.
     /// </summary>
-    /// <param name="entity">Созданный, обновленный, или измененный объект</param>
-    /// <param name="eventType">Тип события</param>
+    /// <param name="entity">РЎРѕР·РґР°РЅРЅС‹Р№, РѕР±РЅРѕРІР»РµРЅРЅС‹Р№, РёР»Рё РёР·РјРµРЅРµРЅРЅС‹Р№ РѕР±СЉРµРєС‚</param>
+    /// <param name="eventType">РўРёРї СЃРѕР±С‹С‚РёСЏ</param>
     public delegate void EntityEventListener(IEntity entity, EntityEventType eventType);
 
     /// <summary>
-    /// Вызывается при создании, обновлении или удалении объекта.
+    /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё СЃРѕР·РґР°РЅРёРё, РѕР±РЅРѕРІР»РµРЅРёРё РёР»Рё СѓРґР°Р»РµРЅРёРё РѕР±СЉРµРєС‚Р°.
     /// </summary>
-    /// <typeparam name="T">Тип объекта</typeparam>
-    /// <param name="entity">Созданный, обновленный, или измененный объект</param>
-    /// <param name="eventType">Тип события</param>
+    /// <typeparam name="T">РўРёРї РѕР±СЉРµРєС‚Р°</typeparam>
+    /// <param name="entity">РЎРѕР·РґР°РЅРЅС‹Р№, РѕР±РЅРѕРІР»РµРЅРЅС‹Р№, РёР»Рё РёР·РјРµРЅРµРЅРЅС‹Р№ РѕР±СЉРµРєС‚</param>
+    /// <param name="eventType">РўРёРї СЃРѕР±С‹С‚РёСЏ</param>
     public delegate void EntityEventListener<T>(T entity, EntityEventType eventType) where T : PersistedEntity;
 
     /// <summary>
-    /// Нетипизированная завертка над EntityEventListener (для хранения в Dictionary)
+    /// РќРµС‚РёРїРёР·РёСЂРѕРІР°РЅРЅР°СЏ Р·Р°РІРµСЂС‚РєР° РЅР°Рґ EntityEventListener (РґР»СЏ С…СЂР°РЅРµРЅРёСЏ РІ Dictionary)
     /// </summary>
     public interface IEntityEventListenersNoGen
     {
@@ -57,7 +57,7 @@ namespace Resto.Framework.Data
     }
 
     /// <summary>
-    /// Реализация нетипизированной завертки над EntityEventListener
+    /// Р РµР°Р»РёР·Р°С†РёСЏ РЅРµС‚РёРїРёР·РёСЂРѕРІР°РЅРЅРѕР№ Р·Р°РІРµСЂС‚РєРё РЅР°Рґ EntityEventListener
     /// </summary>
     public class EntityEventListenersNoGenImpl : IEntityEventListenersNoGen
     {
@@ -89,7 +89,7 @@ namespace Resto.Framework.Data
     }  
     
     /// <summary>
-    /// Реализация типизированной завертки над EntityEventListener
+    /// Р РµР°Р»РёР·Р°С†РёСЏ С‚РёРїРёР·РёСЂРѕРІР°РЅРЅРѕР№ Р·Р°РІРµСЂС‚РєРё РЅР°Рґ EntityEventListener
     /// </summary>
     public class EntityEventListenersNoGenImpl<T> : IEntityEventListenersNoGen where T : PersistedEntity
     {

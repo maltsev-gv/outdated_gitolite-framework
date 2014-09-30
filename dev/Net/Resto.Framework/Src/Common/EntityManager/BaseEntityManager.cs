@@ -253,9 +253,7 @@ namespace Resto.Framework.Data
             accessLock.EnterReadLock();
             try
             {
-                PersistedEntity entity;
-                entities.TryGetValue(id, out entity);
-                return entity;
+                return entities.GetOrDefault(id);
             }
             finally
             {
