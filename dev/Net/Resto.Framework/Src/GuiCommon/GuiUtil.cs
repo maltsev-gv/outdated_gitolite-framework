@@ -301,14 +301,14 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Показывает диалог вопроса удаления элементов
+        /// Показывает диалог вопроса удаления элемента(ов)
         /// </summary>
         /// <returns>true - Пользователь подтвердил продолжение удаления</returns>
-        public static bool ShowDeleteMessageBox(IWin32Window owner)
+        public static bool ShowDeleteMessageBox(IWin32Window owner, bool isMulti)
         {
             var result = ShowYesNoMessageBox(owner,
-                Resources.DeleteSelectedItemsQuestion,
-                Resources.GuiUtilWarningMessageCaption);
+                isMulti ? Resources.DeleteSelectedItemsQuestion : Resources.DeleteSelectedItemQuestion,
+                Resources.DeleteActionCaption);
 
             return result == DialogResult.Yes;
         }
