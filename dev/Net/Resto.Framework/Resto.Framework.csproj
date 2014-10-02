@@ -266,6 +266,7 @@
     <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedDescriptionAttribute.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDefaultValueAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\ByKeyComparer.cs" />
@@ -499,6 +500,10 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RepositoryItemRestoTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
     <Compile Include="Src\GuiCommon\GridUtils.cs" />
