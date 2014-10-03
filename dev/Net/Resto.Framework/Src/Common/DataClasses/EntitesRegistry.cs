@@ -28,6 +28,16 @@ namespace Resto.Framework.Data
             classNames[type] = className;
         }
 
+        public static void AddTypeWithFullName(Type type)
+        {
+            AddType(type, type.FullName);
+        }
+
+        public static void AddTypeWithFullName<T>()
+        {
+            AddType(typeof(T));
+        }
+
         public static Type GetType(string className)
         {
             Type type;
