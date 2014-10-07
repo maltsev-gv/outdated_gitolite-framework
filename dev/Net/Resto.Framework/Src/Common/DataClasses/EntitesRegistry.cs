@@ -35,7 +35,7 @@ namespace Resto.Framework.Data
 
         public static void AddTypeWithFullName<T>()
         {
-            AddType(typeof(T));
+            AddTypeWithFullName(typeof(T));
         }
 
         public static Type GetType(string className)
