@@ -40,7 +40,6 @@ namespace Resto.Framework.UI.Common
             set { stateSaver.OnGetActualObject = value; }
         }
 
-
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public GridColumnSortInfo[] IdColumns { get; set; }
 
@@ -60,6 +59,12 @@ namespace Resto.Framework.UI.Common
 
         #endregion Properties
 
+        #region Events
+
+        public event RowCellStyleEventHandler AfterRowCellStyle;
+
+        #endregion
+
         #region Constructor
 
         public RestoGridView()
@@ -72,6 +77,14 @@ namespace Resto.Framework.UI.Common
         #endregion Constructor
 
         #region Methods
+
+        public void RaiseAfterRowCellStyle(RowCellStyleEventArgs e)
+        {
+            if (AfterRowCellStyle != null)
+            {
+                AfterRowCellStyle(this, e);
+            }
+        }
 
         protected override GridColumnCollection CreateColumnCollection()
         {
