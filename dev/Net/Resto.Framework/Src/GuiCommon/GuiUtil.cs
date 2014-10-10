@@ -251,10 +251,6 @@ namespace Resto.Framework.Common
         /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
         /// клавиша Escape работает как нажатие кнопки "Нет"
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="message"></param>
-        /// <param name="caption"></param>
-        /// <returns></returns>
         public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message, string caption)
         {
             return
@@ -291,9 +287,6 @@ namespace Resto.Framework.Common
         /// Показывает модальный диалог с кнопками "ОК" и "Отмена", в котором
         /// клавиша Escape работает как нажатие кнопки "Отмена"
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="message"></param>
-        /// <param name="caption"></param>
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message, string caption)
         {
             return ShowMessageBox(owner, message, caption,
@@ -305,6 +298,19 @@ namespace Resto.Framework.Common
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message)
         {
             return ShowOkCancelMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption);
+        }
+
+        /// <summary>
+        /// Показывает диалог вопроса удаления элемента(ов)
+        /// </summary>
+        /// <returns>true - Пользователь подтвердил продолжение удаления</returns>
+        public static bool ShowDeleteMessageBox(IWin32Window owner, bool isMulti)
+        {
+            var result = ShowYesNoMessageBox(owner,
+                isMulti ? Resources.DeleteSelectedItemsQuestion : Resources.DeleteSelectedItemQuestion,
+                Resources.DeleteActionCaption);
+
+            return result == DialogResult.Yes;
         }
 
         /// <summary>
@@ -350,33 +356,39 @@ namespace Resto.Framework.Common
         /// <param name="icon">Иконка диалога</param>
         /// <param name="defaultButton">Индекс кнопки по умолчанию в массиве <see cref="buttons"/></param>
         /// <returns>Результат нажатия</returns>
-        public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-            DialogResult[] buttons, Icon icon, int defaultButton)
+        public static DialogResult ShowMessageBox(
+            IWin32Window owner, 
+            string text, 
+            string caption,
+            DialogResult[] buttons, 
+            Icon icon, 
+            int defaultButton)
         {
-            var form = new XtraMessageBoxForm();
+            using (var form = new XtraMessageBoxForm())
+            {
+                form.KeyDown +=
+                    (sender, e) =>
+                        {
+                            if (e.KeyCode == Keys.Escape)
+                            {
+                                form.DialogResult = DialogResult.No;
+                                form.Close();
+                            }
+                        };
 
-            form.KeyDown +=
-                (sender, e) =>
-                {
-                    if (e.KeyCode == Keys.Escape)
-                    {
-                        form.DialogResult = DialogResult.No;
-                        form.Close();
-                    }
-                };
+                var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
 
-            var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
+                // Контекстное меню для возможности копирование текста из MessageBox
+                var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
+                form.ContextMenu = new ContextMenu(new[] { item });
 
-            // Контекстное меню для возможности копирование текста из MessageBox
-            var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
-            form.ContextMenu = new ContextMenu(new[] { item });
+                form.FormBorderStyle = FormBorderStyle.FixedSingle;
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.ControlBox = true;
+                form.Tag = args;
 
-            form.FormBorderStyle = FormBorderStyle.FixedSingle;
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ControlBox = true;
-            form.Tag = args;
-
-            return form.ShowMessageBoxDialog(args);
+                return form.ShowMessageBoxDialog(args);
+            }
         }
 
         /// <summary>

@@ -45,8 +45,11 @@ namespace Resto.Framework.UI.Common
     public class RestoGrid : GridControl
     {
         #region Constants
-        public const string EXTENDED = "extended";
 
+        /// <summary>
+        /// Tag расширенного режима
+        /// </summary>
+        public const string EXTENDED = "extended";
 
         #endregion
 
@@ -1042,42 +1045,49 @@ namespace Resto.Framework.UI.Common
 
         private void view_RowCellStyle(object sender, RowCellStyleEventArgs e)
         {
+            // Встроенный обработчик
             var view = MainView as GridView;
-            if (view == null) return;
-
-            if (view.IsRowSelected(e.RowHandle))
+            if (view != null)
             {
-                return;
-            }
-
-            var editable = false;
-
-            foreach (var column in view.Columns)
-            {
-                if (column is GridColumn)
+                if (!view.IsRowSelected(e.RowHandle))
                 {
-                    var gColumn = column as GridColumn;
-                    if (gColumn.Visible && gColumn.OptionsColumn.AllowEdit)
+                    var editable = false;
+
+                    foreach (var column in view.Columns)
                     {
-                        editable = true;
+                        if (column is GridColumn)
+                        {
+                            var gColumn = column as GridColumn;
+                            if (gColumn.Visible && gColumn.OptionsColumn.AllowEdit)
+                            {
+                                editable = true;
+                            }
+                        }
+                    }
+
+                    if (!e.Column.OptionsColumn.AllowEdit && editable)
+                    {
+                        e.Appearance.BackColor = Color.WhiteSmoke;
+
+                        switch (e.Column.DisplayFormat.FormatType)
+                        {
+                            case FormatType.Numeric:
+                                e.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+                                break;
+
+                            case FormatType.DateTime:
+                                e.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+                                break;
+                        }
                     }
                 }
             }
 
-            if (!e.Column.OptionsColumn.AllowEdit && editable)
+            // Пользовательский обработчик
+            var restoGridView = view as RestoGridView;
+            if (restoGridView != null)
             {
-                e.Appearance.BackColor = Color.WhiteSmoke;
-
-                switch (e.Column.DisplayFormat.FormatType)
-                {
-                    case FormatType.Numeric:
-                        e.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
-                        break;
-
-                    case FormatType.DateTime:
-                        e.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
-                        break;
-                }
+                restoGridView.RaiseAfterRowCellStyle(e);
             }
         }
 

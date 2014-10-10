@@ -5,12 +5,12 @@ using System.Reflection;
 using System.Xml;
 using System.Xml.Schema;
 using JetBrains.Annotations;
+using log4net;
 
 namespace Resto.Framework.Common.Print.VirtualTape
 {
     public partial class Tape
     {
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(Tape));
         private static readonly Lazy<XmlReaderSettings> XmlReaderSettingsForValidate = new Lazy<XmlReaderSettings>(CreateXmlReaderSettingsForValidate);
 
         private static void ValidateXml(string xmlDoc)
@@ -43,7 +43,8 @@ namespace Resto.Framework.Common.Print.VirtualTape
 
         private static void SchemaValidationEventHandler(object sender, ValidationEventArgs args)
         {
-            logWrapper.Log.ErrorFormat("Print document validation error: {0} {1}", args.Severity, args.Message);
+            var log = LogManager.GetLogger(typeof(Tape));
+            log.ErrorFormat("Print document validation error: {0} {1}", args.Severity, args.Message);
 #if DEBUG
             if (args.Severity == XmlSeverityType.Error)
                 throw new InvalidOperationException("Printing document schema validation error: " + args.Message);

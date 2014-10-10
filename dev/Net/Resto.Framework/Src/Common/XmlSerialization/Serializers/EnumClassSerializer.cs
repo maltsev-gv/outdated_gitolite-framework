@@ -6,14 +6,14 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class EnumClassSerializer<T> : BaseNullableAtomSerializer<T> where T : class
+    internal sealed class EnumClassSerializer<T> : BaseNullableAtomSerializer<T> where T : class
     {
         private readonly Func<string, T> parse;
         private readonly Func<T, string> getValue;
 
         public EnumClassSerializer()
         {
-            if (!typeof(T).IsDefined(typeof(EnumClass), false))
+            if (!typeof(T).IsDefined(typeof(EnumClassAttribute), false))
                 throw new InvalidOperationException(string.Format("Enum class serializer support only generic types with EnumClass attribute. Actual type is '{0}'.", typeof(T)));
 
             parse = CreateParseDelegate();

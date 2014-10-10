@@ -86,13 +86,18 @@ namespace Resto.Framework.UI.Common
             }
 
             if (fRowIndex < 0)
+            {
                 fRowIndex = 0;
+            }
             var dataSource = gridView.DataSource as IList;
             if (dataSource != null)
             {
                 foreach (var obj in pastedRecords)
                 {
-                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
+                    var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste)
+                        {
+                            Item = obj
+                        };
                     
                     clipboard.BeforePasteObject(data);
 
@@ -100,7 +105,10 @@ namespace Resto.Framework.UI.Common
                     {
                         // Так как, при обработке события AfterPasteRecord, dataSource может меняться, 
                         // устанавливаем корректный индекс перед началом вставки
-                        fRowIndex = Math.Min(fRowIndex, gridView.RowCount - 1);
+
+                        // Из-за того что данный метод обнесен BeginDataUpdate/EndDataUpdate обновление DataSource не приводит к обновлению GridView. 
+                        // Поэтому актуальный индекс получаем по DataSource
+                        fRowIndex = Math.Min(fRowIndex, Math.Max(0, dataSource.Count - 1));
                         dataSource.Insert(fRowIndex, obj);
                         fRowIndex++;
                         var ind = dataSource.IndexOf(obj);

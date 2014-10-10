@@ -136,6 +136,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.v12.2.dll</HintPath>
     </Reference>
+    <Reference Include="DevExpress.XtraBars.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraEditors.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.v12.2.dll</HintPath>
@@ -265,6 +266,7 @@
     <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedDescriptionAttribute.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDefaultValueAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\ByKeyComparer.cs" />
@@ -283,6 +285,8 @@
     <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
     <Compile Include="Src\Common\CommonConstants.cs" />
     <Compile Include="Src\Common\Currency\IikoNetCurrencyHelper.cs" />
+    <Compile Include="Src\Common\DataClasses\IRootEntity.cs" />
+    <Compile Include="Src\Common\DataClasses\IDeletable.cs" />
     <Compile Include="Src\Common\DataClasses\IWithId.cs" />
     <Compile Include="Src\Common\DataClasses\IEntity.cs" />
     <Compile Include="Src\Common\DateTimeUtils.cs" />
@@ -293,6 +297,9 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
+    <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
+    <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
@@ -367,7 +374,6 @@
     <Compile Include="Src\Common\DisposableObject.cs" />
     <Compile Include="Src\Common\EntityManager\EntityEventListeners.cs" />
     <Compile Include="Src\Common\EntityManager\EntityManager.cs" />
-    <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
     <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
@@ -488,20 +494,22 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
-    <Compile Include="Src\Common\XmlSerialization\UninitializedEntitiesAfterDeserializationException.cs" />
+    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandaloneDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
-    <Compile Include="Src\Common\XML\ColorConverter.cs" />
-    <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
-    <Compile Include="Src\Common\XML\FloatConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
-    <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
-    <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\Either.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridViewRegistrator.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RepositoryItemRestoTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
+    <Compile Include="Src\GuiCommon\GridUtils.cs" />
     <Compile Include="Src\GuiCommon\GuiUtilInternal.cs" />
     <Compile Include="Src\GuiCommon\GuiUtilFactory.cs" />
     <Compile Include="Src\GuiCommon\IGuiUtil.cs" />
@@ -609,32 +617,7 @@
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\Set.cs" />
-    <Compile Include="Src\Common\XML\AggregateEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\AtomConverter.cs" />
-    <Compile Include="Src\Common\XML\BooleanConverter.cs" />
-    <Compile Include="Src\Common\XML\ByValueConverter.cs" />
-    <Compile Include="Src\Common\XML\CollectionConverter.cs" />
-    <Compile Include="Src\Common\XML\CompoundConverter.cs" />
-    <Compile Include="Src\Common\XML\ConverterException.cs" />
-    <Compile Include="Src\Common\XML\DateConverter.cs" />
-    <Compile Include="Src\Common\XML\DecimalConverter.cs" />
-    <Compile Include="Src\Common\XML\DictionaryConverter.cs" />
-    <Compile Include="Src\Common\XML\DoubleConverter.cs" />
-    <Compile Include="Src\Common\XML\EntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\EnumClassConverter.cs" />
-    <Compile Include="Src\Common\XML\EnumConverter.cs" />
-    <Compile Include="Src\Common\XML\GuidConverter.cs" />
-    <Compile Include="Src\Common\XML\IntConverter.cs" />
-    <Compile Include="Src\Common\XML\ITypeConverter.cs" />
-    <Compile Include="Src\Common\XML\LongConverter.cs" />
-    <Compile Include="Src\Common\XML\SimpleEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\StringConverter.cs" />
-    <Compile Include="Src\Common\XML\UpdateEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\WriteContext.cs" />
-    <Compile Include="Src\Common\XML\XmlCompoundHelper.cs" />
-    <Compile Include="Src\Common\XML\XMLConverter.cs" />
     <Compile Include="Src\Common\XML\XmlHelper.cs" />
-    <Compile Include="Src\Common\XML\XmlValidator.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -955,26 +938,25 @@
     <Compile Include="Src\Common\XmlSerialization\Serializers\BooleanSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ByValueSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\DateTimeSerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\AggregateDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\BaseDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\IDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\SimpleDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\UpdateDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\DictionarySerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\Serializers\EntitySerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ChildEntitySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\EnumClassSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\EnumSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\FieldByNameSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\GenericICollectionSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\GuidSerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\IPersistedEntityFactory.cs" />
+    <Compile Include="Src\Common\XmlSerialization\IRootEntityFactory.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\IShallowCopySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\NonEntitySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\NullableValueTypeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\NumericTypesSerializers.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ISerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ISerializer{T}.cs" />
-    <Compile Include="Src\Common\XmlSerialization\Serializers\PersistedEntitySerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\RootEntitySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\RMSColorSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\SerializationContexts\DefaultSerializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\SerializationContexts\ISerializationContext.cs" />
@@ -989,10 +971,6 @@
     <Compile Include="Src\Common\XmlSerialization\Serializers\StringSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\TimeSpanSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\TypeByNameSerializer.cs" />
-    <Compile Include="Src\Common\XML\ByteConverter.cs" />
-    <Compile Include="Src\Common\XML\EntitiesCacheExtensions.cs" />
-    <Compile Include="Src\Common\XML\IWriteContext.cs" />
-    <Compile Include="Src\Common\XML\XmlFormatSettings.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />

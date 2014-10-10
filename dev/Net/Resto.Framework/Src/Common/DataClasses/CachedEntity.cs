@@ -14,8 +14,7 @@ namespace Resto.Framework.Data
 
         public CachedEntity(Guid id)
             : base(id)
-        {
-        }
+        {}
 
         public int Revision
         {
@@ -28,6 +27,5 @@ namespace Resto.Framework.Data
             get { return lastModifyNode; }
             set { lastModifyNode = value; }
         }
-
     }
 }

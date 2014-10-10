@@ -98,8 +98,39 @@ namespace Resto.Framework.UI.Common
                 return;
             }
 
-            SetFilter(mainView.ActiveFilter);
-            mainView.RefreshData();
+            // Сохранять лейаут грида каждый раз при установке фильтра не нужно
+            bool save = DisableGridLayoutSaving();
+            try
+            {
+                SetFilter(mainView.ActiveFilter);
+                mainView.RefreshData();
+            }
+            finally
+            {
+                RestoreGridLayoutSaving(save);
+            }
+        }
+
+        private bool DisableGridLayoutSaving()
+        {
+            var restoGrid = grid as RestoGrid;
+            if (restoGrid == null)
+            {
+                return false;
+            }
+
+            bool save = restoGrid.SaveLayout;
+            restoGrid.SaveLayout = false;
+            return save;
+        }
+
+        private void RestoreGridLayoutSaving(bool save)
+        {
+            var restoGrid = grid as RestoGrid;
+            if (restoGrid != null)
+            {
+                restoGrid.SaveLayout = save;
+            }
         }
 
         private void SetFilter(ViewFilter filter)
@@ -141,7 +172,7 @@ namespace Resto.Framework.UI.Common
         private string GetSearchString()
         {
             return searchFieldNames.Any()
-                ? string.Join(" OR ", searchFieldNames.Select(fieldName => string.Format("([{0}] LIKE '%{1}%')", fieldName, Text)))
+                ? string.Join(" OR ", searchFieldNames.Select(fieldName => string.Format("([{0}] LIKE '%{1}%')", fieldName, GridUtils.FormatToLikeFilter(Text))))
                 : string.Empty;
         }
 
