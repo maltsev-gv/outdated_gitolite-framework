@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
 {
-    public class PersistedEntity : CachedEntity, IDeletable
+    public class PersistedEntity : CachedEntity, IRootEntity, IDeletable
     {
         private bool deleted;
 
@@ -67,6 +67,6 @@ namespace Resto.Framework.Data
         }
 
         public virtual void AfterDeserialization()
-        { }
+        {}
     }
 }

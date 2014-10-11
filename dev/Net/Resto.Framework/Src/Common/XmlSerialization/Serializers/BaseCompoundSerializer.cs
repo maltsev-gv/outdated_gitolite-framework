@@ -56,7 +56,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 .Generate(type, t => t != typeof(object), t => t.BaseType, t => t.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
                 .SelectMany(fields => fields)
                 .Where(field => !field.FieldType.IsSubclassOf(typeof(Delegate)) &&
-                                !field.IsDefined(typeof(Transient), false));
+                                !field.IsDefined(typeof(TransientAttribute), false));
         }
         #endregion
 
