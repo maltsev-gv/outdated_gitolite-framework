@@ -87,9 +87,6 @@ namespace Resto.Framework.UI.Common
             errorMessage = Resources.RepositoryItemRestoTextEditEnteredIncorrectData;
             parser = RestoTextEditBaseParser.Parsers[DataType.Text];
             MaxLength = MaxLengthDefault;
-
-            Appearance.BackColor = SystemColors.Window;
-            Appearance.Options.UseBackColor = true;
         }
 
         #endregion

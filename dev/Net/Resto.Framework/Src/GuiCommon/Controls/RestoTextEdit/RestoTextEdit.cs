@@ -304,12 +304,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        protected override void OnEditorKeyDownProcessNullInputKeys(KeyEventArgs e)
-        {
-            var k = 0;
-            base.OnEditorKeyDownProcessNullInputKeys(e);
-        }
-
         protected override void OnTextChanged(EventArgs e)
         {
             base.EditValue = Properties.Parser.GetValue(base.EditValue);
