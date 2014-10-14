@@ -173,7 +173,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(default(TField) == null);
                 // ReSharper restore CompareNonConstrainedGenericWithNull
 
-                withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValue), false);
+                withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValueAttribute), false);
                 withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), false);
 
 
