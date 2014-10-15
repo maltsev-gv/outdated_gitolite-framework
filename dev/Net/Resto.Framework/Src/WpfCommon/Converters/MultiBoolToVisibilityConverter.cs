@@ -6,7 +6,7 @@ using System.Windows.Data;
 
 namespace Resto.Framework.WpfCommon.Converters
 {
-    public sealed class MultiBooleanToVisibilityConverter : IMultiValueConverter
+    public sealed class MultiBoolToVisibilityConverter : IMultiValueConverter
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {
