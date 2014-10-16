@@ -536,7 +536,7 @@ namespace Resto.Framework.UI.Common
             {
                 tabControl.SelectedTabPageIndex += 1;
             }
-            tabPage.Visible = false;
+            tabPage.PageVisible = false;
             tabControl.TabPages.Remove(tabPage);
             tabMap.Remove(id);
             controlMap.Remove(id);
