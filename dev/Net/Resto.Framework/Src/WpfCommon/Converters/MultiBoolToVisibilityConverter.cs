@@ -10,8 +10,7 @@ namespace Resto.Framework.WpfCommon.Converters
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {
-            var visible = values.OfType<bool>()
-                .Aggregate(true, (current, value) => current && value);
+            var visible = values.OfType<bool>().All(b => b);
 
             return visible ? Visibility.Visible : Visibility.Hidden;
         }
