@@ -955,8 +955,6 @@ Net\Resto.Framework\Properties\Resources.resx|TypeEncryptionAlgorithm;0;Rodzaj a
 Net\Resto.Framework\Properties\Resources.resx|WizardControlLastNextText;0;Zakończono;
 Net\Resto.Framework\Properties\Resources.resx|WizardControlNextText;0;Dalej >;
 Net\Resto.Framework\Properties\Resources.resx|XmlHelperImpossibleSaveFile;0;Nie można zapisać pliku {0}:{1};
-Net\Resto.Framework\Properties\Resources.resx|XmlValidatorFileIsNotFound;0;Nie znaleziono pliku '{0}';
-Net\Resto.Framework\Properties\Resources.resx|XmlValidatorImpossibleDownloadXMLDocument;0;Nie można załadować dokumentu XML: {0};
 Net\Resto.Framework\Properties\Resources.resx|Yes;0;Tak;
 Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;OK;
 Net\Resto.Framework\Properties\TimeZones.resx|Zone1;0;(UTC-12:00) Linia zmiany dat;Display name for timezone with .net framework id: [Dateline Standard Time]
@@ -1084,3 +1082,13 @@ Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Te
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Prefiks czytnika kart nie musi kończyć się *;
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Sufiks czytnika kart nie musi zaczynać sie *;
 Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Kopiuj do schowka;
+Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;Удаление;
+Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemsQuestion;0;Удалить выбранные элементы?;
+Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemQuestion;0;Удалить выбранный элемент?;
+Net\Resto.Framework\Properties\Resources.resx|YearShortText;0;г.;
+Net\Resto.Framework\Properties\Resources.resx|MonthShortText;0;мес.;
+Net\Resto.Framework\Properties\Resources.resx|WeekShortText;0;нед.;
+Net\Resto.Framework\Properties\Resources.resx|DayShortText;0;д.;
+Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;ч.;
+Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;мин.;
+Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;сек.;
