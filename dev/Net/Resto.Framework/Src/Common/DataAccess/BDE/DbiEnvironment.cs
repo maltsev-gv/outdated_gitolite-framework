@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 using Resto.Framework.Properties;
+using log4net;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
@@ -43,6 +44,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         private bool disposed = true;
         private IntPtr handle = IntPtr.Zero;
+        private static readonly ILog log = LogFactory.Instance.GetLogger(typeof(DbiEnvironment));
 
         #endregion
 
@@ -104,7 +106,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         ~DbiEnvironment()
         {
-            Dispose();
+            Dispose(false);
         }
 
         #endregion
@@ -146,35 +148,56 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         #region IDisposable Members
 
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposed)
+            {
+                return; // Ресурсы уже освобождены
+            }                            
+
+            if (disposing)
+            {
+                // Освобождаем только управляемые ресурсы
+            }
+
+            // Освобождаем неуправляемые ресурсы
+            lock (this)
+            {
+                try
+                {
+                    Dbi.Exit();
+                }
+                catch (Exception ex)
+                {
+                    log.Error("Dbi.Exit failed.", ex);
+                }
+
+                if (handle != IntPtr.Zero)
+                {
+                    //
+                    // Dirty Hack - calling FreeLibrary in loop to ensure library actually unloaded
+                    //
+                    var handleRef = new HandleRef(null, this.handle);
+
+                    bool ret;
+
+                    do
+                    {
+                        ret = SafeNativeMethods.FreeLibrary(handleRef);
+                    } while (ret);
+                }
+                disposed = true;
+            }
+        } 
+
         /// <summary>
         /// Очистка unmanaged ресурсов.
         /// <seealso cref="Dbi.Exit"/>
         /// </summary>
         public void Dispose()
         {
-            lock (this)
-            {
-                if (!disposed)
-                {
-                    Dbi.Exit();
-
-                    //
-                    // Dirty Hack - calling FreeLibrary in loop to ensure library actually unloaded
-                    //
-
-                    HandleRef handle = new HandleRef(null, this.handle);
-
-                    bool ret;
-
-                    do
-                    {
-                        ret = SafeNativeMethods.FreeLibrary(handle);
-                    }
-                    while (ret);
-
-                    disposed = true;
-                }
-            }
+            Dispose(true/*called by user directly*/);
+            GC.SuppressFinalize(this);
         }
 
         #endregion
