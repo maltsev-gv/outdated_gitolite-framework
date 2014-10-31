@@ -124,7 +124,7 @@ namespace Resto.Framework.Common
 
         [NotNull]
         public static IObservable<T> RetryWithDelay<T, TException>([NotNull] this IObservable<T> source, int retryCount,
-            TimeSpan delay)
+            TimeSpan delay, [CanBeNull] Predicate<TException> retryCondition)
             where TException : Exception
         {
             if (source == null)
@@ -144,9 +144,22 @@ namespace Resto.Framework.Common
 
             return
                 source.Catch<T, TException>(
-                    _1 =>
-                        Observable.Timer(delay)
-                                  .SelectMany(_2 => source.RetryWithDelay<T, TException>(retryCount - 1, delay)));
+                    exception =>
+                        {
+                            if (retryCondition == null || retryCondition(exception))
+                                return Observable
+                                    .Timer(delay)
+                                    .SelectMany(_ => source.RetryWithDelay(retryCount - 1, delay, retryCondition));
+                            throw exception.PrepareForRethrow();
+                        });
+        }
+
+        [NotNull]
+        public static IObservable<T> RetryWithDelay<T, TException>([NotNull] this IObservable<T> source, int retryCount,
+            TimeSpan delay)
+            where TException : Exception
+        {
+            return RetryWithDelay<T, TException>(source, retryCount, delay, null);
         }
 
     }
