@@ -6,6 +6,7 @@ using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Runtime.Serialization;
+using System.Threading;
 using JetBrains.Annotations;
 using log4net;
 
@@ -124,7 +125,7 @@ namespace Resto.Framework.Common
 
         [NotNull]
         public static IObservable<T> RetryWithDelay<T, TException>([NotNull] this IObservable<T> source, int retryCount,
-            TimeSpan delay, [CanBeNull] Predicate<TException> retryCondition)
+            TimeSpan delay, CancellationToken token)
             where TException : Exception
         {
             if (source == null)
@@ -146,10 +147,10 @@ namespace Resto.Framework.Common
                 source.Catch<T, TException>(
                     exception =>
                         {
-                            if (retryCondition == null || retryCondition(exception))
+                            if (!token.IsCancellationRequested)
                                 return Observable
                                     .Timer(delay)
-                                    .SelectMany(_ => source.RetryWithDelay(retryCount - 1, delay, retryCondition));
+                                    .SelectMany(_ => source.RetryWithDelay<T, TException>(retryCount - 1, delay, token));
                             throw exception.PrepareForRethrow();
                         });
         }
@@ -159,7 +160,7 @@ namespace Resto.Framework.Common
             TimeSpan delay)
             where TException : Exception
         {
-            return RetryWithDelay<T, TException>(source, retryCount, delay, null);
+            return RetryWithDelay<T, TException>(source, retryCount, delay, CancellationToken.None);
         }
 
     }
