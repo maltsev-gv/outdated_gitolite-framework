@@ -60,32 +60,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Тип данных
-        /// </summary>
-        [Description("Тип данных"), Category("Resto properties")]
-        [DefaultValue(RepositoryItemRestoTextEdit.DataTypeDefault)]
-        public DataType DataType
-        {
-            get { return Properties.DataType; }
-            set { Properties.DataType = value; }
-        }
-
-        /// <summary>
-        /// Выделение всего текста при получении фокуса 
-        /// </summary>
-        [Description("Выделение всего текста при получении фокуса"), Category("Resto properties")]
-        [DefaultValue(RepositoryItemRestoTextEdit.SelectAllOnEnterDefault)]
-        public bool SelectAllOnEnter
-        {
-            get { return Properties.SelectAllOnEnter; }
-            set { Properties.SelectAllOnEnter = value; }
-        }
-
-        /// <summary>
         /// Разрешается ввод null-значений
         /// </summary>
-        [Description("Разрешается ввод null-значений"), Category("Resto properties")]
+        [Description("Разрешается ввод null-значений"), Category("Айко")]
         [DefaultValue(DefaultBoolean.Default)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public DefaultBoolean AllowNullInput
         {
             get { return Properties.AllowNullInput; }
@@ -93,10 +72,23 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Тип данных
+        /// </summary>
+        [Description("Тип данных"), Category("Айко")]
+        [DefaultValue(RepositoryItemRestoTextEdit.DataTypeDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public DataType DataType
+        {
+            get { return Properties.DataType; }
+            set { Properties.DataType = value; }
+        }
+
+        /// <summary>
         /// Допускаются отрицательные значения
         /// </summary>
-        [Description("Допускаются отрицательные значения"), Category("Resto properties")]
+        [Description("Допускаются отрицательные значения"), Category("Айко")]
         [DefaultValue(RepositoryItemRestoTextEdit.AllowNegativNumberDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AllowNegativNumber
         {
             get { return Properties.AllowNegativNumber; }
@@ -104,11 +96,35 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Сброс значения при изменении других свойств
+        /// </summary>
+        [Description("Сброс значения при других свойств"), Category("Айко")]
+        [DefaultValue(RepositoryItemRestoTextEdit.ClearValueOnProprtiesChangeDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool ClearValueOnProprtiesChange
+        {
+            get { return Properties.ClearValueOnProprtiesChange; }
+            set { Properties.ClearValueOnProprtiesChange = value; }
+        }
+
+        /// <summary>
+        /// Выделение всего текста при получении фокуса 
+        /// </summary>
+        [Description("Выделение всего текста при получении фокуса"), Category("Айко")]
+        [DefaultValue(RepositoryItemRestoTextEdit.SelectAllOnEnterDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool SelectAllOnEnter
+        {
+            get { return Properties.SelectAllOnEnter; }
+            set { Properties.SelectAllOnEnter = value; }
+        }
+
+        /// <summary>
         /// Текст заголовка ошибки
         /// </summary>
-        [Description("Текст заголовка ошибки"), Category("Resto properties")]
+        [Description("Текст заголовка ошибки"), Category("Айко")]
         [LocalizedDefaultValue(@"RepositoryItemRestoTextEditInputError", typeof(Resources))]
-        [Localizable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string ErrorCaption
         {
             get { return Properties.ErrorCaption; }
@@ -118,9 +134,9 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Текст заголовка ошибки
         /// </summary>
-        [Description("Текст ошибки"), Category("Resto properties")]
+        [Description("Текст ошибки"), Category("Айко")]
         [LocalizedDefaultValue(@"RepositoryItemRestoTextEditEnteredIncorrectData", typeof(Resources))]
-        [Localizable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string ErrorMessage
         {
             get { return Properties.ErrorMessage; }
@@ -130,8 +146,9 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Максимальное значение при вводе дробных чисел
         /// </summary>
-        [Description("Максимальное значение при вводе дробных чисел"), Category("Resto properties")]
+        [Description("Максимальное значение при вводе дробных чисел"), Category("Айко")]
         [DefaultValue(typeof(decimal), RepositoryItemRestoTextEdit.MaxDecimalValueDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public decimal MaxDecimalValue
         {
             get { return Properties.MaxDecimalValue; }
@@ -141,8 +158,9 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Минимальное значение при вводе дробных чисел
         /// </summary>
-        [Description("Минимальное значение при вводе дробных чисел"), Category("Resto properties")]
+        [Description("Минимальное значение при вводе дробных чисел"), Category("Айко")]
         [DefaultValue(typeof(decimal), RepositoryItemRestoTextEdit.MinDecimalValueDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public decimal MinDecimalValue
         {
             get { return Properties.MinDecimalValue; }
@@ -150,21 +168,11 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сброс значения при изменении других свойств
-        /// </summary>
-        [Description("Сброс значения при других свойств"), Category("Resto properties")]
-        [DefaultValue(RepositoryItemRestoTextEdit.ClearValueOnProprtiesChangeDefault)]
-        public bool ClearValueOnProprtiesChange
-        {
-            get { return Properties.ClearValueOnProprtiesChange; }
-            set { Properties.ClearValueOnProprtiesChange = value; }
-        }
-
-        /// <summary>
         /// Максимальная длина данных
         /// </summary>
-        [Description("Максимальная длина данных")]
+        [Description("Максимальная длина данных"), Category("Айко")]
         [DefaultValue(RepositoryItemRestoTextEdit.MaxLengthDefault)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int MaxLength
         {
             get { return Properties.MaxLength; }

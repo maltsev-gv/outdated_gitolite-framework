@@ -1082,13 +1082,13 @@ Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Te
 Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;Search:;
 Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Cancel;
 Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;OK;
-Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;Удаление;
 Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemsQuestion;0;Удалить выбранные элементы?;
 Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemQuestion;0;Удалить выбранный элемент?;
 Net\Resto.Framework\Properties\Resources.resx|YearShortText;0;г.;
 Net\Resto.Framework\Properties\Resources.resx|MonthShortText;0;мес.;
 Net\Resto.Framework\Properties\Resources.resx|WeekShortText;0;нед.;
 Net\Resto.Framework\Properties\Resources.resx|DayShortText;0;д.;
-Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;ч.;
-Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;мин.;
-Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;сек.;
+Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;Delete;
+Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;hr.;
+Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;min.;
+Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;sec.;
