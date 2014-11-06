@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.IO;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using Resto.Framework.Properties;
 using log4net;
@@ -42,9 +43,11 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         #region Data Members
 
-        private bool disposed = true;
-        private IntPtr handle = IntPtr.Zero;
         private static readonly ILog log = LogFactory.Instance.GetLogger(typeof(DbiEnvironment));
+
+        private bool disposed = true;
+        private IntPtr handle = IntPtr.Zero;        
+        private readonly string dllPath;
 
         #endregion
 
@@ -56,27 +59,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         public DbiEnvironment(string dllPath)
         {
-            int LOAD_LIBRARY_AS_DATAFILE = 0x00000002;
-
-            var fileName = "idapi32.dll";
-
-            if (!String.IsNullOrEmpty(dllPath))
-            {
-                fileName = Path.Combine(dllPath, fileName);
-            }
-
-            handle = SafeNativeMethods.LoadLibraryEx(fileName, new IntPtr(), LOAD_LIBRARY_AS_DATAFILE);
-
-            string result = GetErrorMessage(Marshal.GetLastWin32Error());
-
-            if (handle == IntPtr.Zero)
-            {
-                throw new Win32Exception(string.Format("{0}\n{1}", Resources.DbiEnvironmentBDELibraryNotFoundTryReinstallApplication, result));
-            }
-
-            Dbi.CheckError(string.Format(Resources.DbiEnvironmentParadoxDriverInitializationError, Environment.NewLine), Dbi.Init(null));
-
-            disposed = false;
+            this.dllPath = dllPath;
         }
 
         /// <summary>
@@ -113,6 +96,31 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         #region Methods
 
+        public void Init()
+        {
+            int LOAD_LIBRARY_AS_DATAFILE = 0x00000002;
+
+            disposed = false;
+
+            var fileName = "idapi32.dll";
+
+            if (!String.IsNullOrEmpty(dllPath))
+            {
+                fileName = Path.Combine(dllPath, fileName);
+            }            
+
+            handle = SafeNativeMethods.LoadLibraryEx(fileName, new IntPtr(), LOAD_LIBRARY_AS_DATAFILE);
+
+            string result = GetErrorMessage(Marshal.GetLastWin32Error());
+
+            if (handle == IntPtr.Zero)
+            {
+                throw new Win32Exception(string.Format("{0}\n{1}", "Библиотеки BDE не найдены!", result));
+            }
+
+            Dbi.CheckError("Ошибка инициализациия драйвера. Ошибка: ", Dbi.Init(null));
+        }
+
         /// <summary>
         /// Добавить пароль в текущую сессию.
         /// <seealso cref="Dbi.AddPassword"/>
@@ -148,6 +156,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         #region IDisposable Members
 
+        [HandleProcessCorruptedStateExceptions]
         protected virtual void Dispose(bool disposing)
         {
             if (disposed)
