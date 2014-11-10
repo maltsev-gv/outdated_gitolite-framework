@@ -765,14 +765,9 @@ namespace Resto.Framework.UI.Common
                     res = dt1.CompareTo(dt2);
                 }
                 // сравнение строк (должно быть в самом конце, если не удалось привести к другим типам)
-                else if (!string.IsNullOrEmpty(num1String) && !string.IsNullOrEmpty(num2String))
-                {
-                    res = num1String.CompareTo(num2String);
-                }
-                // если одно из значений равно null
                 else
                 {
-                    res = string.IsNullOrEmpty(num1String) ? -1 : 1;
+                    res = string.Compare(num1String, num2String, StringComparison.Ordinal);
                 }
             }
             catch (Exception)
