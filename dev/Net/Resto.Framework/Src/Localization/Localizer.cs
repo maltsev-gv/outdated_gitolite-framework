@@ -212,11 +212,6 @@ namespace Resto.Framework.Localization
         }
 
         [CanBeNull]
-        public string GetStringFromResourcesUnsafe([NotNull] string code)
-        {
-            return resourceManager.GetString(code);
-        }
-
         public string TryGetStringFromResources([NotNull] string code)
         {
             lock (dataSync)
