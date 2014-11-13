@@ -49,6 +49,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
         private IntPtr handle = IntPtr.Zero;        
         private readonly string dllPath;
 
+        private readonly object lockObject = new object();
+
         #endregion
 
         #region Constructors
@@ -69,7 +71,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment()
         {
             Dbi.CheckError(Dbi.Init(null));
-            this.disposed = false;
+            disposed = false;
         }
 
         /// <summary>
@@ -80,7 +82,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         public DbiEnvironment(Dbi.Env pEnv)
         {
             Dbi.CheckError(Dbi.Init(pEnv));
-            this.disposed = false;
+            disposed = false;
         }
 
         #endregion
@@ -96,29 +98,42 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         #region Methods
 
+        [HandleProcessCorruptedStateExceptions]
         public void Init()
         {
-            int LOAD_LIBRARY_AS_DATAFILE = 0x00000002;
-
-            disposed = false;
-
-            var fileName = "idapi32.dll";
-
-            if (!String.IsNullOrEmpty(dllPath))
+            lock (lockObject)
             {
-                fileName = Path.Combine(dllPath, fileName);
-            }            
+                try
+                {
+                    disposed = false;
 
-            handle = SafeNativeMethods.LoadLibraryEx(fileName, new IntPtr(), LOAD_LIBRARY_AS_DATAFILE);
+                    var fileName = "idapi32.dll";
 
-            string result = GetErrorMessage(Marshal.GetLastWin32Error());
+                    if (!String.IsNullOrEmpty(dllPath))
+                    {
+                        fileName = Path.Combine(dllPath, fileName);
+                    }
 
-            if (handle == IntPtr.Zero)
-            {
-                throw new Win32Exception(string.Format("{0}\n{1}", "Библиотеки BDE не найдены!", result));
+                    SafeNativeMethods.SetDllDirectory(dllPath);
+
+                    handle = SafeNativeMethods.LoadLibrary(fileName);
+
+                    string result = GetErrorMessage(Marshal.GetLastWin32Error());
+
+                    if (handle == IntPtr.Zero)
+                    {
+                        throw new Win32Exception(string.Format("{0}\n{1}", "Библиотеки BDE не найдены!", result));
+                    }
+
+                    Dbi.CheckError("Ошибка инициализациия драйвера. Ошибка: ", Dbi.Init(null));
+                }
+                catch (Exception ex)
+                {
+                    int code = Marshal.GetLastWin32Error();
+                    string result = GetErrorMessage(code);
+                    throw new RestoException(string.Format("{0}. ({1}), {2}.", ex.Message, code, result));
+                }
             }
-
-            Dbi.CheckError("Ошибка инициализациия драйвера. Ошибка: ", Dbi.Init(null));
         }
 
         /// <summary>
@@ -170,7 +185,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
             }
 
             // Освобождаем неуправляемые ресурсы
-            lock (this)
+            lock (lockObject)
             {
                 try
                 {
@@ -186,14 +201,15 @@ namespace Resto.Framework.Common.DataAccess.BDE
                     //
                     // Dirty Hack - calling FreeLibrary in loop to ensure library actually unloaded
                     //
-                    var handleRef = new HandleRef(null, this.handle);
+                    var handleRef = new HandleRef(null, handle);
 
                     bool ret;
 
                     do
                     {
                         ret = SafeNativeMethods.FreeLibrary(handleRef);
-                    } while (ret);
+                    }
+                    while (ret);
                 }
                 disposed = true;
             }
