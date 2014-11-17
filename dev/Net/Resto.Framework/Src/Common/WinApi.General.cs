@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Runtime.ConstrainedExecution;
@@ -387,24 +388,7 @@ namespace Resto.Framework.Common
 
         public static string GetLastErrorMessage()
         {
-            var lastError = Marshal.GetLastWin32Error();
-            var buffer = IntPtr.Zero;
-
-            var length = FormatMessage(
-                FormatMessageAllocateBuffer | FormatMessageFromSystem | FormatMessageIgnoreInserts,
-                IntPtr.Zero,
-                (uint)lastError,
-                0, // Default language
-                ref buffer,
-                0,
-                IntPtr.Zero);
-
-            if (length == 0)
-                return string.Empty;
-
-            var result = Marshal.PtrToStringAnsi(buffer);
-            LocalFree(buffer);
-            return result;
+            return new Win32Exception(Marshal.GetLastWin32Error()).Message;
         }
 
         [DllImport("advapi32.dll", SetLastError = true, EntryPoint = "LogonUserW", CharSet = CharSet.Unicode)]
