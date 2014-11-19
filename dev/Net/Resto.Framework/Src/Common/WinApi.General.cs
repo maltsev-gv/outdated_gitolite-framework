@@ -371,7 +371,7 @@ namespace Resto.Framework.Common
 
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool WriteFile(
-            IntPtr fileHandle,
+            SafeFileHandle fileHandle,
             byte[] buffer,
             uint numberOfBytesToWrite,
             out uint numberOfBytesWritten,
@@ -381,7 +381,7 @@ namespace Resto.Framework.Common
         public static extern IntPtr CreateEvent(IntPtr eventAttributes, bool manualReset, bool initialState, string name);
 
         [DllImport("kernel32.dll", SetLastError = true)]
-        public static extern bool CancelIo(IntPtr fileHandle);
+        public static extern bool CancelIo(SafeFileHandle fileHandle);
 
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern UInt32 WaitForSingleObject(IntPtr eventHandle, UInt32 timeout);
