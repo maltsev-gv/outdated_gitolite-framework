@@ -102,17 +102,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Максимальная длина данных
-        /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public override int MaxLength { get; set; }
-
-        /// <summary>
         /// Тип данных
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Description("Тип данных"), Category("Айко")]
+        [DefaultValue(DataTypeDefault)]
         public DataType DataType
         {
             get { return dataType; }
@@ -124,25 +117,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Выделение всего текста при получении фокуса
-        /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public bool SelectAllOnEnter
-        {
-            get { return selectAllOnEnter; }
-            set
-            {
-                selectAllOnEnter = value;
-                FireChanged();
-            }
-        }
-
-        /// <summary>
         /// Допускаются отрицательные значения
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Description("Допускаются отрицательные значения"), Category("Айко")]
+        [DefaultValue(AllowNegativNumberDefault)]
         public bool AllowNegativNumber
         {
             get { return allowNegativNumber; }
@@ -154,10 +132,41 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Сброс значения при изменении других свойств
+        /// </summary>
+        [Description("Сброс значения при других свойств"), Category("Айко")]
+        [DefaultValue(ClearValueOnProprtiesChangeDefault)]
+        public bool ClearValueOnProprtiesChange
+        {
+            get { return clearValueOnProprtiesChange; }
+            set
+            {
+                clearValueOnProprtiesChange = value;
+                FireChanged();
+            }
+        }
+
+        /// <summary>
+        /// Выделение всего текста при получении фокуса
+        /// </summary>
+        [Description("Выделение всего текста при получении фокуса"), Category("Айко")]
+        [DefaultValue(SelectAllOnEnterDefault)]
+        public bool SelectAllOnEnter
+        {
+            get { return selectAllOnEnter; }
+            set
+            {
+                selectAllOnEnter = value;
+                FireChanged();
+            }
+        }
+
+        /// <summary>
         /// Текст заголовка ошибки
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Description("Текст заголовка ошибки"), Category("Айко")]
+        [LocalizedDefaultValue(@"RepositoryItemRestoTextEditInputError", typeof(Resources))]
+        [Localizable(true)]
         public string ErrorCaption
         {
             get { return errorCaption; }
@@ -171,8 +180,9 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Текст ошибки
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Description("Текст ошибки"), Category("Айко")]
+        [LocalizedDefaultValue(@"RepositoryItemRestoTextEditEnteredIncorrectData", typeof(Resources))]
+        [Localizable(true)]
         public string ErrorMessage
         {
             get { return errorMessage; }
@@ -186,8 +196,8 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Максимальное значение при вводе дробных чисел
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Description("Максимальное значение при вводе дробных чисел"), Category("Айко")]
+        [DefaultValue(typeof(decimal), MaxDecimalValueDefault)]
         public decimal MaxDecimalValue
         {
             get { return maxDecimalValue; }
@@ -201,8 +211,8 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Минимальное значение при вводе дробных чисел
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Description("Минимальное значение при вводе дробных чисел"), Category("Айко")]
+        [DefaultValue(typeof(decimal), MinDecimalValueDefault)]
         public decimal MinDecimalValue
         {
             get { return minDecimalValue; }
@@ -214,23 +224,16 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Сброс значения при изменении других свойств
+        /// Максимальная длина данных
         /// </summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public bool ClearValueOnProprtiesChange
-        {
-            get { return clearValueOnProprtiesChange; }
-            set
-            {
-                clearValueOnProprtiesChange = value;
-                FireChanged();
-            }
-        }
+        [Description("Максимальная длина данных"), Category("Айко")]
+        [DefaultValue(MaxLengthDefault)]
+        public override int MaxLength { get; set; }
 
         /// <summary>
         /// Текущий парсер ввода
         /// </summary>
+        [Browsable(false)]
         public RestoTextEditBaseParser Parser
         {
             get { return parser; }
