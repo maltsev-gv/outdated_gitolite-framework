@@ -1,15 +1,20 @@
 ﻿using System;
-using System.Drawing;
-using System.Linq;
-using DevExpress.Data;
-using DevExpress.Utils;
-using DevExpress.XtraGrid.Views.Base;
-using DevExpress.XtraGrid.Views.Grid;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Drawing;
+using System.Linq;
+
+using DevExpress.Data;
+using DevExpress.Utils;
 using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
+
 namespace Resto.Framework.UI.Common
 {
+    /// <summary>
+    /// Класс расширения для <see cref="GridView"/> DevExpress
+    /// </summary>
     public static class RestoGridExtentions
     {
         #region Fields
@@ -21,22 +26,55 @@ namespace Resto.Framework.UI.Common
 
         #endregion
 
+        #region Methods
+
+        /// <summary>
+        /// Установить выделение записи соответствующих данных
+        /// </summary>
+        public static void SelectRow<T>(this GridView view, T value) where T : class
+        {
+            if (view == null || view.DataSource == null || value == null)
+            {
+                return;
+            }
+
+            int rowHandle = view.DataController.FindRowByRowValue(value);
+
+            if (rowHandle < 0)
+            {
+                return;
+            }
+
+            view.ClearSelection();
+            view.SelectRow(rowHandle);
+            view.FocusedRowHandle = rowHandle;
+            view.MakeRowVisible(rowHandle, false);
+        }
+
+        /// <summary>
+        /// Подсчет количества групп в таблице
+        /// </summary>
         public static int GetGroupRowsCount(this GridView gridView)
         {
-            if(gridView == null)
+            if (gridView == null)
             {
                 return 0;
             }
+
             var ind = -1;
             var count = 0;
-            while(gridView.IsValidRowHandle(ind))
+            while (gridView.IsValidRowHandle(ind))
             {
                 ind--;
                 count++;
             }
+
             return count;
         }
 
+        /// <summary>
+        /// Выделение строк с раскрытием (при необходимости)
+        /// </summary>
         public static void SelectRowsWithExpand(this GridView gridView, List<int> rowsToSelect)
         {
             foreach (var ind in rowsToSelect)
@@ -97,6 +135,9 @@ namespace Resto.Framework.UI.Common
             return gridView.GetChildHandlesInGroup(groupRowHandle).Select(gridView.GetRow<T>);
         }
 
+        /// <summary>
+        /// Формирование списка индексов дочерних элементов в группе
+        /// </summary>
         private static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
         {
             var childCount = gridView.GetChildRowCount(groupRowHandle);
@@ -114,7 +155,7 @@ namespace Resto.Framework.UI.Common
                         yield return handle;
                     }
                 }
-            }            
+            }
         }
 
         /// <summary>
@@ -132,12 +173,10 @@ namespace Resto.Framework.UI.Common
             {
                 return (T)gridView.GetRow(rowHandle);
             }
-            else
-            {
-                return null;
-            }
+            
+            return null;
+            
         }
-
 
         /// <summary>
         /// Метод возвращает запись, которая соответствует сфокусированной строке грида.
@@ -159,10 +198,7 @@ namespace Resto.Framework.UI.Common
         {
             var handles = gridView.GetSelectedRowHandles(true);
 
-            foreach (var rowHandle in handles)
-            {
-                yield return gridView.GetRow<T>(rowHandle);
-            }            
+            return handles.Select(gridView.GetRow<T>);
         }
 
         /// <summary>
@@ -173,12 +209,14 @@ namespace Resto.Framework.UI.Common
         {
             var handles = gridView.GetSelectedRowHandles(false);
 
-            foreach (var rowHandle in handles)
-            {
-                yield return gridView.GetRow<T>(rowHandle);
-            }            
+            return handles.Select(gridView.GetRow<T>);
         }
 
+        /// <summary>
+        /// Формирование списка индексов выделенных элементов
+        /// </summary>
+        /// <param name="gridView">Таблица</param>
+        /// <param name="useRecordsFromSelectedGroups">true: включать в результат row-группу</param>
         private static IEnumerable<int> GetSelectedRowHandles(this GridView gridView, bool useRecordsFromSelectedGroups)
         {
             var handlesSet = new HashSet<int>();
@@ -194,7 +232,7 @@ namespace Resto.Framework.UI.Common
                     handlesSet.UnionWith(gridView.GetChildHandlesInGroup(rowHandle));
                 }
             }
-            return handlesSet;            
+            return handlesSet;
         }
 
         /// <summary>
@@ -214,7 +252,8 @@ namespace Resto.Framework.UI.Common
             }
             var s1 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value1);
             var s2 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value2);
-            return s1.CompareTo(s2);
+
+            return String.Compare(s1, s2, StringComparison.Ordinal);
         }
 
         /// <summary>
@@ -231,9 +270,13 @@ namespace Resto.Framework.UI.Common
             }
             var s1 = value1.ToString();
             var s2 = value2.ToString();
-            return s1.CompareTo(s2);
+
+            return String.Compare(s1, s2, StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// Сравнение 2-х записей (встроенный механизм)
+        /// </summary>
         private static bool TryCustomCompareValues(IRestoGridRow record1, IRestoGridRow record2, object value1, object value2, ColumnSortOrder order, out int result)
         {
             var success = true;
@@ -261,19 +304,34 @@ namespace Resto.Framework.UI.Common
             return success;
         }
 
+        /// <summary>
+        /// Выделение строк с удаленными позициями
+        /// </summary>
+        /// <param name="appearance">Конфигурация стиля</param>
+        /// <param name="condition">true: применять трансформацию текста</param>
         public static void StrikeOutIf(this AppearanceObject appearance, bool condition)
         {
             if (condition)
             {
                 appearance.Font = new Font(appearance.Font, appearance.Font.Style | FontStyle.Strikeout);
                 if (appearance.ForeColor != ColorNegative)
+                {
                     appearance.ForeColor = ColorDeleted;
+                }
             }
         }
 
+
+        /// <summary>
+        /// Выделение строк с удаленными позициями
+        /// </summary>
+        /// <param name="e">Конфигурация стиля ячейки</param>
+        /// <param name="condition">true: применять трансформацию текста</param>
         public static void StrikeOutIf(this RowCellCustomDrawEventArgs e, bool condition)
         {
             e.Appearance.StrikeOutIf(condition);
         }
+
+        #endregion
     }
 }

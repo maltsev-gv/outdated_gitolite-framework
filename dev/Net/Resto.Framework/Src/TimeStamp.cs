@@ -25,7 +25,7 @@ namespace Resto.Framework.Src
         /// </summary>
         private const long SemicircleTicks = 2147483648 * TimeSpan.TicksPerMillisecond;
 
-        private readonly int ticksCount;
+        public readonly int ticksCount;
 
         private TimeStamp(int ticksCount)
         {

@@ -13,7 +13,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
         public EnumClassSerializer()
         {
-            if (!typeof(T).IsDefined(typeof(EnumClass), false))
+            if (!typeof(T).IsDefined(typeof(EnumClassAttribute), false))
                 throw new InvalidOperationException(string.Format("Enum class serializer support only generic types with EnumClass attribute. Actual type is '{0}'.", typeof(T)));
 
             parse = CreateParseDelegate();
