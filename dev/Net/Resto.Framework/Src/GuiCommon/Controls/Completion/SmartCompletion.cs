@@ -253,6 +253,21 @@ namespace Resto.Framework.UI.Common
 
         IEntityEditFactoryNoGen EditorFactory { get; set; }
 
+        /// <summary>
+        /// Добавление "мягкого" фильтра
+        /// </summary>
+        void AddSoftFilter(CompletionDataFilter.FilterFunction filter);
+
+        /// <summary>
+        /// Добавление "жесткого" фильтра
+        /// </summary>
+        void AddHardFilter(CompletionDataFilter.FilterFunction filter);
+
+        /// <summary>
+        /// Проверка наличия элемента в списке
+        /// </summary>
+        bool Contains(object value);
+
         event ModelDataChanged OnDataChanged;
     }
 

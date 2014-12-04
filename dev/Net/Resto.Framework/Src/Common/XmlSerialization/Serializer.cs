@@ -326,7 +326,7 @@ namespace Resto.Framework.Common.XmlSerialization
         #endregion
 
         #region Helpers
-        internal static void WriteNullValue([NotNull] XmlWriter writer)
+        internal protected static void WriteNullValue([NotNull] XmlWriter writer)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -335,7 +335,7 @@ namespace Resto.Framework.Common.XmlSerialization
             writer.WriteString("");
         }
 
-        internal static bool IsNullValue([NotNull] XmlReader reader)
+        internal protected static bool IsNullValue([NotNull] XmlReader reader)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
