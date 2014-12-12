@@ -283,6 +283,7 @@
     <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
     <Compile Include="Src\Common\CommonConstants.cs" />
     <Compile Include="Src\Common\Currency\IikoNetCurrencyHelper.cs" />
+    <Compile Include="Src\Common\DataClasses\IDeletable.cs" />
     <Compile Include="Src\Common\DataClasses\IWithId.cs" />
     <Compile Include="Src\Common\DataClasses\IEntity.cs" />
     <Compile Include="Src\Common\DateTimeUtils.cs" />
