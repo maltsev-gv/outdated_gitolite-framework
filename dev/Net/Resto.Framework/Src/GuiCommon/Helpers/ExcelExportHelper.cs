@@ -67,7 +67,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <summary>
         /// Значение по умолчанию
         /// </summary>
-        Default = ShowExcel | RestoreMasks | HorzAutoFit | VertAutoFit | AutoScale
+        Default = ShowExcel | RestoreMasks | HorzAutoFit | AutoScale
     }
 
     #endregion
@@ -213,7 +213,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 // 3) выделяем нужный диапазон
                 descriptor.SelectRows(mainView);
 
-                mainView.OptionsPrint.PrintSelectedRowsOnly = (mode == ExportMode.Simple);
+                mainView.OptionsPrint.PrintSelectedRowsOnly = (mode != ExportMode.Simple);
                 mainView.OptionsPrint.ExpandAllDetails = true;
                 mainView.OptionsPrint.PrintDetails = true;
                 mainView.OptionsPrint.PrintHorzLines = true;
