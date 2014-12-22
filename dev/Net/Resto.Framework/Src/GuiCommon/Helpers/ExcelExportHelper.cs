@@ -448,7 +448,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IEnumerable<IWorkbookPostProcessor> additionalProcessors
             )
         {
-            if (!viewData.Any()) return null;
+            if (!viewData.Any() || view.VisibleColumns.Count == 0)
+            {
+                return null;
+            }
+
             // копируем настройки исходного грида 
             MemoryStream viewSettings = null;
             var columnsTags = new Dictionary<string, object>();
