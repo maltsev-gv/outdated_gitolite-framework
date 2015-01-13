@@ -1,5 +1,8 @@
-﻿using DevExpress.Utils.Drawing;
+﻿using DevExpress.Utils;
+using DevExpress.Utils.Drawing;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Drawing;
+using DevExpress.XtraEditors.ViewInfo;
 
 namespace Resto.Framework.UI.Common
 {
@@ -9,32 +12,32 @@ namespace Resto.Framework.UI.Common
     public class BorderlessSimpleButton : SimpleButton
     {
         #region classes
-        internal class BorderlessSimpleButtonViewInfo : DevExpress.XtraEditors.ViewInfo.SimpleButtonViewInfo
+        internal class BorderlessSimpleButtonViewInfo : SimpleButtonViewInfo
         {
             public BorderlessSimpleButtonViewInfo(BorderlessSimpleButton owner)
                 : base(owner)
             {
             }
 
-            protected override DevExpress.XtraEditors.Drawing.EditorButtonPainter GetButtonPainter()
+            protected override EditorButtonPainter GetButtonPainter()
             {
-                return new DevExpress.XtraEditors.Drawing.EditorButtonPainter(new Office2003BorderlessSimpleButtonObjectPainter());
+                return new EditorButtonPainter(new Office2003BorderlessSimpleButtonObjectPainter());
             }
         }
 
         internal class Office2003BorderlessSimpleButtonObjectPainter : Office2003ButtonInBarsObjectPainter
         {
-            protected override void DrawNormal(ObjectInfoArgs e, DevExpress.Utils.AppearanceObject style)
+            protected override void DrawNormal(ObjectInfoArgs e, AppearanceObject style)
             {
-                System.Drawing.Rectangle r = e.Bounds;
-                StyleObjectInfoArgs ee = e as StyleObjectInfoArgs;
+                var r = e.Bounds;
+                var ee = e as StyleObjectInfoArgs;
                 DrawNormalBorder(ee);
                 e.Cache.Paint.FillRectangle(e.Graphics, GetNormalBackBrush(e), r);
             }
         }
         #endregion
 
-        protected override DevExpress.XtraEditors.ViewInfo.BaseStyleControlViewInfo CreateViewInfo()
+        protected override BaseStyleControlViewInfo CreateViewInfo()
         {
             return new BorderlessSimpleButtonViewInfo(this);
         }

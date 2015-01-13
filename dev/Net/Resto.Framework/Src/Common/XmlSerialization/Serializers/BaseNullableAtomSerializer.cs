@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public abstract class BaseNullableAtomSerializer<T> : BaseAtomSerializer<T> where T : class
+    internal abstract class BaseNullableAtomSerializer<T> : BaseAtomSerializer<T> where T : class
     {
         protected sealed override void WriteElement([NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] T value)
         {

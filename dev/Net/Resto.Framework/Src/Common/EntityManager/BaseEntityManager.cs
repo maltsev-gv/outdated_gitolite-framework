@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
 using JetBrains.Annotations;
@@ -9,14 +10,12 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.Data
 {
-    public interface IBaseEntityManager
+    public interface IBaseEntityManager : IEntitiesProvider
     {
         /// <summary>
         /// Текущая версия PE
         /// </summary>
         int EntitiesUpdateRevision { get; }
-
-        event EventHandler EntitiesUpdateRevisionChanged;
 
         /// <summary>
         /// Очищает EM, выставляет ревизию в -1
@@ -33,7 +32,7 @@ namespace Resto.Framework.Data
         [CanBeNull]
         ParsedEntitiesUpdate LoadEntites();
         /// <summary>
-        /// Разбирает оновление пришедшее с сервера
+        /// Разбирает обновление, пришедшее с сервера
         /// </summary>
         /// <param name="update">Апдейт</param>
         /// <returns>Разобранные PE</returns>
@@ -65,10 +64,10 @@ namespace Resto.Framework.Data
         /// <returns></returns>
         bool Contains(PersistedEntity entity);
         /// <summary>
-        /// Получение не типизированного объекта из EM
+        /// Получение нетипизированного объекта из EM
         /// </summary>
         /// <param name="id"></param>
-        /// <exception cref="KeyNotFoundException">Если был передан Id объекта, который отсутствует в кэше</exception>
+        /// <exception cref="RestoException">Если был передан Id объекта, который отсутствует в кэше</exception>
         /// <returns></returns>
         [NotNull]
         PersistedEntity Get(Guid id);
@@ -80,16 +79,15 @@ namespace Resto.Framework.Data
         /// <param name="id"></param>
         /// <returns></returns>
         T Get<T>(Guid id) where T : PersistedEntity;
-        FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity;
-        FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity;
-        FixedList<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
-        FixedList<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
+        ReadOnlyCollection<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity;
+        ReadOnlyCollection<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity;
+        ReadOnlyCollection<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
+        ReadOnlyCollection<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity;
         [CanBeNull]
         TEntity GetSingleton<TEntity>() where TEntity : PersistedEntity;
         [CanBeNull]
         TEntity GetSingleton<TEntity>(bool raiseExceptionOnIncorrectState) where TEntity : PersistedEntity;
         TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity;
-        TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity;
         void CallEntityEvent(PersistedEntity entity, EntityEventType eventType);
 
         /// <summary>
@@ -120,32 +118,24 @@ namespace Resto.Framework.Data
         void RemoveListener<T>(EntityEventListener<T> listener) where T : PersistedEntity;
     }
 
-    public abstract class BaseEntityManager : IBaseEntityManager
+    public abstract class BaseEntityManager : IBaseEntityManager, IRootEntitiesProvider<PersistedEntity>
     {
         protected static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(BaseEntityManager));
 
         #region Data Members
-
-        //protected readonly object updatingLock = new object();
         protected readonly ReaderWriterLockSlim accessLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
         private int entitiesUpdateRevision = -1;
         protected Guid? serverInstanceId;
 
         protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
-        protected readonly Dictionary<Type, HashSet<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, HashSet<IEntityEventListenersNoGen>>();
+        private readonly Dictionary<Type, HashSet<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, HashSet<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
 
-        private static readonly Dictionary<Type, Type> rootTypes = new Dictionary<Type, Type>();
-        public event EventHandler EntitiesUpdateRevisionChanged = delegate { };
+        protected static readonly Cache<Type, Type> rootTypesCache = new Cache<Type, Type>(CalculateRootType); 
         #endregion Data Members
 
-        #region Properties
-
-        #endregion Properties
-
         #region Methods
-
         public void Reset()
         {
             accessLock.EnterWriteLock();
@@ -165,18 +155,11 @@ namespace Resto.Framework.Data
         public int EntitiesUpdateRevision
         {
             get { return entitiesUpdateRevision; }
-            protected set
-            {
-                if (value == entitiesUpdateRevision)
-                    return;
-                entitiesUpdateRevision = value;
-                EntitiesUpdateRevisionChanged(this, EventArgs.Empty);
-            }
+            protected set { entitiesUpdateRevision = value; }
         }
 
         public virtual void SaveEntities()
-        {
-        }
+        {}
 
         public virtual ParsedEntitiesUpdate LoadEntites()
         {
@@ -189,21 +172,17 @@ namespace Resto.Framework.Data
         }
 
         public abstract bool OnDataUpdate(ParsedEntitiesUpdate update);
-
         #endregion Methods
 
         #region Implementation
-
-        protected virtual void ResetInternal()
+        private void ResetInternal()
         {
             EntitiesUpdateRevision = -1;
             serverInstanceId = null;
         }
-
         #endregion Implementation
 
         #region Entities
-
         /// <summary>
         /// Приходит ли entity в апдейтах с сервера или создается локально
         /// </summary>
@@ -215,7 +194,7 @@ namespace Resto.Framework.Data
             return true;
         }
 
-        public virtual bool Contains(Guid id)
+        public bool Contains(Guid id)
         {
             accessLock.EnterReadLock();
             try
@@ -228,7 +207,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        public virtual bool Contains<T>(Guid id) where T : PersistedEntity
+        public bool Contains<T>(Guid id) where T : PersistedEntity
         {
             accessLock.EnterReadLock();
             try
@@ -246,22 +225,36 @@ namespace Resto.Framework.Data
             }
         }
 
-        public virtual bool Contains(PersistedEntity entity)
+        public bool Contains(PersistedEntity entity)
         {
             accessLock.EnterReadLock();
             try
             {
                 PersistedEntity existingEntity;
-                if (!entities.TryGetValue(entity.Id, out existingEntity))
-                {
-                    return false;
-                }
-                return existingEntity == entity;
+                return entities.TryGetValue(entity.Id, out existingEntity) && ReferenceEquals(existingEntity, entity);
             }
             finally
             {
                 accessLock.ExitReadLock();
             }
+        }
+
+        PersistedEntity IRootEntitiesProvider<PersistedEntity>.TryGet(Guid id)
+        {
+            accessLock.EnterReadLock();
+            try
+            {
+                return entities.GetOrDefault(id);
+            }
+            finally
+            {
+                accessLock.ExitReadLock();
+            }
+        }
+
+        PersistedEntity IRootEntitiesProvider<PersistedEntity>.Get(Guid id)
+        {
+            return Get(id);
         }
 
         [NotNull]
@@ -272,9 +265,8 @@ namespace Resto.Framework.Data
             {
                 PersistedEntity entity;
                 if (!entities.TryGetValue(id, out entity))
-                {
                     throw new RestoException("Entity with given id was not found: " + id);
-                }
+
                 return entity;
             }
             finally
@@ -292,8 +284,7 @@ namespace Resto.Framework.Data
             }
             catch (KeyNotFoundException ex)
             {
-                Log.Error(
-                    string.Format("Can't find entity of type {0}, id: {1}", typeof(T), id), ex);
+                Log.Error(string.Format("Can't find entity of type {0}, id: {1}", typeof(T), id), ex);
                 throw;
             }
             finally
@@ -302,21 +293,15 @@ namespace Resto.Framework.Data
             }
         }
 
-        public static Type GetRootType(Type entityType)
+        [Pure]
+        private static Type CalculateRootType(Type entityType)
         {
-            Type rootType;
-            if (rootTypes.TryGetValue(entityType, out rootType))
-            {
-                return rootType;
-            }
-            rootType = entityType;
+            var rootType = entityType;
             while (rootType != null)
             {
-                if (rootType.IsDefined(typeof(RootEntity), false))
-                {
-                    rootTypes[entityType] = rootType;
+                if (rootType.IsDefined(typeof(RootEntityAttribute), false))
                     return rootType;
-                }
+
                 rootType = rootType.BaseType;
             }
             throw new RestoException("Class and its superclasses are not annotated with [RootEntity]: " + entityType);
@@ -328,11 +313,9 @@ namespace Resto.Framework.Data
             try
             {
                 if (entities.ContainsKey(entity.Id))
-                {
                     throw new RestoException("Entity with same id already exists: " + entity.Id);
-                }
 
-                var type = GetRootType(entity.GetType());
+                var type = rootTypesCache[entity.GetType()];
 
                 EntityList<PersistedEntity> list;
                 if (!entitiesByType.TryGetValue(type, out list))
@@ -351,38 +334,38 @@ namespace Resto.Framework.Data
             }
         }
 
-        public virtual FixedList<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
+        public virtual ReadOnlyCollection<TEntity> GetAll<TEntity>() where TEntity : PersistedEntity
         {
             return GetAll<TEntity>(false, null);
         }
 
-        public virtual FixedList<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity
+        public virtual ReadOnlyCollection<TEntity> GetAllNotDeleted<TEntity>() where TEntity : PersistedEntity
         {
             return GetAll<TEntity>(true, null);
         }
 
-        public virtual FixedList<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
+        public ReadOnlyCollection<TEntity> GetAll<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
             return GetAll(false, filter);
         }
 
-        public virtual FixedList<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
+        public ReadOnlyCollection<TEntity> GetAllNotDeleted<TEntity>(Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
             return GetAll(true, filter);
         }
 
         [NotNull]
-        private FixedList<TEntity> GetAll<TEntity>(bool notDeleted, [CanBeNull] Func<TEntity, bool> filter) where TEntity : PersistedEntity
+        private ReadOnlyCollection<TEntity> GetAll<TEntity>(bool notDeleted, [CanBeNull] Func<TEntity, bool> filter) where TEntity : PersistedEntity
         {
             accessLock.EnterReadLock();
             try
             {
-                Type entityType = typeof(TEntity);
-                Type rootType = GetRootType(entityType);
+                var entityType = typeof(TEntity);
+                var rootType = rootTypesCache[entityType];
 
                 EntityList<PersistedEntity> matchedRootEntities;
                 if (!entitiesByType.TryGetValue(rootType, out matchedRootEntities))
-                    return FixedList<TEntity>.Empty();
+                    return new TEntity[0].AsReadOnly();
 
                 var entitiesForSearch = entityType == rootType
                                         ? matchedRootEntities.Cast<TEntity>()
@@ -393,7 +376,7 @@ namespace Resto.Framework.Data
                 if (filter != null)
                     entitiesForSearch = entitiesForSearch.Where(filter);
 
-                return new FixedList<TEntity>(entitiesForSearch.ToList());
+                return entitiesForSearch.ToList().AsReadOnly();
             }
             finally
             {
@@ -412,8 +395,10 @@ namespace Resto.Framework.Data
             try
             {
                 IList<TEntity> list = GetAll<TEntity>();
-                if (list.Count == 0) return null;
-                if ((raiseExceptionOnIncorrectState) && (list.Count > 1))
+                if (list.Count == 0)
+                    return null;
+
+                if (raiseExceptionOnIncorrectState && list.Count > 1)
                 {
                     var errorStr = string.Format("Too many instances of '{0}': {1}. Must be only one.", typeof(TEntity).Name, list.Count);
                     Log.Error(errorStr);
@@ -436,11 +421,9 @@ namespace Resto.Framework.Data
             try
             {
                 if (!entities.ContainsKey(entity.Id))
-                {
                     throw new RestoException("Entity with give id does not exists: " + entity.Id);
-                }
 
-                var list = entitiesByType[GetRootType(entity.GetType())];
+                var list = entitiesByType[rootTypesCache[entity.GetType()]];
                 list.Remove(entity);
                 entities.Remove(entity.Id);
                 RemoveInternal(entity);
@@ -454,25 +437,6 @@ namespace Resto.Framework.Data
         public TEntity CreateDetachedCopy<TEntity>(TEntity mainEntity) where TEntity : PersistedEntity
         {
             return Serializer.DeepClone(mainEntity);
-        }
-
-        public TEntity Merge<TEntity>(TEntity entity) where TEntity : PersistedEntity
-        {
-            if (Contains(entity.Id))
-            {
-                var mainEntity = (TEntity)Get(entity.Id);
-                if (mainEntity == entity)
-                {
-                    throw new RestoException("Merge can be called on copied entities only");
-                }
-                Serializer.ShallowCopy(entity, mainEntity);
-                return mainEntity;
-            }
-            else
-            {
-                var mainEntity = Serializer.DeepClone(entity);
-                return mainEntity;
-            }
         }
 
         protected bool ProcessUpdateInternal(ParsedEntitiesUpdate update)
@@ -533,7 +497,7 @@ namespace Resto.Framework.Data
                     // т.к. это чревато большим overhead'ом по памяти
                     var entitiesToRemove = entities.Keys
                         .Except(update.Items.Select(entity => entity.Id))
-                        .Select(id => Get(id))
+                        .Select(Get)
                         .Where(IsServerSideEntity) // удаляем только Entity, которые присылаются с сервера
                         .ToList();
 
@@ -586,7 +550,7 @@ namespace Resto.Framework.Data
             return true;
         }
 
-        public virtual void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
+        public void CallEntityEvent(PersistedEntity entity, EntityEventType eventType)
         {
             var listeners = new List<HashSet<IEntityEventListenersNoGen>>();
             accessLock.EnterUpgradeableReadLock();
@@ -596,10 +560,9 @@ namespace Resto.Framework.Data
                      entityType != null && entityType != typeof(object);
                      entityType = entityType.BaseType)
                 {
-                    if (listenersByType.ContainsKey(entityType))
-                    {
-                        listeners.Add(listenersByType[entityType]);
-                    }
+                    HashSet<IEntityEventListenersNoGen> typeListeners;
+                    if (listenersByType.TryGetValue(entityType, out typeListeners))
+                        listeners.Add(typeListeners);
                 }
             }
             finally
@@ -611,13 +574,10 @@ namespace Resto.Framework.Data
             {
                 CallEntityListeners(listener, entity, eventType);
             }
-
         }
-
         #endregion
 
         #region Listeners
-
         public void AddListener(Type type, EntityEventListener listener)
         {
             if (!typeof(PersistedEntity).IsAssignableFrom(type))
@@ -627,9 +587,8 @@ namespace Resto.Framework.Data
             try
             {
                 if (!listenersByType.ContainsKey(type))
-                {
                     listenersByType[type] = new HashSet<IEntityEventListenersNoGen>();
-                }
+
                 listenersByType[type].Add(new EntityEventListenersNoGenImpl(listener));
             }
             finally
@@ -647,9 +606,8 @@ namespace Resto.Framework.Data
             try
             {
                 if (!listenersByType.ContainsKey(type))
-                {
                     return;
-                }
+
                 listenersByType[type].Remove(new EntityEventListenersNoGenImpl(listener));
             }
             finally
@@ -665,9 +623,8 @@ namespace Resto.Framework.Data
             {
                 var type = typeof(T);
                 if (!listenersByType.ContainsKey(type))
-                {
                     listenersByType[type] = new HashSet<IEntityEventListenersNoGen>();
-                }
+
                 listenersByType[type].Add(new EntityEventListenersNoGenImpl<T>(listener));
             }
             finally
@@ -684,9 +641,7 @@ namespace Resto.Framework.Data
                 var type = typeof(T);
                 HashSet<IEntityEventListenersNoGen> listeners;
                 if (listenersByType.TryGetValue(type, out listeners))
-                {
                     listeners.Remove(new EntityEventListenersNoGenImpl<T>(listener));
-                }
             }
             finally
             {
@@ -694,7 +649,7 @@ namespace Resto.Framework.Data
             }
         }
 
-        protected static void CallEntityListeners([NotNull] IEnumerable<IEntityEventListenersNoGen> listeners, PersistedEntity entity, EntityEventType eventType)
+        private static void CallEntityListeners([NotNull] IEnumerable<IEntityEventListenersNoGen> listeners, PersistedEntity entity, EntityEventType eventType)
         {
             foreach (var listener in listeners.ToList())
             {
@@ -709,7 +664,21 @@ namespace Resto.Framework.Data
                 }
             }
         }
-
         #endregion Listeners
+
+        #region IEntitiesProvider
+        public IBaseEntityManager EntityManager
+        {
+            get { return this; }
+        }
+
+        public IRootEntitiesProvider<TRootEntityBaseType> GetEntities<TRootEntityBaseType>() where TRootEntityBaseType : Entity, IRootEntity
+        {
+            if (typeof(TRootEntityBaseType) == typeof(PersistedEntity))
+                return (IRootEntitiesProvider<TRootEntityBaseType>)this;
+
+            throw new NotSupportedException();
+        }
+        #endregion
     }
 }

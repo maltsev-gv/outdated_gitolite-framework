@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
 using JetBrains.Annotations;
+
 using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
@@ -11,7 +12,7 @@ namespace Resto.Framework.Common
     {
         public static Dictionary<TValue, TKey> Invert<TKey, TValue>(this Dictionary<TKey, TValue> dic)
         {
-            var res = new Dictionary<TValue, TKey>();
+            var res = new Dictionary<TValue, TKey>(dic.Count);
             res.AddRange(dic.Select(pair => new KeyValuePair<TValue, TKey>(pair.Value, pair.Key)));
             return res;
         }
@@ -77,6 +78,15 @@ namespace Resto.Framework.Common
             return value;
         }
 
+        public static Maybe<TValue> TryGetValue<TKey, TValue>([NotNull] this IDictionary<TKey, TValue> dictionary, [NotNull] TKey key)
+        {
+            if (dictionary == null)
+                throw new ArgumentNullException("dictionary");
+
+            TValue value;
+            return dictionary.TryGetValue(key, out value) ? value : Maybe<TValue>.Empty;
+        }
+
         /// <summary>
         /// Объединить несколько словарей в один.
         /// </summary>
@@ -90,9 +100,9 @@ namespace Resto.Framework.Common
             this IDictionary<TKey, TValue> original, params IDictionary<TKey, TValue>[] dictionaries)
         {
             IDictionary<TKey, TValue> merged = new Dictionary<TKey, TValue>(original);
-            foreach (KeyValuePair<TKey, TValue> value in dictionaries.SelectMany(dictionary => dictionary))
+            foreach (var pair in dictionaries.SelectMany(dictionary => dictionary))
             {
-                merged[value.Key] = value.Value;
+                merged[pair.Key] = pair.Value;
             }
             return merged;
         }

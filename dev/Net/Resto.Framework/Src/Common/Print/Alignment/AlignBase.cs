@@ -2,7 +2,7 @@
 using System.Text;
 using Resto.Framework.Common.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Alignment
+namespace Resto.Framework.Common.Print.Alignment
 {
     public abstract class AlignBase : IAlign
     {
@@ -38,7 +38,7 @@ namespace Resto.CashServer.Agent.Print.Alignment
         protected static int GetCharsWidth(StringBuilder sb, ICharWidthProvider charWidthProvider)
         {
             var l = 0;
-            for (int i = 0; i < sb.Length; i++)
+            for (var i = 0; i < sb.Length; i++)
                 l += charWidthProvider.GetCharWidth(sb[i]);
             return l;
         }

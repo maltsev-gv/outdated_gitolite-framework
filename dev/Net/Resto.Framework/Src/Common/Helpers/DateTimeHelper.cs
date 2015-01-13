@@ -1,11 +1,15 @@
 ﻿using System;
-using System.Diagnostics.Contracts;
 using System.Globalization;
 
 namespace Resto.Framework.Common.Helpers
 {
     public static class DateTimeHelper
     {
+        public static DateTime StartOfDay(this DateTime a)
+        {
+            return a.Date;
+        }
+
         public static DateTime EndOfDay(this DateTime a)
         {
             return a.AddDays(1).Date.AddMilliseconds(-1.0);
@@ -92,7 +96,7 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Округленное значение</returns>
         public static DateTime RoundToMinutes(DateTime current, int minutesRoundValue)
         {
-            int addMinutes = CalculateMinutesToAddForRound(current.Minute, minutesRoundValue);
+            var addMinutes = CalculateMinutesToAddForRound(current.Minute, minutesRoundValue);
             return current.AddMinutes(addMinutes);
         }
 
@@ -106,7 +110,7 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Округленное значение</returns>
         public static TimeSpan RoundToMinutes(TimeSpan current, int minutesRoundValue)
         {
-            int addMinutes = CalculateMinutesToAddForRound((int)current.TotalMinutes, minutesRoundValue);
+            var addMinutes = CalculateMinutesToAddForRound((int)current.TotalMinutes, minutesRoundValue);
             return current.Add(new TimeSpan(0, 0, addMinutes, 0));
         }
 
@@ -118,12 +122,12 @@ namespace Resto.Framework.Common.Helpers
         /// <returns>Первый день недели.</returns>
         public static DateTime FirstDateOfWeek(int year, int weekOfYear)
         {
-            DateTime jan1 = new DateTime(year, 1, 1);
-            int daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
+            var jan1 = new DateTime(year, 1, 1);
+            var daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
 
-            DateTime firstThursday = jan1.AddDays(daysOffset);
+            var firstThursday = jan1.AddDays(daysOffset);
             var cal = CultureInfo.CurrentCulture.Calendar;
-            int firstWeek = cal.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            var firstWeek = cal.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 
             var weekNum = weekOfYear;
             if (firstWeek <= 1)
@@ -132,6 +136,18 @@ namespace Resto.Framework.Common.Helpers
             }
             var result = firstThursday.AddDays(weekNum * 7);
             return result.AddDays(-3);
+        }
+
+        /// <summary>
+        /// Обертка над библиотечным методом DateTime.AddDays для вычитания дней.
+        /// Сделана для повышения читаемости кода: SubstractDays(n) эквивалентно AddDays(-n)
+        /// </summary>
+        /// <param name="dateTime"></param>
+        /// <param name="days"></param>
+        /// <returns></returns>
+        public static DateTime SubstractDays(this DateTime dateTime, int days)
+        {
+            return dateTime.AddDays(-days);
         }
     }
 }

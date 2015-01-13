@@ -1,13 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+
 using JetBrains.Annotations;
 
+// ReSharper disable CheckNamespace
+
 namespace Resto.Framework.Common
+    // ReSharper restore CheckNamespace
 {
     public static class StringExtensions
     {
+        #region Fields
+
+        private static readonly Regex wordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
+
+        #endregion
+
+        #region Methods
+
         [Pure]
         public static bool IsNullOrEmpty(this string str)
         {
@@ -18,7 +32,9 @@ namespace Resto.Framework.Common
         public static bool Match([NotNull] this string str, [NotNull] string pattern)
         {
             if (pattern == null)
+            {
                 throw new ArgumentNullException("pattern");
+            }
 
             return str.Match(new Regex(pattern));
         }
@@ -27,9 +43,13 @@ namespace Resto.Framework.Common
         public static bool Match([NotNull] this string str, [NotNull] Regex regex)
         {
             if (str == null)
+            {
                 throw new ArgumentNullException("str");
+            }
             if (regex == null)
+            {
                 throw new ArgumentNullException("regex");
+            }
 
             var match = regex.Match(str);
 
@@ -42,22 +62,26 @@ namespace Resto.Framework.Common
         public static string Capitalize([NotNull] this string str)
         {
             if (str == null)
+            {
                 throw new ArgumentNullException("str");
+            }
             if (str.Length == 0)
+            {
                 return string.Empty;
+            }
 
             return char.ToUpper(str[0]) + str.Substring(1);
         }
-
-        private static readonly Regex WordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
 
         [Pure]
         public static string CapitalizeWords(this string str)
         {
             if (str == null)
+            {
                 throw new ArgumentNullException("str");
+            }
 
-            return WordMathcher.Replace(str, m => m.Groups[1].Value.Capitalize());
+            return wordMathcher.Replace(str, m => m.Groups[1].Value.Capitalize());
         }
 
         /// <summary>
@@ -118,7 +142,9 @@ namespace Resto.Framework.Common
         public static string Join([NotNull, InstantHandle] this IEnumerable<string> items, [NotNull] string separator)
         {
             if (separator == null)
+            {
                 throw new ArgumentNullException("separator");
+            }
 
             return string.Join(separator, items);
         }
@@ -163,11 +189,17 @@ namespace Resto.Framework.Common
         public static bool IsWhiteSpace(this string str)
         {
             if (string.IsNullOrEmpty(str))
+            {
                 return false;
+            }
 
             for (var i = 0; i < str.Length; i++)
+            {
                 if (!char.IsWhiteSpace(str, i))
+                {
                     return false;
+                }
+            }
 
             return true;
         }
@@ -176,15 +208,15 @@ namespace Resto.Framework.Common
         public static int NullSafeLength(this string str)
         {
             return str == null
-                       ? -1
-                       : str.Length;
+                ? -1
+                : str.Length;
         }
 
         [Pure]
         [ContractAnnotation("null => null; notnull => notnull")]
         public static string NormalizeNewLines([CanBeNull] this string str)
         {
-            return string.IsNullOrEmpty(str) 
+            return string.IsNullOrEmpty(str)
                 ? str
                 : str.Replace("\r\n", "\n").Replace("\n", "\r\n");
         }
@@ -193,22 +225,124 @@ namespace Resto.Framework.Common
         public static string TrimWithEllipsis([CanBeNull] this string str, int length)
         {
             if (length < 0)
+            {
                 throw new ArgumentOutOfRangeException("length", length, "length should be greater or equal to zero");
+            }
 
             if (str == null)
+            {
                 return null;
+            }
 
             if (str.Length <= length)
+            {
                 return str;
+            }
 
             //TODO: Должно быть локализуемо?
             const char ellipsis = '.';
             const string ellipsisString = "...";
 
             if (length < ellipsisString.Length)
+            {
                 return new string(ellipsis, length);
+            }
 
             return str.Substring(0, length - ellipsisString.Length) + ellipsisString;
         }
+
+        [NotNull, Pure]
+        public static string FormatPairs([NotNull] string resultFormatString,
+            [NotNull] IEnumerable<Pair<string, string>> formatStringsWithValues,
+            [NotNull] string separator)
+        {
+            if (resultFormatString == null)
+            {
+                throw new ArgumentNullException("resultFormatString");
+            }
+            if (formatStringsWithValues == null)
+            {
+                throw new ArgumentNullException("formatStringsWithValues");
+            }
+            if (separator == null)
+            {
+                throw new ArgumentNullException("separator");
+            }
+
+            return string
+                .Format(resultFormatString, formatStringsWithValues
+                    .Select(pair => FormatValue(pair.First, pair.Second, separator))
+                    .ToArray())
+                .Trim(separator.ToCharArray());
+        }
+
+        [NotNull, Pure]
+        private static string FormatValue([CanBeNull] string format, [CanBeNull] string value, [NotNull] string separator)
+        {
+            Debug.Assert(separator != null);
+
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return string.Empty;
+            }
+
+            return (format == null ? value : string.Format(format, value)) + separator;
+        }
+
+        /// <summary>
+        /// Get string value between [first] a and [last] b.
+        /// </summary>
+        public static string Between(this string value, string a, string b)
+        {
+            int posA = value.IndexOf(a, StringComparison.Ordinal);
+            int posB = value.LastIndexOf(b, StringComparison.Ordinal);
+            if (posA == -1)
+            {
+                return string.Empty;
+            }
+            if (posB == -1)
+            {
+                return string.Empty;
+            }
+            int adjustedPosA = posA + a.Length;
+            if (adjustedPosA >= posB)
+            {
+                return string.Empty;
+            }
+            return value.Substring(adjustedPosA, posB - adjustedPosA);
+        }
+
+        /// <summary>
+        /// Get string value after [first] a.
+        /// </summary>
+        public static string Before(this string value, string a)
+        {
+            int posA = value.IndexOf(a, StringComparison.Ordinal);
+            if (posA == -1)
+            {
+                return string.Empty;
+            }
+            return value.Substring(0, posA);
+        }
+
+        /// <summary>
+        /// Get string value after [last] a.
+        /// </summary>
+        public static string After(this string value, string a)
+        {
+            int posA = value.LastIndexOf(a, StringComparison.Ordinal);
+            if (posA == -1)
+            {
+                return string.Empty;
+            }
+            int adjustedPosA = posA + a.Length;
+            if (adjustedPosA >= value.Length)
+            {
+                return string.Empty;
+            }
+            return value.Substring(adjustedPosA);
+        }
+
+        #endregion
     }
 }

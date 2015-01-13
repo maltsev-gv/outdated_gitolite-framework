@@ -3,7 +3,7 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class StringSerializer : BaseNullableAtomSerializer<string>
+    internal sealed class StringSerializer : BaseNullableAtomSerializer<string>
     {
         [NotNull]
         [Pure]

@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using JetBrains.Annotations;
+using Resto.Framework.Src.Common;
 
 namespace Resto.Framework.Common
 {
@@ -21,7 +22,7 @@ namespace Resto.Framework.Common
         {
             if (index < 0 || index >= source.Count)
                 throw new ArgumentOutOfRangeException("index");
-            for (int i = index; i < source.Count; i++)
+            for (var i = index; i < source.Count; i++)
                 yield return source[i];
         }
 
@@ -29,7 +30,7 @@ namespace Resto.Framework.Common
         {
             if (index < 0 || index >= source.Count)
                 throw new ArgumentOutOfRangeException("index");
-            for (int i = index; i >= 0; i--)
+            for (var i = index; i >= 0; i--)
                 yield return source[i];
         }
 
@@ -41,32 +42,16 @@ namespace Resto.Framework.Common
         /// <param name="list">Список сортируемых объектов.</param>
         /// <param name="propertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
         /// <remarks>
-        /// Работа метода напоминает <see cref="System.Linq.Enumerable.OrderBy"/> за исключением того, что сортируется непосредственно сам список.
+        /// Работа метода напоминает <see cref="Enumerable.OrderBy{TSource,TKey}(System.Collections.Generic.IEnumerable{TSource},System.Func{TSource,TKey})"/>
+        /// за исключением того, что сортируется непосредственно сам список.
         /// Это удобно при использовании <c>readonly</c> списков.
-        /// Для сортировки значений используется <see cref="PropertyComparer{T, U}"/>.
+        /// Для сортировки значений используется <see cref="ByKeyComparer{T, U}"/>.
         /// </remarks>
         public static void Sort<T, U>([NotNull]this List<T> list, [NotNull]Func<T, U> propertySelector)
             where T : class
             where U : IComparable<U>
         {
-            list.Sort(new PropertyComparer<T, U>(propertySelector));
-        }
-
-        /// <summary>
-        /// Сортирует список объектов по значению некоторого строкового свойства (или выражения, полученного на основе объекта).
-        /// </summary>
-        /// <typeparam name="T">Тип сравниваемых объектов.</typeparam>
-        /// <param name="list">Список сортируемых объектов.</param>
-        /// <param name="propertySelector">Делегат для получения значения свойства (или выражения) объекта, по которому производится сравнение.</param>
-        /// <remarks>
-        /// Работа метода напоминает <see cref="System.Linq.Enumerable.OrderBy"/> за исключением того, что сортируется непосредственно сам список.
-        /// Это удобно при использовании <c>readonly</c> списков.
-        /// Для сортировки значений используется <see cref="StringPropertyComparer{T}"/>.
-        /// </remarks>
-        public static void Sort<T>([NotNull]this List<T> list, [NotNull]Func<T, string> propertySelector)
-            where T : class
-        {
-            list.Sort(new StringPropertyComparer<T>(propertySelector));
+            list.Sort(new ByKeyComparer<T, U>(propertySelector));
         }
 
         public static void RemoveAll<T>(this ICollection<T> list, IList<T> itemsToRemove)
@@ -107,7 +92,7 @@ namespace Resto.Framework.Common
         /// </summary>
         public static void RemoveAll<T>(this BindingList<T> list, Func<T, bool> filter)
         {
-            for (int i = list.Count - 1; i >= 0; i--)
+            for (var i = list.Count - 1; i >= 0; i--)
             {
                 if (filter(list[i]))
                 {
@@ -159,7 +144,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentNullException("match");
             }
 
-            for (int index = items.Count - 1; index >= 0; --index)
+            for (var index = items.Count - 1; index >= 0; --index)
             {
                 var item = items[index];
                 if (match(item))
@@ -227,7 +212,7 @@ namespace Resto.Framework.Common
                     throw new ArgumentOutOfRangeException("startIndex");
                 }
             }
-            else if ((uint) startIndex >= (uint) items.Count)
+            else if ((uint)startIndex >= (uint)items.Count)
             {
                 throw new ArgumentOutOfRangeException("startIndex");
             }
@@ -235,8 +220,8 @@ namespace Resto.Framework.Common
             {
                 throw new ArgumentOutOfRangeException("count");
             }
-            int num = startIndex - count;
-            for (int index = startIndex; index > num; --index)
+            var num = startIndex - count;
+            for (var index = startIndex; index > num; --index)
             {
                 if (match(items[index]))
                     return index;
@@ -260,7 +245,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("index");
             }
 
-            List<T> tempList = new List<T>(targetList.Count + range.Count);
+            var tempList = new List<T>(targetList.Count + range.Count);
             tempList.AddRange(targetList);
             tempList.InsertRange(index, range);
 

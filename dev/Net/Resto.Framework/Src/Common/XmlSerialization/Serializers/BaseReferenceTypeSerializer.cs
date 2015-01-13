@@ -6,7 +6,7 @@ using Resto.Framework.Common.XmlSerialization.SerializationContexts;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public abstract class BaseReferenceTypeSerializer<T> : BaseSerializer<T> where T : class
+    internal abstract class BaseReferenceTypeSerializer<T> : BaseSerializer<T> where T : class
     {
         public sealed override void WriteElement([NotNull] string name, [NotNull] XmlWriter writer, [NotNull] Type type, [CanBeNull] T value, bool byValue,
             [NotNull] ISerializationContext context, SerializationMetadata metadata)

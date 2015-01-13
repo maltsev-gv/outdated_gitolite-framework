@@ -79,7 +79,7 @@ namespace Resto.Framework.Common
         /// <returns>Полный путь к подпапке/String.Empty если не найдена</returns>
         private static string FindSubFolder(DirectoryInfo rootFolder, string subFolderName)
         {
-            string result = string.Empty;
+            var result = string.Empty;
             // условие выхода из рекурсии - совпадение названия
             if (string.Compare(rootFolder.Name, subFolderName, StringComparison.OrdinalIgnoreCase) == 0)
             {
@@ -98,15 +98,20 @@ namespace Resto.Framework.Common
                     }
                 }
             }
-            // на некоторые папки может не быть доступа - пропускаем
+                // на некоторые папки может не быть доступа - пропускаем
             catch (UnauthorizedAccessException uae)
             {
                 Log.DebugFormat("Access denied to directory '{0}': {1}", rootFolder.FullName, uae.Message);
             }
-            // некоторые папки могут быть уже удалены - пропускаем
+                // некоторые папки могут быть уже удалены - пропускаем
             catch (DirectoryNotFoundException)
             {
                 Log.DebugFormat("Directory '{0}' not found", rootFolder.FullName);
+            }
+                // длина строки пути может быть больше максимальной длины - пропускаем
+            catch (PathTooLongException ptle)
+            {
+                Log.DebugFormat("Path too long. '{0}' has {1} characters. {2}", rootFolder.FullName, rootFolder.FullName.Length, ptle.Message);
             }
             return result;
         }
@@ -139,7 +144,7 @@ namespace Resto.Framework.Common
             foreach (var sidProfile in sidsWithProfile)
             {
                 Log.DebugFormat("Try get app folder for {0}:{1}", sidProfile.Key ?? "[NULL]", sidProfile.Value ?? "[NULL]");
-                string appHomeFolder = GetAppHomeFolderPathForSidProfile(sidProfile.Value, appHomeFolderName);
+                var appHomeFolder = GetAppHomeFolderPathForSidProfile(sidProfile.Value, appHomeFolderName);
                 if (!String.IsNullOrEmpty(appHomeFolder))
                 {
                     Log.DebugFormat("Adding {0} : {1}", sidProfile.Key, appHomeFolder);
@@ -196,19 +201,19 @@ namespace Resto.Framework.Common
             Log.Debug("Search profile from in registered users..");
             var allSids = GetAllSidsWithLocalProfile();
             var sidsWithAppHomeFolder = GetAllSidsWithAppHomeFolder(allSids, homeFolderName);
-            string result = sidsWithAppHomeFolder
+            var result = sidsWithAppHomeFolder
                 .Where(kvp => kvp.Key.ToUpper() == sid.ToUpper())
                 .Select(kvp => kvp.Value)
                 .FirstOrDefault();
             // ищем профиль у Default User
             if (!string.IsNullOrEmpty(result)) return result;
             Log.Debug("Not found. Search in default user profile");
-            using (RegistryKey profilesKey = Registry.LocalMachine.OpenSubKey(ALL_PROFILES_PATH, false))
+            using (var profilesKey = Registry.LocalMachine.OpenSubKey(ALL_PROFILES_PATH, false))
             {
                 if (profilesKey != null)
                 {
-                    string profilesDirectory = (string) profilesKey.GetValue(PROFILES_DIRECTORY, string.Empty);
-                    string defaultUserProfile = (string) profilesKey.GetValue(DEFAULT_USER_PROFILE, string.Empty);
+                    var profilesDirectory = (string) profilesKey.GetValue(PROFILES_DIRECTORY, string.Empty);
+                    var defaultUserProfile = (string) profilesKey.GetValue(DEFAULT_USER_PROFILE, string.Empty);
                     result = Path.Combine(profilesDirectory, defaultUserProfile);
                     result = GetAppHomeFolderPathForSidProfile(result, homeFolderName);
                 }

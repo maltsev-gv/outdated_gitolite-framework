@@ -6,11 +6,13 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 {
     public interface IDeserializationContext
     {
-        PersistedEntity CreatePersistedEntity(Guid id, [NotNull] Type type);
+        [NotNull]
+        TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>(Guid id, [NotNull] Type type) where TRootEntityBaseType : Entity, IRootEntity;
 
-        PersistedEntity GetPersistedEntity(Guid id, [NotNull] Type type);
+        [NotNull]
+        TRootEntityBaseType GetRootEntity<TRootEntityBaseType>(Guid id, [NotNull] Type type) where TRootEntityBaseType : Entity, IRootEntity;
 
-        void OnDeserialized([NotNull] PersistedEntity entity);
+        void OnDeserialized([NotNull] IRootEntity entity);
 
         bool ContainsChildEntity(Guid entityId);
 
@@ -18,10 +20,6 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 
         void SetChildEntity(Guid entityId, Entity entity);
 
-        [CanBeNull]
-        T TryGetPersistedEntity<T>(Guid id) where T : PersistedEntity;
-
-        [NotNull]
-        T GetPersistedEntity<T>(Guid id) where T : PersistedEntity;
+        void ClearChildEntities();
     }
 }

@@ -122,6 +122,33 @@ namespace Resto.Framework.Common
                     observer.OnCompleted));
         }
 
+        [NotNull]
+        public static IObservable<T> RetryWithDelay<T, TException>([NotNull] this IObservable<T> source, int retryCount,
+            TimeSpan delay)
+            where TException : Exception
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+
+            if (retryCount < 0)
+                throw new ArgumentOutOfRangeException("retryCount", retryCount, "retryCount must be nonnegative");
+
+            if (delay < TimeSpan.Zero)
+                throw new ArgumentOutOfRangeException("delay", delay, "delay must be nonnegative");
+
+            if (retryCount == 0)
+                return Observable.Empty<T>();
+
+            if (retryCount == 1)
+                return source;
+
+            return
+                source.Catch<T, TException>(
+                    _1 =>
+                        Observable.Timer(delay)
+                                  .SelectMany(_2 => source.RetryWithDelay<T, TException>(retryCount - 1, delay)));
+        }
+
     }
 
     /// <summary>

@@ -1,44 +1,85 @@
-using System;
-using System.Drawing;
-using System.Linq;
-using DevExpress.Data;
-using DevExpress.Utils;
-using DevExpress.XtraGrid.Views.Base;
-using DevExpress.XtraGrid.Views.Grid;
+п»їusing System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Drawing;
+using System.Linq;
+
+using DevExpress.Data;
+using DevExpress.Utils;
 using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
+
 namespace Resto.Framework.UI.Common
 {
+    /// <summary>
+    /// РљР»Р°СЃСЃ СЂР°СЃС€РёСЂРµРЅРёСЏ РґР»СЏ <see cref="GridView"/> DevExpress
+    /// </summary>
     public static class RestoGridExtentions
     {
-        #region Consts
-        public static Color COLOR_NEGATIVE = Color.Red;
-        public static Color COLOR_DELETED = Color.Gray;
-        public static Color COLOR_REGULAR = Color.Black;
+        #region Fields
+
+        public static readonly Color ColorNegative = Color.Red;
+        public static readonly Color ColorDeleted = Color.Gray;
+        public static readonly Color ColorRegular = Color.Black;
+        public static readonly Color ColorNotInPeriod = Color.FromArgb(255, 100, 100, 100);
+
         #endregion
 
+        #region Methods
+
+        /// <summary>
+        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ РІС‹РґРµР»РµРЅРёРµ Р·Р°РїРёСЃРё СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РёС… РґР°РЅРЅС‹С…
+        /// </summary>
+        public static void SelectRow<T>(this GridView view, T value) where T : class
+        {
+            if (view == null || view.DataSource == null || value == null)
+            {
+                return;
+            }
+
+            int rowHandle = view.DataController.FindRowByRowValue(value);
+
+            if (rowHandle < 0)
+            {
+                return;
+            }
+
+            view.ClearSelection();
+            view.SelectRow(rowHandle);
+            view.FocusedRowHandle = rowHandle;
+            view.MakeRowVisible(rowHandle, false);
+        }
+
+        /// <summary>
+        /// РџРѕРґСЃС‡РµС‚ РєРѕР»РёС‡РµСЃС‚РІР° РіСЂСѓРїРї РІ С‚Р°Р±Р»РёС†Рµ
+        /// </summary>
         public static int GetGroupRowsCount(this GridView gridView)
         {
-            if(gridView == null)
+            if (gridView == null)
             {
                 return 0;
             }
-            int ind = -1;
-            int count = 0;
-            while(gridView.IsValidRowHandle(ind))
+
+            var ind = -1;
+            var count = 0;
+            while (gridView.IsValidRowHandle(ind))
             {
                 ind--;
                 count++;
             }
+
             return count;
         }
 
+        /// <summary>
+        /// Р’С‹РґРµР»РµРЅРёРµ СЃС‚СЂРѕРє СЃ СЂР°СЃРєСЂС‹С‚РёРµРј (РїСЂРё РЅРµРѕР±С…РѕРґРёРјРѕСЃС‚Рё)
+        /// </summary>
         public static void SelectRowsWithExpand(this GridView gridView, List<int> rowsToSelect)
         {
-            foreach (int ind in rowsToSelect)
+            foreach (var ind in rowsToSelect)
             {
-                int parentHandle = gridView.GetParentRowHandle(ind);
+                var parentHandle = gridView.GetParentRowHandle(ind);
                 if (gridView.IsValidRowHandle(parentHandle) && gridView.IsGroupRow(parentHandle))
                 {
                     gridView.ExpandGroupRowFromDownToUp(parentHandle);
@@ -57,7 +98,7 @@ namespace Resto.Framework.UI.Common
             {
                 return;
             }
-            int parentRowHandle = gridView.GetParentRowHandle(groupRowHandle);
+            var parentRowHandle = gridView.GetParentRowHandle(groupRowHandle);
             gridView.ExpandGroupRow(groupRowHandle);
             if (gridView.IsValidRowHandle(parentRowHandle) && gridView.IsGroupRow(parentRowHandle))
             {
@@ -66,14 +107,14 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Метод возвращает старшего предка заданной строки
+        /// РњРµС‚РѕРґ РІРѕР·РІСЂР°С‰Р°РµС‚ СЃС‚Р°СЂС€РµРіРѕ РїСЂРµРґРєР° Р·Р°РґР°РЅРЅРѕР№ СЃС‚СЂРѕРєРё
         /// </summary>
         public static int GetHighParentRowHandle(this GridView gridView, int rowHandle)
         {
             Contract.Requires(gridView != null);
             Contract.Requires(rowHandle != GridControl.InvalidRowHandle);
 
-            int parent = rowHandle;
+            var parent = rowHandle;
             while (gridView.GetParentRowHandle(parent) != GridControl.InvalidRowHandle)
             {
                 parent = gridView.GetParentRowHandle(parent);
@@ -82,45 +123,48 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Метод возвращает все записи, которые находятся в заданной группе
+        /// РњРµС‚РѕРґ РІРѕР·РІСЂР°С‰Р°РµС‚ РІСЃРµ Р·Р°РїРёСЃРё, РєРѕС‚РѕСЂС‹Рµ РЅР°С…РѕРґСЏС‚СЃСЏ РІ Р·Р°РґР°РЅРЅРѕР№ РіСЂСѓРїРїРµ
         /// </summary>
         /// <param name="gridView"></param>
-        /// <param name="groupRowHandle">хэндл строки-группы</param>
+        /// <param name="groupRowHandle">С…СЌРЅРґР» СЃС‚СЂРѕРєРё-РіСЂСѓРїРїС‹</param>
         public static IEnumerable<T> GetChildRowsInGroup<T>(this GridView gridView, int groupRowHandle) where T : class
         {
             Contract.Requires(gridView != null);
             Contract.Requires(gridView.IsGroupRow(groupRowHandle));
 
-            return gridView.GetChildHandlesInGroup(groupRowHandle).Select(h => gridView.GetRow<T>(h));
+            return gridView.GetChildHandlesInGroup(groupRowHandle).Select(gridView.GetRow<T>);
         }
 
+        /// <summary>
+        /// Р¤РѕСЂРјРёСЂРѕРІР°РЅРёРµ СЃРїРёСЃРєР° РёРЅРґРµРєСЃРѕРІ РґРѕС‡РµСЂРЅРёС… СЌР»РµРјРµРЅС‚РѕРІ РІ РіСЂСѓРїРїРµ
+        /// </summary>
         private static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
         {
-            int childCount = gridView.GetChildRowCount(groupRowHandle);
-            for (int i = 0; i < childCount; i++)
+            var childCount = gridView.GetChildRowCount(groupRowHandle);
+            for (var i = 0; i < childCount; i++)
             {
-                int childHandle = gridView.GetChildRowHandle(groupRowHandle, i);
+                var childHandle = gridView.GetChildRowHandle(groupRowHandle, i);
                 if (!gridView.IsGroupRow(childHandle))
                 {
                     yield return childHandle;
                 }
                 else
                 {
-                    foreach (int handle in gridView.GetChildHandlesInGroup(childHandle))
+                    foreach (var handle in gridView.GetChildHandlesInGroup(childHandle))
                     {
                         yield return handle;
                     }
                 }
-            }            
+            }
         }
 
         /// <summary>
-        /// Метод возвращает запись, которая соответствует данному хэндлу строки грида.
+        /// РњРµС‚РѕРґ РІРѕР·РІСЂР°С‰Р°РµС‚ Р·Р°РїРёСЃСЊ, РєРѕС‚РѕСЂР°СЏ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚ РґР°РЅРЅРѕРјСѓ С…СЌРЅРґР»Сѓ СЃС‚СЂРѕРєРё РіСЂРёРґР°.
         /// </summary>
-        /// <typeparam name="T">Тип элемента записи грида.</typeparam>
+        /// <typeparam name="T">РўРёРї СЌР»РµРјРµРЅС‚Р° Р·Р°РїРёСЃРё РіСЂРёРґР°.</typeparam>
         /// <param name="gridView"></param>
-        /// <param name="rowHandle">Хэндл строки грида для получения по нему записи.</param>
-        /// <returns>Запись коллекции, которая соответствует данному хэндлу строки грида.</returns>
+        /// <param name="rowHandle">РҐСЌРЅРґР» СЃС‚СЂРѕРєРё РіСЂРёРґР° РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ РїРѕ РЅРµРјСѓ Р·Р°РїРёСЃРё.</param>
+        /// <returns>Р—Р°РїРёСЃСЊ РєРѕР»Р»РµРєС†РёРё, РєРѕС‚РѕСЂР°СЏ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚ РґР°РЅРЅРѕРјСѓ С…СЌРЅРґР»Сѓ СЃС‚СЂРѕРєРё РіСЂРёРґР°.</returns>
         public static T GetRow<T>(this GridView gridView, int rowHandle) where T : class
         {
             Contract.Requires(gridView != null);
@@ -129,17 +173,15 @@ namespace Resto.Framework.UI.Common
             {
                 return (T)gridView.GetRow(rowHandle);
             }
-            else
-            {
-                return null;
-            }
+            
+            return null;
+            
         }
 
-
         /// <summary>
-        /// Метод возвращает запись, которая соответствует сфокусированной строке грида.
+        /// РњРµС‚РѕРґ РІРѕР·РІСЂР°С‰Р°РµС‚ Р·Р°РїРёСЃСЊ, РєРѕС‚РѕСЂР°СЏ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓРµС‚ СЃС„РѕРєСѓСЃРёСЂРѕРІР°РЅРЅРѕР№ СЃС‚СЂРѕРєРµ РіСЂРёРґР°.
         /// </summary>
-        /// <typeparam name="T">Тип элемента записи грида.</typeparam>
+        /// <typeparam name="T">РўРёРї СЌР»РµРјРµРЅС‚Р° Р·Р°РїРёСЃРё РіСЂРёРґР°.</typeparam>
         public static T GetFocusedRow<T>(this GridView gridView) where T : class
         {
             Contract.Requires(gridView != null);
@@ -148,34 +190,33 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Возвращает список записей выделенных строк.
-        /// Если выделена группа, возвращаются все её дочерние записи.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЃРїРёСЃРѕРє Р·Р°РїРёСЃРµР№ РІС‹РґРµР»РµРЅРЅС‹С… СЃС‚СЂРѕРє.
+        /// Р•СЃР»Рё РІС‹РґРµР»РµРЅР° РіСЂСѓРїРїР°, РІРѕР·РІСЂР°С‰Р°СЋС‚СЃСЏ РІСЃРµ РµС‘ РґРѕС‡РµСЂРЅРёРµ Р·Р°РїРёСЃРё.
         /// </summary>
-        /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
+        /// <typeparam name="T">РўРёРї РґР°РЅРЅС‹С…, РІРѕР·РІСЂР°С‰Р°РµРјС‹С… Р·Р°РїРёСЃРµР№.</typeparam>
         public static IEnumerable<T> GetSelectedRecordsHierarchy<T>(this GridView gridView) where T : class
         {
-            IEnumerable<int> handles = gridView.GetSelectedRowHandles(true);
+            var handles = gridView.GetSelectedRowHandles(true);
 
-            foreach (var rowHandle in handles)
-            {
-                yield return gridView.GetRow<T>(rowHandle);
-            }            
+            return handles.Select(gridView.GetRow<T>);
         }
 
         /// <summary>
-        /// Возвращает список записей, выделенных строк.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЃРїРёСЃРѕРє Р·Р°РїРёСЃРµР№, РІС‹РґРµР»РµРЅРЅС‹С… СЃС‚СЂРѕРє.
         /// </summary>
-        /// <typeparam name="T">Тип данных, возвращаемых записей.</typeparam>
+        /// <typeparam name="T">РўРёРї РґР°РЅРЅС‹С…, РІРѕР·РІСЂР°С‰Р°РµРјС‹С… Р·Р°РїРёСЃРµР№.</typeparam>
         public static IEnumerable<T> GetSelectedRecords<T>(this GridView gridView) where T : class
         {
-            IEnumerable<int> handles = gridView.GetSelectedRowHandles(false);
+            var handles = gridView.GetSelectedRowHandles(false);
 
-            foreach (var rowHandle in handles)
-            {
-                yield return gridView.GetRow<T>(rowHandle);
-            }            
+            return handles.Select(gridView.GetRow<T>);
         }
 
+        /// <summary>
+        /// Р¤РѕСЂРјРёСЂРѕРІР°РЅРёРµ СЃРїРёСЃРєР° РёРЅРґРµРєСЃРѕРІ РІС‹РґРµР»РµРЅРЅС‹С… СЌР»РµРјРµРЅС‚РѕРІ
+        /// </summary>
+        /// <param name="gridView">РўР°Р±Р»РёС†Р°</param>
+        /// <param name="useRecordsFromSelectedGroups">true: РІРєР»СЋС‡Р°С‚СЊ РІ СЂРµР·СѓР»СЊС‚Р°С‚ row-РіСЂСѓРїРїСѓ</param>
         private static IEnumerable<int> GetSelectedRowHandles(this GridView gridView, bool useRecordsFromSelectedGroups)
         {
             var handlesSet = new HashSet<int>();
@@ -191,32 +232,33 @@ namespace Resto.Framework.UI.Common
                     handlesSet.UnionWith(gridView.GetChildHandlesInGroup(rowHandle));
                 }
             }
-            return handlesSet;            
+            return handlesSet;
         }
 
         /// <summary>
-        /// Возвращает результат сравнения двух объектов для двух видимых строк Грида.
-        /// Для объектов унаследованных от IComparable, вызывается соответсвующий метод CompareTo.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЂРµР·СѓР»СЊС‚Р°С‚ СЃСЂР°РІРЅРµРЅРёСЏ РґРІСѓС… РѕР±СЉРµРєС‚РѕРІ РґР»СЏ РґРІСѓС… РІРёРґРёРјС‹С… СЃС‚СЂРѕРє Р“СЂРёРґР°.
+        /// Р”Р»СЏ РѕР±СЉРµРєС‚РѕРІ СѓРЅР°СЃР»РµРґРѕРІР°РЅРЅС‹С… РѕС‚ IComparable, РІС‹Р·С‹РІР°РµС‚СЃСЏ СЃРѕРѕС‚РІРµС‚СЃРІСѓСЋС‰РёР№ РјРµС‚РѕРґ CompareTo.
         /// </summary>
         public static int CustomCompareValues(this GridView gridView, CustomColumnSortEventArgs e)
         {
             int result;
 
-            IRestoGridRow record1 = (IRestoGridRow)e.RowObject1;
-            IRestoGridRow record2 = (IRestoGridRow)e.RowObject2;
+            var record1 = (IRestoGridRow)e.RowObject1;
+            var record2 = (IRestoGridRow)e.RowObject2;
 
             if (TryCustomCompareValues(record1, record2, e.Value1, e.Value2, e.SortOrder, out result))
             {
                 return result;
             }
-            string s1 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value1);
-            string s2 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value2);
-            return s1.CompareTo(s2);
+            var s1 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value1);
+            var s2 = gridView.GetDisplayTextByColumnValue(e.Column, e.Value2);
+
+            return String.Compare(s1, s2, StringComparison.Ordinal);
         }
 
         /// <summary>
-        /// Возвращает результат сравнения двух объектов для двух строк Грида.
-        /// Для объектов унаследованных от IComparable, вызывается соответсвующий метод CompareTo.
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ СЂРµР·СѓР»СЊС‚Р°С‚ СЃСЂР°РІРЅРµРЅРёСЏ РґРІСѓС… РѕР±СЉРµРєС‚РѕРІ РґР»СЏ РґРІСѓС… СЃС‚СЂРѕРє Р“СЂРёРґР°.
+        /// Р”Р»СЏ РѕР±СЉРµРєС‚РѕРІ СѓРЅР°СЃР»РµРґРѕРІР°РЅРЅС‹С… РѕС‚ IComparable, РІС‹Р·С‹РІР°РµС‚СЃСЏ СЃРѕРѕС‚РІРµС‚СЃРІСѓСЋС‰РёР№ РјРµС‚РѕРґ CompareTo.
         /// </summary>
         public static int CustomCompareValues(this GridView gridView, IRestoGridRow record1, IRestoGridRow record2, object value1, object value2, ColumnSortOrder order)
         {
@@ -226,14 +268,18 @@ namespace Resto.Framework.UI.Common
             {
                 return result;
             }
-            string s1 = value1.ToString();
-            string s2 = value2.ToString();
-            return s1.CompareTo(s2);
+            var s1 = value1.ToString();
+            var s2 = value2.ToString();
+
+            return String.Compare(s1, s2, StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// РЎСЂР°РІРЅРµРЅРёРµ 2-С… Р·Р°РїРёСЃРµР№ (РІСЃС‚СЂРѕРµРЅРЅС‹Р№ РјРµС…Р°РЅРёР·Рј)
+        /// </summary>
         private static bool TryCustomCompareValues(IRestoGridRow record1, IRestoGridRow record2, object value1, object value2, ColumnSortOrder order, out int result)
         {
-            bool success = true;
+            var success = true;
             result = 0;
 
             if (record1 == null || record1.IsEmptyRecord)
@@ -258,19 +304,34 @@ namespace Resto.Framework.UI.Common
             return success;
         }
 
+        /// <summary>
+        /// Р’С‹РґРµР»РµРЅРёРµ СЃС‚СЂРѕРє СЃ СѓРґР°Р»РµРЅРЅС‹РјРё РїРѕР·РёС†РёСЏРјРё
+        /// </summary>
+        /// <param name="appearance">РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ СЃС‚РёР»СЏ</param>
+        /// <param name="condition">true: РїСЂРёРјРµРЅСЏС‚СЊ С‚СЂР°РЅСЃС„РѕСЂРјР°С†РёСЋ С‚РµРєСЃС‚Р°</param>
         public static void StrikeOutIf(this AppearanceObject appearance, bool condition)
         {
             if (condition)
             {
                 appearance.Font = new Font(appearance.Font, appearance.Font.Style | FontStyle.Strikeout);
-                if (appearance.ForeColor != COLOR_NEGATIVE)
-                    appearance.ForeColor = COLOR_DELETED;
+                if (appearance.ForeColor != ColorNegative)
+                {
+                    appearance.ForeColor = ColorDeleted;
+                }
             }
         }
 
+
+        /// <summary>
+        /// Р’С‹РґРµР»РµРЅРёРµ СЃС‚СЂРѕРє СЃ СѓРґР°Р»РµРЅРЅС‹РјРё РїРѕР·РёС†РёСЏРјРё
+        /// </summary>
+        /// <param name="e">РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ СЃС‚РёР»СЏ СЏС‡РµР№РєРё</param>
+        /// <param name="condition">true: РїСЂРёРјРµРЅСЏС‚СЊ С‚СЂР°РЅСЃС„РѕСЂРјР°С†РёСЋ С‚РµРєСЃС‚Р°</param>
         public static void StrikeOutIf(this RowCellCustomDrawEventArgs e, bool condition)
         {
             e.Appearance.StrikeOutIf(condition);
         }
+
+        #endregion
     }
 }

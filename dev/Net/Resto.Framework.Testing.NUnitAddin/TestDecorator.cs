@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Core;
 using NUnit.Core.Extensibility;
-using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.NUnitAddin
 {

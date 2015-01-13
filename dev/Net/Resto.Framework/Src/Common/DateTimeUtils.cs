@@ -1,15 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+
 using Resto.Framework.Properties;
 
+// ReSharper disable CheckNamespace
 namespace Resto.Framework.Common
+// ReSharper restore CheckNamespace
 {
     /// <summary>
     /// Утилитный класс для работы с датой и временем.
     /// </summary>
     public static class DateTimeUtils
     {
+        #region Fields
+
+        private static readonly DateTime unixBaseTime = new DateTime(1970, 1, 1);
+
+        #endregion
+
+        #region Methods
+
         /// <summary>
         /// Получить словарь с переводом дней недели.
         /// </summary>
@@ -17,19 +28,27 @@ namespace Resto.Framework.Common
         public static IDictionary<DayOfWeek, string> GetDaysNames()
         {
             IDictionary<DayOfWeek, string> names = new Dictionary<DayOfWeek, string>();
-            bool firstDayFound = false;
+            var firstDayFound = false;
             var prevGoingDays = new List<DayOfWeek>();
             foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
             {
                 if (day == CultureInfo.CurrentUICulture.DateTimeFormat.FirstDayOfWeek)
+                {
                     firstDayFound = true;
+                }
                 if (firstDayFound)
+                {
                     names.Add(day, CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day));
+                }
                 else
+                {
                     prevGoingDays.Add(day);
+                }
             }
             foreach (var day in prevGoingDays)
+            {
                 names.Add(day, CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day));
+            }
             return names;
         }
 
@@ -88,45 +107,58 @@ namespace Resto.Framework.Common
             }
         }
 
+        /// <summary>
+        /// Нахождение минимального значения
+        /// </summary>
         public static DateTime Min(this DateTime d1, DateTime d2)
         {
             return d1 < d2 ? d1 : d2;
         }
 
+        /// <summary>
+        /// Нахождение максимального значения
+        /// </summary>
         public static DateTime Max(this DateTime d1, DateTime d2)
         {
             return d1 > d2 ? d1 : d2;
         }
 
+        /// <summary>
+        /// Корректировка значения при проверке вхождения значения в пределы
+        /// </summary>
         public static DateTime MinMax(this DateTime d, DateTime min, DateTime max)
         {
             return d.Min(max).Max(min);
         }
 
-        private static readonly DateTime UnixBaseTime = new DateTime(1970, 1, 1);
         /// <summary>
         /// Преобразовать DateTime в Unix-based формат (кол-во секунд с 1970.01.01)
         /// </summary>
         public static long ToUnixTime(this DateTime utcDateTime)
         {
-            return (long)utcDateTime.Subtract(UnixBaseTime).TotalSeconds;
+            return (long)utcDateTime.Subtract(unixBaseTime).TotalSeconds;
         }
 
         /// <summary>
         /// Временный метод, для получения строки, описывающей количество дней.
         /// </summary>
         /// <param name="days">количество дней</param>
-        /// <returns></returns>
         public static string GetStringRepresentationOfDaysCount(int days)
         {
             if (days >= 10 && days <= 20)
+            {
                 return Resources.DayForm3;
-            int lastDigit = days % 10;
+            }
+            var lastDigit = days % 10;
             if (lastDigit == 0
                 || lastDigit > 4)
+            {
                 return Resources.DayForm3;
+            }
             if (lastDigit == 1)
+            {
                 return Resources.DayForm1;
+            }
             return Resources.DayForm2;
         }
 
@@ -137,11 +169,13 @@ namespace Resto.Framework.Common
         /// <returns>Возраст</returns>
         public static int GetAgeForNow(this DateTime birthday)
         {
-            DateTime now = DateTime.Today;
-            int age = now.Year - birthday.Year;
+            var now = DateTime.Today;
+            var age = now.Year - birthday.Year;
             if (birthday.AddYears(age) > now)
+            {
                 age--;
-            return age;
+            }
+            return age < 0 ? 0 : age;
         }
 
         /// <summary>
@@ -168,5 +202,40 @@ namespace Resto.Framework.Common
             }
             return new DateTime(year, date.Month, date.Day);
         }
+
+        /// <summary>
+        /// Первый день недели (понедельник) для указанной даты
+        /// </summary>
+        public static DateTime FirstDayOfWeek(this DateTime day)
+        {
+            int delta = CultureInfo.CurrentUICulture.DateTimeFormat.FirstDayOfWeek - day.DayOfWeek;
+            return day.AddDays(delta).Date;
+        }
+
+        /// <summary>
+        /// Последний день недели (воскресенье) для указанной даты
+        /// </summary>
+        public static DateTime LastDayOfWeek(this DateTime day)
+        {
+            return day.FirstDayOfWeek().AddDays(7).AddSeconds(-1);
+        }
+
+        /// <summary>
+        /// Первый день месяца
+        /// </summary>
+        public static DateTime FirstDayOfMonth(this DateTime day)
+        {
+            return new DateTime(day.Year, day.Month, 1);
+        }
+
+        /// <summary>
+        /// Последний день месяца
+        /// </summary>
+        public static DateTime LastDayOfMonth(this DateTime day)
+        {
+            return new DateTime(day.Year, day.Month, 1).AddMonths(1).AddSeconds(-1);
+        }
+
+        #endregion
     }
 }

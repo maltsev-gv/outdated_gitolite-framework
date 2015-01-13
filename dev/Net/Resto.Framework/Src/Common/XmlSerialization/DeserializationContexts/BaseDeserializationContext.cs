@@ -9,11 +9,11 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
     {
         private readonly Dictionary<Guid, Entity> childEntities = new Dictionary<Guid, Entity>();
 
-        public abstract PersistedEntity CreatePersistedEntity(Guid id, [NotNull] Type type);
+        public abstract TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>(Guid id, Type type) where TRootEntityBaseType : Entity, IRootEntity;
 
-        public abstract PersistedEntity GetPersistedEntity(Guid id, [NotNull] Type type);
+        public abstract TRootEntityBaseType GetRootEntity<TRootEntityBaseType>(Guid id, Type type) where TRootEntityBaseType : Entity, IRootEntity;
 
-        public abstract void OnDeserialized([NotNull] PersistedEntity entity);
+        public abstract void OnDeserialized([NotNull] IRootEntity entity);
 
         public virtual bool ContainsChildEntity(Guid entityId)
         {
@@ -30,17 +30,9 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
             childEntities[entityId] = entity;
         }
 
-        public T TryGetPersistedEntity<T>(Guid id) where T : PersistedEntity
+        public void ClearChildEntities()
         {
-            return id != Guid.Empty ? (T)GetPersistedEntity(id, typeof(T)) : null;
-        }
-
-        public T GetPersistedEntity<T>(Guid id) where T : PersistedEntity
-        {
-            if (id == Guid.Empty)
-                throw new ArgumentOutOfRangeException("id", id, "id cannot be Guid.Empty");
-
-            return (T)GetPersistedEntity(id, typeof(T));
+            childEntities.Clear();
         }
     }
 }

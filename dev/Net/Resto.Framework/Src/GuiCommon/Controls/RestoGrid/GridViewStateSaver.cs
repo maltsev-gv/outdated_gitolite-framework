@@ -69,7 +69,7 @@ namespace Resto.Framework.UI.Common
             if (view.GroupedColumns.Count == 0)
                 return;
             // для всех строк-группировок..
-            foreach (GroupRowInfo groupInfo in
+            foreach (var groupInfo in
                 view.DataController.GroupInfo.Cast<GroupRowInfo>().Where(groupInfo => groupInfo.Expanded))
             {
                 state.ExpandedGroupedRowsHandles.Add(groupInfo.Handle);
@@ -92,7 +92,7 @@ namespace Resto.Framework.UI.Common
             view.CollapseAllGroups();
 
             // разворачиваем те, которые были развернуты
-            foreach (int expandedGroupRowHandle in state.ExpandedGroupedRowsHandles.Where(view.IsValidRowHandle))
+            foreach (var expandedGroupRowHandle in state.ExpandedGroupedRowsHandles.Where(view.IsValidRowHandle))
             {
                 view.ExpandGroupRow(expandedGroupRowHandle, false);
             }
@@ -125,7 +125,7 @@ namespace Resto.Framework.UI.Common
 
             int nestedRowIndex;
             // получаем индекс строки на экране
-            int visibleIndex = view.GetVisibleIndex(rowHandle);
+            var visibleIndex = view.GetVisibleIndex(rowHandle);
             // в зависимости от искомой позиции..
             switch (position)
             {
@@ -147,12 +147,12 @@ namespace Resto.Framework.UI.Common
                 return null;
 
             // по полученному индексу получаем хэнлд строки
-            int nestedRowHandle = view.GetVisibleRowHandle(nestedRowIndex);
+            var nestedRowHandle = view.GetVisibleRowHandle(nestedRowIndex);
             if (nestedRowHandle == DataController.InvalidRow)
                 return null;
 
             // получаем индекс объекта в источнике данных
-            int dsIndex = view.GetDataSourceRowIndex(nestedRowHandle);
+            var dsIndex = view.GetDataSourceRowIndex(nestedRowHandle);
             // возвращаем объект из источника
             if ((dsIndex >= 0) && (dsIndex < datasource.Count))
                 return datasource[dsIndex];
@@ -173,7 +173,7 @@ namespace Resto.Framework.UI.Common
             state.SelectedRowHandle = view.FocusedRowHandle;
             // сохраняем текущий, предыдущий и следующий объект источника данных 
             // (в соответсвии с положением строк на экране)
-            IList datasource = view.DataSource as IList;
+            var datasource = view.DataSource as IList;
             if (datasource != null)
             {
                 state.CurrentObject = GetDataSourceObject(
@@ -209,11 +209,11 @@ namespace Resto.Framework.UI.Common
                 dataSourceObject = OnGetActualObject(dataSourceObject);
 
             // получаем индекс объекта в источнике данных
-            int dsIndex = datasource.IndexOf(dataSourceObject);
+            var dsIndex = datasource.IndexOf(dataSourceObject);
             if (dsIndex < 0)
                 return false;
             // получаем строку, соответствующую объекту
-            int rowHandle = view.GetRowHandle(dsIndex);
+            var rowHandle = view.GetRowHandle(dsIndex);
             if (rowHandle == DataController.InvalidRow)
                 return false;
             // делаем полученную строку активной
@@ -231,7 +231,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="state">сохраненное состояние</param>
         private void RestorePositionByDataSource(GridView view, GridViewState state)
         {
-            IList datasource = view.DataSource as IList;
+            var datasource = view.DataSource as IList;
 
             if (datasource == null)
                 return;
@@ -268,7 +268,7 @@ namespace Resto.Framework.UI.Common
             // для первоначальной инициализации устанавливаем верхнюю видимую строку
             view.TopRowIndex = state.TopRowVisibleIndex;
 
-            object newObject = GetOnlyOneDifference(view.DataSource as IList, state.DataSource);
+            var newObject = GetOnlyOneDifference(view.DataSource as IList, state.DataSource);
             //если в процессе обновления добавилась ровно одна строка
             if (newObject != null && ActivateDataSourceObjectRow(view, view.DataSource as IList, newObject)) {}
             // была выделена строка-группировка
@@ -306,8 +306,8 @@ namespace Resto.Framework.UI.Common
         private static object GetOnlyOneDifference(IList newDataSource, HashSet<object> oldDataSource)
         {
             object lastDifference = null;
-            int difference = 0;
-            foreach (object item in newDataSource)
+            var difference = 0;
+            foreach (var item in newDataSource)
                 if (!oldDataSource.Contains(item))
                 {
                     difference++;

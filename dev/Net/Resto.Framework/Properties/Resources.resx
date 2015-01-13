@@ -279,12 +279,6 @@
   <data name="XmlHelperImpossibleSaveFile" xml:space="preserve">
     <value>Невозможно сохранить файл {0}:{1}</value>
   </data>
-  <data name="XmlValidatorFileIsNotFound" xml:space="preserve">
-    <value>Файл '{0}' не найден</value>
-  </data>
-  <data name="XmlValidatorImpossibleDownloadXMLDocument" xml:space="preserve">
-    <value>Невозможно загрузить XML документ: {0}</value>
-  </data>
   <data name="SubscribedControlWrapAddControlMustBeInheritedFrom" xml:space="preserve">
     <value>Добавляемый контрол должен быть унаследован от BaseEdit, BaseCheckedListBoxControl из DevExpress.XtraEditors, либо реализовывать интерфейс IChangeable из Resto.Framework.UI.Common.</value>
   </data>
@@ -334,7 +328,7 @@
     <value>Возможно, не установлено ни одного приложения, ассоциированного с данным типом файлов.</value>
   </data>
   <data name="OfficeHelperOpenFolderWithSavedFile" xml:space="preserve">
-    <value>Открыть папку куда был сохранён файл?</value>
+    <value>Открыть папку куда был сохранен файл?</value>
   </data>
   <data name="OfficeHelperInformation" xml:space="preserve">
     <value>Информация</value>
@@ -343,16 +337,19 @@
     <value>Нет данных для экспорта</value>
   </data>
   <data name="ReducedDay" xml:space="preserve">
-    <value>{0} д. </value>
+    <value>{0} д</value>
   </data>
   <data name="ReducedHour" xml:space="preserve">
-    <value>{0} ч. </value>
+    <value>{0} ч</value>
   </data>
   <data name="ReducedMinute" xml:space="preserve">
-    <value>{0} мин. </value>
+    <value>{0} мин</value>
+  </data>
+  <data name="TimeSpanSuffix" xml:space="preserve">
+    <value>. </value>
   </data>
   <data name="RecordedUsingAStandardTypeOfMetadata" xml:space="preserve">
-    <value>Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.</value>
+    <value>Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обертка в виде доступного (public) свойства. Определите обертку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.</value>
   </data>
   <data name="Cancellation" xml:space="preserve">
     <value>Отмена</value>
@@ -426,4 +423,41 @@
   <data name="CardProcessorInvalidSuffix" xml:space="preserve">
     <value>Суффикс считывателя карт не должен начинаться с символа *</value>
   </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Скопировать в буфер обмена</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="DeleteActionCaption" xml:space="preserve">
+    <value>Удаление</value>
+  </data>
+  <data name="DeleteSelectedItemsQuestion" xml:space="preserve">
+    <value>Удалить выбранные элементы?</value>
+  </data>
+  <data name="DeleteSelectedItemQuestion" xml:space="preserve">
+    <value>Удалить выбранный элемент?</value>
+  </data>
+  <data name="YearShortText" xml:space="preserve">
+    <value>г.</value>
+  </data>
+  <data name="MonthShortText" xml:space="preserve">
+    <value>мес.</value>
+  </data>
+  <data name="WeekShortText" xml:space="preserve">
+    <value>нед.</value>
+  </data>
+  <data name="DayShortText" xml:space="preserve">
+    <value>д.</value>
+  </data>
+  <data name="HourShortText" xml:space="preserve">
+    <value>ч.</value>
+  </data>
+  <data name="MinuteShortText" xml:space="preserve">
+    <value>мин.</value>
+  </data>
+  <data name="SecondShortText" xml:space="preserve">
+    <value>сек.</value>
+  </data>
+    
 </root>

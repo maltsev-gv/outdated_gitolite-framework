@@ -69,7 +69,7 @@ namespace Resto.Framework.Common
         /// <param name="lockingModel">Модель блокировки лог-файла</param>
         public void Configure(string logFileName, string logPattern, FileAppender.LockingModelBase lockingModel)
         {
-            Configure(logFileName, logPattern, lockingModel, false, false);
+            Configure(logFileName, logPattern, lockingModel, false, false, 0);
         }
 
         /// <summary>
@@ -80,14 +80,15 @@ namespace Resto.Framework.Common
         /// <param name="lockingModel">Модель блокировки лог-файла</param>
         /// <param name="useAutoSplit">Использовать ли авторазбиение лога</param>
         /// <param name="useAutoCompress">Использовать ли автосжатие лога</param>
+        /// <param name="logFileAgeDays">Сколько дней хранятся старые зазипованные логи</param>
         public void Configure(string logFileName, string logPattern,
-            FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress)
+            FileAppender.LockingModelBase lockingModel, bool useAutoSplit, bool useAutoCompress, int logFileAgeDays)
         {
             Close();
-            PatternLayout layout = new PatternLayout(logPattern);
+            var layout = new PatternLayout(logPattern);
             consoleAppender = new ConsoleAppender { Layout = layout };
 
-            fileAppender = !useAutoSplit ? new FileAppender() : new ZippedRollingFileAppender(useAutoCompress);
+            fileAppender = !useAutoSplit ? new FileAppender() : new ZippedRollingFileAppender(useAutoCompress, logFileAgeDays);
             fileAppender.File = logFileName;
             fileAppender.Layout = layout;
             if (lockingModel != null)

@@ -1,4 +1,4 @@
-// Copyright (c) 2002,2003,2004, Rudiger Klaehn
+Ôªø// Copyright (c) 2002,2003,2004, Rudiger Klaehn
 // All rights reserved.
 // 
 // Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
@@ -16,7 +16,7 @@ using System.Linq;
 namespace System.Collections.Generic
 {
     [Serializable]
-    [Obsolete("»ÒÔÓÎ¸ÁÛÈÚÂ HashSet<T>")]
+    [Obsolete("–ò—Å–ø–æ–ª—å–∑—É–π—Ç–µ HashSet<T>")]
     public class Set<T> : ICollection<T>, ICollection
     {
         private struct Dummy
@@ -59,21 +59,21 @@ namespace System.Collections.Generic
 
         public void AddRange(IEnumerable<T> range)
         {
-            foreach (T a in range)
+            foreach (var a in range)
                 Add(a);
         }
 
         public Set<U> ConvertAll<U>(Converter<T, U> converter)
         {
-            Set<U> result = new Set<U>(Count);
-            foreach (T element in this)
+            var result = new Set<U>(Count);
+            foreach (var element in this)
                 result.Add(converter(element));
             return result;
         }
 
         public bool TrueForAll(Predicate<T> predicate)
         {
-            foreach (T element in this)
+            foreach (var element in this)
                 if (!predicate(element))
                     return false;
             return true;
@@ -81,8 +81,8 @@ namespace System.Collections.Generic
 
         public Set<T> FindAll(Predicate<T> predicate)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in this)
+            var result = new Set<T>();
+            foreach (var element in this)
                 if (predicate(element))
                     result.Add(element);
             return result;
@@ -90,7 +90,7 @@ namespace System.Collections.Generic
 
         public void ForEach(Action<T> action)
         {
-            foreach (T element in this)
+            foreach (var element in this)
                 action(element);
         }
 
@@ -126,7 +126,7 @@ namespace System.Collections.Generic
 
         public static Set<T> operator |(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>(a);
+            var result = new Set<T>(a);
             result.AddRange(b);
             return result;
         }
@@ -138,8 +138,8 @@ namespace System.Collections.Generic
 
         public static Set<T> operator &(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in a)
+            var result = new Set<T>();
+            foreach (var element in a)
                 if (b.Contains(element))
                     result.Add(element);
             return result;
@@ -152,8 +152,8 @@ namespace System.Collections.Generic
 
         public static Set<T> operator -(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in a)
+            var result = new Set<T>();
+            foreach (var element in a)
                 if (!b.Contains(element))
                     result.Add(element);
             return result;
@@ -166,11 +166,11 @@ namespace System.Collections.Generic
 
         public static Set<T> operator ^(Set<T> a, Set<T> b)
         {
-            Set<T> result = new Set<T>();
-            foreach (T element in a)
+            var result = new Set<T>();
+            foreach (var element in a)
                 if (!b.Contains(element))
                     result.Add(element);
-            foreach (T element in b)
+            foreach (var element in b)
                 if (!a.Contains(element))
                     result.Add(element);
             return result;
@@ -188,7 +188,7 @@ namespace System.Collections.Generic
 
         public static bool operator <=(Set<T> a, Set<T> b)
         {
-            foreach (T element in a)
+            foreach (var element in a)
                 if (!b.Contains(element))
                     return false;
             return true;
@@ -221,8 +221,8 @@ namespace System.Collections.Generic
 
         public override bool Equals(object obj)
         {
-            Set<T> a = this;
-            Set<T> b = obj as Set<T>;
+            var a = this;
+            var b = obj as Set<T>;
             if (b == null)
                 return false;
             return (a.Count == b.Count) && (a <= b);
@@ -230,8 +230,8 @@ namespace System.Collections.Generic
 
         public override int GetHashCode()
         {
-            int hashcode = 0;
-            foreach (T element in this)
+            var hashcode = 0;
+            foreach (var element in this)
                 hashcode ^= element.GetHashCode();
             return hashcode;
         }
@@ -258,215 +258,9 @@ namespace System.Collections.Generic
 
         public static Set<T> Singleton(T value)
         {
-            Set<T> result = new Set<T>();
+            var result = new Set<T>();
             result.Add(value);
             return result;
-        }
-    }
-
-    [Obsolete("Use List.AsReadOnly() instead")]
-    public class FixedList<T> : IList<T>, IList
-    {
-        private static readonly IList EMPTY_LIST = new List<object>();
-
-        private readonly IList list;
-
-        public FixedList(IList list)
-        {
-            this.list = list;
-        }
-
-        public static FixedList<T> Empty()
-        {
-            return new FixedList<T>(EMPTY_LIST);
-        }
-
-        public IEnumerator<T> GetEnumerator()
-        {
-            return new Enumerator(list.GetEnumerator());
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return list.GetEnumerator();            
-        }
-
-        /*
-        public T Find(Predicate<T> match)
-        {
-            if (list.Count == 0)
-                return null;
-            for (int i = 0; i < list.Count; i++)
-                if (match.Invoke((T)list[i]))
-                    return (T)list[i];
-            return null;
-        }
-         */
-                
-        public FixedList<T> FindAll(Predicate<T> match)
-        {
-            IList resList = new List<T>();
-            FixedList<T> result = new FixedList<T>(resList);
-            if (list.Count == 0)
-                return result;
-            for (int i = 0; i < list.Count; i++)
-                if (match.Invoke((T)list[i]))
-                    resList.Add((T)list[i]);
-            return result;
-        }
-
-        private class Enumerator : IEnumerator<T>
-        {
-            private readonly IEnumerator enumerator;
-
-            public Enumerator(IEnumerator enumerator)
-            {
-                this.enumerator = enumerator;
-            }
-
-            object IEnumerator.Current
-            {
-                get { return enumerator.Current; }
-            }
-
-            public T Current
-            {
-                get { return (T)enumerator.Current; }
-            }
-
-            public void Dispose()
-            {
-               
-            }
-
-            public bool MoveNext()
-            {
-                return enumerator.MoveNext();
-            }
-
-            public void Reset()
-            {
-                enumerator.Reset();
-            }
-        }
-
-        public int IndexOf(T item)
-        {
-            return list.IndexOf(item);
-        }
-
-        public void Insert(int index, T item)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void RemoveAt(int index)
-        {
-            throw new NotImplementedException();
-        }
-
-        public T this[int index]
-        {
-            get { return (T)list[index]; }
-            set { throw new NotImplementedException(); }
-        }
-
-        public void Add(T item)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void Clear()
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool Contains(T item)
-        {
-            return list.Contains(item);
-        }
-
-        public void CopyTo(T[] array, int arrayIndex)
-        {
-            list.CopyTo(array, arrayIndex);
-        }
-
-        public bool Remove(T item)
-        {
-            list.Remove(item);
-            return true;
-            //throw new NotImplementedException();
-        }
-
-        public int Count
-        {
-            get { return list.Count; }
-        }
-
-        public bool IsReadOnly
-        {
-            get { return true; }
-        }
-
-        public int Add(object value)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool Contains(object value)
-        {
-            return list.Contains(value);
-        }
-
-        public int IndexOf(object value)
-        {
-            return list.IndexOf(value);
-        }
-
-        public void Insert(int index, object value)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool IsFixedSize
-        {
-            get { return list.IsFixedSize; }
-        }
-
-        public void Remove(object value)
-        {
-            throw new NotImplementedException();
-        }
-
-        object IList.this[int index]
-        {
-            get { return list[index]; }
-            set { throw new NotImplementedException(); }
-        }
-
-        public void CopyTo(Array array, int index)
-        {
-            list.CopyTo(array, index);
-        }
-
-        public bool IsSynchronized
-        {
-            get { return list.IsSynchronized; }
-        }
-
-        public object SyncRoot
-        {
-            get { return list.SyncRoot; }
-        }
-
-        public override string ToString()
-        {
-            return list.ToString();
-        }
-
-        public FixedList<U> CastTo<U>()
-        {
-            return new FixedList<U>(list.Cast<U>().ToList());
         }
     }
 }

@@ -31,20 +31,20 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public List<FieldValueCell> GetUnnecessaryCell([NotNull] FieldValueCell cell)
         {
-            List<FieldValueCell> result = new List<FieldValueCell>();
+            var result = new List<FieldValueCell>();
 
             if (!enable || cell.Value == null)
             {
                 return null;
             }
             
-            FieldValueCell parent = cell.Parent;
+            var parent = cell.Parent;
             while (parent != null && parent.Value == null)
             {
                 parent = parent.Parent;
             }
 
-            string cellKey = CreateCellKey(cell);
+            var cellKey = CreateCellKey(cell);
 
             if (cell.ValueType == PivotGridValueType.CustomTotal)
             {

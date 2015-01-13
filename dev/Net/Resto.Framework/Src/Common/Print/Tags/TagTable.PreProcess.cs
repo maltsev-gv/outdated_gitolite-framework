@@ -3,17 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using JetBrains.Annotations;
-using Resto.Framework.Common;
 
-namespace Resto.CashServer.Agent.Print.Tags
+namespace Resto.Framework.Common.Print.Tags
 {
     public sealed partial class TagTable
     {
         private static void PreProcessZeroColSpans(int regularColumnsCount, List<XmlNode> cells)
         {
             // TODO <ap> Подсчитывать количество незанятых ячеек до конца строки
-            foreach (XmlNode cell in cells.Where(cell => GetIntAttr(cell, COLSPAN_ATTR, 1) == 0))
-                cell.Attributes[COLSPAN_ATTR].Value = regularColumnsCount.ToString();
+            foreach (var cell in cells.Where(cell => GetIntAttr(cell, ColspanAttr, 1) == 0))
+                cell.Attributes[ColspanAttr].Value = regularColumnsCount.ToString();
         }
 
         private static void PreProcessCellSpacing(XmlDocument doc, List<XmlNode> columns, List<XmlNode> cells, int regularColumnsCount, int cellSpacing)
@@ -21,10 +20,10 @@ namespace Resto.CashServer.Agent.Print.Tags
             columns.Set(AddSpaceColumns(doc, columns, cellSpacing).ToList());
 
             var newCells = new List<XmlNode>();
-            for (int i = 0; i < cells.Count; )
+            for (var i = 0; i < cells.Count; )
             {
-                int spanSum = 0;
-                int lineLength = cells.Skip(i).TakeWhile(c => (spanSum += GetIntAttr(c, COLSPAN_ATTR, 1)) <= regularColumnsCount).Count();
+                var spanSum = 0;
+                var lineLength = cells.Skip(i).TakeWhile(c => (spanSum += GetIntAttr(c, ColspanAttr, 1)) <= regularColumnsCount).Count();
                 if (lineLength == 0)
                     throw new InvalidOperationException("Incorrect row spans.");
                 newCells.AddRange(cells.Skip(i).Take(lineLength).SelectWithSeparator(ExpandCellSpan, (prev, next) => CopyEmptyCell(doc, prev)));
@@ -54,11 +53,11 @@ namespace Resto.CashServer.Agent.Print.Tags
                 if (isSpaceColumn || (currentColumnIndex > 0 && !previousColumnIsSpace))
                 {
                     // если фиктивный столбец в разметке, его ширина задана явно, иначе используется ширина по умолчанию
-                    var spaceColumnWidth = isSpaceColumn ? GetIntAttr(column, WIDTH_ATTRIBUTE, 0) : defaultCellSpace;
-                    var spaceColumn = doc.CreateElement(COLUMN_TAG);
-                    var widthAttr = spaceColumn.Attributes.Append(doc.CreateAttribute(WIDTH_ATTRIBUTE));
+                    var spaceColumnWidth = isSpaceColumn ? GetIntAttr(column, WidthAttribute, 0) : defaultCellSpace;
+                    var spaceColumn = doc.CreateElement(ColumnTag);
+                    var widthAttr = spaceColumn.Attributes.Append(doc.CreateAttribute(WidthAttribute));
                     widthAttr.Value = spaceColumnWidth.ToString();
-                    spaceColumn.Attributes.Append(doc.CreateAttribute(IS_SPACE_ATTRIBUTE));
+                    spaceColumn.Attributes.Append(doc.CreateAttribute(IsSpaceAttribute));
 
                     currentColumnIndex++;
                     yield return spaceColumn;
@@ -77,7 +76,7 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         private static XmlNode ExpandCellSpan(XmlNode cell)
         {
-            var colSpanAttr = cell.Attributes[COLSPAN_ATTR];
+            var colSpanAttr = cell.Attributes[ColspanAttr];
             if (colSpanAttr != null)
                 colSpanAttr.Value = (int.Parse(colSpanAttr.Value) * 2 - 1).ToString();
             return cell;
@@ -85,13 +84,13 @@ namespace Resto.CashServer.Agent.Print.Tags
 
         private static XmlNode CopyEmptyCell(XmlDocument doc, XmlNode cellPrev)
         {
-            var cellNode = doc.CreateElement(CELL_TAG);
+            var cellNode = doc.CreateElement(CellTag);
             if (cellPrev.FirstChild != null && cellPrev.FirstChild.Name == TagFill.Fill.Name)
             {
                 // <c><fill symbols=""><np/></fill></c>
-                XmlNode lineNode = cellNode.AppendChild(doc.CreateElement(TagFill.Fill.Name));
+                var lineNode = cellNode.AppendChild(doc.CreateElement(TagFill.Fill.Name));
                 lineNode.AppendChild(doc.CreateElement(TagNp.Instance.Name));
-                XmlAttribute symbolsAttr = lineNode.Attributes.Append(doc.CreateAttribute(TagFill.SYMBOLS_ATTRIBUTE));
+                var symbolsAttr = lineNode.Attributes.Append(doc.CreateAttribute(TagFill.SYMBOLS_ATTRIBUTE));
                 symbolsAttr.Value = cellPrev.FirstChild.Attributes[TagFill.SYMBOLS_ATTRIBUTE].Value;
             }
             return cellNode;
@@ -100,29 +99,29 @@ namespace Resto.CashServer.Agent.Print.Tags
         private static void PreProcessAutoWidthColumns(XmlDocument doc, List<XmlNode> columns, IEnumerable<XmlNode> cells)
         {
             var columnInfos = columns
-                .Select(column => new AutoWidthColumnInfo { Node = column.Attributes[AUTOWIDTH_ATTR] != null ? column : null })
+                .Select(column => new AutoWidthColumnInfo { Node = column.Attributes[AutowidthAttr] != null ? column : null })
                 .ToList();
 
-            int span = 0;
+            var span = 0;
             foreach (var cell in cells)
             {
-                AutoWidthColumnInfo columnInfo = columnInfos[span];
-                if (columnInfo.Node != null && cell.Name == TEXTCELL_TAG && cell.InnerText != null)
+                var columnInfo = columnInfos[span];
+                if (columnInfo.Node != null && cell.Name == TextCellTag && cell.InnerText != null)
                     columnInfo.MaxCellWidth = Math.Max(columnInfo.MaxCellWidth, cell.InnerText.Length);
-                span += GetIntAttr(cell, COLSPAN_ATTR, 1);
+                span += GetIntAttr(cell, ColspanAttr, 1);
                 if (span >= columns.Count)
                     span = 0;
             }
 
             foreach (var column in columnInfos.Where(c => c.Node != null))
             {
-                string widthValue = Math.Min(
+                var widthValue = Math.Min(
                     Math.Max(
                         column.MaxCellWidth,
-                        GetIntAttr(column.Node, MINWIDTH_ATTR, 1)),
-                    GetIntAttr(column.Node, MAXWIDTH_ATTR, int.MaxValue))
+                        GetIntAttr(column.Node, MinwidthAttr, 1)),
+                    GetIntAttr(column.Node, MaxwidthAttr, int.MaxValue))
                     .ToString();
-                var widthAttr = column.Node.Attributes[WIDTH_ATTRIBUTE] ?? column.Node.Attributes.Append(doc.CreateAttribute(WIDTH_ATTRIBUTE));
+                var widthAttr = column.Node.Attributes[WidthAttribute] ?? column.Node.Attributes.Append(doc.CreateAttribute(WidthAttribute));
                 widthAttr.Value = widthValue;
             }
         }

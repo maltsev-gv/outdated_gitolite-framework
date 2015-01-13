@@ -255,7 +255,7 @@ namespace Resto.Framework.Common.XmlSerialization
 
         public static T Deserialize<T>(XmlReader reader, bool byValue)
         {
-            return Deserialize<T>(reader, new SimpleDeserializationContext(EntityManager.INSTANCE), byValue);
+            return Deserialize<T>(reader, new SimpleDeserializationContext(EntityManager.EntitiesProvider), byValue);
         }
 
         public static T Deserialize<T>(XmlReader reader, IDeserializationContext context, bool byValue)
@@ -326,7 +326,7 @@ namespace Resto.Framework.Common.XmlSerialization
         #endregion
 
         #region Helpers
-        internal static void WriteNullValue([NotNull] XmlWriter writer)
+        internal protected static void WriteNullValue([NotNull] XmlWriter writer)
         {
             if (writer == null)
                 throw new ArgumentNullException("writer");
@@ -335,7 +335,7 @@ namespace Resto.Framework.Common.XmlSerialization
             writer.WriteString("");
         }
 
-        internal static bool IsNullValue([NotNull] XmlReader reader)
+        internal protected static bool IsNullValue([NotNull] XmlReader reader)
         {
             if (reader == null)
                 throw new ArgumentNullException("reader");
@@ -427,24 +427,21 @@ namespace Resto.Framework.Common.XmlSerialization
             // ReSharper restore CompareNonConstrainedGenericWithNull
 
             var serializer = SerializersManager.GetSerializer(obj.GetType());
-            var clone = serializer.DeepClone(obj, true, new UpdateDeserializationContext(EntityManager.INSTANCE));
+            var clone = serializer.DeepClone(obj, true, new UpdateDeserializationContext(EntityManager.EntitiesProvider));
             Debug.Assert(clone != null);
             return (T)clone;
         }
         #endregion
 
-        #region Persisted Entity Creation
-        [NotNull]
-        public static PersistedEntity CreatePersistedEntity([NotNull] Type type)
+        #region Root Entity Creation
+        public static TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>([NotNull] Type type) where TRootEntityBaseType : Entity, IRootEntity
         {
             if (type == null)
                 throw new ArgumentNullException("type");
-            if (!typeof(PersistedEntity).IsAssignableFrom(type))
-                throw new ArgumentException(string.Format("Type {0} not derived from PersistedEntity", type), "type");
+            if (!typeof(TRootEntityBaseType).IsAssignableFrom(type))
+                throw new ArgumentException(string.Format("Type {0} not derived from {1}", type, typeof(TRootEntityBaseType)), "type");
 
-
-            var factory = (IPersistedEntityFactory)SerializersManager.GetSerializer(type);
-
+            var factory = (IRootEntityFactory<TRootEntityBaseType>)SerializersManager.GetSerializer(type);
             return factory.Create();
         }
         #endregion

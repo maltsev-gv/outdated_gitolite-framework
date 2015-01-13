@@ -81,15 +81,16 @@ namespace Resto.Framework.Common.Barcodes
         }
 
         #region Helpers
-        private static char GetCheckSum([NotNull] string barcodeString)
+        public static char GetCheckSum([NotNull] string barcodeString)
         {
             Debug.Assert(barcodeString != null);
-            Debug.Assert(barcodeString.Length == 8);
+            // CheckSum считается по первым 7 символам
+            Debug.Assert(barcodeString.Length >= 7);
             Debug.Assert(barcodeString.All(char.IsDigit));
 
             var checkSum = 0;
 
-            for (int i = 0; i < 7; i++)
+            for (var i = 0; i < 7; i++)
             {
                 checkSum += (barcodeString[i] - ZeroCharCode) * (((i + 1) % 2 != 0) ? 3 : 1);
             }
@@ -116,7 +117,7 @@ namespace Resto.Framework.Common.Barcodes
             if (barcodeString.Length != 8)
                 return false;
 
-            for (int i = 0; i < 8; i++)    // Простой цикл гораздо быстрее LINQ и тем более регулярок
+            for (var i = 0; i < 8; i++)    // Простой цикл гораздо быстрее LINQ и тем более регулярок
             {
                 if (!char.IsDigit(barcodeString[i]))
                     return false;
@@ -125,5 +126,14 @@ namespace Resto.Framework.Common.Barcodes
             return GetCheckSum(barcodeString) == barcodeString[7];
         }
         #endregion
+
+        /// <summary>
+        /// Возвращает штрих-код для заданного числа
+        /// </summary>     
+        public static string GetBarcode(int value)
+        {
+            var barCode = value.ToString("0000000");
+            return barCode + GetCheckSum(barCode);
+        }
     }
 }

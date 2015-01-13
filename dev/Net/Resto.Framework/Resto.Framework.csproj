@@ -120,45 +120,46 @@
     <Reference Include="BLToolkit.4">
       <HintPath>..\..\..\ThirdParty\Net\BLToolkit\BLToolkit.4.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Data.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Data.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Data.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.PivotGrid.v12.2.Core, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.PivotGrid.v14.1.Core, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.PivotGrid.v12.2.Core.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.PivotGrid.v14.1.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Printing.v12.2.Core, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Printing.v14.1.Core, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Printing.v12.2.Core.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Printing.v14.1.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Utils.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.Utils.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.Utils.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraEditors.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraBars.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraEditors.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraGrid.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraGrid.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraGrid.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraNavBar.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraNavBar.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraNavBar.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPivotGrid.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraPivotGrid.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPivotGrid.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPrinting.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraPrinting.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraPrinting.v14.1.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraTreeList.v12.2, Version=12.2.8.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+    <Reference Include="DevExpress.XtraTreeList.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.v12.2.dll</HintPath>
+      <HintPath>..\..\..\ThirdParty\Net\DevExpress\DevExpress.XtraTreeList.v14.1.dll</HintPath>
     </Reference>
     <Reference Include="GemCard, Version=1.0.3154.23777, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -257,12 +258,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>TimeZones.resx</DependentUpon>
     </Compile>
-    <Compile Include="Properties\VersionInfo.cs" />
+    <Compile Include="..\Properties\VersionInfo.cs">
+      <Link>Properties\VersionInfo.cs</Link>
+    </Compile>
     <Compile Include="Src\Common\AlphanumStringComparer.cs" />
     <Compile Include="Src\Common\Annotations.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedCategoryAttribute.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedDescriptionAttribute.cs" />
     <Compile Include="Src\Common\Attributes\LocalizedDisplayNameAttribute.cs" />
+    <Compile Include="Src\Common\Attributes\LocalizedDefaultValueAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
     <Compile Include="Src\Common\ByKeyComparer.cs" />
@@ -281,6 +285,8 @@
     <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
     <Compile Include="Src\Common\CommonConstants.cs" />
     <Compile Include="Src\Common\Currency\IikoNetCurrencyHelper.cs" />
+    <Compile Include="Src\Common\DataClasses\IRootEntity.cs" />
+    <Compile Include="Src\Common\DataClasses\IDeletable.cs" />
     <Compile Include="Src\Common\DataClasses\IWithId.cs" />
     <Compile Include="Src\Common\DataClasses\IEntity.cs" />
     <Compile Include="Src\Common\DateTimeUtils.cs" />
@@ -291,8 +297,12 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
+    <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
+    <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
+    <Compile Include="Src\Common\Phone\SmsUtils.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
@@ -364,7 +374,6 @@
     <Compile Include="Src\Common\DisposableObject.cs" />
     <Compile Include="Src\Common\EntityManager\EntityEventListeners.cs" />
     <Compile Include="Src\Common\EntityManager\EntityManager.cs" />
-    <Compile Include="Src\Common\EntityManager\EntityManagerAbstractFactory.cs" />
     <Compile Include="Src\Common\GuidGenerator.cs" />
     <Compile Include="Src\Common\Helpers\DateTimeHelper.cs" />
     <Compile Include="Src\Common\Helpers\DbgHelper.cs" />
@@ -468,9 +477,9 @@
     <Compile Include="Src\Common\Print\TextBlockFormatters\ITextBlockFormatter.cs" />
     <Compile Include="Src\Common\Print\TextBlockFormatters\SplitFormatter.cs" />
     <Compile Include="Src\Common\Print\TextBlockFormatters\WrapFormatter.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\BarCodeFont.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\Font.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\FontPack.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\BarCodeFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\Font.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\FontPack.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\Search\Searcher.cs" />
@@ -485,18 +494,25 @@
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
-    <Compile Include="Src\Common\WINAPI.cs" />
+    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandaloneDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
-    <Compile Include="Src\Common\XML\ColorConverter.cs" />
-    <Compile Include="Src\Common\XML\FieldByNameConverter.cs" />
-    <Compile Include="Src\Common\XML\FloatConverter.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
-    <Compile Include="Src\Common\XML\TimeSpanConverter.cs" />
-    <Compile Include="Src\Common\XML\TypeByNameConverter.cs" />
+    <Compile Include="Src\Either.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridViewRegistrator.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RepositoryItemRestoTextEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
+    <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
+    <Compile Include="Src\GuiCommon\GridUtils.cs" />
+    <Compile Include="Src\GuiCommon\GuiUtilInternal.cs" />
+    <Compile Include="Src\GuiCommon\GuiUtilFactory.cs" />
+    <Compile Include="Src\GuiCommon\IGuiUtil.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ContextMenuHelper.cs" />
     <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlExtensions.cs" />
     <Compile Include="Src\GuiCommon\Controls\SplitContainterControl\SplitContainerControlSettings.cs" />
@@ -601,32 +617,7 @@
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\Set.cs" />
-    <Compile Include="Src\Common\XML\AggregateEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\AtomConverter.cs" />
-    <Compile Include="Src\Common\XML\BooleanConverter.cs" />
-    <Compile Include="Src\Common\XML\ByValueConverter.cs" />
-    <Compile Include="Src\Common\XML\CollectionConverter.cs" />
-    <Compile Include="Src\Common\XML\CompoundConverter.cs" />
-    <Compile Include="Src\Common\XML\ConverterException.cs" />
-    <Compile Include="Src\Common\XML\DateConverter.cs" />
-    <Compile Include="Src\Common\XML\DecimalConverter.cs" />
-    <Compile Include="Src\Common\XML\DictionaryConverter.cs" />
-    <Compile Include="Src\Common\XML\DoubleConverter.cs" />
-    <Compile Include="Src\Common\XML\EntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\EnumClassConverter.cs" />
-    <Compile Include="Src\Common\XML\EnumConverter.cs" />
-    <Compile Include="Src\Common\XML\GuidConverter.cs" />
-    <Compile Include="Src\Common\XML\IntConverter.cs" />
-    <Compile Include="Src\Common\XML\ITypeConverter.cs" />
-    <Compile Include="Src\Common\XML\LongConverter.cs" />
-    <Compile Include="Src\Common\XML\SimpleEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\StringConverter.cs" />
-    <Compile Include="Src\Common\XML\UpdateEntitiesCache.cs" />
-    <Compile Include="Src\Common\XML\WriteContext.cs" />
-    <Compile Include="Src\Common\XML\XmlCompoundHelper.cs" />
-    <Compile Include="Src\Common\XML\XMLConverter.cs" />
     <Compile Include="Src\Common\XML\XmlHelper.cs" />
-    <Compile Include="Src\Common\XML\XmlValidator.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -736,7 +727,6 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>TimeZones.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <SubType>Designer</SubType>
       <Generator>PublicResXFileCodeGenerator</Generator>
@@ -747,24 +737,13 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>CurrencyResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.en-US.resx">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.resx">
       <SubType>Designer</SubType>
       <CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ExceptionMessage.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\Common\CSV\Resources\ExceptionMessage.en-US.resx">
-      <SubType>Designer</SubType>
-      <CustomToolNamespace>Resto.Framework.Common.IO.Csv.Resources</CustomToolNamespace>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
-      <DependentUpon>ActiveButton.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.en-US.resx">
       <DependentUpon>ActiveButton.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -772,15 +751,7 @@
       <DependentUpon>CommonEditDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\CommonEditDialog.en-US.resx">
-      <DependentUpon>CommonEditDialog.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
-      <DependentUpon>DropDownListSelector.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.en-US.resx">
       <DependentUpon>DropDownListSelector.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -788,15 +759,7 @@
       <DependentUpon>DropDownTreeControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownTreeControl.en-US.resx">
-      <DependentUpon>DropDownTreeControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.resx">
-      <DependentUpon>ExcelExportControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.en-US.resx">
       <DependentUpon>ExcelExportControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -804,15 +767,7 @@
       <DependentUpon>LongTaskDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.en-US.resx">
-      <DependentUpon>LongTaskDialog.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.resx">
-      <DependentUpon>FieldChooser.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.en-US.resx">
       <DependentUpon>FieldChooser.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -820,15 +775,7 @@
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.en-US.resx">
-      <DependentUpon>ProgressBarForm.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.resx">
-      <DependentUpon>RestoDoubleList.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.en-US.resx">
       <DependentUpon>RestoDoubleList.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -836,21 +783,10 @@
       <DependentUpon>RestoGrid.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.en-US.resx">
-      <DependentUpon>RestoGrid.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\Tree\RestoTreeList.resx">
       <DependentUpon>RestoTreeList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\Tree\RestoTreeList.en-US.resx">
-      <DependentUpon>RestoTreeList.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\StringEditDialog.resx">
-      <DependentUpon>StringEditDialog.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\StringEditDialog.en-US.resx">
       <DependentUpon>StringEditDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -858,19 +794,8 @@
       <DependentUpon>WizardControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\WizardControl.en-US.resx">
-      <DependentUpon>WizardControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
       <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.en-US.resx">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\TimeZones.en-US.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
@@ -992,8 +917,8 @@
     <Compile Include="Src\Common\Print\Tags\Xml\Logo.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\Pagecut.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\QRCode.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\LogoFont.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\QRCodeFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\LogoFont.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\QRCodeFont.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.SchemaValidation.cs">
       <DependentUpon>Tape.cs</DependentUpon>
     </Compile>
@@ -1013,26 +938,25 @@
     <Compile Include="Src\Common\XmlSerialization\Serializers\BooleanSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ByValueSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\DateTimeSerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\AggregateDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\BaseDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\IDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\SimpleDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\UpdateDeserializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\DictionarySerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\Serializers\EntitySerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ChildEntitySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\EnumClassSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\EnumSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\FieldByNameSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\GenericICollectionSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\GuidSerializer.cs" />
-    <Compile Include="Src\Common\XmlSerialization\IPersistedEntityFactory.cs" />
+    <Compile Include="Src\Common\XmlSerialization\IRootEntityFactory.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\IShallowCopySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\NonEntitySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\NullableValueTypeSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\NumericTypesSerializers.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ISerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ISerializer{T}.cs" />
-    <Compile Include="Src\Common\XmlSerialization\Serializers\PersistedEntitySerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\RootEntitySerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\RMSColorSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\SerializationContexts\DefaultSerializationContext.cs" />
     <Compile Include="Src\Common\XmlSerialization\SerializationContexts\ISerializationContext.cs" />
@@ -1047,10 +971,6 @@
     <Compile Include="Src\Common\XmlSerialization\Serializers\StringSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\TimeSpanSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\TypeByNameSerializer.cs" />
-    <Compile Include="Src\Common\XML\ByteConverter.cs" />
-    <Compile Include="Src\Common\XML\EntitiesCacheExtensions.cs" />
-    <Compile Include="Src\Common\XML\IWriteContext.cs" />
-    <Compile Include="Src\Common\XML\XmlFormatSettings.cs" />
     <Compile Include="Src\DependencyPropertyChangedEventArgs{TProp}.cs" />
     <Compile Include="Src\Common\Cache.cs" />
     <Compile Include="Src\Common\CardProcessor\MultCardRolledEventArgs.cs" />
@@ -1082,7 +1002,6 @@
     <Compile Include="Src\Common\Print\Tags\Xml\MinWidthAttr.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\CharWidthProviderFactory.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\ICharWidthProvider.cs" />
-    <Compile Include="Src\Common\PropertyComparer.cs" />
     <Compile Include="Src\Common\ReferenceEqualityComparer.cs" />
     <Compile Include="Src\Common\SingleInstance.cs" />
     <Compile Include="Src\Common\TaskUtils.cs" />
@@ -1158,7 +1077,6 @@
     <Compile Include="Src\WcfCommon\Internationalization\Preference.cs" />
     <Compile Include="Src\WcfCommon\Internationalization\WSI18N.cs" />
     <Compile Include="Src\WcfCommon\ServiceCaller.cs" />
-    <Compile Include="Src\WcfCommon\ServiceHostExtensions.cs" />
     <Compile Include="Src\Web\UrlShortener.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
@@ -1187,6 +1105,7 @@
     <Compile Include="Src\WpfCommon\Converters\IntegerToGridLengthConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\LambdaConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ListToItemByIndexConverter.cs" />
+    <Compile Include="Src\WpfCommon\Converters\MultiBoolToVisibilityConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\MultiLambdaConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\NotConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\NotEqualToParameterToBoolConverter.cs" />

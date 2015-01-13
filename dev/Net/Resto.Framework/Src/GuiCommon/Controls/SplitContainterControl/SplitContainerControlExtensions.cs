@@ -1,3 +1,4 @@
+﻿using System;
 using System.IO;
 using System.Text;
 using DevExpress.XtraEditors;
@@ -25,8 +26,15 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
                 {
                     var splitContainerControlSettings =
                         Serializer.Deserialize<SplitContainerControlSettings>(reader.ReadToEnd(), true);
-                    splitContainerControl.SplitterPosition = splitContainerControlSettings.SplitterPosition;
                     splitContainerControl.PanelVisibility = splitContainerControlSettings.PanelVisibility;
+                    var splitterPosition = splitContainerControl.Horizontal
+                                               ? (int)
+                                                 (splitContainerControl.Width*
+                                                  splitContainerControlSettings.SplitterPositionPercentage)
+                                               : (int)
+                                                 (splitContainerControl.Height*
+                                                  splitContainerControlSettings.SplitterPositionPercentage);
+                    splitContainerControl.SplitterPosition = splitterPosition;
                 }
             }
         }
@@ -42,7 +50,22 @@ namespace Resto.Framework.UI.Common.SplitContainterControl
             {
                 using (TextWriter writer = new StreamWriter(file, Encoding.UTF8))
                 {
-                    var settings = new SplitContainerControlSettings(splitContainerControl.SplitterPosition,
+                    decimal splitterPositionPercentage;
+                    if (splitContainerControl.Horizontal)
+                    {
+                        if (splitContainerControl.Width == 0)
+                            return;
+                        splitterPositionPercentage =
+                            Math.Round(splitContainerControl.SplitterPosition/(decimal) splitContainerControl.Width, 2);
+                    }
+                    else
+                    {
+                        if (splitContainerControl.Height == 0)
+                            return;
+                        splitterPositionPercentage =
+                            Math.Round(splitContainerControl.SplitterPosition/(decimal) splitContainerControl.Height, 2);
+                    }
+                    var settings = new SplitContainerControlSettings(splitterPositionPercentage,
                                                                      splitContainerControl.PanelVisibility);
                     writer.Write(Serializer.GetXmlText(settings));
                 }

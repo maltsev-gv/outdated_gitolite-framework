@@ -7,6 +7,13 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class CommonConstants
     {
+        #region Front Common
+        /// <summary>
+        /// Максимальная длина комментариев во фронте (к удалению блюда, внесению/изъятию, к явкам и т.п.).
+        /// </summary>
+        public const int MaxCommentLength = 255;
+        #endregion
+
         #region Order
 
         /// <summary>
@@ -100,6 +107,12 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int DefaultCourse = 1;
 
+
+        /// <summary>
+        /// Максимальный размер внешних данных в строковом представлении для хранения в заказе.
+        /// </summary>
+        public const int MaxExternalPaymentItemDataLength = 5000;
+
         #endregion
 
         #region Banquet, Reserve, Delivery
@@ -140,14 +153,14 @@ namespace Resto.Framework.Common
         public const int DefaultReserveBanquetGuestsNum = 2;
 
         /// <summary>
-        /// Время до начала резерва, за которое нужно начать предупреждать о резерве (в минутах)
+        /// Время до начала резерва, за которое нужно начать предупреждать о резерве.
         /// </summary>
-        public const int ReserveWarningTimeInMinutes = 60;
+        public static readonly TimeSpan ReserveWarningTime = TimeSpan.FromMinutes(60);
 
         /// <summary>
-        /// Время до начала банкета, за которое нужно начать предупреждать о банкете (в минутах)
+        /// Время до начала банкета, за которое нужно начать предупреждать о банкете.
         /// </summary>
-        public const int BanquetWarningTimeInMinutes = 360;
+        public static readonly TimeSpan BanquetWarningTime = TimeSpan.FromMinutes(360);
 
         /// <summary>
         /// Количество резервов, после которого эффективнее обновлять резервы пачкой
@@ -174,7 +187,15 @@ namespace Resto.Framework.Common
 
         public const int MaxDeliveryCommentLength = 500;
 
-        public const int MaxDeliverySourceKeyLength = 20;
+        /// <summary>
+        /// Максимальная длина названия источника заказа.
+        /// </summary>
+        /// <remarks>
+        /// При получении заказов из внешних систем плагины интеграции
+        /// могут указывать название источника (веб-сайт, мобильный терминал и т.п.),
+        /// что позволит строить отчёты в разрезе различных источников и анализировать их эффективность.
+        /// </remarks>
+        public const int MaxOrderOriginNameLength = 20;
 
         public const int MaxCustomerNameLength = 60;
 
@@ -210,6 +231,9 @@ namespace Resto.Framework.Common
 
         public static int MaxGuestNameLength = 255;
 
+        public static int MaxCustomerOpinionLength = 1000;
+
+        public static int MaxSurveyItemQuestionLength = 1000;
         #endregion
 
         #region Diagnostics

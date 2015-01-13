@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Xml;
-using Resto.CashServer.Agent.Print.VirtualTape;
+using Resto.Framework.Common.Print.VirtualTape;
 
-namespace Resto.CashServer.Agent.Print.Tags
+namespace Resto.Framework.Common.Print.Tags
 {
     /// <summary>
     /// Тэг, обрабатывающий логотип
@@ -29,13 +28,12 @@ namespace Resto.CashServer.Agent.Print.Tags
                 return;
 
             var logoFont = tape.Fonts.Logo;
-            if (logoFont == null || !logoFont.IsSupported) 
+            if (logoFont == null || !logoFont.IsSupported || logoFont.ConvertToLogo == null)
                 return;
             var oldFont = tape.CurrentFont;
             tape.SetFont(logoFont);
-            var logoId = Convert.ToInt32(node.ChildNodes[0].Value);
-            //допустимо число от 1 до 255, поэтому не используем Encoding
-            tape.AppendLineWithoutFormatting(Convert.ToChar(logoId) + logoFont.EndEsc);
+            tape.AppendLineWithoutFormatting(logoFont.ConvertToLogo(node.ChildNodes[0].Value));
+
             tape.SetFont(oldFont);
         }
     }

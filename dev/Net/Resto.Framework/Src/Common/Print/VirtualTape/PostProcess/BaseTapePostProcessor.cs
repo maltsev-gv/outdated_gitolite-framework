@@ -1,19 +1,19 @@
 ﻿using System.Text;
 
-namespace Resto.CashServer.Agent.Print.VirtualTape
+namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
 {
     /// <summary>
     /// Базовый класс для большинства подпроцессоров 
     /// </summary>
-    /// <remarks>Набор свойств класса фактически повторяет свойства <see cref=PrinterDriver/></remarks>
+    /// <remarks>Набор свойств класса фактически повторяет свойства PrinterDriver</remarks>
     public abstract class BaseTapePostProcessor : ITapePostProcessor
     {
         protected BaseTapePostProcessor() 
         {                       
-            Encoding ascii = Encoding.ASCII;            
-            this.PagecutEsc = ascii.GetString(new byte[] { 0x6 });
-            this.StartEsc = ascii.GetString(new byte[] { 0x7 });
-            this.BellEsc = ascii.GetString(new byte[] { 0x8 });                             
+            var ascii = Encoding.ASCII;            
+            PagecutEsc = ascii.GetString(new byte[] { 0x6 });
+            StartEsc = ascii.GetString(new byte[] { 0x7 });
+            BellEsc = ascii.GetString(new byte[] { 0x8 });                             
         }
 
         /// <summary>
@@ -72,11 +72,6 @@ namespace Resto.CashServer.Agent.Print.VirtualTape
         /// </summary>
         public bool HasLinesParams { get; set; }
 #endregion Перенос в DefaultTapeProcessor
-
-        public static string PrepareForPrinting(string line)
-        {
-            return line.Replace("\u00A0", " ");
-        }
 
     }
 

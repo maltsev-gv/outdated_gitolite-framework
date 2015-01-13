@@ -12,7 +12,7 @@ namespace Resto.Framework.Common
     /// </summary>
     /// <typeparam name="T">Тип элементов</typeparam>
     [Serializable]
-    public sealed class CountingHashSet<T> : IEnumerable<T>
+    public sealed class CountingHashSet<T> : ICollection<T>
     {
         #region Fields
         private readonly Dictionary<T, int> dict;
@@ -154,7 +154,7 @@ namespace Resto.Framework.Common
         }
         #endregion
 
-        #region IEnumerable Implementation
+        #region ICollection Implementation
         IEnumerator IEnumerable.GetEnumerator()
         {
             return GetEnumerator();
@@ -164,7 +164,6 @@ namespace Resto.Framework.Common
         {
             return dict.Keys.GetEnumerator();
         }
-        #endregion
 
         public void Add(T item)
         {
@@ -195,5 +194,11 @@ namespace Resto.Framework.Common
         {
             get { return dict.Count; }
         }
+
+        public bool IsReadOnly
+        {
+            get { return false; }
+        }
+        #endregion
     }
 }

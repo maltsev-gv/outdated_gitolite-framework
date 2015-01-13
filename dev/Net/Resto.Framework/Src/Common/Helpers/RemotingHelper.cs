@@ -14,9 +14,7 @@ namespace Resto.Framework.Common
     public static class RemotingHelper
     {
         #region Shared Members
-
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(RemotingHelper));
-        private readonly static Dictionary<string, Mutex> createdMutexes = new Dictionary<string, Mutex>();
+        private static readonly Dictionary<string, Mutex> CreatedMutexes = new Dictionary<string, Mutex>();
 
         #endregion Shared Members
 
@@ -30,12 +28,13 @@ namespace Resto.Framework.Common
 
         #region Methods
 
+        [NotNull, Pure]
         public static string GetChannelName(string objectInterfaceName, int objectUniqueIdentifier)
         {
             return objectInterfaceName + "_" + objectUniqueIdentifier;
         }
 
-        public static int GetObjectIdentifierFromChannelName(string channelName, string objectInterfaceName)
+        private static int GetObjectIdentifierFromChannelName(string channelName, string objectInterfaceName)
         {
             return int.Parse(channelName.Substring(objectInterfaceName.Length + 1));
         }
@@ -45,11 +44,11 @@ namespace Resto.Framework.Common
             return "ipc://" + channelName + "/" + ServerChannelName;
         }
 
+        [NotNull]
         private static IChannel CreateAndRegisterIpcChannel(string channelName)
         {
-            SecurityIdentifier si = new SecurityIdentifier(WellKnownSidType.WorldSid, null);
-
-            IdentityReference ir = si.Translate(typeof(NTAccount));
+            var securityIdentifier = new SecurityIdentifier(WellKnownSidType.WorldSid, null);
+            var identityReference = securityIdentifier.Translate(typeof(NTAccount));
 
             IDictionary props = new Hashtable();
             props["name"] = channelName;
@@ -58,12 +57,11 @@ namespace Resto.Framework.Common
             props["includeVersions"] = false;
             props["strictBinding"] = false;
             props["secure"] = true;
-            props["authorizedGroup"] = ir.Value;
+            props["authorizedGroup"] = identityReference.Value;
             props["typeFilterLevel"] = "Full";
             props["exclusiveAddressUse"] = false;
 
-            IpcChannel channel = new IpcChannel(
-                props,
+            var channel = new IpcChannel(props,
                 new BinaryClientFormatterSinkProvider(props, null),
                 new BinaryServerFormatterSinkProvider(props, null));
 
@@ -76,102 +74,50 @@ namespace Resto.Framework.Common
         /// Зарегистрировать объект в Remoting для доступа к нему через IPC.
         /// Объект регистрируется как Singleton.
         /// </summary>
-        /// <param name="objectType">тип объекта</param>
-        /// <param name="objectInterface">основной интерфейс, который будут запрашивать клиенты</param>
-        /// <param name="objectUniqueIdentifier">уникальный (в пределах системы) идентификатор</param>
-        public static void RegisterSingetonObjectForUsingThroughIpc(
-            Type objectType,
-            Type objectInterface,
-            int objectUniqueIdentifier)
+        /// <typeparam name="TService">Тип сервиса.</typeparam>
+        /// <typeparam name="TInterface">Основной интерфейс, который будут запрашивать клиенты.</typeparam>
+        /// <param name="objectUniqueIdentifier">Уникальный (в пределах системы) идентификатор.</param>
+        public static void RegisterSingletonObjectForUsingThroughIpc<TService, TInterface>(int objectUniqueIdentifier)
+            where TService : MarshalByRefObject, TInterface
         {
-            #region Проверка входных параметров
+            if (objectUniqueIdentifier < 0 || objectUniqueIdentifier > MaxIdentifier)
+                throw new ArgumentOutOfRangeException("objectUniqueIdentifier", objectUniqueIdentifier, string.Format("Object identifier must be in [0..{0}] interval", MaxIdentifier));
+            if (!typeof(TInterface).IsInterface)
+                throw new RestoException(string.Format("Type '{0}' is not interface.", typeof(TInterface)));
 
-            // тип должен быть задан
-            if (objectType == null)
-            {
-                throw new RestoException("Object type must be defined.");
-            }
-
-            // интерфейс должен быть задан
-            if (objectInterface == null)
-            {
-                throw new RestoException("Object interface must be defined.");
-            }
-
-            // интерфейс должен быть инетрфейсом
-            if (!objectInterface.IsInterface)
-            {
-                string message = String.Format("Type '{0}' is not interface.", objectInterface);
-                throw new RestoException(message);
-            }
-
-            // тип должен быть наслдеником MarshalByRefObject
-            if (!objectType.IsSubclassOf(typeof(MarshalByRefObject)))
-            {
-                string message = String.Format("Type '{0}' must be subclass of MarshalByRefObject", objectType.Name);
-                throw new RestoException(message);
-            }
-
-            // Тип должен реализовывать интерфейс
-            if (objectType.GetInterface(objectInterface.Name, true) == null)
-            {
-                string message = String.Format("Type '{0}' must implement interface '{1}'", objectType, objectInterface);
-                throw new RestoException(message);
-            }
-
-            // Идентификатор должен принадлежать интервалу [0..MAX_IDENTIFIER]
-            if ((objectUniqueIdentifier < 0) ||
-                (objectUniqueIdentifier > MaxIdentifier))
-            {
-                string message = String.Format("Object identifier must be in [0..{0}] interval", MaxIdentifier);
-                throw new RestoException(message);
-            }
-
-            #endregion Проверка входных параметров
-
-            string channelName = GetChannelName(objectInterface.Name, objectUniqueIdentifier);
+            var channelName = GetChannelName(typeof(TInterface).Name, objectUniqueIdentifier);
 
             CreateAndRegisterIpcChannel(channelName);
 
-            RemotingConfiguration.RegisterWellKnownServiceType(
-                objectType,
-                ServerChannelName,
-                WellKnownObjectMode.Singleton);
+            RemotingConfiguration.RegisterWellKnownServiceType(typeof(TService), ServerChannelName, WellKnownObjectMode.Singleton);
 
             bool isNew;
-            Mutex mutex = new Mutex(false, Win32KernelObjectsHelper.GetKernelObjectName(channelName, true), out isNew,
+            var mutex = new Mutex(false, Win32KernelObjectsHelper.GetKernelObjectName(channelName, true), out isNew,
                 Win32KernelObjectsHelper.CreateFullAccessMutexSecurity());
 
-            createdMutexes.Add(channelName, mutex);
+            CreatedMutexes.Add(channelName, mutex);
 
-            logWrapper.Log.DebugFormat("Type {0} has been registered on channel {1} as interface {2}",
-                objectType.Name, "", objectInterface.Name);
+            LogFactory.Instance.GetLogger(typeof(RemotingHelper)).DebugFormat("Type {0} has been registered on channel {1} as interface {2}", typeof(TService).Name, "", typeof(TInterface).Name);
         }
 
-        public static IChannel RegisterSingetonObjectLight([NotNull] Type objectType)
+        [NotNull]
+        public static IChannel RegisterSingletonObjectLight<TService>([CanBeNull] string channelName = null, [CanBeNull] string uri = null)
         {
-            if (objectType == null)
-                throw new ArgumentNullException("objectType");
-
-            string channelName = objectType.Name + "_" + Guid.NewGuid().GetHashCode();
-            IChannel channel = CreateAndRegisterIpcChannel(channelName);
-            RemotingConfiguration.RegisterWellKnownServiceType(
-                objectType,
-                ClientChannelName,
-                WellKnownObjectMode.Singleton);
+            var channel = CreateAndRegisterIpcChannel(channelName ?? (typeof(TService).Name + "_" + Guid.NewGuid().GetHashCode()));
+            RemotingConfiguration.RegisterWellKnownServiceType(typeof(TService), uri ?? ClientChannelName, WellKnownObjectMode.Singleton);
 
             return channel;
         }
 
         public static IpcClientChannel RegisterClientChannel()
         {
-            string channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
+            var channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
             IDictionary props = new Hashtable
             {
                 {"name", channelName},
                 {"impersonationLevel", TokenImpersonationLevel.Identification}
             };
-            IpcClientChannel clientChannel = new IpcClientChannel(props, null);
+            var clientChannel = new IpcClientChannel(props, null);
 
             ChannelServices.RegisterChannel(clientChannel, true);
 
@@ -180,35 +126,36 @@ namespace Resto.Framework.Common
 
         public static void UnregisterSingletonObject(Type objectInterface, int objectUniqueIdentifier)
         {
-            string channelName = objectInterface.Name + "_" + objectUniqueIdentifier;
+            var channelName = objectInterface.Name + "_" + objectUniqueIdentifier;
 
-            IChannel channel = ChannelServices.GetChannel(channelName);
+            var channel = ChannelServices.GetChannel(channelName);
             if (channel != null)
             {
-                if (channel is IpcChannel)
-                {
-                    ((IpcChannel)channel).StopListening(null);
-                }
+                var ipcChannel = channel as IpcChannel;
+                if (ipcChannel != null)
+                    ipcChannel.StopListening(null);
 
                 ChannelServices.UnregisterChannel(channel);
             }
 
-            if (!createdMutexes.ContainsKey(channelName)) return;
-            createdMutexes[channelName].Close();
-            createdMutexes.Remove(channelName);
+            Mutex mutex;
+            if (!CreatedMutexes.TryGetValue(channelName, out mutex))
+                return;
+            mutex.Close();
+            CreatedMutexes.Remove(channelName);
         }
 
         public static T GetObjectFromChannel<T>(string channelName)
         {
-            Type objectType = typeof(T);
+            var objectType = typeof(T);
             return (T)Activator.GetObject(objectType, GetObjectUrl(channelName));
         }
 
         public static IList<T> GetAllRegisteredObjects<T>()
         {
-            Type objectType = typeof(T);
-            IEnumerable<string> registeredChannels = GetAllRegisteredChannels(objectType.Name);
-            return registeredChannels.Select(channelName => GetObjectFromChannel<T>(channelName)).ToList();
+            return GetAllRegisteredChannels(typeof(T).Name)
+                .Select(GetObjectFromChannel<T>)
+                .ToList();
         }
 
         public static IEnumerable<int> GetAllRegisteredObjectsIdentifiers<T>()
@@ -226,14 +173,12 @@ namespace Resto.Framework.Common
         {
             var result = new List<string>();
 
-            for (int i = 0; i <= MaxIdentifier; i++)
+            for (var i = 0; i <= MaxIdentifier; i++)
             {
-                string mutexName = GetChannelName(objectInterfaceName, i);
+                var mutexName = GetChannelName(objectInterfaceName, i);
 
                 if (Win32KernelObjectsHelper.MutexExists(mutexName))
-                {
                     result.Add(mutexName);
-                }
             }
 
             return result;

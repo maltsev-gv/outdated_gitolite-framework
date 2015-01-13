@@ -1,9 +1,8 @@
 ﻿using System;
 using System.IO;
-using System.Reflection;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
+using JetBrains.Annotations;
 using log4net.Core;
 using Resto.Framework.Common;
 
@@ -13,36 +12,38 @@ namespace log4net.Appender
     /// Наследник RollingFileAppender - выполняет сжатие старого лог-файла 
     /// после переключения Appender'a на новый
     /// </summary>
-    public class ZippedRollingFileAppender : RollingFileAppender
+    public sealed class ZippedRollingFileAppender : RollingFileAppender
     {
-        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*)\.(\d{4}-\d{2}-\d{2})", RegexOptions.Compiled);
+        private const string ZipFileExtension = ".zip";
         private const string DateSuffixPattern = ".yyyy-MM-dd";
 
-        private bool autoCompress;
-        private FieldInfo scheduledFileFieldInfo;
+        private readonly Regex fileNameWithoutDateRegex = new Regex(@"(.*)\.(\d{4}-\d{2}-\d{2})", RegexOptions.Compiled);
+        private readonly Regex logFilesDateRegex = new Regex(@"(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})", RegexOptions.Compiled);
+        private readonly Func<RollingFileAppender, string> getScheduledName;
 
+        private bool autoCompress;
+        private int logFileAgeDays;
+
+        [UsedImplicitly] // может задаваться через конфиг
         public bool AutoCompress
         {
             get { return autoCompress; }
             set { autoCompress = value; }
         }
 
+        [UsedImplicitly] // может задаваться через конфиг
+        public int LogFileAgeDays
+        {
+            get { return logFileAgeDays; }
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException("value", value, "LogFileAgeDays must be nonnegative value");
+                logFileAgeDays = value;
+            }
+        }
+
         public ZippedRollingFileAppender()
-        {
-            Init();
-        }
-
-        /// <summary>
-        /// Конструктор класса
-        /// </summary>
-        /// <param name="autoCompress">Выполнять ли автоархивацию</param>
-        public ZippedRollingFileAppender(bool autoCompress)
-        {
-            this.autoCompress = autoCompress;
-            Init();
-        }
-
-        private void Init()
         {
             // устанавливаем параметры appender'a
             // ..тип - по дате 
@@ -53,18 +54,29 @@ namespace log4net.Appender
             //MaxFileSize = MAX_LOG_SIZE;
             // запоминаем FieldInfo private поля базового класса.
             // Оно будет использоваться для определения факта переключения на новый лог-файл
-            scheduledFileFieldInfo = GetType().BaseType.GetField(
-                "m_scheduledFilename",
-                BindingFlags.NonPublic | BindingFlags.Instance);
+            getScheduledName = ExpressionHelper.GetFieldGetter<RollingFileAppender, string>("m_scheduledFilename");
+        }
+
+        /// <summary>
+        /// Конструктор класса
+        /// </summary>
+        /// <param name="autoCompress">Выполнять ли автоархивацию</param>
+        /// <param name="logFileAgeDays">Сколько дней хранятся старые зазипованные логи</param>
+        public ZippedRollingFileAppender(bool autoCompress, int logFileAgeDays)
+            : this()
+        {
+            if (logFileAgeDays < 0)
+                throw new ArgumentOutOfRangeException("logFileAgeDays", logFileAgeDays, "logFileAgeDays must be nonnegative value");
+            this.autoCompress = autoCompress;
+            this.logFileAgeDays = logFileAgeDays;
         }
 
         /// <summary>
         /// Получить имя файла, куда будет сброшен текущий лог при выполнении условий проверки
         /// </summary>
-        /// <returns></returns>
         private string GetScheduledName()
         {
-            return (string)scheduledFileFieldInfo.GetValue(this);
+            return getScheduledName(this);
         }
 
         /// <summary>
@@ -79,22 +91,57 @@ namespace log4net.Appender
                 return;
 
             // получаем все файлы из текущего каталога лога, имя которых подобно имени лога
-            string logDir = Path.GetDirectoryName(File);
-            string curFile = Path.GetFileName(File);
-            string logSearchMask = Path.GetFileName(File) + ".*";
-            string[] files = Directory.GetFiles(logDir, logSearchMask);
+            var logDir = Path.GetDirectoryName(File);
+            var curFile = Path.GetFileName(File);
+            var logSearchMask = Path.GetFileName(File) + ".*";
+            var files = Directory.GetFiles(logDir, logSearchMask);
             // проверяем каждый - не нужно ли его сжать?
-            foreach (string file in files)
+            foreach (var file in files)
             {
                 // если это текущий лог - сжимать не нужно
-                if (String.Compare(curFile, Path.GetFileName(file), true) == 0)
+                if (StringComparer.InvariantCultureIgnoreCase.Compare(curFile, Path.GetFileName(file)) == 0)
                     continue;
                 // если файл уже сжат - сжимать не нужно
-                string ext = Path.GetExtension(file);
-                if (ext.ToUpper() == ".ZIP")
+                var ext = Path.GetExtension(file);
+                if (StringComparer.InvariantCultureIgnoreCase.Compare(ext, ZipFileExtension) == 0)
                     continue;
                 // сжимаем файл
                 ZipLog(file);
+            }
+            Task.Factory.StartNew(() => DeleteOldZippedLogs(File, logFileAgeDays), TaskCreationOptions.LongRunning);
+        }
+
+        private void DeleteOldZippedLogs(string logFile, int ageDays)
+        {
+            // крайняя дата, до которой старые логи удаляются
+            var utmostDate = DateTime.Today.AddDays(-ageDays);
+            // получаем все zip-файлы из текущего каталога лога, имя которых содержит имя лога
+            var logDir = Path.GetDirectoryName(logFile);
+            var logSearchMask = "*" + Path.GetFileName(logFile) + "*" + ZipFileExtension;
+            var files = Directory.GetFiles(logDir, logSearchMask);
+            // проверяем дату каждого - не нужно ли удалить?
+            foreach (var file in files)
+            {
+                var match = logFilesDateRegex.Match(file);
+                if (!match.Success)
+                    return;
+                var dayGroup = match.Groups["day"];
+                var monthGroup = match.Groups["month"];
+                var yearGroup = match.Groups["year"];
+                if (dayGroup.Success && monthGroup.Success && yearGroup.Success)
+                {
+                    var zippedLogDate = new DateTime(int.Parse(yearGroup.Value), int.Parse(monthGroup.Value),
+                                            int.Parse(dayGroup.Value));
+                    if (zippedLogDate < utmostDate)
+                        try
+                        {
+                            System.IO.File.Delete(file);
+                        }
+                        catch (IOException)
+                        { }
+                        catch (UnauthorizedAccessException)
+                        { }
+                }
             }
         }
 
@@ -110,7 +157,11 @@ namespace log4net.Appender
                     System.IO.File.Delete(fileName);
                 },
                 logName, TaskCreationOptions.LongRunning
-            ).ContinueWith(task => { }, TaskContinuationOptions.OnlyOnFaulted);
+            ).ContinueWith(task =>
+            {
+                // ReSharper disable once UnusedVariable
+                var ignoredException = task.Exception;
+            }, TaskContinuationOptions.OnlyOnFaulted);
         }
 
         /// <summary>
@@ -120,7 +171,7 @@ namespace log4net.Appender
         protected override void Append(LoggingEvent loggingEvent)
         {
             // запоминаем текущее имя файла (1), куда будет сброшен текущий лог
-            string curScheduledName = GetScheduledName();
+            var curScheduledName = GetScheduledName();
             // выполняем метод родительского класса
             base.Append(loggingEvent);
             // если нужно - проверяем, был ли выполнен сброс текущего лога
@@ -134,18 +185,21 @@ namespace log4net.Appender
         /// <summary>
         /// Делает из названия файла вида "*.yyyy-mm-dd", имя вида "yyyy-mm-dd.*" если возможно
         /// </summary>
-        private string GetZipFileName(string logName)
+        private string GetZipFileName([NotNull] string logName)
         {
+            if (logName == null)
+                throw new ArgumentNullException("logName");
+
             var zipFileName = logName;
-            var directory = Path.GetDirectoryName(logName);
             var match = fileNameWithoutDateRegex.Match(Path.GetFileName(logName));
             if (match.Success)
             {
+                var directory = Path.GetDirectoryName(logName);
                 var fileNamePart = match.Groups[1].Value;
                 var datePart = match.Groups[2].Value;
                 zipFileName = Path.Combine(directory, datePart + "-" + fileNamePart);
             }
-            return zipFileName + ".zip";
+            return zipFileName + ZipFileExtension;
         }
 
     }

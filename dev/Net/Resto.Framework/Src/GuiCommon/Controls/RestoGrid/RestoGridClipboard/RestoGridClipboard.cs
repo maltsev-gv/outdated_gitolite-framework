@@ -44,6 +44,11 @@ namespace Resto.Framework.UI.Common
             set { clipboardDataLoader = value; }
         }
 
+        /// <summary>
+        /// Функция проверки вставляемых из буфера обмена строк
+        /// </summary>
+        public Func<object, bool> IsValidPastedData { get; set; }
+
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforeCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;
@@ -78,7 +83,7 @@ namespace Resto.Framework.UI.Common
                 return;
             if (BeforeCopyToClipBoard != null)
             {
-                RestoClipboardOperationInfo opInfo = new RestoClipboardOperationInfo(
+                var opInfo = new RestoClipboardOperationInfo(
                     operationType);
                 BeforeCopyToClipBoard(opInfo);
                 if (opInfo.Cancel)
@@ -88,7 +93,7 @@ namespace Resto.Framework.UI.Common
             }
 
             RestoClipboardData data;
-            RestoGrid grid = (RestoGrid)gridView.GridControl;
+            var grid = (RestoGrid)gridView.GridControl;
             try
             {                
                 if (grid.CacheVisualStateDuringUpdate)
@@ -116,7 +121,7 @@ namespace Resto.Framework.UI.Common
 
             if (AfterCopyToClipBoard != null)
             {
-                RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
+                var dataInfo = new RestoClipboardOperationDataInfo(
                     operationType, data.ClipboardDataIndexes);
                 AfterCopyToClipBoard(dataInfo);
             }
@@ -131,7 +136,7 @@ namespace Resto.Framework.UI.Common
             }
             if (BeforePasteFromClipBoard != null)
             {
-                RestoClipboardOperationInfo opInfo = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
+                var opInfo = new RestoClipboardOperationInfo(RestoClipboardOperationType.Paste);
                 BeforePasteFromClipBoard(opInfo);
                 if (opInfo.Cancel)
                 {
@@ -139,7 +144,7 @@ namespace Resto.Framework.UI.Common
                 }
             }
             List<int> pastedIndexes;
-            RestoGrid grid = (RestoGrid)gridView.GridControl;
+            var grid = (RestoGrid)gridView.GridControl;
             try
             {
                 if (grid.CacheVisualStateDuringUpdate)
@@ -151,7 +156,7 @@ namespace Resto.Framework.UI.Common
                     gridView.BeginDataUpdate();
                 } 
 
-                RestoClipboardData data = ClipboardHandler.LoadFromClipboard();
+                var data = ClipboardHandler.LoadFromClipboard();
                 if (data == null)
                     return;
                 pastedIndexes = ClipboardDataLoader.LoadData(data, this, gridView);                
@@ -169,7 +174,7 @@ namespace Resto.Framework.UI.Common
             }
             if (AfterPasteFromClipBoard != null)
             {
-                RestoClipboardOperationDataInfo dataInfo = new RestoClipboardOperationDataInfo(
+                var dataInfo = new RestoClipboardOperationDataInfo(
                     RestoClipboardOperationType.Paste, pastedIndexes);
                 AfterPasteFromClipBoard(dataInfo);
             }
@@ -180,6 +185,12 @@ namespace Resto.Framework.UI.Common
         /// </summary>        
         internal void BeforePasteObject(RestoClipboardOperationInfo data)
         {
+            if (IsValidPastedData != null && !IsValidPastedData(data.Item))
+            {
+                data.Cancel = true;
+                return;
+            }
+
             if (BeforePasteRecord != null)
             {
                 BeforePasteRecord(data);

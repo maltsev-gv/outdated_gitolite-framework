@@ -34,6 +34,11 @@ namespace Resto.Framework.POS
         /// </summary>
         private readonly string deviceName;
 
+        /// <summary>
+        /// Длина считываемого UID карты (байт), если не удалось считать через APDU
+        /// </summary>
+        private readonly byte uidLength;
+
         //private readonly List<RFIDTag> tags = new List<RFIDTag>();
         /// <summary>
         /// Последний считанный RFID-тег (содержит UID и пользовательские данные)
@@ -48,6 +53,14 @@ namespace Resto.Framework.POS
         public PCSCSmartCardReader(string deviceName)
         {
             this.deviceName = deviceName;
+            this.uidLength = 0;
+            DevicePath = Properties.DeviceDescription = deviceName;
+        }
+
+        public PCSCSmartCardReader(string deviceName, byte uidLength)
+        {
+            this.deviceName = deviceName;
+            this.uidLength = uidLength;
             DevicePath = Properties.DeviceDescription = deviceName;
         }
 
@@ -154,30 +167,35 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при вставке карты
         /// </summary>
-        private void CardInserted()
+        private void CardInserted(string reader)
         {
             try
             {
                 APDUResponse resp;
-
+                //нет необходимости проверять название считывателя, т.к. используется только один считыватель через GemCard.dll (reader == deviceName)
                 card.Connect(deviceName, SHARE.Shared, PROTOCOL.T0orT1);
                 try
                 {
+                    var attrib = card.GetAttribute(SCARD_ATTR_VALUE.ATR_STRING);
+                    LOG.Debug("Card ATR: " + attrib.ToHexString());
                     resp = card.Transmit(CommandAPDUGetUIDLength);
-                    if (resp.GetLengthOK())
+                    byte dataLength = resp.GetLengthOK() ? resp.GetRecievedLength() : (resp.GetDataOK() ? uidLength : (byte) 0);
+                    if (dataLength > 0)
                     {
-                        resp = card.Transmit(CommandAPDUGetUID(resp.GetRecievedLength()));
+                        resp = card.Transmit(CommandAPDUGetUID(dataLength));
                         if (resp.GetDataOK())
                         {
                             //tags.Add(new RFIDTag(resp.Data, null, DateTime.Now));
                             //QueueEvent(new DataEventArgs(0));
                             currentTag = new RFIDTag(resp.Data, new byte[0], DateTime.Now);
-                            DataEventHandler handler = DataEvent;
+                            var handler = DataEvent;
                             if (handler != null)
                             {
                                 handler.Invoke(this, new DataEventArgs(0));
                             }
                         }
+                        else
+                            LOG.Debug("Read card UID failed, response: " + resp);
                     }
                 }
                 finally
@@ -188,7 +206,7 @@ namespace Resto.Framework.POS
             catch (Exception e)
             {
                 //ErrorEvent.Invoke(this, new DeviceErrorEventArgs(ErrorCode.Failure, GetLastError(), ErrorLocus.Input, ErrorResponse.Clear));
-                EventHandler<EventArgs<string>> handler = ErrorStringEvent;
+                var handler = ErrorStringEvent;
                 if (handler != null)
                 {
                     handler.Invoke(this, new EventArgs<string>(string.Format(Resources.PCSCSmartCardReaderDeviceError, e.Message)));
@@ -199,7 +217,7 @@ namespace Resto.Framework.POS
         /// <summary>
         /// Вызывается card при извлечении карты
         /// </summary>
-        private void CardRemoved()
+        private void CardRemoved(string reader)
         {
             currentTag = new RFIDTag();
         }

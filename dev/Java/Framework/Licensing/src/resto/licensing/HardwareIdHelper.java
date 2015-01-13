@@ -1,42 +1,63 @@
 package resto.licensing;
 
+import com.google.common.base.Function;
+import com.google.common.collect.Iterators;
 import com.google.common.collect.Lists;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
+import org.intellij.lang.annotations.PrintFormat;
+import resto.RestoException;
 
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigInteger;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
+import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Scanner;
+import java.util.Set;
+import java.util.regex.Pattern;
 
+/**
+ * TODO при следующем изменении алгоритма hardwareId применять StringUtils.deleteWhitespace(data) перед getBytes;
+ * Изменения синхронизировать с newHardwareId.jsp!
+ *
+ * @see /service/maintance/newHardwareId.jsp
+ */
 public class HardwareIdHelper {
-    private static final MessageDigest DIGEST;
     private static final Logger LOG;
+    private static final MessageDigest DIGEST;
+    private static final Charset TERMINAL_CHARSET;
+
     private static final List<String> MAC_ADDRESSES = Lists.newArrayList();
+    private static String hardwareInfo = null;
 
-    public enum HardwareValue {
-        BASEBOARD(getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber")),
-        CPU(getPropertyFromCmd("wmic", "cpu", "get", "processorid")),
-        BIOS(getPropertyFromCmd("wmic", "bios", "get", "serialnumber"));
-
-        private String value;
-
-        HardwareValue(String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
-    }
+    /**
+     * Шаблон правильного вывода wmic.exe.
+     * Успешный запуск wmic.exe от неуспешного нельзя отличить по формальным признакам.
+     */
+    private static final Pattern WMIC_EXE_PATTERN = Pattern.compile(
+        "SerialNumber[ ]*  [\r\n]+" +
+        "[0-9a-zA-Z]*[ ]*  [\r\n]+" +
+        "ProcessorId[ ]*  [\r\n]+" +
+        "[0-9a-zA-Z]*[ ]*  [\r\n]+" +
+        "SerialNumber[ ]*  [\r\n]+" +
+        "[0-9a-zA-Z ]*[ ]*  [\r\n]+");
 
     static {
         //Нельзя гарантировать, что LOG4J будет доступен, т.к. этот класс используется в LicenseGenerator
@@ -53,16 +74,15 @@ public class HardwareIdHelper {
         }
         LOG = logger;
 
-        for (HardwareValue value : HardwareValue.values()) {
-            log("%s = %s", value.name(), value.getValue());
-        }
-    }
+        // TODO: найти способ определять кодировку терминала Windows. Hint: это НЕ file.encoding.
+        TERMINAL_CHARSET = Charset.forName("CP866");
 
-    static {
+        hardwareInfo = getHardwareInfo();
+
         try {
             DIGEST = MessageDigest.getInstance("MD5");
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("Can't initilaize MD5 algorithm", e);
+            throw new RuntimeException("Can't initialize MD5 algorithm", e);
         }
     }
 
@@ -150,7 +170,7 @@ public class HardwareIdHelper {
     }
 
     @SuppressWarnings({"UseOfSystemOutOrSystemErr"})
-    private static void log(String format, Object... args) {
+    private static void log(@PrintFormat String format, Object... args) {
         if (LOG == null) {
             System.out.printf(format, args);
             System.out.println();
@@ -161,14 +181,121 @@ public class HardwareIdHelper {
         }
     }
 
+    /**
+     * <ol>
+     * <li>Eсли wmic.exe нет (как на windows xp), или vbasic не сработал ---
+     * пользуемся другим оставшимся вариантом.</li>
+     * <li>Если wmic.exe и vbasic дают одинаковый результат --- пользуемся им.</li>
+     * <li>Если результат разный, пользуемся wmic.exe.</li>
+     * </ol>
+     * <p/>
+     * Хотя вызов api через vbasic надежнее, нам нужно, чтобы результат совпадал со старыми версиями.
+     */
+    public static String getHardwareInfo() {
+        Set<String> infoVersions = new LinkedHashSet<>();
+
+        try {
+            infoVersions.add(getHardwareInfoUsingWmiApi());
+        } catch (RuntimeException e) {
+            log("wmic api call failed:%n%s", e.getMessage());
+        }
+
+        try {
+            infoVersions.add(getHardwareInfoUsingWmiConsole());
+        } catch (RuntimeException e) {
+            log("wmic.exe call failed:%n%s", e.getMessage());
+        }
+
+        Iterator<String> iterator = infoVersions.iterator();
+
+        if (!iterator.hasNext()) {
+            throw new RestoException("Cannot get hardware info. See full.log for details.");
+        }
+
+        String info = iterator.next();
+
+        if (iterator.hasNext()) {
+            log("Ambiguous hardwareInfo!%nUsing:%n%s%nIgnoring:%n%s",
+                info,
+                StringUtils.join(
+                    Iterators.transform(iterator, new Function<String, String>() {
+                        @Override
+                        public String apply(String input) {
+                            return StringEscapeUtils.escapeJava(input);
+                        }
+                    }), System.lineSeparator()));
+        } else {
+            log("hardwareInfo:%n%s", StringEscapeUtils.escapeJava(info));
+        }
+
+        return info;
+    }
+
+    /**
+     * wmic.exe отсутствует в Windows XP Home и Windows XP Embedded POS Ready 2009.
+     *
+     * @since 3.6
+     */
+    public static String getHardwareInfoUsingWmiConsole() {
+        String info =
+            getPropertyFromCmd("wmic", "baseboard", "get", "serialnumber") +
+            getPropertyFromCmd("wmic", "cpu", "get", "processorid") +
+            getPropertyFromCmd("wmic", "bios", "get", "serialnumber");
+
+        if (!WMIC_EXE_PATTERN.matcher(info).matches()) {
+            throw new RestoException("wmic output is corrupted, ignoring:%n%s",
+                StringEscapeUtils.escapeJava(info));
+        }
+
+        return info;
+    }
+
+    /**
+     * Имитируем вывод консольной команды wmic. Она делает две гадости:
+     * 1) Дополняет пробелами до фиксированной ширины выводимые значения и названия колонок
+     * 2) Использует в качестве разделителя строк дикую комбинацию \r\r\n
+     * 3) Причем на Windows XP разделители другие
+     * <p/>
+     * WMI и VBScript есть во всех поддерживаемых нами версиях windows.
+     */
+    public static String getHardwareInfoUsingWmiApi() {
+        File vbsFile = null;
+        try {
+            InputStream vbsIn = HardwareIdHelper.class.getResourceAsStream("getHardwareInfo.vbs");
+            Validate.notNull(vbsIn, "Resource not found: getHardwareInfo.vbs");
+            // Если при локальном запуске тут падает NPE,
+            // запустите ClassConverter или ant server-build-without-convert,
+            // чтобы скрипт скопировался в /classes/.
+            String vbsSource = IOUtils.toString(vbsIn, "UTF-8");
+
+            // Копируем из jar-ки во временный файл, потому что cscript не умеет принимать команды из потока ввода
+            vbsFile = File.createTempFile("iiko", ".vbs");
+            try (
+                FileWriter vbsWriter = new FileWriter(vbsFile)
+            ) {
+                // не было времени учить бейсик, чтобы убрать копипаст
+                vbsWriter.write(vbsSource);
+            }
+            String vbsOutput = getPropertyFromCmd("cscript", "//Nologo", vbsFile.getAbsolutePath());
+            vbsOutput = vbsOutput.replaceAll("\r\n", "\r\r\n");
+
+            // вывод wmic.exe получается разным на XP и семерке
+            if ("Windows XP".equals(System.getProperty("os.name"))) {
+                vbsOutput = vbsOutput.replaceAll("\r\r\n\r\r\n", "\r\r\n\r\n");
+            }
+
+            return vbsOutput;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            FileUtils.deleteQuietly(vbsFile);
+        }
+    }
+
     public static String hardwareIdFromMacAddress(String mac) {
         BigInteger macInteger = new BigInteger(mac.replace("-", ""), 16);
-        StringBuilder sb = new StringBuilder(macInteger.toString());
-        sb.append(HardwareValue.BASEBOARD.getValue());
-        sb.append(HardwareValue.CPU.getValue());
-        sb.append(HardwareValue.BIOS.getValue());
-
-        return new BigInteger(1, doHash(sb.toString().getBytes())).toString();
+        String hardwareIdString = macInteger.toString() + hardwareInfo;
+        return new BigInteger(1, doHash(hardwareIdString.getBytes())).toString();
     }
 
     public static String getHardwareIdByIpAddress(InetAddress address) {
@@ -199,17 +326,18 @@ public class HardwareIdHelper {
             Process process = Runtime.getRuntime().exec(args);
             process.getOutputStream().close();
 
-            Scanner sc = new Scanner(process.getInputStream());
-            sc.next();
+            // читаем все в строку - с именем параметра, его значением и переносами строк
+            String paramValue = IOUtils.toString(process.getInputStream(), TERMINAL_CHARSET.name());
+            String errorValue = IOUtils.toString(process.getErrorStream(), TERMINAL_CHARSET.name());
+            int exitValue = process.waitFor();
 
-            String serial = "";
-            if (sc.hasNext()) {
-                serial = sc.next();
+            if ((exitValue != 0) || !errorValue.isEmpty()) {
+                throw new RestoException("Command execution failed (exit code %d):%n%s%n%s",
+                    exitValue, errorValue, paramValue);
             }
-            sc.close();
 
-            return serial;
-        } catch (IOException e) {
+            return paramValue;
+        } catch (InterruptedException | IOException e) {
             throw new RuntimeException(e);
         }
     }

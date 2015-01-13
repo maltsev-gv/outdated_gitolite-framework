@@ -20,14 +20,20 @@ namespace Resto.Framework.Common.CardProcessor
         string ComCardReaderPrefix { get; set; }
         string ComCardReaderSuffix { get; set; }
         bool ComCardReaderHex { get; set; }
+        int? ComCardReaderHexToDec { get; set; }
+
+        string ZReaderPort { get; set; }
+        int? ZReaderPortType { get; set; }
+        string ZReaderName { get; set; }
+        int? ZReaderDataOffset { get; set; }
+        int? ZReaderDataLength { get; set; }
+        string ZReaderDataType { get; set; }
+        string ZReaderAuthKey { get; set; }
 
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
 
-        string WebCamName { get; set; }
-        bool UseWebCamBarcodeScanner { get; set; }
-        int WebCamBarcodeScannerPeriod { get; set; }
-	string WebCamBarcodes { get; set; }
-
+        string PCSCCardReaderName { get; set; }
+        byte? PCSCCardUIDLength { get; set; }
     }
 }

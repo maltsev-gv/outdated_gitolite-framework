@@ -1,4 +1,4 @@
-﻿namespace Resto.CashServer.Agent.Print.Tags
+﻿namespace Resto.Framework.Common.Print.Tags
 {
     public sealed class TagUtil : TagBase
     {
@@ -11,7 +11,6 @@
 
         private TagUtil(string name)
             : base(name)
-        {
-        }
+        {}
     }
 }

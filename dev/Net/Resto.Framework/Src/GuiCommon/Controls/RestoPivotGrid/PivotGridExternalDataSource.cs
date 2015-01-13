@@ -12,10 +12,10 @@ namespace Resto.Framework.UI.Common
         protected override object[] GetUniqueFieldValuesCore(PivotGridFieldBase field, bool sortValues)
         {
             object[] values = null;
-            RestoPivotGridViewInfoData data = GridData as RestoPivotGridViewInfoData;
+            var data = GridData as RestoPivotGridViewInfoData;
             if (data != null)
             {
-                RestoPivotGrid grid = data.GridControl as RestoPivotGrid;
+                var grid = data.GridControl as RestoPivotGrid;
                 if ((grid != null) && grid.IsCustomFieldUniqueValuesEnabled)
                 {
                     values = grid.GetCustomFieldUniqueValue(field);

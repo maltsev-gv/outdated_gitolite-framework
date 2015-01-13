@@ -13,26 +13,16 @@ namespace System.Collections.Generic
         {
             return new DeepCloneSafeSynchronizedList<T>(new object(), list);
         }
-
-        public static CloneSafeSynchronizedDictionary<TKey, TValue> ToDeepCloneSafeDictionary<TKey, TValue>(this IDictionary<TKey, TValue> list)
-        {
-            var dictionary = new CloneSafeSynchronizedDictionary<TKey, TValue>();
-            foreach (var value in new Dictionary<TKey, TValue>(list))
-            {
-                dictionary[value.Key] = value.Value;
-            }
-            return dictionary;
-        }
     }
 
     public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, ICloneableList<T>
     {
         public CloneSafeSynchronizedList()
-        {}
+        { }
 
         public CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
             : base(syncRoot, list)
-        {}
+        { }
 
         public ICloneableList<T> Clone()
         {
@@ -51,11 +41,11 @@ namespace System.Collections.Generic
     public sealed class DeepCloneSafeSynchronizedList<T> : CloneSafeSynchronizedList<T> where T : ICloneable
     {
         public DeepCloneSafeSynchronizedList()
-        {}
+        { }
 
         public DeepCloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
             : base(syncRoot, list)
-        {}
+        { }
 
         protected override object GetClone()
         {
@@ -75,7 +65,7 @@ namespace System.Collections.Generic
     {
         public ReadOnlyDeepCloneSafeSynchronizedList(DeepCloneSafeSynchronizedList<T> list)
             : base(list)
-        {}
+        { }
 
         public object SyncRoot
         {

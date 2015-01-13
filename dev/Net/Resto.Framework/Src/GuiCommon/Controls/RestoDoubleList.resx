@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -112,9 +112,474 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="gridFrom.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="tableLayoutPanel1.ColumnCount" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="sbRemoveAll.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="sbRemoveAll.Location" type="System.Drawing.Point, System.Drawing">
+    <value>261, 123</value>
+  </data>
+  <data name="sbRemoveAll.Size" type="System.Drawing.Size, System.Drawing">
+    <value>29, 24</value>
+  </data>
+  <data name="sbRemoveAll.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="sbRemoveAll.Text" xml:space="preserve">
+    <value>&lt;&lt;</value>
+  </data>
+  <data name="&gt;&gt;sbRemoveAll.Name" xml:space="preserve">
+    <value>sbRemoveAll</value>
+  </data>
+  <data name="&gt;&gt;sbRemoveAll.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;sbRemoveAll.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;sbRemoveAll.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="sbAddAll.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <data name="sbAddAll.Location" type="System.Drawing.Point, System.Drawing">
+    <value>261, 93</value>
+  </data>
+  <data name="sbAddAll.Size" type="System.Drawing.Size, System.Drawing">
+    <value>29, 24</value>
+  </data>
+  <data name="sbAddAll.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="sbAddAll.Text" xml:space="preserve">
+    <value>&gt;&gt;</value>
+  </data>
+  <data name="&gt;&gt;sbAddAll.Name" xml:space="preserve">
+    <value>sbAddAll</value>
+  </data>
+  <data name="&gt;&gt;sbAddAll.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;sbAddAll.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;sbAddAll.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="sbRemove.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <data name="sbRemove.Location" type="System.Drawing.Point, System.Drawing">
+    <value>261, 63</value>
+  </data>
+  <data name="sbRemove.Size" type="System.Drawing.Size, System.Drawing">
+    <value>29, 24</value>
+  </data>
+  <data name="sbRemove.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="sbRemove.Text" xml:space="preserve">
+    <value>&lt;</value>
+  </data>
+  <data name="&gt;&gt;sbRemove.Name" xml:space="preserve">
+    <value>sbRemove</value>
+  </data>
+  <data name="&gt;&gt;sbRemove.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;sbRemove.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;sbRemove.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="sbAdd.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <data name="sbAdd.Location" type="System.Drawing.Point, System.Drawing">
+    <value>261, 33</value>
+  </data>
+  <data name="sbAdd.Size" type="System.Drawing.Size, System.Drawing">
+    <value>29, 24</value>
+  </data>
+  <data name="sbAdd.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="sbAdd.Text" xml:space="preserve">
+    <value>&gt;</value>
+  </data>
+  <data name="&gt;&gt;sbAdd.Name" xml:space="preserve">
+    <value>sbAdd</value>
+  </data>
+  <data name="&gt;&gt;sbAdd.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;sbAdd.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;sbAdd.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="sbFilterFromClear.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="sbFilterFromClear.Location" type="System.Drawing.Point, System.Drawing">
+    <value>143, 499</value>
+  </data>
+  <data name="sbFilterFromClear.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 20</value>
+  </data>
+  <data name="sbFilterFromClear.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="sbFilterFromClear.Text" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="&gt;&gt;sbFilterFromClear.Name" xml:space="preserve">
+    <value>sbFilterFromClear</value>
+  </data>
+  <data name="&gt;&gt;sbFilterFromClear.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;sbFilterFromClear.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;sbFilterFromClear.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="teFilterFrom.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="teFilterFrom.EditValue" xml:space="preserve">
+    <value />
+  </data>
+  <data name="teFilterFrom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>43, 499</value>
+  </data>
+  <data name="teFilterFrom.Properties.Appearance.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>Window</value>
+  </data>
+  <data name="teFilterFrom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>94, 20</value>
+  </data>
+  <data name="teFilterFrom.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;teFilterFrom.Name" xml:space="preserve">
+    <value>teFilterFrom</value>
+  </data>
+  <data name="&gt;&gt;teFilterFrom.Type" xml:space="preserve">
+    <value>Resto.Framework.UI.Common.RestoTextEdit, Resto.Framework, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;teFilterFrom.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;teFilterFrom.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="teFilterTo.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="teFilterTo.EditValue" xml:space="preserve">
+    <value />
+  </data>
+  <data name="teFilterTo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>336, 499</value>
+  </data>
+  <data name="teFilterTo.Properties.Appearance.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>Window</value>
+  </data>
+  <data name="teFilterTo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>94, 20</value>
+  </data>
+  <data name="teFilterTo.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;teFilterTo.Name" xml:space="preserve">
+    <value>teFilterTo</value>
+  </data>
+  <data name="&gt;&gt;teFilterTo.Type" xml:space="preserve">
+    <value>Resto.Framework.UI.Common.RestoTextEdit, Resto.Framework, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;teFilterTo.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;teFilterTo.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="sbFilterToClear.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="sbFilterToClear.Location" type="System.Drawing.Point, System.Drawing">
+    <value>436, 499</value>
+  </data>
+  <data name="sbFilterToClear.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="sbFilterToClear.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 20</value>
+  </data>
+  <data name="sbFilterToClear.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="sbFilterToClear.Text" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="&gt;&gt;sbFilterToClear.Name" xml:space="preserve">
+    <value>sbFilterToClear</value>
+  </data>
+  <data name="&gt;&gt;sbFilterToClear.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;sbFilterToClear.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;sbFilterToClear.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="gridTo.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
+  </data>
+  <data name="gridTo.EmptyGridLabelFont" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 30pt</value>
+  </data>
+  <data name="gridTo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>296, 3</value>
+  </data>
+  <data name="gvSecond.Appearance.FocusedCell.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvSecond.Appearance.FocusedCell.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gvSecond.Appearance.FocusedRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvSecond.Appearance.FocusedRow.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gvSecond.Appearance.HideSelectionRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvSecond.Appearance.HideSelectionRow.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gvSecond.Appearance.HorzLine.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>245, 245, 245</value>
+  </data>
+  <data name="gvSecond.Appearance.HorzLine.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>245, 245, 245</value>
+  </data>
+  <data name="gvSecond.Appearance.OddRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>245, 245, 245</value>
+  </data>
+  <data name="gvSecond.Appearance.SelectedRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvSecond.Appearance.SelectedRow.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gridTo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>253, 488</value>
+  </data>
+  <data name="gridTo.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;gridTo.Name" xml:space="preserve">
+    <value>gridTo</value>
+  </data>
+  <data name="&gt;&gt;gridTo.Type" xml:space="preserve">
+    <value>Resto.Framework.UI.Common.RestoGrid, Resto.Framework, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;gridTo.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;gridTo.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="labelControl1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="labelControl1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 502</value>
+  </data>
+  <data name="labelControl1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 13</value>
+  </data>
+  <data name="labelControl1.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="labelControl1.Text" xml:space="preserve">
+    <value>Поиск:</value>
+  </data>
+  <data name="&gt;&gt;labelControl1.Name" xml:space="preserve">
+    <value>labelControl1</value>
+  </data>
+  <data name="&gt;&gt;labelControl1.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.LabelControl, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;labelControl1.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;labelControl1.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="labelControl2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Left</value>
+  </data>
+  <data name="labelControl2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>296, 502</value>
+  </data>
+  <data name="labelControl2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 13</value>
+  </data>
+  <data name="labelControl2.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="labelControl2.Text" xml:space="preserve">
+    <value>Поиск:</value>
+  </data>
+  <data name="&gt;&gt;labelControl2.Name" xml:space="preserve">
+    <value>labelControl2</value>
+  </data>
+  <data name="&gt;&gt;labelControl2.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.LabelControl, DevExpress.XtraEditors.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
+  <data name="&gt;&gt;labelControl2.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;labelControl2.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="tableLayoutPanel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="tableLayoutPanel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="tableLayoutPanel1.RowCount" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="tableLayoutPanel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>552, 524</value>
+  </data>
+  <data name="tableLayoutPanel1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tableLayoutPanel1.Name" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;tableLayoutPanel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tableLayoutPanel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;tableLayoutPanel1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="tableLayoutPanel1.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="sbRemoveAll" Row="4" RowSpan="1" Column="3" ColumnSpan="1" /&gt;&lt;Control Name="sbAddAll" Row="3" RowSpan="1" Column="3" ColumnSpan="1" /&gt;&lt;Control Name="sbRemove" Row="2" RowSpan="1" Column="3" ColumnSpan="1" /&gt;&lt;Control Name="sbAdd" Row="1" RowSpan="1" Column="3" ColumnSpan="1" /&gt;&lt;Control Name="sbFilterFromClear" Row="6" RowSpan="1" Column="2" ColumnSpan="1" /&gt;&lt;Control Name="teFilterFrom" Row="6" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="teFilterTo" Row="6" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;Control Name="sbFilterToClear" Row="6" RowSpan="1" Column="6" ColumnSpan="1" /&gt;&lt;Control Name="gridFrom" Row="0" RowSpan="6" Column="0" ColumnSpan="3" /&gt;&lt;Control Name="gridTo" Row="0" RowSpan="6" Column="4" ColumnSpan="3" /&gt;&lt;Control Name="labelControl1" Row="6" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="labelControl2" Row="6" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Absolute,40,Absolute,100,Percent,50,Absolute,35,Absolute,40,Absolute,100,Percent,50" /&gt;&lt;Rows Styles="Absolute,30,Absolute,30,Absolute,30,Absolute,30,Absolute,30,Percent,100,Absolute,30" /&gt;&lt;/TableLayoutSettings&gt;</value>
+  </data>
+  <data name="gridFrom.EmptyGridLabelFont" type="System.Drawing.Font, System.Drawing">
+    <value>Verdana, 30pt</value>
+  </data>
+  <data name="gridFrom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 3</value>
+  </data>
+  <data name="gvFirst.Appearance.FocusedCell.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvFirst.Appearance.FocusedCell.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gvFirst.Appearance.FocusedRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvFirst.Appearance.FocusedRow.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gvFirst.Appearance.HideSelectionRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvFirst.Appearance.HideSelectionRow.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gvFirst.Appearance.HorzLine.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>245, 245, 245</value>
+  </data>
+  <data name="gvFirst.Appearance.HorzLine.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>245, 245, 245</value>
+  </data>
+  <data name="gvFirst.Appearance.OddRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>245, 245, 245</value>
+  </data>
+  <data name="gvFirst.Appearance.SelectedRow.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>LightSteelBlue</value>
+  </data>
+  <data name="gvFirst.Appearance.SelectedRow.ForeColor" type="System.Drawing.Color, System.Drawing">
+    <value>Black</value>
+  </data>
+  <data name="gridFrom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>252, 488</value>
+  </data>
+  <data name="gridFrom.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;gridFrom.Name" xml:space="preserve">
+    <value>gridFrom</value>
+  </data>
+  <data name="&gt;&gt;gridFrom.Type" xml:space="preserve">
+    <value>Resto.Framework.UI.Common.RestoGrid, Resto.Framework, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;gridFrom.Parent" xml:space="preserve">
+    <value>tableLayoutPanel1</value>
+  </data>
+  <data name="&gt;&gt;gridFrom.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="RestoDoubleList.Appearance.BackColor" type="System.Drawing.Color, System.Drawing">
+    <value>Transparent</value>
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
+    <value>552, 524</value>
+  </data>
+  <data name="&gt;&gt;gvFirst.Name" xml:space="preserve">
+    <value>gvFirst</value>
+  </data>
+  <data name="&gt;&gt;gvFirst.Type" xml:space="preserve">
+    <value>Resto.Framework.UI.Common.RestoGridView, Resto.Framework, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;gvSecond.Name" xml:space="preserve">
+    <value>gvSecond</value>
+  </data>
+  <data name="&gt;&gt;gvSecond.Type" xml:space="preserve">
+    <value>Resto.Framework.UI.Common.RestoGridView, Resto.Framework, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>RestoDoubleList</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>DevExpress.XtraEditors.XtraUserControl, DevExpress.Utils.v14.1, Version=14.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a</value>
+  </data>
 </root>

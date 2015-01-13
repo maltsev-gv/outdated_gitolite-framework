@@ -81,7 +81,7 @@ namespace Resto.Framework.Common
                     throw new FileNotFoundException("Configuration file not found", configurationFilePath);
 
                 var configurationFileMap = new ExeConfigurationFileMap { ExeConfigFilename = configurationFilePath };
-                Configuration conf = ConfigurationManager.OpenMappedExeConfiguration(configurationFileMap, ConfigurationUserLevel.None);
+                var conf = ConfigurationManager.OpenMappedExeConfiguration(configurationFileMap, ConfigurationUserLevel.None);
 
                 return (UnityConfigurationSection)conf.Sections["unity"];
             }

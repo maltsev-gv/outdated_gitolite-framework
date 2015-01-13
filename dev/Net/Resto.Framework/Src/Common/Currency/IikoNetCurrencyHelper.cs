@@ -66,6 +66,37 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        private static readonly ICurrency MoldovanLeu = new SimpleCurrencyImpl()
+        {
+            IsoName = "MDL",
+            CentName = "bani",
+            ShortName = "л.",
+            ShortNameForGui = "л.",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency BelarusianRuble = new SimpleCurrencyImpl()
+        {
+            IsoName = "BYR",
+            ShortName = "бел. руб.",
+            ShortNameForGui = "бел. руб.",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
+
+        private static readonly ICurrency Euro = new SimpleCurrencyImpl()
+        {
+            IsoName = "EUR",
+            CentName = "cent",
+            ShortName = "euro",
+            ShortNameForGui = "euro",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
 
         public static readonly ICurrency DefaultBonusCurrency
             = new SimpleCurrencyImpl
@@ -112,6 +143,37 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        private static readonly ICurrency MoldovanBonusLeu = new SimpleCurrencyImpl()
+        {
+            IsoName = "MDL",
+            CentName = "bani",
+            ShortName = "л.",
+            ShortNameForGui = "л.",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency BelarusianBonusRuble = new SimpleCurrencyImpl()
+        {
+            IsoName = "BYR",
+            ShortName = "бел. руб.",
+            ShortNameForGui = "бел. руб.",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
+
+        private static readonly ICurrency EuroBonus = new SimpleCurrencyImpl()
+        {
+            IsoName = "EUR",
+            CentName = "cent",
+            ShortName = "euro",
+            ShortNameForGui = "euro",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
 
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
@@ -126,7 +188,10 @@ namespace Resto.Framework.Common.Currency
                           { DefaultCurrency.IsoName, DefaultCurrency}, 
                           { VietnameseDong.IsoName, VietnameseDong }, 
                           { UkrainianHryvnia.IsoName, UkrainianHryvnia},
-                          { KazakhstaniTenge.IsoName, KazakhstaniTenge}
+                          { KazakhstaniTenge.IsoName, KazakhstaniTenge},
+                          { MoldovanLeu.IsoName, MoldovanLeu},
+                          { BelarusianRuble.IsoName, BelarusianRuble},
+                          { Euro.IsoName, Euro}
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
@@ -136,7 +201,10 @@ namespace Resto.Framework.Common.Currency
                           {DefaultBonusCurrency.IsoName, DefaultBonusCurrency},
                           {VietnameseBonusDong.IsoName, VietnameseBonusDong},
                           {UkrainianBonusHryvnia.IsoName, UkrainianBonusHryvnia},
-                          {KazakhstaniBonusTenge.IsoName, KazakhstaniBonusTenge}
+                          {KazakhstaniBonusTenge.IsoName, KazakhstaniBonusTenge},
+                          {MoldovanLeu.IsoName, MoldovanLeu},
+                          {BelarusianRuble.IsoName, BelarusianRuble},
+                          {Euro.IsoName, Euro}
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -146,7 +214,10 @@ namespace Resto.Framework.Common.Currency
                           {DefaultCurrency.IsoName, DefaultBonusCurrency.IsoName},
                           {VietnameseDong.IsoName, VietnameseBonusDong.IsoName},
                           {UkrainianHryvnia.IsoName, UkrainianBonusHryvnia.IsoName},
-                          {KazakhstaniTenge.IsoName, KazakhstaniBonusTenge.IsoName}
+                          {KazakhstaniTenge.IsoName, KazakhstaniBonusTenge.IsoName},
+                          {MoldovanLeu.IsoName, MoldovanBonusLeu.IsoName},
+                          {BelarusianRuble.IsoName, BelarusianBonusRuble.IsoName},
+                          {Euro.IsoName, EuroBonus.IsoName}
                       };
         }
 
