@@ -195,16 +195,10 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения и отмены можно менять.
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="text"></param>
-        /// <param name="caption"></param>
-        /// <param name="confirmButtonCaption"></param>
-        /// <param name="cancelButtonCaption"></param>
-        /// <returns></returns>
         public static DialogResult ShowConfirmationDialog(IWin32Window owner, string text, string caption,
             string confirmButtonCaption, string cancelButtonCaption)
         {
-            return ShowMessageBox(owner, text, caption, new[] { DialogResult.Yes, DialogResult.Cancel },
+            return ShowMessageBox(owner, text, caption, new[] { DialogResult.OK, DialogResult.Cancel },
                 MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
                 new Dictionary<DialogResult, string> { { DialogResult.Yes, confirmButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
         }
