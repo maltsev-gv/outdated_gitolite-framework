@@ -1,17 +1,15 @@
-﻿using System.Collections.ObjectModel;
-
-namespace System.Collections.Generic
+﻿namespace System.Collections.Generic
 {
     public static class CollectionsHelper
     {
         public static CloneSafeSynchronizedList<T> ToCloneSafeList<T>(this IEnumerable<T> list)
         {
-            return new CloneSafeSynchronizedList<T>(new object(), list);
+            return new CloneSafeSynchronizedList<T>(list);
         }
 
         public static DeepCloneSafeSynchronizedList<T> ToDeepCloneSafeList<T>(this IEnumerable<T> list) where T : ICloneable
         {
-            return new DeepCloneSafeSynchronizedList<T>(new object(), list);
+            return new DeepCloneSafeSynchronizedList<T>(list);
         }
     }
 
@@ -20,20 +18,15 @@ namespace System.Collections.Generic
         public CloneSafeSynchronizedList()
         { }
 
-        public CloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
-            : base(syncRoot, list)
+        public CloneSafeSynchronizedList(IEnumerable<T> list)
+            : base(new object(), list)
         { }
 
-        public ICloneableList<T> Clone()
-        {
-            return (ICloneableList<T>)GetClone();
-        }
-
-        protected virtual object GetClone()
+        public virtual ICloneableList<T> Clone()
         {
             lock (SyncRoot)
             {
-                return new CloneSafeSynchronizedList<T>(new object(), this);
+                return new CloneSafeSynchronizedList<T>(this);
             }
         }
     }
@@ -43,11 +36,11 @@ namespace System.Collections.Generic
         public DeepCloneSafeSynchronizedList()
         { }
 
-        public DeepCloneSafeSynchronizedList(object syncRoot, IEnumerable<T> list)
-            : base(syncRoot, list)
+        public DeepCloneSafeSynchronizedList(IEnumerable<T> list)
+            : base(list)
         { }
 
-        protected override object GetClone()
+        public override ICloneableList<T> Clone()
         {
             lock (SyncRoot)
             {
@@ -58,18 +51,6 @@ namespace System.Collections.Generic
                 }
                 return clone;
             }
-        }
-    }
-
-    public sealed class ReadOnlyDeepCloneSafeSynchronizedList<T> : ReadOnlyCollection<T> where T : ICloneable
-    {
-        public ReadOnlyDeepCloneSafeSynchronizedList(DeepCloneSafeSynchronizedList<T> list)
-            : base(list)
-        { }
-
-        public object SyncRoot
-        {
-            get { return ((ICollection)this).SyncRoot; }
         }
     }
 }
