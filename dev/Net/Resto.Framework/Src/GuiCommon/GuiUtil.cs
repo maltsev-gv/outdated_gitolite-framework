@@ -199,8 +199,8 @@ namespace Resto.Framework.Common
             string confirmButtonCaption, string cancelButtonCaption)
         {
             return ShowMessageBox(owner, text, caption, new[] { DialogResult.OK, DialogResult.Cancel },
-                MessageBoxIcon.Question, DialogResult.Yes, DialogResult.Cancel,
-                new Dictionary<DialogResult, string> { { DialogResult.Yes, confirmButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
+                MessageBoxIcon.Question, DialogResult.OK, DialogResult.Cancel,
+                new Dictionary<DialogResult, string> { { DialogResult.OK, confirmButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
         }
 
         /// <summary>
