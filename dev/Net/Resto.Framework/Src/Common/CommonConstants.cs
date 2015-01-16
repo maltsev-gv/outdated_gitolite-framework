@@ -108,9 +108,9 @@ namespace Resto.Framework.Common
         public const int DefaultCourse = 1;
 
         /// <summary>
-        /// Максимально возможный номер курса по умолчанию.
+        /// Наибольший максимальный курс.
         /// </summary>
-        public const int DefaultMaxCourse = 10;
+        public const int HighestMaxCourse = 10;
 
         /// <summary>
         /// Максимальный размер внешних данных в строковом представлении для хранения в заказе.
