@@ -6,11 +6,6 @@
         {
             return new CloneSafeSynchronizedList<T>(list);
         }
-
-        public static DeepCloneSafeSynchronizedList<T> ToDeepCloneSafeList<T>(this IEnumerable<T> list) where T : ICloneable
-        {
-            return new DeepCloneSafeSynchronizedList<T>(list);
-        }
     }
 
     public class CloneSafeSynchronizedList<T> : SynchronizedCollection<T>, ICloneableList<T>
