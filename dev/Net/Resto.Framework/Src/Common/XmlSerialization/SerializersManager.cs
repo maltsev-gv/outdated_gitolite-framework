@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -19,7 +20,7 @@ namespace Resto.Framework.Common.XmlSerialization
         [NotNull]
         private static readonly Dictionary<Type, ISerializer> serializers = new Dictionary<Type, ISerializer>();
         [NotNull]
-        private static readonly HashSet<Type> rootEntityTypes = new HashSet<Type>(); 
+        private static readonly HashSet<Type> rootEntityTypes = new HashSet<Type>();
 
         static SerializersManager()
         {
@@ -133,6 +134,9 @@ namespace Resto.Framework.Common.XmlSerialization
                 return CreateGenericTypeSerializer(typeof(ChildEntitySerializer<>), type);
             }
 
+            if (type.IsArray)
+                return (ISerializer)Activator.CreateInstance(typeof(ArraySerializer<>).MakeGenericType(type.GetElementType()));
+
             var isGenericType = type.IsGenericType;
             var genericArguments = type.GetGenericArguments();
 
@@ -153,6 +157,9 @@ namespace Resto.Framework.Common.XmlSerialization
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ImmutableSingleValueOptimizedList<>))
                 return CreateGenericTypeSerializer(typeof(ImmutableSingleValueOptimizedListSerializer<>), genericArguments[0]);
+
+            if (isGenericType && type.GetGenericTypeDefinition() == typeof(ReadOnlyCollection<>))
+                return (ISerializer)Activator.CreateInstance(typeof(ReadOnlyCollectionSerializer<>).MakeGenericType(genericArguments));
 
             if (IsCollection(type))
                 return CreateCollectionSerializer(type);
