@@ -146,7 +146,27 @@ namespace Resto.Framework.Common
         /// </exception>
         public static string MoneyToString(this decimal value, int decimals, decimal minimumDenomination)
         {
-            return value.MoneyRound(decimals, minimumDenomination).ToString("n" + Math.Max(decimals, 0), FormatCulture);
+            return value.MoneyToStringWithCulture(decimals, minimumDenomination, null);
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="value"/> в строку
+        /// с точностью <paramref name="decimals"/>.
+        /// Преобразование выполняется с использованием региональных настроек ОС для денежных величин.
+        /// </summary>
+        /// <param name="value">Денежная величина, которую нужно преобразовать в строку</param>
+        /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
+        /// <param name="minimumDenomination">Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.</param>
+        /// <param name="cultureInfo">Культура, если не задана, берется значение CurrentCulture.</param>
+        /// <returns>
+        /// Строковое представление денежной величины <paramref name="value"/>
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="decimals"/> меньше -28 или больше 28
+        /// </exception>
+        public static string MoneyToStringWithCulture(this decimal value, int decimals, decimal minimumDenomination, CultureInfo cultureInfo)
+        {
+            return value.MoneyRound(decimals, minimumDenomination).ToString("n" + Math.Max(decimals, 0), cultureInfo ?? FormatCulture);
         }
 
         /// <summary>
@@ -173,6 +193,34 @@ namespace Resto.Framework.Common
         /// </exception>
         public static string MoneyToString(this decimal value, int decimals, decimal minimumDenomination, string currencyString, bool currencyStringAfterSum)
         {
+            return value.MoneyToStringWithCulture(decimals, minimumDenomination, currencyString, currencyStringAfterSum, null);
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="value"/> в строку
+        /// с точностью <paramref name="decimals"/> и
+        /// использованием символа валюты <paramref name="currencyString"/>.
+        /// </summary>
+        /// <param name="value">Денежная величина, котороую нужно преобразовать в строку</param>
+        /// <param name="decimals">Точность округления. Положительное значение — число знаков после запятой, отрицательное — число знаков до запятой.</param>
+        /// <param name="minimumDenomination">Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.</param>
+        /// <param name="currencyString">Символьное обозначение валюты, непустая строка</param>
+        /// <param name="currencyStringAfterSum">
+        /// Где выводить символьное обозначение валюты <paramref name="currencyString"/>:
+        /// <c>true</c> — после суммы (например, рубли), <c>false</c> — до суммы (например, доллары США).
+        /// </param>
+        /// <param name="cultureInfo">Культура, если не задана, берется значение CurrentCulture.</param>
+        /// <returns>
+        /// Строковое представление денежной величины <paramref name="value"/>
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="currencyString"/><c> == null</c>
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="currencyString"/><c>.Trim().Length == 0</c> или <paramref name="decimals"/> меньше -28 или больше 28
+        /// </exception>
+        public static string MoneyToStringWithCulture(this decimal value, int decimals, decimal minimumDenomination, string currencyString, bool currencyStringAfterSum, CultureInfo cultureInfo)
+        {
             if (currencyString == null)
                 throw new ArgumentNullException("currencyString");
             if (currencyString.Trim().Length == 0)
@@ -182,7 +230,7 @@ namespace Resto.Framework.Common
                                    ? "{0:n" + Math.Max(decimals, 0) + "}\u00A0{1}"
                                    : "{1}\u00A0{0:n" + Math.Max(decimals, 0) + "}";
 
-            return String.Format(FormatCulture, formatString, value.MoneyRound(decimals, minimumDenomination), currencyString.Trim());
+            return String.Format(cultureInfo ?? FormatCulture, formatString, value.MoneyRound(decimals, minimumDenomination), currencyString.Trim());
 
             // \u00A0 — неразрывный пробел
         }

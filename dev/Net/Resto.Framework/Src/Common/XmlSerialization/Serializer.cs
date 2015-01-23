@@ -397,8 +397,8 @@ namespace Resto.Framework.Common.XmlSerialization
         /// <summary>
         /// Копирует значение полей.
         /// </summary>
-        /// <typeparam name="TFrom">Тип систочника.</typeparam>
-        /// <typeparam name="TTo">Тип побъекта для установки полей. Должен совпадать или быть наследником <typeparamref name="TFrom"/>.</typeparam>
+        /// <typeparam name="TFrom">Тип источника.</typeparam>
+        /// <typeparam name="TTo">Тип объекта для установки полей. Должен совпадать или быть наследником <typeparamref name="TFrom"/>.</typeparam>
         /// <param name="from">Источник.</param>
         /// <param name="to">Объект для установки полей.</param>
         public static void FieldsCopy<TFrom, TTo>([NotNull] TFrom from, [NotNull] TTo to)
