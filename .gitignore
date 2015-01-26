@@ -24,4 +24,6 @@ sys$command
 #Новый csv, созданный Resgen'ом
 Resources/Translation/resources_new.csv
 
+# Резервная копия настроек Git Extensions (автоматически создаётся при изменении настроек)
+GitExtensions.settings.backup
 

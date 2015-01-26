@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dictionary>
+  <item>
+    <key>
+      <string>RevisionLinkDefs</string>
+    </key>
+    <value>
+      <string>&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;ArrayOfGitExtLinkDef xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;GitExtLinkDef&gt;
+    &lt;SearchInParts&gt;
+      &lt;RevisionPart&gt;Message&lt;/RevisionPart&gt;
+      &lt;RevisionPart&gt;LocalBranches&lt;/RevisionPart&gt;
+      &lt;RevisionPart&gt;RemoteBranches&lt;/RevisionPart&gt;
+    &lt;/SearchInParts&gt;
+    &lt;LinkFormats&gt;
+      &lt;GitExtLinkFormat&gt;
+        &lt;Caption&gt;{0}&lt;/Caption&gt;
+        &lt;Format&gt;https://jira.iiko.ru/browse/{0}&lt;/Format&gt;
+      &lt;/GitExtLinkFormat&gt;
+    &lt;/LinkFormats&gt;
+    &lt;Name&gt;Jira&lt;/Name&gt;
+    &lt;SearchPattern&gt;((RMS|NET|INFRA)-\d+)+&lt;/SearchPattern&gt;
+    &lt;NestedSearchPattern /&gt;
+    &lt;Enabled&gt;true&lt;/Enabled&gt;
+  &lt;/GitExtLinkDef&gt;
+  &lt;GitExtLinkDef&gt;
+    &lt;SearchInParts&gt;
+      &lt;RevisionPart&gt;Message&lt;/RevisionPart&gt;
+    &lt;/SearchInParts&gt;
+    &lt;LinkFormats&gt;
+      &lt;GitExtLinkFormat&gt;
+        &lt;Caption&gt;DevTrack {0}&lt;/Caption&gt;
+        &lt;Format&gt;https://jira.iiko.ru/issues/?jql=%22DevTrack%20ID%22%20~%20{0}&lt;/Format&gt;
+      &lt;/GitExtLinkFormat&gt;
+    &lt;/LinkFormats&gt;
+    &lt;Name&gt;DevTrack&lt;/Name&gt;
+    &lt;SearchPattern&gt;(#\d+)+&lt;/SearchPattern&gt;
+    &lt;NestedSearchPattern&gt;(\d+)+&lt;/NestedSearchPattern&gt;
+    &lt;Enabled&gt;true&lt;/Enabled&gt;
+  &lt;/GitExtLinkDef&gt;
+  &lt;GitExtLinkDef&gt;
+    &lt;SearchInParts&gt;
+      &lt;RevisionPart&gt;RemoteBranches&lt;/RevisionPart&gt;
+    &lt;/SearchInParts&gt;
+    &lt;LinkFormats&gt;
+      &lt;GitExtLinkFormat&gt;
+        &lt;Caption&gt;build-personal {1}&lt;/Caption&gt;
+        &lt;Format&gt;http://builds.iiko.ru/viewType.html?buildTypeId=bt369&amp;amp;amp;branch_RmsPersonal={1}&lt;/Format&gt;
+      &lt;/GitExtLinkFormat&gt;
+      &lt;GitExtLinkFormat&gt;
+        &lt;Caption&gt;build-installer-personal {1}&lt;/Caption&gt;
+        &lt;Format&gt;http://builds.iiko.ru/viewType.html?buildTypeId=bt334&amp;amp;amp;branch_RmsPersonal={1}&lt;/Format&gt;
+      &lt;/GitExtLinkFormat&gt;
+      &lt;GitExtLinkFormat&gt;
+        &lt;Caption&gt;build-personal-fast {1}&lt;/Caption&gt;
+        &lt;Format&gt;http://builds.iiko.ru/viewType.html?buildTypeId=bt370&amp;amp;amp;branch_RmsPersonal={1}&lt;/Format&gt;
+      &lt;/GitExtLinkFormat&gt;
+    &lt;/LinkFormats&gt;
+    &lt;Name&gt;PersonalBuild&lt;/Name&gt;
+    &lt;SearchPattern&gt;(personal/((RMS|NET|INFRA)-\d+\S+))&lt;/SearchPattern&gt;
+    &lt;Enabled&gt;true&lt;/Enabled&gt;
+  &lt;/GitExtLinkDef&gt;
+&lt;/ArrayOfGitExtLinkDef&gt;</string>
+    </value>
+  </item>
+</dictionary>
