@@ -1,9 +1,13 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Runtime.ConstrainedExecution;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Windows.Interop;
+using Microsoft.Win32.SafeHandles;
 
 namespace Resto.Framework.Common
 {
@@ -20,6 +24,17 @@ namespace Resto.Framework.Common
         public const int WM_KEYLAST = 0x0109;
         public const int WM_INPUT = 0x00FF;
         public const int WM_DEVICE_CHANGE = 0x0219;
+
+        public const uint FileFlagOverlapped = 0x40000000;
+        public const int ErrorIoPending = 997;
+        public const uint WaitObject0 = 0x00000000;
+        public const uint WaitTimeout = 0x00000102;
+        private const uint FormatMessageAllocateBuffer = 0x00000100;
+        private const uint FormatMessageIgnoreInserts = 0x00000200;
+        private const uint FormatMessageFromSystem = 0x00001000;
+        private const uint FormatMessageArgumentArray = 0x00002000;
+        private const uint FormatMessageFromHModule = 0x00000800;
+        private const uint FormatMessageFromString = 0x00000400;
 
         #endregion
 
@@ -331,7 +346,50 @@ namespace Resto.Framework.Common
 
         #endregion
 
+        #region Private Methods
+
+        [DllImport("Kernel32.dll", SetLastError = true)]
+        private static extern uint FormatMessage(uint flags, IntPtr source, uint messageId, uint languageId,
+            ref IntPtr buffer, uint size, IntPtr arguments);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern IntPtr LocalFree(IntPtr handle);
+
+        #endregion
+
         #region Methods
+
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Auto)]
+        public static extern SafeFileHandle CreateFile(
+            string fileName,
+            FileAccess desiredAccess,
+            FileShare shareMode,
+            IntPtr securityAttributes,
+            FileMode creationDisposition,
+            uint flags,
+            IntPtr templateFile);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern bool WriteFile(
+            SafeFileHandle fileHandle,
+            byte[] buffer,
+            uint numberOfBytesToWrite,
+            out uint numberOfBytesWritten,
+            [In] ref NativeOverlapped lpOverlapped);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern IntPtr CreateEvent(IntPtr eventAttributes, bool manualReset, bool initialState, string name);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern bool CancelIo(SafeFileHandle fileHandle);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern UInt32 WaitForSingleObject(IntPtr eventHandle, UInt32 timeout);
+
+        public static string GetLastErrorMessage()
+        {
+            return new Win32Exception(Marshal.GetLastWin32Error()).Message;
+        }
 
         [DllImport("advapi32.dll", SetLastError = true, EntryPoint = "LogonUserW", CharSet = CharSet.Unicode)]
         public static extern bool LogonUser(
