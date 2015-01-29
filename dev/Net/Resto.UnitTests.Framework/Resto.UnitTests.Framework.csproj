@@ -139,6 +139,7 @@
     <Compile Include="Common\Search\SearcherAlgorithmTest.cs" />
     <Compile Include="Common\Search\SearcherNeedleTest.cs" />
     <Compile Include="Common\Search\SearcherTest.cs" />
+    <Compile Include="Common\StackDisposableTest.cs" />
     <Compile Include="Common\StringExtensionsTest.cs" />
     <Compile Include="Common\TestDependencyObjectModels.cs" />
     <Compile Include="Common\TimeSpanExtensionsTest.cs" />
