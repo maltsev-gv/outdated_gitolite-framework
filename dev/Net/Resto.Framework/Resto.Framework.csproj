@@ -495,7 +495,10 @@
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandaloneDeserializationContext.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ArraySerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\CollectionSerializationHelper.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ReadOnlyCollectionSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Either.cs" />
