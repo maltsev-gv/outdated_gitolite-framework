@@ -79,5 +79,30 @@ namespace Resto.UnitTests.Framework.Common
 
             Assert.That(() => d.Push(Disposable.Empty), Throws.InstanceOf<ObjectDisposedException>());
         }
+
+        [Test]
+        public void RecursiveDisposing()
+        {
+            var disposeResults = new List<int>();
+
+            var d = new StackDisposable();
+
+            d.Push(new ActionDisposable(() => disposeResults.Add(1)));
+            d.Push(d);
+            d.Push(new ActionDisposable(() => disposeResults.Add(2)));
+            d.Push(new ActionDisposable(() => d.Dispose()));
+            d.Push(new ActionDisposable(() => disposeResults.Add(3)));
+
+            d.Dispose();
+
+            CollectionAssert.AreEqual(new[] { 3, 2, 1 }, disposeResults);
+
+
+            disposeResults.Clear();
+
+            d.Dispose();
+
+            CollectionAssert.IsEmpty(disposeResults);
+        }
     }
 }

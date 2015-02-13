@@ -30,10 +30,11 @@ namespace Resto.Framework.Common
             if (disposables == null)
                 return;
 
-            while (disposables.Count > 0)
-                disposables.Pop().Dispose();
-
+            var temp = disposables;
             disposables = null;
+
+            while (temp.Count > 0)
+                temp.Pop().Dispose();
         }
     }
 }
