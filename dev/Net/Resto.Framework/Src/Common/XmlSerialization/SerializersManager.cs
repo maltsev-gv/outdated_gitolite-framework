@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -19,7 +20,7 @@ namespace Resto.Framework.Common.XmlSerialization
         [NotNull]
         private static readonly Dictionary<Type, ISerializer> serializers = new Dictionary<Type, ISerializer>();
         [NotNull]
-        private static readonly HashSet<Type> rootEntityTypes = new HashSet<Type>(); 
+        private static readonly HashSet<Type> rootEntityTypes = new HashSet<Type>();
 
         static SerializersManager()
         {
@@ -133,6 +134,9 @@ namespace Resto.Framework.Common.XmlSerialization
                 return CreateGenericTypeSerializer(typeof(ChildEntitySerializer<>), type);
             }
 
+            if (type.IsArray)
+                return CreateGenericTypeSerializer(typeof(ArraySerializer<>), type.GetElementType());
+
             var isGenericType = type.IsGenericType;
             var genericArguments = type.GetGenericArguments();
 
@@ -143,22 +147,25 @@ namespace Resto.Framework.Common.XmlSerialization
             }
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ByValueList<>))
-                return CreateGenericTypeSerializer(typeof(ByValueListSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(ByValueListSerializer<>), genericArguments);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(Set<>))
-                return CreateGenericTypeSerializer(typeof(SetSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(SetSerializer<>), genericArguments);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>))
-                return CreateGenericTypeSerializer(typeof(GenericICollectionSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(GenericICollectionSerializer<>), genericArguments);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ImmutableSingleValueOptimizedList<>))
-                return CreateGenericTypeSerializer(typeof(ImmutableSingleValueOptimizedListSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(ImmutableSingleValueOptimizedListSerializer<>), genericArguments);
+
+            if (isGenericType && type.GetGenericTypeDefinition() == typeof(ReadOnlyCollection<>))
+                return CreateGenericTypeSerializer(typeof(ReadOnlyCollectionSerializer<>), genericArguments);
 
             if (IsCollection(type))
                 return CreateCollectionSerializer(type);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ByValue<>))
-                return CreateGenericTypeSerializer(typeof(ByValueSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(ByValueSerializer<>), genericArguments);
 
             if (!type.Namespace.StartsWith("System"))
             {
