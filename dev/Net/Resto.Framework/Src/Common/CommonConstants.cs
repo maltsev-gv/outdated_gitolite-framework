@@ -32,6 +32,11 @@ namespace Resto.Framework.Common
         public const decimal MaximumItemAmount = 999.999m;
 
         /// <summary>
+        /// Максимальное количество модификатора у блюда в заказе.
+        /// </summary>
+        public const int MaximumModifierAmount = 99;
+
+        /// <summary>
         /// Максимальное количество оплачиваемой по времени услуги в заказе (в минутах, 12 часов)
         /// </summary>
         public const decimal MaximumTimePayProductAmount = 12m * 60m;

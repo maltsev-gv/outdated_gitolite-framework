@@ -12,8 +12,8 @@ namespace Resto.Framework.Common
     /// </summary>
     public static class TaskUtils
     {
-        private static readonly Task CompletedTask = GetCompletedTask();
-        private static readonly Task CanceledTask = GetCanceledTask();
+        private static readonly Task CompletedTask = ToCompletedTask<object>(null);
+        private static readonly Task CanceledTask = CreateCancelledTask<object>();
 
         /// <summary>
         /// Создаёт консолидированную задачу, объединяющую все задачи из <paramref name="tasks"/>.
@@ -244,24 +244,12 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <typeparam name="T">Тип результата.</typeparam>
         /// <param name="result">Результат возвращаемой задачи.</param>
-        /// <returns>Завершённая задача c <see cref="Task{TResult}.Result"/> равным <paramref name="result"/>.</returns>
-        [NotNull]
-        [Pure]
-        public static Task<T> ToCompletedTask<T>(this T result)
-        {
-            return result.ToCompletedTask(null);
-        }
-
-        /// <summary>
-        /// Обёртывает <paramref name="result"/> в <see cref="Task{TResult}"/>.
-        /// </summary>
-        /// <typeparam name="T">Тип результата.</typeparam>
-        /// <param name="result">Результат возвращаемой задачи.</param>
         /// <param name="state">Состояние, которое будет использования для создания задачи (<see cref="Task.AsyncState"/>).</param>
-        /// <returns>Завершённая задача c <see cref="Task{TResult}.Result"/> равным <paramref name="result"/>.</returns>
+        /// <returns>Завершённая задача в статусе <see cref="TaskStatus.RanToCompletion"/>
+        /// c <see cref="Task{TResult}.Result"/> равным <paramref name="result"/>.</returns>
         [NotNull]
         [Pure]
-        public static Task<T> ToCompletedTask<T>(this T result, [CanBeNull] object state)
+        public static Task<T> ToCompletedTask<T>(this T result, [CanBeNull] object state = null)
         {
             var tcs = new TaskCompletionSource<T>(state);
             tcs.SetResult(result);
@@ -269,41 +257,144 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Обёртывает <paramref name="exception"/> в задачу <see cref="Task{T}"/> в состоянии Faulted
+        /// Создаёт задачу в статусе <see cref="TaskStatus.Canceled"/>.
+        /// </summary>
+        /// <typeparam name="T">Тип результата.</typeparam>
+        /// <param name="state">Состояние, которое будет использования для создания задачи (<see cref="Task.AsyncState"/>).</param>
+        /// <returns>Завершённая задача в статусе <see cref="TaskStatus.Canceled"/>.</returns>
+        [NotNull]
+        [Pure]
+        public static Task<T> CreateCancelledTask<T>([CanBeNull] object state = null)
+        {
+            var tcs = new TaskCompletionSource<T>(state);
+            tcs.SetCanceled();
+            return tcs.Task;
+        }
+
+        /// <summary>
+        /// Создаёт задачу в статусе <see cref="TaskStatus.Faulted"/>.
         /// </summary>
         /// <typeparam name="T">Тип результата.</typeparam>
         /// <param name="exception">Исключение, которое содержит возвращаемая задача.</param>
-        /// <returns>Задача в состоянии Faulted со свойством<see cref="Task{T}.Exception"/> равным 
-        /// параметру<paramref name="exception"/>,обернутым в AggregateException.</returns>
+        /// <param name="state">Состояние, которое будет использования для создания задачи (<see cref="Task.AsyncState"/>).</param>
+        /// <returns>Задача в статусе <see cref="TaskStatus.Faulted"/> со свойством <see cref="Task{T}.Exception"/> равным 
+        /// параметру <paramref name="exception"/>, обернутым в <see cref="AggregateException"/>.</returns>
         /// 
         /// <exception cref="ArgumentNullException">
         /// <paramref name="exception"/>exception<c> == null</c>.
         /// </exception>
         [NotNull]
         [Pure]
-        public static Task<T> ToFaultedTask<T>(Exception exception)
+        public static Task<T> CreateFaultedTask<T>([NotNull] Exception exception, [CanBeNull] object state = null)
         {
             if (exception == null)
                 throw new ArgumentNullException("exception");
-            var tcs = new TaskCompletionSource<T>();
+
+            var tcs = new TaskCompletionSource<T>(state);
             tcs.SetException(exception);
             return tcs.Task;
         }
 
-        [NotNull, Pure]
-        private static Task GetCanceledTask()
+        [NotNull]
+        public static IAsyncResult ToAPM<TResult>([NotNull] this Task<TResult> task, AsyncCallback callback, object state)
         {
-            var source = new TaskCompletionSource<object>();
-            source.SetCanceled();
-            return source.Task;
+            if (task == null)
+                throw new ArgumentNullException("task");
+
+            if (task.AsyncState == state)
+            {
+                if (callback != null)
+                    task.ContinueWith(_ => callback(task), TaskScheduler.Default);
+
+                return task;
+            }
+
+            var tcs = new TaskCompletionSource<TResult>(state);
+            task.ContinueWith(_ =>
+            {
+                if (task.IsFaulted)
+                    tcs.SetException(task.Exception.InnerExceptions);
+                else if (task.IsCanceled)
+                    tcs.SetCanceled();
+                else
+                    tcs.SetResult(task.Result);
+
+                if (callback != null)
+                    callback(tcs.Task);
+
+            }, TaskScheduler.Default);
+            return tcs.Task; 
         }
 
-        [NotNull, Pure]
-        private static Task GetCompletedTask()
+        [NotNull]
+        public static IAsyncResult ToAPM([NotNull] this Task task, AsyncCallback callback, object state)
         {
-            var source = new TaskCompletionSource<object>();
-            source.SetResult(null);
-            return source.Task;
+            if (task == null)
+                throw new ArgumentNullException("task");
+
+            if (task.AsyncState == state)
+            {
+                if (callback != null)
+                    task.ContinueWith(_ => callback(task), TaskScheduler.Default);
+
+                return task;
+            }
+
+            var tcs = new TaskCompletionSource<object>(state);
+            task.ContinueWith(_ =>
+            {
+                if (task.IsFaulted)
+                    tcs.SetException(task.Exception.InnerExceptions);
+                else if (task.IsCanceled)
+                    tcs.SetCanceled();
+                else
+                    tcs.SetResult(null);
+
+                if (callback != null)
+                    callback(tcs.Task);
+
+            }, TaskScheduler.Default);
+            return tcs.Task;
+        }
+
+        public static TResult EndAPMOperation<TResult>([NotNull] this IAsyncResult asyncResult)
+        {
+            if (asyncResult == null)
+                throw new ArgumentNullException("asyncResult");
+
+            var task = (Task<TResult>)asyncResult;
+
+            try
+            {
+                return task.Result;
+            }
+            catch (AggregateException e)
+            {
+                if (e.InnerExceptions.Count == 1)
+                    throw e.InnerException.PrepareForRethrow();
+
+                throw;
+            }
+        }
+
+        public static void EndAPMOperation([NotNull] this IAsyncResult asyncResult)
+        {
+            if (asyncResult == null)
+                throw new ArgumentNullException("asyncResult");
+
+            var task = (Task)asyncResult;
+
+            try
+            {
+                task.Wait();
+            }
+            catch (AggregateException e)
+            {
+                if (e.InnerExceptions.Count == 1)
+                    throw e.InnerException.PrepareForRethrow();
+
+                throw;
+            }
         }
     }
 }

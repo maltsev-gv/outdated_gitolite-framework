@@ -1223,5 +1223,163 @@ namespace Resto.Framework.Common
 
             return Algorithms.MergeSorted(new ReverseComparer<TItem>(new ByKeyComparer<TItem, TKey>(keySelector, comparer)), left, right);
         }
+
+        public static IEnumerable<Pair<Maybe<TOuter>, Maybe<TInner>>> FullOuterJoin<TOuter, TInner, TKey>(
+            [NotNull] this IEnumerable<TOuter> outer,
+            [NotNull] IEnumerable<TInner> inner,
+            [NotNull] Func<TOuter, TKey> outerKeySelector,
+            [NotNull] Func<TInner, TKey> innerKeySelector)
+        {
+            if (outer == null)
+                throw new ArgumentNullException("outer");
+            if (inner == null)
+                throw new ArgumentNullException("inner");
+            if (outerKeySelector == null)
+                throw new ArgumentNullException("outerKeySelector");
+            if (innerKeySelector == null)
+                throw new ArgumentNullException("innerKeySelector");
+
+            return outer.FullOuterJoinCore(inner, outerKeySelector, innerKeySelector);
+        }
+
+        private static IEnumerable<Pair<Maybe<TOuter>, Maybe<TInner>>> FullOuterJoinCore<TOuter, TInner, TKey>(
+            [NotNull] this IEnumerable<TOuter> outer,
+            [NotNull] IEnumerable<TInner> inner,
+            [NotNull] Func<TOuter, TKey> outerKeySelector,
+            [NotNull] Func<TInner, TKey> innerKeySelector)
+        {
+            var groupedInner = inner.ToLookup(innerKeySelector);
+
+            var joinedKeys = new HashSet<TKey>();
+
+            foreach (var outerItem in outer)
+            {
+                var outerKey = outerKeySelector(outerItem);
+
+                if (groupedInner.Contains(outerKey))
+                {
+                    joinedKeys.Add(outerKey);
+
+                    foreach (var innerItem in groupedInner[outerKey])
+                    {
+                        yield return new Pair<Maybe<TOuter>, Maybe<TInner>>(outerItem, innerItem);
+                    }
+                }
+                else
+                {
+                    yield return new Pair<Maybe<TOuter>, Maybe<TInner>>(outerItem, Maybe<TInner>.Empty);
+                }
+            }
+
+            foreach (var group in groupedInner)
+            {
+                if (joinedKeys.Contains(group.Key))
+                    continue;
+
+                foreach (var innerItem in group)
+                {
+                    yield return new Pair<Maybe<TOuter>, Maybe<TInner>>(Maybe<TOuter>.Empty, innerItem);
+                }
+            }
+        }
+
+        public static IEnumerable<Pair<TOuter, Maybe<TInner>>> LeftOuterJoin<TOuter, TInner, TKey>(
+            [NotNull] this IEnumerable<TOuter> outer,
+            [NotNull] IEnumerable<TInner> inner,
+            [NotNull] Func<TOuter, TKey> outerKeySelector,
+            [NotNull] Func<TInner, TKey> innerKeySelector)
+        {
+            if (outer == null)
+                throw new ArgumentNullException("outer");
+            if (inner == null)
+                throw new ArgumentNullException("inner");
+            if (outerKeySelector == null)
+                throw new ArgumentNullException("outerKeySelector");
+            if (innerKeySelector == null)
+                throw new ArgumentNullException("innerKeySelector");
+
+            return outer.LeftOuterJoinCore(inner, outerKeySelector, innerKeySelector);
+        }
+
+        private static IEnumerable<Pair<TOuter, Maybe<TInner>>> LeftOuterJoinCore<TOuter, TInner, TKey>(
+            [NotNull] this IEnumerable<TOuter> outer,
+            [NotNull] IEnumerable<TInner> inner,
+            [NotNull] Func<TOuter, TKey> outerKeySelector,
+            [NotNull] Func<TInner, TKey> innerKeySelector)
+        {
+            var groupedInner = inner.ToLookup(innerKeySelector);
+
+            foreach (var outerItem in outer)
+            {
+                var outerKey = outerKeySelector(outerItem);
+
+                if (groupedInner.Contains(outerKey))
+                {
+                    foreach (var innerItem in groupedInner[outerKey])
+                    {
+                        yield return new Pair<TOuter, Maybe<TInner>>(outerItem, innerItem);
+                    }
+                }
+                else
+                {
+                    yield return new Pair<TOuter, Maybe<TInner>>(outerItem, Maybe<TInner>.Empty);
+                }
+            }
+        }
+
+        public static IEnumerable<Pair<Maybe<TOuter>, TInner>> RightOuterJoin<TOuter, TInner, TKey>(
+            [NotNull] this IEnumerable<TOuter> outer,
+            [NotNull] IEnumerable<TInner> inner,
+            [NotNull] Func<TOuter, TKey> outerKeySelector,
+            [NotNull] Func<TInner, TKey> innerKeySelector)
+        {
+            if (outer == null)
+                throw new ArgumentNullException("outer");
+            if (inner == null)
+                throw new ArgumentNullException("inner");
+            if (outerKeySelector == null)
+                throw new ArgumentNullException("outerKeySelector");
+            if (innerKeySelector == null)
+                throw new ArgumentNullException("innerKeySelector");
+
+            return outer.RightOuterJoinCore(inner, outerKeySelector, innerKeySelector);
+        }
+
+        private static IEnumerable<Pair<Maybe<TOuter>, TInner>> RightOuterJoinCore<TOuter, TInner, TKey>(
+            [NotNull] this IEnumerable<TOuter> outer,
+            [NotNull] IEnumerable<TInner> inner,
+            [NotNull] Func<TOuter, TKey> outerKeySelector,
+            [NotNull] Func<TInner, TKey> innerKeySelector)
+        {
+            var groupedInner = inner.ToLookup(innerKeySelector);
+
+            var joinedKeys = new HashSet<TKey>();
+
+            foreach (var outerItem in outer)
+            {
+                var outerKey = outerKeySelector(outerItem);
+
+                if (groupedInner.Contains(outerKey))
+                {
+                    joinedKeys.Add(outerKey);
+
+                    foreach (var innerItem in groupedInner[outerKey])
+                    {
+                        yield return new Pair<Maybe<TOuter>, TInner>(outerItem, innerItem);
+                    }
+                }
+            }
+
+            foreach (var group in groupedInner)
+            {
+                if (joinedKeys.Contains(group.Key))
+                    continue;
+
+                foreach (var innerItem in group)
+                {
+                    yield return new Pair<Maybe<TOuter>, TInner>(Maybe<TOuter>.Empty, innerItem);
+                }
+            }
+        }
     }
 }

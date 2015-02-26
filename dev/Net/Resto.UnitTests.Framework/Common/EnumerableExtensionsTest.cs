@@ -408,5 +408,163 @@ namespace Resto.UnitTests.Framework.Common
         {
             public bool Bool { get; set; }
         }
+
+        internal sealed class RefType
+        {
+            public readonly int Number;
+
+            public RefType(int number)
+            {
+                Number = number;
+            }
+        }
+
+        [Test]
+        public void FullOuterJoin_NullArgs()
+        {
+            IEnumerable<int> nullSeq = null;
+            Func<int, int> nullKeySelector = null;
+
+            var notNullSeq = Enumerable.Empty<int>();
+            Func<int, int> notNullKeySelector = _ => _;
+
+            Assert.That(() => nullSeq.FullOuterJoin(notNullSeq, notNullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.FullOuterJoin(nullSeq, notNullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.FullOuterJoin(notNullSeq, nullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.FullOuterJoin(notNullSeq, notNullKeySelector, nullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+        }
+
+        [Test]
+        public void FullOuterJoin()
+        {
+            var outer = new[]
+            {
+                new RefType(1),
+                new RefType(2),
+                new RefType(3),
+                new RefType(2)
+            };
+
+            var inner = new[]
+            {
+                new RefType(2),
+                new RefType(3),
+                new RefType(2),
+                new RefType(4)
+            };
+
+            var result = outer.FullOuterJoin(inner, _ => _.Number, _ => _.Number).ToList();
+
+            Assert.AreEqual(7, result.Count);
+
+            var empty = Maybe<RefType>.Empty;
+
+
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[0], empty), result[0]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[1], inner[0]), result[1]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[1], inner[2]), result[2]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[2], inner[1]), result[3]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[3], inner[0]), result[4]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[3], inner[2]), result[5]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(empty, inner[3]), result[6]);
+        }
+
+        [Test]
+        public void LeftOuterJoin_NullArgs()
+        {
+            IEnumerable<int> nullSeq = null;
+            Func<int, int> nullKeySelector = null;
+
+            var notNullSeq = Enumerable.Empty<int>();
+            Func<int, int> notNullKeySelector = _ => _;
+
+            Assert.That(() => nullSeq.LeftOuterJoin(notNullSeq, notNullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.LeftOuterJoin(nullSeq, notNullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.LeftOuterJoin(notNullSeq, nullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.LeftOuterJoin(notNullSeq, notNullKeySelector, nullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+        }
+
+        [Test]
+        public void LeftOuterJoin()
+        {
+            var outer = new[]
+            {
+                new RefType(1),
+                new RefType(2),
+                new RefType(3),
+                new RefType(2)
+            };
+
+            var inner = new[]
+            {
+                new RefType(2),
+                new RefType(3),
+                new RefType(2),
+                new RefType(4)
+            };
+
+            var result = outer.LeftOuterJoin(inner, _ => _.Number, _ => _.Number).ToList();
+
+            Assert.AreEqual(6, result.Count);
+
+            var empty = Maybe<RefType>.Empty;
+
+
+            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[0], empty), result[0]);
+            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[1], inner[0]), result[1]);
+            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[1], inner[2]), result[2]);
+            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[2], inner[1]), result[3]);
+            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[3], inner[0]), result[4]);
+            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[3], inner[2]), result[5]);
+        }
+
+        [Test]
+        public void RightOuterJoin_NullArgs()
+        {
+            IEnumerable<int> nullSeq = null;
+            Func<int, int> nullKeySelector = null;
+
+            var notNullSeq = Enumerable.Empty<int>();
+            Func<int, int> notNullKeySelector = _ => _;
+
+            Assert.That(() => nullSeq.RightOuterJoin(notNullSeq, notNullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.RightOuterJoin(nullSeq, notNullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.RightOuterJoin(notNullSeq, nullKeySelector, notNullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+            Assert.That(() => notNullSeq.RightOuterJoin(notNullSeq, notNullKeySelector, nullKeySelector), Throws.InstanceOf<ArgumentNullException>());
+        }
+
+        [Test]
+        public void RightOuterJoin()
+        {
+            var outer = new[]
+            {
+                new RefType(1),
+                new RefType(2),
+                new RefType(3),
+                new RefType(2)
+            };
+
+            var inner = new[]
+            {
+                new RefType(2),
+                new RefType(3),
+                new RefType(2),
+                new RefType(4)
+            };
+
+            var result = outer.RightOuterJoin(inner, _ => _.Number, _ => _.Number).ToList();
+
+            Assert.AreEqual(6, result.Count);
+
+            var empty = Maybe<RefType>.Empty;
+
+
+            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[1], inner[0]), result[0]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[1], inner[2]), result[1]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[2], inner[1]), result[2]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[3], inner[0]), result[3]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[3], inner[2]), result[4]);
+            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(empty, inner[3]), result[5]);
+        }
     }
 }
