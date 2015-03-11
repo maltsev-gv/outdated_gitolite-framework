@@ -30,6 +30,9 @@ namespace Resto.Framework.Common.CardProcessor
         string ZReaderDataType { get; set; }
         string ZReaderAuthKey { get; set; }
 
+        bool ParsecReaderEnabled { get; set; }
+        bool ParsecReaderHex { get; set; }
+
         string ProximusPortName { get; set; }
         int? ProximusDataLength { get; set; }
 
