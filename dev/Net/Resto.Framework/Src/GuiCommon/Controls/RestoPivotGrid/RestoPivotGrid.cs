@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using DevExpress.Utils;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraPivotGrid.Data;
+using Resto.Framework.Common;
 using Resto.Framework.GuiCommon.Controls;
 
 namespace Resto.Framework.UI.Common
@@ -435,13 +436,10 @@ namespace Resto.Framework.UI.Common
                         {
                             break;
                         }
-                        if (GetFieldValue(field, e.MinIndex) == null)
+
+                        previousWidth += field.Width;
+                        if (GetFieldValue(field, e.MinIndex) != null)
                         {
-                            previousWidth += field.Width;
-                        }
-                        else
-                        {
-                            previousWidth += field.Width;
                             lastFieldWithValue = field;
                             break;
                         }
@@ -452,6 +450,11 @@ namespace Resto.Framework.UI.Common
                 for (int i = e.Field.AreaIndex + 1; i < GetFieldsByArea(PivotArea.RowArea).Count; i++)
                 {
                     var field = GetFieldByArea(PivotArea.RowArea, i);
+                    if (field == null)
+                    {
+                        break;
+                    }
+
                     if (GetFieldValue(field, e.MinIndex) == null)
                     {
                         additionalWidth += field.Width;
@@ -473,9 +476,12 @@ namespace Resto.Framework.UI.Common
 
         private void DrawElementText(PivotCustomDrawFieldValueEventArgs e, Rectangle newRectangle, string displayText)
         {
+            const int inflateSize = -2;
+            const int inflateIndicatorWidth = -14;
+
             // смещения, для точной отрисовки границ
-            if ((e.Field != null && GetFieldByArea(PivotArea.RowArea, e.Field.AreaIndex + 1) == null) || e.ValueType == PivotGridValueType.CustomTotal
-                || e.ValueType == PivotGridValueType.GrandTotal
+            if ((e.Field != null && GetFieldByArea(PivotArea.RowArea, e.Field.AreaIndex + 1) == null) 
+                || e.ValueType.In(PivotGridValueType.CustomTotal, PivotGridValueType.GrandTotal)
                 || (e.Field != null && IsObjectCollapsed(e.Field, e.MinIndex)))
             {
                 newRectangle.Width -= 1;
@@ -483,11 +489,11 @@ namespace Resto.Framework.UI.Common
             newRectangle.Y -= 1;
 
             Rectangle captionRect = newRectangle;
-            captionRect.Inflate(-2, -2);
+            captionRect.Inflate(inflateSize, inflateSize);
             // сдвигает текст если есть индикатор Collapse/Expand
             if (e.Field != null && e.ValueType != PivotGridValueType.CustomTotal && e.Field.Options.AllowExpand != DefaultBoolean.False)
             {
-                captionRect.Inflate(-14, 0);
+                captionRect.Inflate(inflateIndicatorWidth, 0);
             }
 
             e.Graphics.FillRectangle(e.ValueType == PivotGridValueType.Value ? cellBackColorSolidBrush : customTotalCellBackColorSolidBrush, newRectangle);
@@ -505,8 +511,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                StringFormat stringFormat = new StringFormat();
-                e.Appearance.DrawString(e.GraphicsCache, displayText, recCell, stringFormat);
+                e.Appearance.DrawString(e.GraphicsCache, displayText, recCell, emptyStringFormat);
             }
             e.Painter.DrawIndicator(e.Info);
         }
