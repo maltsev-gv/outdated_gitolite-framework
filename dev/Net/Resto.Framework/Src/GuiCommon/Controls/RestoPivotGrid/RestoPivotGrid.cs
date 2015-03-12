@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using DevExpress.Utils;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraPivotGrid.Data;
 using Resto.Framework.GuiCommon.Controls;
@@ -198,47 +199,33 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-
         private void OnCustomDrawFieldValue(object sender, PivotCustomDrawFieldValueEventArgs e)
         {
             if (mergeEmptyCellsInRowHeaderArea)
             {
-                if (!MergeEmptyRowHeaderAreaCells(e))
+                // работает только для полей у которых задан Tag
+                if (e.Field != null && e.Field.Tag != null && !IsObjectCollapsed(e.Field, e.MinIndex))
                 {
-                    return;
+                    PivotGridField lastFieldWithValue;                    
+
+                    Rectangle newRectangle = GetMergedCellRectangle(e, out lastFieldWithValue);
+
+                    // прячем текст, если размер текста меньше ячейки
+                    var size = e.Info.Graphics.MeasureString(e.DisplayText, e.Info.Appearance.Font);
+                    bool showEmptyString = size.Width > newRectangle.Width && TreeMode;
+
+                    e.Info.Bounds = newRectangle;
+                    e.Painter.DrawObject(e.Info);
+
+                    string displayText = showEmptyString ? string.Empty : lastFieldWithValue.GetDisplayText(GetFieldValue(lastFieldWithValue, e.MinIndex));
+
+                    DrawElementText(e, newRectangle, displayText);
+                    e.Handled = true;
                 }
-
-                // перерисовываем RowArea
-                if (e.Area == PivotArea.RowArea)
+                // отрисовка остальных строк, когда данные схлопнуты и для итогов
+                else if (e.Area == PivotArea.RowArea && (e.ValueType == PivotGridValueType.GrandTotal || e.Field != null))                
                 {
-                    var rec = e.Info.Bounds;
-                    rec.Offset(-1, -1);
-                    e.Graphics.FillRectangle(e.ValueType == PivotGridValueType.Value ? cellBackColorSolidBrush : customTotalCellBackColorSolidBrush, rec);
-                    e.Graphics.DrawRectangle(linesBackColorPen, rec);
-
-                    if (e.Info.Bounds.Width == maxRowAreaColumnWidthInTreeMode && TreeMode)
-                    {
-                        // пустые названия групп в Компактном режиме
-                        e.Appearance.DrawString(e.GraphicsCache, "", new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, e.Bounds.Width, e.Bounds.Height));
-                    }
-                    else
-                    {
-                        var recCell = new Rectangle(e.Info.CaptionRect.X, e.Info.CaptionRect.Y, rec.Width, rec.Height);
-                        if (e.ValueType != PivotGridValueType.Value)
-                        {
-                            if (totalFont == null)
-                            {
-                                totalFont = new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold);
-                            }
-                            // выделяем итоги жирным шрифтом
-                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, totalFont, e.Info.Appearance.GetStringFormat());
-                        }
-                        else
-                        {
-                            e.Appearance.DrawString(e.GraphicsCache, e.DisplayText, recCell, emptyStringFormat);
-                        }
-                    }
-                    e.Painter.DrawIndicator(e.Info);
+                    DrawElementText(e, e.Bounds, e.DisplayText);
                     e.Handled = true;
                 }
             }
@@ -423,51 +410,107 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        private bool MergeEmptyRowHeaderAreaCells(PivotCustomDrawFieldValueEventArgs e)
+        /// <summary>
+        /// Возвращает границы ячейки, с учётом слияния пустых с последней заполненной.
+        /// Если у нас пустая ячейка, то возвращаются границы последней заполненной плюс всех остальных пустых.
+        /// </summary>
+        private Rectangle GetMergedCellRectangle(PivotCustomDrawFieldValueEventArgs e, out PivotGridField lastFieldWithValue)
         {
-            // Merge empty cells
-            if (e.Field != null && e.Field.Tag != null && !IsObjectCollapsed(e.Field, e.MinIndex) && e.ValueType == PivotGridValueType.Value)
+            Rectangle rec = e.Bounds;
+
+            int previousWidth = 0;
+            int additionalWidth = 0;
+            lastFieldWithValue = e.Field;
+
+            if (e.ValueType == PivotGridValueType.Value)
             {
+                // если пустая ячейка
                 if (e.GetFieldValue(e.Field, e.MinIndex) == null)
                 {
-                    e.Handled = true;
-                    return false;
-                }
-
-                var fields = GetFieldsByArea(PivotArea.RowArea);
-
-                if (e.MaxIndex >= e.MinIndex)
-                {
-                    var rec = e.Bounds;
-                    var width = 0;
-
-                    for (var i = e.Field.AreaIndex + 1; i <= fields.Select(f => f.AreaIndex).DefaultIfEmpty(0).Max(); i++)
+                    // определяем поле, в ячейке которого был текст и длину до этой ячейки (в обратную сторону)
+                    for (int i = e.Field.AreaIndex - 1; i >= 0; i--)
                     {
-                        var field = GetFieldsByArea(PivotArea.RowArea).First(f => f.AreaIndex == i);
-                        if (GetFieldValue(field, e.MinIndex) == null)
-                        {
-                            width += field.Width;
-                        }
-                        else
+                        var field = GetFieldByArea(PivotArea.RowArea, i);
+                        if (field == null)
                         {
                             break;
                         }
-                    }
-                    rec.Width += width;
-                    if (width > 0)
-                    {
-                        e.Info.Bounds = rec;
-                        rec.Inflate(-3, 0);
-                        e.Info.CaptionRect = rec;
+                        if (GetFieldValue(field, e.MinIndex) == null)
+                        {
+                            previousWidth += field.Width;
+                        }
+                        else
+                        {
+                            previousWidth += field.Width;
+                            lastFieldWithValue = field;
+                            break;
+                        }
                     }
                 }
-                var size = e.Info.Graphics.MeasureString(e.DisplayText, e.Info.Appearance.Font);
-                e.Info.Caption = (size.Width > e.Info.CaptionRect.Width) && TreeMode ? "" : e.DisplayText;
-                e.Painter.DrawObject(e.Info);
-                e.Handled = true;
+
+                // определяем длину далее следующих пустых ячеек
+                for (int i = e.Field.AreaIndex + 1; i < GetFieldsByArea(PivotArea.RowArea).Count; i++)
+                {
+                    var field = GetFieldByArea(PivotArea.RowArea, i);
+                    if (GetFieldValue(field, e.MinIndex) == null)
+                    {
+                        additionalWidth += field.Width;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
             }
-            return true;
+
+            // меняется начало ячейки для прорисовки и её длина 
+            rec.Width += previousWidth;
+            rec.X -= previousWidth;
+            rec.Width += additionalWidth;
+
+            return rec;
         }
+
+        private void DrawElementText(PivotCustomDrawFieldValueEventArgs e, Rectangle newRectangle, string displayText)
+        {
+            // смещения, для точной отрисовки границ
+            if ((e.Field != null && GetFieldByArea(PivotArea.RowArea, e.Field.AreaIndex + 1) == null) || e.ValueType == PivotGridValueType.CustomTotal
+                || e.ValueType == PivotGridValueType.GrandTotal
+                || (e.Field != null && IsObjectCollapsed(e.Field, e.MinIndex)))
+            {
+                newRectangle.Width -= 1;
+            }
+            newRectangle.Y -= 1;
+
+            Rectangle captionRect = newRectangle;
+            captionRect.Inflate(-2, -2);
+            // сдвигает текст если есть индикатор Collapse/Expand
+            if (e.Field != null && e.ValueType != PivotGridValueType.CustomTotal && e.Field.Options.AllowExpand != DefaultBoolean.False)
+            {
+                captionRect.Inflate(-14, 0);
+            }
+
+            e.Graphics.FillRectangle(e.ValueType == PivotGridValueType.Value ? cellBackColorSolidBrush : customTotalCellBackColorSolidBrush, newRectangle);
+            e.Graphics.DrawRectangle(linesBackColorPen, newRectangle);
+
+            var recCell = new Rectangle(captionRect.X, captionRect.Y, captionRect.Width, captionRect.Height);
+            if (e.ValueType != PivotGridValueType.Value)
+            {
+                if (totalFont == null)
+                {
+                    totalFont = new Font(e.Info.Appearance.Font.FontFamily, e.Info.Appearance.Font.Size, FontStyle.Bold);
+                }
+                // выделяем итоги жирным шрифтом
+                e.Appearance.DrawString(e.GraphicsCache, displayText, recCell, totalFont, e.Info.Appearance.GetStringFormat());
+            }
+            else
+            {
+                StringFormat stringFormat = new StringFormat();
+                e.Appearance.DrawString(e.GraphicsCache, displayText, recCell, stringFormat);
+            }
+            e.Painter.DrawIndicator(e.Info);
+        }
+
 
         #endregion Private methods
     }
