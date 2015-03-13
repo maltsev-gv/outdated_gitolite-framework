@@ -2,5 +2,5 @@
 
  [assembly: AssemblyCompany("iiko")]
  [assembly: AssemblyCopyright("Copyright © iiko")]
- [assembly: AssemblyVersion("0.0.0.0")]
- [assembly: AssemblyFileVersion("0.0.0.0")]     
+ [assembly: AssemblyVersion("4.0.2019.0")]
+ [assembly: AssemblyFileVersion("4.0.2019.0")]     
