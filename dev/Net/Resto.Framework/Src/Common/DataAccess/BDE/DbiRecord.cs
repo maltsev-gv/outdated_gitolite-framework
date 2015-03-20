@@ -73,6 +73,14 @@ namespace Resto.Framework.Common.DataAccess.BDE
             get { return record; }
         }
 
+        /// <summary>
+        /// Возвращает True, если есть связь с БД.
+        /// </summary>
+        public bool IsActive
+        {
+            get { return Cursor.RawCursor.Handle != IntPtr.Zero; }
+        }
+
         #endregion Properties
 
         #region Methods
