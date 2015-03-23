@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
 using JetBrains.Annotations;
-using Resto.Framework.Data;
 using Wintellect.PowerCollections;
 
 namespace Resto.Framework.Common
@@ -29,11 +28,6 @@ namespace Resto.Framework.Common
             list.ForEach(listElement => dic.Add(selectKeyPredicate(listElement), listElement));
         }
 
-        public static void AddRange<TValue>(this Dictionary<Guid, TValue> dic, IEnumerable<TValue> list) where TValue : Entity
-        {
-            dic.AddRange(list, value => value.Id);
-        }
-
         /// <summary>
         /// Заменить содержимое словаря.
         /// </summary>
@@ -48,11 +42,6 @@ namespace Resto.Framework.Common
         {
             dic.Clear();
             dic.AddRange(list, selectKeyPredicate);
-        }
-
-        public static void Set<TValue>([NotNull] this Dictionary<Guid, TValue> dic, [NotNull] IEnumerable<TValue> list) where TValue : Entity
-        {
-            dic.Set(list, value => value.Id);
         }
 
         public static void Remove<TKey, TValue>(this Dictionary<TKey, TValue> dic,
