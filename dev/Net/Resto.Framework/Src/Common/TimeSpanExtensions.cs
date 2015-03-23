@@ -52,6 +52,11 @@ namespace Resto.Framework.Common
             return new TimeSpan(0, 0, Convert.ToInt32(Math.Round(timeSpan.TotalSeconds, MidpointRounding.AwayFromZero)));
         }
 
+        public static TimeSpan Multiply(this TimeSpan timeSpan, int multiplier)
+        {
+            return TimeSpan.FromTicks(timeSpan.Ticks * multiplier);
+        }
+
         /// <summary>
         /// Представление интервала времени в виде строки "X г. Y мес Z д."
         /// </summary>

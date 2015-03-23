@@ -103,8 +103,8 @@ namespace Resto.Framework.Common.Currency
                   {
                       IsoName = "RUBIIKONET",
                       CentName = "коп.",
-                      ShortName = "руб. iiko.NET",
-                      ShortNameForGui = "р. iiko.NET",
+                      ShortName = "руб. Platius",
+                      ShortNameForGui = "р. Platius",
                       ShowCurrency = true,
                       ShowCurrencyAfterSum = true,
                       ShowFractionalPart = true,

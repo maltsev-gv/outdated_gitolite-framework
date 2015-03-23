@@ -30,7 +30,7 @@ namespace Resto.Framework.Common
 
         #region Fields
 
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof (GuiUtil));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(GuiUtil));
 
         public static ShowErrorFormDelegate ShowErrorForm;
 
@@ -190,6 +190,17 @@ namespace Resto.Framework.Common
         {
             return ShowConfirmationDialog(owner, message, Resources.DefaultConfirmationDialogCaption,
                 confirmButtonCaption);
+        }
+
+        /// <summary>
+        /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения и отмены можно менять.
+        /// </summary>
+        public static DialogResult ShowConfirmationDialog(IWin32Window owner, string text, string caption,
+            string confirmButtonCaption, string cancelButtonCaption)
+        {
+            return ShowMessageBox(owner, text, caption, new[] { DialogResult.OK, DialogResult.Cancel },
+                MessageBoxIcon.Question, DialogResult.OK, DialogResult.Cancel,
+                new Dictionary<DialogResult, string> { { DialogResult.OK, confirmButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
         }
 
         /// <summary>
@@ -357,24 +368,24 @@ namespace Resto.Framework.Common
         /// <param name="defaultButton">Индекс кнопки по умолчанию в массиве <see cref="buttons"/></param>
         /// <returns>Результат нажатия</returns>
         public static DialogResult ShowMessageBox(
-            IWin32Window owner, 
-            string text, 
+            IWin32Window owner,
+            string text,
             string caption,
-            DialogResult[] buttons, 
-            Icon icon, 
+            DialogResult[] buttons,
+            Icon icon,
             int defaultButton)
         {
             using (var form = new XtraMessageBoxForm())
             {
                 form.KeyDown +=
                     (sender, e) =>
+                    {
+                        if (e.KeyCode == Keys.Escape)
                         {
-                            if (e.KeyCode == Keys.Escape)
-                            {
-                                form.DialogResult = DialogResult.No;
-                                form.Close();
-                            }
-                        };
+                            form.DialogResult = DialogResult.No;
+                            form.Close();
+                        }
+                    };
 
                 var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
 
@@ -584,7 +595,7 @@ namespace Resto.Framework.Common
                 }
 
                 return (int)Math.Round((dpi * 100) / (decimal)96);
-            }    
+            }
         }
 
         #endregion
