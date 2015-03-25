@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Resto.Framework.Common.Currency
 {
@@ -55,7 +56,9 @@ namespace Resto.Framework.Common.Currency
         /// Номинал минимальной купюры/монеты. До этого значения округляются стоимости.
         /// Если 0, то округление не выполняется.
         /// </summary>
-        decimal MinimumDenomination { get; set; }
+        [Obsolete]
+        decimal FakeMinimumDenomination { get; set; }
+        decimal? MinimumDenomination { get; set; }
 
         /// <summary>
         /// Код валюты

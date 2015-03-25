@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Resto.Framework.Common.Currency
@@ -18,7 +19,13 @@ namespace Resto.Framework.Common.Currency
             public bool ShowCurrency { get; set; }
             public bool ShowCurrencyAfterSum { get; set; }
             public List<int> Denominations { get; set; }
-            public decimal MinimumDenomination { get; set; }
+            [Obsolete]
+            public decimal FakeMinimumDenomination
+            {
+                get { return MinimumDenomination.GetValueOrDefault(); }
+                set { MinimumDenomination = value; }
+            }
+            public decimal? MinimumDenomination { get; set; }
             public string Code { get; set; }
         }
 

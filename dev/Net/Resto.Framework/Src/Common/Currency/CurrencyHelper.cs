@@ -291,7 +291,7 @@ namespace Resto.Framework.Common.Currency
 
         public static decimal CurrentCurrencyMinimumDenomination
         {
-            get { return CurrencyProvider.Currency.MinimumDenomination; }
+            get { return CurrencyProvider.Currency.FakeMinimumDenomination; }
         }
 
         public static ICollection<int> CurrencyDenominations
@@ -344,7 +344,7 @@ namespace Resto.Framework.Common.Currency
 
         public static decimal CurrencySpecificMoneyRound(this decimal money, ICurrency currency)
         {
-            return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
+            return money.MoneyRound(currency.FractionalPartLength(), currency.FakeMinimumDenomination);
         }
 
         /// <summary>
@@ -505,8 +505,8 @@ namespace Resto.Framework.Common.Currency
                                            : Math.Min(currency.FractionalPartLength(), 0);
 
             return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrWhiteSpace()
-                       ? money.MoneyToStringWithCulture(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum, cultureInfo)
-                       : money.MoneyToStringWithCulture(fractionalPartLength, currency.MinimumDenomination, cultureInfo);
+                       ? money.MoneyToStringWithCulture(fractionalPartLength, currency.FakeMinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum, cultureInfo)
+                       : money.MoneyToStringWithCulture(fractionalPartLength, currency.FakeMinimumDenomination, cultureInfo);
         }
 
         /// <summary>
@@ -567,7 +567,7 @@ namespace Resto.Framework.Common.Currency
 
         public static string MoneyToStringForPrint(this decimal money, ICurrency currency)
         {
-            return money.MoneyToStringForPrint(currency.FractionalPartLength(), currency.MinimumDenomination);
+            return money.MoneyToStringForPrint(currency.FractionalPartLength(), currency.FakeMinimumDenomination);
         }
 
         /// <summary>
