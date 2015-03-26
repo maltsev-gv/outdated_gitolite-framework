@@ -162,7 +162,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
         {
             private readonly bool withHasDefaultValueAttribute;
             private readonly bool withNotNullAttribute;
-            private readonly bool isDefaultValue;
+            private readonly bool dontSerializeNullValue;
 
             [NotNull]
             private readonly Type defaultType;
@@ -176,7 +176,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
 
                 withHasDefaultValueAttribute = fieldInfo.IsDefined(typeof(HasDefaultValueAttribute), false);
                 withNotNullAttribute = fieldInfo.IsDefined(typeof(NotNullAttribute), false);
-                isDefaultValue = fieldInfo.IsDefined(typeof(DontSerializeIfDefaultValueAttribute), false);
+                dontSerializeNullValue = fieldInfo.IsDefined(typeof(DontSerializeIfDefaultValueAttribute), false);
 
                 var defaultTypeAttribute = fieldInfo
                     .GetCustomAttributes(typeof(DefaultTypeAttribute), false)
@@ -203,7 +203,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers.Wrappers
                 Debug.Assert(context != null);
 
                 var value = GetValue(obj);
-                if (value == null && isDefaultValue)
+                if (value == null && dontSerializeNullValue)
                     return;
 
                 Serializer.WriteElement(Name, writer, defaultType, value, false, context, SerializationMetadata);
