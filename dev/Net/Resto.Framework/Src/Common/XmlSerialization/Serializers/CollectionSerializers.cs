@@ -3,7 +3,7 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    internal sealed class SetSerializer<T> : BaseCollectionSerializer<Set<T>, T>
+    internal sealed class SetSerializer<T> : BaseCollectionSerializer<HashSet<T>, T>
     {
         protected override bool ByValue
         {

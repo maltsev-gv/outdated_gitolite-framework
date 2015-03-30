@@ -149,7 +149,7 @@ namespace Resto.Framework.Common.XmlSerialization
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ByValueList<>))
                 return CreateGenericTypeSerializer(typeof(ByValueListSerializer<>), genericArguments);
 
-            if (isGenericType && type.GetGenericTypeDefinition() == typeof(Set<>))
+            if (isGenericType && type.GetGenericTypeDefinition() == typeof(HashSet<>))
                 return CreateGenericTypeSerializer(typeof(SetSerializer<>), genericArguments);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>))
@@ -202,7 +202,7 @@ namespace Resto.Framework.Common.XmlSerialization
             Debug.Assert(type != null);
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ICollection<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ByValueList<>));
-            Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(Set<>));
+            Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(HashSet<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ImmutableSingleValueOptimizedListSerializer<>));
 
             return typeof(ICollection).IsAssignableFrom(type)
@@ -215,7 +215,7 @@ namespace Resto.Framework.Common.XmlSerialization
             Debug.Assert(type != null);
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ICollection<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ByValueList<>));
-            Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(Set<>));
+            Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(HashSet<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ImmutableSingleValueOptimizedListSerializer<>));
 
 
