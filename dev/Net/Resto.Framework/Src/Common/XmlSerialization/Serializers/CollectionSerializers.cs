@@ -3,27 +3,9 @@ using Resto.Framework.Data;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    internal sealed class SetSerializer<T> : BaseCollectionSerializer<Set<T>, T>
-    {
-        protected override bool ByValue
-        {
-            get { return false; }
-        }
-
-        protected override bool AllowNullItems
-        {
-            get { return false; }
-        }
-    }
-
     internal sealed class ByValueListSerializer<T> : BaseCollectionSerializer<ByValueList<T>, T> where T : PersistedEntity
     {
         protected override bool ByValue
-        {
-            get { return true; }
-        }
-
-        protected override bool AllowNullItems
         {
             get { return true; }
         }
@@ -34,11 +16,6 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         protected override bool ByValue
         {
             get { return false; }
-        }
-
-        protected override bool AllowNullItems
-        {
-            get { return true; }
         }
     }
 }

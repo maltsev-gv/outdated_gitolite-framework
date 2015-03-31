@@ -620,7 +620,6 @@
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
-    <Compile Include="Src\Common\Set.cs" />
     <Compile Include="Src\Common\XML\XmlHelper.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>

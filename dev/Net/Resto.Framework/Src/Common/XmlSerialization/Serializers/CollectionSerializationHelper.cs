@@ -42,7 +42,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         public static TCollection ReadElementContent<TCollection, TItem>([NotNull] XmlReader reader, bool deserializeByValue,
-            [NotNull] IDeserializationContext context, SerializationMetadata metadata, [NotNull] SerializerWrapper<TItem> itemSerializer, bool allowNullItems)
+            [NotNull] IDeserializationContext context, SerializationMetadata metadata, [NotNull] SerializerWrapper<TItem> itemSerializer)
             where TCollection : class, ICollection<TItem>, new()
         {
             if (reader == null)
@@ -51,7 +51,6 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 throw new ArgumentNullException("context");
             if (itemSerializer == null)
                 throw new ArgumentNullException("itemSerializer");
-
 
             var result = new TCollection();
 
@@ -72,16 +71,8 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                             ? itemSerializer.ReadElement(reader, deserializeByValue, context, SerializationMetadata.Empty)
                             : itemSerializer.ReadElement(reader, defaultItemType, deserializeByValue, context, SerializationMetadata.Empty);
 
-                        // ReSharper disable CompareNonConstrainedGenericWithNull
-                        if (!allowNullItems && item == null)
-                        // ReSharper restore CompareNonConstrainedGenericWithNull
-                        {
-                            Serializer.LogWrapper.Log.Warn("Null element in collection which does not supports nulls: " + typeof(TItem));
-                        }
-                        else
-                        {
-                            result.Add(item);
-                        }
+                        result.Add(item);
+                        
                         break;
 
                     case XmlNodeType.EndElement:
