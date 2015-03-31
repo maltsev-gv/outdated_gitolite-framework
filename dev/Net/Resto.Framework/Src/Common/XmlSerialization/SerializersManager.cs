@@ -149,9 +149,6 @@ namespace Resto.Framework.Common.XmlSerialization
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ByValueList<>))
                 return CreateGenericTypeSerializer(typeof(ByValueListSerializer<>), genericArguments);
 
-            if (isGenericType && type.GetGenericTypeDefinition() == typeof(HashSet<>))
-                return CreateGenericTypeSerializer(typeof(SetSerializer<>), genericArguments);
-
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>))
                 return CreateGenericTypeSerializer(typeof(GenericICollectionSerializer<>), genericArguments);
 

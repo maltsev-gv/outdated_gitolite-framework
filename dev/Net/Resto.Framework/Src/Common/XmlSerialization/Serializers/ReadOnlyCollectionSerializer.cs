@@ -34,7 +34,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
         public override ReadOnlyCollection<T> ReadElementContent(XmlReader reader, bool byValue, IDeserializationContext context, SerializationMetadata metadata)
         {
-            return CollectionSerializationHelper.ReadElementContent<List<T>, T>(reader, byValue, context, metadata, itemSerializer, true).ToArray().AsReadOnly();
+            return CollectionSerializationHelper.ReadElementContent<List<T>, T>(reader, byValue, context, metadata, itemSerializer).ToArray().AsReadOnly();
         }
 
         public override string ToDebugString(ReadOnlyCollection<T> value, int depth)
