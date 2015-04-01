@@ -1,31 +1,65 @@
 ﻿using System;
+
+using JetBrains.Annotations;
+
 using Microsoft.Practices.Unity;
+
 using Moq;
+
 using Resto.Framework.Common;
 
 namespace Resto.Framework.Testing.Aspects
 {
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
-    public class UnityMockAttribute : Attribute
+    public abstract class UnityMockAttribute : TestActionAttribute
     {
-        public Type Type { get; private set; }
-        public DefaultValue DefaultValue { get; set; }
+        private readonly Type type;
+        private object mockObject;
 
-        public UnityMockAttribute(Type type)
+        protected UnityMockAttribute([NotNull] Type type)
         {
-            Type = type;
-            DefaultValue = DefaultValue.Empty;
+            if (type == null)
+                throw new ArgumentNullException("type");
+
+            this.type = type;
         }
 
-        internal virtual IUnityContainer GetContainer()
+        internal abstract IUnityContainer GetContainer();
+
+        protected internal sealed override void BeforeTest(MockFactory mockery)
+        {
+            var mock = mockery.Create(type);
+            mock.DefaultValue = DefaultValue.Empty;
+
+            mockObject = mock.Object;
+
+            GetContainer().RegisterInstance(type, mockObject);
+        }
+
+        protected internal sealed override void AfterTest()
+        {
+            GetContainer().Teardown(mockObject);
+            mockObject = null;
+        }
+    }
+
+    public sealed class UnityDefaultContainerMockAttribute : UnityMockAttribute
+    {
+        public UnityDefaultContainerMockAttribute([NotNull] Type type)
+            : base(type)
+        {}
+
+        internal override IUnityContainer GetContainer()
         {
             return UnityHelper.GetDefaultContainer();
         }
     }
 
-    public sealed class UnityFactoryMockAttribute : UnityMockAttribute
+    public sealed class UnityFactoryContainerMockAttribute : UnityMockAttribute
     {
-        public UnityFactoryMockAttribute(Type type) : base(type) { }
+        public UnityFactoryContainerMockAttribute([NotNull] Type type)
+            : base(type)
+        {}
 
         internal override IUnityContainer GetContainer()
         {
