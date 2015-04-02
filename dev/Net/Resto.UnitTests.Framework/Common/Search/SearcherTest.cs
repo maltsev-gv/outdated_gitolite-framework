@@ -13,7 +13,7 @@ using Resto.Framework.Testing.MoqExtensions;
 namespace Resto.UnitTests.Framework.Common.Search
 {
     [TestFixture]
-    [UnityFactoryMock(typeof(ILogFactory))]
+    [UnityFactoryContainerMock(typeof(ILogFactory))]
     public sealed class SearcherTest : TestFixtureBase
     {
         protected override void SetUp()

@@ -15,7 +15,7 @@ namespace Resto.Framework.Common
         /// Метод, деинициализирующий все, созданные к моменту вызова lazy.
         /// Предназначен только для использования в тестах для деинициализации созданных
         /// lazy между тестами.
-        /// Вызвается посредством рефлексии в Resto.Framework.Testing.NUnitAddin.ResetLazyObjectAspect.
+        /// Вызвается посредством рефлексии в Resto.Framework.Testing.TestFixtureBase.BaseTearDown().
         /// При изменении имени метода нужно изменить также строковые имена во всех неявных использованиях.
         /// </summary>
         /// <remarks>
