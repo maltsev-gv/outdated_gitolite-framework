@@ -76,6 +76,7 @@
     <Compile Include="Aspects\MockUiDispatcherAttribute.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Aspects\TestActionAttribute.cs" />
     <Compile Include="Aspects\UnityMockAttribute.cs" />
     <Compile Include="CallOrder.cs" />
     <Compile Include="EnumerableAssert.cs" />

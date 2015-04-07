@@ -32,7 +32,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
         public override T[] ReadElementContent(XmlReader reader, bool byValue, IDeserializationContext context, SerializationMetadata metadata)
         {
-            return CollectionSerializationHelper.ReadElementContent<List<T>, T>(reader, byValue, context, metadata, itemSerializer, true).ToArray();
+            return CollectionSerializationHelper.ReadElementContent<List<T>, T>(reader, byValue, context, metadata, itemSerializer).ToArray();
         }
 
         public override string ToDebugString(T[] value, int depth)
