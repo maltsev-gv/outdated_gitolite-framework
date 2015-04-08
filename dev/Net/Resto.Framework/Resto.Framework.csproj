@@ -927,9 +927,12 @@
     </Compile>
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
-    <Compile Include="Src\Common\UiDispatcher.DispatcherScheduler.cs" />
-    <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
-    <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs" />
+    <Compile Include="Src\Common\UiDispatcher.DispatcherScheduler.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\XmlSerialization\ArgumentsSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\BaseAtomSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\BaseCollectionSerializer.cs" />
@@ -1010,7 +1013,9 @@
     <Compile Include="Src\Common\TaskUtils.cs" />
     <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
     <Compile Include="Src\Common\Text\EncodingsManager.cs" />
-    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
+    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
@@ -1030,7 +1035,9 @@
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.ISearchTokenProcessor.cs" />
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
-    <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
+    <Compile Include="Src\Common\UiDispatcher.Tasks.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\WinApi.Credentials.cs" />
     <Compile Include="Src\Common\WinApi.General.cs" />
     <Compile Include="Src\Common\XML\NotInCacheException.cs" />
