@@ -16,6 +16,7 @@ namespace Resto.Framework.Common.CardProcessor
 
         string ComIikoCardPort { get; set; }
         int? ComCardReaderBaudrate { get; set; }
+        string ComCardReaderTrackPattern { get; set; }
         int? ComCardReaderMinBytes { get; set; }
         string ComCardReaderPrefix { get; set; }
         string ComCardReaderSuffix { get; set; }
