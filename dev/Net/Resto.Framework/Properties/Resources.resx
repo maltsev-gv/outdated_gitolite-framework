@@ -459,5 +459,7 @@
   <data name="SecondShortText" xml:space="preserve">
     <value>сек.</value>
   </data>
-    
+  <data name="CardProcessorInvalidPattern" xml:space="preserve">
+    <value>Некорректный шаблон для считывателя карт</value>
+  </data>
 </root>
