@@ -13,7 +13,7 @@ namespace Resto.Framework.Common
     public static class TaskUtils
     {
         private static readonly Task CompletedTask = ToCompletedTask<object>(null);
-        private static readonly Task CanceledTask = CreateCancelledTask<object>();
+        private static readonly Task CanceledTask = CreateCanceledTask<object>();
 
         /// <summary>
         /// Создаёт консолидированную задачу, объединяющую все задачи из <paramref name="tasks"/>.
@@ -208,13 +208,45 @@ namespace Resto.Framework.Common
             if (task == null)
                 throw new ArgumentNullException("task");
 
-            if (Equals(task.AsyncState, state))
+            if (ReferenceEquals(task.AsyncState, state))
                 return task;
 
             var tcs = new TaskCompletionSource<T>(state);
-            task.ContinueWith(x => tcs.TrySetResult(x.Result), TaskContinuationOptions.OnlyOnRanToCompletion);
-            task.ContinueWith(x => tcs.TrySetException(x.Exception), TaskContinuationOptions.OnlyOnFaulted);
-            task.ContinueWith(_ => tcs.TrySetCanceled(), TaskContinuationOptions.OnlyOnCanceled);
+            task.ContinueWith(t =>
+            {
+                if (t.IsFaulted)
+                    tcs.SetException(t.Exception.InnerExceptions);
+                else if (t.IsCanceled)
+                    tcs.SetCanceled();
+                else
+                    tcs.SetResult(t.Result);
+            }, TaskScheduler.Default);
+            return tcs.Task;
+        }
+
+        /// <summary>
+        /// При создании продолжений с помощью ContinueWith невозможно передать состояние, состояние родительской задачи теряется.
+        /// Перегрузки ContinueWith, принимающие state, появились в .NET 4.5, соответственно, с переходом на 4.5 этот метод следует удалить.
+        /// </summary>
+        [NotNull]
+        public static Task WrapWithState([NotNull] this Task task, [CanBeNull] object state)
+        {
+            if (task == null)
+                throw new ArgumentNullException("task");
+
+            if (ReferenceEquals(task.AsyncState, state))
+                return task;
+
+            var tcs = new TaskCompletionSource<object>(state);
+            task.ContinueWith(t =>
+            {
+                if (t.IsFaulted)
+                    tcs.SetException(t.Exception.InnerExceptions);
+                else if (t.IsCanceled)
+                    tcs.SetCanceled();
+                else
+                    tcs.SetResult(null);
+            }, TaskScheduler.Default);
             return tcs.Task;
         }
 
@@ -264,7 +296,7 @@ namespace Resto.Framework.Common
         /// <returns>Завершённая задача в статусе <see cref="TaskStatus.Canceled"/>.</returns>
         [NotNull]
         [Pure]
-        public static Task<T> CreateCancelledTask<T>([CanBeNull] object state = null)
+        public static Task<T> CreateCanceledTask<T>([CanBeNull] object state = null)
         {
             var tcs = new TaskCompletionSource<T>(state);
             tcs.SetCanceled();
@@ -293,108 +325,6 @@ namespace Resto.Framework.Common
             var tcs = new TaskCompletionSource<T>(state);
             tcs.SetException(exception);
             return tcs.Task;
-        }
-
-        [NotNull]
-        public static IAsyncResult ToAPM<TResult>([NotNull] this Task<TResult> task, AsyncCallback callback, object state)
-        {
-            if (task == null)
-                throw new ArgumentNullException("task");
-
-            if (task.AsyncState == state)
-            {
-                if (callback != null)
-                    task.ContinueWith(_ => callback(task), TaskScheduler.Default);
-
-                return task;
-            }
-
-            var tcs = new TaskCompletionSource<TResult>(state);
-            task.ContinueWith(_ =>
-            {
-                if (task.IsFaulted)
-                    tcs.SetException(task.Exception.InnerExceptions);
-                else if (task.IsCanceled)
-                    tcs.SetCanceled();
-                else
-                    tcs.SetResult(task.Result);
-
-                if (callback != null)
-                    callback(tcs.Task);
-
-            }, TaskScheduler.Default);
-            return tcs.Task; 
-        }
-
-        [NotNull]
-        public static IAsyncResult ToAPM([NotNull] this Task task, AsyncCallback callback, object state)
-        {
-            if (task == null)
-                throw new ArgumentNullException("task");
-
-            if (task.AsyncState == state)
-            {
-                if (callback != null)
-                    task.ContinueWith(_ => callback(task), TaskScheduler.Default);
-
-                return task;
-            }
-
-            var tcs = new TaskCompletionSource<object>(state);
-            task.ContinueWith(_ =>
-            {
-                if (task.IsFaulted)
-                    tcs.SetException(task.Exception.InnerExceptions);
-                else if (task.IsCanceled)
-                    tcs.SetCanceled();
-                else
-                    tcs.SetResult(null);
-
-                if (callback != null)
-                    callback(tcs.Task);
-
-            }, TaskScheduler.Default);
-            return tcs.Task;
-        }
-
-        public static TResult EndAPMOperation<TResult>([NotNull] this IAsyncResult asyncResult)
-        {
-            if (asyncResult == null)
-                throw new ArgumentNullException("asyncResult");
-
-            var task = (Task<TResult>)asyncResult;
-
-            try
-            {
-                return task.Result;
-            }
-            catch (AggregateException e)
-            {
-                if (e.InnerExceptions.Count == 1)
-                    throw e.InnerException.PrepareForRethrow();
-
-                throw;
-            }
-        }
-
-        public static void EndAPMOperation([NotNull] this IAsyncResult asyncResult)
-        {
-            if (asyncResult == null)
-                throw new ArgumentNullException("asyncResult");
-
-            var task = (Task)asyncResult;
-
-            try
-            {
-                task.Wait();
-            }
-            catch (AggregateException e)
-            {
-                if (e.InnerExceptions.Count == 1)
-                    throw e.InnerException.PrepareForRethrow();
-
-                throw;
-            }
         }
     }
 }

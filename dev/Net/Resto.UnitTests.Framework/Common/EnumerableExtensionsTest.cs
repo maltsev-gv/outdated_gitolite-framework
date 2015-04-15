@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -343,7 +343,7 @@ namespace Resto.UnitTests.Framework.Common
         }
 
         [Test]
-        [Ignore("Тест производительности.")]
+        [Ignore("РўРµСЃС‚ РїСЂРѕРёР·РІРѕРґРёС‚РµР»СЊРЅРѕСЃС‚Рё.")]
         public void BinaryOrderBy_Perfomance()
         {
             const int count = 1000000;
@@ -392,7 +392,7 @@ namespace Resto.UnitTests.Framework.Common
 
             Func<TestData, bool> notSelector = i => !selector(i);
             var falseCount = source.Count(notSelector);
-            // вначале должны идти falseCount объектов для которых selector == false (notSelector == true)
+            // РІРЅР°С‡Р°Р»Рµ РґРѕР»Р¶РЅС‹ РёРґС‚Рё falseCount РѕР±СЉРµРєС‚РѕРІ РґР»СЏ РєРѕС‚РѕСЂС‹С… selector == false (notSelector == true)
             Assert.AreEqual(falseCount, ordered.Take(falseCount).Count(notSelector));
         }
 
@@ -457,16 +457,18 @@ namespace Resto.UnitTests.Framework.Common
 
             Assert.AreEqual(7, result.Count);
 
-            var empty = Maybe<RefType>.Empty;
+            var expected = new List<Pair<Maybe<RefType>, Maybe<RefType>>>
+            {
+                new Pair<Maybe<RefType>, Maybe<RefType>>(outer[0], Maybe<RefType>.Empty),
+                new Pair<Maybe<RefType>, Maybe<RefType>>(outer[1], inner[0]),
+                new Pair<Maybe<RefType>, Maybe<RefType>>(outer[1], inner[2]),
+                new Pair<Maybe<RefType>, Maybe<RefType>>(outer[2], inner[1]),
+                new Pair<Maybe<RefType>, Maybe<RefType>>(outer[3], inner[0]),
+                new Pair<Maybe<RefType>, Maybe<RefType>>(outer[3], inner[2]),
+                new Pair<Maybe<RefType>, Maybe<RefType>>(Maybe<RefType>.Empty, inner[3])
+            };
 
-
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[0], empty), result[0]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[1], inner[0]), result[1]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[1], inner[2]), result[2]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[2], inner[1]), result[3]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[3], inner[0]), result[4]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(outer[3], inner[2]), result[5]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, Maybe<RefType>>(empty, inner[3]), result[6]);
+            CollectionAssert.AreEqual(expected, result);
         }
 
         [Test]
@@ -507,15 +509,17 @@ namespace Resto.UnitTests.Framework.Common
 
             Assert.AreEqual(6, result.Count);
 
-            var empty = Maybe<RefType>.Empty;
+            var expected = new List<Pair<RefType, Maybe<RefType>>>
+            {
+                new Pair<RefType, Maybe<RefType>>(outer[0], Maybe<RefType>.Empty),
+                new Pair<RefType, Maybe<RefType>>(outer[1], inner[0]),
+                new Pair<RefType, Maybe<RefType>>(outer[1], inner[2]),
+                new Pair<RefType, Maybe<RefType>>(outer[2], inner[1]),
+                new Pair<RefType, Maybe<RefType>>(outer[3], inner[0]),
+                new Pair<RefType, Maybe<RefType>>(outer[3], inner[2])
+            };
 
-
-            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[0], empty), result[0]);
-            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[1], inner[0]), result[1]);
-            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[1], inner[2]), result[2]);
-            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[2], inner[1]), result[3]);
-            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[3], inner[0]), result[4]);
-            Assert.AreEqual(new Pair<RefType, Maybe<RefType>>(outer[3], inner[2]), result[5]);
+            CollectionAssert.AreEqual(expected, result);
         }
 
         [Test]
@@ -556,15 +560,17 @@ namespace Resto.UnitTests.Framework.Common
 
             Assert.AreEqual(6, result.Count);
 
-            var empty = Maybe<RefType>.Empty;
+            var expected = new List<Pair<Maybe<RefType>, RefType>>
+            {
+                new Pair<Maybe<RefType>, RefType>(outer[1], inner[0]),
+                new Pair<Maybe<RefType>, RefType>(outer[1], inner[2]),
+                new Pair<Maybe<RefType>, RefType>(outer[2], inner[1]),
+                new Pair<Maybe<RefType>, RefType>(outer[3], inner[0]),
+                new Pair<Maybe<RefType>, RefType>(outer[3], inner[2]),
+                new Pair<Maybe<RefType>, RefType>(Maybe<RefType>.Empty, inner[3])
+            };
 
-
-            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[1], inner[0]), result[0]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[1], inner[2]), result[1]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[2], inner[1]), result[2]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[3], inner[0]), result[3]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(outer[3], inner[2]), result[4]);
-            Assert.AreEqual(new Pair<Maybe<RefType>, RefType>(empty, inner[3]), result[5]);
+            CollectionAssert.AreEqual(expected, result);
         }
     }
 }
