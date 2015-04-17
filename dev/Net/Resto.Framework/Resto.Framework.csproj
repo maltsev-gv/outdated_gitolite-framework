@@ -306,6 +306,7 @@
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\StackDisposable.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
+    <Compile Include="Src\Common\Text\VisciiEncoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
