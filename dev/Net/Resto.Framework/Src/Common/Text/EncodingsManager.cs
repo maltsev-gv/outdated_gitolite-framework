@@ -56,19 +56,23 @@ namespace Resto.Framework.Text
                         if (!GetEncodingNonStd(codePageName, ref resultEncoding))
                         {
                             // Пробуем создать нестандартную кодировку 
-                            if (String.Compare(codePageName, ArmSCII8Encoding.Name, true) == 0)
+                            if (String.Compare(codePageName, ArmSCII8Encoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
                             {
                                 resultEncoding = new ArmSCII8Encoding();
                             }
-                            else if (String.Compare(codePageName, ArmSCII8aEncoding.Name, true) == 0)
+                            else if (String.Compare(codePageName, ArmSCII8aEncoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
                             {
                                 resultEncoding = new ArmSCII8aEncoding();
                             }
-                            else if (String.Compare(codePageName, VietnamEncoding.Name, true) == 0)
+                            else if (String.Compare(codePageName, VietnamEncoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
                             {
                                 resultEncoding = new VietnamEncoding();
                             }
-                            else if (String.Compare(codePageName, Arabic864Encoding.Name, true) == 0)
+                            else if (String.Compare(codePageName, VisciiEncoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
+                            {
+                                resultEncoding = new VisciiEncoding();
+                            }
+                            else if (String.Compare(codePageName, Arabic864Encoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
                             {
                                 resultEncoding = new Arabic864Encoding();
                             }
