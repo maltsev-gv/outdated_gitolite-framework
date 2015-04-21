@@ -56,23 +56,23 @@ namespace Resto.Framework.Text
                         if (!GetEncodingNonStd(codePageName, ref resultEncoding))
                         {
                             // Пробуем создать нестандартную кодировку 
-                            if (String.Compare(codePageName, ArmSCII8Encoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
+                            if (String.Equals(codePageName, ArmSCII8Encoding.Name, StringComparison.OrdinalIgnoreCase))
                             {
                                 resultEncoding = new ArmSCII8Encoding();
                             }
-                            else if (String.Compare(codePageName, ArmSCII8aEncoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
+                            else if (String.Equals(codePageName, ArmSCII8aEncoding.Name, StringComparison.OrdinalIgnoreCase))
                             {
                                 resultEncoding = new ArmSCII8aEncoding();
                             }
-                            else if (String.Compare(codePageName, VietnamEncoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
+                            else if (String.Equals(codePageName, VietnamEncoding.Name, StringComparison.OrdinalIgnoreCase))
                             {
                                 resultEncoding = new VietnamEncoding();
                             }
-                            else if (String.Compare(codePageName, VisciiEncoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
+                            else if (String.Equals(codePageName, VisciiEncoding.Name, StringComparison.OrdinalIgnoreCase))
                             {
                                 resultEncoding = new VisciiEncoding();
                             }
-                            else if (String.Compare(codePageName, Arabic864Encoding.Name, StringComparison.OrdinalIgnoreCase) == 0)
+                            else if (String.Equals(codePageName, Arabic864Encoding.Name, StringComparison.OrdinalIgnoreCase))
                             {
                                 resultEncoding = new Arabic864Encoding();
                             }
