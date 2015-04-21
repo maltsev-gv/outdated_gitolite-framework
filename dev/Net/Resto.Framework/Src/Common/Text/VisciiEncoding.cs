@@ -16,7 +16,7 @@ namespace Resto.Framework.Text
 
         #region Private Fields
 
-        private static readonly Dictionary<byte, char> ByteToChar = new Dictionary<byte, char>
+        private static readonly Dictionary<byte, char> MapBytesToUnicode = new Dictionary<byte, char>
             {
                 {0x80, '\u1EA0'},
                 {0x81, '\u1EAE'},
@@ -78,7 +78,6 @@ namespace Resto.Framework.Text
                 {0xB9, '\u1EF0'},
                 {0xBA, '\u1EE8'},
                 {0xBB, '\u1EEA'},
-                {0xBB, '\u1EEE'},
                 {0xBC, '\u1EEC'},
                 {0xBD, '\u01A1'},
                 {0xBE, '\u1EDB'},
@@ -89,9 +88,7 @@ namespace Resto.Framework.Text
                 {0xC3, '\u00C3'},
                 {0xC4, '\u1EA2'},
                 {0xC5, '\u0102'},
-                {0xC6, '\u1EB3'},
                 {0xC6, '\u1EB2'},
-                {0xC7, '\u1EB5'},
                 {0xC7, '\u1EB4'},
                 {0xC8, '\u00C8'},
                 {0xC9, '\u00C9'},
@@ -107,17 +104,13 @@ namespace Resto.Framework.Text
                 {0xD3, '\u00D3'},
                 {0xD4, '\u00D4'},
                 {0xD5, '\u1EA1'},
-                {0xD6, '\u1EF7'},
                 {0xD6, '\u1EF6'},
                 {0xD7, '\u1EEB'},
                 {0xD8, '\u1EED'},
                 {0xD9, '\u00D9'},
                 {0xDA, '\u00DA'},
-                {0xDB, '\u1EF9'},
                 {0xDB, '\u1EF8'},
-                {0xDC, '\u1EF5'},
                 {0xDC, '\u1EF4'},
-                {0xDD, '\u00FD'},
                 {0xDD, '\u00DD'},
                 {0xDE, '\u1EE1'},
                 {0xDF, '\u01B0'},
@@ -128,7 +121,6 @@ namespace Resto.Framework.Text
                 {0xE4, '\u1EA3'},
                 {0xE5, '\u0103'},
                 {0xE6, '\u1EEF'},
-                {0xE7, '\u1EAB'},
                 {0xE7, '\u1EAA'},
                 {0xE8, '\u00E8'},
                 {0xE9, '\u00E9'},
@@ -143,7 +135,6 @@ namespace Resto.Framework.Text
                 {0xF2, '\u00F2'},
                 {0xF3, '\u00F3'},
                 {0xF4, '\u00F4'},
-                {0xF4, '\u00F4'},
                 {0xF5, '\u00F5'},
                 {0xF6, '\u1ECF'},
                 {0xF7, '\u1ECD'},
@@ -155,7 +146,7 @@ namespace Resto.Framework.Text
                 {0xFE, '\u1EE3'},
             };
 
-        private static readonly Dictionary<char, byte> CharToByte = new Dictionary<char, byte>
+        private static readonly Dictionary<char, byte> MapUnicodeToBytes = new Dictionary<char, byte>
             {
                 {'\u00C0', 0xC0},
                 {'\u00C1', 0xC1},
@@ -184,7 +175,6 @@ namespace Resto.Framework.Text
                 {'\u00ED', 0xED},
                 {'\u00F2', 0xF2},
                 {'\u00F3', 0xF3},
-                {'\u00F4', 0xF4},
                 {'\u00F4', 0xF4},
                 {'\u00F5', 0xF5},
                 {'\u00F9', 0xF9},
@@ -392,7 +382,7 @@ namespace Resto.Framework.Text
             byte result;
             return value <= 0x7F
                 ? System.Convert.ToByte(value)
-                : CharToByte.TryGetValue(value, out result) ? result : UnknownCharCode;
+                : MapUnicodeToBytes.TryGetValue(value, out result) ? result : UnknownCharCode;
         }
 
         private static char ConvertByteToChar(byte value)
@@ -400,7 +390,7 @@ namespace Resto.Framework.Text
             char result;
             return value <= 0x7F
                 ? System.Convert.ToChar(value)
-                : ByteToChar.TryGetValue(value, out result) ? result : UnknownChar;
+                : MapBytesToUnicode.TryGetValue(value, out result) ? result : UnknownChar;
         }
 
         #endregion
