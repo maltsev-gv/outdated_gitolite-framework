@@ -18,7 +18,6 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         }
 
         protected abstract bool ByValue { get; }
-        protected abstract bool AllowNullItems { get; }
 
         [CanBeNull]
         public sealed override T DeepClone([CanBeNull] T value, bool byValue, [NotNull] IDeserializationContext context)
@@ -46,7 +45,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
         public sealed override T ReadElementContent([NotNull] XmlReader reader, bool byValue, [NotNull] IDeserializationContext context, SerializationMetadata metadata)
         {
-            return CollectionSerializationHelper.ReadElementContent<T, TItem>(reader, ByValue, context, metadata, itemSerializer, AllowNullItems);
+            return CollectionSerializationHelper.ReadElementContent<T, TItem>(reader, ByValue, context, metadata, itemSerializer);
         }
 
         public sealed override string ToDebugString([NotNull] T value, int depth)
