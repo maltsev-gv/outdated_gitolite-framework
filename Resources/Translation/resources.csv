@@ -863,6 +863,9 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop3;0
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop1;0;миллим;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop2;0;миллима;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop3;0;миллимов;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiRUB;0;р.;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiEUR;0;евро;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiUSD;0;долл.;
 Net\Resto.Framework\Properties\Resources.resx|DefaultConfirmationDialogCaption;0;Подтверждение;
 Net\Resto.Framework\Properties\Resources.resx|Yes;0;Да;
 Net\Resto.Framework\Properties\Resources.resx|ErrorMessageCaption;0;Ошибка;

@@ -112,10 +112,10 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="RusNumber" xml:space="preserve">
     <value>Российский рубль</value>
@@ -2708,5 +2708,14 @@
   </data>
   <data name="CurrencyConverterTndKop3" xml:space="preserve">
     <value>миллимов</value>
+  </data>
+  <data name="ShortNameForGuiEUR" xml:space="preserve">
+    <value>евро</value>
+  </data>
+  <data name="ShortNameForGuiRUB" xml:space="preserve">
+    <value>р.</value>
+  </data>
+  <data name="ShortNameForGuiUSD" xml:space="preserve">
+    <value>долл.</value>
   </data>
 </root>

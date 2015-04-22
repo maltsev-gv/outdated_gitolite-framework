@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common.Currency
 {
@@ -278,6 +280,11 @@ namespace Resto.Framework.Common.Currency
         public static ICurrency GetBonusCurrencyByCurrencyIsoName(string isoName)
         {
             return availableBonusCurrencies[currenciesToBonusCurrenciesMapping[isoName]];
+        }
+
+        public static string GetLocalizedShortNameForGui(this ICurrency currency)
+        {
+            return CurrencyResources.ResourceManager.GetString("ShortNameForGui" + currency.IsoName) ?? currency.ShortNameForGui;
         }
     }
 }
