@@ -74,6 +74,19 @@ namespace Resto.Framework.UI.Common
             return base.ShowDialog();
         }
 
+        public static DialogResult ShowDialog(string caption, string message, bool supportsCancellation, Action action)
+        {
+            var dialog = new LongTaskDialog
+            {
+                SupportsCancellation = supportsCancellation,
+                Caption = caption,
+                MessageText = message
+            };
+
+            dialog.DoWork += (sender, e) => action();
+            return dialog.ShowDialog();
+        }
+
         public static DialogResult ShowDialog(bool supportsCancellation, Action<BackgroundWorkerWrapper> action, string caption = "", string message = "")
         {
             var dialog = new LongTaskDialog
