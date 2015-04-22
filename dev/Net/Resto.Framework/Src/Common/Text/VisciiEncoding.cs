@@ -4,11 +4,11 @@ using System.Text;
 
 namespace Resto.Framework.Text
 {
-    internal class VisciiEncoding : Encoding
+    internal sealed class VisciiEncoding : Encoding
     {
         #region Const
 
-        internal const string Name = "VISCII";
+        internal const string Name = "Viscii";
         private const byte UnknownCharCode = 0x3F;
         private const char UnknownChar = '?';
 
@@ -18,6 +18,12 @@ namespace Resto.Framework.Text
 
         private static readonly Dictionary<byte, char> MapBytesToUnicode = new Dictionary<byte, char>
             {
+                {0x02, '\u1EB2'},
+                {0x05, '\u1EB4'},
+                {0x06, '\u1EAA'},
+                {0x14, '\u1EF6'},
+                {0x19, '\u1EF8'},
+                {0x1E, '\u1EF4'},
                 {0x80, '\u1EA0'},
                 {0x81, '\u1EAE'},
                 {0x82, '\u1EB0'},
@@ -28,6 +34,12 @@ namespace Resto.Framework.Text
                 {0x87, '\u1EAC'},
                 {0x88, '\u1EBC'},
                 {0x89, '\u1EB8'},
+                {0x8A, '\u1EBE'},
+                {0x8B, '\u1EC0'},
+                {0x8C, '\u1EC2'},
+                {0x8D, '\u1EC4'},
+                {0x8E, '\u1EC6'},
+                {0x8F, '\u1ED0'},
                 {0x90, '\u1ED2'},
                 {0x91, '\u1ED4'},
                 {0x92, '\u1ED6'},
@@ -38,12 +50,6 @@ namespace Resto.Framework.Text
                 {0x97, '\u1EDE'},
                 {0x98, '\u1ECA'},
                 {0x99, '\u1ECE'},
-                {0x8A, '\u1EBE'},
-                {0x8B, '\u1EC0'},
-                {0x8C, '\u1EC2'},
-                {0x8D, '\u1EC4'},
-                {0x8E, '\u1EC6'},
-                {0x8F, '\u1ED0'},
                 {0x9A, '\u1ECC'},
                 {0x9B, '\u1EC8'},
                 {0x9C, '\u1EE6'},
@@ -88,8 +94,8 @@ namespace Resto.Framework.Text
                 {0xC3, '\u00C3'},
                 {0xC4, '\u1EA2'},
                 {0xC5, '\u0102'},
-                {0xC6, '\u1EB2'},
-                {0xC7, '\u1EB4'},
+                {0xC6, '\u1EB3'},
+                {0xC7, '\u1EB5'},
                 {0xC8, '\u00C8'},
                 {0xC9, '\u00C9'},
                 {0xCA, '\u00CA'},
@@ -104,13 +110,13 @@ namespace Resto.Framework.Text
                 {0xD3, '\u00D3'},
                 {0xD4, '\u00D4'},
                 {0xD5, '\u1EA1'},
-                {0xD6, '\u1EF6'},
+                {0xD6, '\u1EF7'},
                 {0xD7, '\u1EEB'},
                 {0xD8, '\u1EED'},
                 {0xD9, '\u00D9'},
                 {0xDA, '\u00DA'},
-                {0xDB, '\u1EF8'},
-                {0xDC, '\u1EF4'},
+                {0xDB, '\u1EF9'},
+                {0xDC, '\u1EF5'},
                 {0xDD, '\u00DD'},
                 {0xDE, '\u1EE1'},
                 {0xDF, '\u01B0'},
@@ -121,7 +127,7 @@ namespace Resto.Framework.Text
                 {0xE4, '\u1EA3'},
                 {0xE5, '\u0103'},
                 {0xE6, '\u1EEF'},
-                {0xE7, '\u1EAA'},
+                {0xE7, '\u1EAB'},
                 {0xE8, '\u00E8'},
                 {0xE9, '\u00E9'},
                 {0xEA, '\u00EA'},
@@ -143,7 +149,9 @@ namespace Resto.Framework.Text
                 {0xFA, '\u00FA'},
                 {0xFB, '\u0169'},
                 {0xFC, '\u1EE7'},
+                {0xFD, '\u00FD'},
                 {0xFE, '\u1EE3'},
+                {0xFF, '\u1EEE'}
             };
 
         private static readonly Dictionary<char, byte> MapUnicodeToBytes = new Dictionary<char, byte>
@@ -176,10 +184,11 @@ namespace Resto.Framework.Text
                 {'\u00F2', 0xF2},
                 {'\u00F3', 0xF3},
                 {'\u00F4', 0xF4},
+                {'\u00F4', 0xF4},
                 {'\u00F5', 0xF5},
                 {'\u00F9', 0xF9},
                 {'\u00FA', 0xFA},
-                {'\u00FD', 0xDD},
+                {'\u00FD', 0xFD},
                 {'\u0102', 0xC5},
                 {'\u0103', 0xE5},
                 {'\u0110', 0xD0},
@@ -202,7 +211,7 @@ namespace Resto.Framework.Text
                 {'\u1EA7', 0xA5},
                 {'\u1EA8', 0x86},
                 {'\u1EA9', 0xA6},
-                {'\u1EAA', 0xE7},
+                {'\u1EAA', 0x06},
                 {'\u1EAB', 0xE7},
                 {'\u1EAC', 0x87},
                 {'\u1EAD', 0xA7},
@@ -210,9 +219,9 @@ namespace Resto.Framework.Text
                 {'\u1EAF', 0xA1},
                 {'\u1EB0', 0x82},
                 {'\u1EB1', 0xA2},
-                {'\u1EB2', 0xC6},
+                {'\u1EB2', 0x02},
                 {'\u1EB3', 0xC6},
-                {'\u1EB4', 0xC7},
+                {'\u1EB4', 0x05},
                 {'\u1EB5', 0xC7},
                 {'\u1EB6', 0x83},
                 {'\u1EB7', 0xA3},
@@ -270,18 +279,18 @@ namespace Resto.Framework.Text
                 {'\u1EEB', 0xD7},
                 {'\u1EEC', 0xBC},
                 {'\u1EED', 0xD8},
-                {'\u1EEE', 0xBB},
+                {'\u1EEE', 0xFF},
                 {'\u1EEF', 0xE6},
                 {'\u1EF0', 0xB9},
                 {'\u1EF1', 0xF1},
                 {'\u1EF2', 0x9F},
                 {'\u1EF3', 0xCF},
-                {'\u1EF4', 0xDC},
+                {'\u1EF4', 0x1E},
                 {'\u1EF5', 0xDC},
-                {'\u1EF6', 0xD6},
+                {'\u1EF6', 0x14},
                 {'\u1EF7', 0xD6},
-                {'\u1EF8', 0xDB},
-                {'\u1EF9', 0xDB}
+                {'\u1EF8', 0x19},
+                {'\u1EF9', 0xDB},
             };
 
         #endregion
@@ -380,17 +389,17 @@ namespace Resto.Framework.Text
         private static byte ConvertCharToByte(char value)
         {
             byte result;
-            return value <= 0x7F
-                ? System.Convert.ToByte(value)
-                : MapUnicodeToBytes.TryGetValue(value, out result) ? result : UnknownCharCode;
+            return MapUnicodeToBytes.TryGetValue(value, out result)
+                ? result
+                : value <= 0x7F ? System.Convert.ToByte(value) : UnknownCharCode;
         }
 
         private static char ConvertByteToChar(byte value)
         {
             char result;
-            return value <= 0x7F
-                ? System.Convert.ToChar(value)
-                : MapBytesToUnicode.TryGetValue(value, out result) ? result : UnknownChar;
+            return MapBytesToUnicode.TryGetValue(value, out result)
+                ? result
+                : value <= 0x7F ? System.Convert.ToChar(value) : UnknownChar;
         }
 
         #endregion
