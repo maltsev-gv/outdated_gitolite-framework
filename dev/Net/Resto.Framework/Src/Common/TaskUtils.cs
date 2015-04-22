@@ -140,7 +140,7 @@ namespace Resto.Framework.Common
                 {
                     timer.Dispose();
                     ctr.Dispose();
-                });
+                }, TaskContinuationOptions.ExecuteSynchronously);
             return tcs.Task;
         }
 
