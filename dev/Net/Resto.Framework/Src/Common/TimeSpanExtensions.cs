@@ -52,6 +52,26 @@ namespace Resto.Framework.Common
             return new TimeSpan(0, 0, Convert.ToInt32(Math.Round(timeSpan.TotalSeconds, MidpointRounding.AwayFromZero)));
         }
 
+        public static TimeSpan CeilToDays(this TimeSpan timeSpan)
+        {
+            return new TimeSpan(Convert.ToInt32(Math.Ceiling(timeSpan.TotalDays)), 0, 0, 0);
+        }
+
+        public static TimeSpan CeilToHours(this TimeSpan timeSpan)
+        {
+            return new TimeSpan(Convert.ToInt32(Math.Ceiling(timeSpan.TotalHours)), 0, 0);
+        }
+
+        public static TimeSpan CeilToMinutes(this TimeSpan timeSpan)
+        {
+            return new TimeSpan(0, Convert.ToInt32(Math.Ceiling(timeSpan.TotalMinutes)), 0);
+        }
+
+        public static TimeSpan CeilToSeconds(this TimeSpan timeSpan)
+        {
+            return new TimeSpan(0, 0, Convert.ToInt32(Math.Ceiling(timeSpan.TotalSeconds)));
+        }
+
         public static TimeSpan Multiply(this TimeSpan timeSpan, int multiplier)
         {
             return TimeSpan.FromTicks(timeSpan.Ticks * multiplier);
