@@ -34,42 +34,42 @@ namespace Resto.Framework.Common
 
         public static TimeSpan RoundToDays(this TimeSpan timeSpan)
         {
-            return new TimeSpan(Convert.ToInt32(Math.Round(timeSpan.TotalDays, MidpointRounding.AwayFromZero)), 0, 0, 0);
+            return TimeSpan.FromDays(Math.Round(timeSpan.TotalDays, MidpointRounding.AwayFromZero));
         }
 
         public static TimeSpan RoundToHours(this TimeSpan timeSpan)
         {
-            return new TimeSpan(Convert.ToInt32(Math.Round(timeSpan.TotalHours, MidpointRounding.AwayFromZero)), 0, 0);
+            return TimeSpan.FromHours(Math.Round(timeSpan.TotalHours, MidpointRounding.AwayFromZero));
         }
 
         public static TimeSpan RoundToMinutes(this TimeSpan timeSpan)
         {
-            return new TimeSpan(0, Convert.ToInt32(Math.Round(timeSpan.TotalMinutes, MidpointRounding.AwayFromZero)), 0);
+            return TimeSpan.FromMinutes(Math.Round(timeSpan.TotalMinutes, MidpointRounding.AwayFromZero));
         }
 
         public static TimeSpan RoundToSeconds(this TimeSpan timeSpan)
         {
-            return new TimeSpan(0, 0, Convert.ToInt32(Math.Round(timeSpan.TotalSeconds, MidpointRounding.AwayFromZero)));
+            return TimeSpan.FromSeconds(Math.Round(timeSpan.TotalSeconds, MidpointRounding.AwayFromZero));
         }
 
         public static TimeSpan CeilToDays(this TimeSpan timeSpan)
         {
-            return new TimeSpan(Convert.ToInt32(Math.Ceiling(timeSpan.TotalDays)), 0, 0, 0);
+            return TimeSpan.FromDays(Math.Ceiling(timeSpan.TotalDays));
         }
 
         public static TimeSpan CeilToHours(this TimeSpan timeSpan)
         {
-            return new TimeSpan(Convert.ToInt32(Math.Ceiling(timeSpan.TotalHours)), 0, 0);
+            return TimeSpan.FromHours(Math.Ceiling(timeSpan.TotalHours));
         }
 
         public static TimeSpan CeilToMinutes(this TimeSpan timeSpan)
         {
-            return new TimeSpan(0, Convert.ToInt32(Math.Ceiling(timeSpan.TotalMinutes)), 0);
+            return TimeSpan.FromMinutes(Math.Ceiling(timeSpan.TotalMinutes));
         }
 
         public static TimeSpan CeilToSeconds(this TimeSpan timeSpan)
         {
-            return new TimeSpan(0, 0, Convert.ToInt32(Math.Ceiling(timeSpan.TotalSeconds)));
+            return TimeSpan.FromSeconds(Math.Ceiling(timeSpan.TotalSeconds));
         }
 
         public static TimeSpan Multiply(this TimeSpan timeSpan, int multiplier)
