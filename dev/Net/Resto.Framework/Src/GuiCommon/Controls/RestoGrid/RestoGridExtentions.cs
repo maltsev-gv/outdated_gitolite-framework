@@ -348,21 +348,10 @@ namespace Resto.Framework.UI.Common
         /// зачёркивания всей строки грида
         /// </summary>
         /// <remarks>Параметр <paramref name="e"/> в методе нигде не используется, он нужен только для сходства
-        /// сигнатуры данного метода с сигнатурами двух других перегрузок, принимающих колонку грида</remarks>
+        /// сигнатуры данного метода с сигнатурой перегрузки, принимающей колонку грида</remarks>
         public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable)
         {
             return deletable != null && deletable.Deleted;
-        }
-
-        /// <summary>
-        /// Возвращает <c>true</c>, если переданный <paramref name="deletable"/> удалён, и e.Column совпадает
-        /// с переданной колонкой <paramref name="columnFieldName"/>
-        /// Используется в методе <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> для
-        /// зачёркивания отдельных ячеек грида
-        /// </summary>
-        public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable, string columnFieldName)
-        {
-            return e.Column.FieldName == columnFieldName && e.NeedStrikeOut(deletable);
         }
 
         /// <summary>
@@ -373,7 +362,7 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable, GridColumn column)
         {
-            return column != null && e.NeedStrikeOut(deletable, column.FieldName);
+            return column != null && e.Column.FieldName == column.FieldName && e.NeedStrikeOut(deletable);
         }
 
         #endregion
