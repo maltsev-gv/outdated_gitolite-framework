@@ -184,7 +184,6 @@ namespace Resto.Framework.Text
                 {'\u00F2', 0xF2},
                 {'\u00F3', 0xF3},
                 {'\u00F4', 0xF4},
-                {'\u00F4', 0xF4},
                 {'\u00F5', 0xF5},
                 {'\u00F9', 0xF9},
                 {'\u00FA', 0xFA},
