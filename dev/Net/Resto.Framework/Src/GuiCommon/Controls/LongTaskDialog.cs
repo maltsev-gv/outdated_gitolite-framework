@@ -90,7 +90,7 @@ namespace Resto.Framework.UI.Common
         public static DialogResult ShowDialog(bool supportsCancellation, Action<BackgroundWorkerWrapper> action, string caption = "", string message = "")
         {
             var dialog = new LongTaskDialog
-                                        {                                            
+                                        {     
                                             SupportsCancellation = supportsCancellation,
                                         };
             if (!string.IsNullOrEmpty(caption))
@@ -180,13 +180,18 @@ namespace Resto.Framework.UI.Common
             }
 
             if (backgroundWorker.WorkerSupportsCancellation)
-                backgroundWorker.CancelAsync();
+            {
+                e.Cancel = false;
+                backgroundWorker.CancelAsync();                
+            }
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
         {
             if (backgroundWorker.WorkerSupportsCancellation)
+            {                
                 backgroundWorker.CancelAsync();
+            }                
         }
 
         #endregion Event Handlers
