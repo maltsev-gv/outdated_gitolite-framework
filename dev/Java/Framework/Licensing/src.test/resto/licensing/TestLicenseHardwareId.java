@@ -2,7 +2,7 @@ package resto.licensing;
 
 import junit.framework.Assert;
 import junit.framework.TestCase;
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 import java.util.regex.Pattern;
 
