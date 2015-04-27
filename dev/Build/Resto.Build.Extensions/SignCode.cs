@@ -12,10 +12,10 @@ using System.Threading;
 namespace Resto.Build.Extensions
 {
     /// <summary>
-    ///     A task that signs a list of files with the given password-protected certificate
+    /// A task that signs a list of files with the given password-protected certificate при помощи сертификата, защищенного паролем.
     /// </summary>
     /// <remarks>
-    ///     If used as scriptlet. See definition in .tasks-file
+    /// Если данный код используется как scriptlet (без явной компиляции в сборку), тогда см. объявление задачи в .tasks-файле 
     /// </remarks>
     public sealed class SignCode : Task
     {
@@ -69,12 +69,6 @@ namespace Resto.Build.Extensions
 
         public bool StrictSignatureCheck { get; set; }
 
-        /// <summary>
-        ///     When overridden in a derived class, executes the task.
-        /// </summary>
-        /// <returns>
-        ///     true if the task successfully executed; otherwise, false.
-        /// </returns>
         public override bool Execute()
         {
             var cert =
@@ -131,10 +125,10 @@ namespace Resto.Build.Extensions
         }
 
         /// <summary>
-        ///     Lightweight signature verification - only exists/not_exist. It's much faster than run "signtool verify..." command
+        /// Облегченная проверка сигнатуры - только есть/нет. Это намного быстрее  чем запускать команду "signtool verify..."
         /// </summary>
-        /// <param name="file"></param>
-        /// <returns></returns>
+        /// <param name="file">ссылка на файл для проверки</param>
+        /// <returns>true -  цифровая подпись есть, false - подписи нет</returns>
         private bool IsSignatureExists(ITaskItem file)
         {
             try
@@ -152,6 +146,11 @@ namespace Resto.Build.Extensions
             }
         }
 
+        /// <summary>
+        /// Полная проверка цифровой подписи - есть/нет и проходит проверку или нет
+        /// </summary>
+        /// <param name="file">ссылка на файл для проверки</param>
+        /// <returns>0 - подпись есть и проходит проверку, 1 - подписи нет или она не проходит проверку, 2 - проверка прошла, но с предупреждениями</returns>
         private int VerifyFileSignature(ITaskItem file)
         {
             try

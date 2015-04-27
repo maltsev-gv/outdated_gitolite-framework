@@ -77,31 +77,21 @@ namespace Resto.Framework.Common
                 TValue val;
 
                 bool inCache;
-                cacheLock.EnterReadLock();
-                try
+                using (cacheLock.GetReadLock())
                 {
                     inCache = cache.TryGetValue(key, out val);
-                }
-                finally
-                {
-                    cacheLock.ExitReadLock();
                 }
 
                 if (inCache)
                     return val;
-
-                cacheLock.EnterWriteLock();
-                try
+                
+                using (cacheLock.GetWriteLock())
                 {
                     if (!cache.TryGetValue(key, out val))
                     {
                         val = evaluator(key);
                         cache.Add(key, val);
                     }
-                }
-                finally
-                {
-                    cacheLock.ExitWriteLock();
                 }
 
                 return val;
