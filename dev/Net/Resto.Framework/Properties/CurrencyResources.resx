@@ -2718,4 +2718,10 @@
   <data name="ShortNameForGuiUSD" xml:space="preserve">
     <value>долл.</value>
   </data>
+  <data name="ShortNameForGuiBYR" xml:space="preserve">
+    <value>р.</value>
+  </data>
+  <data name="ShortNameForGuiUAH" xml:space="preserve">
+    <value>грн.</value>
+  </data>
 </root>

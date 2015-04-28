@@ -1063,9 +1063,11 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberOneFem;0;one
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumberTwoFem;0;two{Space};
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZero;0;zero{Space};
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMinus;0;minus{Space};
-Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiRUB;0;rub;
-Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiEUR;0;eur;
-Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiUSD;0;usd;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiRUB;0;RUB;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiEUR;0;EUR;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiUSD;0;USD;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiBYR;0;BYR;
+Net\Resto.Framework\Properties\CurrencyResources.resx|ShortNameForGuiUAH;0;UAH;
 Net\Resto.Framework\Properties\Resources.resx|DbiEnvironmentParadoxDriverInitializationError;0;Paradox driver initialization error.{0}There may be other applications running that require this driver (e.g. UCS StoreHouse ImportRK).{0}Close those applications and try again.{0}{0}Error code:{Space};
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelMessage.Text;0;Performing...{Space};
 Net\Resto.Framework\Properties\Resources.resx|ReducedDay;0;{0} d{Space};
