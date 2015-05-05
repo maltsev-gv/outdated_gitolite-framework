@@ -37,7 +37,7 @@ namespace Resto.Framework.UI.Common
 
         /// <summary>
         /// Тег элемента меню. Содержит вкладку <see cref="BaseTabPage"/> или делегат, вызываемые
-        /// при нажатии
+        /// при нажатии, либо вложенный (актуальный) пункт меню.
         /// </summary>
         public object Tag { get; private set; }
 
