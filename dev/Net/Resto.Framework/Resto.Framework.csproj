@@ -297,6 +297,7 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\Email\EmailUtils.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
