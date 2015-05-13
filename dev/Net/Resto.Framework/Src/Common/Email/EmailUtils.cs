@@ -6,10 +6,10 @@ namespace Resto.Framework.Src.Common.Email
     {
         public const string EmailRegex = @"[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}";
 
-        // Метод для проверки правльности ввода e-mail
-        public static bool IsRightEmailFormat(string email)
+        // Метод для проверки правильности ввода e-mail
+        public static bool IsValidEmail(string email)
         {
-            if (email == null)
+            if (string.IsNullOrEmpty(email))
             {
                 return false;
             }
