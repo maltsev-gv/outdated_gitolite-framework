@@ -17,6 +17,7 @@ namespace Resto.Framework.Common.Barcodes
         public const int     ProductArticleMaxSize = 5;
         public const decimal ProductAmountMin = 0m;
         public const decimal ProductAmountMax = 99.999m;
+        public const decimal ProductPieceAmountMax = ProductAmountMax * 1000;
         private readonly string barcodeString;
 
         #endregion
@@ -311,6 +312,7 @@ namespace Resto.Framework.Common.Barcodes
         /// Количество продукта в основных единицах измерения, от 0,001 до 99,999.
         /// Округляется до 3 знаков после запятой и кодируется в штрихкоде в тысячных долях (умножается на 1000).
         /// </param>
+        /// <param name="isPieceBarcode">Генерировать баркод штучного товара.</param>
         /// <returns>Созданный штрихкод</returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="productArticle"/><c> == null</c>
@@ -321,7 +323,7 @@ namespace Resto.Framework.Common.Barcodes
         /// <paramref name="productArticle"/> содержит нецифровые символы или
         /// <paramref name="amount"/> выходит за интервал [0,001; 99,999]
         /// </exception>
-        public static BarcodeEan13 CreateBarcodeForProduct(int secondNum, [NotNull] string productArticle, decimal amount)
+        public static BarcodeEan13 CreateBarcodeForProduct(int secondNum, [NotNull] string productArticle, decimal amount, bool isPieceBarcode = false)
         {
             if (productArticle == null)
                 throw new ArgumentNullException("productArticle");
@@ -329,12 +331,31 @@ namespace Resto.Framework.Common.Barcodes
                 throw new ArgumentOutOfRangeException("productArticle", productArticle,
                                                       "productArticle must be digit string with 5 chars length");
 
-            var roundedAmount = Math.Round(amount, 3, MidpointRounding.AwayFromZero);
-            if (roundedAmount <= ProductAmountMin || roundedAmount > ProductAmountMax)
-                throw new ArgumentOutOfRangeException("amount", amount, "amount value must be greater than zero and less or equal to 99.999");
+            if (!isPieceBarcode)
+            {
+                // Генерация штрих-кода весового товара.
+                var roundedAmount = Math.Round(amount, 3, MidpointRounding.AwayFromZero);
+                if (roundedAmount <= ProductAmountMin || roundedAmount > ProductAmountMax)
+                    throw new ArgumentOutOfRangeException("amount", amount,
+                                                          "amount value must be greater than zero and less or equal to 99.999");
 
+                return new BarcodeEan13(secondNum, productArticle + ((int) (roundedAmount * 1000m)).ToString("00000"));
+            }
+            else
+            {
+                if (amount <= ProductAmountMin || amount > ProductPieceAmountMax)
+                {
+                    throw new ArgumentOutOfRangeException("amount", amount, string.Format("amount value must be greater than {0} and less or equal to {1}", ProductAmountMin, ProductAmountMax));
+                }
 
-            return new BarcodeEan13(secondNum, productArticle + ((int)(roundedAmount * 1000m)).ToString("00000"));
+                if (amount != Math.Round(amount))
+                {
+                    throw new ArgumentException(@"amount for piece barcode must be integral", "amount");
+                }
+
+                // Генерация штрих-кода штучного товара.
+                return new BarcodeEan13(secondNum, productArticle + ((int) (amount)).ToString("00000"));
+            }
         }
         #endregion
     }
