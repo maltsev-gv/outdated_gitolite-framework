@@ -36,6 +36,9 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\..\Net\Properties\VersionInfo.cs">
+      <Link>Properties\VersionInfo.cs</Link>
+    </Compile>
     <Compile Include="SignCode.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SplitToItem.cs" />

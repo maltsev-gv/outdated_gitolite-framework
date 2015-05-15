@@ -53,17 +53,33 @@ namespace Resto.Framework.UI.Common
 
             parent.TabPages.Insert(0, this);
 
-            group = new GroupControl
-                        {
-                            Dock = DockStyle.Fill
-                        };
-            group.AppearanceCaption.Font = captionFont;
-            group.AppearanceCaption.TextOptions.Trimming = Trimming.EllipsisWord;
-            group.ShowCaption = true;
-            Controls.Add(group);
+            bool showGroup = true;
+
+            var extendedUserControl = userControl as IExtendedRestoTabPageControl;
+            if (extendedUserControl != null)
+            {
+                showGroup = !extendedUserControl.TabWithoutGroup;
+            }
 
             userControl.Dock = DockStyle.Fill;
-            group.Controls.Add(userControl);
+
+            if (showGroup)
+            {
+                group = new GroupControl
+                {
+                    Dock = DockStyle.Fill
+                };
+                group.AppearanceCaption.Font = captionFont;
+                group.AppearanceCaption.TextOptions.Trimming = Trimming.EllipsisWord;
+                group.ShowCaption = true;
+                Controls.Add(group);
+                group.Controls.Add(userControl);
+            }
+            else
+            {
+                Controls.Add(userControl);                
+            }
+
             Text = name;
             ShowCloseButton = DefaultBoolean.True;
         } 
