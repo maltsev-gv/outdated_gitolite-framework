@@ -45,14 +45,13 @@ namespace Resto.Framework.UI.Common
         /// Устанавливет  XtraTabControl с которым работает TabManager
         /// </summary>
         /// <param name="tabControl"></param>
-        /// <param name="button"></param>
-        public static void SetInstance(XtraTabControl tabControl, SimpleButton button)
+        public static void SetInstance(XtraTabControl tabControl)
         {
             if (tabControl == null)
             {
                 throw new RestoException("tabControl is null");
             }
-            instance = TabManagerFactory.CreateInstance(tabControl, button);
+            instance = TabManagerFactory.CreateInstance(tabControl);
         }
 
     }

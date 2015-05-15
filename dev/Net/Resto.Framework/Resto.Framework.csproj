@@ -301,6 +301,7 @@
     <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
+    <Compile Include="Src\Common\EnumUtils.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
@@ -513,6 +514,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\IExtendedRestoTabPageControl.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
     <Compile Include="Src\GuiCommon\GridUtils.cs" />

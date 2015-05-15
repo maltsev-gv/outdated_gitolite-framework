@@ -37,7 +37,7 @@ namespace Resto.Framework.UI.Common
 
         /// <summary>
         /// Тег элемента меню. Содержит вкладку <see cref="BaseTabPage"/> или делегат, вызываемые
-        /// при нажатии
+        /// при нажатии, либо вложенный (актуальный) пункт меню.
         /// </summary>
         public object Tag { get; private set; }
 
@@ -81,6 +81,25 @@ namespace Resto.Framework.UI.Common
         {
             Name = itemName;
             Tag = action;
+            ShowMode = showMode;
+
+            SetId(qualifyingId);
+        }
+
+
+        /// <summary>
+        /// Создать элемент меню для навигационной панели
+        /// </summary>
+        /// <param name="itemName">Заголовок</param>
+        /// <param name="nestedMenuItem">"Вложенный" (эффективный) пункт меню.</param>
+        /// <param name="showMode">Режим вычисления разрешений</param>
+        /// <param name="qualifyingId">
+        /// Уточняющая часть id (будет использована для формирования <see cref="MenuItem.Id"/> вместо имени метода/свойства).
+        /// </param>
+        public MenuItem(string itemName, MenuItem nestedMenuItem, ItemShowMode showMode = DefaultItemShowMode, string qualifyingId = null)
+        {
+            Name = itemName;
+            Tag = nestedMenuItem;
             ShowMode = showMode;
 
             SetId(qualifyingId);

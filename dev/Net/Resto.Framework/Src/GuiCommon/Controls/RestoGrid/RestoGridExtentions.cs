@@ -7,8 +7,10 @@ using System.Linq;
 using DevExpress.Data;
 using DevExpress.Utils;
 using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using Resto.Framework.Data;
 
 namespace Resto.Framework.UI.Common
 {
@@ -321,15 +323,46 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-
         /// <summary>
-        /// Выделение строк с удаленными позициями
+        /// Выделение (зачёркивание) строк с удаленными позициями
         /// </summary>
         /// <param name="e">Конфигурация стиля ячейки</param>
         /// <param name="condition">true: применять трансформацию текста</param>
         public static void StrikeOutIf(this RowCellCustomDrawEventArgs e, bool condition)
         {
             e.Appearance.StrikeOutIf(condition);
+        }
+
+        /// <summary>
+        /// Обёртка над <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> - зачёркивает
+        /// ячейку грида, если переданный <paramref name="deletable"/> удалён
+        /// </summary>
+        public static void StrikeOutDeletable(this RowCellCustomDrawEventArgs e, IDeletable deletable)
+        {
+            e.StrikeOutIf(e.NeedStrikeOut(deletable));
+        }
+
+        /// <summary>
+        /// Возвращает <c>true</c>, если переданный <paramref name="deletable"/> удалён.
+        /// Используется в методе <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> для
+        /// зачёркивания всей строки грида
+        /// </summary>
+        /// <remarks>Параметр <paramref name="e"/> в методе нигде не используется, он нужен только для сходства
+        /// сигнатуры данного метода с сигнатурой перегрузки, принимающей колонку грида</remarks>
+        public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable)
+        {
+            return deletable != null && deletable.Deleted;
+        }
+
+        /// <summary>
+        /// Возвращает <c>true</c>, если переданный <paramref name="deletable"/> удалён, и e.Column совпадает
+        /// с переданной колонкой <paramref name="column"/>
+        /// Используется в методе <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> для
+        /// зачёркивания отдельных ячеек грида
+        /// </summary>
+        public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable, GridColumn column)
+        {
+            return column != null && e.Column.FieldName == column.FieldName && e.NeedStrikeOut(deletable);
         }
 
         #endregion

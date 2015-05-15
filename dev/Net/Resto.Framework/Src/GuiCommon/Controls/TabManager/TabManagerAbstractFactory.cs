@@ -5,6 +5,6 @@ namespace Resto.Framework.UI.Common
 {
     public abstract class TabManagerAbstractFactory
     {
-        public abstract BaseTabManager CreateInstance(XtraTabControl tabControl, SimpleButton button);
+        public abstract BaseTabManager CreateInstance(XtraTabControl tabControl);
     }
 }
