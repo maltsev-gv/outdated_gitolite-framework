@@ -44,6 +44,11 @@ namespace Resto.Framework.UI.Common
             set { clipboardDataLoader = value; }
         }
 
+        /// <summary>
+        /// Функция проверки вставляемых из буфера обмена строк
+        /// </summary>
+        public Func<object, bool> IsValidPastedData { get; set; }
+
         public event RestoClipboardDataOperationDelegate AfterCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforeCopyToClipBoard;
         public event RestoClipboardOperationDelegate BeforePasteFromClipBoard;
@@ -180,6 +185,12 @@ namespace Resto.Framework.UI.Common
         /// </summary>        
         internal void BeforePasteObject(RestoClipboardOperationInfo data)
         {
+            if (IsValidPastedData != null && !IsValidPastedData(data.Item))
+            {
+                data.Cancel = true;
+                return;
+            }
+
             if (BeforePasteRecord != null)
             {
                 BeforePasteRecord(data);

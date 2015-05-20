@@ -211,6 +211,7 @@ namespace Resto.Framework.Localization
             }
         }
 
+        [CanBeNull]
         public string TryGetStringFromResources([NotNull] string code)
         {
             lock (dataSync)

@@ -392,6 +392,11 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyToString(currency, null, null);
         }
 
+        public static string MoneyToStringWithCulture(this decimal money, ICurrency currency, CultureInfo cultureInfo)
+        {
+            return money.MoneyToStringWithCulture(currency, null, null, cultureInfo);
+        }
+
         /// <summary>
         /// Преобразует денежную величину <paramref name="money"/> в строку
         /// с учётом параметра <paramref name="showCurrency"/>.
@@ -490,13 +495,18 @@ namespace Resto.Framework.Common.Currency
 
         public static string MoneyToString(this decimal money, ICurrency currency, bool? showCurrency, bool? showFractionalPart)
         {
+            return money.MoneyToStringWithCulture(currency, showCurrency, showFractionalPart, null);
+        }
+
+        private static string MoneyToStringWithCulture(this decimal money, ICurrency currency, bool? showCurrency, bool? showFractionalPart, CultureInfo cultureInfo)
+        {
             var fractionalPartLength = showFractionalPart ?? currency.ShowFractionalPart
                                            ? currency.FractionalPartLength()
                                            : Math.Min(currency.FractionalPartLength(), 0);
 
             return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrWhiteSpace()
-                       ? money.MoneyToString(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
-                       : money.MoneyToString(fractionalPartLength, currency.MinimumDenomination);            
+                       ? money.MoneyToStringWithCulture(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum, cultureInfo)
+                       : money.MoneyToStringWithCulture(fractionalPartLength, currency.MinimumDenomination, cultureInfo);
         }
 
         /// <summary>

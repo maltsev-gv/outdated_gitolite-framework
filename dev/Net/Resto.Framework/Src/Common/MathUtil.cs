@@ -11,13 +11,13 @@ namespace Resto.Framework.Common
         private static readonly char[] hexDigits = "0123456789abcdef".ToCharArray();
         private static readonly char[] cHexa = { 'A', 'B', 'C', 'D', 'E', 'F' };
         private static readonly int[] iHexaNumeric = { 10, 11, 12, 13, 14, 15 };
-        private static int[] iHexaIndices = { 0, 1, 2, 3, 4, 5 };
 
         public static string HexSHA1(string str)
         {
-            SHA1 sha = new SHA1CryptoServiceProvider();
-            var hash = sha.ComputeHash(Encoding.UTF8.GetBytes(str));
-            return ToHexString(hash);
+            using (var sha = new SHA1CryptoServiceProvider())
+            {
+                return ToHexString(sha.ComputeHash(Encoding.UTF8.GetBytes(str)));
+            }
         }
 
         public static string ToHexString(byte[] hash)

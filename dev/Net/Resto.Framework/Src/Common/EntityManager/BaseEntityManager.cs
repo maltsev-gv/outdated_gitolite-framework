@@ -17,8 +17,6 @@ namespace Resto.Framework.Data
         /// </summary>
         int EntitiesUpdateRevision { get; }
 
-        event EventHandler EntitiesUpdateRevisionChanged;
-
         /// <summary>
         /// Очищает EM, выставляет ревизию в -1
         /// </summary>
@@ -135,7 +133,6 @@ namespace Resto.Framework.Data
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
 
         protected static readonly Cache<Type, Type> rootTypesCache = new Cache<Type, Type>(CalculateRootType); 
-        public event EventHandler EntitiesUpdateRevisionChanged = delegate { };
         #endregion Data Members
 
         #region Methods
@@ -158,13 +155,7 @@ namespace Resto.Framework.Data
         public int EntitiesUpdateRevision
         {
             get { return entitiesUpdateRevision; }
-            protected set
-            {
-                if (value == entitiesUpdateRevision)
-                    return;
-                entitiesUpdateRevision = value;
-                EntitiesUpdateRevisionChanged(this, EventArgs.Empty);
-            }
+            protected set { entitiesUpdateRevision = value; }
         }
 
         public virtual void SaveEntities()

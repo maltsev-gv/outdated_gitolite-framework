@@ -13,7 +13,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.Data;
-using DevExpress.XtraExport;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Export;
 using DevExpress.XtraGrid.Views.Base;
@@ -68,7 +67,7 @@ namespace Resto.Framework.UI.Common.ExcelExport
         /// <summary>
         /// Значение по умолчанию
         /// </summary>
-        Default = ShowExcel | RestoreMasks | HorzAutoFit | VertAutoFit | AutoScale
+        Default = ShowExcel | RestoreMasks | HorzAutoFit | AutoScale
     }
 
     #endregion
@@ -213,30 +212,17 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 mainView.ClearSelection();
                 // 3) выделяем нужный диапазон
                 descriptor.SelectRows(mainView);
-                // 4) создаем кастомизированный линк      
-                var link = (GridViewExportLink)mainView.CreateExportLink(new ExportXlsProvider(fileName));
-                    /*
-                    new OverrideGridViewExportLink(
-                        gridExportDummyView,
-                        new ExportXlsProvider(fileName),
-                        descriptor);        
-                                           */ 
 
-                link.Progress += ExportProgressHandler;
-                try
-                {
-                    // 5) устанавливаем общие параметры экспорта
-                    link.ExpandAll = true;
-                    link.ExportDetails = true;
-                    link.ExportAll = (mode == ExportMode.Simple);
-                    link.ExportCellsAsDisplayText = (ExportParams.Modes & ExportModes.ExportAsText) == ExportModes.ExportAsText;
-                    // 6) экспортируем
-                    link.ExportTo(true);
-                }
-                finally
-                {
-                    link.Progress -= ExportProgressHandler;
-                }
+                mainView.OptionsPrint.PrintSelectedRowsOnly = (mode != ExportMode.Simple);
+                mainView.OptionsPrint.ExpandAllDetails = true;
+                mainView.OptionsPrint.PrintDetails = true;
+                mainView.OptionsPrint.PrintHorzLines = true;
+                mainView.OptionsPrint.PrintVertLines = true;
+                mainView.OptionsPrint.ShowPrintExportProgress = false;
+                mainView.OptionsPrint.UsePrintStyles = false;
+
+                mainView.ExportToXls(fileName);
+
                 descrInd++;
             }
         }
@@ -314,19 +300,6 @@ namespace Resto.Framework.UI.Common.ExcelExport
 
                     mainView.ExpandAllGroups();
                     mainView.OptionsSelection.MultiSelect = true;
-
-                    //#warning Убрать после тестирования
-                    /*Top = 0;
-                    Left = 0;
-                    Visible = true;
-                    MessageBox.Show("Grid prepared");
-                    DateTime start = DateTime.Now;
-                    while (DateTime.Now.Subtract(start) < new TimeSpan(0, 1, 0))
-                    {
-                        Thread.Sleep(10);
-                        Application.DoEvents();
-                    }
-                    */
 
                     // производим экспорт
                     InnerExportToExcel(generatedFilesNames);
@@ -475,7 +448,11 @@ namespace Resto.Framework.UI.Common.ExcelExport
             IEnumerable<IWorkbookPostProcessor> additionalProcessors
             )
         {
-            if (!viewData.Any()) return null;
+            if (!viewData.Any() || view.VisibleColumns.Count == 0)
+            {
+                return null;
+            }
+
             // копируем настройки исходного грида 
             MemoryStream viewSettings = null;
             var columnsTags = new Dictionary<string, object>();
