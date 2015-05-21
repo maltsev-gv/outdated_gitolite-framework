@@ -49,7 +49,7 @@ namespace Resto.Framework.Common
             catch (AggregateException e)
             {
                 if (task.IsFaulted)
-                    throw e.InnerException.PrepareForRethrow();
+                    throw e.Flatten().InnerException.PrepareForRethrow();
             }
         }
     }
