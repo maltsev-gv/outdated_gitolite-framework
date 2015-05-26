@@ -67,7 +67,7 @@ namespace Resto.Framework.Common.CardProcessor
             }
         }
 
-        protected abstract void ProcessorOnCardRolledHandler(object sender, EventArgs<IMagnetTrackData> e);
+        protected abstract void ProcessorOnCardRolledHandler(object sender, EventArgs<MagnetTrackData> e);
         protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<object> e);
 
         private void CardRollCompletedHandler(object sender, EventArgs e)

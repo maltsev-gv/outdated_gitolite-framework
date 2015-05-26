@@ -169,7 +169,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DotNetZip\Ionic.Zip.Reduced.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
     </Reference>
@@ -276,7 +276,6 @@
     <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IGuestAuthCardInfo.cs" />
-    <Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
     <Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IPOSCardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\Processor.cs" />
@@ -297,9 +296,11 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\Email\EmailUtils.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
+    <Compile Include="Src\Common\EnumUtils.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
@@ -307,6 +308,7 @@
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\StackDisposable.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
+    <Compile Include="Src\Common\Text\VisciiEncoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
@@ -512,6 +514,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\IExtendedRestoTabPageControl.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
     <Compile Include="Src\GuiCommon\GridUtils.cs" />

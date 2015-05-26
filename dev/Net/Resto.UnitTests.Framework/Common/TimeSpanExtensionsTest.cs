@@ -61,5 +61,36 @@ namespace Resto.UnitTests.Framework.Common
             Assert.AreEqual(new TimeSpan(2, 11, 45, 21), new TimeSpan(2, 11, 45, 20, 500).RoundToSeconds());
             Assert.AreEqual(new TimeSpan(2, 11, 46, 0), new TimeSpan(2, 11, 45, 59, 500).RoundToSeconds());
         }
+
+        [Test]
+        public void TimeSpanExtensions_CeilToDays()
+        {
+            Assert.AreEqual(new TimeSpan(2, 0, 0, 0), new TimeSpan(2, 0, 0, 0, 0).CeilToDays());
+            Assert.AreEqual(new TimeSpan(3, 0, 0, 0), new TimeSpan(2, 0, 0, 0, 1).CeilToDays());
+        }
+
+        [Test]
+        public void TimeSpanExtensions_CeilToHours()
+        {
+            Assert.AreEqual(new TimeSpan(2, 11, 0, 0), new TimeSpan(2, 11, 0, 0, 0).CeilToHours());
+            Assert.AreEqual(new TimeSpan(2, 12, 0, 0), new TimeSpan(2, 11, 0, 0, 1).CeilToHours());
+            Assert.AreEqual(new TimeSpan(3, 0, 0, 0), new TimeSpan(2, 23, 0, 0, 1).CeilToHours());
+        }
+
+        [Test]
+        public void TimeSpanExtensions_CeilToMinutes()
+        {
+            Assert.AreEqual(new TimeSpan(2, 11, 45, 0), new TimeSpan(2, 11, 45, 0, 0).CeilToMinutes());
+            Assert.AreEqual(new TimeSpan(2, 11, 46, 0), new TimeSpan(2, 11, 45, 0, 1).CeilToMinutes());
+            Assert.AreEqual(new TimeSpan(2, 12, 0, 0), new TimeSpan(2, 11, 59, 0, 1).CeilToMinutes());
+        }
+
+        [Test]
+        public void TimeSpanExtensions_CeilToSeconds()
+        {
+            Assert.AreEqual(new TimeSpan(2, 11, 45, 20), new TimeSpan(2, 11, 45, 20, 0).CeilToSeconds());
+            Assert.AreEqual(new TimeSpan(2, 11, 45, 21), new TimeSpan(2, 11, 45, 20, 1).CeilToSeconds());
+            Assert.AreEqual(new TimeSpan(2, 11, 46, 0), new TimeSpan(2, 11, 45, 59, 1).CeilToSeconds());
+        }
     }
 }
