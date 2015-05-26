@@ -276,7 +276,6 @@
     <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IGuestAuthCardInfo.cs" />
-    <Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
     <Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IPOSCardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\Processor.cs" />

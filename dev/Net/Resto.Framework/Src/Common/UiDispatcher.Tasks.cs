@@ -30,7 +30,7 @@ namespace Resto.Framework.Common
                 Dispatcher.PushFrame(frame);
             }
             if (task.IsFaulted)
-                throw task.Exception.InnerException.PrepareForRethrow();
+                throw task.Exception.Flatten().InnerException.PrepareForRethrow();
         }
     }
 }
