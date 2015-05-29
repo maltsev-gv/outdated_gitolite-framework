@@ -28,7 +28,7 @@ namespace Resto.Framework.Common
         private FileAppender fileAppender;
 
         /// <summary>
-        /// Зыкрыть все используемые логгеры, освободить рессурсы
+        /// Зыкрыть все используемые логгеры, освободить ресурсы
         /// </summary>
         public void Close()
         {
