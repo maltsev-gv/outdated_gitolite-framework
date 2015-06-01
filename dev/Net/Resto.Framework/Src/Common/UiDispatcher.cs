@@ -53,14 +53,9 @@ namespace Resto.Framework.Common
 
         private static readonly Action DoNothing = () => { };
 
-        public static void WaitOrPushFrame(DispatcherPriority priority)
-        {
-            AppDispatcher.Invoke(priority, DoNothing);
-        }
-
         public static void WaitForIdle()
         {
-            WaitOrPushFrame(DispatcherPriority.ApplicationIdle);
+            AppDispatcher.Invoke(DispatcherPriority.ApplicationIdle, DoNothing);
         }
 
         #region ExecuteInUiDispatcherAsync
