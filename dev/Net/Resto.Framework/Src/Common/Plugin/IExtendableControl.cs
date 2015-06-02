@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using Resto.BackApi.Core.Plugin;
+
 namespace Resto.Framework.Plugin
 {
     /// <summary>

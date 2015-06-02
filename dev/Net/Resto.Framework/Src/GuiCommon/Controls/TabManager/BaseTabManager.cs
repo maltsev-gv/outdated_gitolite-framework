@@ -6,6 +6,7 @@ using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraTab;
 using DevExpress.XtraTab.ViewInfo;
 using JetBrains.Annotations;
+using Resto.BackApi.Core;
 using Resto.Framework.Common;
 using Resto.Framework.Plugin;
 using Resto.Framework.Properties;
