@@ -1,4 +1,6 @@
-﻿namespace Resto.Framework.Plugin
+﻿using Resto.BackApi.Core.Plugin;
+
+namespace Resto.Framework.Plugin
 {
     /// <summary>
     /// Плагин с активацией.

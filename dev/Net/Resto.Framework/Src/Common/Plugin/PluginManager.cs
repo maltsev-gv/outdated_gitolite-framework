@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 
 using JetBrains.Annotations;
+using Resto.BackApi.Core.Plugin;
 using log4net;
 
 using Resto.Framework.Common;
