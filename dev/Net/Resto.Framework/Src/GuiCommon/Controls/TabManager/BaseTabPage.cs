@@ -3,7 +3,7 @@ using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
-    public abstract class BaseTabPage
+    public abstract class BaseTabPage : ITabPage
     {
         protected string tabBaseName = string.Empty;
         protected int? tabHelpIndex = null;

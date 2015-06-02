@@ -340,7 +340,7 @@ namespace Resto.Framework.UI.Common
             SetTabCaption(tabControl.SelectedTabPage.Tag.ToString(), caption);
         }
 
-        public void AddOrSelectPage(BaseTabPage page)
+        public void AddOrSelectPage(ITabPage page)
         {
             var id = page.GetTabPageId();
 
