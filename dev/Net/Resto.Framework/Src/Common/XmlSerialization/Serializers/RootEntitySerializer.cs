@@ -25,8 +25,15 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
 
             var result = (T)context.CreateRootEntity<TRootEntityBaseType>(value.Id, typeof(T));
-            DeepCopyFields(value, result, context);
-            context.ClearChildEntities();
+            try
+            {
+                DeepCopyFields(value, result, context);
+            }
+            finally
+            {
+                context.ClearChildEntities();
+            }
+            
             context.OnDeserialized(result);
             result.AfterDeserialization();
             return result;
@@ -84,8 +91,15 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             var result = (T)context.CreateRootEntity<TRootEntityBaseType>(id, typeof(T));
 
-            ReadFields(reader, result, context);
-            context.ClearChildEntities();
+            try
+            {
+                ReadFields(reader, result, context);
+            }
+            finally
+            {
+                context.ClearChildEntities();
+            }
+            
             context.OnDeserialized(result);
             result.AfterDeserialization();
             return result;

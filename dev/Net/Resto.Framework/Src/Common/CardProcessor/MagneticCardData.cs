@@ -12,6 +12,10 @@ namespace Resto.Framework.Common.CardProcessor
         #endregion
 
         #region Ctors
+        [UsedImplicitly]
+        private MagnetTrackData()
+        {}
+
         public MagnetTrackData(string track1, string track2, string track3)
             : this(track1, track2, track3, GetDefaultSecret(track1, track2, track3))
         {}
