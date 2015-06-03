@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Resto.Framework.Common.Helpers;
 using log4net;
-using Resto.Framework.Plugin;
 
 namespace Resto.Framework.Common.CardProcessor
 {
@@ -191,7 +191,7 @@ namespace Resto.Framework.Common.CardProcessor
                                     : Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             Log.InfoFormat("CardProcessor plugin dir [{0}]", pluginsDir);
             pluginsDir = Path.Combine(pluginsDir, ProcessorsFolder);
-            PluginManager.LoadLibs(externalProcessors, pluginsDir);
+            LibsLoader.LoadLibs(externalProcessors, pluginsDir);
             foreach (var processor in externalProcessors)
             {
                 var active = processor.CheckIsActive(config);
