@@ -1018,9 +1018,6 @@
     <Compile Include="Src\Common\TaskUtils.cs" />
     <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
     <Compile Include="Src\Common\Text\EncodingsManager.cs" />
-    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs">
-      <DependentUpon>UiDispatcher.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
