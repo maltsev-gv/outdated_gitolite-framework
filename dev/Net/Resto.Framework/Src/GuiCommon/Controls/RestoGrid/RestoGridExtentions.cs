@@ -380,6 +380,11 @@ namespace Resto.Framework.UI.Common
             return viewInfo.RowsInfo[viewInfo.RowsInfo.Count - 1].RowHandle;
         }
 
+        public static void SetFocusedRow(this GridView gridView, int rowHandle)
+        {
+            gridView.FocusedRowHandle = gridView.IsValidRowHandle(rowHandle) ? rowHandle : gridView.GetLatRowHandle();
+        }
+
         #endregion
     }
 }
