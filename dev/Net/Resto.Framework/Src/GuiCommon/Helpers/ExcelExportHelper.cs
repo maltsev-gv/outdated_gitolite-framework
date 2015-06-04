@@ -214,8 +214,18 @@ namespace Resto.Framework.UI.Common.ExcelExport
                 descriptor.SelectRows(mainView);
 
                 mainView.OptionsPrint.PrintSelectedRowsOnly = (mode != ExportMode.Simple);
-                mainView.OptionsPrint.ExpandAllDetails = true;
-                mainView.OptionsPrint.PrintDetails = true;
+                
+                if (ExcelExportHelper.ExpandDetails)
+                {
+                    // Скорее всего эти флаги давно уже не нужны, и можно их просто выкинуть.
+                    // Но RMS-38061 / SPRT-9718 нужно пофиксить быстро и при этом ничего не сломать.
+                    // Поэтому отключаем эти флаги только на время экспорта Журнала событий.
+                    // Это костыль для 4.2; в 4.3-4.4 он уже не будет иметь значения, т.к. будет
+                    // сделана задача RMS-29980
+                    mainView.OptionsPrint.ExpandAllDetails = true;
+                    mainView.OptionsPrint.PrintDetails = true;
+                }
+
                 mainView.OptionsPrint.PrintHorzLines = true;
                 mainView.OptionsPrint.PrintVertLines = true;
                 mainView.OptionsPrint.ShowPrintExportProgress = false;
@@ -378,6 +388,8 @@ namespace Resto.Framework.UI.Common.ExcelExport
     /// </summary>
     public static class ExcelExportHelper
     {
+        public static bool ExpandDetails = true;
+
         private static readonly ThreadPerTaskScheduler exportTaskScheduler = new ThreadPerTaskScheduler();
 
         /// <summary>
