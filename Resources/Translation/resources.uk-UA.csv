@@ -1092,3 +1092,4 @@ Net\Resto.Framework\Properties\Resources.resx|WeekShortText;0;тиж.;
 Net\Resto.Framework\Properties\Resources.resx|DayShortText;0;буд.;
 Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;сек.;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonBack.Text;0;< Назад;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Некорректный шаблон для считывателя карт;

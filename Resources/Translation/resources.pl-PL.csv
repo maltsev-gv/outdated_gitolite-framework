@@ -1092,3 +1092,4 @@ Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;Usuń;
 Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;h;
 Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;min.;
 Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;сек.;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Некорректный шаблон для считывателя карт;

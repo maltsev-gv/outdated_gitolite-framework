@@ -1092,3 +1092,4 @@ Net\Resto.Framework\Properties\Resources.resx|YearShortText;0;J.;
 Net\Resto.Framework\Properties\Resources.resx|MonthShortText;0;M.;
 Net\Resto.Framework\Properties\Resources.resx|WeekShortText;0;W.;
 Net\Resto.Framework\Properties\Resources.resx|DayShortText;0;T.;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Некорректный шаблон для считывателя карт;
