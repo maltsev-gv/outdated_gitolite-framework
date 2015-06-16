@@ -378,8 +378,8 @@ namespace Resto.Framework.UI.Common
 
             if (view.OptionsCustomization.AllowGroup)
             {
-                view.GroupPanelText = view.Columns.OfType<GridColumn>()
-                    .Where(c => c.Visible && c.OptionsColumn.AllowGroup == DefaultBoolean.True && c.Caption != String.Empty)
+                view.GroupPanelText = view.Columns
+                    .Where(c => c.OptionsColumn.AllowGroup == DefaultBoolean.True && c.Caption != String.Empty)
                     .Select(c => c.Caption)
                     .Join(", ");
 
