@@ -201,8 +201,9 @@ namespace Resto.Framework.Common.XmlSerialization
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ByValueList<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ImmutableSingleValueOptimizedListSerializer<>));
 
-            return typeof(ICollection).IsAssignableFrom(type)
-                || type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICollection<>));
+            return
+                typeof(ICollection).IsAssignableFrom(type) ||
+                type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICollection<>));
         }
 
         [NotNull]

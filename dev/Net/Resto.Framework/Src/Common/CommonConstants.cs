@@ -43,7 +43,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальная продолжительность оплачиваемой по времени услуги в заказе
         /// </summary>
-        public static readonly TimeSpan MaximumTimePayServiceLength = new TimeSpan(12, 0, 0);
+        public static readonly TimeSpan MaximumTimePayServiceDuration = new TimeSpan(12, 0, 0);
 
         /// <summary>
         /// Номер ячейки официанта, передаваемый при создании заказа, чтобы заказ добавился в первую свободную ячейку.

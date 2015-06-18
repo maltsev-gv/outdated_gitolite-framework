@@ -169,7 +169,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DotNetZip\Ionic.Zip.Reduced.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
     </Reference>
@@ -276,7 +276,6 @@
     <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IGuestAuthCardInfo.cs" />
-    <Compile Include="Src\Common\CardProcessor\IMagnetTrackData.cs" />
     <Compile Include="Src\Common\CardProcessor\INonPOSCardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\IPOSCardReaderConfig.cs" />
     <Compile Include="Src\Common\CardProcessor\Processor.cs" />
@@ -297,24 +296,23 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\Email\EmailUtils.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
+    <Compile Include="Src\Common\EnumUtils.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
+    <Compile Include="Src\Common\Helpers\LibsLoader.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
     <Compile Include="Src\Common\ReaderWriterLockSlimExtensions.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\StackDisposable.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
+    <Compile Include="Src\Common\Text\VisciiEncoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
-    <Compile Include="Src\Common\BaseMenuStruct\BaseMenuItem.cs" />
-    <Compile Include="Src\Common\BaseMenuStruct\MenuGroup.cs" />
-    <Compile Include="Src\Common\BaseMenuStruct\MenuItem.cs" />
-    <Compile Include="Src\Common\BaseMenuStruct\MenuSubGroupLabel.cs" />
-    <Compile Include="Src\Common\BaseMenuStruct\MenuSeparator.cs" />
     <Compile Include="Src\Common\EnumerableExtensions.cs" />
     <Compile Include="Src\Common\EventArgs.cs" />
     <Compile Include="Src\Common\Grouping.cs" />
@@ -408,10 +406,6 @@
     <Compile Include="Src\Common\Log\ZippedRollingFileAppender.cs" />
     <Compile Include="Src\Common\NamedValue.cs" />
     <Compile Include="Src\Common\NativeMethods.cs" />
-    <Compile Include="Src\Common\Plugin\INavBarPluginAdapter.cs" />
-    <Compile Include="Src\Common\Plugin\IPlugin.cs" />
-    <Compile Include="Src\Common\Plugin\IPluginAdapter.cs" />
-    <Compile Include="Src\Common\Plugin\PluginManager.cs" />
     <Compile Include="Src\Common\POS\MagneticStripeReaderWraper.cs" />
     <Compile Include="Src\Common\POS\PCSCHelpers.cs" />
     <Compile Include="Src\Common\POS\PCSCSmartCardReader.cs" />
@@ -485,14 +479,14 @@
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\Search\Searcher.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
-    <Compile Include="Src\Common\Search\SearcherPropertyInfo.cs" />
-    <Compile Include="Src\Common\Search\SearcherMatchesContainer.cs" />
-    <Compile Include="Src\Common\Search\SearcherToken.cs" />
-    <Compile Include="Src\Common\Search\SearcherMode.cs" />
-    <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
-    <Compile Include="Src\Common\Search\SearcherUtils.cs" />
-    <Compile Include="Src\Common\Search\SearcherMatchItem.cs" />
+    <Compile Include="Src\Common\Search\SearchAlgorithm.cs" />
+    <Compile Include="Src\Common\Search\PropertySearchInfo.cs" />
+    <Compile Include="Src\Common\Search\SearchMatches.cs" />
+    <Compile Include="Src\Common\Search\SearchToken.cs" />
+    <Compile Include="Src\Common\Search\SearchMode.cs" />
+    <Compile Include="Src\Common\Search\PropertySearchMode.cs" />
+    <Compile Include="Src\Common\Search\SearchUtils.cs" />
+    <Compile Include="Src\Common\Search\SearchMatch.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
@@ -508,11 +502,6 @@
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RepositoryItemRestoTextEdit.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
-    <Compile Include="Src\GuiCommon\Controls\TabManager\IExtendedRestoTabPageControl.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
     <Compile Include="Src\GuiCommon\GridUtils.cs" />
@@ -602,14 +591,6 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\RestoPivotGridViewInfoData.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\DataType.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditAmountParser.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditBaseParser.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditDecimalParser.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditIntegerParser.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParser.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditSumParserBase.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditTextParser.cs" />
     <Compile Include="Src\GuiCommon\Controls\ValidatedControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -623,22 +604,7 @@
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
     <Compile Include="Src\Common\XML\XmlHelper.cs" />
-    <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Src\GuiCommon\Controls\Completion\SmartCompletion.cs" />
-    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\DropDownListSelector.designer.cs">
-      <DependentUpon>DropDownListSelector.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\ExcelExportControl.designer.cs">
-      <DependentUpon>ExcelExportControl.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.cs">
       <SubType>UserControl</SubType>
       <DependentUpon>RestoGrid.cs</DependentUpon>
@@ -654,75 +620,24 @@
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\IEntityEditForm.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoCompletion.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoDoubleList.designer.cs">
-      <DependentUpon>RestoDoubleList.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEdit.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\SearchTextEdit.designer.cs">
-      <DependentUpon>SearchTextEdit.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Controls\TabManager\TabManager.cs" />
-    <Compile Include="Src\GuiCommon\Controls\TabManager\TabManagerAbstractFactory.cs" />
-    <Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabManager.cs" />
-    <Compile Include="Src\GuiCommon\Controls\TabManager\BaseTabPage.cs" />
     <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\ProgressBarForm.designer.cs">
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Src\GuiCommon\Controls\TabManager\RestoTabPage.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\DevExpressHelpers.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ExcelExportHelper.designer.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ExcelFilesPostprocessor.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptor.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ExportPageDescriptorsBuilder.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Src\GuiCommon\Helpers\ExportParams.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\HelpHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\KeyMessagesTrapper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\KeysFilterHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\LastLevelGroupRowsInfoCache.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MSOfficeHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\ExcelHelper.cs">
-      <DependentUpon>MSOfficeHelper.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\MultiColumnSortHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\OverrideGridViewExportLink.cs">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\GuiCommon\Helpers\ReflectionHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\RegistryHelper.cs" />
     <Compile Include="Src\GuiCommon\Helpers\ScreenshotMaker.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\ShortcutHelper.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\XtraMasksHelper.cs" />
     <Compile Include="Src\Pair.cs" />
     <Compile Include="Src\Triplet.cs" />
   </ItemGroup>
@@ -748,24 +663,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ExceptionMessage.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ActiveButton.resx">
-      <DependentUpon>ActiveButton.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\CommonEditDialog.resx">
       <DependentUpon>CommonEditDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownListSelector.resx">
-      <DependentUpon>DropDownListSelector.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\DropDownTreeControl.resx">
       <DependentUpon>DropDownTreeControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\ExcelExportControl.resx">
-      <DependentUpon>ExcelExportControl.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\LongTaskDialog.resx">
@@ -778,10 +681,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\ProgressBarForm.resx">
       <DependentUpon>ProgressBarForm.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Controls\RestoDoubleList.resx">
-      <DependentUpon>RestoDoubleList.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\RestoGrid\RestoGrid.resx">
@@ -797,10 +696,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Src\GuiCommon\Controls\WizardControl.resx">
       <DependentUpon>WizardControl.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Src\GuiCommon\Helpers\ExcelExportHelper.resx">
-      <DependentUpon>ExcelExportHelper.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
@@ -843,11 +738,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
     <None Include="Src\Common\Currency\Currencies.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Currencies.xml</DependentUpon>
@@ -882,11 +772,6 @@
     <Compile Include="Src\Common\Currency\ICurrencyProvider.cs" />
     <Compile Include="Src\Common\DataClasses\Pair.cs" />
     <Compile Include="Src\Common\DataClasses\SerializableDictionary.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
     <Compile Include="Src\Common\ArrayExtensions.cs" />
     <Compile Include="Src\Common\DataClasses\SerializableTimeSpan.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.Recalculations.cs" />
@@ -913,7 +798,6 @@
     <Compile Include="Src\Common\ObservableExtensions.cs" />
     <Compile Include="Src\Common\ObservableExtensions.Remotable.cs" />
     <Compile Include="Src\Common\Phone\PhoneUtils.cs" />
-    <Compile Include="Src\Common\Plugin\INavBarPlugin.cs" />
     <Compile Include="Src\Common\Print\Tags\TagLogo.cs" />
     <Compile Include="Src\Common\Print\Tags\TagPagecut.cs" />
     <Compile Include="Src\Common\Print\Tags\TagQRCode.cs" />
@@ -995,8 +879,6 @@
     <Compile Include="Src\Common\ObjectPaths\DependencyObjectToINotifyCollectionChangedPathItem.cs" />
     <Compile Include="Src\Common\ObjectPaths\TreePath.cs" />
     <Compile Include="Src\Common\ObjectPaths\ITreePath.cs" />
-    <Compile Include="Src\Common\Plugin\IActivatablePlugin.cs" />
-    <Compile Include="Src\Common\Plugin\IExtendableControl.cs" />
     <Compile Include="Src\Common\Log\ILogExtensions.cs" />
     <Compile Include="Src\Common\Print\Tags\TagTable.PreProcess.cs" />
     <Compile Include="Src\Common\Print\Tags\Xml\AlignAttrValue.cs" />
@@ -1015,9 +897,6 @@
     <Compile Include="Src\Common\TaskUtils.cs" />
     <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
     <Compile Include="Src\Common\Text\EncodingsManager.cs" />
-    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs">
-      <DependentUpon>UiDispatcher.cs</DependentUpon>
-    </Compile>
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
@@ -1034,8 +913,12 @@
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\DefaultTapePostProcessor.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\Epl2TapePostProcessor.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\ITapePostProcessor.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.ISearchTokenProcessor.cs" />
+    <Compile Include="Src\Common\Search\SearchAlgorithm.AlgorithmCompiler.cs">
+      <DependentUpon>SearchAlgorithm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\Search\SearchAlgorithm.ISearchTokenProcessor.cs">
+      <DependentUpon>SearchAlgorithm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Tasks.cs">
       <DependentUpon>UiDispatcher.cs</DependentUpon>
@@ -1044,9 +927,6 @@
     <Compile Include="Src\Common\WinApi.General.cs" />
     <Compile Include="Src\Common\XML\NotInCacheException.cs" />
     <Compile Include="Src\GuiCommon\Controls\ControlExtensions.cs" />
-    <Compile Include="Src\GuiCommon\Controls\RestoDropDownButton.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\DefaultMenuItemsFactory.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\IRestoGridRow.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridToolStripMenuItem.cs">
@@ -1067,7 +947,6 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\DrawUtil.cs" />
-    <Compile Include="Src\GuiCommon\Helpers\IWorkbookPostProcessor.cs" />
     <Compile Include="Src\Localization\Localizer.cs" />
     <Compile Include="Src\Localization\LocalizerSettings.cs" />
     <Compile Include="Src\Localization\ResourceLoader.cs" />
@@ -1150,7 +1029,6 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
     <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

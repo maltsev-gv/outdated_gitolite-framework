@@ -224,7 +224,7 @@ namespace Resto.Framework.Common
             var result = new List<DayOfWeek>();
             var firstDayFound = false;
             var prevGoingDays = new List<DayOfWeek>();
-            foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+            foreach (var day in EnumUtils.GetValues<DayOfWeek>())
             {
                 if (day == CultureInfo.CurrentUICulture.DateTimeFormat.FirstDayOfWeek)
                 {
