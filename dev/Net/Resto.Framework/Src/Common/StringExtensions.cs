@@ -15,14 +15,12 @@ namespace Resto.Framework.Common
     public static class StringExtensions
     {
         #region Fields
-
-        private static readonly Regex wordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
-
+        private static readonly Regex WordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
         #endregion
 
         #region Methods
-
         [Pure]
+        [ContractAnnotation("null => true", true)]
         public static bool IsNullOrEmpty(this string str)
         {
             return string.IsNullOrEmpty(str);
@@ -32,9 +30,7 @@ namespace Resto.Framework.Common
         public static bool Match([NotNull] this string str, [NotNull] string pattern)
         {
             if (pattern == null)
-            {
                 throw new ArgumentNullException("pattern");
-            }
 
             return str.Match(new Regex(pattern));
         }
@@ -43,13 +39,9 @@ namespace Resto.Framework.Common
         public static bool Match([NotNull] this string str, [NotNull] Regex regex)
         {
             if (str == null)
-            {
                 throw new ArgumentNullException("str");
-            }
             if (regex == null)
-            {
                 throw new ArgumentNullException("regex");
-            }
 
             var match = regex.Match(str);
 
@@ -62,13 +54,9 @@ namespace Resto.Framework.Common
         public static string Capitalize([NotNull] this string str)
         {
             if (str == null)
-            {
                 throw new ArgumentNullException("str");
-            }
             if (str.Length == 0)
-            {
                 return string.Empty;
-            }
 
             return char.ToUpper(str[0]) + str.Substring(1);
         }
@@ -77,11 +65,9 @@ namespace Resto.Framework.Common
         public static string CapitalizeWords(this string str)
         {
             if (str == null)
-            {
                 throw new ArgumentNullException("str");
-            }
 
-            return wordMathcher.Replace(str, m => m.Groups[1].Value.Capitalize());
+            return WordMathcher.Replace(str, m => m.Groups[1].Value.Capitalize());
         }
 
         /// <summary>
@@ -142,9 +128,7 @@ namespace Resto.Framework.Common
         public static string Join([NotNull, InstantHandle] this IEnumerable<string> items, [NotNull] string separator)
         {
             if (separator == null)
-            {
                 throw new ArgumentNullException("separator");
-            }
 
             return string.Join(separator, items);
         }
@@ -158,10 +142,10 @@ namespace Resto.Framework.Common
         /// <param name="stringBuilder"></param>
         public static void Clear(this StringBuilder stringBuilder)
         {
-            const char zeroChar = '\0';
+            const char ZeroChar = '\0';
             for (var i = 0; i < stringBuilder.Length; i++)
             {
-                stringBuilder[i] = zeroChar;
+                stringBuilder[i] = ZeroChar;
             }
             stringBuilder.Remove(0, stringBuilder.Length);
         }
@@ -189,16 +173,12 @@ namespace Resto.Framework.Common
         public static bool IsWhiteSpace(this string str)
         {
             if (string.IsNullOrEmpty(str))
-            {
                 return false;
-            }
 
             for (var i = 0; i < str.Length; i++)
             {
                 if (!char.IsWhiteSpace(str, i))
-                {
                     return false;
-                }
             }
 
             return true;
@@ -225,28 +205,20 @@ namespace Resto.Framework.Common
         public static string TrimWithEllipsis([CanBeNull] this string str, int length)
         {
             if (length < 0)
-            {
                 throw new ArgumentOutOfRangeException("length", length, "length should be greater or equal to zero");
-            }
 
             if (str == null)
-            {
                 return null;
-            }
 
             if (str.Length <= length)
-            {
                 return str;
-            }
 
             //TODO: Должно быть локализуемо?
             const char ellipsis = '.';
             const string ellipsisString = "...";
 
             if (length < ellipsisString.Length)
-            {
                 return new string(ellipsis, length);
-            }
 
             return str.Substring(0, length - ellipsisString.Length) + ellipsisString;
         }
@@ -257,17 +229,11 @@ namespace Resto.Framework.Common
             [NotNull] string separator)
         {
             if (resultFormatString == null)
-            {
                 throw new ArgumentNullException("resultFormatString");
-            }
             if (formatStringsWithValues == null)
-            {
                 throw new ArgumentNullException("formatStringsWithValues");
-            }
             if (separator == null)
-            {
                 throw new ArgumentNullException("separator");
-            }
 
             return string
                 .Format(resultFormatString, formatStringsWithValues
@@ -282,9 +248,7 @@ namespace Resto.Framework.Common
             Debug.Assert(separator != null);
 
             if (string.IsNullOrWhiteSpace(value))
-            {
                 return string.Empty;
-            }
 
             return (format == null ? value : string.Format(format, value)) + separator;
         }
@@ -294,21 +258,18 @@ namespace Resto.Framework.Common
         /// </summary>
         public static string Between(this string value, string a, string b)
         {
-            int posA = value.IndexOf(a, StringComparison.Ordinal);
-            int posB = value.LastIndexOf(b, StringComparison.Ordinal);
+            var posA = value.IndexOf(a, StringComparison.Ordinal);
+            var posB = value.LastIndexOf(b, StringComparison.Ordinal);
+            
             if (posA == -1)
-            {
                 return string.Empty;
-            }
             if (posB == -1)
-            {
                 return string.Empty;
-            }
-            int adjustedPosA = posA + a.Length;
+
+            var adjustedPosA = posA + a.Length;
             if (adjustedPosA >= posB)
-            {
                 return string.Empty;
-            }
+
             return value.Substring(adjustedPosA, posB - adjustedPosA);
         }
 
@@ -317,11 +278,10 @@ namespace Resto.Framework.Common
         /// </summary>
         public static string Before(this string value, string a)
         {
-            int posA = value.IndexOf(a, StringComparison.Ordinal);
+            var posA = value.IndexOf(a, StringComparison.Ordinal);
             if (posA == -1)
-            {
                 return string.Empty;
-            }
+
             return value.Substring(0, posA);
         }
 
@@ -330,19 +290,16 @@ namespace Resto.Framework.Common
         /// </summary>
         public static string After(this string value, string a)
         {
-            int posA = value.LastIndexOf(a, StringComparison.Ordinal);
+            var posA = value.LastIndexOf(a, StringComparison.Ordinal);
             if (posA == -1)
-            {
                 return string.Empty;
-            }
-            int adjustedPosA = posA + a.Length;
+
+            var adjustedPosA = posA + a.Length;
             if (adjustedPosA >= value.Length)
-            {
                 return string.Empty;
-            }
+
             return value.Substring(adjustedPosA);
         }
-
         /// <summary>
         /// Синтаксический сахар для <see cref="StringBuilder"/>: AppendFormat + AppendLine
         /// </summary>
