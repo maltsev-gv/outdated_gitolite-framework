@@ -1,4 +1,6 @@
 ﻿using System.Drawing;
+using System.Globalization;
+using DevExpress.Data.Mask;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Repository;
@@ -16,10 +18,9 @@ namespace Resto.Framework.UI.Common
     /// <remarks>
     /// В настоящий момент используется для двух случаев:
     /// 
-    /// 1) Форматирование полей-количеств до трёх знаков после запятой
+    /// 1) Форматирование числовых полей
     /// По умолчанию при экспорте DevExpress'овских гридов в Excel числовым значениям
-    /// выставляется точность два знака после запятой. У нас в некторых случаях (поля с количествами)
-    /// нужно три знака после запятой.
+    /// выставляется точность два знака после запятой, независимо от формата поля (DisplayFormat.FormatString).
     /// 
     /// Простого способа задавать точность при экспорте нет; есть непростой: для нужных полей назначать
     /// в качестве Editor'а наследника класса RepositoryItem, у которого перекрыт метод GetBrick,
@@ -35,6 +36,11 @@ namespace Resto.Framework.UI.Common
     /// </remarks>
     internal class RestoGridViewPrintInfo : GridViewPrintInfo
     {
+        /// <summary>
+        /// Культура, используемая для форматирования чисел
+        /// </summary>
+        private static readonly CultureInfo XlsFormattingCulture = new CultureInfo("en-US", false);
+
         public RestoGridViewPrintInfo(PrintInfoArgs args)
             : base(args)
         {
@@ -76,12 +82,16 @@ namespace Resto.Framework.UI.Common
 
             RepositoryItem result = null;
 
-            if (formatInfo.FormatType == FormatType.Numeric && formatInfo.FormatString.In("n3", "f3"))
+            if (formatInfo.FormatType == FormatType.Numeric)
             {
-                // Для полей с точностью три знака после запятой нужно задавать формат принудительно;
-                // по умолчанию при экспорте в Excel только два знака
-                const string xlsxFormatTreeDigits = "0.000";
-                result = new RepositoryItemTextBrickBuilder(textBrick => textBrick.XlsxFormatString = xlsxFormatTreeDigits);
+                // По умолчанию при экспорте в Excel числам выставляется точность два знака после запятой.
+                // Поэтому для полей с форматом "n2" и "f2" ничего делать не нужно - поведение по умолчанию
+                // подходит. Для других форматов полей задаём формат экспорта принудительно.
+                if (formatInfo.FormatString.NotIn("n2", "f2"))
+                {
+                    result = new RepositoryItemTextBrickBuilder(textBrick =>
+                        textBrick.XlsxFormatString = NumericFormatter.Expand(formatInfo.FormatString, XlsFormattingCulture));
+                }
             }
             else if (formatInfo.FormatType == FormatType.Custom && formatInfo.Format != null)
             {
