@@ -588,6 +588,19 @@ namespace Resto.Framework.Common.Currency
                 currency.CentName);            
         }
 
+        public static string MoneyToShortCurrencyString(this decimal value)
+        {
+            var currency = CurrencyProvider.Currency;
+            var isoName = currency.IsoName;
+            if (!currencies.ContainsKey(isoName))
+                throw new ArgumentOutOfRangeException("value", string.Format(CurrencyResources.CurrencyConvertercCurrencyNotRegistered, currency));
+
+            var info = currencies[isoName];
+            return MoneyToString(value, info.Male,
+                                 currency.ShortName, currency.ShortName, currency.ShortName,
+                                 null, null, null);
+        }
+
         /// <summary>
         /// Преобразует число в строку денежного представления прописью.
         /// </summary>
