@@ -385,6 +385,14 @@ namespace Resto.Framework.UI.Common
             gridView.FocusedRowHandle = gridView.IsValidRowHandle(rowHandle) ? rowHandle : gridView.GetLatRowHandle();
         }
 
+        /// <summary>
+        /// Обновляет текст панели группировки.
+        /// </summary>
+        public static void UpdateGroupPanelText(this GridView gridView)
+        {
+            RestoGrid.UpdateGroupPanelText(gridView);
+        }
+
         #endregion
     }
 }

@@ -378,9 +378,10 @@ namespace Resto.Framework.UI.Common
 
             if (view.OptionsCustomization.AllowGroup)
             {
-                view.GroupPanelText = view.Columns.OfType<GridColumn>().
-                    Where(c => c.OptionsColumn.AllowGroup == DefaultBoolean.True && c.Caption != String.Empty).Select(
-                        c => c.Caption).Join(", ");
+                view.GroupPanelText = view.Columns
+                    .Where(c => c.OptionsColumn.AllowGroup == DefaultBoolean.True && c.Caption != String.Empty)
+                    .Select(c => c.Caption)
+                    .Join(", ");
 
                 if (view.GroupPanelText != String.Empty)
                 {
@@ -388,7 +389,7 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            view.GroupPanelText = text + view.GroupPanelText;
+            view.GroupPanelText = text + ((string.IsNullOrEmpty(text) || text.EndsWith(" ")) ? string.Empty : " ") + view.GroupPanelText;
         }
 
         public void CreateFieldChooser()
@@ -687,10 +688,7 @@ namespace Resto.Framework.UI.Common
                 view.ShownEditor += view_ShownEditor;
                 view.HiddenEditor += view_HiddenEditor;
 
-                SetGroupPanelText(
-                    view.GroupPanelText.IndexOf('(') < 0
-                        ? view.GroupPanelText
-                        : view.GroupPanelText.Substring(0, view.GroupPanelText.IndexOf('(')), view);
+                UpdateGroupPanelText(view);
 
                 view.Appearance.FocusedRow.BackColor = Color.LightSteelBlue;
                 view.Appearance.FocusedRow.ForeColor = Color.Black;
@@ -729,6 +727,18 @@ namespace Resto.Framework.UI.Common
 
                 sortHelper.LayoutRestored();
             }
+        }
+
+        /// <summary>
+        /// Обновляет текст панели группировки.
+        /// </summary>
+        /// <param name="view">Представление грида.</param>
+        public static void UpdateGroupPanelText(GridView view)
+        {
+            SetGroupPanelText(
+                view.GroupPanelText.IndexOf('(') < 0
+                    ? view.GroupPanelText
+                    : view.GroupPanelText.Substring(0, view.GroupPanelText.IndexOf('(')), view);            
         }
 
         /// <summary>

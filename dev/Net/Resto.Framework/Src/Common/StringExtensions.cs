@@ -300,6 +300,33 @@ namespace Resto.Framework.Common
 
             return value.Substring(adjustedPosA);
         }
+        /// <summary>
+        /// Синтаксический сахар для <see cref="StringBuilder"/>: AppendFormat + AppendLine
+        /// </summary>
+        public static StringBuilder AppendFormatLine(this StringBuilder stringBuilder, string format, params Object[] args)
+        {
+            return stringBuilder.AppendFormat(format, args).AppendLine();
+        }
+
+        /// <summary>
+        /// Добавляет в <see cref="StringBuilder"/> множество строк, разделяя их разрывами строки,
+        /// и, при необходимости, дополнительными разделителями
+        /// </summary>
+        /// <param name="stringBuilder">StringBuilder</param>
+        /// <param name="lines">Множетво строк</param>
+        /// <param name="offset">Если <c>true</c>, то в начало каждой строки добавляется отступ (пробелы)</param>
+        /// <param name="separator">Если <c>true</c>, то в конец каждой строки добавляется дополнительный разделитель
+        /// (например запятая или точка с запятой)</param>
+        public static StringBuilder AppendLines(this StringBuilder stringBuilder, IEnumerable<string> lines, bool offset = false, string separator = null)
+        {
+            if (offset)
+            {
+                lines = lines.Select(line => "    " + line);
+            }
+
+            return stringBuilder.Append(string.Join(separator + Environment.NewLine, lines));
+        }
+
         #endregion
     }
 }
