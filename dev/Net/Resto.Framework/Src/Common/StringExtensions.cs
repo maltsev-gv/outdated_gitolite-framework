@@ -134,6 +134,20 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Соединяет строки из последовательности <paramref name="items"/> в одну строку,
+        /// вставляя между ними разделитель-запятую.
+        /// </summary>
+        /// <param name="items">Строки, которые нужно объединить.</param>
+        /// <returns>
+        /// Строка, полученная соединением строк из последовательности <paramref name="items"/> с
+        /// использованием разделителя-запятой.
+        /// </returns>
+        public static string JoinWithComma([NotNull, InstantHandle] this IEnumerable<string> items)
+        {
+            return Join(items, ", ");
+        }
+
+        /// <summary>
         /// Обнуляет внутренее содержимое строки, заполняя его символом: '\0'.
         /// </summary>
         /// <remarks>
