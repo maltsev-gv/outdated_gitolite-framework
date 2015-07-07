@@ -70,7 +70,7 @@ namespace Resto.Framework.Common.Currency
                 if (info == null) return string.Empty;
                 return culture == null
                            ? info.DefaultValue
-                           : GetResourceStringIfExists(info.ResourceName);                
+                           : GetResourceStringIfExists(info.ResourceName);
             }
 
             public string GetSeniorCase(Case currencyCase, CultureInfo culture)
@@ -91,7 +91,7 @@ namespace Resto.Framework.Common.Currency
             }
         };
 
-        public static readonly int[] DefaultDenominations = {1, 5, 10, 50, 100, 500, 1000, 5000};
+        public static readonly int[] DefaultDenominations = { 1, 5, 10, 50, 100, 500, 1000, 5000 };
         private static readonly Dictionary<string, int> currencyToFractionalPartLength = new Dictionary<string, int>();
         private static readonly Dictionary<string, decimal> currencyToMaxPayInOutSum = new Dictionary<string, decimal>();
 
@@ -548,7 +548,7 @@ namespace Resto.Framework.Common.Currency
                     currency.CentName);
 
             }
-            return string.Format("{0} {1}", valueOfMainCurrencyUnit.ToString(CultureInfo.CurrentUICulture), CurrencyProvider.Currency.ShortName);            
+            return string.Format("{0} {1}", valueOfMainCurrencyUnit.ToString(CultureInfo.CurrentUICulture), CurrencyProvider.Currency.ShortName);
         }
 
         /// <summary>
@@ -585,9 +585,13 @@ namespace Resto.Framework.Common.Currency
             return string.Format(@"{0} {1} {2:00} {3}", n.ToString(CultureInfo.CurrentUICulture),
                 currency.ShortName,
                 GetReminder(value),
-                currency.CentName);            
+                currency.CentName);
         }
 
+        /// <summary>
+        /// Преобразует число в строку денежного представления и отбрасывает дробную часть
+        /// Пример для 30.59: тридцать руб
+        /// </summary>
         public static string MoneyToShortCurrencyString(this decimal value)
         {
             var currency = CurrencyProvider.Currency;
