@@ -15,14 +15,31 @@ namespace Resto.Framework.Common
         private static readonly Task CompletedTask = ToCompletedTask<object>(null);
         private static readonly Task CanceledTask = CreateCanceledTask<object>();
 
+        /// <remarks>Аналог метода Task.Run из .NET 4.5</remarks>
+        [NotNull]
+        public static Task Run([NotNull] Action action, CancellationToken cancellationToken = new CancellationToken())
+        {
+            if (action == null)
+                throw new ArgumentNullException("action");
+
+            return Task.Factory.StartNew(action, cancellationToken, TaskCreationOptions.None, TaskScheduler.Default);
+        }
+
+        /// <remarks>Аналог метода Task.Run из .NET 4.5</remarks>
+        [NotNull]
+        public static Task<TResult> Run<TResult>([NotNull] Func<TResult> func, CancellationToken cancellationToken = new CancellationToken())
+        {
+            if (func == null)
+                throw new ArgumentNullException("func");
+
+            return Task.Factory.StartNew(func, cancellationToken, TaskCreationOptions.None, TaskScheduler.Default);
+        }
+
         /// <summary>
         /// Создаёт консолидированную задачу, объединяющую все задачи из <paramref name="tasks"/>.
         /// Консолидирующая задача заканчивается после завершения всех задач из <paramref name="tasks"/>
         /// с «наихудшим» результатом (ошибка, отмена, успешное выполнение).
         /// </summary>
-        /// <param name="factory">
-        /// Фабрика для создания консолидирующей задачи.
-        /// </param>
         /// <param name="tasks">
         /// Задачи, которые консолидируются.
         /// </param>
@@ -31,15 +48,14 @@ namespace Resto.Framework.Common
         /// </returns>
         /// 
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="factory"/><c> == null</c> или <paramref name="tasks"/><c> == null</c>.
+        /// <paramref name="tasks"/><c> == null</c>.
         /// </exception>
         /// <exception cref="ArgumentException">
         /// <paramref name="tasks"/> не содержит ни одной задачи.
         /// </exception>
-        public static Task Consolidate([NotNull] this TaskFactory factory, [NotNull] params Task[] tasks)
+        [NotNull]
+        public static Task Consolidate([NotNull] params Task[] tasks)
         {
-            if (factory == null)
-                throw new ArgumentNullException("factory");
             if (tasks == null)
                 throw new ArgumentNullException("tasks");
             if (tasks.Length == 0)
@@ -68,10 +84,8 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
-        public static Task<TResult> Consolidate<TSource, TResult>([NotNull] this TaskFactory factory, [NotNull] Func<IEnumerable<TSource>, TResult> continuationFunction, [NotNull] params Task<TSource>[] tasks)
+        public static Task<TResult> Consolidate<TSource, TResult>([NotNull] Func<IEnumerable<TSource>, TResult> continuationFunction, [NotNull] params Task<TSource>[] tasks)
         {
-            if (factory == null)
-                throw new ArgumentNullException("factory");
             if (tasks == null)
                 throw new ArgumentNullException("tasks");
             if (tasks.Length == 0)
