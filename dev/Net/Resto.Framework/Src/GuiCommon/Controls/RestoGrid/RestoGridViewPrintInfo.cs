@@ -210,8 +210,6 @@ namespace Resto.Framework.UI.Common
                         bricks.Add(textBrick);
                     }
                     UsePanelBrickDisableDrawing = false;
-                    //View.GetGroupSummaryValues(prevRowHandle);
-                    //View.GetGroupSummaryValues(View.GetParentRowHandle(prevRowHandle));
                     Y = Y + (groupFooterHeight * RowLineCount + 2);
                 }
                 prevRowHandle = View.GetParentRowHandle(prevRowHandle);
