@@ -479,14 +479,14 @@
     <Compile Include="Src\Common\Print\VirtualTape\ITape.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\Tape.cs" />
     <Compile Include="Src\Common\Search\Searcher.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.cs" />
-    <Compile Include="Src\Common\Search\SearcherPropertyInfo.cs" />
-    <Compile Include="Src\Common\Search\SearcherMatchesContainer.cs" />
-    <Compile Include="Src\Common\Search\SearcherToken.cs" />
-    <Compile Include="Src\Common\Search\SearcherMode.cs" />
-    <Compile Include="Src\Common\Search\SearcherPropertyMode.cs" />
-    <Compile Include="Src\Common\Search\SearcherUtils.cs" />
-    <Compile Include="Src\Common\Search\SearcherMatchItem.cs" />
+    <Compile Include="Src\Common\Search\SearchAlgorithm.cs" />
+    <Compile Include="Src\Common\Search\PropertySearchInfo.cs" />
+    <Compile Include="Src\Common\Search\SearchMatches.cs" />
+    <Compile Include="Src\Common\Search\SearchToken.cs" />
+    <Compile Include="Src\Common\Search\SearchMode.cs" />
+    <Compile Include="Src\Common\Search\PropertySearchMode.cs" />
+    <Compile Include="Src\Common\Search\SearchUtils.cs" />
+    <Compile Include="Src\Common\Search\SearchMatch.cs" />
     <Compile Include="Src\Common\SingleApplication.cs" />
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
@@ -914,8 +914,12 @@
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\DefaultTapePostProcessor.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\Epl2TapePostProcessor.cs" />
     <Compile Include="Src\Common\Print\VirtualTape\PostProcess\ITapePostProcessor.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
-    <Compile Include="Src\Common\Search\SearcherAlgorithm.ISearchTokenProcessor.cs" />
+    <Compile Include="Src\Common\Search\SearchAlgorithm.AlgorithmCompiler.cs">
+      <DependentUpon>SearchAlgorithm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\Search\SearchAlgorithm.ISearchTokenProcessor.cs">
+      <DependentUpon>SearchAlgorithm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
     <Compile Include="Src\Common\UiDispatcher.Tasks.cs">
       <DependentUpon>UiDispatcher.cs</DependentUpon>
