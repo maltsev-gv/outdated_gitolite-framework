@@ -499,6 +499,7 @@
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Either.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridViewRegistrator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridViewPrintInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\IPivotGridFilter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\TotalCountCellFilter.cs" />
