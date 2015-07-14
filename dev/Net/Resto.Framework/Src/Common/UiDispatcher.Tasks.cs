@@ -20,7 +20,7 @@ namespace Resto.Framework.Common
         {
             VerifyAccess();
 
-            Task.Factory.StartNew(action, CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default).ExecuteWithMessagePumping();
+            TaskUtils.Run(action).ExecuteWithMessagePumping();
         }
 
         public static void ExecuteWithMessagePumping(this Task task)

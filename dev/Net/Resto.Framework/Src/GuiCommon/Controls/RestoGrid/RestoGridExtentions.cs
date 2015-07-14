@@ -10,6 +10,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Data;
 
 namespace Resto.Framework.UI.Common
@@ -363,6 +364,33 @@ namespace Resto.Framework.UI.Common
         public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable, GridColumn column)
         {
             return column != null && e.Column.FieldName == column.FieldName && e.NeedStrikeOut(deletable);
+        }
+
+        /// <summary>
+        /// Возвращает указатель на последнюю видимую строку таблицы
+        /// </summary>
+        /// <returns>Указатель на последнюю строку либо -1</returns>
+        public static int GetLatRowHandle(this GridView gridView)
+        {
+            var viewInfo = gridView.GetViewInfo() as GridViewInfo;
+            if (viewInfo == null || viewInfo.RowsInfo == null || viewInfo.RowsInfo.Count == 0)
+            {
+                return -1;
+            }
+            return viewInfo.RowsInfo[viewInfo.RowsInfo.Count - 1].RowHandle;
+        }
+
+        public static void SetFocusedRow(this GridView gridView, int rowHandle)
+        {
+            gridView.FocusedRowHandle = gridView.IsValidRowHandle(rowHandle) ? rowHandle : gridView.GetLatRowHandle();
+        }
+
+        /// <summary>
+        /// Обновляет текст панели группировки.
+        /// </summary>
+        public static void UpdateGroupPanelText(this GridView gridView)
+        {
+            RestoGrid.UpdateGroupPanelText(gridView);
         }
 
         #endregion
