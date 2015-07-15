@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Currency
 {
@@ -274,6 +275,7 @@ namespace Resto.Framework.Common.Currency
         /// <summary>
         /// Список доступных валют
         /// </summary>
+        [NotNull]
         public static ICurrency[] GetAvailableCurrencies()
         {
             return availableCurrencies.Values.ToArray();
