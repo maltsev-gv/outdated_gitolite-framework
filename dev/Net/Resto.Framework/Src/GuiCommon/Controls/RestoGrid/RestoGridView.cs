@@ -6,6 +6,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraGrid.Views.Printing;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
@@ -240,6 +241,11 @@ namespace Resto.Framework.UI.Common
             {
                 EndDataUpdate();
             }
+        }
+
+        protected override BaseViewPrintInfo CreatePrintInfoInstance(PrintInfoArgs args)
+        {
+            return new RestoGridViewPrintInfo(args);
         }
 
         #endregion Methods
