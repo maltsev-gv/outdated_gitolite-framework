@@ -17,6 +17,7 @@ using DevExpress.XtraGrid.Views.Printing;
 using DevExpress.XtraPrinting;
 using JetBrains.Annotations;
 using Resto.Framework.Common;
+using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
 {
@@ -24,7 +25,7 @@ namespace Resto.Framework.UI.Common
     /// Наследник GridViewPrintInfo, обеспечивающий дополнительную обработку ячеек при экспорте в Excel.
     /// </summary>
     /// <remarks>
-    /// В настоящий момент используется для двух случаев:
+    /// В настоящий момент используется для трёх случаев:
     /// 
     /// 1) Форматирование числовых полей
     /// По умолчанию при экспорте DevExpress'овских гридов в Excel числовым значениям
@@ -41,6 +42,8 @@ namespace Resto.Framework.UI.Common
     /// <see cref="RestoGrid"/>+<see cref="RestoGridView"/>)
     /// 
     /// 2) Использование кастомных форматтеров (ICustomFormatter, см. https://jira.iiko.ru/browse/RMS-37962)
+    /// 
+    /// 3) Для boolean-полей: замена текста по умолчанию "Отмечено" / "Неотмечено" на более легковоспринимаемые "Да" / "Нет"
     /// </remarks>
     public class RestoGridViewPrintInfo : GridViewPrintInfo
     {
@@ -266,6 +269,15 @@ namespace Resto.Framework.UI.Common
         [NotNull]
         private RepositoryItem GetCustomEditor(FormatInfo formatInfo, RepositoryItem defaultEditor)
         {
+            // Для boolean-полей заменяем текст "Отмечено" / "Неотмечено" на "Да" / "Нет"
+            var checkEditor = defaultEditor as RepositoryItemCheckEdit;
+            if (checkEditor != null)
+            {
+                checkEditor.DisplayValueChecked = Resources.Yes;
+                checkEditor.DisplayValueUnchecked = Resources.No;
+                return checkEditor;
+            }
+
             if (!(defaultEditor is RepositoryItemTextEdit))
             {
                 return defaultEditor;
