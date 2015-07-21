@@ -510,21 +510,9 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubAccusa
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubAccusativeOne;0;rubel;accusative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubDativeMany;0;rubli;dative plural
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubDativeOne;0;rubel;dative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet1;0;iiko.NET rubel;nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet2;0;iiko.NET rubel;genitive singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet3;0;iiko.NET ruble;genitive plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet4;0;iiko.NET ruble;prepositional plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet5;0;iiko.NET ruble;nominative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetAccusativeMany;0;iiko.NET ruble;accusative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetAccusativeOne;0;iiko.NET rubel;accusative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeMany;0;iiko.NET ruble;dative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeOne;0;iiko.NET rubel;dative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalMany;0;iiko.NET ruble;ablative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalOne;0;iiko.NET rubel;ablative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop1;0;kopiejek;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop2;0;kopiejek;genitive singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetKop3;0;kopiejek;genitive plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetPrepositionalOne;0;iiko.NET rubel;prepositional singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubInstrumentalMany;0;rubli;ablative plural
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubInstrumentalOne;0;rubel;ablative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubKop1;0;kopiejek;nominative singular
@@ -622,21 +610,9 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah2;0;hr
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah3;0;hrywna;genitive plural
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah4;0;hrywna;prepositional plural
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUah5;0;hrywna;nominative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet1;0;iiko.NET hrywna;nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet2;0;iiko.NET hrywna;genitive singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet3;0;iiko.NET hrywien;genitive plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet4;0;iiko.NET hrywien;prepositional plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet5;0;iiko.NET hrywna;nominative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeMany;0;iiko.NET hrywna;accusative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeOne;0;iiko.NET hrywna;accusative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeMany;0;iiko.NET hrywien;dative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeOne;0;iiko.NET hrywna;dative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalMany;0;iiko.NET hrywien;ablative plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalOne;0;iiko.NET hrywna;ablative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop1;0;kopiejka;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop2;0;kopiejka;genitive singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetKop3;0;kopiejek;genitive plural
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetPrepositionalOne;0;iiko.NET hrywna;prepositional singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd1;0;dolar;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd2;0;dolarów;genitive singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUsd3;0;dolarów;genitive plural
@@ -819,7 +795,6 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|QarNumber;0;Rial katarski;
 Net\Resto.Framework\Properties\CurrencyResources.resx|RonNumber;0;Nowy lej;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|RsdNumber;0;Dinar serbski;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusNumber;0;Rubel rosyjski;nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|RusRubIikoNetNumber;0;iiko.NET rubel;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|RusWoKopNumber;0;Rubel rosyjski bez kopiejek;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|RwfNumber;0;Frank rwandyjski;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|SarNumber;0;Rial saudyjski;nominative singular
@@ -845,7 +820,6 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|TtdNumber;0;Dolar Trynidad
 Net\Resto.Framework\Properties\CurrencyResources.resx|TwdNumber;0;Nowy dolar tajwański;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|TzsNumber;0;Szyling tanzański;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|UgxNumber;0;Szyling ugandyjski;nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|UkrainianHryvniaIikoNetNumber;0;iiko.NET hrywna;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|UkrainianNumber;0;Hrywna ukraińska;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|USANumber;0;Dolar amerykański;nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|UyuNumber;0;Peso urugwajskie;nominative singular
@@ -1092,3 +1066,30 @@ Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;Usuń;
 Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;h;
 Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;min.;
 Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;сек.;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Nieodpowiedni szablon czytnika kart;
+Net\Resto.Framework\Properties\CurrencyResources.resx|RusRubIikoNetNumber;2;Bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet1;2;bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet2;2;bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet3;2;bonusowe ruble;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet4;2;bonusowe ruble;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNet5;2;bonusowe ruble;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetAccusativeMany;2;bonusowe ruble;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetAccusativeOne;2;bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeMany;2;bonusowe ruble;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetDativeOne;2;bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalMany;2;bonusowe ruble;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetInstrumentalOne;2;bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterRubIikoNetPrepositionalOne;2;bonusowy rubel;
+Net\Resto.Framework\Properties\CurrencyResources.resx|UkrainianHryvniaIikoNetNumber;2;Bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet1;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet2;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet3;2;bonusowe hrywny;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet4;2;bonusowe hrywny;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNet5;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeMany;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetAccusativeOne;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeMany;2;bonusowe hrywny;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetDativeOne;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalMany;2;bonusowe hrywny;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetInstrumentalOne;2;bonusowa hrywna;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterUahIikoNetPrepositionalOne;2;bonusowa hrywna;
