@@ -75,11 +75,12 @@ namespace Resto.Framework.UI.Common
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.buttonCancel;
+            this.ControlBox = false;
             this.Controls.Add(this.marqueeProgressBarControl);
             this.Controls.Add(this.labelWait);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.labelMessage);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "LongTaskDialog";
