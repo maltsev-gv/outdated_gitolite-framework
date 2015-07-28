@@ -17,7 +17,7 @@ namespace Resto.Framework.Common.Barcodes
         public const int     ProductArticleMaxSize = 5;
         public const decimal ProductAmountMin = 0m;
         public const decimal ProductAmountMax = 99.999m;
-        public const decimal ProductPieceAmountMax = CommonConstants.MaximumItemAmount;
+        public static readonly decimal ProductPieceAmountMax = Math.Floor(CommonConstants.MaximumItemAmount);
         private readonly string barcodeString;
 
         #endregion
