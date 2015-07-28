@@ -602,7 +602,7 @@ namespace Resto.Framework.Common.Currency
             var info = currencies[isoName];
             return MoneyToString(value, info.Male,
                                  currency.ShortName, currency.ShortName, currency.ShortName,
-                                 null, null, null);
+                                 null, null, null).Trim();
         }
 
         /// <summary>
