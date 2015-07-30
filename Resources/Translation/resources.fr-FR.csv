@@ -1092,3 +1092,4 @@ Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonCancel.Text;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonNext.Text;0;Suivant >;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|buttonBack.Text;0;< Précedent;
 Net\Resto.Framework\Src\GuiCommon\Controls\WizardControl.resx|lbPageCaption.Text;0;Sélectionnez Ordinateur;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Некорректный шаблон для считывателя карт;

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq.Expressions;
 using System.Reactive.Disposables;
@@ -73,6 +74,7 @@ namespace Resto.Framework.Common
             return source.Where(item => item is TDest).Select(item => (TDest)(object)item);
         }
 
+        [NotNull]
         public static IObservable<TObject> CreateObservableForPropertyChanged<TObject, TProperty>(
             [NotNull] this TObject trackingObject, [NotNull] Expression<Func<TObject, TProperty>> propertyGetterExpression)
             where TObject : class, INotifyPropertyChanged
@@ -85,11 +87,24 @@ namespace Resto.Framework.Common
             var propertyName = ExpressionHelper.GetPropertyName(propertyGetterExpression);
 
             return Observable
-                .FromEvent<PropertyChangedEventHandler, PropertyChangedEventArgs>(handler => (_, args) => handler(args),
-                                                                                  handler => trackingObject.PropertyChanged += handler,
-                                                                                  handler => trackingObject.PropertyChanged -= handler)
-                .Where(args => args.PropertyName == propertyName)
+                .FromEventPattern<PropertyChangedEventHandler, PropertyChangedEventArgs>(
+                    handler => trackingObject.PropertyChanged += handler,
+                    handler => trackingObject.PropertyChanged -= handler)
+                .Where(evt => evt.EventArgs.PropertyName == propertyName)
                 .Select(_ => trackingObject);
+        }
+
+        [NotNull]
+        public static IObservable<NotifyCollectionChangedEventArgs> CreateObservableForCollectionChanged([NotNull] INotifyCollectionChanged collection)
+        {
+            if (collection == null)
+                throw new ArgumentNullException("collection");
+
+            return Observable
+                .FromEventPattern<NotifyCollectionChangedEventHandler, NotifyCollectionChangedEventArgs>(
+                    handler => collection.CollectionChanged += handler,
+                    handler => collection.CollectionChanged -= handler)
+                .Select(evt => evt.EventArgs);
         }
 
         [NotNull]
