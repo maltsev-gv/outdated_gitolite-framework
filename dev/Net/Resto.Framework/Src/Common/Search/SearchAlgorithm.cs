@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Windows;
+using JetBrains.Annotations;
+using Resto.Framework.Common.ObjectPaths;
 
 // TODO <ap> priotize exact needle matches
 // ReSharper disable InvokeAsExtensionMethod
@@ -93,34 +94,37 @@ namespace Resto.Framework.Common.Search
         /// Если используются методы, то их вызовы не должны зависеть ни от чего, кроме значений свойств, иначе подписка
         /// на dependency свойства не будет работать.</param>
         /// <param name="mode">Критерий для поиска.</param>
-        /// <param name="depProp">Dependency свойство, от которого зависит выражение.
+        /// <param name="path">Путь, от которого зависит выражение.
         /// Например, для <c>o => o.PathToProp.ToString()</c> класса <c>O</c> это <c>O.PathToPropProperty</c>.</param>
         /// <returns><c>this</c></returns>
-        public SearchAlgorithm<TObj> AddProperty<TProp>(Func<TObj, TProp> propertyExpr, PropertySearchMode mode, params DependencyProperty[] depProp)
+        public SearchAlgorithm<TObj> AddProperty<TProp>(
+            Func<TObj, TProp> propertyExpr, PropertySearchMode mode, ObjectPath.Path path = null)
         {
-            return AddProperty(propertyExpr, mode, null, depProp);
+            return AddProperty(propertyExpr, null, mode, null, path);
         }
 
-        public SearchAlgorithm<TObj> AddProperty<TProp>(Func<TObj, TProp> propertyExpr, PropertySearchMode mode, string format, params DependencyProperty[] depProp)
+        public SearchAlgorithm<TObj> AddProperty<TProp>(
+            Func<TObj, TProp> propertyExpr, PropertySearchMode mode, string format, ObjectPath.Path path = null)
         {
-            return AddProperty(propertyExpr, null, mode, format, depProp);
+            return AddProperty(propertyExpr, null, mode, format, path);
         }
 
-        public SearchAlgorithm<TObj> AddProperty<TProp>(Func<TObj, TProp> propertyExpr, string propertyKey, PropertySearchMode mode, string format, params DependencyProperty[] depProp)
+        public SearchAlgorithm<TObj> AddProperty<TProp>(
+            Func<TObj, TProp> propertyExpr, string propertyKey, PropertySearchMode mode, string format, ObjectPath.Path path)
         {
             properties.Add(PropertySearchInfo<TObj>
                                .CreateSingleSearcherPropertyInfo
                                (
-                                    propertyExpr, 
+                                    propertyExpr,
                                     propertyKey, 
                                     mode, 
                                     format,
-                                    depProp
+                                    path
                                ));
             return this;
         }
 
-        public SearchAlgorithm<TObj> AddProperty<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr, string propertyKey, PropertySearchMode mode, string format, params DependencyProperty[] depProp)
+        public SearchAlgorithm<TObj> AddProperty<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr, string propertyKey, PropertySearchMode mode, string format)
         {
             properties.Add(PropertySearchInfo<TObj>
                                .CreateListSearcherPropertyInfo
@@ -129,8 +133,7 @@ namespace Resto.Framework.Common.Search
                                    listItemPropertyExpr,
                                    propertyKey,
                                    mode,
-                                   format,
-                                   depProp
+                                   format
                                ));
             return this;
         }
@@ -156,9 +159,15 @@ namespace Resto.Framework.Common.Search
             return this;
         }
 
-        public IEnumerable<DependencyProperty[]> GetPropertyChains()
+        [CanBeNull]
+        public ObjectPath.Path GetPropertiesPath()
         {
-            return properties.Where(prop => prop.PropertyChain != null).Select(prop => prop.PropertyChain);
+            var paths = properties
+                .Where(prop => prop.PropertyPath != null)
+                .Select(prop => prop.PropertyPath)
+                .ToList();
+
+            return paths.IsEmpty() ? null : paths.Merge();
         }
 
         internal bool Check(TObj obj, SearchToken token)
