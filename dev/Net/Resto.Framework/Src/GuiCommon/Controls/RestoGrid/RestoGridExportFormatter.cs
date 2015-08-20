@@ -25,8 +25,7 @@ namespace Resto.Framework.UI.Common
 {
     /// <summary>
     /// Вспомогательный класс, обеспечивающий дополнительную обработку ячеек при экспорте в Excel.
-    /// На самом деле весь код из этого класса должен быть в классах <see cref="RestoGridViewPrintInfo"/>
-    /// и <see cref="RestoBandedGridViewPrintInfo"/>, но для этого пришлось бы его полностью сдублировать
+    /// Используется в классах <see cref="RestoGridViewPrintInfo"/> и <see cref="RestoBandedGridViewPrintInfo"/>
     /// </summary>
     /// <remarks>
     /// В настоящий момент используется для трёх случаев:
@@ -158,7 +157,8 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// При экспорте итогов групп и общих итогов возникает та же проблема с форматом чисел.
         /// Её приходится обрабатывать отдельно. Аналогично, необходимо задавать свойство XlsxFormatString
-        /// для создаваемых TextBrick'ов. К сожалению подходящих методов, которые можно было бы перекрыть
+        /// для создаваемых TextBrick'ов. К сожалению в классах <see cref="GridViewPrintInfo"/> и
+        /// <see cref="BandedGridViewPrintInfo"/> подходящих методов, которые можно было бы перекрыть
         /// и доработать, нет (подошёл бы метод DrawTextBrick, но он невиртуальный), поэтому пришлось переписать
         /// виртуальные методы <see cref="PrintFooterPanel"/> и <see cref="PrintRowFooterCore"/> и в них
         /// добавить необходимую обработку TextBrick'ов. Код в этих двух методах полностью скопирован из

@@ -11,7 +11,7 @@ using DevExpress.XtraPrinting;
 namespace Resto.Framework.UI.Common
 {
     /// <summary>
-    /// Интерфейс, выставляющий неоходимые для работы <see cref="RestoGridExportFormatter"/>
+    /// Интерфейс, выставляющий необходимые для работы <see cref="RestoGridExportFormatter"/>
     /// свойства и методы классов <see cref="RestoGridViewPrintInfo"/> и <see cref="RestoBandedGridViewPrintInfo"/>
     /// </summary>
     internal interface IGridViewPrintInfo
