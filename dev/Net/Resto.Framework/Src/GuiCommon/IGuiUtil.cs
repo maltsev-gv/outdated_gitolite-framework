@@ -4,13 +4,13 @@ namespace Resto.Framework.Common
 {
     public interface IGuiUtil
     {
-        void ShowErrorMessage(IWin32Window owner, string text, string caption);
+        void ShowErrorMessage(Control owner, string text, string caption);
 
-        void ShowErrorMessage(IWin32Window owner, string text);
+        void ShowErrorMessage(Control owner, string text);
 
-        DialogResult ShowYesNoMessageBox(IWin32Window owner, string message);
+        DialogResult ShowYesNoMessageBox(Control owner, string message);
 
-        DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
+        DialogResult ShowMessageBox(Control owner, string text, string caption,
             MessageBoxButtons buttons, MessageBoxIcon icon,
             MessageBoxDefaultButton defButton);
     }

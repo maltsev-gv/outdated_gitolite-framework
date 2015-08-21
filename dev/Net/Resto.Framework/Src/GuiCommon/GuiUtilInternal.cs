@@ -6,22 +6,22 @@ namespace Resto.Framework.Common
     {
         #region Methods
 
-        public void ShowErrorMessage(IWin32Window owner, string text, string caption)
+        public void ShowErrorMessage(Control owner, string text, string caption)
         {
             GuiUtil.ShowErrorMessage(owner, text, caption);
         }
 
-        public void ShowErrorMessage(IWin32Window owner, string text)
+        public void ShowErrorMessage(Control owner, string text)
         {
             GuiUtil.ShowErrorMessage(owner, text);
         }
 
-        public DialogResult ShowYesNoMessageBox(IWin32Window owner, string message)
+        public DialogResult ShowYesNoMessageBox(Control owner, string message)
         {
             return GuiUtil.ShowYesNoMessageBox(owner, message);
         }
 
-        public DialogResult ShowMessageBox(IWin32Window owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defButton)
+        public DialogResult ShowMessageBox(Control owner, string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defButton)
         {
             return GuiUtil.ShowMessageBox(owner, text, caption, buttons, icon, defButton);
         }

@@ -389,7 +389,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="parent"></param>
         /// <param name="message"></param>
         /// <param name="path"></param>
-        public static void OpenTempFolderResto(IWin32Window parent, string message, string path)
+        public static void OpenTempFolderResto(Control parent, string message, string path)
         {
             message += Environment.NewLine;
             message += Resources.OfficeHelperNoAnyApplicationAssociatedWithThatFileType;
