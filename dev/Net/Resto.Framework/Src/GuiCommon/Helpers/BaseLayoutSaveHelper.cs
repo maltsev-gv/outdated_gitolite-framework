@@ -106,6 +106,8 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         protected abstract string UserSpecificSuffix { get; }
 
+        public bool DefaultLayoutExists { get; set; }
+
         #endregion Properties
 
         #region Methods
