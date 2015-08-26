@@ -106,8 +106,6 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         protected abstract string UserSpecificSuffix { get; }
 
-        public bool DefaultLayoutExists { get; set; }
-
         #endregion Properties
 
         #region Methods
@@ -309,6 +307,7 @@ namespace Resto.Framework.UI.Common
 
         public abstract void SaveLayout();
         public abstract void LoadLayout();
+        public abstract bool SavedLayoutExists();
 
         void gridView_DragObjectDrop(object sender, DragObjectDropEventArgs e)
         {

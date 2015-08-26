@@ -467,9 +467,16 @@ namespace Resto.Framework.UI.Common
         /// Проверка наличия сохраненного Layout'а.
         /// </summary>
         /// <returns>True, если есть сохраненный Layout.</returns>
-        public bool CheckDefaultLayout()
+        public bool SavedLayoutExists()
         {
-            return layoutHelper.DefaultLayoutExists;
+            bool layoutExists = false;
+
+            if (layoutHelper != null)
+            {
+                layoutExists = layoutHelper.SavedLayoutExists();
+            }
+
+            return layoutExists;
         }
 
         #endregion Методы управления состоянием Layout
