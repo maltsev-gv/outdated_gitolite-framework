@@ -97,13 +97,13 @@ namespace Resto.Framework.UI.Common
 
         int IGridViewPrintInfo.GetGroupFooterHeight()
         {
-            var fieldInfo = typeof(BandedGridViewPrintInfo).GetField("groupFooterHeight", BindingFlags.Instance | BindingFlags.NonPublic);
+            var fieldInfo = typeof(GridViewPrintInfo).GetField("groupFooterHeight", BindingFlags.Instance | BindingFlags.NonPublic);
             return fieldInfo == null ? 0 : Convert.ToInt32(fieldInfo.GetValue(this));
         }
 
         int IGridViewPrintInfo.GetFooterPanelHeight()
         {
-            var fieldInfo = typeof(BandedGridViewPrintInfo).GetField("footerPanelHeight", BindingFlags.Instance | BindingFlags.NonPublic);
+            var fieldInfo = typeof(GridViewPrintInfo).GetField("footerPanelHeight", BindingFlags.Instance | BindingFlags.NonPublic);
             return fieldInfo == null ? 0 : Convert.ToInt32(fieldInfo.GetValue(this));
         }
 
