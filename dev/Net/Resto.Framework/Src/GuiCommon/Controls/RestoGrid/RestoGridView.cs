@@ -6,6 +6,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraGrid.Views.Printing;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.UI.Common
@@ -198,16 +199,6 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        protected override void RaiseCustomDrawCell(RowCellCustomDrawEventArgs e)
-        {
-            if(e.CellValue != null && !string.IsNullOrEmpty(e.CellValue.ToString()) && string.IsNullOrEmpty(e.DisplayText))
-            {
-                //TODO: RMS-17852 (временное решение в рамках RMS-16564)
-                e.DisplayText = e.CellValue.ToString();
-            }
-            base.RaiseCustomDrawCell(e);
-        }
-
         internal new void SetGridControl(GridControl grid)
         {
             base.SetGridControl(grid);
@@ -240,6 +231,11 @@ namespace Resto.Framework.UI.Common
             {
                 EndDataUpdate();
             }
+        }
+
+        protected override BaseViewPrintInfo CreatePrintInfoInstance(PrintInfoArgs args)
+        {
+            return new RestoGridViewPrintInfo(args);
         }
 
         #endregion Methods
