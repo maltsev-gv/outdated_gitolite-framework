@@ -469,14 +469,7 @@ namespace Resto.Framework.UI.Common
         /// <returns>True, если есть сохраненный Layout.</returns>
         public bool SavedLayoutExists()
         {
-            bool layoutExists = false;
-
-            if (layoutHelper != null)
-            {
-                layoutExists = layoutHelper.SavedLayoutExists();
-            }
-
-            return layoutExists;
+            return layoutHelper != null && layoutHelper.SavedLayoutExists();
         }
 
         #endregion Методы управления состоянием Layout
