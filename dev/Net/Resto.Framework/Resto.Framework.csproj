@@ -169,7 +169,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\DotNetZip\Ionic.Zip.Reduced.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\ThirdParty\Net\log4net.dll</HintPath>
     </Reference>
@@ -297,14 +297,19 @@
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.PropertiesDependenciesMapping.cs" />
     <Compile Include="Src\Common\DependencyTracking\DependenciesTracker.WithoutTrackingOf.cs" />
+    <Compile Include="Src\Common\Email\EmailUtils.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IRootEntitiesProvider.cs" />
     <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
+    <Compile Include="Src\Common\EnumUtils.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
+    <Compile Include="Src\Common\ReaderWriterLockSlimExtensions.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
+    <Compile Include="Src\Common\StackDisposable.cs" />
     <Compile Include="Src\Common\Text\Arabic864Encoding.cs" />
+    <Compile Include="Src\Common\Text\VisciiEncoding.cs" />
     <Compile Include="Src\Common\TimeConverter.cs" />
     <Compile Include="Src\Common\UiDispatcher.cs" />
     <Compile Include="Src\Common\DynamicLinq.cs" />
@@ -495,7 +500,10 @@
     <Compile Include="Src\Common\StringExtensions.cs" />
     <Compile Include="Src\Common\TimeSpanUtils.cs" />
     <Compile Include="Src\Common\XmlSerialization\DeserializationContexts\StandaloneDeserializationContext.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ArraySerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\CollectionSerializationHelper.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\ImmutableSingleValueOptimizedListSerializer.cs" />
+    <Compile Include="Src\Common\XmlSerialization\Serializers\ReadOnlyCollectionSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\XElementSerializer.cs" />
     <Compile Include="Src\Common\XML\ObjectStateSaver.cs" />
     <Compile Include="Src\Either.cs" />
@@ -507,6 +515,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoTextEdit\RestoTextEditViewInfo.cs" />
+    <Compile Include="Src\GuiCommon\Controls\TabManager\IExtendedRestoTabPageControl.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListColumnSettings.cs" />
     <Compile Include="Src\GuiCommon\Controls\Tree\TreeListSettings.cs" />
     <Compile Include="Src\GuiCommon\GridUtils.cs" />
@@ -616,7 +625,6 @@
     <Compile Include="Src\GuiCommon\GuiUtil.cs" />
     <Compile Include="Src\Common\Log\LogFactory.cs" />
     <Compile Include="Src\Common\MathUtil.cs" />
-    <Compile Include="Src\Common\Set.cs" />
     <Compile Include="Src\Common\XML\XmlHelper.cs" />
     <Compile Include="Src\GuiCommon\Controls\ActiveButton.cs">
       <SubType>Component</SubType>
@@ -924,9 +932,12 @@
     </Compile>
     <Compile Include="Src\Common\ServiceProviderExtensions.cs" />
     <Compile Include="Src\Common\Text\VietnamEncoding.cs" />
-    <Compile Include="Src\Common\UiDispatcher.DispatcherScheduler.cs" />
-    <Compile Include="Src\Common\UiDispatcher.Observable.cs" />
-    <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs" />
+    <Compile Include="Src\Common\UiDispatcher.DispatcherScheduler.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Src\Common\UiDispatcher.TaskScheduler.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\XmlSerialization\ArgumentsSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\BaseAtomSerializer.cs" />
     <Compile Include="Src\Common\XmlSerialization\Serializers\BaseCollectionSerializer.cs" />
@@ -1007,7 +1018,6 @@
     <Compile Include="Src\Common\TaskUtils.cs" />
     <Compile Include="Src\Common\Text\ArmSCII8Encoding.cs" />
     <Compile Include="Src\Common\Text\EncodingsManager.cs" />
-    <Compile Include="Src\Common\UiDispatcher.AnotherThread.cs" />
     <Compile Include="Src\Common\CountingDictionaries.cs" />
     <Compile Include="Src\Common\CountingHashSet.cs" />
     <Compile Include="Src\Common\Helpers\OlapHelper.cs" />
@@ -1027,7 +1037,9 @@
     <Compile Include="Src\Common\Search\SearcherAlgorithm.AlgorithmCompiler.cs" />
     <Compile Include="Src\Common\Search\SearcherAlgorithm.ISearchTokenProcessor.cs" />
     <Compile Include="Src\Common\TimeSpanExtensions.cs" />
-    <Compile Include="Src\Common\UiDispatcher.Tasks.cs" />
+    <Compile Include="Src\Common\UiDispatcher.Tasks.cs">
+      <DependentUpon>UiDispatcher.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\Common\WinApi.Credentials.cs" />
     <Compile Include="Src\Common\WinApi.General.cs" />
     <Compile Include="Src\Common\XML\NotInCacheException.cs" />

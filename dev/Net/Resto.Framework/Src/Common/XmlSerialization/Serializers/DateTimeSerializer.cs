@@ -14,7 +14,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         [Pure]
         protected override string ToStringCore(DateTime value, bool forDebug)
         {
-            return forDebug ? value.ToString() : value.ToString("F", WriteFormatInfo);
+            return forDebug ? value.ToString(CultureInfo.CurrentCulture) : value.ToString("F", WriteFormatInfo);
         }
 
         [Pure]

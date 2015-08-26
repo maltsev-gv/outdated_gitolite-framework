@@ -35,6 +35,12 @@ namespace Resto.Framework.UI.Common
         public string Id { get; set; }
 
         /// <summary>
+        /// Пиктограмма группы меню.
+        /// </summary>
+        [CanBeNull]
+        public Image Icon { get; set; }
+
+        /// <summary>
         /// Создать группу
         /// </summary>
         /// <param name="groupName">Заголовок</param>

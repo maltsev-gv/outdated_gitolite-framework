@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraTab;
 using DevExpress.XtraTab.ViewInfo;
 using JetBrains.Annotations;
@@ -21,7 +22,6 @@ namespace Resto.Framework.UI.Common
 
         #region Private Fields
 
-        private readonly SimpleButton button;
         private readonly ContextMenuStrip contextMenu;
         private readonly Dictionary<string, UserControl> controlMap = new Dictionary<string, UserControl>();
 
@@ -45,7 +45,7 @@ namespace Resto.Framework.UI.Common
 
         #region Constructors
 
-        public BaseTabManager(XtraTabControl tabControl, SimpleButton button)
+        public BaseTabManager(XtraTabControl tabControl)
         {
             this.tabControl = tabControl;
             this.tabControl.CloseButtonClick += tabControl_CloseButtonClick;
@@ -58,8 +58,8 @@ namespace Resto.Framework.UI.Common
             MainFormInstance.MainForm.Deactivate += MainForm_Deactivate;
             contextMenu.ShowCheckMargin = false;
             contextMenu.ShowImageMargin = false;
-            this.button = button;
-            this.button.Click += ContextMenuButtonClick;
+
+            this.tabControl.CustomHeaderButtonClick += tabControl_CustomHeaderButtonClick;
 
             AfterInitInternal();
 
@@ -498,8 +498,13 @@ namespace Resto.Framework.UI.Common
 
         #region Methods
 
-        private void ContextMenuButtonClick(object sender, EventArgs e)
+        private void tabControl_CustomHeaderButtonClick(object sender, CustomHeaderButtonEventArgs e)
         {
+            if (e.Button.Kind != ButtonPredefines.Combo)
+            {
+                return;
+            }
+
             contextMenu.Items.Clear();
             var itemCloseAll = new ToolStripMenuItem(Resources.BaseTabManagerCloseAll);
             itemCloseAll.Click += itemCloseAll_Click;
@@ -519,7 +524,9 @@ namespace Resto.Framework.UI.Common
             var btn = sender as Control;
             if (btn == null)
                 return;
-            contextMenu.Show(button, 0, button.Top + button.Height);
+
+            var mousePosition = tabControl.PointToClient(Control.MousePosition);
+            contextMenu.Show(tabControl, mousePosition.X, mousePosition.Y + 8);
         }
 
         private void DeleteTabWithNoCheck(string id)
@@ -566,8 +573,6 @@ namespace Resto.Framework.UI.Common
             if (tabControl.TabPages.Count > 0)
             {
                 tabControl.Visible = true;
-                button.Visible = true;
-                button.BringToFront();
             }
             else
             {
@@ -576,7 +581,6 @@ namespace Resto.Framework.UI.Common
                     MainFormInstance.MainForm.Focus();
                 }
                 tabControl.Visible = false;
-                button.Visible = false;
             }
             updatetingVisibility = false;
             if (state != tabControl.Visible && VisibilityUpdatedEvent != null)

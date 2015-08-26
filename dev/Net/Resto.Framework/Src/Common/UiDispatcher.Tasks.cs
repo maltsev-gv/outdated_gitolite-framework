@@ -1,36 +1,56 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Threading;
+
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
     public static partial class UiDispatcher
     {
-        public static void WaitOrPushFrame(this Task task)
+        public static TResult ExecuteWithMessagePumping<TResult>([InstantHandle] this Func<TResult> func)
         {
-            WaitOrPushFrameCore(task);
+            VerifyAccess();
+
+            return Task<TResult>.Factory.StartNew(func, CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default).ExecuteWithMessagePumping();
         }
 
-        public static TResult WaitOrPushFrame<TResult>(this Task<TResult> task)
+        public static void ExecuteWithMessagePumping([InstantHandle] this Action action)
         {
-            WaitOrPushFrameCore(task);
+            VerifyAccess();
+
+            Task.Factory.StartNew(action, CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default).ExecuteWithMessagePumping();
+        }
+
+        public static void ExecuteWithMessagePumping(this Task task)
+        {
+            ExecuteWithMessagePumpingCore(task);
+        }
+
+        public static TResult ExecuteWithMessagePumping<TResult>(this Task<TResult> task)
+        {
+            ExecuteWithMessagePumpingCore(task);
             return task.Result;
         }
 
-        private static void WaitOrPushFrameCore(Task task)
+        private static void ExecuteWithMessagePumpingCore(Task task)
         {
-            if (!CheckAccess())
+            VerifyAccess();
+
+            var frame = new DispatcherFrame();
+            task.ContinueWith(_ => frame.Continue = false);
+            Dispatcher.PushFrame(frame);
+
+            try
             {
-                task.ContinueWith(_ => { }, TaskContinuationOptions.NotOnRanToCompletion);
                 task.Wait();
             }
-            else
+            catch (AggregateException e)
             {
-                var frame = new DispatcherFrame();
-                task.ContinueWith(_ => frame.Continue = false);
-                Dispatcher.PushFrame(frame);
+                if (task.IsFaulted)
+                    throw e.Flatten().InnerException.PrepareForRethrow();
             }
-            if (task.IsFaulted)
-                throw task.Exception.InnerException.PrepareForRethrow();
         }
     }
 }

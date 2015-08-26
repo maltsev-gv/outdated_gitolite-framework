@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -144,6 +145,7 @@ namespace Resto.Framework.UI.Common
                 case ActiveButtonType.RefreshButton:
                 case ActiveButtonType.SensitiveButton:
                     Font = new Font(Font, FontStyle.Bold);
+                    IsChanged = true;
                     break;
 
                 case ActiveButtonType.ApplyButton:
@@ -167,6 +169,7 @@ namespace Resto.Framework.UI.Common
                 case ActiveButtonType.RefreshButton:
                 case ActiveButtonType.SensitiveButton:
                     Font = new Font(Font, FontStyle.Regular);
+                    IsChanged = false;
                     break;
 
                 case ActiveButtonType.ApplyButton:
@@ -220,6 +223,9 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool IsChanged { get; private set; }
+
         #endregion Properties
 
         #region Classes
@@ -264,12 +270,5 @@ namespace Resto.Framework.UI.Common
         }
 
         #endregion
-
-        /*private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            this.ResumeLayout(false);
-
-        }*/
     }
 }

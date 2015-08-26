@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Globalization;
 
@@ -27,29 +28,7 @@ namespace Resto.Framework.Common
         /// <returns>Cловарь с переводом дней недели.</returns>
         public static IDictionary<DayOfWeek, string> GetDaysNames()
         {
-            IDictionary<DayOfWeek, string> names = new Dictionary<DayOfWeek, string>();
-            var firstDayFound = false;
-            var prevGoingDays = new List<DayOfWeek>();
-            foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
-            {
-                if (day == CultureInfo.CurrentUICulture.DateTimeFormat.FirstDayOfWeek)
-                {
-                    firstDayFound = true;
-                }
-                if (firstDayFound)
-                {
-                    names.Add(day, CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day));
-                }
-                else
-                {
-                    prevGoingDays.Add(day);
-                }
-            }
-            foreach (var day in prevGoingDays)
-            {
-                names.Add(day, CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day));
-            }
-            return names;
+            return GetWeekDays().ToDictionary(dayOfWeek => dayOfWeek, CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName);
         }
 
         /// <summary>
@@ -234,6 +213,34 @@ namespace Resto.Framework.Common
         public static DateTime LastDayOfMonth(this DateTime day)
         {
             return new DateTime(day.Year, day.Month, 1).AddMonths(1).AddSeconds(-1);
+        }
+
+        /// <summary>
+        /// Получить дни недели в порядке, определяемом текущей локалью (в РФ неделя 
+        /// начинается с понедельника, у наших западных партнёров - с воскресенья)
+        /// </summary>
+        public static IEnumerable<DayOfWeek> GetWeekDays()
+        {
+            var result = new List<DayOfWeek>();
+            var firstDayFound = false;
+            var prevGoingDays = new List<DayOfWeek>();
+            foreach (var day in EnumUtils.GetValues<DayOfWeek>())
+            {
+                if (day == CultureInfo.CurrentUICulture.DateTimeFormat.FirstDayOfWeek)
+                {
+                    firstDayFound = true;
+                }
+                if (firstDayFound)
+                {
+                    result.Add(day);
+                }
+                else
+                {
+                    prevGoingDays.Add(day);
+                }
+            }
+            result.AddRange(prevGoingDays);
+            return result;
         }
 
         #endregion
