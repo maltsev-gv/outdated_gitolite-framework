@@ -307,6 +307,7 @@ namespace Resto.Framework.UI.Common
 
         public abstract void SaveLayout();
         public abstract void LoadLayout();
+        public abstract bool SavedLayoutExists();
 
         void gridView_DragObjectDrop(object sender, DragObjectDropEventArgs e)
         {
