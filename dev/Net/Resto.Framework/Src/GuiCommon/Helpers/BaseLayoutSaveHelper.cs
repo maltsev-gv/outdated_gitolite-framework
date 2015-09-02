@@ -92,7 +92,7 @@ namespace Resto.Framework.UI.Common
             get { return logWrapper.Log; }
         }
 
-        protected string LayoutName { get; private set; }
+        public string LayoutName { get; set; }
 
         protected abstract string SaveDir { get; }
 
