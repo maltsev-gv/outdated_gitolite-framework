@@ -40,9 +40,14 @@ namespace Resto.Framework.UI.Common
         protected PivotGridField summarySortField;
 
         /// <summary>
-        /// Порядок сортировки по summary-полю
+        /// Порядок сортировки по summary- или column-полю
         /// </summary>
         protected PivotSortOrder summarySortOrder;
+
+        /// <summary>
+        /// Дополнительные условия сортировки
+        /// </summary>
+        private readonly IList<PivotGridFieldSortCondition> additionalSortConditions = new List<PivotGridFieldSortCondition>(0);
 
         /// <summary>
         /// Индекс поля по которому должна быть сортировка
@@ -54,6 +59,16 @@ namespace Resto.Framework.UI.Common
         /// Флаг сброса последовательности сортировки
         /// </summary>
         private bool resetSortingSequence;
+
+        /// <summary>
+        /// Кисть для поля
+        /// </summary>
+        private static readonly Brush regularFieldBackBrush = SystemBrushes.Control;
+
+        /// <summary>
+        /// Цвет разделительной линии между элементами
+        /// </summary>
+        private static readonly Pen borderPen = SystemPens.ActiveBorder;
 
         #endregion Data members
 
@@ -181,16 +196,20 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnMouseClick(MouseEventArgs e)
         {
-            // При клике на заголовке summary-поля нужно произвести по нему сортировку
-            var field = GetClickedDataField(e);
+            var hitInfo = CalcHitInfo(e.Location);
+
+            // При клике на заголовке summary- или column-поля нужно произвести по нему сортировку
+            var field = GetClickedField(hitInfo);
 
             if (field != null && !IsAnyColumnBeingResized())
             {
-                var conditions = GetFieldSortConditions(e);
-                var newSortedFieldIndex = GetSortedFieldIndex(e);
-                resetSortingSequence = sortedFieldIndex != newSortedFieldIndex;
-                sortedFieldIndex = newSortedFieldIndex;
-                ApplyNextSummarySorting(field, conditions);
+                additionalSortConditions.Clear();
+                additionalSortConditions.AddRange(GetFieldSortConditions(hitInfo.ValueInfo));
+
+                resetSortingSequence = sortedFieldIndex != hitInfo.ValueInfo.FieldIndex; ;
+                sortedFieldIndex = hitInfo.ValueInfo.FieldIndex;
+
+                ApplyNextSummarySorting(field);
             }
 
             base.OnMouseClick(e);
@@ -198,11 +217,13 @@ namespace Resto.Framework.UI.Common
 
         protected override void OnMouseDown(MouseEventArgs e)
         {
-            // При клике на заголовке summary-поля подавляем выделение всего столбца
+            var hitInfo = CalcHitInfo(e.Location);
+
+            // При клике на заголовке summary- или column-поля подавляем выделение всего столбца
             // (т.к. вместо этого мы делаем сортировку по этому полю).
             // При этом клики на границах полей подавлять не нужно, иначе не получится
             // менять их ширину
-            if (GetClickedDataField(e) != null && !IsAnyColumnBeingResized())
+            if (GetClickedField(hitInfo) != null && !IsAnyColumnBeingResized())
             {
                 return;
             }
@@ -257,7 +278,7 @@ namespace Resto.Framework.UI.Common
             }
         }
 
-        protected virtual void OnCustomDrawFieldValue(object sender, PivotCustomDrawFieldValueEventArgs e)
+        protected void OnCustomDrawFieldValue(object sender, PivotCustomDrawFieldValueEventArgs e)
         {
             if (IsAsyncInProgress)
             {
@@ -294,10 +315,13 @@ namespace Resto.Framework.UI.Common
                     e.Handled = true;
                 }
             }
-            // Если есть сортировка по summary-полю, то в заголовке соответствующей колонки нужно рисовать
+            // Если есть сортировка по summary- или column-полю, то в заголовке соответствующей колонки нужно рисовать
             // значок сортировки
             else if (e.Area == PivotArea.ColumnArea && sortedFieldIndex == e.FieldIndex && summarySortField != null)
             {
+                var rect = new Rectangle(e.Bounds.Left - 1, e.Bounds.Top - 1, e.Bounds.Width, e.Bounds.Height);
+                e.Graphics.FillRectangle(regularFieldBackBrush, rect);
+                e.Graphics.DrawRectangle(borderPen, rect);
                 e.Appearance.DrawString(e.GraphicsCache, e.Info.Caption, e.Info.CaptionRect);
 
                 var painter = SortedShapeHelper.GetPainter(UserLookAndFeel.Default);
@@ -446,12 +470,10 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Определяет поле, по заголовку которого кликнули.
         /// </summary>
-        /// <returns>Поле, по заголовку которого кликнули, если это summary-поле (поле, которое находится в DataArea);
+        /// <returns>Поле, по заголовку которого кликнули, если это summary- или column-поле (поле, которое находится в DataArea или в ColumnArea);
         /// иначе возвращает null</returns>
-        protected PivotGridField GetClickedDataField([NotNull] MouseEventArgs e)
+        private PivotGridField GetClickedField([NotNull] PivotGridHitInfo hitInfo)
         {
-            var hitInfo = CalcHitInfo(e.Location);
-
             if (hitInfo.HitTest == PivotGridHitTest.Value)
             {
                 var field = hitInfo.ValueInfo.Field;
@@ -474,35 +496,23 @@ namespace Resto.Framework.UI.Common
         /// Формирует дополнительные условия сортировки
         /// </summary>
         [NotNull]
-        private IList<PivotGridFieldSortCondition> GetFieldSortConditions([NotNull] MouseEventArgs e)
+        private IEnumerable<PivotGridFieldSortCondition> GetFieldSortConditions([NotNull] PivotFieldValueHitInfo valueInfo)
         {
-            var hitInfo = CalcHitInfo(e.Location);
-
-            var hightLevelFields = hitInfo.ValueInfo.GetHigherLevelFields();
+            var highLevelFields = valueInfo.GetHigherLevelFields();
             var result = new List<PivotGridFieldSortCondition>();
 
-            foreach (var field in hightLevelFields)
+            foreach (var field in highLevelFields)
             {
-                var value = hitInfo.ValueInfo.GetHigherLevelFieldValue(field);
+                var value = valueInfo.GetHigherLevelFieldValue(field);
                 result.Add(new PivotGridFieldSortCondition(field, value));
             }
 
-            if (hitInfo.ValueInfo.Field != null && hitInfo.ValueInfo.Value != null)
+            if (valueInfo.Field != null && valueInfo.Value != null)
             {
-                result.Add(new PivotGridFieldSortCondition(hitInfo.ValueInfo.Field, hitInfo.ValueInfo.Value));
+                result.Add(new PivotGridFieldSortCondition(valueInfo.Field, valueInfo.Value));
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Возвращает индекс поля по которому был клик
-        /// </summary>
-        private int GetSortedFieldIndex([NotNull] MouseEventArgs e)
-        {
-            var hitInfo = CalcHitInfo(e.Location);
-
-            return hitInfo.ValueInfo.FieldIndex;
         }
 
         /// <summary>
@@ -514,23 +524,23 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Применить сортировку по summary-полю к отчету. Для этого ко всем не-summary-полям нужно применить
-        /// сортировку по summary-полю
+        /// Применить сортировку по summary- или column-полю к отчету. Для этого ко всем не-summary(/column)-полям нужно применить
+        /// сортировку по summary(/column)-полю
         /// </summary>
-        protected void SetSummarySorting(PivotGridField sortField, [NotNull] IList<PivotGridFieldSortCondition> conditions, PivotSortOrder sortOrder = PivotSortOrder.Ascending)
+        protected void SetSummarySorting(PivotGridField sortField, PivotSortOrder sortOrder = PivotSortOrder.Ascending)
         {
             summarySortField = sortField;
             summarySortOrder = sortOrder;
 
             PivotGridFields
                 .Where(field => field.Area == PivotArea.RowArea)
-                .ForEach(field => ApplyFieldSummarySorting(field, conditions));
+                .ForEach(field => ApplyFieldSummarySorting(field));
         }
 
         /// <summary>
-        /// Применить к полю сортировку по summary-полю
+        /// Применить к полю сортировку по summary- или column-полю
         /// </summary>
-        protected void ApplyFieldSummarySorting(PivotGridField field, [NotNull] IList<PivotGridFieldSortCondition> conditions)
+        protected void ApplyFieldSummarySorting(PivotGridField field)
         {
             field.SortBySummaryInfo.Reset();
 
@@ -538,7 +548,7 @@ namespace Resto.Framework.UI.Common
             {
                 field.SortOrder = summarySortOrder;
                 field.SortBySummaryInfo.Field = summarySortField;
-                field.SortBySummaryInfo.Conditions.AddRange(conditions);
+                field.SortBySummaryInfo.Conditions.AddRange(additionalSortConditions);
                 field.SortBySummaryInfo.SummaryType = PivotSummaryType.Sum;
             }
             else
@@ -548,11 +558,10 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Отсортировать отчет по summary-полю. Сортировка происходит в следующей циклической
+        /// Отсортировать отчет по summary- или column-полю. Сортировка происходит в следующей циклической
         /// последовательности: "Сортировка по возрастанию" - "Сортировка по убыванию" - "Нет сортировки"
         /// </summary>
-        /// <param name="field"></param>
-        private void ApplyNextSummarySorting(PivotGridField field, [NotNull] IList<PivotGridFieldSortCondition> conditions)
+        private void ApplyNextSummarySorting(PivotGridField field)
         {
             PivotGridField newSortField;
             PivotSortOrder newSortOrder = PivotSortOrder.Ascending;
@@ -564,7 +573,7 @@ namespace Resto.Framework.UI.Common
             }
             else
             {
-                // если применяем сортировку по тому же summary-полю, то порядок сортировки
+                // если применяем сортировку по тому же summary- или column-полю, то порядок сортировки
                 // меняется в соответствии с описанной выше циклической последовательностью
                 switch (summarySortOrder)
                 {
@@ -580,7 +589,7 @@ namespace Resto.Framework.UI.Common
                 }
             }
 
-            SetSummarySorting(newSortField, conditions, newSortOrder);
+            SetSummarySorting(newSortField, newSortOrder);
         }
 
         private string GetDefaultLayoutName()
