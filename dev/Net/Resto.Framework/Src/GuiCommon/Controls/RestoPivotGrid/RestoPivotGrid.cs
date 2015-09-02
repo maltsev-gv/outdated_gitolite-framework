@@ -203,8 +203,7 @@ namespace Resto.Framework.UI.Common
 
             if (field != null && !IsAnyColumnBeingResized())
             {
-                additionalSortConditions.Clear();
-                additionalSortConditions.AddRange(GetFieldSortConditions(hitInfo.ValueInfo));
+                additionalSortConditions.Set(GetFieldSortConditions(hitInfo.ValueInfo));
 
                 resetSortingSequence = sortedFieldIndex != hitInfo.ValueInfo.FieldIndex; ;
                 sortedFieldIndex = hitInfo.ValueInfo.FieldIndex;
