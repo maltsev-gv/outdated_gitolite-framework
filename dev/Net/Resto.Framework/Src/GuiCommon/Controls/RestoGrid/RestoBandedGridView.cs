@@ -169,7 +169,7 @@ namespace Resto.Framework.UI.Common
 
         protected override BaseViewPrintInfo CreatePrintInfoInstance(PrintInfoArgs args)
         {
-            return new RestoGridViewPrintInfo(args);
+            return new RestoBandedGridViewPrintInfo(args);
         }
 
         #endregion
