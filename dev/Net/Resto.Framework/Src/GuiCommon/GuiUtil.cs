@@ -10,7 +10,7 @@ using DevExpress.Utils.Controls;
 using DevExpress.XtraEditors;
 
 using JetBrains.Annotations;
-
+using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
 namespace Resto.Framework.Common
@@ -107,21 +107,7 @@ namespace Resto.Framework.Common
                     });
             }
         }
-
-        private static T InvokeIfNeed<T>(Control owner, Func<T> action)
-        {
-            T result = default(T);
-            if (owner != null && owner.InvokeRequired)
-            {
-                owner.Invoke((Action)delegate{ result = action(); });
-            }
-            else
-            {
-                result=action();
-            }
-            return result;
-        }
-
+        
         public static bool CheckForClose(UserControl control)
         {
             var checkControl = control as ICheckForClose;
@@ -151,7 +137,7 @@ namespace Resto.Framework.Common
                                                   DialogResult cancelButton,
                                                   [NotNull] IDictionary<DialogResult, string> buttonCaptions)
         {
-            return InvokeIfNeed(owner, () =>
+            return owner.InvokeIfNeeded(() =>
                 {
                     using (var dialog = new XtraMessageBoxForm())
                     {
@@ -392,7 +378,7 @@ namespace Resto.Framework.Common
             Icon icon,
             int defaultButton)
         {
-            return InvokeIfNeed(owner, () =>
+            return owner.InvokeIfNeeded(() =>
                 {
                     using (var form = new XtraMessageBoxForm())
                     {
