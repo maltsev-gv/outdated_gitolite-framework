@@ -141,7 +141,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Формирование списка индексов дочерних элементов в группе
         /// </summary>
-        private static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
+        public static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
         {
             var childCount = gridView.GetChildRowCount(groupRowHandle);
             for (var i = 0; i < childCount; i++)
@@ -176,9 +176,9 @@ namespace Resto.Framework.UI.Common
             {
                 return (T)gridView.GetRow(rowHandle);
             }
-            
+
             return null;
-            
+
         }
 
         /// <summary>
