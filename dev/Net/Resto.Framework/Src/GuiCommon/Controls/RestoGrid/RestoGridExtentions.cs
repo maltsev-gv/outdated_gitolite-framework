@@ -141,7 +141,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Формирование списка индексов дочерних элементов в группе
         /// </summary>
-        private static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
+        public static IEnumerable<int> GetChildHandlesInGroup(this GridView gridView, int groupRowHandle)
         {
             var childCount = gridView.GetChildRowCount(groupRowHandle);
             for (var i = 0; i < childCount; i++)
@@ -176,9 +176,9 @@ namespace Resto.Framework.UI.Common
             {
                 return (T)gridView.GetRow(rowHandle);
             }
-            
+
             return null;
-            
+
         }
 
         /// <summary>
@@ -335,10 +335,29 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Выделение (зачёркивание) строк с удаленными позициями
+        /// </summary>
+        /// <param name="e">Конфигурация стиля ячейки</param>
+        /// <param name="condition">true: применять трансформацию текста</param>
+        public static void StrikeOutIf(this RowCellStyleEventArgs e, bool condition)
+        {
+            e.Appearance.StrikeOutIf(condition);
+        }
+
+        /// <summary>
         /// Обёртка над <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> - зачёркивает
         /// ячейку грида, если переданный <paramref name="deletable"/> удалён
         /// </summary>
         public static void StrikeOutDeletable(this RowCellCustomDrawEventArgs e, IDeletable deletable)
+        {
+            e.StrikeOutIf(e.NeedStrikeOut(deletable));
+        }
+
+        /// <summary>
+        /// Обёртка над <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> - зачёркивает
+        /// ячейку грида, если переданный <paramref name="deletable"/> удалён
+        /// </summary>
+        public static void StrikeOutDeletable(this RowCellStyleEventArgs e, IDeletable deletable)
         {
             e.StrikeOutIf(e.NeedStrikeOut(deletable));
         }
@@ -356,12 +375,35 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Возвращает <c>true</c>, если переданный <paramref name="deletable"/> удалён.
+        /// Используется в методе <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> для
+        /// зачёркивания всей строки грида
+        /// </summary>
+        /// <remarks>Параметр <paramref name="e"/> в методе нигде не используется, он нужен только для сходства
+        /// сигнатуры данного метода с сигнатурой перегрузки, принимающей колонку грида</remarks>
+        public static bool NeedStrikeOut(this RowCellStyleEventArgs e, IDeletable deletable)
+        {
+            return deletable != null && deletable.Deleted;
+        }
+
+        /// <summary>
         /// Возвращает <c>true</c>, если переданный <paramref name="deletable"/> удалён, и e.Column совпадает
         /// с переданной колонкой <paramref name="column"/>
         /// Используется в методе <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> для
         /// зачёркивания отдельных ячеек грида
         /// </summary>
         public static bool NeedStrikeOut(this RowCellCustomDrawEventArgs e, IDeletable deletable, GridColumn column)
+        {
+            return column != null && e.Column.FieldName == column.FieldName && e.NeedStrikeOut(deletable);
+        }
+
+        /// <summary>
+        /// Возвращает <c>true</c>, если переданный <paramref name="deletable"/> удалён, и e.Column совпадает
+        /// с переданной колонкой <paramref name="column"/>
+        /// Используется в методе <see cref="StrikeOutIf(DevExpress.Utils.AppearanceObject,bool)"/> для
+        /// зачёркивания отдельных ячеек грида
+        /// </summary>
+        public static bool NeedStrikeOut(this RowCellStyleEventArgs e, IDeletable deletable, GridColumn column)
         {
             return column != null && e.Column.FieldName == column.FieldName && e.NeedStrikeOut(deletable);
         }

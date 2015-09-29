@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
 using JetBrains.Annotations;
+using Resto.Framework.Common.ObjectPaths;
 
 namespace Resto.Framework.Common.Search
 {
     /// <summary>
     /// Пара &lt;<see cref="PropertyGetter"/> свойство, <see cref="Mode"/> критерий поиска&gt;. Создаётся при
-    /// вызове <see cref="SearchAlgorithm{TObj}.AddProperty{TProp}(System.Func{TObj,TProp},PropertySearchMode,System.Windows.DependencyProperty[])"/>.
+    /// вызове <see cref="SearchAlgorithm{TObj}.AddProperty{TProp}(System.Func{TObj,TProp},PropertySearchMode,Resto.Framework.Common.ObjectPaths.ObjectPath.Path)"/>.
     /// </summary>
     internal sealed class PropertySearchInfo<TObj>
     {
@@ -20,23 +20,27 @@ namespace Resto.Framework.Common.Search
         private readonly PropertySearchMode mode;
         private readonly string format;
         private readonly Type type;
-        private readonly DependencyProperty[] propertyChain;
+        [CanBeNull]
+        private readonly ObjectPath.Path propertyPath;
         #endregion
 
         #region Ctors
-        private PropertySearchInfo(Func<TObj, object> propertyGetter, string searchPropertyKey, PropertySearchMode mode, string format, Type type,
-                                     DependencyProperty[] propertyChain)
+        private PropertySearchInfo(
+            Func<TObj, object> propertyGetter, string searchPropertyKey,
+            PropertySearchMode mode, string format, Type type, ObjectPath.Path propertyPath)
         {
             this.propertyGetter = propertyGetter;
             this.searchPropertyKey = searchPropertyKey;
             this.mode = mode;
             this.format = format;
             this.type = type;
-            this.propertyChain = propertyChain;
+            this.propertyPath = propertyPath;
         }
 
-        private PropertySearchInfo(Func<TObj, object> propertyGetter, Func<object, object> listItemPropertyGetter, Type listItemType, string searchPropertyKey,
-                                    PropertySearchMode mode, string format, Type type, DependencyProperty[] propertyChain)
+        private PropertySearchInfo(
+            Func<TObj, object> propertyGetter, Func<object, object> listItemPropertyGetter,
+            Type listItemType, string searchPropertyKey,
+            PropertySearchMode mode, string format, Type type)
         {
             this.propertyGetter = propertyGetter;
             this.listItemPropertyGetter = listItemPropertyGetter;
@@ -45,14 +49,13 @@ namespace Resto.Framework.Common.Search
             this.mode = mode;
             this.format = format;
             this.type = type;
-            this.propertyChain = propertyChain;
         }
         #endregion
 
         #region Factory methods
         [NotNull]
         public static PropertySearchInfo<TObj> CreateSingleSearcherPropertyInfo<TProp>(Func<TObj, TProp> propertyGetter, string searchPropertyKey,
-            PropertySearchMode mode, string format, DependencyProperty[] propertyChain)
+            PropertySearchMode mode, string format, ObjectPath.Path propertyPath)
         {
             return new PropertySearchInfo<TObj>(
                 obj => propertyGetter(obj),
@@ -60,12 +63,12 @@ namespace Resto.Framework.Common.Search
                 mode,
                 format,
                 !mode.Contains(PropertySearchMode.List) ? typeof(TProp) : GetIEnumerableTypeArgument(typeof(TProp)),
-                propertyChain);
+                propertyPath);
         }
 
         [NotNull]
         public static PropertySearchInfo<TObj> CreateListSearcherPropertyInfo<TItem, TValue>(Func<TObj, IList<TItem>> propertyExpr, Func<TItem, TValue> listItemPropertyExpr,
-            string searchPropertyKey, PropertySearchMode mode, string format, DependencyProperty[] propertyChain)
+            string searchPropertyKey, PropertySearchMode mode, string format)
         {
             return new PropertySearchInfo<TObj>(
                 propertyExpr,
@@ -74,8 +77,7 @@ namespace Resto.Framework.Common.Search
                 searchPropertyKey,
                 mode | PropertySearchMode.List,
                 format,
-                typeof(TValue),
-                propertyChain);
+                typeof(TValue));
         }
         #endregion
 
@@ -115,9 +117,9 @@ namespace Resto.Framework.Common.Search
             get { return type; }
         }
 
-        public DependencyProperty[] PropertyChain
+        public ObjectPath.Path PropertyPath
         {
-            get { return propertyChain; }
+            get { return propertyPath; }
         }
 
         public Func<object, SearchToken, bool> SearchMethod { get; private set; }

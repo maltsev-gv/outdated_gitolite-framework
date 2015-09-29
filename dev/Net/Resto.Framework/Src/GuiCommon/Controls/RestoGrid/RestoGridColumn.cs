@@ -6,6 +6,26 @@ namespace Resto.Framework.UI.Common
 
     public class RestoGridColumn : GridColumn, IRestoGridClipboardColumn
     {
+        /// <summary>
+        /// Формат числового поля "Сумма; нулевые значения как пустая строка".
+        /// </summary>
+        public const string FormatSumZeroAsBlank = "#,##0.00;-#,##0.00;\"\"";
+
+        /// <summary>
+        /// Формат числового поля "Сумма; нулевые значения как прочерк"
+        /// </summary>
+        public const string FormatSumZeroAsDash = "#,##0.00;-#,##0.00;-";
+
+        /// <summary>
+        /// Формат числового поля "Сумма; нулевые значения как пустая строка".
+        /// </summary>
+        public const string FormatAmountZeroAsBlank = "0.000;-0.000;\"\"";
+
+        /// <summary>
+        /// Формат числового поля "Сумма; нулевые значения как прочерк"
+        /// </summary>
+        public const string FormatAmountZeroAsDash = "0.000;-0.000;-";
+
         private bool allowCopy = true;
         private bool allowPaste = true;
         private bool addToFieldChooser = true;
