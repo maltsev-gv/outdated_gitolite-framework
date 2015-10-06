@@ -10,10 +10,10 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
         /** Entities which were created during deserialization. */
         [NotNull]
         private readonly IEntitiesProvider entitiesProvider;
-        private readonly Dictionary<Guid, Entity> rootEntities = new Dictionary<Guid, Entity>();
+        private readonly Dictionary<Guid, Entity> rootEntities = new Dictionary<Guid, Entity>(GuidComparer.Default);
         /** Entities which were created, but weren't initialized. */
 
-        private readonly Dictionary<Guid, Entity> uninitializedEntities = new Dictionary<Guid, Entity>();
+        private readonly Dictionary<Guid, Entity> uninitializedEntities = new Dictionary<Guid, Entity>(GuidComparer.Default);
 
         public UpdateDeserializationContext([NotNull] IEntitiesProvider entitiesProvider)
         {

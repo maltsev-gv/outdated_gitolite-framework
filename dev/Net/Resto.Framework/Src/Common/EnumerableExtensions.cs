@@ -805,6 +805,18 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
+        public static HashSet<TResult> ToHashSet<TSource, TResult>(
+            [NotNull, InstantHandle] this IEnumerable<TSource> source, [NotNull, InstantHandle] Func<TSource, TResult> resultSelector, [CanBeNull] IEqualityComparer<TResult> equalityComparer)
+        {
+            if (source == null)
+                throw new ArgumentNullException("source");
+            if (resultSelector == null)
+                throw new ArgumentNullException("resultSelector");
+
+            return source.Select(resultSelector).ToHashSet(equalityComparer);
+        }
+
+        [NotNull]
         public static TResult[] ToArray<TSource, TResult>([NotNull, InstantHandle] this IEnumerable<TSource> source, [NotNull, InstantHandle] Func<TSource, TResult> resultSelector)
         {
             if (source == null)
