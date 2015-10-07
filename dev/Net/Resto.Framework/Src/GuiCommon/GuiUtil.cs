@@ -24,7 +24,7 @@ namespace Resto.Framework.Common
 
         public delegate void Runnable();
 
-        public delegate void ShowErrorFormDelegate(string text, IWin32Window parent);
+        public delegate void ShowErrorFormDelegate(string text, IWin32Window parent, bool skipLogging = false);
 
         #endregion
 

@@ -45,7 +45,7 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
-        private static IChannel CreateAndRegisterIpcChannel(string channelName)
+        public static IChannel CreateAndRegisterIpcChannel(string channelName, bool exclusiveAddressUse = false)
         {
             var securityIdentifier = new SecurityIdentifier(WellKnownSidType.WorldSid, null);
             var identityReference = securityIdentifier.Translate(typeof(NTAccount));
@@ -59,7 +59,7 @@ namespace Resto.Framework.Common
             props["secure"] = true;
             props["authorizedGroup"] = identityReference.Value;
             props["typeFilterLevel"] = "Full";
-            props["exclusiveAddressUse"] = false;
+            props["exclusiveAddressUse"] = exclusiveAddressUse;
 
             var channel = new IpcChannel(props,
                 new BinaryClientFormatterSinkProvider(props, null),

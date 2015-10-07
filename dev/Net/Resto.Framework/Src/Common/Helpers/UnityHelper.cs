@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Configuration;
 using System.IO;
+using JetBrains.Annotations;
 using Microsoft.Practices.Unity;
 using Microsoft.Practices.Unity.Configuration;
 
@@ -70,6 +71,23 @@ namespace Resto.Framework.Common
             lock (SyncRoot)
             {
                 configurationFilePath = path;
+            }
+        }
+
+        public static void SetContainers([NotNull] IUnityContainer newFactoryContainer, [NotNull] IUnityContainer newDefaultContainer)
+        {
+            if (newFactoryContainer == null)
+                throw new ArgumentNullException("newFactoryContainer");
+            if (newDefaultContainer == null)
+                throw new ArgumentNullException("newDefaultContainer");
+
+            lock (SyncRoot)
+            {
+                if (factoryContainer != null || defaultContainer != null)
+                    throw new InvalidOperationException("Unity helper has already been configured.");
+
+                factoryContainer = newFactoryContainer;
+                defaultContainer = newDefaultContainer;
             }
         }
 

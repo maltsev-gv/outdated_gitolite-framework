@@ -199,6 +199,16 @@ namespace Resto.Framework.Common
         public const int MaxDeliveryCommentLength = 500;
 
         /// <summary>
+        /// Максимальная длина адреса в карточке терминала доставки.
+        /// </summary>
+        public const int MaxDeliveryTerminalAddressLength = 255;
+
+        /// <summary>
+        /// Максимальная длина технической информации в карточке терминала доставки.
+        /// </summary>
+        public const int MaxDeliveryTerminalTechnicalInformationLength = 1000;
+
+        /// <summary>
         /// Максимальная длина названия источника заказа.
         /// </summary>
         /// <remarks>
@@ -235,6 +245,8 @@ namespace Resto.Framework.Common
         public const int AddressFloorMaxLength = 10;
 
         public const int AddressDoorphoneMaxLength = 10;
+
+        public const int AddressExternalCartographyIdMaxLength = 100;
 
         public static int MaxBlackListReasonLength = 500;
 

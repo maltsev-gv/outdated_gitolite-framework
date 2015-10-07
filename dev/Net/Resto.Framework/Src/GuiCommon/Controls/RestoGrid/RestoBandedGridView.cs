@@ -7,6 +7,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.BandedGrid.ViewInfo;
+using DevExpress.XtraGrid.Views.Printing;
 
 // ReSharper disable CheckNamespace
 namespace Resto.Framework.UI.Common
@@ -164,6 +165,11 @@ namespace Resto.Framework.UI.Common
                     SetCurrencyNameInternal(band.Children, findPattern, currencyName);
                 }
             }
+        }
+
+        protected override BaseViewPrintInfo CreatePrintInfoInstance(PrintInfoArgs args)
+        {
+            return new RestoBandedGridViewPrintInfo(args);
         }
 
         #endregion

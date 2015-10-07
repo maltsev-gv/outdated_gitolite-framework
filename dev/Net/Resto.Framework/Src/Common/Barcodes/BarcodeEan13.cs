@@ -17,6 +17,7 @@ namespace Resto.Framework.Common.Barcodes
         public const int     ProductArticleMaxSize = 5;
         public const decimal ProductAmountMin = 0m;
         public const decimal ProductAmountMax = 99.999m;
+        public static readonly decimal ProductPieceAmountMax = Math.Floor(CommonConstants.MaximumItemAmount);
         private readonly string barcodeString;
 
         #endregion
@@ -323,19 +324,61 @@ namespace Resto.Framework.Common.Barcodes
         /// </exception>
         public static BarcodeEan13 CreateBarcodeForProduct(int secondNum, [NotNull] string productArticle, decimal amount)
         {
+            CheckArticleBeforeCreateBarcode(productArticle);
+
+            // Генерация штрих-кода весового товара.
+            var roundedAmount = Math.Round(amount, 3, MidpointRounding.AwayFromZero);
+            if (roundedAmount <= ProductAmountMin || roundedAmount > ProductAmountMax)
+                throw new ArgumentOutOfRangeException("amount", amount,
+                                                        "amount value must be greater than zero and less or equal to 99.999");
+
+            return new BarcodeEan13(secondNum, productArticle + ((int) (roundedAmount * 1000m)).ToString("00000"));
+        }
+
+        /// <summary>
+        /// Создаёт и возвращает внутренний штрихкод с второй цифрой <paramref name="secondNum"/>,
+        /// цифрами с 3 по 7, получаемыми из <paramref name="productArticle"/> и
+        /// цифрами с 8 по 12, получаемыми из <paramref name="amount"/>.
+        /// Контрольная сумма рассчитывается автоматически.
+        /// </summary>
+        /// <param name="secondNum">Вторая цифра штрихкода, от 0 до 9</param>
+        /// <param name="productArticle">Артикул продукта, строка из 5 цифровых символов</param>
+        /// <param name="amount">
+        /// Количество продукта в основных единицах измерения, от 0 до 999.
+        /// </param>
+        /// <returns>Созданный штрихкод</returns>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="productArticle"/><c> == null</c>
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="secondNum"/> меньше 0 или больше 9 или
+        /// длина <paramref name="productArticle"/> не равна 5 или
+        /// <paramref name="productArticle"/> содержит нецифровые символы или
+        /// <paramref name="amount"/> выходит за интервал [0; 999]
+        /// </exception>
+        public static BarcodeEan13 CreatePieceBarcodeForProduct(int secondNum, [NotNull] string productArticle, int amount)
+        {
+            CheckArticleBeforeCreateBarcode(productArticle);
+
+            if (amount <= ProductAmountMin || amount > ProductPieceAmountMax)
+            {
+                throw new ArgumentOutOfRangeException("amount", amount, string.Format("amount value must be greater than {0} and less or equal to {1}", ProductAmountMin, ProductAmountMax));
+            }
+
+            // Генерация штрих-кода штучного товара.
+            return new BarcodeEan13(secondNum, productArticle + amount.ToString("00000"));
+        }
+
+        private static void CheckArticleBeforeCreateBarcode([NotNull] string productArticle)
+        {
             if (productArticle == null)
                 throw new ArgumentNullException("productArticle");
             if (!IsValidProductArticle(productArticle))
                 throw new ArgumentOutOfRangeException("productArticle", productArticle,
                                                       "productArticle must be digit string with 5 chars length");
 
-            var roundedAmount = Math.Round(amount, 3, MidpointRounding.AwayFromZero);
-            if (roundedAmount <= ProductAmountMin || roundedAmount > ProductAmountMax)
-                throw new ArgumentOutOfRangeException("amount", amount, "amount value must be greater than zero and less or equal to 99.999");
-
-
-            return new BarcodeEan13(secondNum, productArticle + ((int)(roundedAmount * 1000m)).ToString("00000"));
         }
+
         #endregion
     }
 }
