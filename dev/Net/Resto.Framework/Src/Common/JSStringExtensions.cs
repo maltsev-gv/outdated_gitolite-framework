@@ -17,19 +17,19 @@ namespace Resto.Framework.Common
         /// var temp = "преобразованная строка"
         /// </para>
         /// </remarks>
-        public static string ConvertSharpStringInJsString(this string someString)
+        public static string ToJsString(this string someString)
         {
             return JavaScriptStringEncode(someString, false);
         }
 
         /// <summary>
-        /// Конвертирует дату, в строку, эквивалентную созданию новой даты в JavsScript.
+        /// Конвертирует дату, в строку, эквивалентную созданию новой даты в JS.
         /// </summary>
         /// <param name="startTime">Конвертируемая дата.</param>
         /// <returns>
-        /// Стока, котороя в JS создаст объект типа Date.
+        /// Строка, котороя в JS создаст объект типа Date.
         /// </returns>
-        public static string ConvertDateToJSDateNewObject(this DateTime startTime)
+        public static string ToJSDateNewObject(this DateTime startTime)
         {
             var dateStr = String.Format("new Date({0}, {1}, {2}, {3}, {4}, {5}, {6})", startTime.Year, startTime.Month - 1,
                                         startTime.Day, startTime.Hour, startTime.Minute, startTime.Second, startTime.Millisecond);
@@ -44,9 +44,9 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="toJsonObject">Объект для конвертации.</param>
         /// <returns>JSON строка.</returns>
-        public static string ToJsonStingWithoutSpecialSymbols(object toJsonObject)
+        public static string ToJsonStringWithoutSpecialSymbols(object toJsonObject)
         {
-            // Не использовтаь JavaScriptStringEncode, т.к. она преобразует в строку, 
+            // Не использовать JavaScriptStringEncode, т.к. она преобразует в строку, 
             // а нам нужен JSON объект (открывающие/закрывающие кавычки не должны быть экранированы).
             var jsonString =
                 serializer.Serialize(toJsonObject)
@@ -63,7 +63,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Экранирует строку из C# представления в JS.
         /// <remarks>
-        /// Скопировано из System.Web.HttpUtility.cs (mono реализация).
+        /// Скопировано из System.Web.HttpUtility.cs (Mono реализация .NET).
         /// </remarks>
         /// </summary>
         private static string JavaScriptStringEncode(string value, bool addDoubleQuotes)
