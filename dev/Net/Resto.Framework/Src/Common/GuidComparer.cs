@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Resto.Framework.Common
 {
-    public class GuidComparer : IEqualityComparer<Guid>
+    public sealed class GuidComparer : IEqualityComparer<Guid>
     {
         public static readonly IEqualityComparer<Guid> Default = new GuidComparer();
 
