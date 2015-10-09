@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 
 namespace Resto.Framework.Common
 {
@@ -8,34 +7,23 @@ namespace Resto.Framework.Common
     {
         public static readonly IEqualityComparer<Guid> Default = new GuidComparer();
 
-        [StructLayout(LayoutKind.Explicit)]
-        private struct GuidEx
-        {
-            [FieldOffset(0)]
-            public Guid Id;
-
-            [FieldOffset(sizeof(int) * 0)]
-            public int A;
-            [FieldOffset(sizeof(int) * 1)]
-            public int B;
-            [FieldOffset(sizeof(int) * 2)]
-            public int C;
-            [FieldOffset(sizeof(int) * 3)]
-            public int D;
-        }
-
         public bool Equals(Guid x, Guid y)
         {
-            var xx = new GuidEx { Id = x };
-            var yy = new GuidEx { Id = y };
-
-            return (xx.D == yy.D) && (xx.C == yy.C) && (xx.B == yy.B) && (xx.A == yy.A);
+            unsafe
+            {
+                var px = (int*)&x;
+                var py = (int*)&y;
+                return (px[3] == py[3]) && (px[2] == py[2]) && (px[1] == py[1]) && (px[0] == py[0]);
+            }
         }
 
         public int GetHashCode(Guid obj)
         {
-            var id = new GuidEx { Id = obj };
-            return id.A ^ id.B ^ id.C ^ id.D;
+            unsafe
+            {
+                var p = (int*)&obj;
+                return p[0] ^ p[1] ^ p[2] ^ p[3];
+            }
         }
     }
 }
