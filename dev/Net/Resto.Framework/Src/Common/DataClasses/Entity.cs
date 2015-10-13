@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using Resto.Framework.Common;
 using Resto.Framework.Common.XmlSerialization;
 
 namespace Resto.Framework.Data
@@ -73,12 +74,12 @@ namespace Resto.Framework.Data
             if (y == null)
                 return false;
 
-            return x.Id == y.Id;
+            return GuidComparer.Default.Equals(x.Id, y.Id);
         }
 
         public int GetHashCode(IEntity entity)
         {
-            return entity == null ? 0 : entity.Id.GetHashCode();
+            return entity == null ? 0 : GuidComparer.Default.GetHashCode(entity.Id);
         }
     }
 }
