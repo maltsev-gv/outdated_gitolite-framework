@@ -7,7 +7,7 @@ namespace Resto.Framework.Common.XmlSerialization.DeserializationContexts
 {
     public sealed class StandaloneDeserializationContext : BaseDeserializationContext
     {
-        private readonly Dictionary<Guid, Entity> rootEntities = new Dictionary<Guid, Entity>();
+        private readonly Dictionary<Guid, Entity> rootEntities = new Dictionary<Guid, Entity>(GuidComparer.Default);
 
         public override TRootEntityBaseType CreateRootEntity<TRootEntityBaseType>(Guid id, Type type)
         {
