@@ -64,7 +64,7 @@ namespace Resto.Framework.UI.Common
         private readonly MouseEventHandler CompletionClicked;
         private readonly CancelEventHandler CompletionCloseCancel;
         private readonly CustomDrawEventHandler drawEmptyGrid;
-        protected readonly ContextMenuStrip menu = new ContextMenuStrip();
+        protected readonly ContextMenuStrip menu = new ContextMenuStrip() { Name = "contextMenu" };
         private readonly Dictionary<BaseView, string> oldLayouts = new Dictionary<BaseView, string>();
         private RestoGridClipboard clipboard;
 

@@ -302,10 +302,12 @@
     <Compile Include="Src\Common\EntityManager\IEntitiesProviderFactory.cs" />
     <Compile Include="Src\Common\EnumUtils.cs" />
     <Compile Include="Src\Common\EqualityComparerByKey.cs" />
+    <Compile Include="Src\Common\GuidComparer.cs" />
     <Compile Include="Src\Common\GuidExtention.cs" />
     <Compile Include="Src\Common\Helpers\BindingListHelper.cs" />
     <Compile Include="Src\Common\Helpers\LibsLoader.cs" />
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
+    <Compile Include="Src\Common\JSStringExtensions.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
     <Compile Include="Src\Common\ReaderWriterLockSlimExtensions.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
