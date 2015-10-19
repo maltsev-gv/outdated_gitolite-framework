@@ -9,8 +9,7 @@
   <Currency Name="Rus" ResName="Rub" IsoName="RUB" Comment="Российский рубль" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
   <Currency Name="Armenia" ResName="Amd" IsoName="AMD" Comment="Армянский драм" Male="true" FracPart="0" MaxPayInOut="999999999m" />
   <Currency Name="Euro" ResName="Eur" IsoName="EUR" Comment="Евро" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
-  <Currency Name="RusWoKop" ResName="Rub" IsoName="RUB_wo_KOP" Comment="Российский рубль без копеек" Male="true" FracPart="0" MaxPayInOut="99999999m" Recalc="false"/>
-  <Currency Name="Belarus" ResName="Rub" IsoName="BYR" Comment="Белорусский рубль" Male="true" FracPart="-1" MaxPayInOut="99999999m" Recalc="false"/>
+  <Currency Name="Belarus" ResName="Rub" IsoName="BYR" Comment="Белорусский рубль" Male="true" FracPart="0" MaxPayInOut="99999999m" Recalc="false"/>
   <Currency Name="USA" ResName="Usd" IsoName="USD" Comment="Американский доллар" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
   <Currency Name="Uzbekistan" ResName="Uzs" IsoName="UZS" Comment="Узбекский сум" Male="true" FracPart="0" MaxPayInOut="99999999m" />
   <Currency Name="Moldova" ResName="Mdl" IsoName="MDL" Comment="Молдавский лей" Male="true" FracPart="2" MaxPayInOut="99999999.99m" />
