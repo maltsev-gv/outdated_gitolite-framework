@@ -7,6 +7,10 @@ namespace Resto.Framework.Common.CardProcessor
         public string CardType { get; private set; }
         public bool Mandatory { get; private set; }
         public int CountOfParsers { get; private set; }
+        /// <summary>
+        /// Количество парсеров из зарегистрированных для данного типа карты, которые не смогли распознать текущую карту
+        /// </summary>
+        public int CountOfFailedParsers { get; set; }
 
         private SubCardHandlerInfo(string cardType, bool mandatory, int countOfParsers)
         {
