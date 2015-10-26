@@ -272,6 +272,7 @@
     <Compile Include="Src\Common\ByKeyComparer.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
+    <Compile Include="Src\Common\CardProcessor\CardRolledFailedEventArgs.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardInfo.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardProcessor.cs" />
     <Compile Include="Src\Common\CardProcessor\ICardReaderConfig.cs" />

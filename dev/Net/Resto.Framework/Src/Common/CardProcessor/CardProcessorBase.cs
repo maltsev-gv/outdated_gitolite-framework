@@ -8,7 +8,7 @@ using log4net;
 
 namespace Resto.Framework.Common.CardProcessor
 {
-    using CardRollFailedHandler = EventHandler<EventArgs<object>>;
+    using CardRollFailedHandler = EventHandler<CardRolledFailedEventArgs>;
 
     public abstract class CardProcessorBase : ICardProcessor
     {
