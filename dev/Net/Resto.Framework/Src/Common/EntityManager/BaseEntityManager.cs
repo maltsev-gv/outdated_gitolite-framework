@@ -128,7 +128,7 @@ namespace Resto.Framework.Data
         private int entitiesUpdateRevision = -1;
         protected Guid? serverInstanceId;
 
-        protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>();
+        protected readonly Dictionary<Guid, PersistedEntity> entities = new Dictionary<Guid, PersistedEntity>(GuidComparer.Default);
         private readonly Dictionary<Type, HashSet<IEntityEventListenersNoGen>> listenersByType = new Dictionary<Type, HashSet<IEntityEventListenersNoGen>>();
         protected readonly Dictionary<Type, EntityList<PersistedEntity>> entitiesByType = new Dictionary<Type, EntityList<PersistedEntity>>();
 
