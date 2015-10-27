@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Resto.Framework.Common.CardProcessor
 {
-    using CardRollFailedHandler = EventHandler<CardRolledFailedEventArgs>;
+    using CardRollFailedHandler = EventHandler<EventArgs<object>>;
 
     ///<summary>
     /// Интерфейс, описывающий непосредственный процессор распознавания карты
