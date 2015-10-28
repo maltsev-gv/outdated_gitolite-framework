@@ -557,7 +557,7 @@ namespace Resto.Framework.Common.Currency
                 
 			//BYR - Белорусский рубль
             Register(BelarusNumber.IsoName, 
-				0, 
+				-2, 
 				99999999m, 
 				false, 
 				"BelarusNumber", 
