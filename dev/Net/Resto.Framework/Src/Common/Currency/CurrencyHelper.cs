@@ -356,8 +356,20 @@ namespace Resto.Framework.Common.Currency
         }
 
         /// <summary>
-        /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum с учетом округления 
-        /// в соответствии с длиной дробной части текущей валюты, и каждый из элементов был округлен в соответствии с длиной дробной части текущей валюты
+        /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum и округлена в соответствии с длиной дробной части текущей валюты, 
+        /// и каждый из элементов был округлен в соответствии с длиной дробной части текущей валюты
+        /// </summary>
+        /// <param name="sums"></param>
+        /// <param name="expectedSum"></param>
+        /// <returns></returns>
+        public static Decimal[] CurrencySpecificFractionalDistributeUniformly(Decimal[] sums, Decimal expectedSum)
+        {
+            return MoneyUtils.DistributeUniformly(sums, expectedSum, CurrentCurrencyFractionalPartLength, 0m);
+        }
+
+        /// <summary>
+        /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum и округлена в соответствии с округлением стоимости, заданным в BackOffice
+        /// и каждый из элементов был округлен в соответствии с округлением стоимости, заданным в BackOffice
         /// </summary>
         /// <param name="sums"></param>
         /// <param name="expectedSum"></param>
@@ -564,10 +576,16 @@ namespace Resto.Framework.Common.Currency
         /// (с дробной частью, без разделителей групп символов).
         /// </summary>
         /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
-        /// <returns>
-        /// Строковое представление денежной величины <paramref name="money"/> для печати
-        /// (с дробной частью, без разделителей групп символов).
-        /// </returns>
+        public static string FractionalMoneyToStringForPrint(this decimal money)
+        {
+            return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength, 0m);
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="money"/> в строку для печати
+        /// (с округлением стоимости, настроенным в BackOffice, без разделителей групп символов).
+        /// </summary>
+        /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
         public static string MoneyToStringForPrint(this decimal money)
         {
             return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
