@@ -35,18 +35,6 @@ namespace Resto.Framework.Common.Currency
                 ShowFractionalPart = true,
             };
 
-        private static readonly ICurrency RubWoKop
-           = new SimpleCurrencyImpl
-           {
-               IsoName = "RUB_wo_KOP",
-               CentName = "коп.",
-               ShortName = "руб.",
-               ShortNameForGui = "р.",
-               ShowCurrency = true,
-               ShowCurrencyAfterSum = true,
-               ShowFractionalPart = true,
-           };
-
         private static readonly ICurrency VietnameseDong = new SimpleCurrencyImpl()
         {
             IsoName = "VND",
@@ -250,8 +238,7 @@ namespace Resto.Framework.Common.Currency
                           { BelarusianRuble.IsoName, BelarusianRuble},
                           { Euro.IsoName, Euro},
                           { Azn.IsoName, Azn},
-                          { Usd.IsoName, Usd},
-                          { RubWoKop.IsoName, RubWoKop}
+                          { Usd.IsoName, Usd}
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
@@ -281,8 +268,7 @@ namespace Resto.Framework.Common.Currency
                           {BelarusianRuble.IsoName, BelarusianBonusRuble.IsoName},
                           {Euro.IsoName, EuroBonus.IsoName},
                           {Azn.IsoName, AznBonus.IsoName},
-                          {Usd.IsoName, UsdBonus.IsoName},
-                          {RubWoKop.IsoName, DefaultBonusCurrency.IsoName}
+                          {Usd.IsoName, UsdBonus.IsoName}
                       };
         }
 
