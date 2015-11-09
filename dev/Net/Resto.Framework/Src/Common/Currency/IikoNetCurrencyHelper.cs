@@ -271,7 +271,8 @@ namespace Resto.Framework.Common.Currency
                           { BelarusianRuble.IsoName, BelarusianRuble},
                           { Euro.IsoName, Euro},
                           { Azn.IsoName, Azn},
-                          { Usd.IsoName, Usd}
+                          { Usd.IsoName, Usd},
+                          { Amd.IsoName, Amd},
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
