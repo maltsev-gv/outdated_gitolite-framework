@@ -18,16 +18,17 @@ namespace Resto.Framework.Common.CardProcessor
     /// </remarks>
     public sealed class MaskMatcher
     {
-        private readonly List<Mask> masks = new List<Mask>();
-        
+        private readonly List<Mask> masks;
+
         public MaskMatcher([NotNull] IEnumerable<string> masks, MaskMatcherCaptureKind captureKind = MaskMatcherCaptureKind.Digits)
         {
             if (masks == null)
                 throw new ArgumentNullException("masks");
-            foreach (var mask in masks.Where(m => !string.IsNullOrEmpty(m)))
-            {
-                this.masks.Add(new Mask(mask, captureKind));
-            }
+
+            this.masks = masks
+                .Where(m => !string.IsNullOrEmpty(m))
+                .Select(mask => new Mask(mask, captureKind))
+                .ToList();
         }
 
         [NotNull]
@@ -108,7 +109,7 @@ namespace Resto.Framework.Common.CardProcessor
             private static void AddRegexItem(StringBuilder buffer, string inputString, ref int index, Func<char, string> regexReplacment, bool isCapture)
             {
                 var symbol = inputString[index];
-                int k = index;
+                var k = index;
                 while (k < inputString.Length && inputString[k] == symbol)
                     k++;
                 buffer.AppendFormat(isCapture ? "({0}{{{1}}})" : "{0}{{{1}}}", regexReplacment(symbol), k - index);

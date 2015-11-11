@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
@@ -18,6 +19,8 @@ namespace Resto.Framework.Common.XmlSerialization
         private static readonly object gate = new object();
         [NotNull]
         private static readonly Dictionary<Type, ISerializer> serializers = new Dictionary<Type, ISerializer>();
+        [NotNull]
+        private static readonly HashSet<Type> rootEntityTypes = new HashSet<Type>();
 
         static SerializersManager()
         {
@@ -37,6 +40,8 @@ namespace Resto.Framework.Common.XmlSerialization
             serializers.Add(typeof(XElement), new XElementSerializer());
             serializers.Add(typeof(Type), new TypeByNameSerializer());
             serializers.Add(typeof(FieldInfo), new FieldByNameSerializer());
+
+            RegisterRootEntityType<PersistedEntity>();
         }
 
         private static void AddSerializer<T>(BasePrimitiveValueTypeSerializer<T> serializer) where T : struct
@@ -53,6 +58,14 @@ namespace Resto.Framework.Common.XmlSerialization
             lock (gate)
             {
                 serializers[typeof(T)] = serializer;
+            }
+        }
+
+        public static void RegisterRootEntityType<TRootEntityBaseType>() where TRootEntityBaseType : Entity, IRootEntity
+        {
+            lock (gate)
+            {
+                rootEntityTypes.Add(typeof(TRootEntityBaseType));
             }
         }
 
@@ -99,18 +112,30 @@ namespace Resto.Framework.Common.XmlSerialization
             if (type.IsEnum)
                 return CreateGenericTypeSerializer(typeof(EnumSerializer<>), type);
 
-            if (type.IsDefined(typeof(EnumClass), false))
+            if (type.IsDefined(typeof(EnumClassAttribute), false))
                 return CreateGenericTypeSerializer(typeof(EnumClassSerializer<>), type);
 
             if (typeof(IDictionary).IsAssignableFrom(type))
                 return CreateDictionarySerializer(type);
 
-            if (typeof(PersistedEntity).IsAssignableFrom(type))
-                return CreateGenericTypeSerializer(typeof(PersistedEntitySerializer<>), type);
-
             if (typeof(Entity).IsAssignableFrom(type))
-                return CreateGenericTypeSerializer(typeof(EntitySerializer<>), type);
+            {
+                if (typeof(IRootEntity).IsAssignableFrom(type))
+                {
+                    foreach (var rootEntityType in rootEntityTypes)
+                    {
+                        if (rootEntityType.IsAssignableFrom(type))
+                            return CreateGenericTypeSerializer(typeof(RootEntitySerializer<,>), type, rootEntityType);
+                    }
 
+                    throw new ArgumentOutOfRangeException("type", type, "Unknown root entity type");
+                }
+
+                return CreateGenericTypeSerializer(typeof(ChildEntitySerializer<>), type);
+            }
+
+            if (type.IsArray)
+                return CreateGenericTypeSerializer(typeof(ArraySerializer<>), type.GetElementType());
 
             var isGenericType = type.IsGenericType;
             var genericArguments = type.GetGenericArguments();
@@ -122,22 +147,22 @@ namespace Resto.Framework.Common.XmlSerialization
             }
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ByValueList<>))
-                return CreateGenericTypeSerializer(typeof(ByValueListSerializer<>), genericArguments[0]);
-
-            if (isGenericType && type.GetGenericTypeDefinition() == typeof(Set<>))
-                return CreateGenericTypeSerializer(typeof(SetSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(ByValueListSerializer<>), genericArguments);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>))
-                return CreateGenericTypeSerializer(typeof(GenericICollectionSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(GenericICollectionSerializer<>), genericArguments);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ImmutableSingleValueOptimizedList<>))
-                return CreateGenericTypeSerializer(typeof(ImmutableSingleValueOptimizedListSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(ImmutableSingleValueOptimizedListSerializer<>), genericArguments);
+
+            if (isGenericType && type.GetGenericTypeDefinition() == typeof(ReadOnlyCollection<>))
+                return CreateGenericTypeSerializer(typeof(ReadOnlyCollectionSerializer<>), genericArguments);
 
             if (IsCollection(type))
                 return CreateCollectionSerializer(type);
 
             if (isGenericType && type.GetGenericTypeDefinition() == typeof(ByValue<>))
-                return CreateGenericTypeSerializer(typeof(ByValueSerializer<>), genericArguments[0]);
+                return CreateGenericTypeSerializer(typeof(ByValueSerializer<>), genericArguments);
 
             if (!type.Namespace.StartsWith("System"))
             {
@@ -174,11 +199,11 @@ namespace Resto.Framework.Common.XmlSerialization
             Debug.Assert(type != null);
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ICollection<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ByValueList<>));
-            Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(Set<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ImmutableSingleValueOptimizedListSerializer<>));
 
-            return typeof(ICollection).IsAssignableFrom(type)
-                || type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICollection<>));
+            return
+                typeof(ICollection).IsAssignableFrom(type) ||
+                type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICollection<>));
         }
 
         [NotNull]
@@ -187,7 +212,6 @@ namespace Resto.Framework.Common.XmlSerialization
             Debug.Assert(type != null);
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ICollection<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ByValueList<>));
-            Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(Set<>));
             Debug.Assert(!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(ImmutableSingleValueOptimizedListSerializer<>));
 
 

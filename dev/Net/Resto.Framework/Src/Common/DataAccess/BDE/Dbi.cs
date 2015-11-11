@@ -549,16 +549,16 @@ namespace Resto.Framework.Common.DataAccess.BDE
             FLDDesc[] pfldDesc)         // Array of field descriptors
         {
             UInt16 result;
-            int size = Marshal.SizeOf(typeof(FLDDesc));
-            IntPtr ptr = Marshal.AllocHGlobal(size * pfldDesc.Length);
+            var size = Marshal.SizeOf(typeof(FLDDesc));
+            var ptr = Marshal.AllocHGlobal(size * pfldDesc.Length);
 
             try
             {
                 result = GetFieldDescsImpl(hCursor, ptr);
                 if (result == 0)
                 {
-                    IntPtr elem = ptr;
-                    for (int i = 0; i < pfldDesc.Length; ++i, elem = (IntPtr) (elem.ToInt32() + size))
+                    var elem = ptr;
+                    for (var i = 0; i < pfldDesc.Length; ++i, elem = (IntPtr) (elem.ToInt32() + size))
                         pfldDesc[i] = (FLDDesc) Marshal.PtrToStructure(elem, typeof(FLDDesc));
                 }
             }
@@ -808,7 +808,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// If no cursor handle address is given and a result set would be returned, the result set is discarded.
         /// </summary>
         /// <param name="hDb">The database handle.</param>
-        /// <param name="queryLanguage">The <see cref="Resto.Framework.Common.DataAccess.BDE.QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
+        /// <param name="queryLanguage">The <see cref="QueryLanguage"/> value that specifies the query language, QBE or SQL.</param>
         /// <param name="query">The query string, formulated in the appropriate language.</param>
         /// <param name="phCursor">The returned cursor handle.</param>
         /// <returns></returns>

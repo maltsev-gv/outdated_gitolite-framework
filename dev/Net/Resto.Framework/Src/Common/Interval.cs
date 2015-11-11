@@ -41,7 +41,7 @@ namespace Resto.Framework.Common
             if (interval.IsPoint || !Intersects(interval))
                 return new List<Interval<T>> { this };
 
-            List<Interval<T>> list = new List<Interval<T>>(2);
+            var list = new List<Interval<T>>(2);
 
             if (IsValidNotZeroInterval(Start, interval.Start))
                 list.Add(new Interval<T>(Start, interval.Start));

@@ -21,7 +21,7 @@ namespace Resto.Framework.Common.Phone
             @"^(\+\d{1,3})? ?(\d{0,3})[ -]?(\d{1,2})[ -]?(\d{2})$";
 
         private static readonly Regex PhoneRegex = new Regex(PhoneRegexString, RegexOptions.Compiled | RegexOptions.Singleline);
-        private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString, 
+        private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString,
             RegexOptions.Compiled | RegexOptions.Singleline);
 
         private static readonly Regex UncompletedPhoneRegex = new Regex(UncompletedPhoneRegexString,
@@ -39,8 +39,8 @@ namespace Resto.Framework.Common.Phone
             Contract.Requires(!string.IsNullOrEmpty(phone));
             Contract.Requires(!string.IsNullOrEmpty(cultureName));
 
-            Match match = PhoneRegex.Match(phone);
-            Group countryCode = match.Groups[1];
+            var match = PhoneRegex.Match(phone);
+            var countryCode = match.Groups[1];
             return GetNormalizedCountryCode(countryCode.Value, cultureName) +
                    match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
         }
@@ -56,10 +56,10 @@ namespace Resto.Framework.Common.Phone
             Contract.Requires(!string.IsNullOrEmpty(phone));
             Contract.Requires(!string.IsNullOrEmpty(cultureName));
 
-            Match match = UncompletedPhoneRegex.Match(phone);
+            var match = UncompletedPhoneRegex.Match(phone);
             if (match.Success && match.Groups.Count > 1)
             {
-                Group countryCode = match.Groups[1];
+                var countryCode = match.Groups[1];
                 return GetNormalizedCountryCode(countryCode.Value, cultureName) +
                        match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
             }
@@ -95,7 +95,7 @@ namespace Resto.Framework.Common.Phone
             {
                 if (!string.IsNullOrWhiteSpace(cityCode) && !string.IsNullOrWhiteSpace(cafeSetupCountryCode))
                 {
-                    string result = NormalizeShortNumber(phone, cultureName, cityCode, cafeSetupCountryCode);
+                    var result = NormalizeShortNumber(phone, cultureName, cityCode, cafeSetupCountryCode);
                     if (IsMatch(result))
                         return result;
                 }
@@ -143,7 +143,7 @@ namespace Resto.Framework.Common.Phone
         {
             Contract.Requires(!string.IsNullOrEmpty(phone));
 
-            Match match = PhoneRegex.Match(phone);
+            var match = PhoneRegex.Match(phone);
             return match.Success && match.Groups.Count == 6 &&
                    match.Groups.OfType<Group>().Take(6).All(g => g.Success && !g.Value.IsNullOrWhiteSpace());
         }
@@ -156,7 +156,7 @@ namespace Resto.Framework.Common.Phone
         {
             Contract.Requires(!string.IsNullOrEmpty(phone));
 
-            Match match = PhoneWithoutCountryCodeRegex.Match(phone);
+            var match = PhoneWithoutCountryCodeRegex.Match(phone);
             return match.Success && match.Groups.Count == 5 &&
                    match.Groups.OfType<Group>().Take(5).All(g => g.Success && !g.Value.IsNullOrWhiteSpace());
         }
@@ -182,7 +182,7 @@ namespace Resto.Framework.Common.Phone
         /// <param name="phone">Строка для проверки</param>
         public static bool IsMatchFullOrWithoutCountryCodeOrShortNumber([NotNull] string phone)
         {
-            return IsMatch(phone) || IsMatchNumberWithoutCountryCode(phone)|| IsMatchShortNumber(phone);
+            return IsMatch(phone) || IsMatchNumberWithoutCountryCode(phone) || IsMatchShortNumber(phone);
         }
 
         /// <summary>
@@ -197,11 +197,11 @@ namespace Resto.Framework.Common.Phone
             Contract.Requires(!string.IsNullOrEmpty(cityCode));
 
             // если телефон начинается с подстроки = "телефонный код государства", код государства отрезается
-            string normalizedCountryCode = GetNormalizedCountryCode(cafeSetupCountryCode, cultureName);
-            int index = phone.IndexOf(normalizedCountryCode);
+            var normalizedCountryCode = GetNormalizedCountryCode(cafeSetupCountryCode, cultureName);
+            var index = phone.IndexOf(normalizedCountryCode);
             phone = (index >= 0) ? phone.Remove(index, normalizedCountryCode.Length) : phone;
 
-            Match match = ShortPhoneRegex.Match(phone);
+            var match = ShortPhoneRegex.Match(phone);
             return normalizedCountryCode + cityCode +
                 match.Groups.Cast<Group>().Skip(2).Select(g => g.Value).Join("");
         }
@@ -214,7 +214,7 @@ namespace Resto.Framework.Common.Phone
         {
             Contract.Requires(!string.IsNullOrEmpty(phone));
 
-            Match match = ShortPhoneRegex.Match(phone);
+            var match = ShortPhoneRegex.Match(phone);
             return match.Success;
         }
 

@@ -8,7 +8,25 @@ namespace Resto.Framework.UI.Common
     /// </summary>
     public enum RestoClipboardOperationType
     {
-        Copy,Cut,Paste
+        /// <summary>
+        /// Операция не выполняется
+        /// </summary>
+        None, 
+
+        /// <summary>
+        /// Копирование
+        /// </summary>
+        Copy,
+
+        /// <summary>
+        /// Перенос (удаление + с последующей вставка)
+        /// </summary>
+        Cut,
+
+        /// <summary>
+        /// Вставка
+        /// </summary>
+        Paste
     }
 
     /// <summary>
@@ -65,8 +83,8 @@ namespace Resto.Framework.UI.Common
         public RestoClipboardOperationDataInfo(RestoClipboardOperationType operationType,
             List<int> dataIndexes)
         {
-            this.DataIndexes = dataIndexes;
-            this.OperationType = operationType;
+            DataIndexes = dataIndexes;
+            OperationType = operationType;
         }
 
     }

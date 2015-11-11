@@ -9,23 +9,23 @@ namespace Resto.Framework.Common
         private const int base10 = 10;
         private const int asciiDiff = 48;
         private static readonly char[] hexDigits = "0123456789abcdef".ToCharArray();
-        private static readonly char[] cHexa = new[] { 'A', 'B', 'C', 'D', 'E', 'F' };
-        private static readonly int[] iHexaNumeric = new[] { 10, 11, 12, 13, 14, 15 };
-        private static int[] iHexaIndices = new[] { 0, 1, 2, 3, 4, 5 };
+        private static readonly char[] cHexa = { 'A', 'B', 'C', 'D', 'E', 'F' };
+        private static readonly int[] iHexaNumeric = { 10, 11, 12, 13, 14, 15 };
 
         public static string HexSHA1(string str)
         {
-            SHA1 sha = new SHA1CryptoServiceProvider();
-            byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(str));
-            return ToHexString(hash);
+            using (var sha = new SHA1CryptoServiceProvider())
+            {
+                return ToHexString(sha.ComputeHash(Encoding.UTF8.GetBytes(str)));
+            }
         }
 
         public static string ToHexString(byte[] hash)
         {
             var hashStr = new char[hash.Length * 2];
-            for (int i = 0; i < hash.Length; i++)
+            for (var i = 0; i < hash.Length; i++)
             {
-                byte b = hash[i];
+                var b = hash[i];
                 hashStr[i * 2] = hexDigits[b / 16];
                 hashStr[i * 2 + 1] = hexDigits[b % 16];
             }
@@ -34,11 +34,11 @@ namespace Resto.Framework.Common
 
         public static byte[] FromHexString(string str)
         {
-            int slen = str.Length;
+            var slen = str.Length;
             var array = new byte[(slen + 1) / 2];
-            for (int i = 0; i < array.Length; i++)
+            for (var i = 0; i < array.Length; i++)
             {
-                byte b = hexValue(str[slen - i * 2 - 1]);
+                var b = hexValue(str[slen - i * 2 - 1]);
                 if (slen - i - 2 >= 0)
                 {
                     b += (byte)(hexValue(str[slen - i * 2 - 2]) << 4);
@@ -59,15 +59,15 @@ namespace Resto.Framework.Common
 
         public static string DecimalToBase(Int64 iDec, int numbase)
         {
-            string strBin = "";
+            var strBin = "";
             var result = new int[64];
-            int MaxBit = 64;
+            var MaxBit = 64;
             for (; iDec > 0; iDec /= numbase)
             {
                 var rem = (int)(iDec % numbase);
                 result[--MaxBit] = rem;
             }
-            for (int i = 0; i < result.Length; i++)
+            for (var i = 0; i < result.Length; i++)
                 if ((int)result.GetValue(i) >= base10)
                     strBin += cHexa[(int)result.GetValue(i) % base10];
                 else
@@ -78,16 +78,16 @@ namespace Resto.Framework.Common
 
         public static int BaseToDecimal(string sBase, int numbase)
         {
-            int dec = 0;
+            var dec = 0;
             int b;
-            int iProduct = 1;
-            string sHexa = "";
+            var iProduct = 1;
+            var sHexa = "";
             if (numbase > base10)
-                for (int i = 0; i < cHexa.Length; i++)
+                for (var i = 0; i < cHexa.Length; i++)
                     sHexa += cHexa.GetValue(i).ToString();
-            for (int i = sBase.Length - 1; i >= 0; i--, iProduct *= numbase)
+            for (var i = sBase.Length - 1; i >= 0; i--, iProduct *= numbase)
             {
-                string sValue = sBase[i].ToString();
+                var sValue = sBase[i].ToString();
                 if (sValue.IndexOfAny(cHexa) >= 0)
                     b = iHexaNumeric[sHexa.IndexOf(sBase[i])];
                 else

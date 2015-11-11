@@ -29,6 +29,7 @@ namespace Resto.Framework.UI.Common
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FieldChooser));
             this.cMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.SuspendLayout();
             // 
@@ -36,13 +37,13 @@ namespace Resto.Framework.UI.Common
             // 
             this.cMenu.Name = "cMenu";
             this.cMenu.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.cMenu.Size = new System.Drawing.Size(61, 4);
+            resources.ApplyResources(this.cMenu, "cMenu");
             this.cMenu.Closing += new System.Windows.Forms.ToolStripDropDownClosingEventHandler(this.cMenu_Closing);
             // 
             // FieldChooser
             // 
             this.Name = "FieldChooser";
-            this.Size = new System.Drawing.Size(0, 0);
+            resources.ApplyResources(this, "$this");
             this.ResumeLayout(false);
 
         }

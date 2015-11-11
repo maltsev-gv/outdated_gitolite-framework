@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq.Expressions;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Runtime.Serialization;
+using System.Threading;
 using JetBrains.Annotations;
 using log4net;
 
@@ -72,6 +74,7 @@ namespace Resto.Framework.Common
             return source.Where(item => item is TDest).Select(item => (TDest)(object)item);
         }
 
+        [NotNull]
         public static IObservable<TObject> CreateObservableForPropertyChanged<TObject, TProperty>(
             [NotNull] this TObject trackingObject, [NotNull] Expression<Func<TObject, TProperty>> propertyGetterExpression)
             where TObject : class, INotifyPropertyChanged
@@ -84,11 +87,24 @@ namespace Resto.Framework.Common
             var propertyName = ExpressionHelper.GetPropertyName(propertyGetterExpression);
 
             return Observable
-                .FromEvent<PropertyChangedEventHandler, PropertyChangedEventArgs>(handler => (_, args) => handler(args),
-                                                                                  handler => trackingObject.PropertyChanged += handler,
-                                                                                  handler => trackingObject.PropertyChanged -= handler)
-                .Where(args => args.PropertyName == propertyName)
+                .FromEventPattern<PropertyChangedEventHandler, PropertyChangedEventArgs>(
+                    handler => trackingObject.PropertyChanged += handler,
+                    handler => trackingObject.PropertyChanged -= handler)
+                .Where(evt => evt.EventArgs.PropertyName == propertyName)
                 .Select(_ => trackingObject);
+        }
+
+        [NotNull]
+        public static IObservable<NotifyCollectionChangedEventArgs> CreateObservableForCollectionChanged([NotNull] INotifyCollectionChanged collection)
+        {
+            if (collection == null)
+                throw new ArgumentNullException("collection");
+
+            return Observable
+                .FromEventPattern<NotifyCollectionChangedEventHandler, NotifyCollectionChangedEventArgs>(
+                    handler => collection.CollectionChanged += handler,
+                    handler => collection.CollectionChanged -= handler)
+                .Select(evt => evt.EventArgs);
         }
 
         [NotNull]
@@ -124,7 +140,7 @@ namespace Resto.Framework.Common
 
         [NotNull]
         public static IObservable<T> RetryWithDelay<T, TException>([NotNull] this IObservable<T> source, int retryCount,
-            TimeSpan delay)
+            TimeSpan delay, CancellationToken token)
             where TException : Exception
         {
             if (source == null)
@@ -144,9 +160,22 @@ namespace Resto.Framework.Common
 
             return
                 source.Catch<T, TException>(
-                    _1 =>
-                        Observable.Timer(delay)
-                                  .SelectMany(_2 => source.RetryWithDelay<T, TException>(retryCount - 1, delay)));
+                    exception =>
+                        {
+                            if (!token.IsCancellationRequested)
+                                return Observable
+                                    .Timer(delay)
+                                    .SelectMany(_ => source.RetryWithDelay<T, TException>(retryCount - 1, delay, token));
+                            throw exception.PrepareForRethrow();
+                        });
+        }
+
+        [NotNull]
+        public static IObservable<T> RetryWithDelay<T, TException>([NotNull] this IObservable<T> source, int retryCount,
+            TimeSpan delay)
+            where TException : Exception
+        {
+            return RetryWithDelay<T, TException>(source, retryCount, delay, CancellationToken.None);
         }
 
     }

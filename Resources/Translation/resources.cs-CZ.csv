@@ -149,8 +149,6 @@ Net\Resto.Framework\Properties\Resources.resx|OlapHelperYes;0;Ano;
 Net\Resto.Framework\Properties\Resources.resx|OlapHelperNo;0;Ne;
 Net\Resto.Framework\Properties\Resources.resx|PCSCSmartCardReaderDeviceError;0;Chyba zařízení. {0};
 Net\Resto.Framework\Properties\Resources.resx|XmlHelperImpossibleSaveFile;0;Nelze uložit soubor {0}:{1};
-Net\Resto.Framework\Properties\Resources.resx|XmlValidatorFileIsNotFound;0;Soubor '{0}' nenalezen;
-Net\Resto.Framework\Properties\Resources.resx|XmlValidatorImpossibleDownloadXMLDocument;0;Nelze načíst dokument XML: {0};
 Net\Resto.Framework\Properties\Resources.resx|SubscribedControlWrapAddControlMustBeInheritedFrom;0;Ovládací prvky, které se mají přidat, musí být zděděny z BaseEdit BaseCheckedListBoxControl z DevExpress.XtraEditors nebo musí implementovat rozhraní IChangeable z Resto.Framework.UI.Common.;
 Net\Resto.Framework\Properties\Resources.resx|RestoDoubleListName;0;Název;
 Net\Resto.Framework\Properties\Resources.resx|FieldChooserDefault;0;Výchozí;
@@ -237,7 +235,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|ChineseNumber;0;Čínský 
 Net\Resto.Framework\Properties\CurrencyResources.resx|CopNumber;0;Kolumbijské Peso;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|KmfNumber;0;Komorský Frank;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CdfNumber;0;Cfa Frank;CZ - nominative singular
-Net\Resto.Framework\Properties\CurrencyResources.resx|ВамNumber;0;Konvertibilní Marka;CZ - nominative singular
+Net\Resto.Framework\Properties\CurrencyResources.resx|BamNumber;0;Konvertibilní Marka;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CrcNumber;0;Kostarický Colón;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|HrkNumber;0;Chorvatská Kuna;CZ - nominative singular
 Net\Resto.Framework\Properties\CurrencyResources.resx|CupNumber;0;Kubánské Peso;CZ - nominative singular
@@ -1001,14 +999,14 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZar5;0;RU
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Zambian kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Zambian kwacha
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterZmkKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Zambian kwacha
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam4;0;CZ - lokativ plural, Example: All amounts listed in Czech korunas.;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam5;0;RU - nominative plural, Example: Rubles are lying on the table, dollars are lying in the wallet. What are these? - These are rubles.;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop1;0;CZ - nominative singular, After number: 1, Example: The Czech koruna is worth 0,04 euro.{Space};Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop2;0;CZ - nominative plural, After number: 2,3,4, Example: 2,3,4 koruny;Convertible mark
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop3;0;CZ - genitive plural, After number: 5-…, Example: 5+ korun;Convertible mark
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion1;0;milion;CZ - nominative singular, After number: 1
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion2;0;milion;CZ - nominative plural, After number: 2,3,4
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterMillion3;0;miliony;CZ - genitive plural, After number: 5-…
@@ -1073,3 +1071,25 @@ Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} min{Space};
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Předpona čtečky karty nesmí končit na *;
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Přípona čtečky karty nesmí začínat na *;
 Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Zkopírovat do schránky;
+Net\Resto.Framework\Properties\Resources.resx|No;0;Ne;
+Net\Resto.Framework\Src\GuiCommon\Controls\DropDownListSelector.resx|Button.Text;0;Vybrat;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;Zrušit;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|labelInfo.Text;0;Probíhá vytváření výkazu...;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|$this.Text;0;Export do MS Excel;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterFromClear.Text;0;Vymazat;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterToClear.Text;0;Vymazat;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Text;0;Hledat:;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;Hledat:;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;Zrušit;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;OK;
+Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;Odstranit;
+Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;hod.;
+Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;min.;
+Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;s.;
+Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemsQuestion;0;Chcete odstranit vybrané položky?;
+Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemQuestion;0;Chcete odstranit vybranou položku?;
+Net\Resto.Framework\Properties\Resources.resx|YearShortText;0;rok;
+Net\Resto.Framework\Properties\Resources.resx|MonthShortText;0;měsíců;
+Net\Resto.Framework\Properties\Resources.resx|WeekShortText;0;týdnů;
+Net\Resto.Framework\Properties\Resources.resx|DayShortText;0;dnů;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Некорректный шаблон для считывателя карт;

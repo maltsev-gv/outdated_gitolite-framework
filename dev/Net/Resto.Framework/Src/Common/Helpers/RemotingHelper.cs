@@ -45,7 +45,7 @@ namespace Resto.Framework.Common
         }
 
         [NotNull]
-        private static IChannel CreateAndRegisterIpcChannel(string channelName)
+        public static IChannel CreateAndRegisterIpcChannel(string channelName, bool exclusiveAddressUse = false)
         {
             var securityIdentifier = new SecurityIdentifier(WellKnownSidType.WorldSid, null);
             var identityReference = securityIdentifier.Translate(typeof(NTAccount));
@@ -59,7 +59,7 @@ namespace Resto.Framework.Common
             props["secure"] = true;
             props["authorizedGroup"] = identityReference.Value;
             props["typeFilterLevel"] = "Full";
-            props["exclusiveAddressUse"] = false;
+            props["exclusiveAddressUse"] = exclusiveAddressUse;
 
             var channel = new IpcChannel(props,
                 new BinaryClientFormatterSinkProvider(props, null),
@@ -111,13 +111,13 @@ namespace Resto.Framework.Common
 
         public static IpcClientChannel RegisterClientChannel()
         {
-            string channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
+            var channelName = ClientChannelName + "_" + Guid.NewGuid().GetHashCode();
             IDictionary props = new Hashtable
             {
                 {"name", channelName},
                 {"impersonationLevel", TokenImpersonationLevel.Identification}
             };
-            IpcClientChannel clientChannel = new IpcClientChannel(props, null);
+            var clientChannel = new IpcClientChannel(props, null);
 
             ChannelServices.RegisterChannel(clientChannel, true);
 
@@ -126,7 +126,7 @@ namespace Resto.Framework.Common
 
         public static void UnregisterSingletonObject(Type objectInterface, int objectUniqueIdentifier)
         {
-            string channelName = objectInterface.Name + "_" + objectUniqueIdentifier;
+            var channelName = objectInterface.Name + "_" + objectUniqueIdentifier;
 
             var channel = ChannelServices.GetChannel(channelName);
             if (channel != null)
@@ -147,7 +147,7 @@ namespace Resto.Framework.Common
 
         public static T GetObjectFromChannel<T>(string channelName)
         {
-            Type objectType = typeof(T);
+            var objectType = typeof(T);
             return (T)Activator.GetObject(objectType, GetObjectUrl(channelName));
         }
 

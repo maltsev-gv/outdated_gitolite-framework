@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  
+  <Import Project="Resto.Build.Extensions.Tasks"/>
+
+  <PropertyGroup>
+    <SignFiles Condition="'$(SignFiles)' == ''">False</SignFiles>
+  </PropertyGroup>
+
+  <!-- Signing properties defaults -->
+  <PropertyGroup>
+    <SignCodeCertificateRoot Condition="'$(SignCodeCertificateRoot)'==''">\\builds.iiko.ru\teamcity-builds\Certificates\</SignCodeCertificateRoot>
+    <SignCodeCertificatePath Condition="'$(SignCodeCertificatePath)' == ''">$(SignCodeCertificateRoot)Resto_Software.pfx</SignCodeCertificatePath>
+    <SignCodePasswordSourcePath Condition="'$(SignCodePasswordSourcePath)'==''">$(SignCodeCertificateRoot)password.txt</SignCodePasswordSourcePath>
+    <SignCodeRetries Condition="'$(SignCodeRetries)'==''">10</SignCodeRetries>
+    <SignCodeDelay Condition="'$(SignCodeDelay)'==''">0</SignCodeDelay>
+  </PropertyGroup>
+
+  <!-- Ant integration -->
+  
+  <Target Name="AntSignCode">
+
+
+    <ReadLinesFromFile File="$(AntFilesToSignSource)" 
+                       Condition=" '$(AntFilesToSignSource)' != '' and Exists($(AntFilesToSignSource)) " >
+      <Output TaskParameter="Lines" ItemName="_antFilesToSign"/>
+    </ReadLinesFromFile>
+
+    <ItemGroup Condition=" '$(AntFilesToSign)' != ''">
+      <_antFilesToSign Include="$(AntFilesToSign.Split('|'))" />
+    </ItemGroup>
+
+    <Warning Condition=" '@(_antFilesToSign)' == '' " Text="List of files to sign is empty"/>
+    
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(_antFilesToSign)" 
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' and '@(_antFilesToSign)' != '' "
+              />
+    
+  </Target>
+  
+  <!-- 
+  WIX integration begin 
+  ==========================================
+  -->
+
+  <PropertyGroup>
+    <SignOutput Condition="'$(SignOutput)' == ''">$(SignFiles)</SignOutput>
+  </PropertyGroup>
+  
+  <!--
+  ==================================================================================================
+  BeforeSigning
+
+    Redefine this target in your project in order to run tasks just before all signing tasks.
+  ==================================================================================================
+  -->
+  <Target Name="BeforeSigning" />
+
+  <!--
+  ==================================================================================================
+  SignMsm
+
+    Redefine this target in your project in order to sign merge modules.
+
+    [IN]
+    @(SignMsm) - merge module files to sign.
+  ==================================================================================================
+  -->
+  <Target Name="SignMsm">
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(SignMsm)" 
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' "
+              />
+  </Target>
+  <!--
+  ==================================================================================================
+  SignCabs
+
+    Redefine this target in your project in order to sign the cabs of your database.
+
+    [IN]
+    @(SignCabs) - cabinet files to sign.
+  ==================================================================================================
+  -->
+  <Target Name="SignCabs" >
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(SignCabs)" 
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' "
+              />
+  </Target>
+
+  <!--
+  ==================================================================================================
+  SignMsi
+
+    Redefine this target in your project in order to sign your database, after it has been inscribed
+    with the signatures of your signed cabs.
+
+    [IN]
+    @(SignMsi) - database files to sign.
+  ==================================================================================================
+  -->
+  <Target Name="SignMsi">
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(SignMsi)" 
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' "              
+              />
+  </Target>
+
+  <!--
+  ==================================================================================================
+  SignContainers
+
+    Redefine this target in your project in order to sign your bundle's detached containers.
+
+    [IN]
+    @(SignContainers) - detached container files to sign.
+  ==================================================================================================
+  -->
+  <Target Name="SignContainers" >
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(SignContainers)"
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' "
+              />
+  </Target>
+
+  <!--
+  ==================================================================================================
+  SignBundleEngine
+
+    Redefine this target in your project in order to sign your bundle, after it has been inscribed
+    with the signatures of your signed containers.
+
+    [IN]
+    @(SignBundleEngine) - bundle engine file to sign.
+  ==================================================================================================
+  -->
+  <Target Name="SignBundleEngine">
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(SignBundleEngine)"
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' "
+              />
+  </Target>
+
+  <!--
+  ==================================================================================================
+  SignBundle
+
+    Redefine this target in your project in order to sign your bundle, after the attached container
+    is reattached.
+
+    [IN]
+    @(SignBundle) - bundle file to sign.
+  ==================================================================================================
+  -->
+  <Target Name="SignBundle">
+    <SignCode Certificate="$(SignCodeCertificatePath)"
+              PasswordSource="$(SignCodePasswordSourcePath)"
+              Files="@(SignBundle)"
+              Retries="$(SignCodeRetries)"
+              Delay="$(SignCodeDelay)"
+              Condition=" '$(SignFiles)' == 'True' "
+              />
+  </Target>
+
+  <!--
+  ==================================================================================================
+  AfterSigning
+
+    Redefine this target in your project in order to run tasks just after all signing tasks.
+  ==================================================================================================
+  -->
+  <Target Name="AfterSigning" />
+
+  <!-- WIX integration end-->
+
+  
+</Project>

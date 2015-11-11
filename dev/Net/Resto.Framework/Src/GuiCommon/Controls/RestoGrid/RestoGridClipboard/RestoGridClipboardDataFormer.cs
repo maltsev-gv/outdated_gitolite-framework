@@ -13,29 +13,21 @@ namespace Resto.Framework.UI.Common
     {
         protected GridView gridView;
 
-        #region Constructor
-
-        public RestoGridClipboardDataFormer()
-        {
-        }
-
-        #endregion Constructor
-
         #region IRestoClipboardDataFormer Members
 
-        public RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
+        public virtual RestoClipboardData FormClipboardData(RestoClipboardOperationType operationType, RestoGridClipboard clipboard, 
             GridView gridView)
         {
             this.gridView = gridView;
             if (!(gridView.DataSource is IList))
                 throw new Exception("DataSource must implemetnt IList interface");
-            List<IRestoGridClipboardColumn> columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
-            RestoClipboardData result = new RestoClipboardData();
-            List<int> selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
-            IList gridDataSource = (IList) gridView.DataSource;
-            foreach (int ind in selectedRowIndexes)
+            var columns = gridView.Columns.OfType<IRestoGridClipboardColumn>().ToList();
+            var result = new RestoClipboardData();
+            var selectedRowIndexes = new List<int>(gridView.GetSelectedRows());
+            selectedRowIndexes.Sort();
+            foreach (var ind in selectedRowIndexes)
             {
-                int dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
+                var dataSourceIndex = gridView.GetDataSourceRowIndex(ind);
                 if (dataSourceIndex > -1)
                 {
                     result.ClipboardDataIndexes.Add(dataSourceIndex);
@@ -43,7 +35,7 @@ namespace Resto.Framework.UI.Common
             }
 
             result.DataSource = new List<Dictionary<string, object>>();
-            foreach(int ind in selectedRowIndexes)
+            foreach(var ind in selectedRowIndexes)
             {
                 result.DataSource.AddRange(GetData(ind, columns));
             }
@@ -60,14 +52,14 @@ namespace Resto.Framework.UI.Common
 
         protected virtual List<Dictionary<string, object>> GetData(int index, List<IRestoGridClipboardColumn> columns)
         {
-            List<Dictionary<string, object>> result = new List<Dictionary<string, object>>();
-            object obj = gridView.GetRow(index);
+            var result = new List<Dictionary<string, object>>();
+            var obj = gridView.GetRow(index);
             if (obj == null || IsEmptyRow(obj))
             {
                 return result;
             }
-            Dictionary<string, object> element = new Dictionary<string, object>();
-            foreach (IRestoGridClipboardColumn column in columns)
+            var element = new Dictionary<string, object>();
+            foreach (var column in columns)
             {
                 if (!column.AllowCopy || string.IsNullOrEmpty(column.Column.FieldName) ||
                     string.IsNullOrEmpty(column.BoundedDataId))
@@ -97,13 +89,13 @@ namespace Resto.Framework.UI.Common
 
         protected virtual void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard)
         {
-            IList dataSource = (IList)gridView.DataSource;
+            var dataSource = (IList)gridView.DataSource;
             IList removedData =
                 selectedHandles.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
 
             var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Cut);
 
-            foreach (object removedObject in removedData)
+            foreach (var removedObject in removedData)
             {
                 data.Item = removedObject;
                 clipboard.BeforeCuttingObject(data);
@@ -121,17 +113,17 @@ namespace Resto.Framework.UI.Common
                 // "защита" не нужна, если мы пользуемся нормальным человеческим new item row
                 && (gridView == null || gridView.OptionsView == null || gridView.OptionsView.NewItemRowPosition == NewItemRowPosition.None))
             {
-                Type t = dataSource.GetType();
+                var t = dataSource.GetType();
                 if (t.IsGenericType && t.GetGenericArguments().Count() > 0)
                 {
-                    Type genericParametr = t.GetGenericArguments()[0];
-                    ConstructorInfo constructor =
+                    var genericParametr = t.GetGenericArguments()[0];
+                    var constructor =
                         genericParametr.GetConstructor(
                             BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic,
                             null, Type.EmptyTypes, null);
                     if (constructor == null)
                         throw new RestoException("A class " + genericParametr.Name + " must have empty constructor");
-                    object obj = constructor.Invoke(null);
+                    var obj = constructor.Invoke(null);
                     dataSource.Add(obj);
                 }
             }
@@ -139,9 +131,9 @@ namespace Resto.Framework.UI.Common
 
         protected static object FillElementField(object source, string FieldName)
         {
-            Type sourceType = source.GetType();
-            PropertyInfo[] sourceProperties = sourceType.GetProperties();
-            PropertyInfo property = sourceProperties.Where(
+            var sourceType = source.GetType();
+            var sourceProperties = sourceType.GetProperties();
+            var property = sourceProperties.Where(
                 prop => prop.Name == FieldName && prop.CanRead).FirstOrDefault();
             if (property != null)
                 return property.GetValue(source, null);
@@ -151,9 +143,9 @@ namespace Resto.Framework.UI.Common
         //TODO - пока пустота определяется по полю Product.
         private static bool IsEmptyRow(object dataRow)
         {
-            Type rowType = dataRow.GetType();
-            PropertyInfo[] props = rowType.GetProperties();
-            foreach(PropertyInfo prop in props)
+            var rowType = dataRow.GetType();
+            var props = rowType.GetProperties();
+            foreach(var prop in props)
             {
                 if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase))
                 {

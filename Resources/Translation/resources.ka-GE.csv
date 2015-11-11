@@ -254,7 +254,7 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|TjsNumber;0;სომო�
 Net\Resto.Framework\Properties\CurrencyResources.resx|AoaNumber;0;კვანზა;
 Net\Resto.Framework\Properties\CurrencyResources.resx|BgnNumber;0;ბულგარული ლევი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CdfNumber;0;კონგოს ფრანკი;
-Net\Resto.Framework\Properties\CurrencyResources.resx|ВамNumber;0;კონვერტირებადი მარკა;
+Net\Resto.Framework\Properties\CurrencyResources.resx|BamNumber;0;კონვერტირებადი მარკა;
 Net\Resto.Framework\Properties\CurrencyResources.resx|GelNumber;0;ლარი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|PlnNumber;0;ზლოტი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|BrlNumber;0;ბრაზილიური რეალი;
@@ -774,14 +774,14 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgn5;0;�
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop1;0;სტოტინკა;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop2;0;სტოტინკა;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBgnKop3;0;სტოტინკა;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам1;0;მარკა;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам2;0;მარკა;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам3;0;მარკა;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам4;0;მარკა;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВам5;0;მარკა;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop1;0;ფენინგი;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop2;0;ფენინგი;
-Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterВамKop3;0;ფენინგი;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam1;0;მარკა;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam2;0;მარკა;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam3;0;მარკა;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam4;0;მარკა;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBam5;0;მარკა;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop1;0;ფენინგი;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop2;0;ფენინგი;
+Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterBamKop3;0;ფენინგი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel1;0;ლარი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel2;0;ლარი;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterGel3;0;ლარი;
@@ -820,6 +820,107 @@ Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterOmrKop3;0
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop1;0;მილიმე;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop2;0;მილიმე;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyConverterTndKop3;0;მილიმე;
+Net\Resto.Framework\Properties\TimeZones.resx|Zone1;0;(UTC-12:00) Линия перемены дат;Display name for timezone with .net framework id: [Dateline Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone2;0;(UTC-11:00) Время в формате UTC -11;Display name for timezone with .net framework id: [UTC-11]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone3;0;(UTC-10:00) Гавайи;Display name for timezone with .net framework id: [Hawaiian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone4;0;(UTC-09:00) Аляска;Display name for timezone with .net framework id: [Alaskan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone5;0;(UTC-08:00) Нижняя Калифорния;Display name for timezone with .net framework id: [Pacific Standard Time (Mexico)]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone6;0;(UTC-08:00) Тихоокеанское время (США и Канада);Display name for timezone with .net framework id: [Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone7;0;(UTC-07:00) Аризона;Display name for timezone with .net framework id: [US Mountain Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone8;0;(UTC-07:00) Горное время (США и Канада);Display name for timezone with .net framework id: [Mountain Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone9;0;(UTC-07:00) Ла-Пас Мазатлан Чихуахуа;Display name for timezone with .net framework id: [Mountain Standard Time (Mexico)]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone10;0;(UTC-06:00) Гвадалахара Мехико Монтеррей;Display name for timezone with .net framework id: [Central Standard Time (Mexico)]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone11;0;(UTC-06:00) Саскачеван;Display name for timezone with .net framework id: [Canada Central Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone12;0;(UTC-06:00) Центральная Америка;Display name for timezone with .net framework id: [Central America Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone13;0;(UTC-06:00) Центральное время (США и Канада);Display name for timezone with .net framework id: [Central Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone14;0;(UTC-05:00) Богота Кито Лима;Display name for timezone with .net framework id: [SA Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone15;0;(UTC-05:00) Восточное время (США и Канада);Display name for timezone with .net framework id: [Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone16;0;(UTC-05:00) Индиана (восток);Display name for timezone with .net framework id: [US Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone17;0;(UTC-04:30) Каракас;Display name for timezone with .net framework id: [Venezuela Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone18;0;(UTC-04:00) Асунсьон;Display name for timezone with .net framework id: [Paraguay Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone19;0;(UTC-04:00) Атлантическое время (Канада);Display name for timezone with .net framework id: [Atlantic Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone20;0;(UTC-04:00) Джорджтаун Ла-Пас Манаус Сан-Хуан;Display name for timezone with .net framework id: [SA Western Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone21;0;(UTC-04:00) Куяба;Display name for timezone with .net framework id: [Central Brazilian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone22;0;(UTC-04:00) Сантьяго;Display name for timezone with .net framework id: [Pacific SA Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone23;0;(UTC-03:30) Ньюфаундленд;Display name for timezone with .net framework id: [Newfoundland Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone24;0;(UTC-03:00) Бразилия;Display name for timezone with .net framework id: [E. South America Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone25;0;(UTC-03:00) Буэнос-Айрес;Display name for timezone with .net framework id: [Argentina Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone26;0;(UTC-03:00) Гренландия;Display name for timezone with .net framework id: [Greenland Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone27;0;(UTC-03:00) Кайенна Форталеза;Display name for timezone with .net framework id: [SA Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone28;0;(UTC-03:00) Монтевидео;Display name for timezone with .net framework id: [Montevideo Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone29;0;(UTC-03:00) Сальвадор;Display name for timezone with .net framework id: [Bahia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone30;0;(UTC-02:00) Время в формате UTC -02;Display name for timezone with .net framework id: [UTC-02]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone31;0;(UTC-02:00) Среднеатлантическое время;Display name for timezone with .net framework id: [Mid-Atlantic Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone32;0;(UTC-01:00) Азорские о-ва;Display name for timezone with .net framework id: [Azores Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone33;0;(UTC-01:00) О-ва Зеленого Мыса;Display name for timezone with .net framework id: [Cape Verde Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone34;0;(UTC) Время в формате UTC;Display name for timezone with .net framework id: [UTC]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone35;0;(UTC) Дублин Лиссабон Лондон Эдинбург;Display name for timezone with .net framework id: [GMT Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone36;0;(UTC) Касабланка;Display name for timezone with .net framework id: [Morocco Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone37;0;(UTC) Монровия Рейкьявик;Display name for timezone with .net framework id: [Greenwich Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone38;0;(UTC+01:00) Амстердам Берлин Берн Вена Рим Стокгольм;Display name for timezone with .net framework id: [W. Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone39;0;(UTC+01:00) Белград Братислава Будапешт Любляна Прага;Display name for timezone with .net framework id: [Central Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone40;0;(UTC+01:00) Брюссель Копенгаген Мадрид Париж;Display name for timezone with .net framework id: [Romance Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone41;0;(UTC+01:00) Варшава Загреб Сараево Скопье;Display name for timezone with .net framework id: [Central European Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone42;0;(UTC+01:00) Виндхук;Display name for timezone with .net framework id: [Namibia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone43;0;(UTC+01:00) Западная Центральная Африка;Display name for timezone with .net framework id: [W. Central Africa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone44;0;(UTC+02:00) Амман;Display name for timezone with .net framework id: [Jordan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone45;0;(UTC+02:00) Афины Бухарест;Display name for timezone with .net framework id: [GTB Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone46;0;(UTC+02:00) Бейрут;Display name for timezone with .net framework id: [Middle East Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone47;0;(UTC+02:00) Вильнюс Киев Рига София Таллин Хельсинки;Display name for timezone with .net framework id: [FLE Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone48;0;(UTC+02:00) Дамаск;Display name for timezone with .net framework id: [Syria Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone49;0;(UTC+02:00) Иерусалим;Display name for timezone with .net framework id: [Israel Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone50;0;(UTC+02:00) Каир;Display name for timezone with .net framework id: [Egypt Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone51;0;(UTC+02:00) Никосия;Display name for timezone with .net framework id: [E. Europe Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone52;0;(UTC+02:00) Стамбул;Display name for timezone with .net framework id: [Turkey Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone53;0;(UTC+02:00) Хараре Претория;Display name for timezone with .net framework id: [South Africa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone54;0;(UTC+03:00) Багдад;Display name for timezone with .net framework id: [Arabic Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone55;0;(UTC+03:00) Калиниград Минск;Display name for timezone with .net framework id: [Kaliningrad Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone56;0;(UTC+03:00) Кувейт Эр-Рияд;Display name for timezone with .net framework id: [Arab Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone57;0;(UTC+03:00) Найроби;Display name for timezone with .net framework id: [E. Africa Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone58;0;(UTC+03:30) Тегеран;Display name for timezone with .net framework id: [Iran Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone59;0;(UTC+04:00) Абу-Даби Мускат;Display name for timezone with .net framework id: [Arabian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone60;0;(UTC+04:00) Баку;Display name for timezone with .net framework id: [Azerbaijan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone61;0;(UTC+04:00) Волгоград Москва Санкт-Петербург;Display name for timezone with .net framework id: [Russian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone62;0;(UTC+04:00) Ереван;Display name for timezone with .net framework id: [Caucasus Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone63;0;(UTC+04:00) Порт-Луи;Display name for timezone with .net framework id: [Mauritius Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone64;0;(UTC+04:00) Тбилиси;Display name for timezone with .net framework id: [Georgian Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone65;0;(UTC+04:30) Кабул;Display name for timezone with .net framework id: [Afghanistan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone66;0;(UTC+05:00) Исламабад Карачи;Display name for timezone with .net framework id: [Pakistan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone67;0;(UTC+05:00) Ташкент;Display name for timezone with .net framework id: [West Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone68;0;(UTC+05:30) Колката Мумбаи Нью-Дели Ченнай;Display name for timezone with .net framework id: [India Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone69;0;(UTC+05:30) Шри-Джаявардене-пура-Котте;Display name for timezone with .net framework id: [Sri Lanka Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone70;0;(UTC+05:45) Катманду;Display name for timezone with .net framework id: [Nepal Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone71;0;(UTC+06:00) Астана;Display name for timezone with .net framework id: [Central Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone72;0;(UTC+06:00) Дакка;Display name for timezone with .net framework id: [Bangladesh Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone73;0;(UTC+06:00) Екатеринбург;Display name for timezone with .net framework id: [Ekaterinburg Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone74;0;(UTC+06:30) Янгон;Display name for timezone with .net framework id: [Myanmar Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone75;0;(UTC+07:00) Бангкок Джакарта Ханой;Display name for timezone with .net framework id: [SE Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone76;0;(UTC+07:00) Новосибирск;Display name for timezone with .net framework id: [N. Central Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone77;0;(UTC+08:00) Гонконг Пекин Урумчи Чунцин;Display name for timezone with .net framework id: [China Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone78;0;(UTC+08:00) Красноярск;Display name for timezone with .net framework id: [North Asia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone79;0;(UTC+08:00) Куала-Лумпур Сингапур;Display name for timezone with .net framework id: [Singapore Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone80;0;(UTC+08:00) Перт;Display name for timezone with .net framework id: [W. Australia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone81;0;(UTC+08:00) Тайбэй;Display name for timezone with .net framework id: [Taipei Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone82;0;(UTC+08:00) Улан-Батор;Display name for timezone with .net framework id: [Ulaanbaatar Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone83;0;(UTC+09:00) Иркутск;Display name for timezone with .net framework id: [North Asia East Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone84;0;(UTC+09:00) Осака Саппоро Токио;Display name for timezone with .net framework id: [Tokyo Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone85;0;(UTC+09:00) Сеул;Display name for timezone with .net framework id: [Korea Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone86;0;(UTC+09:30) Аделаида;Display name for timezone with .net framework id: [Cen. Australia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone87;0;(UTC+09:30) Дарвин;Display name for timezone with .net framework id: [AUS Central Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone88;0;(UTC+10:00) Брисбен;Display name for timezone with .net framework id: [E. Australia Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone89;0;(UTC+10:00) Гуам Порт-Морсби;Display name for timezone with .net framework id: [West Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone90;0;(UTC+10:00) Канберра Мельбурн Сидней;Display name for timezone with .net framework id: [AUS Eastern Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone91;0;(UTC+10:00) Хобарт;Display name for timezone with .net framework id: [Tasmania Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone92;0;(UTC+10:00) Якутск;Display name for timezone with .net framework id: [Yakutsk Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone93;0;(UTC+11:00) Владивосток;Display name for timezone with .net framework id: [Vladivostok Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone94;0;(UTC+11:00) Соломоновы о-ва Нов. Каледония;Display name for timezone with .net framework id: [Central Pacific Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone95;0;(UTC+12:00) Веллингтон Окленд;Display name for timezone with .net framework id: [New Zealand Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone96;0;(UTC+12:00) Время в формате UTC +12;Display name for timezone with .net framework id: [UTC+12]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone97;0;(UTC+12:00) Магадан;Display name for timezone with .net framework id: [Magadan Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone98;0;(UTC+12:00) Петропавловск-Камчатский — устаревшее;Display name for timezone with .net framework id: [Kamchatka Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone99;0;(UTC+12:00) Фиджи;Display name for timezone with .net framework id: [Fiji Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone100;0;(UTC+13:00) Нукуалофа;Display name for timezone with .net framework id: [Tonga Standard Time]
+Net\Resto.Framework\Properties\TimeZones.resx|Zone101;0;(UTC+13:00) Самоа;Display name for timezone with .net framework id: [Samoa Standard Time]
 Net\Resto.Framework\Properties\Resources.resx|DefaultConfirmationDialogCaption;0;დადასტურება;
 Net\Resto.Framework\Properties\Resources.resx|Yes;0;კი;
 Net\Resto.Framework\Properties\Resources.resx|ErrorMessageCaption;0;შეცდომა;
@@ -867,8 +968,6 @@ Net\Resto.Framework\Properties\Resources.resx|OlapHelperYes;0;კი;
 Net\Resto.Framework\Properties\Resources.resx|OlapHelperNo;0;არა;
 Net\Resto.Framework\Properties\Resources.resx|PCSCSmartCardReaderDeviceError;0;მოწყობილობის შეცდომა. {0};
 Net\Resto.Framework\Properties\Resources.resx|XmlHelperImpossibleSaveFile;0;შეუძლებელია ფაილის დამახსოვრება {0}:{1};
-Net\Resto.Framework\Properties\Resources.resx|XmlValidatorFileIsNotFound;0;ფაილი '{0}' არ არის ნაპოვნი;
-Net\Resto.Framework\Properties\Resources.resx|XmlValidatorImpossibleDownloadXMLDocument;0;შეუძლებელია XML ფაილის ჩატვირთვა: {0};
 Net\Resto.Framework\Properties\Resources.resx|SubscribedControlWrapAddControlMustBeInheritedFrom;0;დამატებული კონტროლი უნდა გამომდინარეობდეს BaseEdit, BaseCheckedListBoxControl,  DevExpress-დან.XtraEditors, ან უნდა ახდენდეს ინტერფეისის რეალიზებას  Resto.Framework.UI.Common-დან.;
 Net\Resto.Framework\Properties\Resources.resx|RestoDoubleListName;0;სახელი;
 Net\Resto.Framework\Properties\Resources.resx|FieldChooserDefault;0;ნაგულისხმევი;
@@ -899,30 +998,12 @@ Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|buttonCancel.Text
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|labelWait.Text;0;გთხოვთ მოიცადოთ...;
 Net\Resto.Framework\Src\GuiCommon\Controls\LongTaskDialog.resx|$this.Text;0;შესრულება;
 Net\Resto.Framework\Properties\Resources.resx|RecordedUsingAStandardTypeOfMetadata;0;Dependency property '{0}' зарегистрирован с использованием стандартного типа метаданных, но для него не определена обёртка в виде доступного (public) свойства. Определите обёртку, либо воспользуйтесь метаданными типа 'HandleChangesPropertyMetadata'.;
-Net\Resto.Framework\Properties\Resources.resx|Cancellation;0;Отмена;
-Net\Resto.Framework\Properties\Resources.resx|Save;0;Сохранить;
-Net\Resto.Framework\Properties\Resources.resx|Select;0;Выберите;
-Net\Resto.Framework\Properties\Resources.resx|Developments;0;События;
-Net\Resto.Framework\Properties\Resources.resx|ReportGenerationIsPerformed;0;Выполняется формирование отчета...;
-Net\Resto.Framework\Properties\Resources.resx|ExportToMSExcel;0;Экспорт в MS Excel;
-Net\Resto.Framework\Properties\Resources.resx|TheListIsEmpty;0;Список пуст;
-Net\Resto.Framework\Properties\Resources.resx|InputError;0;Ошибка ввода;
-Net\Resto.Framework\Properties\Resources.resx|IncorrectlyEnteredData;0;Введены неверные данные;
-Net\Resto.Framework\Properties\Resources.resx|Clean;0;Очистить;
-Net\Resto.Framework\Properties\Resources.resx|Search;0;Поиск:;
-Net\Resto.Framework\Properties\Resources.resx|OK;0;ОК;
 Net\Resto.Framework\Properties\Resources.resx|ChildObjectConverter_ConvertTo;0;[значение не определено];
-Net\Resto.Framework\Properties\Resources.resx|KodosRDProcessor_SerialPortDataReceivedPrefix;0;Префикс Кодос не должен заканчиваться на символ *;
 Net\Resto.Framework\Properties\Resources.resx|KodosRDProcessor_SerialPortDataReceivedSuffix;0;Суффикс Кодос не должен начинаться с символа *;
-Net\Resto.Framework\Properties\Resources.resx|Key;0;Ключ;
-Net\Resto.Framework\Properties\Resources.resx|Algorithm;0;Алгоритм;
-Net\Resto.Framework\Properties\Resources.resx|TypeEncryptionAlgorithm;0;Тип алгоритма шифрования;
 Net\Resto.Framework\Properties\Resources.resx|EncryptionOptions;0;Параметры шифрования;
 Net\Resto.Framework\Properties\Resources.resx|SpecificParameters;0;Специфические параметры выбранного алгоритма шифрования;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLS;0;Экспорт в XLS;
 Net\Resto.Framework\Properties\Resources.resx|ExcelExportToXLSX;0;Экспорт в XLSX;
-Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonCancel.Text;0;Отмена;
-Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonOk.Text;0;Сохранить;
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber100;0;ასი{Space};
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber200;0;ორასი{Space};
 Net\Resto.Framework\Properties\CurrencyResources.resx|CurrencyNumber300;0;სამასი{Space};
@@ -972,3 +1053,43 @@ Net\Resto.Framework\Properties\Resources.resx|ReducedMinute;0;{0} мин.{Space}
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPrefix;0;Префикс считывателя карт не должен заканчиваться на символ *;
 Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidSuffix;0;Суффикс считывателя карт не должен начинаться с символа *;
 Net\Resto.Framework\Properties\Resources.resx|CopyToClipboard;0;Скопировать в буфер обмена;
+Net\Resto.Framework\Properties\Resources.resx|Cancellation;0;გაუქმება;
+Net\Resto.Framework\Properties\Resources.resx|TheListIsEmpty;0;სია ცარიელია;
+Net\Resto.Framework\Properties\Resources.resx|InputError;0;შეყვანის შეცდომა;
+Net\Resto.Framework\Properties\Resources.resx|IncorrectlyEnteredData;0;შეყვანილია არასწორი მონაცემები;
+Net\Resto.Framework\Properties\Resources.resx|No;0;არა;
+Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonCancel.Text;0;გაუქმება;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|buttonCancel.Text;0;გაუქმება;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonCancel.Text;0;გაუქმება;
+Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemsQuestion;0;Удалить выбранные элементы?;
+Net\Resto.Framework\Properties\Resources.resx|DeleteSelectedItemQuestion;0;Удалить выбранный элемент?;
+Net\Resto.Framework\Properties\Resources.resx|YearShortText;0;г.;
+Net\Resto.Framework\Properties\Resources.resx|MonthShortText;0;мес.;
+Net\Resto.Framework\Properties\Resources.resx|WeekShortText;0;нед.;
+Net\Resto.Framework\Properties\Resources.resx|DayShortText;0;д.;
+Net\Resto.Framework\Properties\Resources.resx|Save;0;შენახვა;
+Net\Resto.Framework\Properties\Resources.resx|Select;0;აირჩიეთ;
+Net\Resto.Framework\Properties\Resources.resx|Developments;0;ღონისძიებები;
+Net\Resto.Framework\Properties\Resources.resx|ReportGenerationIsPerformed;0;Выполняется формирование отчета...;
+Net\Resto.Framework\Properties\Resources.resx|ExportToMSExcel;0;Экспорт в MS Excel;
+Net\Resto.Framework\Properties\Resources.resx|Clean;0;გასუფთავება;
+Net\Resto.Framework\Properties\Resources.resx|Search;0;ძებნა:;
+Net\Resto.Framework\Properties\Resources.resx|OK;0;OK;
+Net\Resto.Framework\Properties\Resources.resx|KodosRDProcessor_SerialPortDataReceivedPrefix;0;პრეფიქსი Кодос არ უნდა მთავრდებოდეს სიმბოლოთი *;
+Net\Resto.Framework\Properties\Resources.resx|Key;0;გასაღები;
+Net\Resto.Framework\Properties\Resources.resx|Algorithm;0;ალგორითმი;
+Net\Resto.Framework\Properties\Resources.resx|TypeEncryptionAlgorithm;0;შიფრაციის ალგორითმის ტიპი;
+Net\Resto.Framework\Properties\Resources.resx|DeleteActionCaption;0;გაუქმება;
+Net\Resto.Framework\Properties\Resources.resx|HourShortText;0;საათი;
+Net\Resto.Framework\Properties\Resources.resx|MinuteShortText;0;წუთი.;
+Net\Resto.Framework\Properties\Resources.resx|SecondShortText;0;წ.;
+Net\Resto.Framework\Src\GuiCommon\Controls\CommonEditDialog.resx|simpleButtonOk.Text;0;შენახვა;
+Net\Resto.Framework\Src\GuiCommon\Controls\DropDownListSelector.resx|Button.Text;0;აირჩიეთ;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|labelInfo.Text;0;Выполняется формирование отчета...;
+Net\Resto.Framework\Src\GuiCommon\Controls\ProgressBarForm.resx|$this.Text;0;Экспорт в MS Excel;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterFromClear.Text;0;გასუფთავება;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|sbFilterToClear.Text;0;გასუფთავება;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl1.Text;0;ძებნა:;
+Net\Resto.Framework\Src\GuiCommon\Controls\RestoDoubleList.resx|labelControl2.Text;0;ძებნა:;
+Net\Resto.Framework\Src\GuiCommon\Controls\StringEditDialog.resx|buttonOk.Text;0;OK;
+Net\Resto.Framework\Properties\Resources.resx|CardProcessorInvalidPattern;0;Некорректный шаблон для считывателя карт;

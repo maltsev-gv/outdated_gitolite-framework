@@ -1,23 +1,25 @@
-using System;
+п»їusing System;
 using System.ComponentModel;
 using System.IO;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using Resto.Framework.Properties;
+using log4net;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
     /// <summary>
-    /// Среда выполнения BDE.
+    /// РЎСЂРµРґР° РІС‹РїРѕР»РЅРµРЅРёСЏ BDE.
     /// <para>
-    /// Этот объект должен быть создан для выполнения всех остальных операций BDE.
+    /// Р­С‚РѕС‚ РѕР±СЉРµРєС‚ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ СЃРѕР·РґР°РЅ РґР»СЏ РІС‹РїРѕР»РЅРµРЅРёСЏ РІСЃРµС… РѕСЃС‚Р°Р»СЊРЅС‹С… РѕРїРµСЂР°С†РёР№ BDE.
     /// </para>
     /// </summary>
     /// <exception cref="DbiException">
-    /// Если произошла ошибка при вызове функций BDE.
+    /// Р•СЃР»Рё РїСЂРѕРёР·РѕС€Р»Р° РѕС€РёР±РєР° РїСЂРё РІС‹Р·РѕРІРµ С„СѓРЅРєС†РёР№ BDE.
     /// </exception>
     /// <exception cref="DllNotFoundException">
-    /// Если библиотека BDE не установлена или в систме не указан
-    /// путь до <c>isapi32.dll</c>.
+    /// Р•СЃР»Рё Р±РёР±Р»РёРѕС‚РµРєР° BDE РЅРµ СѓСЃС‚Р°РЅРѕРІР»РµРЅР° РёР»Рё РІ СЃРёСЃС‚РјРµ РЅРµ СѓРєР°Р·Р°РЅ
+    /// РїСѓС‚СЊ РґРѕ <c>isapi32.dll</c>.
     /// </exception>
     public class DbiEnvironment : IDisposable
     {
@@ -30,13 +32,24 @@ namespace Resto.Framework.Common.DataAccess.BDE
             public static extern IntPtr LoadLibrary(string libFilename);
 
             [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+            public static extern IntPtr LoadLibraryEx(string libFilename, IntPtr handle, int flag);
+
+            [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
             public static extern bool FreeLibrary(HandleRef hModule);
+
+            [DllImport("kernel32.dll")]
+            public static extern int FormatMessage(int dwFlags, int lpSource, int dwMessageId, int dwLanguageId, ref String lpBuffer, int nSize, int Arguments);
         }
 
         #region Data Members
 
+        private static readonly ILog log = LogFactory.Instance.GetLogger(typeof(DbiEnvironment));
+
         private bool disposed = true;
-        private IntPtr handle = IntPtr.Zero;
+        private IntPtr handle = IntPtr.Zero;        
+        private readonly string dllPath;
+
+        private readonly object lockObject = new object();
 
         #endregion
 
@@ -48,44 +61,28 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         public DbiEnvironment(string dllPath)
         {
-            string fileName = "idapi32.dll";
-
-            if (!String.IsNullOrEmpty(dllPath))
-            {
-                fileName = Path.Combine(dllPath, fileName);
-            }
-
-            this.handle = SafeNativeMethods.LoadLibrary(fileName);
-
-            if (this.handle == IntPtr.Zero)
-            {
-                throw new Win32Exception(Resources.DbiEnvironmentBDELibraryNotFoundTryReinstallApplication);
-            }
-
-            Dbi.CheckError(string.Format(Resources.DbiEnvironmentParadoxDriverInitializationError, Environment.NewLine), Dbi.Init(null));
-
-            this.disposed = false;
+            this.dllPath = dllPath;
         }
 
         /// <summary>
-        /// Конструктор среды выполнения с настройками по умолчанию.
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃСЂРµРґС‹ РІС‹РїРѕР»РЅРµРЅРёСЏ СЃ РЅР°СЃС‚СЂРѕР№РєР°РјРё РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.
         /// <seealso cref="Dbi.Init"/>
         /// </summary>
         public DbiEnvironment()
         {
             Dbi.CheckError(Dbi.Init(null));
-            this.disposed = false;
+            disposed = false;
         }
 
         /// <summary>
-        /// Конструктор среды выполнения.
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃСЂРµРґС‹ РІС‹РїРѕР»РЅРµРЅРёСЏ.
         /// <seealso cref="Dbi.Init"/>
         /// </summary>
-        /// <param name="pEnv">Настройки среды выполнения.</param>
+        /// <param name="pEnv">РќР°СЃС‚СЂРѕР№РєРё СЃСЂРµРґС‹ РІС‹РїРѕР»РЅРµРЅРёСЏ.</param>
         public DbiEnvironment(Dbi.Env pEnv)
         {
             Dbi.CheckError(Dbi.Init(pEnv));
-            this.disposed = false;
+            disposed = false;
         }
 
         #endregion
@@ -94,56 +91,138 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         ~DbiEnvironment()
         {
-            Dispose();
+            Dispose(false);
         }
 
         #endregion
 
         #region Methods
 
+        [HandleProcessCorruptedStateExceptions]
+        public void Init()
+        {
+            lock (lockObject)
+            {
+                try
+                {
+                    disposed = false;
+
+                    var fileName = "idapi32.dll";
+
+                    if (!String.IsNullOrEmpty(dllPath))
+                    {
+                        fileName = Path.Combine(dllPath, fileName);
+                    }
+
+                    SafeNativeMethods.SetDllDirectory(dllPath);
+
+                    handle = SafeNativeMethods.LoadLibrary(fileName);
+
+                    string result = GetErrorMessage(Marshal.GetLastWin32Error());
+
+                    if (handle == IntPtr.Zero)
+                    {
+                        throw new Win32Exception(string.Format("{0}\n{1}", "Р‘РёР±Р»РёРѕС‚РµРєРё BDE РЅРµ РЅР°Р№РґРµРЅС‹!", result));
+                    }
+
+                    Dbi.CheckError("РћС€РёР±РєР° РёРЅРёС†РёР°Р»РёР·Р°С†РёРёСЏ РґСЂР°Р№РІРµСЂР°. РћС€РёР±РєР°: ", Dbi.Init(null));
+                }
+                catch (Exception ex)
+                {
+                    int code = Marshal.GetLastWin32Error();
+                    string result = GetErrorMessage(code);
+                    throw new RestoException(string.Format("{0}. ({1}), {2}.", ex.Message, code, result));
+                }
+            }
+        }
+
         /// <summary>
-        /// Добавить пароль в текущую сессию.
+        /// Р”РѕР±Р°РІРёС‚СЊ РїР°СЂРѕР»СЊ РІ С‚РµРєСѓС‰СѓСЋ СЃРµСЃСЃРёСЋ.
         /// <seealso cref="Dbi.AddPassword"/>
         /// </summary>
-        /// <param name="pszPassword">Пароль.</param>
+        /// <param name="pszPassword">РџР°СЂРѕР»СЊ.</param>
         public void AddPassword(string pszPassword)
         {
             Dbi.CheckError(Dbi.AddPassword(pszPassword));
         }
 
+        private static string GetErrorMessage(int errorCode)
+        {
+            int FORMAT_MESSAGE_ALLOCATE_BUFFER = 0x00000100;
+            int FORMAT_MESSAGE_IGNORE_INSERTS = 0x00000200;
+            int FORMAT_MESSAGE_FROM_SYSTEM = 0x00001000;
+
+            int messageSize = 255;
+            string lpMsgBuf = "";
+            int dwFlags = FORMAT_MESSAGE_ALLOCATE_BUFFER
+               | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS;
+
+            int retVal = SafeNativeMethods.FormatMessage(dwFlags, 0, errorCode, 0, ref lpMsgBuf, messageSize, 0);
+            if (0 == retVal)
+            {
+                return null;
+            }
+            else
+            {
+                return lpMsgBuf;
+            }
+        }
         #endregion
 
         #region IDisposable Members
 
-        /// <summary>
-        /// Очистка unmanaged ресурсов.
-        /// <seealso cref="Dbi.Exit"/>
-        /// </summary>
-        public void Dispose()
+        [HandleProcessCorruptedStateExceptions]
+        protected virtual void Dispose(bool disposing)
         {
-            lock (this)
+            if (disposed)
             {
-                if (!disposed)
+                return; // Р РµСЃСѓСЂСЃС‹ СѓР¶Рµ РѕСЃРІРѕР±РѕР¶РґРµРЅС‹
+            }                            
+
+            if (disposing)
+            {
+                // РћСЃРІРѕР±РѕР¶РґР°РµРј С‚РѕР»СЊРєРѕ СѓРїСЂР°РІР»СЏРµРјС‹Рµ СЂРµСЃСѓСЂСЃС‹
+            }
+
+            // РћСЃРІРѕР±РѕР¶РґР°РµРј РЅРµСѓРїСЂР°РІР»СЏРµРјС‹Рµ СЂРµСЃСѓСЂСЃС‹
+            lock (lockObject)
+            {
+                try
                 {
                     Dbi.Exit();
+                }
+                catch (Exception ex)
+                {
+                    log.Error("Dbi.Exit failed.", ex);
+                }
 
+                if (handle != IntPtr.Zero)
+                {
                     //
                     // Dirty Hack - calling FreeLibrary in loop to ensure library actually unloaded
                     //
-
-                    HandleRef handle = new HandleRef(null, this.handle);
+                    var handleRef = new HandleRef(null, handle);
 
                     bool ret;
 
                     do
                     {
-                        ret = SafeNativeMethods.FreeLibrary(handle);
+                        ret = SafeNativeMethods.FreeLibrary(handleRef);
                     }
                     while (ret);
-
-                    disposed = true;
                 }
+                disposed = true;
             }
+        } 
+
+        /// <summary>
+        /// РћС‡РёСЃС‚РєР° unmanaged СЂРµСЃСѓСЂСЃРѕРІ.
+        /// <seealso cref="Dbi.Exit"/>
+        /// </summary>
+        public void Dispose()
+        {
+            Dispose(true/*called by user directly*/);
+            GC.SuppressFinalize(this);
         }
 
         #endregion

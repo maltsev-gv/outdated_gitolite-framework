@@ -4,13 +4,23 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+
 using JetBrains.Annotations;
 
+// ReSharper disable CheckNamespace
+
 namespace Resto.Framework.Common
+    // ReSharper restore CheckNamespace
 {
     public static class StringExtensions
     {
+        #region Fields
+        private static readonly Regex WordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
+        #endregion
+
+        #region Methods
         [Pure]
+        [ContractAnnotation("null => true", true)]
         public static bool IsNullOrEmpty(this string str)
         {
             return string.IsNullOrEmpty(str);
@@ -50,8 +60,6 @@ namespace Resto.Framework.Common
 
             return char.ToUpper(str[0]) + str.Substring(1);
         }
-
-        private static readonly Regex WordMathcher = new Regex(@"(\w+)", RegexOptions.Compiled);
 
         [Pure]
         public static string CapitalizeWords(this string str)
@@ -126,6 +134,20 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Соединяет строки из последовательности <paramref name="items"/> в одну строку,
+        /// вставляя между ними разделитель-запятую.
+        /// </summary>
+        /// <param name="items">Строки, которые нужно объединить.</param>
+        /// <returns>
+        /// Строка, полученная соединением строк из последовательности <paramref name="items"/> с
+        /// использованием разделителя-запятой.
+        /// </returns>
+        public static string JoinWithComma([NotNull, InstantHandle] this IEnumerable<string> items)
+        {
+            return Join(items, ", ");
+        }
+
+        /// <summary>
         /// Обнуляет внутренее содержимое строки, заполняя его символом: '\0'.
         /// </summary>
         /// <remarks>
@@ -134,10 +156,10 @@ namespace Resto.Framework.Common
         /// <param name="stringBuilder"></param>
         public static void Clear(this StringBuilder stringBuilder)
         {
-            const char zeroChar = '\0';
+            const char ZeroChar = '\0';
             for (var i = 0; i < stringBuilder.Length; i++)
             {
-                stringBuilder[i] = zeroChar;
+                stringBuilder[i] = ZeroChar;
             }
             stringBuilder.Remove(0, stringBuilder.Length);
         }
@@ -168,8 +190,10 @@ namespace Resto.Framework.Common
                 return false;
 
             for (var i = 0; i < str.Length; i++)
+            {
                 if (!char.IsWhiteSpace(str, i))
                     return false;
+            }
 
             return true;
         }
@@ -178,15 +202,15 @@ namespace Resto.Framework.Common
         public static int NullSafeLength(this string str)
         {
             return str == null
-                       ? -1
-                       : str.Length;
+                ? -1
+                : str.Length;
         }
 
         [Pure]
         [ContractAnnotation("null => null; notnull => notnull")]
         public static string NormalizeNewLines([CanBeNull] this string str)
         {
-            return string.IsNullOrEmpty(str) 
+            return string.IsNullOrEmpty(str)
                 ? str
                 : str.Replace("\r\n", "\n").Replace("\n", "\r\n");
         }
@@ -215,8 +239,8 @@ namespace Resto.Framework.Common
 
         [NotNull, Pure]
         public static string FormatPairs([NotNull] string resultFormatString,
-                                         [NotNull] IEnumerable<Pair<string, string>> formatStringsWithValues,
-                                         [NotNull] string separator)
+            [NotNull] IEnumerable<Pair<string, string>> formatStringsWithValues,
+            [NotNull] string separator)
         {
             if (resultFormatString == null)
                 throw new ArgumentNullException("resultFormatString");
@@ -227,8 +251,8 @@ namespace Resto.Framework.Common
 
             return string
                 .Format(resultFormatString, formatStringsWithValues
-                                                .Select(pair => FormatValue(pair.First, pair.Second, separator))
-                                                .ToArray())
+                    .Select(pair => FormatValue(pair.First, pair.Second, separator))
+                    .ToArray())
                 .Trim(separator.ToCharArray());
         }
 
@@ -242,5 +266,81 @@ namespace Resto.Framework.Common
 
             return (format == null ? value : string.Format(format, value)) + separator;
         }
+
+        /// <summary>
+        /// Get string value between [first] a and [last] b.
+        /// </summary>
+        public static string Between(this string value, string a, string b)
+        {
+            var posA = value.IndexOf(a, StringComparison.Ordinal);
+            var posB = value.LastIndexOf(b, StringComparison.Ordinal);
+            
+            if (posA == -1)
+                return string.Empty;
+            if (posB == -1)
+                return string.Empty;
+
+            var adjustedPosA = posA + a.Length;
+            if (adjustedPosA >= posB)
+                return string.Empty;
+
+            return value.Substring(adjustedPosA, posB - adjustedPosA);
+        }
+
+        /// <summary>
+        /// Get string value after [first] a.
+        /// </summary>
+        public static string Before(this string value, string a)
+        {
+            var posA = value.IndexOf(a, StringComparison.Ordinal);
+            if (posA == -1)
+                return string.Empty;
+
+            return value.Substring(0, posA);
+        }
+
+        /// <summary>
+        /// Get string value after [last] a.
+        /// </summary>
+        public static string After(this string value, string a)
+        {
+            var posA = value.LastIndexOf(a, StringComparison.Ordinal);
+            if (posA == -1)
+                return string.Empty;
+
+            var adjustedPosA = posA + a.Length;
+            if (adjustedPosA >= value.Length)
+                return string.Empty;
+
+            return value.Substring(adjustedPosA);
+        }
+        /// <summary>
+        /// Синтаксический сахар для <see cref="StringBuilder"/>: AppendFormat + AppendLine
+        /// </summary>
+        public static StringBuilder AppendFormatLine(this StringBuilder stringBuilder, string format, params Object[] args)
+        {
+            return stringBuilder.AppendFormat(format, args).AppendLine();
+        }
+
+        /// <summary>
+        /// Добавляет в <see cref="StringBuilder"/> множество строк, разделяя их разрывами строки,
+        /// и, при необходимости, дополнительными разделителями
+        /// </summary>
+        /// <param name="stringBuilder">StringBuilder</param>
+        /// <param name="lines">Множетво строк</param>
+        /// <param name="offset">Если <c>true</c>, то в начало каждой строки добавляется отступ (пробелы)</param>
+        /// <param name="separator">Если <c>true</c>, то в конец каждой строки добавляется дополнительный разделитель
+        /// (например запятая или точка с запятой)</param>
+        public static StringBuilder AppendLines(this StringBuilder stringBuilder, IEnumerable<string> lines, bool offset = false, string separator = null)
+        {
+            if (offset)
+            {
+                lines = lines.Select(line => "    " + line);
+            }
+
+            return stringBuilder.Append(string.Join(separator + Environment.NewLine, lines));
+        }
+
+        #endregion
     }
 }

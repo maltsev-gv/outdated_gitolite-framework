@@ -97,8 +97,8 @@
     <Compile Include="Common\CardProcessor\MaskMatcherTest.cs" />
     <Compile Include="Common\CommandLineParametersTest.cs" />
     <Compile Include="Common\PartialOrderByTest.cs" />
+    <Compile Include="Common\Phone\SmsLengthTest.cs" />
     <Compile Include="Common\Print\TableFunctionalTest.cs" />
-    <Compile Include="Common\ObjectPaths\ObjectPathObservableTests.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />
     <Compile Include="Common\CountingHashSetTest.cs" />
     <Compile Include="Common\MoneyUtilsTest.cs" />
@@ -135,12 +135,15 @@
     <Compile Include="Common\Print\TextBlockFormatters\SplitFormatterTest.cs" />
     <Compile Include="Common\Print\TextBlockFormatters\WrapFormatterTest.cs" />
     <Compile Include="Common\Print\VirtualTape\TapeTest.cs" />
-    <Compile Include="Common\Search\SearcherAlgorithmTest.cs" />
-    <Compile Include="Common\Search\SearcherNeedleTest.cs" />
+    <Compile Include="Common\ReaderWriterLockSlimExtensionsTest.cs" />
+    <Compile Include="Common\Search\SearchAlgorithmTest.cs" />
+    <Compile Include="Common\Search\SearchNeedleTest.cs" />
     <Compile Include="Common\Search\SearcherTest.cs" />
+    <Compile Include="Common\StackDisposableTest.cs" />
     <Compile Include="Common\StringExtensionsTest.cs" />
     <Compile Include="Common\TestDependencyObjectModels.cs" />
     <Compile Include="Common\TimeSpanExtensionsTest.cs" />
+    <Compile Include="Common\XmlSerialization\SerializerTest.cs" />
     <Compile Include="ListExtensionsTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="..\Properties\VersionInfo.cs">

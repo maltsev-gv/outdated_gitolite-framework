@@ -40,7 +40,7 @@ namespace Resto.Framework.UI.Common
                 var xmlString = (RestoGridXMLClipBoard)clipboardData.GetData(typeof(RestoGridXMLClipBoard));
                 return Serializer.Deserialize<RestoClipboardData>(
                     new XmlTextReader(new StringReader(xmlString.XmlString)),
-                    new SimpleDeserializationContext(EntityManager.INSTANCE, true),
+                    new SimpleDeserializationContext(EntityManager.EntitiesProvider, true),
                     true);
             }
             return null;

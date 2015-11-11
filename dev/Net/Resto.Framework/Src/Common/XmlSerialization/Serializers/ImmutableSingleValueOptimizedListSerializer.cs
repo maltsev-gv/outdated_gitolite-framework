@@ -11,7 +11,7 @@ using Resto.Framework.Common.XmlSerialization.Serializers.Wrappers;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public sealed class ImmutableSingleValueOptimizedListSerializer<TItem> : BaseSerializer<ImmutableSingleValueOptimizedList<TItem>>
+    internal sealed class ImmutableSingleValueOptimizedListSerializer<TItem> : BaseSerializer<ImmutableSingleValueOptimizedList<TItem>>
         where TItem : class
     {
         private const string ItemTag = "i";

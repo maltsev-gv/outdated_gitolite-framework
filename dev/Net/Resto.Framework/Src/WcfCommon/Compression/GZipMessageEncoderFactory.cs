@@ -83,7 +83,7 @@ namespace Resto.Framework.WcfCommon.Compression
 
                     compressedBytes = memoryStream.ToArray();
                 }
-                byte[] bufferedBytes = bufferManager.TakeBuffer(compressedBytes.Length);
+                var bufferedBytes = bufferManager.TakeBuffer(compressedBytes.Length);
 
                 Buffer.BlockCopy(compressedBytes, 0, bufferedBytes, 0, compressedBytes.Length);
 
@@ -101,12 +101,12 @@ namespace Resto.Framework.WcfCommon.Compression
                 using (var decompressedStream = new MemoryStream())
                 {
                     const int blockSize = 8192;
-                    byte[] tempBuffer = bufferManager.TakeBuffer(blockSize);
+                    var tempBuffer = bufferManager.TakeBuffer(blockSize);
                     using (var gzStream = new DeflateStream(memoryStream, CompressionMode.Decompress))
                     {
                         while (true)
                         {
-                            int bytesRead = gzStream.Read(tempBuffer, 0, blockSize);
+                            var bytesRead = gzStream.Read(tempBuffer, 0, blockSize);
                             if (bytesRead == 0)
                                 break;
                             decompressedStream.Write(tempBuffer, 0, bytesRead);
@@ -114,8 +114,8 @@ namespace Resto.Framework.WcfCommon.Compression
                     }
                     bufferManager.ReturnBuffer(tempBuffer);
 
-                    byte[] decompressedBytes = decompressedStream.ToArray();
-                    byte[] bufferManagerBuffer = bufferManager.TakeBuffer(decompressedBytes.Length + buffer.Offset);
+                    var decompressedBytes = decompressedStream.ToArray();
+                    var bufferManagerBuffer = bufferManager.TakeBuffer(decompressedBytes.Length + buffer.Offset);
                     Buffer.BlockCopy(buffer.Array, 0, bufferManagerBuffer, 0, buffer.Offset);
                     Buffer.BlockCopy(decompressedBytes, 0, bufferManagerBuffer, buffer.Offset, decompressedBytes.Length);
 
@@ -128,8 +128,8 @@ namespace Resto.Framework.WcfCommon.Compression
             //One of the two main entry points into the encoder. Called by WCF to decode a buffered byte array into a Message.
             public override Message ReadMessage(ArraySegment<byte> buffer, BufferManager bufferManager, string contentType)
             {
-                ArraySegment<byte> decompressedBuffer = DecompressBuffer(buffer, bufferManager);
-                Message returnMessage = innerEncoder.ReadMessage(decompressedBuffer, bufferManager);
+                var decompressedBuffer = DecompressBuffer(buffer, bufferManager);
+                var returnMessage = innerEncoder.ReadMessage(decompressedBuffer, bufferManager);
                 returnMessage.Properties.Encoder = this;
                 return returnMessage;
             }
@@ -137,7 +137,7 @@ namespace Resto.Framework.WcfCommon.Compression
             //One of the two main entry points into the encoder. Called by WCF to encode a Message into a buffered byte array.
             public override ArraySegment<byte> WriteMessage(Message message, int maxMessageSize, BufferManager bufferManager, int messageOffset)
             {
-                ArraySegment<byte> buffer = innerEncoder.WriteMessage(message, maxMessageSize, bufferManager, messageOffset);
+                var buffer = innerEncoder.WriteMessage(message, maxMessageSize, bufferManager, messageOffset);
                 return CompressBuffer(buffer, bufferManager, messageOffset);
             }
 

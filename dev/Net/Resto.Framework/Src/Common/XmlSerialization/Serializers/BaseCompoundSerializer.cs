@@ -13,7 +13,7 @@ using log4net.Core;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
-    public abstract class BaseCompoundSerializer<T> : BaseReferenceTypeSerializer<T>, IShallowCopySerializer where T : class
+    internal abstract class BaseCompoundSerializer<T> : BaseReferenceTypeSerializer<T>, IShallowCopySerializer where T : class
     {
         #region Fields
         [NotNull]
@@ -42,7 +42,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
 
             fieldWrappers = EnumerateFields(type)
                 .Where(field => !ignoredFields.Contains(field))
-                .Select(field => FieldWrapper<T>.CreateFieldWrapper(field))
+                .Select(FieldWrapper<T>.CreateFieldWrapper)
                 .ToArray();
 
             fieldWrappersByName = fieldWrappers.ToDictionary(fieldWrapper => fieldWrapper.Name);
@@ -56,7 +56,7 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                 .Generate(type, t => t != typeof(object), t => t.BaseType, t => t.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
                 .SelectMany(fields => fields)
                 .Where(field => !field.FieldType.IsSubclassOf(typeof(Delegate)) &&
-                                !field.IsDefined(typeof(Transient), false));
+                                !field.IsDefined(typeof(TransientAttribute), false));
         }
         #endregion
 

@@ -27,13 +27,13 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
         #endregion
 
         #region Props
-        public bool IsDefaultCollectionItemType
+        internal bool IsDefaultCollectionItemType
         {
             get { return defaultCollectionItemType != null; }
         }
 
         [NotNull]
-        public Type DefaultCollectionItemType
+        internal Type DefaultCollectionItemType
         {
             get
             {

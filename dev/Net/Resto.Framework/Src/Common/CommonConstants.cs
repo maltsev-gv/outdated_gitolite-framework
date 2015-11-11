@@ -15,7 +15,6 @@ namespace Resto.Framework.Common
         #endregion
 
         #region Order
-
         /// <summary>
         /// Количество, устанавливаемое по умолчанию при добавлении нового элемента в заказ
         /// </summary>
@@ -32,6 +31,11 @@ namespace Resto.Framework.Common
         public const decimal MaximumItemAmount = 999.999m;
 
         /// <summary>
+        /// Максимальное количество модификатора у блюда в заказе.
+        /// </summary>
+        public const int MaximumModifierAmount = 99;
+
+        /// <summary>
         /// Максимальное количество оплачиваемой по времени услуги в заказе (в минутах, 12 часов)
         /// </summary>
         public const decimal MaximumTimePayProductAmount = 12m * 60m;
@@ -39,7 +43,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Максимальная продолжительность оплачиваемой по времени услуги в заказе
         /// </summary>
-        public static readonly TimeSpan MaximumTimePayServiceLength = new TimeSpan(12, 0, 0);
+        public static readonly TimeSpan MaximumTimePayServiceDuration = new TimeSpan(12, 0, 0);
 
         /// <summary>
         /// Номер ячейки официанта, передаваемый при создании заказа, чтобы заказ добавился в первую свободную ячейку.
@@ -107,16 +111,23 @@ namespace Resto.Framework.Common
         /// </summary>
         public const int DefaultCourse = 1;
 
+        /// <summary>
+        /// Наибольший максимальный курс.
+        /// </summary>
+        public const int HighestMaxCourse = 10;
 
         /// <summary>
         /// Максимальный размер внешних данных в строковом представлении для хранения в заказе.
         /// </summary>
         public const int MaxExternalPaymentItemDataLength = 5000;
 
+        /// <summary>
+        /// Максимальная длина номера предзаказа.
+        /// </summary>
+        public const int MaxPreliminaryOrderNumberLength = 50;
         #endregion
 
         #region Banquet, Reserve, Delivery
-
         /// <summary>
         /// Продолжительность резерва в минутах по умолчанию.
         /// </summary>
@@ -188,6 +199,16 @@ namespace Resto.Framework.Common
         public const int MaxDeliveryCommentLength = 500;
 
         /// <summary>
+        /// Максимальная длина адреса в карточке терминала доставки.
+        /// </summary>
+        public const int MaxDeliveryTerminalAddressLength = 255;
+
+        /// <summary>
+        /// Максимальная длина технической информации в карточке терминала доставки.
+        /// </summary>
+        public const int MaxDeliveryTerminalTechnicalInformationLength = 1000;
+
+        /// <summary>
         /// Максимальная длина названия источника заказа.
         /// </summary>
         /// <remarks>
@@ -225,16 +246,20 @@ namespace Resto.Framework.Common
 
         public const int AddressDoorphoneMaxLength = 10;
 
+        public const int AddressExternalCartographyIdMaxLength = 100;
+
         public static int MaxBlackListReasonLength = 500;
 
         public static int MarketingSourceMaxLength = 60;
 
         public static int MaxGuestNameLength = 255;
 
+        public static int MaxCustomerOpinionLength = 1000;
+
+        public static int MaxSurveyItemQuestionLength = 1000;
         #endregion
 
         #region Diagnostics
-
         /// <summary>
         /// 1 мебибайт в байтах.
         /// </summary>
@@ -260,12 +285,9 @@ namespace Resto.Framework.Common
         /// Интервал времени, по прошествии которого будет закрыто предупреждение.
         /// </summary>
         public static readonly TimeSpan RemoveWarningMessagesInterval = new TimeSpan(0, 0, 3); // 3 seconds
-
         #endregion
 
         #region Printing
-
-
         /// <summary>
         /// Ширина ленты при печати полного отчета.
         /// </summary>
@@ -300,7 +322,6 @@ namespace Resto.Framework.Common
         /// Размер шрифта 2 при печати на экран.
         /// </summary>
         public const int ScreenPrinterFontSize2 = 20;
-
         #endregion
 
         #region UI
@@ -308,11 +329,9 @@ namespace Resto.Framework.Common
         /// Время, в течение которого должен показываться тултип (например, при нажатии на блюдо в заказе)
         /// </summary>
         public static readonly TimeSpan TooltupVisibilityDuration = new TimeSpan(0, 0, 5); //5 секунд
-
         #endregion
 
         #region Close cafe session
-
         /// <summary>
         /// Допустимая погрешность при контрольном пересчёте в рублях.
         /// </summary>
@@ -322,16 +341,13 @@ namespace Resto.Framework.Common
         /// Максимальная сумма при пересчете при закрытии смены.
         /// </summary>
         public const decimal MaxReculculateSum = 9999999999999999999m;
-
         #endregion
 
         #region Cash register
-
         /// <summary>
         /// Идентификатор регистра ФР по умолчанию.
         /// </summary>
         public const string DefaultPaymentRegisterId = "";
-
         #endregion
     }
 }

@@ -24,13 +24,13 @@ namespace Resto.Framework.Common
 
         public delegate void Runnable();
 
-        public delegate void ShowErrorFormDelegate(string text, IWin32Window parent);
+        public delegate void ShowErrorFormDelegate(string text, IWin32Window parent, bool skipLogging = false);
 
         #endregion
 
         #region Fields
 
-        private static readonly LogWrapper logWrapper = new LogWrapper(typeof (GuiUtil));
+        private static readonly LogWrapper logWrapper = new LogWrapper(typeof(GuiUtil));
 
         public static ShowErrorFormDelegate ShowErrorForm;
 
@@ -54,7 +54,7 @@ namespace Resto.Framework.Common
         {
             Control focusedControl = null;
             // To get hold of the focused control:
-            IntPtr focusedHandle = GetFocus();
+            var focusedHandle = GetFocus();
             if (focusedHandle != IntPtr.Zero)
             {
                 // Note that if the focused Control is not a .Net control, then this will return null.
@@ -65,8 +65,8 @@ namespace Resto.Framework.Common
 
         public static Form GetParentForm(Control childControl)
         {
-            Form form = MainFormInstance.MainForm;
-            for (Control control = childControl; control != null; control = control.Parent)
+            var form = MainFormInstance.MainForm;
+            for (var control = childControl; control != null; control = control.Parent)
             {
                 if (control is Form)
                 {
@@ -83,7 +83,7 @@ namespace Resto.Framework.Common
         /// <param name="runnable"></param>
         public static void InvokeLater(Runnable runnable)
         {
-            Form form = MainFormInstance.MainForm;
+            var form = MainFormInstance.MainForm;
             if (form == null || form.Disposing)
             {
                 runnable();
@@ -193,6 +193,17 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения и отмены можно менять.
+        /// </summary>
+        public static DialogResult ShowConfirmationDialog(IWin32Window owner, string text, string caption,
+            string confirmButtonCaption, string cancelButtonCaption)
+        {
+            return ShowMessageBox(owner, text, caption, new[] { DialogResult.OK, DialogResult.Cancel },
+                MessageBoxIcon.Question, DialogResult.OK, DialogResult.Cancel,
+                new Dictionary<DialogResult, string> { { DialogResult.OK, confirmButtonCaption }, { DialogResult.Cancel, cancelButtonCaption } });
+        }
+
+        /// <summary>
         /// Показывает модальный диалог с кнопками подтверждения и отмены. Заголовок кнопки подтверждения можно менять.
         /// </summary>
         /// <param name="owner"></param>
@@ -251,10 +262,6 @@ namespace Resto.Framework.Common
         /// Показывает модальный диалог с кнопками "Да" и "Нет", в котором
         /// клавиша Escape работает как нажатие кнопки "Нет"
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="message"></param>
-        /// <param name="caption"></param>
-        /// <returns></returns>
         public static DialogResult ShowYesNoMessageBox(IWin32Window owner, string message, string caption)
         {
             return
@@ -291,9 +298,6 @@ namespace Resto.Framework.Common
         /// Показывает модальный диалог с кнопками "ОК" и "Отмена", в котором
         /// клавиша Escape работает как нажатие кнопки "Отмена"
         /// </summary>
-        /// <param name="owner"></param>
-        /// <param name="message"></param>
-        /// <param name="caption"></param>
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message, string caption)
         {
             return ShowMessageBox(owner, message, caption,
@@ -305,6 +309,19 @@ namespace Resto.Framework.Common
         public static DialogResult ShowOkCancelMessageBox(IWin32Window owner, string message)
         {
             return ShowOkCancelMessageBox(owner, message, Resources.DefaultConfirmationDialogCaption);
+        }
+
+        /// <summary>
+        /// Показывает диалог вопроса удаления элемента(ов)
+        /// </summary>
+        /// <returns>true - Пользователь подтвердил продолжение удаления</returns>
+        public static bool ShowDeleteMessageBox(IWin32Window owner, bool isMulti)
+        {
+            var result = ShowYesNoMessageBox(owner,
+                isMulti ? Resources.DeleteSelectedItemsQuestion : Resources.DeleteSelectedItemQuestion,
+                Resources.DeleteActionCaption);
+
+            return result == DialogResult.Yes;
         }
 
         /// <summary>
@@ -335,7 +352,7 @@ namespace Resto.Framework.Common
                 "-----------------"
             };
 
-            string text = list.Join(Environment.NewLine);
+            var text = list.Join(Environment.NewLine);
 
             Clipboard.SetText(text);
         }
@@ -350,33 +367,39 @@ namespace Resto.Framework.Common
         /// <param name="icon">Иконка диалога</param>
         /// <param name="defaultButton">Индекс кнопки по умолчанию в массиве <see cref="buttons"/></param>
         /// <returns>Результат нажатия</returns>
-        public static DialogResult ShowMessageBox(IWin32Window owner, string text, string caption,
-            DialogResult[] buttons, Icon icon, int defaultButton)
+        public static DialogResult ShowMessageBox(
+            IWin32Window owner,
+            string text,
+            string caption,
+            DialogResult[] buttons,
+            Icon icon,
+            int defaultButton)
         {
-            var form = new XtraMessageBoxForm();
-
-            form.KeyDown +=
-                (sender, e) =>
-                {
-                    if (e.KeyCode == Keys.Escape)
+            using (var form = new XtraMessageBoxForm())
+            {
+                form.KeyDown +=
+                    (sender, e) =>
                     {
-                        form.DialogResult = DialogResult.No;
-                        form.Close();
-                    }
-                };
+                        if (e.KeyCode == Keys.Escape)
+                        {
+                            form.DialogResult = DialogResult.No;
+                            form.Close();
+                        }
+                    };
 
-            var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
+                var args = new XtraMessageBoxArgs(owner, text, caption, buttons, icon, defaultButton);
 
-            // Контекстное меню для возможности копирование текста из MessageBox
-            var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
-            form.ContextMenu = new ContextMenu(new[] { item });
+                // Контекстное меню для возможности копирование текста из MessageBox
+                var item = new MenuItem(Resources.CopyToClipboard, CopyToClipboardAsText) { Tag = args };
+                form.ContextMenu = new ContextMenu(new[] { item });
 
-            form.FormBorderStyle = FormBorderStyle.FixedSingle;
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ControlBox = true;
-            form.Tag = args;
+                form.FormBorderStyle = FormBorderStyle.FixedSingle;
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.ControlBox = true;
+                form.Tag = args;
 
-            return form.ShowMessageBoxDialog(args);
+                return form.ShowMessageBoxDialog(args);
+            }
         }
 
         /// <summary>
@@ -536,20 +559,20 @@ namespace Resto.Framework.Common
         public static Color MakeDarker(Color color)
         {
             const double factor = 0.7;
-            int a = Math.Max(0, (int)(color.A * factor));
-            int r = Math.Max(0, (int)(color.R * factor));
-            int g = Math.Max(0, (int)(color.G * factor));
-            int b = Math.Max(0, (int)(color.B * factor));
+            var a = Math.Max(0, (int)(color.A * factor));
+            var r = Math.Max(0, (int)(color.R * factor));
+            var g = Math.Max(0, (int)(color.G * factor));
+            var b = Math.Max(0, (int)(color.B * factor));
             return Color.FromArgb(a, r, g, b);
         }
 
         public static Color MakeBrighter(Color color)
         {
             const double factor = 0.7;
-            int a = Math.Min(255, (int)(color.A / factor));
-            int r = Math.Min(255, (int)(color.R / factor));
-            int g = Math.Min(255, (int)(color.G / factor));
-            int b = Math.Min(255, (int)(color.B / factor));
+            var a = Math.Min(255, (int)(color.A / factor));
+            var r = Math.Min(255, (int)(color.R / factor));
+            var g = Math.Min(255, (int)(color.G / factor));
+            var b = Math.Min(255, (int)(color.B / factor));
             return Color.FromArgb(a, r, g, b);
         }
 
@@ -563,16 +586,16 @@ namespace Resto.Framework.Common
         /// </summary>
         public static int GetScreenScale()
         {
-            using (Button btn = new Button())
+            using (var btn = new Button())
             {
                 int dpi;
-                using (Graphics g = btn.CreateGraphics())
+                using (var g = btn.CreateGraphics())
                 {
                     dpi = (int)g.DpiX;
                 }
 
                 return (int)Math.Round((dpi * 100) / (decimal)96);
-            }    
+            }
         }
 
         #endregion

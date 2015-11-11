@@ -55,7 +55,7 @@ namespace Resto.Framework.Common
         /// <param name="items">Удаляемые элементы.</param>
         public static void Remove<T>([NotNull] this ICollection<T> list, [NotNull] IEnumerable<T> items)
         {
-            foreach (T item in items)
+            foreach (var item in items)
                 list.Remove(item);
         }
 
@@ -68,7 +68,7 @@ namespace Resto.Framework.Common
         public static void RemoveAndDispose<T>([NotNull] this ICollection<T> list, [NotNull] IEnumerable<T> items)
             where T : IDisposable
         {
-            foreach (T item in items)
+            foreach (var item in items)
             {
                 list.RemoveAndDispose(item);
             }
@@ -84,22 +84,6 @@ namespace Resto.Framework.Common
         {
             list.DisposeItems();
             list.Clear();
-        }
-
-        /// <summary>
-        /// Вызвать у всех эллементов коллекции Dispose, затем вызывать Dispose у самой коллекции.
-        /// </summary>
-        /// <typeparam name="T">Тип элементов в коллекции.</typeparam>
-        /// <param name="list">Изменяемая коллекция.</param>
-        /// <remarks>
-        /// Если вынести тип коллекции как тип-параметр метода и задать на нём нужные ограничения,
-        /// то компилятор начинает требовать явного указания типов, что неудобно.
-        /// </remarks>
-        public static void DisposeItemsAndDispose<T>([NotNull] this ICollection<T> list)
-            where T : IDisposable
-        {
-            list.DisposeItems();
-            ((IDisposable)list).Dispose();
         }
     }
 }

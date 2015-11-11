@@ -12,9 +12,6 @@ namespace Resto.Framework.Common.Currency
     ///<summary>Евро</summary>
     public sealed class EuroNumber { public static string IsoName = "EUR"; }
 
-    ///<summary>Российский рубль без копеек</summary>
-    public sealed class RusWoKopNumber { public static string IsoName = "RUB_wo_KOP"; }
-
     ///<summary>Белорусский рубль</summary>
     public sealed class BelarusNumber { public static string IsoName = "BYR"; }
 
@@ -442,7 +439,7 @@ namespace Resto.Framework.Common.Currency
     public sealed class CdfNumber { public static string IsoName = "CDF"; }
 
     ///<summary>Конвертируемая марка</summary>
-    public sealed class ВамNumber { public static string IsoName = "ВАМ"; }
+    public sealed class BamNumber { public static string IsoName = "BAM"; }
 
     ///<summary>Лари</summary>
     public sealed class GelNumber { public static string IsoName = "GEL"; }
@@ -558,33 +555,9 @@ namespace Resto.Framework.Common.Currency
                 "CurrencyConverterEurInstrumentalMany",
                 "CurrencyConverterEurPrepositionalOne");
                 
-			//RUB_wo_KOP - Российский рубль без копеек
-            Register(RusWoKopNumber.IsoName, 
-				0, 
-				99999999m, 
-				false, 
-				"RusWoKopNumber", 
-				true,
-                "CurrencyConverterRub1", 
-                "CurrencyConverterRub2", 
-                "CurrencyConverterRub3", 
-                "CurrencyConverterRub4", 
-                "CurrencyConverterRub5",
-                string.Empty,  
-                string.Empty, 
-                string.Empty,
-                
-                "CurrencyConverterRubDativeOne",
-                "CurrencyConverterRubDativeMany",
-                "CurrencyConverterRubAccusativeOne",
-                "CurrencyConverterRubAccusativeMany",
-                "CurrencyConverterRubInstrumentalOne",
-                "CurrencyConverterRubInstrumentalMany",
-                "CurrencyConverterRubPrepositionalOne");
-                
 			//BYR - Белорусский рубль
             Register(BelarusNumber.IsoName, 
-				-1, 
+				-2, 
 				99999999m, 
 				false, 
 				"BelarusNumber", 
@@ -3990,29 +3963,29 @@ namespace Resto.Framework.Common.Currency
                 "CurrencyConverterRwfInstrumentalMany",
                 "CurrencyConverterRwfPrepositionalOne");
                 
-			//ВАМ - Конвертируемая марка
-            Register(ВамNumber.IsoName, 
+			//BAM - Конвертируемая марка
+            Register(BamNumber.IsoName, 
 				2, 
 				99999999.99m, 
 				true, 
-				"ВамNumber", 
+				"BamNumber", 
 				false,
-                "CurrencyConverterВам1", 
-                "CurrencyConverterВам2", 
-                "CurrencyConverterВам3", 
-                "CurrencyConverterВам4", 
-                "CurrencyConverterВам5",
-                "CurrencyConverterВамKop1",  
-                "CurrencyConverterВамKop2", 
-                "CurrencyConverterВамKop3",
+                "CurrencyConverterBam1", 
+                "CurrencyConverterBam2", 
+                "CurrencyConverterBam3", 
+                "CurrencyConverterBam4", 
+                "CurrencyConverterBam5",
+                "CurrencyConverterBamKop1",  
+                "CurrencyConverterBamKop2", 
+                "CurrencyConverterBamKop3",
                 
-                "CurrencyConverterВамDativeOne",
-                "CurrencyConverterВамDativeMany",
-                "CurrencyConverterВамAccusativeOne",
-                "CurrencyConverterВамAccusativeMany",
-                "CurrencyConverterВамInstrumentalOne",
-                "CurrencyConverterВамInstrumentalMany",
-                "CurrencyConverterВамPrepositionalOne");
+                "CurrencyConverterBamDativeOne",
+                "CurrencyConverterBamDativeMany",
+                "CurrencyConverterBamAccusativeOne",
+                "CurrencyConverterBamAccusativeMany",
+                "CurrencyConverterBamInstrumentalOne",
+                "CurrencyConverterBamInstrumentalMany",
+                "CurrencyConverterBamPrepositionalOne");
                 
 			//GEL - Лари
             Register(GelNumber.IsoName, 

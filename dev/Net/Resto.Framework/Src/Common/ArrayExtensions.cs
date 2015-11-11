@@ -25,7 +25,7 @@ namespace Resto.Framework.Common
             if (other == null)
                 throw new ArgumentNullException("other");
 
-            int oldLength = self.Length;
+            var oldLength = self.Length;
             Array.Resize(ref self, oldLength + other.Length);
             other.CopyTo(self, oldLength);
             return self;

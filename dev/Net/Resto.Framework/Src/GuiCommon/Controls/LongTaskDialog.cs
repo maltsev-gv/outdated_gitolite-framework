@@ -1,9 +1,10 @@
-using System;
+п»їusing System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Threading;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using Resto.Framework.Common;
 
 namespace Resto.Framework.UI.Common
 {
@@ -14,7 +15,7 @@ namespace Resto.Framework.UI.Common
         public delegate void CancelLoadingEventHandler();
 
         /// <summary>
-        /// Событие, которое возникает при отмене процессинга.
+        /// РЎРѕР±С‹С‚РёРµ, РєРѕС‚РѕСЂРѕРµ РІРѕР·РЅРёРєР°РµС‚ РїСЂРё РѕС‚РјРµРЅРµ РїСЂРѕС†РµСЃСЃРёРЅРіР°.
         /// </summary>
         public event CancelLoadingEventHandler CancelLoading;
 
@@ -32,7 +33,7 @@ namespace Resto.Framework.UI.Common
         #region Properties
 
         /// <summary>
-        /// Культура для потока.
+        /// РљСѓР»СЊС‚СѓСЂР° РґР»СЏ РїРѕС‚РѕРєР°.
         /// </summary>
         public static CultureInfo CurrentCulture
         {
@@ -40,6 +41,16 @@ namespace Resto.Framework.UI.Common
             set;
         }
 
+        /// <summary>
+        /// РћР±СЉРµРєС‚ РѕС‚РІРµС‡Р°СЋС‰РёР№ Р·Р° РІС‹РїРѕР»РЅРµРЅРёРµ РѕРїРµСЂР°С†РёРё РІ РґСЂСѓРіРѕРј РїРѕС‚РѕРєРµ.
+        /// </summary>
+        public BackgroundWorker BackgroundWorker
+        {
+            get
+            {
+                return backgroundWorker;
+            }
+        }
         #endregion Properties
 
         #region Events
@@ -65,13 +76,33 @@ namespace Resto.Framework.UI.Common
 
         public static DialogResult ShowDialog(string caption, string message, bool supportsCancellation, Action action)
         {
-            LongTaskDialog dialog = new LongTaskDialog
-                                        {
-                                            Caption = caption,
-                                            MessageText = message,
+            var dialog = new LongTaskDialog
+            {
+                SupportsCancellation = supportsCancellation,
+                Caption = caption,
+                MessageText = message
+            };
+
+            dialog.DoWork += (sender, e) => action();
+            return dialog.ShowDialog();
+        }
+
+        public static DialogResult ShowDialog(bool supportsCancellation, Action<BackgroundWorkerWrapper> action, string caption = "", string message = "")
+        {
+            var dialog = new LongTaskDialog
+                                        {     
                                             SupportsCancellation = supportsCancellation,
                                         };
-            dialog.DoWork += (sender, e) => action();
+            if (!string.IsNullOrEmpty(caption))
+            {
+                dialog.Caption = caption;
+            }
+            if (!string.IsNullOrEmpty(message))
+            {
+                dialog.MessageText = message;
+            }
+            
+            dialog.DoWork += (sender, e) => action(new BackgroundWorkerWrapper(dialog.BackgroundWorker));
             return dialog.ShowDialog();
         }
 
@@ -149,7 +180,18 @@ namespace Resto.Framework.UI.Common
             }
 
             if (backgroundWorker.WorkerSupportsCancellation)
+            {
+                e.Cancel = false;
+                backgroundWorker.CancelAsync();                
+            }
+        }
+
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            if (backgroundWorker.WorkerSupportsCancellation)
+            {                
                 backgroundWorker.CancelAsync();
+            }                
         }
 
         #endregion Event Handlers

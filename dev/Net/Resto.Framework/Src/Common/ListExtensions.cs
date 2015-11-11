@@ -22,7 +22,7 @@ namespace Resto.Framework.Common
         {
             if (index < 0 || index >= source.Count)
                 throw new ArgumentOutOfRangeException("index");
-            for (int i = index; i < source.Count; i++)
+            for (var i = index; i < source.Count; i++)
                 yield return source[i];
         }
 
@@ -30,7 +30,7 @@ namespace Resto.Framework.Common
         {
             if (index < 0 || index >= source.Count)
                 throw new ArgumentOutOfRangeException("index");
-            for (int i = index; i >= 0; i--)
+            for (var i = index; i >= 0; i--)
                 yield return source[i];
         }
 
@@ -92,7 +92,7 @@ namespace Resto.Framework.Common
         /// </summary>
         public static void RemoveAll<T>(this BindingList<T> list, Func<T, bool> filter)
         {
-            for (int i = list.Count - 1; i >= 0; i--)
+            for (var i = list.Count - 1; i >= 0; i--)
             {
                 if (filter(list[i]))
                 {
@@ -144,7 +144,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentNullException("match");
             }
 
-            for (int index = items.Count - 1; index >= 0; --index)
+            for (var index = items.Count - 1; index >= 0; --index)
             {
                 var item = items[index];
                 if (match(item))
@@ -220,8 +220,8 @@ namespace Resto.Framework.Common
             {
                 throw new ArgumentOutOfRangeException("count");
             }
-            int num = startIndex - count;
-            for (int index = startIndex; index > num; --index)
+            var num = startIndex - count;
+            for (var index = startIndex; index > num; --index)
             {
                 if (match(items[index]))
                     return index;
@@ -245,7 +245,7 @@ namespace Resto.Framework.Common
                 throw new ArgumentOutOfRangeException("index");
             }
 
-            List<T> tempList = new List<T>(targetList.Count + range.Count);
+            var tempList = new List<T>(targetList.Count + range.Count);
             tempList.AddRange(targetList);
             tempList.InsertRange(index, range);
 

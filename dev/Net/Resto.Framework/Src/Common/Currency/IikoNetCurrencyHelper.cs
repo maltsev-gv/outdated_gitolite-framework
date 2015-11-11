@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Currency
 {
@@ -24,26 +25,38 @@ namespace Resto.Framework.Common.Currency
 
         public static readonly ICurrency DefaultCurrency
             = new SimpleCurrencyImpl
-                  {
-                      IsoName = "RUB",
-                      CentName = "коп.",
-                      ShortName = "руб.",
-                      ShortNameForGui = "р.",
-                      ShowCurrency = true,
-                      ShowCurrencyAfterSum = true,
-                      ShowFractionalPart = true,
-                  };
+            {
+                IsoName = "RUB",
+                CentName = "коп.",
+                ShortName = "руб.",
+                ShortNameForGui = "р.",
+                ShowCurrency = true,
+                ShowCurrencyAfterSum = true,
+                ShowFractionalPart = true,
+            };
+
+        private static readonly ICurrency RubWoKop
+           = new SimpleCurrencyImpl
+           {
+               IsoName = "RUB_wo_KOP",
+               CentName = "коп.",
+               ShortName = "руб.",
+               ShortNameForGui = "р.",
+               ShowCurrency = true,
+               ShowCurrencyAfterSum = true,
+               ShowFractionalPart = true,
+           };
 
         private static readonly ICurrency VietnameseDong = new SimpleCurrencyImpl()
-                                                               {
-                                                                   IsoName = "VND",
-                                                                   CentName = "xu",
-                                                                   ShortName = "Đồng",
-                                                                   ShortNameForGui = "Đồng",
-                                                                   ShowCurrency = true,
-                                                                   ShowCurrencyAfterSum = true,
-                                                                   ShowFractionalPart = false
-                                                               };
+        {
+            IsoName = "VND",
+            CentName = "xu",
+            ShortName = "Đồng",
+            ShortNameForGui = "Đồng",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
         private static readonly ICurrency UkrainianHryvnia = new SimpleCurrencyImpl()
         {
             IsoName = "UAH",
@@ -61,6 +74,17 @@ namespace Resto.Framework.Common.Currency
             CentName = "tïın",
             ShortName = "kzt",
             ShortNameForGui = "kzt",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency Usd = new SimpleCurrencyImpl()
+        {
+            IsoName = "USD",
+            CentName = "cent",
+            ShortName = "usd",
+            ShortNameForGui = "usd",
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
@@ -98,28 +122,50 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        private static readonly ICurrency Azn = new SimpleCurrencyImpl()
+        {
+            IsoName = "AZN",
+            CentName = "qep",
+            ShortName = "azn",
+            ShortNameForGui = "azn",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
+        //Армянский драм
+        private static readonly ICurrency Amd = new SimpleCurrencyImpl()
+        {
+            IsoName = "AMD",
+            ShortName = "amd",
+            ShortNameForGui = "amd",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
+
         public static readonly ICurrency DefaultBonusCurrency
             = new SimpleCurrencyImpl
-                  {
-                      IsoName = "RUBIIKONET",
-                      CentName = "коп.",
-                      ShortName = "руб. iiko.NET",
-                      ShortNameForGui = "р. iiko.NET",
-                      ShowCurrency = true,
-                      ShowCurrencyAfterSum = true,
-                      ShowFractionalPart = true,
-                  };
+            {
+                IsoName = "RUBIIKONET",
+                CentName = "коп.",
+                ShortName = "руб. Platius",
+                ShortNameForGui = "р. Platius",
+                ShowCurrency = true,
+                ShowCurrencyAfterSum = true,
+                ShowFractionalPart = true,
+            };
 
         private static readonly ICurrency VietnameseBonusDong = new SimpleCurrencyImpl()
-                                                                    {
-                                                                        IsoName = "VND",
-                                                                        CentName = "xu",
-                                                                        ShortName = "thưởng",
-                                                                        ShortNameForGui = "thưởng",
-                                                                        ShowCurrency = true,
-                                                                        ShowCurrencyAfterSum = true,
-                                                                        ShowFractionalPart = false
-                                                                    };
+        {
+            IsoName = "VND",
+            CentName = "xu",
+            ShortName = "thưởng",
+            ShortNameForGui = "thưởng",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
 
         private static readonly ICurrency UkrainianBonusHryvnia = new SimpleCurrencyImpl()
         {
@@ -164,6 +210,17 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = false
         };
 
+        private static readonly ICurrency UsdBonus = new SimpleCurrencyImpl()
+        {
+            IsoName = "USD",
+            CentName = "cent",
+            ShortName = "usd",
+            ShortNameForGui = "usd",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
         private static readonly ICurrency EuroBonus = new SimpleCurrencyImpl()
         {
             IsoName = "EUR",
@@ -173,6 +230,27 @@ namespace Resto.Framework.Common.Currency
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency AznBonus = new SimpleCurrencyImpl()
+        {
+            IsoName = "AZN",
+            CentName = "qep",
+            ShortName = "azn",
+            ShortNameForGui = "azn",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true
+        };
+
+        private static readonly ICurrency AmdBonus = new SimpleCurrencyImpl()
+        {
+            IsoName = "AMD",
+            ShortName = "amd",
+            ShortNameForGui = "amd",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
         };
 
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
@@ -191,7 +269,10 @@ namespace Resto.Framework.Common.Currency
                           { KazakhstaniTenge.IsoName, KazakhstaniTenge},
                           { MoldovanLeu.IsoName, MoldovanLeu},
                           { BelarusianRuble.IsoName, BelarusianRuble},
-                          { Euro.IsoName, Euro}
+                          { Euro.IsoName, Euro},
+                          { Azn.IsoName, Azn},
+                          { Usd.IsoName, Usd},
+                          { Amd.IsoName, Amd},
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
@@ -202,9 +283,12 @@ namespace Resto.Framework.Common.Currency
                           {VietnameseBonusDong.IsoName, VietnameseBonusDong},
                           {UkrainianBonusHryvnia.IsoName, UkrainianBonusHryvnia},
                           {KazakhstaniBonusTenge.IsoName, KazakhstaniBonusTenge},
-                          {MoldovanLeu.IsoName, MoldovanLeu},
-                          {BelarusianRuble.IsoName, BelarusianRuble},
-                          {Euro.IsoName, Euro}
+                          {MoldovanBonusLeu.IsoName, MoldovanBonusLeu},
+                          {BelarusianBonusRuble.IsoName, BelarusianBonusRuble},
+                          {EuroBonus.IsoName, EuroBonus},
+                          {AznBonus.IsoName, AznBonus},
+                          {UsdBonus.IsoName, Usd},
+                          {AmdBonus.IsoName, AmdBonus}
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -217,13 +301,18 @@ namespace Resto.Framework.Common.Currency
                           {KazakhstaniTenge.IsoName, KazakhstaniBonusTenge.IsoName},
                           {MoldovanLeu.IsoName, MoldovanBonusLeu.IsoName},
                           {BelarusianRuble.IsoName, BelarusianBonusRuble.IsoName},
-                          {Euro.IsoName, EuroBonus.IsoName}
+                          {Euro.IsoName, EuroBonus.IsoName},
+                          {Azn.IsoName, AznBonus.IsoName},
+                          {Amd.IsoName, AmdBonus.IsoName},
+                          {Usd.IsoName, UsdBonus.IsoName},
+                          {RubWoKop.IsoName, DefaultBonusCurrency.IsoName}
                       };
         }
 
         /// <summary>
         /// Список доступных валют
         /// </summary>
+        [NotNull]
         public static ICurrency[] GetAvailableCurrencies()
         {
             return availableCurrencies.Values.ToArray();

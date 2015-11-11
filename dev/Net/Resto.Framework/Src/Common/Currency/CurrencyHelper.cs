@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,7 +23,6 @@ namespace Resto.Framework.Common.Currency
             NominativeMany, // рубли
             /// для чеков
             Forcheck,
-
             /// родительный падеж (Кого? Чего?)
             GenetiveOne, // рубля
             GenetiveMany, // рублей
@@ -70,7 +69,7 @@ namespace Resto.Framework.Common.Currency
                 if (info == null) return string.Empty;
                 return culture == null
                            ? info.DefaultValue
-                           : GetResourceStringIfExists(info.ResourceName);                
+                           : GetResourceStringIfExists(info.ResourceName);
             }
 
             public string GetSeniorCase(Case currencyCase, CultureInfo culture)
@@ -91,7 +90,7 @@ namespace Resto.Framework.Common.Currency
             }
         };
 
-        public static readonly int[] DefaultDenominations = new[] {1, 5, 10, 50, 100, 500, 1000, 5000};
+        public static readonly int[] DefaultDenominations = { 1, 5, 10, 50, 100, 500, 1000, 5000 };
         private static readonly Dictionary<string, int> currencyToFractionalPartLength = new Dictionary<string, int>();
         private static readonly Dictionary<string, decimal> currencyToMaxPayInOutSum = new Dictionary<string, decimal>();
 
@@ -195,8 +194,7 @@ namespace Resto.Framework.Common.Currency
         }
 
         /// <summary>
-        /// Возвращает наименование основной ед. изм. валюты с учётом запрашиваемого типа, если тип не указан
-        /// возвращает полное наименование валюты.
+        /// Возвращает наименование основной ед. изм. валюты с учётом запрашиваемого типа, если тип не указан, возвращает полное наименование валюты
         /// </summary>
         public static string GetCurrencyNameType(Case? type)
         {
@@ -279,16 +277,16 @@ namespace Resto.Framework.Common.Currency
         }
 
         /// <summary>
-        /// Длина дробной части текущей (указанной в BackOffice) валюты
+        /// Длина дробной части текущей валюты
         /// </summary>
         public static int CurrentCurrencyFractionalPartLength
         {
-            get
-            {
-                return CurrencyProvider.Currency.FractionalPartLength();
-            }
+            get { return CurrencyProvider.Currency.FractionalPartLength(); }
         }
 
+        /// <summary>
+        /// Округление стоимости, заданное в BackOffice. Если 0, то округление не выполняется
+        /// </summary>
         public static decimal CurrentCurrencyMinimumDenomination
         {
             get { return CurrencyProvider.Currency.MinimumDenomination; }
@@ -333,7 +331,17 @@ namespace Resto.Framework.Common.Currency
         }
 
         /// <summary>
-        /// Округление денежных сумм в соотвествии с длиной дробной части (<see cref="CurrentCurrencyFractionalPartLength"/>) текущей валюты
+        /// Округление денежных сумм в соответствии с длиной дробной части текущей валюты (<see cref="CurrentCurrencyFractionalPartLength"/>)
+        /// </summary>
+        /// <param name="money">Денежная величина, которую нужно округлить</param>
+        /// <returns>Округленное значение</returns>
+        public static decimal CurrencySpecificFractionalMoneyRound(this decimal money)
+        {
+            return money.MoneyRound(CurrentCurrencyFractionalPartLength, 0m);
+        }
+
+        /// <summary>
+        /// Округление денежных сумм в соответствии с округлением стоимости, заданным в BackOffice (<see cref="CurrentCurrencyMinimumDenomination"/>)
         /// </summary>
         /// <param name="money">Денежная величина, которую нужно округлить</param>
         /// <returns>Округленное значение</returns>
@@ -348,8 +356,20 @@ namespace Resto.Framework.Common.Currency
         }
 
         /// <summary>
-        /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum с учетом округления 
-        /// в соответствии с длиной дробной части текущей валюты, и каждый из элементов был округлен в соответствии с длиной дробной части текущей валюты
+        /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum и округлена в соответствии с длиной дробной части текущей валюты, 
+        /// и каждый из элементов был округлен в соответствии с длиной дробной части текущей валюты
+        /// </summary>
+        /// <param name="sums"></param>
+        /// <param name="expectedSum"></param>
+        /// <returns></returns>
+        public static Decimal[] CurrencySpecificFractionalDistributeUniformly(Decimal[] sums, Decimal expectedSum)
+        {
+            return MoneyUtils.DistributeUniformly(sums, expectedSum, CurrentCurrencyFractionalPartLength, 0m);
+        }
+
+        /// <summary>
+        /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum и округлена в соответствии с округлением стоимости, заданным в BackOffice
+        /// и каждый из элементов был округлен в соответствии с округлением стоимости, заданным в BackOffice
         /// </summary>
         /// <param name="sums"></param>
         /// <param name="expectedSum"></param>
@@ -390,6 +410,11 @@ namespace Resto.Framework.Common.Currency
         public static string MoneyToString(this decimal money, ICurrency currency)
         {
             return money.MoneyToString(currency, null, null);
+        }
+
+        public static string MoneyToStringWithCulture(this decimal money, ICurrency currency, CultureInfo cultureInfo)
+        {
+            return money.MoneyToStringWithCulture(currency, null, null, cultureInfo);
         }
 
         /// <summary>
@@ -490,13 +515,18 @@ namespace Resto.Framework.Common.Currency
 
         public static string MoneyToString(this decimal money, ICurrency currency, bool? showCurrency, bool? showFractionalPart)
         {
+            return money.MoneyToStringWithCulture(currency, showCurrency, showFractionalPart, null);
+        }
+
+        private static string MoneyToStringWithCulture(this decimal money, ICurrency currency, bool? showCurrency, bool? showFractionalPart, CultureInfo cultureInfo)
+        {
             var fractionalPartLength = showFractionalPart ?? currency.ShowFractionalPart
                                            ? currency.FractionalPartLength()
                                            : Math.Min(currency.FractionalPartLength(), 0);
 
             return (showCurrency ?? currency.ShowCurrency) && !currency.ShortNameForGui.IsNullOrWhiteSpace()
-                       ? money.MoneyToString(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum)
-                       : money.MoneyToString(fractionalPartLength, currency.MinimumDenomination);            
+                       ? money.MoneyToStringWithCulture(fractionalPartLength, currency.MinimumDenomination, currency.ShortNameForGui, currency.ShowCurrencyAfterSum, cultureInfo)
+                       : money.MoneyToStringWithCulture(fractionalPartLength, currency.MinimumDenomination, cultureInfo);
         }
 
         /// <summary>
@@ -538,7 +568,7 @@ namespace Resto.Framework.Common.Currency
                     currency.CentName);
 
             }
-            return string.Format("{0} {1}", valueOfMainCurrencyUnit.ToString(CultureInfo.CurrentUICulture), CurrencyProvider.Currency.ShortName);            
+            return string.Format("{0} {1}", valueOfMainCurrencyUnit.ToString(CultureInfo.CurrentUICulture), CurrencyProvider.Currency.ShortName);
         }
 
         /// <summary>
@@ -546,10 +576,16 @@ namespace Resto.Framework.Common.Currency
         /// (с дробной частью, без разделителей групп символов).
         /// </summary>
         /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
-        /// <returns>
-        /// Строковое представление денежной величины <paramref name="money"/> для печати
-        /// (с дробной частью, без разделителей групп символов).
-        /// </returns>
+        public static string FractionalMoneyToStringForPrint(this decimal money)
+        {
+            return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength, 0m);
+        }
+
+        /// <summary>
+        /// Преобразует денежную величину <paramref name="money"/> в строку для печати
+        /// (с округлением стоимости, настроенным в BackOffice, без разделителей групп символов).
+        /// </summary>
+        /// <param name="money">Денежная величина, котороую нужно преобразовать в строку</param>
         public static string MoneyToStringForPrint(this decimal money)
         {
             return money.MoneyToStringForPrint(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
@@ -575,7 +611,24 @@ namespace Resto.Framework.Common.Currency
             return string.Format(@"{0} {1} {2:00} {3}", n.ToString(CultureInfo.CurrentUICulture),
                 currency.ShortName,
                 GetReminder(value),
-                currency.CentName);            
+                currency.CentName);
+        }
+
+        /// <summary>
+        /// Преобразует число в строку денежного представления и отбрасывает дробную часть
+        /// Пример для 30.59: тридцать руб
+        /// </summary>
+        public static string MoneyToShortCurrencyString(this decimal value)
+        {
+            var currency = CurrencyProvider.Currency;
+            var isoName = currency.IsoName;
+            if (!currencies.ContainsKey(isoName))
+                throw new ArgumentOutOfRangeException("value", string.Format(CurrencyResources.CurrencyConvertercCurrencyNotRegistered, currency));
+
+            var info = currencies[isoName];
+            return MoneyToString(value, info.Male,
+                                 currency.ShortName, currency.ShortName, currency.ShortName,
+                                 null, null, null).Trim();
         }
 
         /// <summary>

@@ -16,18 +16,17 @@ namespace Resto.Framework.Testing.Aspects
             this.verifiable = verifiable;
         }
 
-        protected internal override void BeforeSetup(MockFactory mockery)
+        protected internal override void BeforeTest(MockFactory mockery)
         {
             var r = context.MoqExpect(mockery);
             if (verifiable)
                 r.Verifiable();
         }
 
-        protected internal override void AfterTeardown(MockFactory mockery)
-        {
-        }
+        protected internal override void AfterTest()
+        {}
 
-        public abstract class ExpectContext
+        protected abstract class ExpectContext
         {
             public abstract IReturnsResult MoqExpect(MockFactory mockery);
         }
