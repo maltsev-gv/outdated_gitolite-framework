@@ -273,6 +273,7 @@ namespace Resto.Framework.Common.Currency
                           { Azn.IsoName, Azn},
                           { Usd.IsoName, Usd},
                           { Amd.IsoName, Amd},
+                          { RubWoKop.IsoName, RubWoKop},
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
