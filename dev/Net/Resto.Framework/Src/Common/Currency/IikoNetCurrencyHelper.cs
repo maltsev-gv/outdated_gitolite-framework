@@ -149,8 +149,8 @@ namespace Resto.Framework.Common.Currency
             {
                 IsoName = "RUBIIKONET",
                 CentName = "коп.",
-                ShortName = "руб. Platius",
-                ShortNameForGui = "р. Platius",
+                ShortName = "руб. iikoCard",
+                ShortNameForGui = "р. iikoCard",
                 ShowCurrency = true,
                 ShowCurrencyAfterSum = true,
                 ShowFractionalPart = true,
@@ -171,8 +171,8 @@ namespace Resto.Framework.Common.Currency
         {
             IsoName = "UAHIIKONET",
             CentName = "коп.",
-            ShortName = "грн. iiko.NET",
-            ShortNameForGui = "грн. iiko.NET",
+            ShortName = "грн. iikoCard",
+            ShortNameForGui = "грн. iikoCard",
             ShowCurrency = true,
             ShowCurrencyAfterSum = true,
             ShowFractionalPart = true
