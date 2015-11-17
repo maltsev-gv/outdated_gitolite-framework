@@ -133,6 +133,17 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        //Армянский драм
+        private static readonly ICurrency Amd = new SimpleCurrencyImpl()
+        {
+            IsoName = "AMD",
+            ShortName = "amd",
+            ShortNameForGui = "amd",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
+
         public static readonly ICurrency DefaultBonusCurrency
             = new SimpleCurrencyImpl
             {
@@ -232,6 +243,16 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = true
         };
 
+        private static readonly ICurrency AmdBonus = new SimpleCurrencyImpl()
+        {
+            IsoName = "AMD",
+            ShortName = "amd",
+            ShortNameForGui = "amd",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = false
+        };
+
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
         private static readonly Dictionary<string, string> currenciesToBonusCurrenciesMapping;
@@ -251,7 +272,7 @@ namespace Resto.Framework.Common.Currency
                           { Euro.IsoName, Euro},
                           { Azn.IsoName, Azn},
                           { Usd.IsoName, Usd},
-                          { RubWoKop.IsoName, RubWoKop}
+                          { Amd.IsoName, Amd},
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
@@ -267,6 +288,7 @@ namespace Resto.Framework.Common.Currency
                           {EuroBonus.IsoName, EuroBonus},
                           {AznBonus.IsoName, AznBonus},
                           {UsdBonus.IsoName, Usd},
+                          {AmdBonus.IsoName, AmdBonus}
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -281,6 +303,7 @@ namespace Resto.Framework.Common.Currency
                           {BelarusianRuble.IsoName, BelarusianBonusRuble.IsoName},
                           {Euro.IsoName, EuroBonus.IsoName},
                           {Azn.IsoName, AznBonus.IsoName},
+                          {Amd.IsoName, AmdBonus.IsoName},
                           {Usd.IsoName, UsdBonus.IsoName},
                           {RubWoKop.IsoName, DefaultBonusCurrency.IsoName}
                       };
