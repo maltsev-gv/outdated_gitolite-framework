@@ -12,6 +12,14 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="bellPin" type="xs:nonNegativeInteger">
+            <xs:annotation>
+              <xs:documentation>
+                Номер выходного пина для звонка. 
+                Используется, только если задан атрибут bell.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="font">
             <xs:simpleType>
               <xs:restriction base="xs:string">
