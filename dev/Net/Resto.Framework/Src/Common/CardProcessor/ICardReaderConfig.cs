@@ -23,6 +23,7 @@ namespace Resto.Framework.Common.CardProcessor
         bool ComCardReaderHex { get; set; }
         int? ComCardReaderHexToDec { get; set; }
         bool ComCardReaderAddTrailingSlash { get; set; }
+        bool ComCardReaderIsHardwareFlowControl { get; set; }
 
         string ZReaderPort { get; set; }
         int? ZReaderPortType { get; set; }

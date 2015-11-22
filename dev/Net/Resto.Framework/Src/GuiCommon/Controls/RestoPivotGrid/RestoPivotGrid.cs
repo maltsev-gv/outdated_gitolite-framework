@@ -462,6 +462,36 @@ namespace Resto.Framework.UI.Common
             return true;
         }
 
+        /// <summary>
+        /// Имя лейаута
+        /// </summary>
+        /// <remarks>Нужно для случаев, когда требуется сохранять леайут в файл с именем, отличным
+        /// от имени по умолчанию. При установке данного свойства все дальнейшие операции с лейаутом
+        /// (загрузка, сохранение) будут происходить в файле с соответствующим именем, а не в файле
+        /// с именем по умолчанию</remarks>
+        public string LayoutName
+        {
+            get
+            {
+                return layoutHelper == null ? string.Empty : layoutHelper.LayoutName;
+            }
+            set
+            {
+                if (CheckLayoutHelper(value))
+                {
+                    layoutHelper.LayoutName = value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Признак того, что для данного грида есть сохранённый лейаут
+        /// </summary>
+        public bool SavedLayoutExists
+        {
+            get { return layoutHelper != null && layoutHelper.SavedLayoutExists(); }
+        }
+
         #endregion
 
         #region Private methods
