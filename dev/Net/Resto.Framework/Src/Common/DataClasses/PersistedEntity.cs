@@ -9,6 +9,7 @@ namespace Resto.Framework.Data
 
         private DateTime created;
         private DateTime modified;
+        private DateTime deletedDate;
 
         private long localId = -1;
 
@@ -64,6 +65,12 @@ namespace Resto.Framework.Data
         {
             get { return modified; }
             set { modified = value; }
+        }
+
+        public DateTime DeletedDate
+        {
+            get { return deletedDate; }
+            set { deletedDate = value; }
         }
 
         public virtual void AfterDeserialization()
