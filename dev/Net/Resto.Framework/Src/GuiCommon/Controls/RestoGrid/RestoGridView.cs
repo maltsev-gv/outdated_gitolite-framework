@@ -68,11 +68,17 @@ namespace Resto.Framework.UI.Common
 
         #region Constructor
 
-        public RestoGridView()
+        public RestoGridView(GridControl grid)
+            : base(grid)
         {
             EndSorting += RestoGridView_EndSorting;
-            EndGrouping +=RestoGridView_EndGrouping;
+            EndGrouping += RestoGridView_EndGrouping;
             StartGrouping += RestoGridView_StartGrouping;
+        }
+
+        public RestoGridView() 
+            : this(null)
+        {
         }
 
         #endregion Constructor
