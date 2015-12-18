@@ -27,7 +27,6 @@ namespace Resto.Framework.Common.Helpers
         /// </summary>
         /// <param name="image">Картинка</param>
         /// <returns>Строка Base64</returns>
-        /// <remarks>Картинка преобразуется к png и далее конвертируется в формат Base64.</remarks>
         public static string ToBase64String(this Image image)
         {
             return image != null ? Convert.ToBase64String(image.ToBytes()) : string.Empty;
@@ -50,10 +49,9 @@ namespace Resto.Framework.Common.Helpers
         /// </summary>
         /// <param name="image">Изображение</param>
         /// <returns>Массив байт.</returns>
-        /// <remarks>Изображение сохраняется в формате PNG.</remarks>
         public static byte[] ToBytes(this Image image)
         {
-            return ToBytes(image, ImageFormat.Png);
+            return ToBytes(image, image.RawFormat);
         }
 
         /// <summary>
@@ -66,11 +64,8 @@ namespace Resto.Framework.Common.Helpers
         {
             using (var ms = new MemoryStream())
             {
-                using (var bmp = new Bitmap(image))
-                {
-                    bmp.Save(ms, format);
-                    return ms.GetBuffer();
-                }
+                image.Save(ms, format);
+                return ms.GetBuffer();
             }
         }
 
