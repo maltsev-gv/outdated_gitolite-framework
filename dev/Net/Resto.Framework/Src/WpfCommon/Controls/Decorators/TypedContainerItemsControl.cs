@@ -114,7 +114,7 @@ namespace Resto.Framework.WpfCommon.Controls.Decorators
 
             for (DependencyObject element = itemsHost; element != this && element != null; element = VisualTreeHelper.GetParent(element))
             {
-                // Обходим ошибку в .NET 4.0 x64. Закоментированный код не работает, «as» возвращает null для экземпляра ScrollViewer.
+                // Обходим ошибку в .NET 4.0 x64. Закомментированный код не работает, «as» возвращает null для экземпляра ScrollViewer.
                 //                var viewer = element as ScrollViewer;
                 //                if (viewer != null)
                 //                    return viewer;
