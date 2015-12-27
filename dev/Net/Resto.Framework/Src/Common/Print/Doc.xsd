@@ -72,7 +72,6 @@
         <xs:element name="f0" type="anyInput"/>
         <xs:element name="f1" type="anyInput"/>
         <xs:element name="f2" type="anyInput"/>
-        <xs:element name="barcode" type="xs:string"/>
         <xs:element name="logo" type="xs:nonNegativeInteger"/>
         <xs:element name="qrcode">
           <xs:complexType>
