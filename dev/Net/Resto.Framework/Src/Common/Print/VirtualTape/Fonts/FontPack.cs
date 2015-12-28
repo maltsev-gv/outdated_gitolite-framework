@@ -49,18 +49,6 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
             }
         }
 
-        private BarCodeFont barCode;
-        public BarCodeFont BarCode
-        {
-            get { return barCode; }
-            set
-            {
-                barCode = value;
-                if (barCode != null)
-                    barCode.Id = TagBarCode.TagName;
-            }
-        }
-
         private LogoFont logo;
         public LogoFont Logo
         {
@@ -94,7 +82,6 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
                 font == font0 ||
                 font == font1 ||
                 font == font2 ||
-                font == barCode ||
                 font == logo ||
                 font == qrCode;
         }
@@ -109,8 +96,6 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
                     return font1;
                 if (font2.Id == id)
                     return font2;
-                if (barCode != null && barCode.Id == id)
-                    return barCode;
                 throw new NotSupportedException();
             }
         }
