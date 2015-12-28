@@ -24,6 +24,7 @@ namespace Resto.Framework.Common.Print.Tags
             TagFormatter.Split,
             TagFormatter.Wrap,
             TagTable.Instance,
+            TagBarCode.Instance,
             TagPagecut.Instance,
             TagLogo.Instance,
             TagQRCode.Instance

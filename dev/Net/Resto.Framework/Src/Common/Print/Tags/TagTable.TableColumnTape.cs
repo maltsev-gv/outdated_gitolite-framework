@@ -64,7 +64,10 @@ namespace Resto.Framework.Common.Print.Tags
 
             private static FontPack Copy(FontPack fonts)
             {
-                return new FontPack(fonts.Font0.Clone(), fonts.Font1.Clone(), fonts.Font2.Clone());
+                return new FontPack(fonts.Font0.Clone(), fonts.Font1.Clone(), fonts.Font2.Clone())
+                {
+                    BarCode = fonts.BarCode
+                };
             }
 
             public void FormatVAlign(List<string> lines, int maxLinesCount)
