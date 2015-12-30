@@ -309,6 +309,9 @@
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\JSStringExtensions.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
+    <Compile Include="Src\Common\Print\Tags\TagPulse.cs" />
+    <Compile Include="Src\Common\Print\Tags\Xml\Pulse.cs" />
+    <Compile Include="Src\Common\Print\VirtualTape\Fonts\PulseFont.cs" />
     <Compile Include="Src\Common\ReaderWriterLockSlimExtensions.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\StackDisposable.cs" />

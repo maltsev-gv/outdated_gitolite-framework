@@ -47,8 +47,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <summary>
         /// Вернуть/установить esc-код звонка
         /// </summary>
-        public string BellEsc { get; set; }       
-       
+        public string BellEsc { get; set; }
+      
 
         #region Перенос в DefaultTapeProcessor
 #warning // TODO:перенести в DefaultTapeProcessor

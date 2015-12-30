@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Globalization;
 using System.Collections.Generic;
+using Resto.Framework.Common.Print.VirtualTape.Fonts;
 
 using Debug = System.Diagnostics.Debug;
 
@@ -100,12 +101,14 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             var tapeLines = tape.GetLines();
             var lineInfos = new List<LineInfo>(tapeLines.Count);
             var defaultSpanType = 0;
+
             foreach(var tapeLine in tapeLines)
-            {                                
-                var lineInfo = new LineInfo(BreakLine(tapeLine, defaultSpanType));
-                if (lineInfo.Spans.Count > 0)
+            {
+                var lineInfo = new LineInfo(BreakLine(tapeLine.First, defaultSpanType), tapeLine.Second);
+                
+                if (lineInfo.Spans.Any())
                 {
-                    defaultSpanType = lineInfo.Spans[0].SpanType;
+                    defaultSpanType = lineInfo.Spans.First().SpanType;
                 }
                 lineInfos.Add(lineInfo);                
                 if(lineInfo.HasBarCode == false)
@@ -129,10 +132,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             // Расширяем высоту текста если текст умещается в пределах одной этикетки
             if (maxCommonTextHeight <= freeLabelHeight)
             {                 
-                for (var index = 0; index < lineInfos.Count; index++)
+                foreach (var line in lineInfos)
                 {
-                    var line = lineInfos[index];
-
                     // Увеличиваем пропорционально высоту каждой линии стараясь полностью
                     // заполнить высоту этикетки. Пропускаем линии содержащие штрихкод
                     if (line.HasBarCode == false)
@@ -143,9 +144,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             // Создаем комманды для принтера теперь
             // Текущая верхняя координата линии
             var linePos = 0;
-            for (var index = 0; index < lineInfos.Count; index++)
+            foreach (var line in lineInfos)
             {
-                var line = lineInfos[index];            
                 linePos += ProcessLine(line, linePos, eplBuilder);
                 if (line.HasPageCut)
                 {
@@ -171,7 +171,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// </summary>
         /// <param name="fontIndex">Индекс шрифта (0,1,2,3)</param>
         /// <returns>Высота шрифта в точках</returns>
-        protected int GetSpanHeight(int fontIndex)
+        private int GetSpanHeight(int fontIndex)
         {
             switch (fontIndex)
             {
@@ -207,12 +207,14 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <param name="line">Разбиваемая линия</param>
         /// <param name="defaultSpanType">Тип интервала по умолчанию</param>
         /// <returns>Список полученных интервалов линии</returns>
-        private List<LineSpan> BreakLine(string line, int defaultSpanType)
+        private IEnumerable<LineSpan> BreakLine(string line, int defaultSpanType)
         {
             Debug.Assert(line != null);            
             // Разбиваем строку на интервалы 
             // Интервал это текст с соответсвующим шрифтом или штрихкод
-            
+            if (String.IsNullOrEmpty(line))
+                return Enumerable.Empty<LineSpan>();
+
             var spans = new List<LineSpan>();
             var prevSpanType = 0;
             var currSpanType = -1;
@@ -287,11 +289,11 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             }
             return spans;
         }
+
         private int ProcessLine(LineInfo line, int linePos, List<byte> eplBuilder)
         {            
             // Добавляем команды печати текста или штрихкода
             var leftPos = LabelMarginHor; // координата начала прорисовки текста
-            var topPos = 0; // координата начала прорисовки текста           
             var maxSpanHeight = line.MaxSpanHeight;
 
             // Проверяем можно ли растянуть по вертикали текст и корректируем максимальную высоту интервала 
@@ -304,7 +306,6 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             var win1251Encoder = Encoding.GetEncoding("windows-1251");
             var asciiEncoding = Encoding.ASCII;
             var formatCulture = CultureInfo.InvariantCulture;
-            string printCmd;
             foreach (var span in line.Spans)
             {                
                 // Считаем координату вывода текста форматируя относительно самого большого шрифта
@@ -319,11 +320,12 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 vertMultiply = (vertMultiply <= 0) ? 1 : vertMultiply;
 
                 // Выравниваем по вертикали относительно середины линии                
-                topPos = LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
-                                                                       (spanHeight * vertMultiply);
+                var topPos = LabelMarginVert + linePos + (line.Height + maxSpanHeight) / 2 - // spanHeight;                            
+                    (spanHeight * vertMultiply); // координата начала прорисовки текста           
                     
 
                 // Добавляем соответствующую команду печати                
+                string printCmd;
                 if (span.IsBarCodeSpan)
                 {
                     // Подсчитать ширину штрихкода и отцентрировать его 
@@ -370,7 +372,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                     eplBuilder.AddRange(asciiEncoding.GetBytes(printCmd));
                     
                     // Удаляем пробельные символы в конце 
-                    var spanText = span.Data.TrimEnd(new char[] {' ', '\t'});
+                    var spanText = span.Data.TrimEnd(new [] {' ', '\t'});
 
                     // меняем \ на \\ 
                     spanText = spanText.Replace("\\", "\\\\");                    
@@ -397,6 +399,11 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 eplBuilder.AddRange(asciiEncoding.GetBytes("P1\n"));
                 eplBuilder.AddRange(asciiEncoding.GetBytes("\nN\n"));
             }
+
+            if (!string.IsNullOrEmpty(line.RawEsc))
+            {
+                eplBuilder.AddRange(asciiEncoding.GetBytes(line.RawEsc));
+            }
             return line.Height;
         }               
                
@@ -420,7 +427,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// Структура содержит информацию об интервале линии 
         /// Интервал линии это часть текста отображаемая соответсвующим шрифтом
         /// </summary>
-        private class LineSpan
+        private sealed class LineSpan
         {
             public LineSpan(int spanType,int spanHeight,string spanData)
             {
@@ -429,7 +436,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 this.spanData = spanData;
                 if (spanType == 4) //QR код - корректировать высоту
                 {
-                    var delim = ",";
+                    const string delim = ",";
                     var size = spanData.Split(delim.ToCharArray(), 4).Select(x => x.Trim()).FirstOrDefault(y => y.StartsWith("s"));
                     int val;
                     if (!string.IsNullOrEmpty(size) && Int32.TryParse(size.Substring(1), out val) && val > 4)
@@ -497,20 +504,20 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <summary>
         /// Структура хранящая информацию о ее интервалах и высоту линии 
         /// </summary>
-        private class LineInfo
+        private sealed class LineInfo
         {
-            public LineInfo(List<LineSpan> spans)
+            public LineInfo(IEnumerable<LineSpan> spans, string rawEsc)
             {
-                this.spans = spans;
+                Spans = spans;
+                RawEsc = rawEsc;
                 height = -1;
             }
             /// <summary>
             /// Вернуть набор интервалов линии
             /// </summary>
-            public List<LineSpan> Spans
-            {
-                get { return spans; }
-            }
+            public IEnumerable<LineSpan> Spans { get; private set; }
+
+            public string RawEsc { get; private set; }
                 
             /// <summary>
             /// Вернуть высоту линии
@@ -538,8 +545,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             {
                 get 
                 {
-                    if (spans != null && spans.Count > 0)
-                        return spans.Max(span => span.Height);
+                    if (Spans != null && Spans.Any())
+                        return Spans.Max(span => span.Height);
                     return 0;
                 }
             }
@@ -550,8 +557,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             public bool HasBarCode
             {
                 get 
-                {                    
-                    return (spans != null && spans.Find(span => span.IsBarCodeSpan || span.IsQrCodeSpan) != null);
+                {
+                    return (Spans != null && Spans.Any(span => span.IsBarCodeSpan || span.IsQrCodeSpan));
                 }
             }
 
@@ -559,11 +566,10 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             {
                 get
                 {
-                    return (spans != null && spans.Find(span => span.IsPageCutCodeSpan) != null);
+                    return (Spans != null && Spans.Any(span => span.IsPageCutCodeSpan));
                 }
             }
 
-            private List<LineSpan> spans;
             private int height;
         }
 
