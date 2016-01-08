@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Xml;
 using Resto.Framework.Common;
@@ -7,20 +9,20 @@ using Resto.Framework.Properties;
 namespace Resto.Framework.Xml
 {
     /// <summary>
-    /// Вспомогательные функции для работы с XML
+    /// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Рµ С„СѓРЅРєС†РёРё РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ XML
     /// </summary>
     public struct XmlHelper
     {
         /// <summary>
-        /// Добавляет к элементу xmlRootNode дочерний элемент
+        /// Р”РѕР±Р°РІР»СЏРµС‚ Рє СЌР»РµРјРµРЅС‚Сѓ xmlRootNode РґРѕС‡РµСЂРЅРёР№ СЌР»РµРјРµРЅС‚
         /// </summary>
-        /// <param name="xmlRootNode">Элемент к которому будет добавлен дочерний элемент</param>
-        /// <param name="tagName">Имя дочернего элемента</param>
-        /// <param name="value">Значение тега</param>
+        /// <param name="xmlRootNode">Р­Р»РµРјРµРЅС‚ Рє РєРѕС‚РѕСЂРѕРјСѓ Р±СѓРґРµС‚ РґРѕР±Р°РІР»РµРЅ РґРѕС‡РµСЂРЅРёР№ СЌР»РµРјРµРЅС‚</param>
+        /// <param name="tagName">РРјСЏ РґРѕС‡РµСЂРЅРµРіРѕ СЌР»РµРјРµРЅС‚Р°</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ С‚РµРіР°</param>
         /// <param name="attributes">
-        /// Массив аттрибутов добавляемого элемента.
-        /// Каждый элемент массива является массивом из двух строковых элеметнов.
-        /// Первый - имя атрибута, второй - значение атрибута.
+        /// РњР°СЃСЃРёРІ Р°С‚С‚СЂРёР±СѓС‚РѕРІ РґРѕР±Р°РІР»СЏРµРјРѕРіРѕ СЌР»РµРјРµРЅС‚Р°.
+        /// РљР°Р¶РґС‹Р№ СЌР»РµРјРµРЅС‚ РјР°СЃСЃРёРІР° СЏРІР»СЏРµС‚СЃСЏ РјР°СЃСЃРёРІРѕРј РёР· РґРІСѓС… СЃС‚СЂРѕРєРѕРІС‹С… СЌР»РµРјРµС‚РЅРѕРІ.
+        /// РџРµСЂРІС‹Р№ - РёРјСЏ Р°С‚СЂРёР±СѓС‚Р°, РІС‚РѕСЂРѕР№ - Р·РЅР°С‡РµРЅРёРµ Р°С‚СЂРёР±СѓС‚Р°.
         /// </param>
         public static XmlNode AddChildNode(XmlNode xmlRootNode, string tagName, string value, params string[][] attributes)
         {
@@ -30,14 +32,14 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Добавляет к элементу xmlRootNode дочерний элемент
+        /// Р”РѕР±Р°РІР»СЏРµС‚ Рє СЌР»РµРјРµРЅС‚Сѓ xmlRootNode РґРѕС‡РµСЂРЅРёР№ СЌР»РµРјРµРЅС‚
         /// </summary>
-        /// <param name="xmlRootNode">Элемент к которому будет добавлен дочерний элемент</param>
-        /// <param name="tagName">Имя дочернего элемента</param>
+        /// <param name="xmlRootNode">Р­Р»РµРјРµРЅС‚ Рє РєРѕС‚РѕСЂРѕРјСѓ Р±СѓРґРµС‚ РґРѕР±Р°РІР»РµРЅ РґРѕС‡РµСЂРЅРёР№ СЌР»РµРјРµРЅС‚</param>
+        /// <param name="tagName">РРјСЏ РґРѕС‡РµСЂРЅРµРіРѕ СЌР»РµРјРµРЅС‚Р°</param>
         /// <param name="attributes">
-        /// Массив аттрибутов добавляемого элемента.
-        /// Каждый элемент массива является массивом из двух строковых элеметнов.
-        /// Первый - имя атрибута, второй - значение атрибута.
+        /// РњР°СЃСЃРёРІ Р°С‚С‚СЂРёР±СѓС‚РѕРІ РґРѕР±Р°РІР»СЏРµРјРѕРіРѕ СЌР»РµРјРµРЅС‚Р°.
+        /// РљР°Р¶РґС‹Р№ СЌР»РµРјРµРЅС‚ РјР°СЃСЃРёРІР° СЏРІР»СЏРµС‚СЃСЏ РјР°СЃСЃРёРІРѕРј РёР· РґРІСѓС… СЃС‚СЂРѕРєРѕРІС‹С… СЌР»РµРјРµС‚РЅРѕРІ.
+        /// РџРµСЂРІС‹Р№ - РёРјСЏ Р°С‚СЂРёР±СѓС‚Р°, РІС‚РѕСЂРѕР№ - Р·РЅР°С‡РµРЅРёРµ Р°С‚СЂРёР±СѓС‚Р°.
         /// </param>
         public static XmlNode AddChildNode(XmlNode xmlRootNode, string tagName, params string[][] attributes)
         {
@@ -57,10 +59,10 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Добавить к узлу секцию CDATA
+        /// Р”РѕР±Р°РІРёС‚СЊ Рє СѓР·Р»Сѓ СЃРµРєС†РёСЋ CDATA
         /// </summary>
-        /// <param name="xmlParentNode">Родительский узел</param>
-        /// <param name="value">Значение CDATA</param>
+        /// <param name="xmlParentNode">Р РѕРґРёС‚РµР»СЊСЃРєРёР№ СѓР·РµР»</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ CDATA</param>
         public static void AppendCDataSection(XmlNode xmlParentNode, string value)
         {
             var cdata = xmlParentNode.OwnerDocument.CreateCDataSection(value);
@@ -68,10 +70,10 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Сохранить XML-документ в файл
+        /// РЎРѕС…СЂР°РЅРёС‚СЊ XML-РґРѕРєСѓРјРµРЅС‚ РІ С„Р°Р№Р»
         /// </summary>
-        /// <param name="doc">Xml-документ, который сохраняем</param>
-        /// <param name="fileName">Xml-документ, который сохраняем</param>
+        /// <param name="doc">Xml-РґРѕРєСѓРјРµРЅС‚, РєРѕС‚РѕСЂС‹Р№ СЃРѕС…СЂР°РЅСЏРµРј</param>
+        /// <param name="fileName">Xml-РґРѕРєСѓРјРµРЅС‚, РєРѕС‚РѕСЂС‹Р№ СЃРѕС…СЂР°РЅСЏРµРј</param>
         public static void Save(XmlDocument doc, string fileName)
         {
             try
@@ -97,9 +99,9 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Освободить память занимаемую XML документом
+        /// РћСЃРІРѕР±РѕРґРёС‚СЊ РїР°РјСЏС‚СЊ Р·Р°РЅРёРјР°РµРјСѓСЋ XML РґРѕРєСѓРјРµРЅС‚РѕРј
         /// </summary>
-        /// <param name="doc">документ</param>
+        /// <param name="doc">РґРѕРєСѓРјРµРЅС‚</param>
         public static void ClearDomDocument(ref XmlDocument doc)
         {
             if (doc == null)
@@ -110,11 +112,11 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Проверить наличие атрибута
+        /// РџСЂРѕРІРµСЂРёС‚СЊ РЅР°Р»РёС‡РёРµ Р°С‚СЂРёР±СѓС‚Р°
         /// </summary>
-        /// <param name="xn">Родительский узел</param>
-        /// <param name="attrName">Имя атрибута</param>
-        /// <returns>true - атрибут присутствует / false - атрибута нет</returns>
+        /// <param name="xn">Р РѕРґРёС‚РµР»СЊСЃРєРёР№ СѓР·РµР»</param>
+        /// <param name="attrName">РРјСЏ Р°С‚СЂРёР±СѓС‚Р°</param>
+        /// <returns>true - Р°С‚СЂРёР±СѓС‚ РїСЂРёСЃСѓС‚СЃС‚РІСѓРµС‚ / false - Р°С‚СЂРёР±СѓС‚Р° РЅРµС‚</returns>
         public static bool CheckAttr(XmlNode xn, string attrName)
         {
             if (xn == null)
@@ -124,12 +126,12 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Возвращает значение атрибута
+        /// Р’РѕР·РІСЂР°С‰Р°РµС‚ Р·РЅР°С‡РµРЅРёРµ Р°С‚СЂРёР±СѓС‚Р°
         /// </summary>
-        /// <param name="xn">хмл-элемент</param>
-        /// <param name="attrName">Наименование атрибута</param>
-        /// <param name="defaultValue">Значение атрибута по умолчанию (если не найден или не удалось распарсить значение)</param>
-        /// <returns>Значение атрибута</returns>
+        /// <param name="xn">С…РјР»-СЌР»РµРјРµРЅС‚</param>
+        /// <param name="attrName">РќР°РёРјРµРЅРѕРІР°РЅРёРµ Р°С‚СЂРёР±СѓС‚Р°</param>
+        /// <param name="defaultValue">Р—РЅР°С‡РµРЅРёРµ Р°С‚СЂРёР±СѓС‚Р° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ (РµСЃР»Рё РЅРµ РЅР°Р№РґРµРЅ РёР»Рё РЅРµ СѓРґР°Р»РѕСЃСЊ СЂР°СЃРїР°СЂСЃРёС‚СЊ Р·РЅР°С‡РµРЅРёРµ)</param>
+        /// <returns>Р—РЅР°С‡РµРЅРёРµ Р°С‚СЂРёР±СѓС‚Р°</returns>
         public static T GetAttrValue<T>(XmlNode xn, string attrName, T defaultValue) where T : IConvertible
         {
             try
@@ -168,11 +170,11 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Устанавливает значение атрибута, если атрибута нет, то создает его
+        /// РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ Р·РЅР°С‡РµРЅРёРµ Р°С‚СЂРёР±СѓС‚Р°, РµСЃР»Рё Р°С‚СЂРёР±СѓС‚Р° РЅРµС‚, С‚Рѕ СЃРѕР·РґР°РµС‚ РµРіРѕ
         /// </summary>
-        /// <param name="node">Элемент в котором устанавливается атрибут</param>
-        /// <param name="attributeName">Имя атрибута</param>
-        /// <param name="value">Значение</param>
+        /// <param name="node">Р­Р»РµРјРµРЅС‚ РІ РєРѕС‚РѕСЂРѕРј СѓСЃС‚Р°РЅР°РІР»РёРІР°РµС‚СЃСЏ Р°С‚СЂРёР±СѓС‚</param>
+        /// <param name="attributeName">РРјСЏ Р°С‚СЂРёР±СѓС‚Р°</param>
+        /// <param name="value">Р—РЅР°С‡РµРЅРёРµ</param>
         public static XmlAttribute SetAttribute(XmlNode node, string attributeName, string value)
         {
             var attribute = node.Attributes[attributeName];
@@ -188,10 +190,10 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Удаляет атрибут из указанного элемента
+        /// РЈРґР°Р»СЏРµС‚ Р°С‚СЂРёР±СѓС‚ РёР· СѓРєР°Р·Р°РЅРЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°
         /// </summary>
-        /// <param name="xn">Элемент</param>
-        /// <param name="attrName">Имя атрибута</param>
+        /// <param name="xn">Р­Р»РµРјРµРЅС‚</param>
+        /// <param name="attrName">РРјСЏ Р°С‚СЂРёР±СѓС‚Р°</param>
         public static void RemoveAttribute(XmlNode xn, string attrName)
         {
             if (xn.Attributes[attrName] != null)
@@ -199,12 +201,12 @@ namespace Resto.Framework.Xml
         }
 
         /// <summary>
-        /// Установить значение дочернего узла. Если его нет - добавить
+        /// РЈСЃС‚Р°РЅРѕРІРёС‚СЊ Р·РЅР°С‡РµРЅРёРµ РґРѕС‡РµСЂРЅРµРіРѕ СѓР·Р»Р°. Р•СЃР»Рё РµРіРѕ РЅРµС‚ - РґРѕР±Р°РІРёС‚СЊ
         /// </summary>
-        /// <param name="parentNode">Родительский узел</param>
-        /// <param name="nodeName">Название узла</param>
-        /// <param name="nodeValue">Значение узла</param>
-        /// <returns>Найденный/добавленный узел</returns>
+        /// <param name="parentNode">Р РѕРґРёС‚РµР»СЊСЃРєРёР№ СѓР·РµР»</param>
+        /// <param name="nodeName">РќР°Р·РІР°РЅРёРµ СѓР·Р»Р°</param>
+        /// <param name="nodeValue">Р—РЅР°С‡РµРЅРёРµ СѓР·Р»Р°</param>
+        /// <returns>РќР°Р№РґРµРЅРЅС‹Р№/РґРѕР±Р°РІР»РµРЅРЅС‹Р№ СѓР·РµР»</returns>
         public static XmlNode SetNode(XmlNode parentNode, string nodeName, string nodeValue)
         {
             var result = parentNode.SelectSingleNode(nodeName);
@@ -218,6 +220,20 @@ namespace Resto.Framework.Xml
                 result.Value = nodeValue;
 
             return result;
+        }
+
+        /// <summary>
+        /// РџРѕР»СѓС‡РёС‚СЊ СЃРїРёСЃРѕРє РІСЃРµС… РґРѕС‡РµСЂРЅРёС… СѓР·Р»РѕРІ xml РґРѕРєСѓРјРµРЅС‚Р°.
+        /// </summary>
+        /// <param name="doc">Р”РѕРєСѓРјРµРЅС‚</param>
+        public static IEnumerable<XmlNode> GetAllDocumentNodes(XmlDocument doc)
+        {
+            return doc.ChildNodes.OfType<XmlNode>().SelectMany(GetChildNodesInternal).Concat(doc.ChildNodes.OfType<XmlNode>());
+        }
+
+        private static IEnumerable<XmlNode> GetChildNodesInternal(XmlNode node)
+        {
+            return node.ChildNodes.OfType<XmlNode>().SelectMany(GetChildNodesInternal).Concat(node.ChildNodes.OfType<XmlNode>());
         }
     }
 }
