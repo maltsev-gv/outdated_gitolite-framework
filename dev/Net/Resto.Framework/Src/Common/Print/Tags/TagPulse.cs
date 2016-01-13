@@ -22,7 +22,7 @@ namespace Resto.Framework.Common.Print.Tags
         public override void Format(ITape tape, XmlNode node, Dictionary<string, ITag> tags)
         {
             var pulseFont = tape.Fonts.Pulse;
-            if (pulseFont == null)
+            if (pulseFont == null || pulseFont.ConvertToPulse == null)
                 return;
             var oldFont = tape.CurrentFont;
             tape.SetFont(pulseFont);

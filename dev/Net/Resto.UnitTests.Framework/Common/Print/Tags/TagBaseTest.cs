@@ -119,9 +119,9 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
 
             var lines = tape.GetLines();
             Assert.AreEqual(lines.Count, 3);
-            Assert.AreEqual(lines[0].Trim(), ReplaceAtoB(f0Text));
-            Assert.AreEqual(lines[1].Trim(), f1Text);
-            Assert.AreEqual(lines[2].Trim(), ReplaceBtoA(f2Text));
+            Assert.AreEqual(lines[0].First.Trim(), ReplaceAtoB(f0Text));
+            Assert.AreEqual(lines[1].First.Trim(), f1Text);
+            Assert.AreEqual(lines[2].First.Trim(), ReplaceBtoA(f2Text));
         }
 
         private static string ReplaceAtoB(string st)
