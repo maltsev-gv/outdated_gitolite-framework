@@ -199,9 +199,19 @@ namespace Resto.Framework.Common
             return memberExpression.Member.Name;
         }
 
-        public static string GetPropertyName<T, U>(Expression<Func<T, U>> expr)
+        /// <summary>
+        /// Возвращает имя свойства из переданного лямбда-выражения вида "someObject => someObject.someProperty".
+        /// </summary>
+        /// <remarks>
+        /// В некоторых случаях вызов свойства заворачивается в вызов Convert
+        /// (https://devio.wordpress.com/2010/07/27/get-property-name-as-string-value/
+        /// https://long2know.com/2015/07/eliminating-string-literals-in-net/),
+        /// учитываем эти случаи.
+        /// </remarks>
+        public static string GetPropertyName<T, TResult>(Expression<Func<T, TResult>> expr)
         {
-            return ((MemberExpression)expr.Body).Member.Name;
+            var body = expr.Body as MemberExpression ?? (MemberExpression)((UnaryExpression)expr.Body).Operand;
+            return body.Member.Name;
         }
 
         private static string GetPropertyName<U>(Expression<Func<U>> expr)
