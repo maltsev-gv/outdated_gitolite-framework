@@ -23,6 +23,7 @@ namespace Resto.Framework.Common
         private const int MaxIdentifier = 1000;
         private const string ServerChannelName = "srv_channel";
         private const string ClientChannelName = "client_channel";
+        private static readonly TimeSpan IpcPortConnectionTimeout = TimeSpan.FromSeconds(5);
 
         #endregion Constants
 
@@ -60,6 +61,7 @@ namespace Resto.Framework.Common
             props["authorizedGroup"] = identityReference.Value;
             props["typeFilterLevel"] = "Full";
             props["exclusiveAddressUse"] = exclusiveAddressUse;
+            props["connectionTimeout"] = (int)IpcPortConnectionTimeout.TotalMilliseconds;
 
             var channel = new IpcChannel(props,
                 new BinaryClientFormatterSinkProvider(props, null),
