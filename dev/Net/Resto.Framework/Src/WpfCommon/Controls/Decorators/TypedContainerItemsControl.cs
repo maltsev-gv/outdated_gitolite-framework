@@ -109,12 +109,18 @@ namespace Resto.Framework.WpfCommon.Controls.Decorators
         private ScrollViewer GetScrollViewer()
         {
             var itemsHost = ItemsHostPanel;
-            if (itemsHost == null) return null;
+            if (itemsHost == null)
+                return null;
 
-            for (DependencyObject element = itemsHost; (element != this) && (element != null); element = VisualTreeHelper.GetParent(element))
+            for (DependencyObject element = itemsHost; element != this && element != null; element = VisualTreeHelper.GetParent(element))
             {
-                var viewer = element as ScrollViewer;
-                if (viewer != null) { return viewer; }
+                // Обходим ошибку в .NET 4.0 x64. Закомментированный код не работает, «as» возвращает null для экземпляра ScrollViewer.
+                //                var viewer = element as ScrollViewer;
+                //                if (viewer != null)
+                //                    return viewer;
+
+                if (element.GetType() == typeof(ScrollViewer))
+                    return (ScrollViewer)element;
             }
             return null;
         }
