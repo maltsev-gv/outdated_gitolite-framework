@@ -511,10 +511,11 @@ namespace Resto.Framework.UI.Common
             var view = MainView as GridView;
             if (view != null)
             {
-                for (var i = 0; i < view.RowCount; i++)
+                for (var i = 0; i < view.DataController.ListSourceRowCount; i++)
                 {
+                    var cellValue = view.DataController.Helper.GetRowValue(i, column.ColumnHandle);
                     double val;
-                    if (double.TryParse(view.GetRowCellValue(view.GetRowHandle(i), column).ToString(), out val))
+                    if (double.TryParse(cellValue.ToString(), out val))
                     {
                         if (val != 0)
                             return false;
