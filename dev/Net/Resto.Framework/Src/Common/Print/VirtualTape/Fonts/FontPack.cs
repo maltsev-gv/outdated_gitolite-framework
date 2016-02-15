@@ -85,6 +85,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
             }
         }
 
+        public BellFont Bell { get; set; }
+
         internal bool ContainsFont([NotNull] Font font)
         {
             if (font == null)
@@ -96,6 +98,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
                 font == font2 ||
                 font == barCode ||
                 font == logo ||
+                font == Bell ||
                 font == qrCode;
         }
 
