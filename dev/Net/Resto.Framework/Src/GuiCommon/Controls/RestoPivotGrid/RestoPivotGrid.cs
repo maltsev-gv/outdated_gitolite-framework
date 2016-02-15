@@ -79,9 +79,9 @@ namespace Resto.Framework.UI.Common
             CellFilters = new List<IPivotGridFilter>();
 
             CustomFieldValueCells += OnCustomFieldValueCells;
-            CustomDrawFieldValue += OnCustomDrawFieldValue;  
+            CustomDrawFieldValue += OnCustomDrawFieldValue;
             FieldAreaChanged += OnFieldAreaChanged;
-            MouseMove += OnMouseMove;          
+            MouseMove += OnMouseMove;
         }
 
         #endregion Constructor
@@ -105,10 +105,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Включен ли компактный режим.
         /// </summary>
-        public bool TreeMode
-        {
-            get; set;
-        }
+        public bool TreeMode { get; set; }
 
         [Category("Resto")]
         [Description("Объединяет все пустые ячейки с последней заполненной в RowHeaderArea. У данных ячеек Tag не должен быть равен <Null>.")]
@@ -175,7 +172,7 @@ namespace Resto.Framework.UI.Common
         }
 
         protected override bool ProcessDialogKey(Keys keyData)
-        {            
+        {
             var key = keyData & (~Keys.Modifiers);
             var modifier = keyData & Keys.Modifiers;
 
@@ -201,7 +198,7 @@ namespace Resto.Framework.UI.Common
             // При клике на заголовке summary- или column-поля нужно произвести по нему сортировку
             var field = GetClickedField(hitInfo);
 
-            if (field != null && !IsAnyColumnBeingResized())
+            if (field != null && field.Options.AllowSortBySummary == DefaultBoolean.True && !IsAnyColumnBeingResized())
             {
                 additionalSortConditions.Set(GetFieldSortConditions(hitInfo.ValueInfo));
 
@@ -230,15 +227,15 @@ namespace Resto.Framework.UI.Common
             base.OnMouseDown(e);
         }
 
-        #endregion Overriden members              
-        
+        #endregion Overriden members
+
         #region Event handlers
 
         internal void RaiseFieldExpandedAll(PivotGridFieldBase field, bool expanded)
         {
             if (FieldExpandedAll != null)
             {
-                FieldExpandedAll(this, new FieldExpandedEventArgs((PivotGridField) field, expanded));
+                FieldExpandedAll(this, new FieldExpandedEventArgs((PivotGridField)field, expanded));
             }
         }
 
@@ -291,7 +288,7 @@ namespace Resto.Framework.UI.Common
                 // работает только для полей у которых задан Tag
                 if (e.Field != null && e.Field.Tag != null && !IsObjectCollapsed(e.Field, e.MinIndex))
                 {
-                    PivotGridField lastFieldWithValue;                    
+                    PivotGridField lastFieldWithValue;
 
                     Rectangle newRectangle = GetMergedCellRectangle(e, out lastFieldWithValue);
 
@@ -308,7 +305,7 @@ namespace Resto.Framework.UI.Common
                     e.Handled = true;
                 }
                 // отрисовка остальных строк, когда данные схлопнуты и для итогов
-                else if (e.Area == PivotArea.RowArea && (e.ValueType == PivotGridValueType.GrandTotal || e.Field != null))                
+                else if (e.Area == PivotArea.RowArea && (e.ValueType == PivotGridValueType.GrandTotal || e.Field != null))
                 {
                     DrawElementText(e, e.Bounds, e.DisplayText);
                     e.Handled = true;
@@ -357,7 +354,7 @@ namespace Resto.Framework.UI.Common
         /// В зависимости от фалага вкл./выкл. компактный режим.
         /// </summary>
         public void EnableTreeMode(bool enable)
-        {           
+        {
             if (!enable)
             {
                 BestFit(PivotArea.RowArea);
@@ -747,7 +744,7 @@ namespace Resto.Framework.UI.Common
             const int inflateIndicatorWidth = -14;
 
             // смещения, для точной отрисовки границ
-            if ((e.Field != null && GetFieldByArea(PivotArea.RowArea, e.Field.AreaIndex + 1) == null) 
+            if ((e.Field != null && GetFieldByArea(PivotArea.RowArea, e.Field.AreaIndex + 1) == null)
                 || e.ValueType.In(PivotGridValueType.CustomTotal, PivotGridValueType.GrandTotal)
                 || (e.Field != null && IsObjectCollapsed(e.Field, e.MinIndex)))
             {

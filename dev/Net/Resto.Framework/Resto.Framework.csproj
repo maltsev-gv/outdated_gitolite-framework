@@ -528,6 +528,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Src\GuiCommon\Helpers\ActionOnceInvoker.cs" />
+    <Compile Include="Src\Common\HumanFriendlyEncoder.cs" />
     <Compile Include="Src\Localization\TimeZoneLocalizer.cs" />
     <Compile Include="Src\GuiCommon\Controls\BorderlessSimpleButton.cs">
       <SubType>Component</SubType>
