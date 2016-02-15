@@ -47,6 +47,18 @@ namespace Resto.Framework.Common.Currency
                ShowFractionalPart = true,
            };
 
+        private static readonly ICurrency BritishPound
+        = new SimpleCurrencyImpl
+        {
+            IsoName = "GBP",
+            CentName = "penny",
+            ShortName = "pound",
+            ShortNameForGui = "pound",
+            ShowCurrency = true,
+            ShowCurrencyAfterSum = true,
+            ShowFractionalPart = true,
+        };
+
         private static readonly ICurrency VietnameseDong = new SimpleCurrencyImpl()
         {
             IsoName = "VND",
@@ -253,6 +265,18 @@ namespace Resto.Framework.Common.Currency
             ShowFractionalPart = false
         };
 
+        private static readonly ICurrency BritishPoundBonus
+           = new SimpleCurrencyImpl
+           {
+               IsoName = "GBP",
+               CentName = "penny",
+               ShortName = "pound",
+               ShortNameForGui = "pound",
+               ShowCurrency = true,
+               ShowCurrencyAfterSum = true,
+               ShowFractionalPart = true,
+           };
+
         private static readonly Dictionary<string, ICurrency> availableCurrencies;
         private static readonly Dictionary<string, ICurrency> availableBonusCurrencies;
         private static readonly Dictionary<string, string> currenciesToBonusCurrenciesMapping;
@@ -274,6 +298,7 @@ namespace Resto.Framework.Common.Currency
                           { Usd.IsoName, Usd},
                           { Amd.IsoName, Amd},
                           { RubWoKop.IsoName, RubWoKop},
+                          { BritishPound.IsoName, BritishPound},
                       };
 
             // "Бонусные" валюты, поддерживаемые iiko.NET
@@ -289,7 +314,8 @@ namespace Resto.Framework.Common.Currency
                           {EuroBonus.IsoName, EuroBonus},
                           {AznBonus.IsoName, AznBonus},
                           {UsdBonus.IsoName, Usd},
-                          {AmdBonus.IsoName, AmdBonus}
+                          {AmdBonus.IsoName, AmdBonus},
+                          {BritishPoundBonus.IsoName, BritishPoundBonus},
                       };
 
             // Маппинг Валюта - Бонусная валюта
@@ -306,7 +332,8 @@ namespace Resto.Framework.Common.Currency
                           {Azn.IsoName, AznBonus.IsoName},
                           {Amd.IsoName, AmdBonus.IsoName},
                           {Usd.IsoName, UsdBonus.IsoName},
-                          {RubWoKop.IsoName, DefaultBonusCurrency.IsoName}
+                          {RubWoKop.IsoName, DefaultBonusCurrency.IsoName},
+                          {BritishPound.IsoName, BritishPoundBonus.IsoName}
                       };
         }
 

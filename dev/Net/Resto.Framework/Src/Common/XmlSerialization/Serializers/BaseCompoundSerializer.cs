@@ -9,7 +9,6 @@ using Resto.Framework.Common.XmlSerialization.DeserializationContexts;
 using Resto.Framework.Common.XmlSerialization.SerializationContexts;
 using Resto.Framework.Common.XmlSerialization.Serializers.Wrappers;
 using Resto.Framework.Data;
-using log4net.Core;
 
 namespace Resto.Framework.Common.XmlSerialization.Serializers
 {
@@ -103,10 +102,6 @@ namespace Resto.Framework.Common.XmlSerialization.Serializers
                         FieldWrapper<T> fieldWrapper;
                         if (!fieldWrappersByName.TryGetValue(elementName, out fieldWrapper))
                         {
-                            //Для обратной совместимости игнорируем незнакомые поля
-                            if (LogWrapper.Log.Logger.IsEnabledFor(Level.Trace))
-                                LogWrapper.Log.Logger.Log(typeof(Serializer), Level.Trace, "Unknown field " + elementName + ". " + typeof(T), null);
-
                             reader.Skip();
                             continue;
                         }
