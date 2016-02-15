@@ -43,7 +43,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <param name="tapeLength">Общая длина линии</param>
         /// <param name="lines">Набор линии</param>
         /// <returns>Длина текста в символах</returns>
-        private int GetFormattedTextLength(int tapeLength, ICollection<string> lines)
+        private int GetFormattedTextLength(int tapeLength, ICollection<Pair<string, string>> lines)
         {
             return tapeLength + StartEsc.Length + Environment.NewLine.Length * lines.Count +
                    PagecutEsc.Length +
@@ -57,9 +57,15 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <param name="lines">Набор линий</param>
         /// <param name="sb"></param>
         /// <returns>Форматированная строка</returns>
-        private string FormatTextNormal(List<string> lines, StringBuilder sb)
+        private string FormatTextNormal(List<Pair<string, string>> lines, StringBuilder sb)
         {
-            lines.ForEach(line => sb.AppendLine(line));
+            lines.ForEach(line =>
+                {
+                    if (!string.IsNullOrEmpty(line.First))
+                        sb.AppendLine(line.First + line.Second);
+                    else
+                        sb.Append(line.Second);
+                });
             if (base.UsePageEsc && lines.Count > 0)
                 sb.Append(PagecutEsc);
 
@@ -71,7 +77,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <param name="lines">Набор линий</param>
         /// <param name="sb"></param>
         /// <returns>Форматированная строка</returns>
-        private string FormatTextByLines(IList<string> lines, StringBuilder sb)
+        private string FormatTextByLines(IList<Pair<string, string>> lines, StringBuilder sb)
         {
             var i = 0;
             while (i < lines.Count)
@@ -94,7 +100,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                 var linesOnPage = LinesOnPageParam;
                 for (var j = 0; j < linesOnPage - emptyLines; ++j)
                 {
-                    sb.Append(lines[i++]);
+                    var line = lines[i++];
+                    sb.Append(line.First + line.Second);
 
                     // Если вдруг строки закончились, прерываем цикл
                     if (i >= lines.Count)
@@ -103,7 +110,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
                             sb.Append(PagecutEsc);
                         break;
                     }
-                    sb.Append('\n');
+                    if (!string.IsNullOrEmpty(line.First))
+                        sb.Append('\n');
                 }
             }
 

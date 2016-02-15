@@ -21,9 +21,18 @@ namespace Resto.Framework.Common.Print.VirtualTape
 
         void AppendTextBlock(string s);
         void AppendRawLine(string s);
+        void AppendRawEsc(string s);
         void Print(XmlNode node, Dictionary<string, ITag> tags);
         void Print(XNode node, Dictionary<string, ITag> tags);
-        List<string> GetLines();
+
+        /// <summary>
+        /// Первый компонент пары каждого элемента списка - соответствующий текст строки.
+        /// Второй компонент пары - команды принтера (Esc-последовательность), выполняющаяся после печати этой строки и не связанная 
+        /// с форматированием текста в чеке - например, открытие ДЯ. Соответствующие тэги игнорируются при форматировании и выравнивании
+        /// текста, Esc-последовательность передается в принтер в неизменном виде.
+        /// </summary>
+        List<Pair<string, string>> GetLines();
+
         void NewLine();
         void NewParagraph();
         void Pagecut();

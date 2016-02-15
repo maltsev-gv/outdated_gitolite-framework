@@ -37,8 +37,15 @@ namespace Resto.Framework.Common.Print.VirtualTape
         private const string NullFillSymbols = "Fill symbols cannot be null";
         private const string Space = " ";
 
-        private readonly StringBuilder currentLine;
-        private readonly List<string> lines;
+        /// <summary>
+        /// Текущая обрабатываемая строка. Назначение компонентов пары аналогично <see cref="ITape.GetLines"/>
+        /// </summary>
+        private readonly Pair<StringBuilder, StringBuilder> currentLine;
+
+        /// <summary>
+        /// Строки в чеке. Назначение компонентов пары в каждом элементе списка аналогично <see cref="ITape.GetLines"/>
+        /// </summary>
+        private readonly List<Pair<string,string>> lines;
         private string fillSymbols;
 
         public IAlign Align { get; private set; }
@@ -69,7 +76,7 @@ namespace Resto.Framework.Common.Print.VirtualTape
 
         public int TotalLength
         {
-            get { return SummarizedStoredLinesLength + CurrentLineLength; }
+            get { return SummarizedStoredLinesLength + CurrentLineTextLength + CurrentLineEscLength; }
         }
 
         public bool RightToLeftSupported { get; private set; }
@@ -101,9 +108,9 @@ namespace Resto.Framework.Common.Print.VirtualTape
             CharWidthProvider = charWidthProvider;
 
             Align = AlignLeft.Instance;
-            currentLine = new StringBuilder(MaxLineLength);
+            currentLine = new Pair<StringBuilder, StringBuilder>(new StringBuilder(MaxLineLength), new StringBuilder());
             FillSymbols = Space;
-            lines = new List<string>();
+            lines = new List<Pair<string, string>>();
             SummarizedStoredLinesLength = 0;
             TextBlockFormatter = new WrapFormatter();
 
@@ -121,7 +128,12 @@ namespace Resto.Framework.Common.Print.VirtualTape
         public void AppendRawLine(string s)
         {
             NewParagraph(true);
-            lines.Add(s);
+            lines.Add(new Pair<string, string>(s, string.Empty));
+        }
+
+        public void AppendRawEsc(string s)
+        {
+            currentLine.Second.Append(s);
         }
 
         public void AppendLineWithoutFormatting(string s)
@@ -129,12 +141,12 @@ namespace Resto.Framework.Common.Print.VirtualTape
             NewParagraph(true);
             if (StartLineWithFontEsc)
             {
-                lines.Add(CurrentFont.Esc + s);
+                lines.Add(new Pair<string, string>(CurrentFont.Esc + s, string.Empty));
                 StartLineWithFontEsc = false;
             }
             else
             {
-                lines.Add(s);
+                lines.Add(new Pair<string, string>(s, string.Empty));
             }
         }
 
@@ -183,10 +195,10 @@ namespace Resto.Framework.Common.Print.VirtualTape
                 exsb.AppendLine("Formatted lines: ");
                 foreach (var line in lines)
                 {
-                    exsb.AppendLine(line);
+                    exsb.AppendLine(line.First);
                 }
 
-                exsb.AppendFormat("Current line: {0} //End of current line", currentLine).AppendLine();
+                exsb.AppendFormat("Current line: {0} //End of current line", currentLine.First).AppendLine();
 
                 var newEx = new ArgumentOutOfRangeException(exsb.ToString(), e);
                 throw newEx;
@@ -209,10 +221,10 @@ namespace Resto.Framework.Common.Print.VirtualTape
             Print(doc.DocumentElement, tags);
         }
 
-        public List<string> GetLines()
+        public List<Pair<string,string>> GetLines()
         {
-            var result = new List<string>(lines);
-            if (CurrentLineLength > 0)
+            var result = new List<Pair<string, string>>(lines);
+            if (!CurrentLineEmpty)
                 result.Add(GetFormattedLine());
             return result;
         }
@@ -263,9 +275,9 @@ namespace Resto.Framework.Common.Print.VirtualTape
             SetFontInternal(font);
         }
 
-        private string GetFormattedLine()
+        private Pair<string, string> GetFormattedLine()
         {
-            var sb = new StringBuilder(currentLine.ToString());
+            var sb = new StringBuilder(currentLine.First.ToString());
             if (Align is AlignJustify)
                 AlignLeft.Instance.Format(sb, CurrentFontWidth, FillSymbols, CharWidthProvider);
             else
@@ -274,23 +286,25 @@ namespace Resto.Framework.Common.Print.VirtualTape
             if (StartLineWithFontEsc)
                 sb.Insert(0, CurrentFont.Esc);
 
-            return sb.ToString();
+            return new Pair<string, string>(sb.ToString(), currentLine.Second.ToString());
         }
 
         private void NewLine(bool ignoreIfLineEmpty)
         {
-            if (CurrentLineLength == 0 && ignoreIfLineEmpty)
+            if (CurrentLineEmpty && ignoreIfLineEmpty)
                 return;
 
-            Align.Format(currentLine, CurrentFontWidth, FillSymbols, CharWidthProvider);
+            var currentLineText = currentLine.First;
+
+            Align.Format(currentLineText, CurrentFontWidth, FillSymbols, CharWidthProvider);
             if (StartLineWithFontEsc)
             {
-                currentLine.Insert(0, CurrentFont.Esc);
+                currentLineText.Insert(0, CurrentFont.Esc);
                 StartLineWithFontEsc = false;
             }
 
-            lines.Add(currentLine.ToString());
-            SummarizedStoredLinesLength += CurrentLineLength;
+            lines.Add(new Pair<string, string>(currentLineText.ToString(), currentLine.Second.ToString()));
+            SummarizedStoredLinesLength += CurrentLineTextLength + CurrentLineEscLength;
             ClearCurrentLine();
         }
 
@@ -328,7 +342,7 @@ namespace Resto.Framework.Common.Print.VirtualTape
 
         void ITextBlock.Append(string text, int start, int width)
         {
-            currentLine.Append(text, start, width);
+            currentLine.First.Append(text, start, width);
             UpdatePosition(text, start, width);
         }
 
@@ -343,18 +357,29 @@ namespace Resto.Framework.Common.Print.VirtualTape
 
         private void ClearCurrentLine()
         {
-            currentLine.Remove(0, CurrentLineLength);
+            currentLine.First.Clear();
+            currentLine.Second.Clear();
             Position = 0;
         }
 
-        private int CurrentLineLength
+        private int CurrentLineTextLength
         {
-            get { return currentLine.Length; }
+            get { return currentLine.First.Length; }
+        }
+
+        private int CurrentLineEscLength
+        {
+            get { return currentLine.Second.Length; }
+        }
+
+        private bool CurrentLineEmpty
+        {
+            get { return CurrentLineTextLength == 0 && CurrentLineEscLength == 0; }
         }
 
         public void Pagecut()
         {
-            lines.Add(pagecutEsc);
+            lines.Add(new Pair<string, string>(pagecutEsc, string.Empty));
         }
     }
 }
