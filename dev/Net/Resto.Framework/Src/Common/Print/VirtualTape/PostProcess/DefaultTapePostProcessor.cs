@@ -29,10 +29,10 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
             var lines = tape.GetLines();
             var sb = new StringBuilder(GetFormattedTextLength(tape.TotalLength, lines));
 
-            sb.Append(StartEsc);
-            if (base.RingBell && tape.Fonts.Bell != null && tape.Fonts.Bell.ConvertToBell != null)
+            sb.Append(StartEsc);            
+            if (base.RingBell)
             {
-                sb.Append(tape.Fonts.Bell.ConvertToBell(base.BellPin));
+                sb.Append(BellEsc);
             }
 
             return HasLinesParams ? FormatTextByLines(lines, sb) : FormatTextNormal(lines, sb);

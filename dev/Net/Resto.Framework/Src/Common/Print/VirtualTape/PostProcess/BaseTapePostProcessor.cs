@@ -31,12 +31,6 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         public virtual bool RingBell { get; set; }
 
         /// <summary>
-        /// Установить/получить значение номера пина принтера, 
-        /// на который следует подать команду звонка
-        /// </summary>
-        public virtual byte BellPin { get; set; }
-
-        /// <summary>
         /// Установить/получить значение говорящее о том что необходимо 
         /// добавить в результат Esc-последовательности 
         /// </summary>
@@ -53,8 +47,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.PostProcess
         /// <summary>
         /// Вернуть/установить esc-код звонка
         /// </summary>
-        public string BellEsc { get; set; }
-      
+        public string BellEsc { get; set; }       
+       
 
         #region Перенос в DefaultTapeProcessor
 #warning // TODO:перенести в DefaultTapeProcessor

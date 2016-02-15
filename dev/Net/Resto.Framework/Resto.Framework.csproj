@@ -309,7 +309,6 @@
     <Compile Include="Src\Common\ImmutableSingleValueOptimizedList.cs" />
     <Compile Include="Src\Common\JSStringExtensions.cs" />
     <Compile Include="Src\Common\Phone\SmsUtils.cs" />
-    <Compile Include="Src\Common\Print\VirtualTape\Fonts\BellFont.cs" />
     <Compile Include="Src\Common\ReaderWriterLockSlimExtensions.cs" />
     <Compile Include="Src\Common\ReverseComparer.cs" />
     <Compile Include="Src\Common\StackDisposable.cs" />

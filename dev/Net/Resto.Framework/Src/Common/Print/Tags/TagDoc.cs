@@ -14,7 +14,6 @@ namespace Resto.Framework.Common.Print.Tags
         private const string FONT_ATTRIBUTE = "font";
         private const string FORMATTER_ATTRIBUTE = "formatter";
         private const string BELL_ATTRIBUTE = "bell";
-        private const string BELLPIN_ATTRIBUTE = "bellPin";
 
         public static readonly TagDoc Instance;
         private static readonly ActionDictionary Actions;
@@ -34,8 +33,7 @@ namespace Resto.Framework.Common.Print.Tags
                 {FORMATTER_ATTRIBUTE, TagFormatter.Cut.Name, tape => tape.TextBlockFormatter = new CutFormatter() },
                 {FORMATTER_ATTRIBUTE, TagFormatter.Split.Name, tape => tape.TextBlockFormatter = new SplitFormatter() },
                 {FORMATTER_ATTRIBUTE, TagFormatter.Wrap.Name, tape => tape.TextBlockFormatter = new WrapFormatter() },
-                {BELL_ATTRIBUTE, string.Empty, tape => {}},
-                {BELLPIN_ATTRIBUTE, string.Empty, tape => {}}
+                {BELL_ATTRIBUTE, string.Empty, tape => {}}
             };
         }
 
@@ -63,14 +61,7 @@ namespace Resto.Framework.Common.Print.Tags
 
             public Action<ITape> this[string name, string value]
             {
-                get
-                {
-                    var actions = this[name];
-                    Action<ITape> result;
-                    return actions.TryGetValue(value, out result)
-                        ? result
-                        : actions[string.Empty];
-                }
+                get { return this[name][value]; }
             }
         }
     }
