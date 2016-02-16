@@ -85,6 +85,18 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
             }
         }
 
+        private PulseFont pulse;
+        public PulseFont Pulse
+        {
+            get { return pulse; }
+            set
+            {
+                pulse = value;
+                if (pulse != null)
+                    pulse.Id = TagPulse.TagName;
+            }
+        }
+
         internal bool ContainsFont([NotNull] Font font)
         {
             if (font == null)
@@ -96,6 +108,7 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
                 font == font2 ||
                 font == barCode ||
                 font == logo ||
+                font == pulse ||
                 font == qrCode;
         }
 
@@ -111,6 +124,8 @@ namespace Resto.Framework.Common.Print.VirtualTape.Fonts
                     return font2;
                 if (barCode != null && barCode.Id == id)
                     return barCode;
+                if (pulse != null && pulse.Id == id)
+                    return pulse;
                 throw new NotSupportedException();
             }
         }

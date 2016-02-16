@@ -8,7 +8,7 @@
             <xs:annotation>
               <xs:documentation>
                 Включение кухонного звонка перед началом печати документа.
-                Примечания: Работает только для принтеров, проверяется только наличие аттрибута.
+                Примечания: Работает только для принтеров, проверяется только наличие аттрибута. Не рекомендуется для использования. Следует использовать тэг "pulse"
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
@@ -141,6 +141,14 @@
             <xs:documentation>
               Разрез бумаги.
               Примечание: в конце документа вставляется автоматически.
+            </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+		
+		<xs:element name="pulse">
+          <xs:annotation>
+            <xs:documentation>
+              Подать импульс на выход принтера.
             </xs:documentation>
           </xs:annotation>
         </xs:element>

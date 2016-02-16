@@ -45,8 +45,8 @@ namespace Resto.UnitTests.Framework.Common.Print.Tags
             tape.Print(doc.DocumentElement, tags);
             var lines = tape.GetLines();
             Assert.AreEqual(2, lines.Count);
-            Assert.AreEqual(tape.CurrentFont.Esc + line1 + "\u00A0" + line2.Substring(0, 4), lines[0]);
-            Assert.AreEqual(line2.Substring(4) + new string(' ', 10), lines[1]);
+            Assert.AreEqual(tape.CurrentFont.Esc + line1 + "\u00A0" + line2.Substring(0, 4), lines[0].First);
+            Assert.AreEqual(line2.Substring(4) + new string(' ', 10), lines[1].First);
         }
 
         private static FontPack CreateFontPack(int font0Width, int font1Width, int font2Width)

@@ -64,7 +64,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             textBlock.Append(input, 0, input.Length);
             Assert.AreEqual(10, tape.TotalLength);
             Assert.AreEqual(tape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
-                            tape.GetLines()[0]);
+                            tape.GetLines()[0].First);
         }
 
         [Test]
@@ -117,7 +117,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             var line = defaultTape.GetLines()[0];
             expected = defaultTape.CurrentFont.Esc + input;
-            Assert.AreEqual(expected, line);
+            Assert.AreEqual(expected, line.First);
 
             expected = input + input.Substring(2, 5);
             length += 5;
@@ -127,7 +127,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             line = defaultTape.GetLines()[0];
             expected = defaultTape.CurrentFont.Esc + input + input.Substring(2, 5);
-            Assert.AreEqual(expected, line);
+            Assert.AreEqual(expected, line.First);
         }
 
         [Test]
@@ -159,12 +159,12 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             textBlock.NewLine();
             Assert.AreEqual(defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             textBlock.NewLine();
             Assert.AreEqual(defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             inputStringLength = 12;
@@ -173,11 +173,11 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             textBlock.NewLine();
             Assert.AreEqual(2 * defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             defaultTape.SetAlign(AlignJustify.Instance);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
@@ -188,9 +188,9 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             defaultTape.AppendTextBlock(input);
             textBlock.NewLine();
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(3, defaultTape.GetLines().Count);
-            Assert.AreEqual(justifyFormatted, defaultTape.GetLines()[2]);
+            Assert.AreEqual(justifyFormatted, defaultTape.GetLines()[2].First);
         }
 
         [Test]
@@ -299,7 +299,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             textBlock.Append(input, 0, input.Length);
             Assert.AreEqual(10, defaultTape.TotalLength);
             Assert.AreEqual(defaultTape.CurrentFont.Esc + input + new string(' ', defaultFontPack.Font0.Width - 10),
-                            defaultTape.GetLines()[0]);
+                            defaultTape.GetLines()[0].First);
         }
 
         [Test]
@@ -336,7 +336,7 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             textBlock.Append(input, 0, input.Length);
             Assert.AreEqual(inputStringLength, defaultTape.TotalLength);
             Assert.AreEqual(1, defaultTape.GetLines().Count);
-            Assert.AreEqual(getExpected(input), defaultTape.GetLines()[0]);
+            Assert.AreEqual(getExpected(input), defaultTape.GetLines()[0].First);
 
             var newInput = input + Rand.GetRandomStringLatin1(inputStringLength);
             var line0Expected = getExpected(input + newInput);
@@ -344,11 +344,11 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             textBlock.Append(newInput, 0, newInput.Length);
             Assert.AreEqual(3 * inputStringLength, defaultTape.TotalLength);
             Assert.AreEqual(1, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             defaultTape.SetFont(defaultFontPack.Font1);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             inputStringLength = 8;
@@ -357,17 +357,17 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             textBlock.Append(anotherInput, 0, anotherInput.Length);
             Assert.AreEqual(inputStringLength, GetRealLastLineLength());
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             textBlock.NewLine();
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
 
             defaultTape.SetAlign(AlignJustify.Instance);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
@@ -379,12 +379,12 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             defaultTape.AppendTextBlock(input);
             Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(3, defaultTape.GetLines().Count);
-            Assert.AreEqual(leftFormatted, defaultTape.GetLines()[2]);
+            Assert.AreEqual(leftFormatted, defaultTape.GetLines()[2].First);
         }
 
         private int GetRealLastLineLength()
         {
-            return defaultTape.GetLines().Last().Length - defaultTape.GetLines().Sum(s => s.Length) + defaultTape.TotalLength;
+            return defaultTape.GetLines().Last().First.Length - defaultTape.GetLines().Sum(s => s.First.Length) + defaultTape.TotalLength;
         }
 
         [Test]
@@ -415,13 +415,13 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             defaultTape.NewParagraph();
             Assert.AreEqual(defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(1, defaultTape.GetLines().Count);
 
             input = string.Empty;
             defaultTape.NewParagraph();
             Assert.AreEqual(2 * defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(2, defaultTape.GetLines().Count);
 
             inputStringLength = 12;
@@ -430,11 +430,11 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
             Assert.AreEqual(inputStringLength, GetRealLastLineLength());
             defaultTape.NewParagraph();
             Assert.AreEqual(3 * defaultTape.CurrentFont.Width + defaultTape.CurrentFont.Esc.Length, defaultTape.TotalLength);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(3, defaultTape.GetLines().Count);
 
             defaultTape.SetAlign(AlignJustify.Instance);
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(3, defaultTape.GetLines().Count);
 
             inputStringLength = 5;
@@ -445,9 +445,9 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             defaultTape.AppendTextBlock(input);
             defaultTape.NewParagraph();
-            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.Length));
+            Assert.AreEqual(0, defaultTape.TotalLength - defaultTape.GetLines().Sum(s => s.First.Length));
             Assert.AreEqual(4, defaultTape.GetLines().Count);
-            Assert.AreEqual(leftFormatted, defaultTape.GetLines()[3]);
+            Assert.AreEqual(leftFormatted, defaultTape.GetLines()[3].First);
         }
 
         [Test]
@@ -574,14 +574,14 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(2, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
 
             defaultTape.SetAlign(defaultAlignMock.Object);
-            Assert.AreEqual(0, defaultTape.GetLines().Sum(s => s.Length) - defaultTape.TotalLength);
+            Assert.AreEqual(0, defaultTape.GetLines().Sum(s => s.First.Length) - defaultTape.TotalLength);
             Assert.AreEqual(2, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
             Assert.AreEqual(defaultAlignMock.Object, defaultTape.Align);
 
             defaultAlignMock.Expect(a => a.Format(It.IsAny<StringBuilder>(), It.IsAny<int>(), defaultTape.FillSymbols, defaultCharWidthProvider));
@@ -591,9 +591,9 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(3, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
-            Assert.AreEqual(line2Expected, defaultTape.GetLines()[2]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
+            Assert.AreEqual(line2Expected, defaultTape.GetLines()[2].First);
         }
 
         [Test]
@@ -621,14 +621,14 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(2, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
 
             defaultTape.SetFont(defaultFontPack.Font1);
-            Assert.AreEqual(0, defaultTape.GetLines().Sum(s => s.Length) - defaultTape.TotalLength);
+            Assert.AreEqual(0, defaultTape.GetLines().Sum(s => s.First.Length) - defaultTape.TotalLength);
             Assert.AreEqual(2, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
             Assert.AreEqual(defaultFontPack.Font1, defaultTape.CurrentFont);
 
             textBlock.Append(input, 0, input.Length);
@@ -636,9 +636,9 @@ namespace Resto.UnitTests.Framework.Common.Print.VirtualTape
 
             Assert.AreEqual(input.Length, GetRealLastLineLength());
             Assert.AreEqual(3, defaultTape.GetLines().Count);
-            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0]);
-            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1]);
-            Assert.AreEqual(line2Expected, defaultTape.GetLines()[2]);
+            Assert.AreEqual(line0Expected, defaultTape.GetLines()[0].First);
+            Assert.AreEqual(line1Expected, defaultTape.GetLines()[1].First);
+            Assert.AreEqual(line2Expected, defaultTape.GetLines()[2].First);
         }
 
         [Test]

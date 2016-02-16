@@ -26,6 +26,7 @@ namespace Resto.Framework.Common.Print.Tags
             TagTable.Instance,
             TagBarCode.Instance,
             TagPagecut.Instance,
+            TagPulse.Instance,
             TagLogo.Instance,
             TagQRCode.Instance
         };

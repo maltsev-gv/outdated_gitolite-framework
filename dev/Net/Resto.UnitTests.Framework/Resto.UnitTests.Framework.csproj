@@ -130,6 +130,7 @@
     <Compile Include="Common\Print\Tags\TagFormatterTest.cs" />
     <Compile Include="Common\Print\Tags\TagNobrTest.cs" />
     <Compile Include="Common\Print\Tags\TagNpTest.cs" />
+    <Compile Include="Common\Print\Tags\TagPulseTest.cs" />
     <Compile Include="Common\Print\Tags\TagTableTest.cs" />
     <Compile Include="Common\Print\TextBlockFormatters\CutFormatterTest.cs" />
     <Compile Include="Common\Print\TextBlockFormatters\SplitFormatterTest.cs" />
