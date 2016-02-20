@@ -258,7 +258,11 @@ namespace Resto.Framework.Common.Print.Tags
 
         private static void FillLines(ITape tape, List<TableColumnTape> columns, int columnsCount)
         {
-            var lineBlocks = columns.Select(c => c.GetLines()).ToList();
+            var lineBlocks = columns
+                .Select(c => c.GetLines()
+                              .Select(line => line.First)
+                              .ToList())
+                .ToList();
             var maxLinesCount = lineBlocks.Max(l => l.Count);
 
             for (var i = 0; i < columns.Count; i++)
