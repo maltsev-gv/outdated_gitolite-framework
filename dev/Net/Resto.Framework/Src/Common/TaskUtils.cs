@@ -286,14 +286,6 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Оборачиваем отмену задачи, чтобы не ловить <see cref="OperationCanceledException"/>.
-        /// </summary>
-        public static Task WrapCanceledTask([NotNull] this Task task)
-        {
-            return task.ContinueWith(_ => { }, TaskContinuationOptions.OnlyOnCanceled);
-        }
-
-        /// <summary>
         /// Обёртывает <paramref name="result"/> в <see cref="Task{TResult}"/>.
         /// </summary>
         /// <typeparam name="T">Тип результата.</typeparam>
