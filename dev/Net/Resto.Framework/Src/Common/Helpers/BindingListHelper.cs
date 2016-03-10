@@ -1,11 +1,27 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
 {
     public static class BindingListHelper
     {
+        /// <summary>
+        /// Массово вызвать обработчик для каждого элемента коллекции
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="action">Обработчик, изменяющий элементы коллекции</param>
+        public static void ExecuteBulk<TItem>([NotNull] this BindingList<TItem> list, [NotNull] Action<TItem> action)
+        {
+            list.RaiseListChangedEvents = false;
+            list.ForEach(action);
+            list.RaiseListChangedEvents = true;
+            list.ResetBindings();
+        }
+
         /// <summary>
         /// Заменить содержимое коллекции перечислением элементов.
         /// </summary>
