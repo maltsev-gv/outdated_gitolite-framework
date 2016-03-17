@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
@@ -45,8 +45,11 @@ namespace Resto.Framework.Text
             {
                 try
                 {
-                    // Если стандартная кодировка то возвращаем ее 
-                    resultEncoding = Encoding.GetEncoding(codePageName);
+                    // Если стандартная кодировка то возвращаем ее
+                    int codePage;
+                    resultEncoding = int.TryParse(codePageName, out codePage)
+                        ? Encoding.GetEncoding(codePage)
+                        : Encoding.GetEncoding(codePageName);
                 }
                 catch (ArgumentException)
                 {
