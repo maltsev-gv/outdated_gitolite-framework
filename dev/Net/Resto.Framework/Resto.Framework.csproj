@@ -993,7 +993,6 @@
     <Compile Include="Src\WpfCommon\Controls\Decorators\AlignmentDecorator.cs" />
     <Compile Include="Src\WpfCommon\Controls\Decorators\CenteredTextDecorator.cs" />
     <Compile Include="Src\WpfCommon\Controls\Decorators\FillDecorator.cs" />
-    <Compile Include="Src\WpfCommon\Controls\Decorators\TypedContainerItemsControl.cs" />
     <Compile Include="Src\WpfCommon\Controls\Panels\ProxyPanel.cs" />
     <Compile Include="Src\WpfCommon\Converters\BoolToVisibilityConverter.cs" />
     <Compile Include="Src\WpfCommon\Converters\ChainConverter.cs" />
