@@ -125,6 +125,11 @@ namespace Resto.Framework.Common
         /// Максимальная длина номера предзаказа.
         /// </summary>
         public const int MaxPreliminaryOrderNumberLength = 50;
+
+        /// <summary>
+        /// Максимальная длина купона.
+        /// </summary>
+        public const int MaxCouponLength = 100;
         #endregion
 
         #region Banquet, Reserve, Delivery
