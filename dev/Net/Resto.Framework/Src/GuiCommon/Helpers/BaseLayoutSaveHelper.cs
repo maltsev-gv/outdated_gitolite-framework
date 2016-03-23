@@ -7,6 +7,7 @@ using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPivotGrid;
+using DevExpress.XtraScheduler;
 using DevExpress.XtraTreeList;
 using JetBrains.Annotations;
 using Resto.Framework.UI.Common.SplitContainterControl;
@@ -36,6 +37,7 @@ namespace Resto.Framework.UI.Common
         protected GridControl gridControl;
         protected PivotGridControl pivotControl;
         protected SplitContainerControl splitContainerControl;
+        protected SchedulerControl schedulerControl;
         protected string savePath;
         protected bool ignoreEvent;
 
@@ -74,6 +76,10 @@ namespace Resto.Framework.UI.Common
             else if (control is SplitContainerControl)
             {
                 Initialize(control as SplitContainerControl, layoutCallback, restore);
+            }
+            else if (control is SchedulerControl)
+            {
+                Initialize(control as SchedulerControl, layoutCallback, restore);
             }
             else
             {
@@ -295,6 +301,29 @@ namespace Resto.Framework.UI.Common
                 }
             }
             splitContainerControl.SplitterPositionChanged += ChangeStateHandler;
+        }
+
+        private void Initialize([NotNull] SchedulerControl control,
+            [CanBeNull] DefaultLayoutCallback layoutCallback, bool restore)
+        {
+            schedulerControl = control;
+
+            if (restore)
+            {
+                try
+                {
+                    LoadLayout();
+                }
+                catch (Exception e)
+                {
+                    LOG.Warn(e);
+                    if (layoutCallback != null)
+                    {
+                        layoutCallback();
+                    }
+                }
+            }
+            // TODO RMS-40132: пока не понятно на какие события подписываться
         }
 
         public bool IgnoreEvent
