@@ -15,7 +15,7 @@ namespace Resto.Framework.WpfCommon.Converters
 
         public object ConvertBack(object value, Type targetTypes, object parameter, CultureInfo culture)
         {
-            var brush = (SolidColorBrush) value;
+            var brush = (SolidColorBrush)value;
             return brush.Color;
         }
     }

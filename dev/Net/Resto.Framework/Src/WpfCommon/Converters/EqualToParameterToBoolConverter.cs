@@ -19,7 +19,7 @@ namespace Resto.Framework.WpfCommon.Converters
                 return null;
 
             var boolValue = (bool)value;
-            
+
             if (parameter is bool)
             {
                 var boolParameter = (bool)parameter;

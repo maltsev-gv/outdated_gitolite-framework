@@ -9,8 +9,8 @@ namespace Resto.Framework.WpfCommon.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return value == DependencyProperty.UnsetValue 
-                ? DependencyProperty.UnsetValue 
+            return value == DependencyProperty.UnsetValue
+                ? DependencyProperty.UnsetValue
                 : new GridLength(System.Convert.ToDouble(value), GridUnitType.Star);
         }
 

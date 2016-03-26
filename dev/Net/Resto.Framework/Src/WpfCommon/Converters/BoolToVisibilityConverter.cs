@@ -12,15 +12,15 @@ namespace Resto.Framework.WpfCommon.Converters
         {
             if (TrueIsVisible(parameter))
             {
-                return (bool) value ? Visibility.Visible : Visibility.Collapsed;
+                return (bool)value ? Visibility.Visible : Visibility.Collapsed;
             }
             return (bool)value ? Visibility.Collapsed : Visibility.Visible;
         }
 
         public object ConvertBack(object value, Type targetTypes, object parameter, CultureInfo culture)
         {
-            return TrueIsVisible(parameter) ? 
-                (Visibility)value == Visibility.Visible : 
+            return TrueIsVisible(parameter) ?
+                (Visibility)value == Visibility.Visible :
                 (Visibility)value != Visibility.Visible;
         }
 
