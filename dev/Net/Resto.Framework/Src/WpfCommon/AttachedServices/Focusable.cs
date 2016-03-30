@@ -15,7 +15,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
         #region Attached Props
         [UsedImplicitly]
         public static readonly DependencyProperty FocusWhenIsVisibleProperty = DependencyProperty.RegisterAttached(
-            "FocusWhenIsVisible", typeof(bool), typeof(UIElement), new PropertyMetadata(false, FocusWhenIsVisiblePropertyChanged));
+            "FocusWhenIsVisible", typeof(bool), typeof(Focusable), new PropertyMetadata(false, FocusWhenIsVisiblePropertyChanged));
 
         private static void FocusWhenIsVisiblePropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
         {
