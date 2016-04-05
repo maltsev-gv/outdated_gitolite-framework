@@ -195,10 +195,10 @@ namespace Resto.Framework.Localization
             Contract.Requires(resourceManager != null);
             Contract.Requires(dataStringCache != null);
 
-            var settings = Localizer.Settings;
+            var culture = Localizer.Culture;
 
             // Первый проход - пытаемся загрузить с диска файл с локализованными ресурсами
-            var filePath = GetResxFileNameNetStyle(fileName, settings.CultureName);
+            var filePath = GetResxFileNameNetStyle(fileName, culture.Name);
             if (File.Exists(filePath))
             {
                 LoadResourcesFromFile(filePath, resourceManager, dataStringCache);

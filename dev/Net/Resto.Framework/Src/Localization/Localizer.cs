@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Globalization;
 using System.Reflection;
 using System.Resources;
 using System.Threading;
@@ -23,7 +24,7 @@ namespace Resto.Framework.Localization
         #region Static Fields
 
         // Нужно будет за-null-ить после фикса фронтовых тестов.
-        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", "ru-RU");
+        private static volatile CultureInfo culture = new CultureInfo("ru-RU");
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.
@@ -39,49 +40,38 @@ namespace Resto.Framework.Localization
         /// </summary>
         /// <remarks>
         /// После установки настроек локализации для всех зарегистрированных локализаторов производится перегрузка ресурсов.
-        /// Для проверки, установлены ли настройки локализации, используйте свойство <see cref="IsConfigured" />.
         /// </remarks>
         /// <exception cref="Resto.Framework.Common.RestoException">
         /// В случае попытки получения значения свойства до его первой установки, выбрасывается исключение.
         /// </exception>
-        /// <seealso cref="IsConfigured" />
         [NotNull]
-        public static LocalizerSettings Settings
+        public static CultureInfo Culture
         {
             get
             {
-                Contract.Ensures(Contract.Result<LocalizerSettings>() != null);
+                Contract.Ensures(Contract.Result<CultureInfo>() != null);
 
-                if (settings == null)
-                    throw new RestoException("Localizer's settings aren't set. Use \"Localizer.Settings\" property to set localization settings before using it.");
+                if (culture == null)
+                    throw new RestoException("Localizer's culture wasn't set. Use \"Localizer.Culture\" property to set localization culture before using it.");
 
-                return settings;
+                return culture;
             }
             set
             {
                 Contract.Requires(value != null);
 
-                var oldSettings = settings;
-                if (value.Equals(oldSettings))
+                var oldCulture = culture;
+                if (value.Equals(oldCulture))
                     return;
 
                 // Используем оптимистическую блокировку.
 #pragma warning disable 420
                 // http://msdn.microsoft.com/en-us/library/4bw5ewxy(VS.80).aspx
-                Interlocked.CompareExchange<LocalizerSettings>(ref settings, value, oldSettings);
+                Interlocked.CompareExchange(ref culture, value, oldCulture);
 #pragma warning restore 420
 
                 ReloadAll();
             }
-        }
-
-        /// <summary>
-        /// Возвращает <c>true</c> если настройки локализации <see cref="Settings"/> были установлены, иначе - <c>false</c>.
-        /// </summary>
-        /// <seealso cref="Settings" />
-        public static bool IsConfigured
-        {
-            get { return settings != null; }
         }
 
         #endregion Static Properties
