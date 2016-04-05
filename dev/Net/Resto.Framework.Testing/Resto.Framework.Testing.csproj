@@ -70,6 +70,7 @@
     <Compile Include="Aspects\MockeryVerifyAllAttribute.cs" />
     <Compile Include="Aspects\MockeryVerifyAttribute.cs" />
     <Compile Include="Aspects\MockFieldAttribute.cs" />
+    <Compile Include="Aspects\MockLocalizerAttribute.cs" />
     <Compile Include="Aspects\MoqExpectAttribute.cs" />
     <Compile Include="Aspects\RandomDataLoggingAttribute.cs" />
     <Compile Include="Aspects\CustomActionsMockAttribute.cs" />
