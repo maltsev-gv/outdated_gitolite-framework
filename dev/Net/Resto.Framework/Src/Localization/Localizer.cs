@@ -16,14 +16,14 @@ namespace Resto.Framework.Localization
     /// Данные получаются из встроенных ресурсов и уточняются с помощью файлов
     /// языковой и отраслевой локализаций.
     /// </summary>
-    public class Localizer
+    public sealed class Localizer
     {
         #region Static Members
 
         #region Static Fields
 
         // Нужно будет за-null-ить после фикса фронтовых тестов.
-        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", LocalizerSettings.LocaleVariantEmpty, "ru-RU");
+        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", "ru-RU");
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.

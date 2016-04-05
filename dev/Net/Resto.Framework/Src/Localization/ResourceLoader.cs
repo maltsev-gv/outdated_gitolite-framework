@@ -203,16 +203,6 @@ namespace Resto.Framework.Localization
             {
                 LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
             }
-
-            // Второй проход - пытаемся загрузить с диска файл с отраслевыми уточнениями
-            if (settings.LocaleVariant != LocalizerSettings.LocaleVariantEmpty)
-            {
-                filePath = GetResxFileNameNetStyle(fileName, settings.CultureName, settings.LocaleVariant);
-                if (File.Exists(filePath))
-                {
-                    LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
-                }
-            }
         }
 
         #endregion Public Members
