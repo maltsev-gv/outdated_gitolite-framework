@@ -191,7 +191,7 @@ namespace Resto.Framework.Localization
             {
                 string str;
                 if (!dataStringCache.TryGetValue(code, out str))
-                    str = resourceManager.GetString(code);
+                    str = resourceManager.GetString(code, Culture);
 
                 if (str == null)
                     throw new RestoException(String.Format("String resource with key \"{0}\" is not registered", code));
@@ -207,7 +207,7 @@ namespace Resto.Framework.Localization
             {
                 string str;
                 if (!dataStringCache.TryGetValue(code, out str))
-                    str = resourceManager.GetString(code);
+                    str = resourceManager.GetString(code, Culture);
 
                 if (str == null)
                     return null;
