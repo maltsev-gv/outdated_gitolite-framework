@@ -8,6 +8,55 @@ namespace Resto.Framework.Common
 {
     public static class BindingListHelper
     {
+        public class BindingListBulkOperation<T> : IDisposable
+        {
+            private readonly bool willResetBindings;
+            private readonly BindingList<T> list;
+
+            public BindingListBulkOperation(BindingList<T> list)
+            {
+                this.list = list;
+                this.willResetBindings = list.RaiseListChangedEvents;
+                list.RaiseListChangedEvents = false;
+            }
+
+            public void Dispose()
+            {
+                if (willResetBindings)
+                {
+                    list.RaiseListChangedEvents = true;
+                    list.ResetBindings();
+                }
+            }
+        }
+
+        public static BindingListBulkOperation<T> GetBulkWrapper<T>(this BindingList<T> list)
+        {
+            return new BindingListBulkOperation<T>(list);
+        }
+
+        /// <summary>
+        /// Массово обработать коллекцию. Если коллекция уже массово обрабатывается - просто вызовет обработчик.
+        /// В противном случае, предотвратит вызов ListChanged event'ов на протяжении работы, после чего вызовет ResetBindings() коллекции.
+        /// </summary>
+        /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
+        /// <param name="list">Изменяемая коллекция.</param>
+        /// <param name="action">Обработчик коллекции</param>
+        public static void WrapBulkAction<TItem>(
+            this BindingList<TItem> list, [NotNull] Action<BindingList<TItem>> action)
+        {
+            bool isRaisingEvents = list.RaiseListChangedEvents;
+            list.RaiseListChangedEvents = false;
+
+            action(list);
+
+            if (isRaisingEvents)
+            {
+                list.RaiseListChangedEvents = true;
+                list.ResetBindings();
+            }
+        }
+
         /// <summary>
         /// Массово вызвать обработчик для каждого элемента коллекции
         /// </summary>
@@ -16,10 +65,7 @@ namespace Resto.Framework.Common
         /// <param name="action">Обработчик, изменяющий элементы коллекции</param>
         public static void ExecuteBulk<TItem>([NotNull] this BindingList<TItem> list, [NotNull] Action<TItem> action)
         {
-            list.RaiseListChangedEvents = false;
-            list.ForEach(action);
-            list.RaiseListChangedEvents = true;
-            list.ResetBindings();
+            WrapBulkAction(list, l => l.ForEach(action));
         }
 
         /// <summary>
@@ -29,14 +75,15 @@ namespace Resto.Framework.Common
         /// <typeparam name="TAddedItem">Тип добавляемых элементов - подтип типа элементов коллекции</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
         /// <param name="items">Элементы.</param>
-        public static void SetBulk<TItem, TAddedItem>([NotNull] this BindingList<TItem> list, [NotNull] IEnumerable<TAddedItem> items)
+        public static void SetBulk<TItem, TAddedItem>(
+            [NotNull] this BindingList<TItem> list, [NotNull] IEnumerable<TAddedItem> items)
             where TAddedItem : TItem
         {
-            list.RaiseListChangedEvents = false;
-            list.Clear();
-            list.AddRange(items);
-            list.RaiseListChangedEvents = true;
-            list.ResetBindings();
+            WrapBulkAction(list, l =>
+            {
+                l.Clear();
+                l.AddRange(items);
+            });
         }
 
         /// <summary>
@@ -47,11 +94,11 @@ namespace Resto.Framework.Common
         /// <param name="items">Удаляемые элементы.</param>
         public static void RemoveBulk<T>([NotNull] this BindingList<T> list, [NotNull] IEnumerable<T> items)
         {
-            list.RaiseListChangedEvents = false;
-            foreach (var item in items)
-                list.Remove(item);
-            list.RaiseListChangedEvents = true;
-            list.ResetBindings();
+            WrapBulkAction(list, l =>
+            {
+                foreach (var item in items)
+                    l.Remove(item);
+            });
         }
     }
 }
