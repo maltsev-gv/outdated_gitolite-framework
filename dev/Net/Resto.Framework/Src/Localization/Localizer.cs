@@ -73,6 +73,15 @@ namespace Resto.Framework.Localization
             }
         }
 
+        /// <summary>
+        /// Возвращает <c>true</c> если настройки локализации <see cref="Culture"/> были установлены, иначе - <c>false</c>.
+        /// </summary>
+        /// <seealso cref="Culture" />
+        public static bool IsConfigured
+        {
+            get { return culture != null; }
+        }
+
         #endregion Static Properties
 
         #region Static Methods
