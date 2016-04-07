@@ -23,7 +23,16 @@ namespace Resto.Framework.Localization
 
         #region Static Fields
 
-        private static volatile CultureInfo culture;
+        // NOTE: Инициализация поля значением по умолчанию необходима для параметризованных юнит-тестов,
+        //       где вычисление параметров (через атрибуты Values, ValueSource и т. п.) обращается к 
+        //       локализованным ресурсам до вызова метода SetUp для тестируемого метода/класса/сборки.
+        //
+        //       По-хорошему, инициализация для тестов должна делаться только в тестах, но для этого надо
+        //       как-то вклиниться в вычисление параметров NUnit (через addin?) или ограничиться простыми
+        //       значениями параметризованных аргументов.
+        //       Сейчас там есть и прямые обращения к локализованным ресурсам, и использование java-enum'ов
+        //       с локализуемым названием (например, Permission), для которых NUnit вызывает ToString().
+        private static volatile CultureInfo culture = CultureInfo.GetCultureInfo("ru-RU");
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.
