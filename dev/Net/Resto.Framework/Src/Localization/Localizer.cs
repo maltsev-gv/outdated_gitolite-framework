@@ -119,7 +119,7 @@ namespace Resto.Framework.Localization
             }
         }
 
-        public static void ReloadAll()
+        private static void ReloadAll()
         {
             lock (localizerListSync)
             {

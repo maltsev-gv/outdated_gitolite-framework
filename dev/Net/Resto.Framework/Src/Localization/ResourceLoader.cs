@@ -15,7 +15,7 @@ using Resto.Framework.Common;
 namespace Resto.Framework.Localization
 {
     /// <summary>
-    /// Загрузчик файлов, содержащих языковые и отраслевые локализации (уточнения) ресурсов.
+    /// Загрузчик файлов, содержащих языковые локализации (уточнения) ресурсов.
     /// </summary>
     public static class ResourceLoader
     {
@@ -42,37 +42,6 @@ namespace Resto.Framework.Localization
         }
 
         [NotNull]
-        private static string GetResxFileName([NotNull] string fileName, [NotNull] string language, [NotNull] string localeVariant)
-        {
-            Contract.Requires(!String.IsNullOrEmpty(fileName));
-            Contract.Requires(fileName.EndsWith(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase));
-            Contract.Requires(!String.IsNullOrEmpty(language));
-            Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
-
-            if (!fileName.EndsWith(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
-            {
-                throw new ArgumentException(
-                    String.Format(
-                        "{0} supports only files with {1} extension, but file with extension \"{2}\" was passed instead.",
-                        typeof(ResourceLoader).FullName,
-                        resourceFileExtension,
-                        Path.GetExtension(fileName)),
-                    "fileName");
-            }
-
-            var localisedFileName = string.Format("{0}_{1}{2}{3}",
-                Path.GetFileNameWithoutExtension(fileName),
-                language,
-                String.IsNullOrEmpty(localeVariant) ? "" : "__" + localeVariant,
-                resourceFileExtension);
-
-            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-
-            var resFileName = Path.Combine(directory, resourceFolder, localisedFileName);
-            return resFileName;
-        }
-
-        [NotNull]
         private static string GetResxFileNameNetStyle([NotNull] string fileName, [NotNull] string cultureName)
         {
             Contract.Requires(!String.IsNullOrEmpty(fileName));
@@ -92,31 +61,6 @@ namespace Resto.Framework.Localization
             }
 
             var localizedFileName = string.Format("{0}.{1}{2}", Path.GetFileNameWithoutExtension(fileName), cultureName, resourceFileExtension);
-
-            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), resourceFolder, localizedFileName);
-        }
-
-        [NotNull]
-        private static string GetResxFileNameNetStyle([NotNull] string fileName, [NotNull] string cultureName, [NotNull] string localeVariant)
-        {
-            Contract.Requires(!String.IsNullOrEmpty(fileName));
-            Contract.Requires(!String.IsNullOrEmpty(cultureName));
-            Contract.Ensures(!String.IsNullOrEmpty(Contract.Result<string>()));
-
-            var extension = Path.GetExtension(fileName);
-            if (extension == null || !extension.Equals(resourceFileExtension, StringComparison.InvariantCultureIgnoreCase))
-            {
-                throw new ArgumentException(
-                    String.Format(
-                        "{0} supports only files with {1} extension, but file with extension \"{2}\" was passed instead.",
-                        typeof(ResourceLoader).FullName,
-                        resourceFileExtension,
-                        extension),
-                    "fileName");
-            }
-
-            var localizedFileName = string.Format("{0}.x-{1}-{2}{3}", Path.GetFileNameWithoutExtension(fileName),
-                                                     cultureName, localeVariant, resourceFileExtension);
 
             return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), resourceFolder, localizedFileName);
         }
@@ -182,8 +126,7 @@ namespace Resto.Framework.Localization
         #region Public Members
 
         /// <summary>
-        /// Загружает для указанного ресурсного файла переопределеные языковую (если имеется)
-        /// и отраслевую (если того требует режим и если файл существует) локализации и добавляет их содержимое в кэш.
+        /// Загружает для указанного ресурсного файла переопределённую языковую локализацию (если имеется) и добавляет её содержимое в кэш.
         /// </summary>
         /// <param name="fileName">Имя ресурсного файла, включая расширение (.resx).</param>
         /// <param name="resourceManager">Менеджер ресурсов, созданный для указанного файла ресурсов.</param>
@@ -195,10 +138,7 @@ namespace Resto.Framework.Localization
             Contract.Requires(resourceManager != null);
             Contract.Requires(dataStringCache != null);
 
-            var cultureName = Localizer.Culture.Name;
-
-            // Первый проход - пытаемся загрузить с диска файл с локализованными ресурсами
-            var filePath = GetResxFileNameNetStyle(fileName, cultureName);
+            var filePath = GetResxFileNameNetStyle(fileName, Localizer.Culture.Name);
             if (File.Exists(filePath))
             {
                 LoadResourcesFromFile(filePath, resourceManager, dataStringCache);
