@@ -58,7 +58,7 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Массово вызвать обработчик для каждого элемента коллекции
+        /// Массово вызвать обработчик для каждого элемента коллекции.
         /// </summary>
         /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
