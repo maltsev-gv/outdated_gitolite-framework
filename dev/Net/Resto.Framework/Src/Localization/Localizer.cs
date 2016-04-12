@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Globalization;
 using System.Reflection;
 using System.Resources;
 using System.Threading;
@@ -24,6 +25,7 @@ namespace Resto.Framework.Localization
 
         // Нужно будет за-null-ить после фикса фронтовых тестов.
         private static volatile LocalizerSettings settings = new LocalizerSettings("ru", LocalizerSettings.LocaleVariantEmpty, "ru-RU");
+        private static volatile CultureInfo culture = CultureInfo.GetCultureInfo(settings.CultureName);
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.
@@ -125,6 +127,7 @@ namespace Resto.Framework.Localization
         {
             lock (localizerListSync)
             {
+                culture = CultureInfo.GetCultureInfo(settings.CultureName);
                 foreach (var localizer in loadedLocalizers)
                 {
                     lock (localizer.dataSync)
@@ -202,7 +205,7 @@ namespace Resto.Framework.Localization
             {
                 string str;
                 if (!dataStringCache.TryGetValue(code, out str))
-                    str = resourceManager.GetString(code);
+                    str = resourceManager.GetString(code, culture);
 
                 if (str == null)
                     throw new RestoException(String.Format("String resource with key \"{0}\" is not registered", code));
