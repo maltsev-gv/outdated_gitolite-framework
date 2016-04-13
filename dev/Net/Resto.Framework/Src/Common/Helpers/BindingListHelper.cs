@@ -10,7 +10,7 @@ namespace Resto.Framework.Common
     {
         public class BindingListBulkOperation<T> : IDisposable
         {
-            private readonly bool willResetBindings;
+            private bool willResetBindings;
             private readonly BindingList<T> list;
 
             public BindingListBulkOperation(BindingList<T> list)
@@ -27,6 +27,11 @@ namespace Resto.Framework.Common
                     list.RaiseListChangedEvents = true;
                     list.ResetBindings();
                 }
+            }
+
+            public void PreventResetBindings()
+            {
+                willResetBindings = false;
             }
         }
 
