@@ -11,6 +11,7 @@ using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using JetBrains.Annotations;
 using Resto.Framework.Data;
 
 namespace Resto.Framework.UI.Common
@@ -168,6 +169,7 @@ namespace Resto.Framework.UI.Common
         /// <param name="gridView"></param>
         /// <param name="rowHandle">Хэндл строки грида для получения по нему записи.</param>
         /// <returns>Запись коллекции, которая соответствует данному хэндлу строки грида.</returns>
+        [CanBeNull]
         public static T GetRow<T>(this GridView gridView, int rowHandle) where T : class
         {
             Contract.Requires(gridView != null);

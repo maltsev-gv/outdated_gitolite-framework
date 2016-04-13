@@ -119,6 +119,14 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Преобразовать Unix-время в DateTime
+        /// </summary>
+        public static DateTime FromUnixTime(this long unixTime)
+        {
+            return unixBaseTime.AddSeconds(unixTime).ToLocalTime();
+        }
+
+        /// <summary>
         /// Временный метод, для получения строки, описывающей количество дней.
         /// </summary>
         /// <param name="days">количество дней</param>
