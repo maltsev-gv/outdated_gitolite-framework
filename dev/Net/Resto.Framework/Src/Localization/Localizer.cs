@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
+using System.Globalization;
 using System.Reflection;
 using System.Resources;
 using System.Threading;
@@ -16,14 +17,22 @@ namespace Resto.Framework.Localization
     /// Данные получаются из встроенных ресурсов и уточняются с помощью файлов
     /// языковой и отраслевой локализаций.
     /// </summary>
-    public class Localizer
+    public sealed class Localizer
     {
         #region Static Members
 
         #region Static Fields
 
-        // Нужно будет за-null-ить после фикса фронтовых тестов.
-        private static volatile LocalizerSettings settings = new LocalizerSettings("ru", LocalizerSettings.LocaleVariantEmpty, "ru-RU");
+        // NOTE: Инициализация поля значением по умолчанию необходима для параметризованных юнит-тестов,
+        //       где вычисление параметров (через атрибуты Values, ValueSource и т. п.) обращается к 
+        //       локализованным ресурсам до вызова метода SetUp для тестируемого метода/класса/сборки.
+        //
+        //       По-хорошему, инициализация для тестов должна делаться только в тестах, но для этого надо
+        //       как-то вклиниться в вычисление параметров NUnit (через addin?) или ограничиться простыми
+        //       значениями параметризованных аргументов.
+        //       Сейчас там есть и прямые обращения к локализованным ресурсам, и использование java-enum'ов
+        //       с локализуемым названием (например, Permission), для которых NUnit вызывает ToString().
+        private static volatile CultureInfo culture = CultureInfo.GetCultureInfo("ru-RU");
         private static readonly HashSet<Localizer> loadedLocalizers = new HashSet<Localizer>();
         /// <summary>
         /// Объект для синхронизации при работе со списком загруженных локализаторов.
@@ -39,36 +48,34 @@ namespace Resto.Framework.Localization
         /// </summary>
         /// <remarks>
         /// После установки настроек локализации для всех зарегистрированных локализаторов производится перегрузка ресурсов.
-        /// Для проверки, установлены ли настройки локализации, используйте свойство <see cref="IsConfigured" />.
         /// </remarks>
         /// <exception cref="Resto.Framework.Common.RestoException">
         /// В случае попытки получения значения свойства до его первой установки, выбрасывается исключение.
         /// </exception>
-        /// <seealso cref="IsConfigured" />
         [NotNull]
-        public static LocalizerSettings Settings
+        public static CultureInfo Culture
         {
             get
             {
-                Contract.Ensures(Contract.Result<LocalizerSettings>() != null);
+                Contract.Ensures(Contract.Result<CultureInfo>() != null);
 
-                if (settings == null)
-                    throw new RestoException("Localizer's settings aren't set. Use \"Localizer.Settings\" property to set localization settings before using it.");
+                if (culture == null)
+                    throw new RestoException("Localizer's culture wasn't set. Use \"Localizer.Culture\" property to set localization culture before using it.");
 
-                return settings;
+                return culture;
             }
             set
             {
                 Contract.Requires(value != null);
 
-                var oldSettings = settings;
-                if (value.Equals(oldSettings))
+                var oldCulture = culture;
+                if (value.Equals(oldCulture))
                     return;
 
                 // Используем оптимистическую блокировку.
 #pragma warning disable 420
                 // http://msdn.microsoft.com/en-us/library/4bw5ewxy(VS.80).aspx
-                Interlocked.CompareExchange<LocalizerSettings>(ref settings, value, oldSettings);
+                Interlocked.CompareExchange(ref culture, value, oldCulture);
 #pragma warning restore 420
 
                 ReloadAll();
@@ -76,12 +83,12 @@ namespace Resto.Framework.Localization
         }
 
         /// <summary>
-        /// Возвращает <c>true</c> если настройки локализации <see cref="Settings"/> были установлены, иначе - <c>false</c>.
+        /// Возвращает <c>true</c> если настройки локализации <see cref="Culture"/> были установлены, иначе - <c>false</c>.
         /// </summary>
-        /// <seealso cref="Settings" />
+        /// <seealso cref="Culture" />
         public static bool IsConfigured
         {
-            get { return settings != null; }
+            get { return culture != null; }
         }
 
         #endregion Static Properties
@@ -121,7 +128,7 @@ namespace Resto.Framework.Localization
             }
         }
 
-        public static void ReloadAll()
+        private static void ReloadAll()
         {
             lock (localizerListSync)
             {
@@ -202,7 +209,7 @@ namespace Resto.Framework.Localization
             {
                 string str;
                 if (!dataStringCache.TryGetValue(code, out str))
-                    str = resourceManager.GetString(code);
+                    str = resourceManager.GetString(code, Culture);
 
                 if (str == null)
                     throw new RestoException(String.Format("String resource with key \"{0}\" is not registered", code));
@@ -218,7 +225,7 @@ namespace Resto.Framework.Localization
             {
                 string str;
                 if (!dataStringCache.TryGetValue(code, out str))
-                    str = resourceManager.GetString(code);
+                    str = resourceManager.GetString(code, Culture);
 
                 if (str == null)
                     return null;
