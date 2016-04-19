@@ -52,17 +52,20 @@ namespace Resto.Framework.Common
         /// <param name="list">Изменяемая коллекция.</param>
         /// <param name="action">Обработчик коллекции</param>
         public static void WrapBulkAction<TItem>(
-            this BindingList<TItem> list, [NotNull] Action<BindingList<TItem>> action)
+            this BindingList<TItem> list, [NotNull] Func<BindingList<TItem>, bool> action)
         {
             bool isRaisingEvents = list.RaiseListChangedEvents;
             list.RaiseListChangedEvents = false;
 
-            action(list);
+            var raiseReset = action(list);
 
             if (isRaisingEvents)
             {
                 list.RaiseListChangedEvents = true;
-                list.ResetBindings();
+                if (raiseReset)
+                {
+                    list.ResetBindings();
+                }
             }
         }
 
@@ -72,9 +75,17 @@ namespace Resto.Framework.Common
         /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
         /// <param name="action">Обработчик, изменяющий элементы коллекции</param>
-        public static void ExecuteBulk<TItem>([NotNull] this BindingList<TItem> list, [NotNull] Action<TItem> action)
+        public static void ExecuteBulk<TItem>([NotNull] this BindingList<TItem> list, [NotNull] Func<TItem, bool> action)
         {
-            WrapBulkAction(list, l => l.ForEach(action));
+            WrapBulkAction(list, l =>
+            {
+                bool changed=false;
+                foreach (var i in l)
+                {
+                    changed = action(i) || changed;
+                }
+                return changed;
+            });
         }
 
         /// <summary>
@@ -92,6 +103,7 @@ namespace Resto.Framework.Common
             {
                 l.Clear();
                 l.AddRange(items);
+                return true;
             });
         }
 
@@ -105,8 +117,10 @@ namespace Resto.Framework.Common
         {
             WrapBulkAction(list, l =>
             {
+                var initialCount = list.Count;
                 foreach (var item in items)
                     l.Remove(item);
+                return initialCount != list.Count;
             });
         }
     }
