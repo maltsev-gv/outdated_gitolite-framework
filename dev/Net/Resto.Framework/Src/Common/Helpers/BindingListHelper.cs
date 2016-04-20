@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using JetBrains.Annotations;
 
 namespace Resto.Framework.Common
@@ -10,14 +9,14 @@ namespace Resto.Framework.Common
     {
         public class BindingListBulkOperation<T> : IDisposable
         {
-            private bool suspendedEvents;
+            private readonly bool suspendedEvents;
             private bool forceResetBindings = true;
             private readonly BindingList<T> list;
 
             public BindingListBulkOperation(BindingList<T> list)
             {
                 this.list = list;
-                this.suspendedEvents = list.RaiseListChangedEvents;
+                suspendedEvents = list.RaiseListChangedEvents;
                 list.RaiseListChangedEvents = false;
             }
 
@@ -50,19 +49,19 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
-        /// <param name="action">Обработчик коллекции</param>
+        /// <param name="func">Обработчик, изменяющий элементы коллекции. Должен возвращать true, если он изменил обрабатываемый элемент и false в противном случае</param>
         public static void WrapBulkAction<TItem>(
-            this BindingList<TItem> list, [NotNull] Func<BindingList<TItem>, bool> action)
+            this BindingList<TItem> list, [NotNull] Func<BindingList<TItem>, bool> func)
         {
             bool isRaisingEvents = list.RaiseListChangedEvents;
             list.RaiseListChangedEvents = false;
 
-            var raiseReset = action(list);
+            var changed = func(list);
 
             if (isRaisingEvents)
             {
                 list.RaiseListChangedEvents = true;
-                if (raiseReset)
+                if (changed)
                 {
                     list.ResetBindings();
                 }
@@ -74,15 +73,15 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <typeparam name="TItem">Тип элементов в коллекции.</typeparam>
         /// <param name="list">Изменяемая коллекция.</param>
-        /// <param name="action">Обработчик, изменяющий элементы коллекции</param>
-        public static void ExecuteBulk<TItem>([NotNull] this BindingList<TItem> list, [NotNull] Func<TItem, bool> action)
+        /// <param name="func">Обработчик, изменяющий элементы коллекции. Должен возвращать true, если он изменил обрабатываемый элемент и false в противном случае</param>
+        public static void ExecuteBulk<TItem>([NotNull] this BindingList<TItem> list, [NotNull] Func<TItem, bool> func)
         {
             WrapBulkAction(list, l =>
             {
-                bool changed=false;
+                bool changed = false;
                 foreach (var i in l)
                 {
-                    changed = action(i) || changed;
+                    changed = func(i) || changed;
                 }
                 return changed;
             });
