@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -6,15 +6,15 @@ using System.IO;
 namespace Resto.Framework.Common.Helpers
 {
     ///<summary>
-    /// Попмощник для класса <seealso cref="System.Drawing.Image"/>.
+    /// РџРѕРїРјРѕС‰РЅРёРє РґР»СЏ РєР»Р°СЃСЃР° <seealso cref="System.Drawing.Image"/>.
     ///</summary>
     public static class ImageHelper
     {
         /// <summary>
-        /// Получает картинку из строки Base64
+        /// РџРѕР»СѓС‡Р°РµС‚ РєР°СЂС‚РёРЅРєСѓ РёР· СЃС‚СЂРѕРєРё Base64
         /// </summary>
-        /// <param name="image64">Строка, содержащая данные картинки</param>
-        /// <returns>Картинка</returns>
+        /// <param name="image64">РЎС‚СЂРѕРєР°, СЃРѕРґРµСЂР¶Р°С‰Р°СЏ РґР°РЅРЅС‹Рµ РєР°СЂС‚РёРЅРєРё</param>
+        /// <returns>РљР°СЂС‚РёРЅРєР°</returns>
         public static Image FromBase64String(string image64)
         {
             return !string.IsNullOrEmpty(image64)
@@ -23,65 +23,60 @@ namespace Resto.Framework.Common.Helpers
         }
 
         /// <summary>
-        /// Преобразует картинку в формат Base64.
+        /// РџСЂРµРѕР±СЂР°Р·СѓРµС‚ РєР°СЂС‚РёРЅРєСѓ РІ С„РѕСЂРјР°С‚ Base64.
         /// </summary>
-        /// <param name="image">Картинка</param>
-        /// <returns>Строка Base64</returns>
-        /// <remarks>Картинка преобразуется к png и далее конвертируется в формат Base64.</remarks>
+        /// <param name="image">РљР°СЂС‚РёРЅРєР°</param>
+        /// <returns>РЎС‚СЂРѕРєР° Base64</returns>
         public static string ToBase64String(this Image image)
         {
             return image != null ? Convert.ToBase64String(image.ToBytes()) : string.Empty;
         }
 
         /// <summary>
-        /// Преобразует картинку в формат Base64.
+        /// РџСЂРµРѕР±СЂР°Р·СѓРµС‚ РєР°СЂС‚РёРЅРєСѓ РІ С„РѕСЂРјР°С‚ Base64.
         /// </summary>
-        /// <param name="image">Картинка</param>
-        /// <param name="format">Формат в котором сохранять изображение</param>
-        /// <returns>Строка Base64</returns>
-        /// <remarks>Картинка преобразуется к выбранному формату и далее конвертируется в формат Base64.</remarks>
+        /// <param name="image">РљР°СЂС‚РёРЅРєР°</param>
+        /// <param name="format">Р¤РѕСЂРјР°С‚ РІ РєРѕС‚РѕСЂРѕРј СЃРѕС…СЂР°РЅСЏС‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёРµ</param>
+        /// <returns>РЎС‚СЂРѕРєР° Base64</returns>
+        /// <remarks>РљР°СЂС‚РёРЅРєР° РїСЂРµРѕР±СЂР°Р·СѓРµС‚СЃСЏ Рє РІС‹Р±СЂР°РЅРЅРѕРјСѓ С„РѕСЂРјР°С‚Сѓ Рё РґР°Р»РµРµ РєРѕРЅРІРµСЂС‚РёСЂСѓРµС‚СЃСЏ РІ С„РѕСЂРјР°С‚ Base64.</remarks>
         public static string ToBase64String(this Image image, ImageFormat format)
         {
             return image != null ? Convert.ToBase64String(image.ToBytes(format)) : string.Empty;
         }
 
         /// <summary>
-        /// Преобразует изображение к масиву байт.
+        /// РџСЂРµРѕР±СЂР°Р·СѓРµС‚ РёР·РѕР±СЂР°Р¶РµРЅРёРµ Рє РјР°СЃРёРІСѓ Р±Р°Р№С‚.
         /// </summary>
-        /// <param name="image">Изображение</param>
-        /// <returns>Массив байт.</returns>
-        /// <remarks>Изображение сохраняется в формате PNG.</remarks>
+        /// <param name="image">РР·РѕР±СЂР°Р¶РµРЅРёРµ</param>
+        /// <returns>РњР°СЃСЃРёРІ Р±Р°Р№С‚.</returns>
         public static byte[] ToBytes(this Image image)
         {
-            return ToBytes(image, ImageFormat.Png);
+            return ToBytes(image, image.RawFormat);
         }
 
         /// <summary>
-        /// Преобразует изображение к масиву байт.
+        /// РџСЂРµРѕР±СЂР°Р·СѓРµС‚ РёР·РѕР±СЂР°Р¶РµРЅРёРµ Рє РјР°СЃРёРІСѓ Р±Р°Р№С‚.
         /// </summary>
-        /// <param name="image">Изображение</param>
-        /// <param name="format">Формат изображения.</param>
-        /// <returns>Массив байт.</returns>
+        /// <param name="image">РР·РѕР±СЂР°Р¶РµРЅРёРµ</param>
+        /// <param name="format">Р¤РѕСЂРјР°С‚ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ.</param>
+        /// <returns>РњР°СЃСЃРёРІ Р±Р°Р№С‚.</returns>
         public static byte[] ToBytes(this Image image, ImageFormat format)
         {
             using (var ms = new MemoryStream())
             {
-                using (var bmp = new Bitmap(image))
-                {
-                    bmp.Save(ms, format);
-                    return ms.GetBuffer();
-                }
+                image.Save(ms, format);
+                return ms.GetBuffer();
             }
         }
 
         /// <summary>
-        /// По необходимости уменьшает изображение чтобы поместилось в максимальные границы
+        /// РџРѕ РЅРµРѕР±С…РѕРґРёРјРѕСЃС‚Рё СѓРјРµРЅСЊС€Р°РµС‚ РёР·РѕР±СЂР°Р¶РµРЅРёРµ С‡С‚РѕР±С‹ РїРѕРјРµСЃС‚РёР»РѕСЃСЊ РІ РјР°РєСЃРёРјР°Р»СЊРЅС‹Рµ РіСЂР°РЅРёС†С‹
         /// </summary>
-        /// <param name="image">Исходное изображение</param>
-        /// <param name="maxWidth">Максимальная ширина</param>
-        /// <param name="maxHeight">Максимальная высота</param>
-        /// <returns>исходное изображение если оно помещается в границы
-        /// или новая уменьшенная версия в противном случае</returns>
+        /// <param name="image">РСЃС…РѕРґРЅРѕРµ РёР·РѕР±СЂР°Р¶РµРЅРёРµ</param>
+        /// <param name="maxWidth">РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР°</param>
+        /// <param name="maxHeight">РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р°</param>
+        /// <returns>РёСЃС…РѕРґРЅРѕРµ РёР·РѕР±СЂР°Р¶РµРЅРёРµ РµСЃР»Рё РѕРЅРѕ РїРѕРјРµС‰Р°РµС‚СЃСЏ РІ РіСЂР°РЅРёС†С‹
+        /// РёР»Рё РЅРѕРІР°СЏ СѓРјРµРЅСЊС€РµРЅРЅР°СЏ РІРµСЂСЃРёСЏ РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ</returns>
         public static Image FitTo(this Image image, int maxWidth, int maxHeight)
         {
             if (image != null)
