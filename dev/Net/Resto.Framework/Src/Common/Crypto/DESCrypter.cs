@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -7,71 +7,71 @@ using System.Xml;
 namespace Resto.Framework.Common.Crypto
 {
     /// <summary>
-    /// Модуль сжатия по методу DES
+    /// РњРѕРґСѓР»СЊ СЃР¶Р°С‚РёСЏ РїРѕ РјРµС‚РѕРґСѓ DES
     /// </summary>
     public class DESCrypter : CrypterBase
     {
-        // вектор инициализации
+        // РІРµРєС‚РѕСЂ РёРЅРёС†РёР°Р»РёР·Р°С†РёРё
         private static readonly byte[] rgbIV = ASCIIEncoding.ASCII.GetBytes("iiko2008");
 
         /// <summary>
-        /// Зашифровать или расшифровать блок данных
+        /// Р—Р°С€РёС„СЂРѕРІР°С‚СЊ РёР»Рё СЂР°СЃС€РёС„СЂРѕРІР°С‚СЊ Р±Р»РѕРє РґР°РЅРЅС‹С…
         /// </summary>
-        /// <param name="data">Блок данных</param>
-        /// <param name="encrypt">true - зашифровать / false - расшифровать</param>
-        /// <returns>Блок зашифрованных или расшифрованных данных</returns>
+        /// <param name="data">Р‘Р»РѕРє РґР°РЅРЅС‹С…</param>
+        /// <param name="encrypt">true - Р·Р°С€РёС„СЂРѕРІР°С‚СЊ / false - СЂР°СЃС€РёС„СЂРѕРІР°С‚СЊ</param>
+        /// <returns>Р‘Р»РѕРє Р·Р°С€РёС„СЂРѕРІР°РЅРЅС‹С… РёР»Рё СЂР°СЃС€РёС„СЂРѕРІР°РЅРЅС‹С… РґР°РЅРЅС‹С…</returns>
         private byte[] ProcessData(byte[] data, bool encrypt)
         {
             byte[] result;
-            using (var desProvider = new DESCryptoServiceProvider())
+
+            // РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РЅР°СЃС‚СЂРѕРµРє СЃРѕР·РґР°РµРј encrypter РёР»Рё decrypter
+            var desTransform = new DesTransform(settings.Key, rgbIV);
+            var transform = encrypt
+                ? desTransform.Encryptor
+                : desTransform.Decryptor;
+
+            // СЃРѕР·РґР°РµРј CryptoStream РЅР° РѕСЃРЅРѕРІРµ MemoryStream Рё РїСЂРѕРёР·РІРѕРґРёРј РѕР±СЂР°Р±РѕС‚РєСѓ Р±Р»РѕРєР° РґР°РЅРЅС‹С…
+            using (var memoryStream = new MemoryStream(data.Length))
             {
-                // в зависимости от настроек создаем encrypter или decrypter
-                var encryptor = encrypt
-                                                 ? desProvider.CreateEncryptor(settings.Key, rgbIV)
-                                                 : desProvider.CreateDecryptor(settings.Key, rgbIV);
-
-                // создаем CryptoStream на основе MemoryStream и производим обработку блока данных
-                using (var memoryStream = new MemoryStream(data.Length))
+                using (var cryptoStream = new CryptoStream(memoryStream, transform, CryptoStreamMode.Write))
                 {
-                    using (var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
-                    {
-                        cryptoStream.Write(data, 0, data.Length);
-                        cryptoStream.FlushFinalBlock();
-                        cryptoStream.Flush();
+                    cryptoStream.Write(data, 0, data.Length);
+                    cryptoStream.FlushFinalBlock();
+                    cryptoStream.Flush();
 
-                        memoryStream.Position = 0;
-                        // возвращаем результат в виде массива байт
-                        result = memoryStream.ToArray();
-                    }
+                    memoryStream.Position = 0;
+                    // РІРѕР·РІСЂР°С‰Р°РµРј СЂРµР·СѓР»СЊС‚Р°С‚ РІ РІРёРґРµ РјР°СЃСЃРёРІР° Р±Р°Р№С‚
+                    result = memoryStream.ToArray();
                 }
             }
+
             return result;
         }
 
         /// <summary>
-        /// Зашифровать блок данных
+        /// Р—Р°С€РёС„СЂРѕРІР°С‚СЊ Р±Р»РѕРє РґР°РЅРЅС‹С…
         /// </summary>
-        /// <param name="data">Блок исходных данных</param>
-        /// <returns>Блок зашифрованных данных</returns>
+        /// <param name="data">Р‘Р»РѕРє РёСЃС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…</param>
+        /// <returns>Р‘Р»РѕРє Р·Р°С€РёС„СЂРѕРІР°РЅРЅС‹С… РґР°РЅРЅС‹С…</returns>
         public override byte[] EncryptData(byte[] data)
         {
             return ProcessData(data, true);
         }
 
         /// <summary>
-        /// Расшифровать блок данных
+        /// Р Р°СЃС€РёС„СЂРѕРІР°С‚СЊ Р±Р»РѕРє РґР°РЅРЅС‹С…
         /// </summary>
-        /// <param name="data">Блок зашифрованных данных</param>
-        /// <returns>Блок исходных данных</returns>
+        /// <param name="data">Р‘Р»РѕРє Р·Р°С€РёС„СЂРѕРІР°РЅРЅС‹С… РґР°РЅРЅС‹С…</param>
+        /// <returns>Р‘Р»РѕРє РёСЃС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…</returns>
         public override byte[] DecryptData(byte[] data)
         {
             return ProcessData(data, false);
         }
 
         /// <summary>
-        /// Получить HASH ключа алгоритма в виде строки BASE64
+        /// РџРѕР»СѓС‡РёС‚СЊ HASH РєР»СЋС‡Р° Р°Р»РіРѕСЂРёС‚РјР° РІ РІРёРґРµ СЃС‚СЂРѕРєРё BASE64
         /// </summary>
-        /// <returns>HASH ключа</returns>
+        /// <returns>HASH РєР»СЋС‡Р°</returns>
         private string GetKeyHashString()
         {
             using (var crypter = new SHA1Managed())
@@ -82,10 +82,10 @@ namespace Resto.Framework.Common.Crypto
         }
 
         /// <summary>
-        /// Записать в XmlContainer секцию с идентифицирующими параметрами алгоритма.
-        /// В данном случае - хэш ключа.
+        /// Р—Р°РїРёСЃР°С‚СЊ РІ XmlContainer СЃРµРєС†РёСЋ СЃ РёРґРµРЅС‚РёС„РёС†РёСЂСѓСЋС‰РёРјРё РїР°СЂР°РјРµС‚СЂР°РјРё Р°Р»РіРѕСЂРёС‚РјР°.
+        /// Р’ РґР°РЅРЅРѕРј СЃР»СѓС‡Р°Рµ - С…СЌС€ РєР»СЋС‡Р°.
         /// </summary>
-        /// <param name="writer">XmlWriter в позиции с которой начинается секция данных криптоалгоритма</param>
+        /// <param name="writer">XmlWriter РІ РїРѕР·РёС†РёРё СЃ РєРѕС‚РѕСЂРѕР№ РЅР°С‡РёРЅР°РµС‚СЃСЏ СЃРµРєС†РёСЏ РґР°РЅРЅС‹С… РєСЂРёРїС‚РѕР°Р»РіРѕСЂРёС‚РјР°</param>
         public override void WriteContainerInfo(XmlWriter writer)
         {
             writer.WriteStartElement(CryptoXmlConsts.desSettingsRootNode);
@@ -96,7 +96,7 @@ namespace Resto.Framework.Common.Crypto
         }
 
         /// <summary>
-        /// Тип алгоритма (CryptoAlgorithmType.DES)
+        /// РўРёРї Р°Р»РіРѕСЂРёС‚РјР° (CryptoAlgorithmType.DES)
         /// </summary>
         public override CryptoAlgorithmType Algorithm
         {
@@ -105,7 +105,7 @@ namespace Resto.Framework.Common.Crypto
 
         private DesSettings settings = new DesSettings();
         /// <summary>
-        /// Специфические настройки криптоалгоритма
+        /// РЎРїРµС†РёС„РёС‡РµСЃРєРёРµ РЅР°СЃС‚СЂРѕР№РєРё РєСЂРёРїС‚РѕР°Р»РіРѕСЂРёС‚РјР°
         /// </summary>
         public override IXmlStored Settings
         {
@@ -114,32 +114,32 @@ namespace Resto.Framework.Common.Crypto
         }
 
         /// <summary>
-        /// Может ли контейнер быть прочитан расшифрован данным объектом
+        /// РњРѕР¶РµС‚ Р»Рё РєРѕРЅС‚РµР№РЅРµСЂ Р±С‹С‚СЊ РїСЂРѕС‡РёС‚Р°РЅ СЂР°СЃС€РёС„СЂРѕРІР°РЅ РґР°РЅРЅС‹Рј РѕР±СЉРµРєС‚РѕРј
         /// </summary>
-        /// <param name="info">Информация о контейнере</param>
-        /// <returns>true - контейнер может быть расшифрован / false - нет</returns>       
+        /// <param name="info">РРЅС„РѕСЂРјР°С†РёСЏ Рѕ РєРѕРЅС‚РµР№РЅРµСЂРµ</param>
+        /// <returns>true - РєРѕРЅС‚РµР№РЅРµСЂ РјРѕР¶РµС‚ Р±С‹С‚СЊ СЂР°СЃС€РёС„СЂРѕРІР°РЅ / false - РЅРµС‚</returns>       
         public override bool ContainerCanBeProcessed(CryptoContainerInfo info)
         {
-            // проверяем тип алгоритма (должен быть DES)
+            // РїСЂРѕРІРµСЂСЏРµРј С‚РёРї Р°Р»РіРѕСЂРёС‚РјР° (РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ DES)
             if (info.Algorithm != CryptoAlgorithmType.DES)
                 return false;
 
             try
             {
-                // проверяем содержимое секции описания алгоритма
+                // РїСЂРѕРІРµСЂСЏРµРј СЃРѕРґРµСЂР¶РёРјРѕРµ СЃРµРєС†РёРё РѕРїРёСЃР°РЅРёСЏ Р°Р»РіРѕСЂРёС‚РјР°
                 using (var stringReader = new StringReader(info.CryptoSettingsStr))
                 {
                     using (XmlReader xmlReader = new XmlTextReader(stringReader))
                     {
                         if (!xmlReader.Read())
                             return false;
-                        // проверяем корректность корневого узла
+                        // РїСЂРѕРІРµСЂСЏРµРј РєРѕСЂСЂРµРєС‚РЅРѕСЃС‚СЊ РєРѕСЂРЅРµРІРѕРіРѕ СѓР·Р»Р°
                         if (xmlReader.Name != CryptoXmlConsts.desSettingsRootNode)
                             return false;
-                        // читаем хэш ключа, которым были зашифрованы данные
+                        // С‡РёС‚Р°РµРј С…СЌС€ РєР»СЋС‡Р°, РєРѕС‚РѕСЂС‹Рј Р±С‹Р»Рё Р·Р°С€РёС„СЂРѕРІР°РЅС‹ РґР°РЅРЅС‹Рµ
                         if (!xmlReader.MoveToAttribute(CryptoXmlConsts.desSettingsKeyHash))
                             return false;
-                        // сравниваем его с хэшем нашего ключа (должны быть равны)
+                        // СЃСЂР°РІРЅРёРІР°РµРј РµРіРѕ СЃ С…СЌС€РµРј РЅР°С€РµРіРѕ РєР»СЋС‡Р° (РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ СЂР°РІРЅС‹)
                         return xmlReader.Value == GetKeyHashString();
                     }
                 }
@@ -151,9 +151,9 @@ namespace Resto.Framework.Common.Crypto
         }
 
         /// <summary>
-        /// Сгенерировать случайный ключ для алгоритма
+        /// РЎРіРµРЅРµСЂРёСЂРѕРІР°С‚СЊ СЃР»СѓС‡Р°Р№РЅС‹Р№ РєР»СЋС‡ РґР»СЏ Р°Р»РіРѕСЂРёС‚РјР°
         /// </summary>
-        /// <returns>Ключ в виде byte[]</returns>
+        /// <returns>РљР»СЋС‡ РІ РІРёРґРµ byte[]</returns>
         public static byte[] GenerateKey()
         {
             using (var crypto = new DESCryptoServiceProvider())
