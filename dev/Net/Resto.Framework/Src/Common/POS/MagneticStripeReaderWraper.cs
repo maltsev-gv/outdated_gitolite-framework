@@ -43,11 +43,11 @@ namespace Resto.Framework.POS
                     }
                 }
                 EnableDevice();
-                this.currentMSR.AutoDisable = true;
                 this.currentMSR.ClearInput();
                 activatedMSRs.Add(serviceObjectName);
             }
             this.currentMSR.DataEvent += OnMSRDataEvent;
+            this.currentMSR.ErrorEvent += OnMSRErrorEvent;
         }
 
         /// <summary>
@@ -71,9 +71,14 @@ namespace Resto.Framework.POS
 
         private static void OnMSRDataEvent(object sender, DataEventArgs e)
         {
+            instance.currentMSR.DataEventEnabled = true;
             FireCardSlided();
+        }
 
-            ThreadPool.QueueUserWorkItem(delegate { instance.EnableDevice(); });
+        private static void OnMSRErrorEvent(object sender, DeviceErrorEventArgs e)
+        {
+            e.ErrorResponse = ErrorResponse.Clear;
+            instance.currentMSR.DataEventEnabled = true;
         }
 
         private static void FireCardSlided()
@@ -92,6 +97,8 @@ namespace Resto.Framework.POS
         {
             currentMSR.DeviceEnabled = true;
             currentMSR.DataEventEnabled = true;
+            currentMSR.FreezeEvents = false;
+            currentMSR.AutoDisable = false;
         }
 
         public static void Deactivate()
