@@ -696,7 +696,6 @@ namespace Resto.Framework.Common.Currency
             return r.ToString();
         }
 
-
         /// <summary>
         /// Преобразует число в строку денежного представления прописью.
         /// </summary>
@@ -742,6 +741,11 @@ namespace Resto.Framework.Common.Currency
 
             if (r.Length != 0) r.Append(" ");
             return r.ToString();
+        }
+
+        public static string GetFormat()
+        {
+            return "n" + CurrencyProvider.Currency.DisplayPrecision;
         }
 
         private static long GetReminder(decimal val)

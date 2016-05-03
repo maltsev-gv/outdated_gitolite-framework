@@ -20,6 +20,7 @@ namespace Resto.Framework.Common.Currency
             public bool ShowCurrencyAfterSum { get; set; }
             public List<int> Denominations { get; set; }
             public decimal MinimumDenomination { get; set; }
+            public int DisplayPrecision { get; set; }
             public string Code { get; set; }
         }
 

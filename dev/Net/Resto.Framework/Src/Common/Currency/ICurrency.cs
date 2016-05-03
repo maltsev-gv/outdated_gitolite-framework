@@ -58,6 +58,11 @@ namespace Resto.Framework.Common.Currency
         decimal MinimumDenomination { get; set; }
 
         /// <summary>
+        /// Точность отображения денежных величин в UI
+        /// </summary>
+        int DisplayPrecision { get; set; }
+
+        /// <summary>
         /// Код валюты
         /// </summary>
         string Code { get; set; }

@@ -8,6 +8,8 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using DevExpress.Utils;
+using DevExpress.XtraEditors.Mask;
+using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Registrator;
@@ -802,21 +804,37 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="fieldName">имя поля, текущей колонки</param>
         /// <param name="mainUnit">имя валюты</param>
-        public void SetCurrencyCaption(string fieldName, string mainUnit)
+        /// <param name="unitDisplayFormat">формат отображения значений</param>
+        public void SetCurrencyCaption(string fieldName, string mainUnit, string unitDisplayFormat)
         {
             var view = MainView as GridView;
 
-            if (view != null && view.Columns.Count > 0)
+            if (view == null || view.Columns.Count <= 0 || view.Columns.ColumnByFieldName(fieldName) == null)
             {
-                if (view.Columns.ColumnByFieldName(fieldName) != null)
-                {
-                    view.Columns[fieldName].Caption = String.Format(view.Columns[fieldName].Caption, mainUnit);
+                return;
+            }
 
-                    if (!string.IsNullOrEmpty(view.Columns[fieldName].ToolTip))
-                    {
-                        view.Columns[fieldName].ToolTip = String.Format(view.Columns[fieldName].ToolTip, mainUnit);
-                    }
-                }
+            var column = view.Columns[fieldName];
+
+            // заголовок
+            column.Caption = String.Format(column.Caption, mainUnit);
+
+            // тултип
+            if (!string.IsNullOrEmpty(column.ToolTip))
+            {
+                column.ToolTip = String.Format(column.ToolTip, mainUnit);
+            }
+
+            // формат
+            column.DisplayFormat.FormatType = FormatType.Numeric;
+            column.DisplayFormat.FormatString = unitDisplayFormat;
+
+            var editor = column.ColumnEdit as RepositoryItemTextEdit;
+            if (editor != null)
+            {
+                editor.Mask.UseMaskAsDisplayFormat = true;
+                editor.Mask.MaskType = MaskType.Numeric;
+                editor.Mask.EditMask = unitDisplayFormat;
             }
         }
 
