@@ -34,7 +34,7 @@ namespace Resto.Framework.Common
             var length = dictionary.Length;
             var num = 0;
 
-            foreach (var ch in stringToDecode.Replace(zero, '\0').ToCharArray())
+            foreach (var ch in stringToDecode.Replace(zero.ToString(), string.Empty).ToCharArray())
             {
                 num *= length;
                 num += dictionary.IndexOf(ch);
