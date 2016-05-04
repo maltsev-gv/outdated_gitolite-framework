@@ -36,43 +36,63 @@ namespace Resto.Framework.Common
         /// <param name="minimumDenomination">
         /// Минимальный номинал денежного знака в валюте. Если равен 0, то не учитывается.
         /// </param>
+        /// <param name="midpointRoundingTowardsZero">Нужно ли округлять до ближайшего меньшего по модулю числа, когда число находится посредине между двумя другими числами.</param>
         /// <returns>Округленная сумма</returns>
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="decimals"/> меньше -28 или больше 28 или
         /// <paramref name="minimumDenomination"/> меньше 0.
         /// </exception>
-        public static decimal MoneyRound(this decimal sum, int decimals, decimal minimumDenomination)
+        public static decimal MoneyRound(this decimal sum, int decimals, decimal minimumDenomination, bool midpointRoundingTowardsZero = false)
         {
             if (minimumDenomination < 0m)
                 throw new ArgumentOutOfRangeException("minimumDenomination", minimumDenomination, "minimumDenomination must be nonnegative");
 
-            var rounded = decimals >= 0 ? Math.Round(sum, decimals, MidpointRounding.AwayFromZero) : Round(sum, decimals);
+            decimal rounded;
+            if (decimals >= 0)
+            {
+                if (midpointRoundingTowardsZero)
+                {
+                    var multiplier = (decimal)Math.Pow(10, decimals);
+                    rounded = Math.Truncate(sum * multiplier) / multiplier;
+                }
+                else
+                {
+                    rounded = Math.Round(sum, decimals, MidpointRounding.AwayFromZero);
+                }
+            }
+            else
+            {
+                rounded = Round(sum, decimals, midpointRoundingTowardsZero);
+            }
 
-            return minimumDenomination == 0m ? rounded : Round(rounded, minimumDenomination);
+            return minimumDenomination == 0m ? rounded : Round(rounded, minimumDenomination, midpointRoundingTowardsZero);
         }
 
-        private static decimal Round(decimal value, int decimals)
+        private static decimal Round(decimal value, int decimals, bool midpointRoundingTowardsZero)
         {
             Debug.Assert(decimals < 0);
 
             if (decimals < MinDecimals)
                 throw new ArgumentOutOfRangeException("decimals", decimals, "decimals too small");
 
-            return Round(value, (decimal)Math.Pow(10, -decimals));
+            return Round(value, (decimal)Math.Pow(10, -decimals), midpointRoundingTowardsZero);
         }
 
-        private static decimal Round(decimal value, decimal minimumDenomination)
+        private static decimal Round(decimal value, decimal minimumDenomination, bool midpointRoundingTowardsZero)
         {
             Debug.Assert(minimumDenomination > 0m);
 
             if (value < 0m)
-                return -Round(-value, minimumDenomination);
+                return -Round(-value, minimumDenomination, midpointRoundingTowardsZero);
 
             Debug.Assert(value >= 0m);
             var remainder = value % minimumDenomination;
 
-            if ((minimumDenomination / 2m) > remainder)
+            var halfOfMinimumDenomination = minimumDenomination / 2m;
+            if (halfOfMinimumDenomination > remainder || midpointRoundingTowardsZero && halfOfMinimumDenomination == remainder)
+            {
                 return value - remainder;
+            }
 
             return value - remainder + minimumDenomination;
         }
