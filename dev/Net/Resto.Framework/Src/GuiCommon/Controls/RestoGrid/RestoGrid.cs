@@ -804,8 +804,8 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         /// <param name="fieldName">имя поля, текущей колонки</param>
         /// <param name="mainUnit">имя валюты</param>
-        /// <param name="unitDisplayFormat">формат отображения значений</param>
-        public void SetCurrencyCaption(string fieldName, string mainUnit, string unitDisplayFormat)
+        /// <param name="unitFormat">формат отображения значений</param>
+        public void SetCurrencyCaption(string fieldName, string mainUnit, string unitFormat)
         {
             var view = MainView as GridView;
 
@@ -827,14 +827,14 @@ namespace Resto.Framework.UI.Common
 
             // формат
             column.DisplayFormat.FormatType = FormatType.Numeric;
-            column.DisplayFormat.FormatString = unitDisplayFormat;
+            column.DisplayFormat.FormatString = unitFormat;
 
             var editor = column.ColumnEdit as RepositoryItemTextEdit;
             if (editor != null)
             {
                 editor.Mask.UseMaskAsDisplayFormat = true;
                 editor.Mask.MaskType = MaskType.Numeric;
-                editor.Mask.EditMask = unitDisplayFormat;
+                editor.Mask.EditMask = unitFormat;
             }
         }
 

@@ -745,7 +745,12 @@ namespace Resto.Framework.Common.Currency
 
         public static string GetFormat()
         {
-            return "n" + CurrencyProvider.Currency.DisplayPrecision;
+            return "n" + GetDisplayPrecision();
+        }
+
+        public static int GetDisplayPrecision()
+        {
+            return CurrencyProvider.Currency.DisplayPrecision;
         }
 
         private static long GetReminder(decimal val)
