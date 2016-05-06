@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Helpers
 {
@@ -15,7 +16,8 @@ namespace Resto.Framework.Common.Helpers
         /// </summary>
         /// <param name="image64">Строка, содержащая данные картинки</param>
         /// <returns>Картинка</returns>
-        public static Image FromBase64String(string image64)
+        [CanBeNull]
+        public static Image FromBase64String([CanBeNull]string image64)
         {
             return !string.IsNullOrEmpty(image64)
                        ? Image.FromStream(new MemoryStream(Convert.FromBase64String(image64)))
@@ -27,7 +29,8 @@ namespace Resto.Framework.Common.Helpers
         /// </summary>
         /// <param name="image">Картинка</param>
         /// <returns>Строка Base64</returns>
-        public static string ToBase64String(this Image image)
+        [NotNull]
+        public static string ToBase64String([CanBeNull] this Image image)
         {
             return image != null ? Convert.ToBase64String(image.ToBytes()) : string.Empty;
         }
@@ -39,7 +42,8 @@ namespace Resto.Framework.Common.Helpers
         /// <param name="format">Формат в котором сохранять изображение</param>
         /// <returns>Строка Base64</returns>
         /// <remarks>Картинка преобразуется к выбранному формату и далее конвертируется в формат Base64.</remarks>
-        public static string ToBase64String(this Image image, ImageFormat format)
+        [NotNull]
+        public static string ToBase64String([CanBeNull] this Image image, ImageFormat format)
         {
             return image != null ? Convert.ToBase64String(image.ToBytes(format)) : string.Empty;
         }
@@ -49,7 +53,7 @@ namespace Resto.Framework.Common.Helpers
         /// </summary>
         /// <param name="image">Изображение</param>
         /// <returns>Массив байт.</returns>
-        public static byte[] ToBytes(this Image image)
+        public static byte[] ToBytes([NotNull] this Image image)
         {
             return ToBytes(image, image.RawFormat);
         }
@@ -60,7 +64,7 @@ namespace Resto.Framework.Common.Helpers
         /// <param name="image">Изображение</param>
         /// <param name="format">Формат изображения.</param>
         /// <returns>Массив байт.</returns>
-        public static byte[] ToBytes(this Image image, ImageFormat format)
+        public static byte[] ToBytes([NotNull] this Image image, [NotNull] ImageFormat format)
         {
             using (var ms = new MemoryStream())
             {
@@ -77,7 +81,8 @@ namespace Resto.Framework.Common.Helpers
         /// <param name="maxHeight">Максимальная высота</param>
         /// <returns>исходное изображение если оно помещается в границы
         /// или новая уменьшенная версия в противном случае</returns>
-        public static Image FitTo(this Image image, int maxWidth, int maxHeight)
+        [CanBeNull]
+        public static Image FitTo([CanBeNull] this Image image, int maxWidth, int maxHeight)
         {
             if (image != null)
             {
