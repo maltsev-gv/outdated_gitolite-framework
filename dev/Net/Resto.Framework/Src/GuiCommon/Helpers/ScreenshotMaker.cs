@@ -148,6 +148,10 @@ namespace Resto.Framework.UI.Common
                     MyBitmap = new Bitmap(1, 1);
                 }
                 Exception = e.StackTrace + '\t' + e.Message;
+                if (e.InnerException != null)
+                {
+                    Exception += Environment.NewLine + e.InnerException.StackTrace + '\t' + e.InnerException.Message;
+                }
             }
 
             return MyBitmap;
