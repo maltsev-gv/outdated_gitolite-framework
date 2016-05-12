@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Drawing.Text;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using DevExpress.Utils;
 using DevExpress.XtraEditors.Mask;
@@ -800,7 +801,7 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает заголовок и tooltip колонки, с учётом текущей настройки валюты в системе.
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
         /// </summary>
         /// <param name="fieldName">имя поля, текущей колонки</param>
         /// <param name="mainUnit">имя валюты</param>
@@ -835,6 +836,13 @@ namespace Resto.Framework.UI.Common
                 editor.Mask.UseMaskAsDisplayFormat = true;
                 editor.Mask.MaskType = MaskType.Numeric;
                 editor.Mask.EditMask = unitFormat;
+            }
+
+            var summaryFormat = column.SummaryItem.DisplayFormat;
+            if (!summaryFormat.IsNullOrWhiteSpace())
+            {
+                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+                column.SummaryItem.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
             }
         }
 

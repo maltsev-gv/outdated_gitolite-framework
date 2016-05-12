@@ -355,6 +355,11 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
+        public static decimal DisplayPrecisionMoneyRound(this decimal money)
+        {
+            return money.MoneyRound(GetDisplayPrecision(), 0);
+        }
+
         /// <summary>
         /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum и округлена в соответствии с длиной дробной части текущей валюты, 
         /// и каждый из элементов был округлен в соответствии с длиной дробной части текущей валюты
@@ -743,9 +748,23 @@ namespace Resto.Framework.Common.Currency
             return r.ToString();
         }
 
+        /// <summary>
+        /// Возвращает формат представления денежной единицы в строковом виде.
+        /// Пример: nx, где x - точность округления взятая из текущих настроек корпорации.
+        /// </summary>
+        /// <returns></returns>
         public static string GetFormat()
         {
             return "n" + GetDisplayPrecision();
+        }
+
+        /// <summary>
+        /// Возвращает шаблон представления денежной единицы в строковом виде.
+        /// Пример: {0:x}, где x - точность округления взятая из текущих настроек корпорации.
+        /// </summary>
+        public static string GetFormatLayout()
+        {
+            return "{0:" + GetFormat() + "}";
         }
 
         public static int GetDisplayPrecision()
