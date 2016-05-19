@@ -769,7 +769,7 @@ namespace Resto.Framework.Common.Currency
 
         public static int GetDisplayPrecision()
         {
-            return CurrencyProvider.Currency.DisplayPrecision;
+            return CurrencyProvider.MoneyPrecision;
         }
 
         private static long GetReminder(decimal val)
