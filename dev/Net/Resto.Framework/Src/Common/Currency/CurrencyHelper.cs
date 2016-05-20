@@ -355,9 +355,9 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
-        public static decimal DisplayPrecisionMoneyRound(this decimal money)
+        public static decimal MoneyPrecisionMoneyRound(this decimal money)
         {
-            return money.MoneyRound(GetDisplayPrecision(), 0);
+            return money.MoneyRound(GetMoneyPrecision(), 0);
         }
 
         /// <summary>
@@ -755,7 +755,7 @@ namespace Resto.Framework.Common.Currency
         /// <returns></returns>
         public static string GetFormat()
         {
-            return "n" + GetDisplayPrecision();
+            return "n" + GetMoneyPrecision();
         }
 
         /// <summary>
@@ -767,7 +767,7 @@ namespace Resto.Framework.Common.Currency
             return "{0:" + GetFormat() + "}";
         }
 
-        public static int GetDisplayPrecision()
+        public static int GetMoneyPrecision()
         {
             return CurrencyProvider.MoneyPrecision;
         }

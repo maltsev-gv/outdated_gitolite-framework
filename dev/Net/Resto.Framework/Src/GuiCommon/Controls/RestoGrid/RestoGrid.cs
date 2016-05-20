@@ -800,6 +800,17 @@ namespace Resto.Framework.UI.Common
             return res;
         }
 
+        public void SetCurrencyCaption(GridBand band, string mainUnit, string unitFormat)
+        {
+            // заголовок
+            band.Caption = String.Format(band.Caption, mainUnit);
+
+            foreach (var column in band.Columns.OfType<GridColumn>())
+            {
+                SetCurrencyCaption(column.FieldName, mainUnit, unitFormat);
+            }
+        }
+
         /// <summary>
         /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
         /// </summary>
