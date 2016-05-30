@@ -344,10 +344,11 @@ namespace Resto.Framework.Common.Currency
         /// Округление денежных сумм в соответствии с округлением стоимости, заданным в BackOffice (<see cref="CurrentCurrencyMinimumDenomination"/>)
         /// </summary>
         /// <param name="money">Денежная величина, которую нужно округлить</param>
+        /// <param name="midpointRoundingTowardsZero">Нужно ли округлять до ближайшего меньшего по модулю числа, когда число находится посредине между двумя другими числами.</param>
         /// <returns>Округленное значение</returns>
-        public static decimal CurrencySpecificMoneyRound(this decimal money)
+        public static decimal CurrencySpecificMoneyRound(this decimal money, bool midpointRoundingTowardsZero = false)
         {
-            return money.MoneyRound(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination);
+            return money.MoneyRound(CurrentCurrencyFractionalPartLength, CurrentCurrencyMinimumDenomination, midpointRoundingTowardsZero);
         }
 
         public static decimal CurrencySpecificMoneyRound(this decimal money, ICurrency currency)

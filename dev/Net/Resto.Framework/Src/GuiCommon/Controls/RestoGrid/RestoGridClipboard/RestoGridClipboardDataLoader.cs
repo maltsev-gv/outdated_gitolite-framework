@@ -108,7 +108,7 @@ namespace Resto.Framework.UI.Common
 
                         // Из-за того что данный метод обнесен BeginDataUpdate/EndDataUpdate обновление DataSource не приводит к обновлению GridView. 
                         // Поэтому актуальный индекс получаем по DataSource
-                        fRowIndex = Math.Min(fRowIndex, Math.Max(0, dataSource.Count - 1));
+                        fRowIndex = Math.Min(fRowIndex, Math.Max(0, dataSource.Count));
                         dataSource.Insert(fRowIndex, obj);
                         fRowIndex++;
                         var ind = dataSource.IndexOf(obj);
