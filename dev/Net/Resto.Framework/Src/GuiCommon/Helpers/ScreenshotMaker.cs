@@ -148,6 +148,12 @@ namespace Resto.Framework.UI.Common
                     MyBitmap = new Bitmap(1, 1);
                 }
                 Exception = e.StackTrace + '\t' + e.Message;
+                if (e is AggregateException)
+                {
+                    var aggException = e as AggregateException;
+                    foreach (var exception in aggException.InnerExceptions)
+                        Exception += Environment.NewLine + exception.StackTrace + '\t' + exception.Message;
+                }
             }
 
             return MyBitmap;
