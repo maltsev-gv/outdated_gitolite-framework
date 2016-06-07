@@ -807,7 +807,7 @@ namespace Resto.Framework.UI.Common
 
             foreach (var column in band.Columns.OfType<GridColumn>())
             {
-                SetCurrencyCaption(column.FieldName, mainUnit, unitFormat);
+                SetCurrencyCaption(column, mainUnit, unitFormat);
             }
         }
 
@@ -828,6 +828,11 @@ namespace Resto.Framework.UI.Common
 
             var column = view.Columns[fieldName];
 
+            SetCurrencyCaption(column, mainUnit, unitFormat);
+        }
+
+        public void SetCurrencyCaption(GridColumn column, string mainUnit, string unitFormat)
+        {
             // заголовок
             column.Caption = String.Format(column.Caption, mainUnit);
 
