@@ -807,6 +807,11 @@ namespace Resto.Framework.UI.Common
 
             foreach (var column in band.Columns.OfType<GridColumn>())
             {
+                if (column.DisplayFormat.FormatType != FormatType.Numeric)
+                {
+                    continue;
+                }
+
                 SetCurrencyCaption(column, mainUnit, unitFormat);
             }
         }
