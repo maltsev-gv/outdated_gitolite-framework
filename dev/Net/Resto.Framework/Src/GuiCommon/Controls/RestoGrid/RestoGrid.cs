@@ -833,11 +833,21 @@ namespace Resto.Framework.UI.Common
 
             var column = view.Columns[fieldName];
 
+            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            {
+                return;
+            }
+
             SetCurrencyCaption(column, mainUnit, unitFormat);
         }
 
         public void SetCurrencyCaption(GridColumn column, string mainUnit, string unitFormat)
         {
+            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            {
+                return;
+            }
+
             // заголовок
             column.Caption = String.Format(column.Caption, mainUnit);
 
