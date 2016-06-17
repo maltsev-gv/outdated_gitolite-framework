@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using BLToolkit.Aspects;
 using DevExpress.Utils;
 using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraEditors.Repository;
@@ -800,18 +801,18 @@ namespace Resto.Framework.UI.Common
             return res;
         }
 
-        public void SetCurrencyCaption(GridBand band, string mainUnit, string unitFormat)
+        public void SetCurrencyCaption([NotNull] GridBand band, string mainUnit, string unitFormat)
         {
+            if (band == null)
+            {
+                return;
+            }
+
             // заголовок
             band.Caption = String.Format(band.Caption, mainUnit);
 
             foreach (var column in band.Columns.OfType<GridColumn>())
             {
-                if (column.DisplayFormat.FormatType != FormatType.Numeric)
-                {
-                    continue;
-                }
-
                 SetCurrencyCaption(column, mainUnit, unitFormat);
             }
         }
@@ -833,17 +834,12 @@ namespace Resto.Framework.UI.Common
 
             var column = view.Columns[fieldName];
 
-            if (column.DisplayFormat.FormatType != FormatType.Numeric)
-            {
-                return;
-            }
-
             SetCurrencyCaption(column, mainUnit, unitFormat);
         }
 
-        public void SetCurrencyCaption(GridColumn column, string mainUnit, string unitFormat)
+        public void SetCurrencyCaption([NotNull] GridColumn column, string mainUnit, string unitFormat)
         {
-            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            if (column == null)
             {
                 return;
             }
@@ -857,6 +853,11 @@ namespace Resto.Framework.UI.Common
                 column.ToolTip = String.Format(column.ToolTip, mainUnit);
             }
 
+            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            {
+                return;
+            }
+
             // формат
             column.DisplayFormat.FormatType = FormatType.Numeric;
             column.DisplayFormat.FormatString = unitFormat;
@@ -867,6 +868,16 @@ namespace Resto.Framework.UI.Common
                 editor.Mask.UseMaskAsDisplayFormat = true;
                 editor.Mask.MaskType = MaskType.Numeric;
                 editor.Mask.EditMask = unitFormat;
+            }
+
+            SetCurrencySummary(column, unitFormat);
+        }
+
+        public void SetCurrencySummary([NotNull] GridColumn column, string unitFormat)
+        {
+            if (column == null)
+            {
+                return;
             }
 
             var summaryFormat = column.SummaryItem.DisplayFormat;
