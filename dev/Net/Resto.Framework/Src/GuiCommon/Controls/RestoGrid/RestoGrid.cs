@@ -20,6 +20,7 @@ using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
+using Resto.Framework.Common.Currency;
 using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
@@ -801,19 +802,26 @@ namespace Resto.Framework.UI.Common
             return res;
         }
 
-        public void SetCurrencyCaption([NotNull] GridBand band, string mainUnit, string unitFormat)
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// Изменения накладываются на все колонки band'а у которых DisplayFormat.FormatType = FormatType.Numeric
+        /// </summary>
+        public void SetDefaultCurrencyCaption([NotNull] GridBand band)
         {
             if (band == null)
             {
                 return;
             }
 
+            var mainUnit = CurrencyHelper.GuiCurrencyName;
+            var currencyFormat = CurrencyHelper.GetFormat();
+
             // заголовок
             band.Caption = String.Format(band.Caption, mainUnit);
 
             foreach (var column in band.Columns.OfType<GridColumn>())
             {
-                SetCurrencyCaption(column, mainUnit, unitFormat);
+                SetCurrencyCaption(column, mainUnit, currencyFormat);
             }
         }
 
@@ -821,9 +829,7 @@ namespace Resto.Framework.UI.Common
         /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
         /// </summary>
         /// <param name="fieldName">имя поля, текущей колонки</param>
-        /// <param name="mainUnit">имя валюты</param>
-        /// <param name="unitFormat">формат отображения значений</param>
-        public void SetCurrencyCaption(string fieldName, string mainUnit, string unitFormat)
+        public void SetDefaultCurrencyCaption(string fieldName)
         {
             var view = MainView as GridView;
 
@@ -834,10 +840,35 @@ namespace Resto.Framework.UI.Common
 
             var column = view.Columns[fieldName];
 
-            SetCurrencyCaption(column, mainUnit, unitFormat);
+            var mainUnit = CurrencyHelper.GuiCurrencyName;
+            var currencyFormat = CurrencyHelper.GetFormat();
+
+            SetCurrencyCaption(column, mainUnit, currencyFormat);
         }
 
-        public void SetCurrencyCaption([NotNull] GridColumn column, string mainUnit, string unitFormat)
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        public void SetDefaultCurrencyCaption([NotNull] GridColumn column)
+        {
+            if (column == null)
+            {
+                return;
+            }
+
+            var mainUnit = CurrencyHelper.GuiCurrencyName;
+            var currencyFormat = CurrencyHelper.GetFormat();
+
+            SetCurrencyCaption(column, mainUnit, currencyFormat);
+        }
+
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        /// <param name="column">колонка</param>
+        /// <param name="mainUnit">имя валюты</param>
+        /// <param name="currencyFormat">формат отображения значений</param>
+        public void SetCurrencyCaption([NotNull] GridColumn column, string mainUnit, string currencyFormat)
         {
             if (column == null)
             {
@@ -860,17 +891,17 @@ namespace Resto.Framework.UI.Common
 
             // формат
             column.DisplayFormat.FormatType = FormatType.Numeric;
-            column.DisplayFormat.FormatString = unitFormat;
+            column.DisplayFormat.FormatString = currencyFormat;
 
             var editor = column.ColumnEdit as RepositoryItemTextEdit;
             if (editor != null)
             {
                 editor.Mask.UseMaskAsDisplayFormat = true;
                 editor.Mask.MaskType = MaskType.Numeric;
-                editor.Mask.EditMask = unitFormat;
+                editor.Mask.EditMask = currencyFormat;
             }
 
-            SetCurrencySummary(column, unitFormat);
+            SetCurrencySummary(column, currencyFormat);
         }
 
         public void SetCurrencySummary([NotNull] GridColumn column, string unitFormat)
