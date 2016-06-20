@@ -8,7 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using BLToolkit.Aspects;
+using JetBrains.Annotations;
 using DevExpress.Utils;
 using DevExpress.XtraEditors.Mask;
 using DevExpress.XtraEditors.Repository;

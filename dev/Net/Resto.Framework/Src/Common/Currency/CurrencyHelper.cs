@@ -753,7 +753,6 @@ namespace Resto.Framework.Common.Currency
         /// Возвращает формат представления денежной единицы в строковом виде.
         /// Пример: nx, где x - точность округления взятая из текущих настроек корпорации.
         /// </summary>
-        /// <returns></returns>
         public static string GetFormat()
         {
             return "n" + GetMoneyPrecision();
