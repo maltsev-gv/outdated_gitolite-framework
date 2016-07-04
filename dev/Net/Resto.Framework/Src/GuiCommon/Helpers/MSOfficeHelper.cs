@@ -98,14 +98,6 @@ namespace Resto.Framework.UI.Common
         protected abstract string GetProgID();
 
         /// <summary>
-        /// Абстрактный метод получения расширения файлов для объекта MS Office.
-        /// Используется для проверки корректности передаваемых в параметрах имен файлов.
-        /// Должен быть реализован в потомках.
-        /// </summary>
-        /// <returns>Расширение файла, например для Excel это будет ".xls"</returns>
-        public abstract string GetFileExt();
-
-        /// <summary>
         /// Метод открытия документа MS Office
         /// </summary>
         /// <param name="fileName">Имя файла с документом</param>
@@ -297,17 +289,6 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Проверка расширения файла. Используется для проверки корректности параметров методов
-        /// </summary>
-        /// <param name="fileName">имя фалйа</param>
-        /// <returns>true/false в зависимости от принадлежности расширения</returns>
-        private bool CheckFileExt(string fileName)
-        {
-            var fileExt = Path.GetExtension(fileName).ToUpper();
-            return string.Compare(fileExt, GetFileExt().ToUpper(), StringComparison.Ordinal) == 0;
-        }
-
-        /// <summary>
         /// Проверка имени файла на существование и принадлежность к объекту данного типа (по расширению).
         /// Используется для проверки параметров функций
         /// </summary>
@@ -316,8 +297,6 @@ namespace Resto.Framework.UI.Common
         {
             if (String.IsNullOrEmpty(fileName))
                 throw new Exception("Invaild fileName argument");
-            if (!CheckFileExt(fileName))
-                throw new IOException("File '" + fileName + "' has invalid extension");
             if (!File.Exists(fileName))
                 throw new IOException("File '" + fileName + "' not found");
         }
