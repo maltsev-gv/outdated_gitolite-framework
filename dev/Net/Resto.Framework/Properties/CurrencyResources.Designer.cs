@@ -4741,7 +4741,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рубль iiko.NET.
+        ///   Looks up a localized string similar to бонусный рубль.
         /// </summary>
         public static string CurrencyConverterRubIikoNet1 {
             get {
@@ -4750,7 +4750,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рубля iiko.NET.
+        ///   Looks up a localized string similar to бонусного рубля.
         /// </summary>
         public static string CurrencyConverterRubIikoNet2 {
             get {
@@ -4759,7 +4759,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рублей iiko.NET.
+        ///   Looks up a localized string similar to бонусных рублей.
         /// </summary>
         public static string CurrencyConverterRubIikoNet3 {
             get {
@@ -4768,7 +4768,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рублях iiko.NET.
+        ///   Looks up a localized string similar to бонусных рублях.
         /// </summary>
         public static string CurrencyConverterRubIikoNet4 {
             get {
@@ -4777,7 +4777,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рубли iiko.NET.
+        ///   Looks up a localized string similar to бонусные рубли.
         /// </summary>
         public static string CurrencyConverterRubIikoNet5 {
             get {
@@ -4786,7 +4786,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рубли iiko.NET.
+        ///   Looks up a localized string similar to бонусные рубли.
         /// </summary>
         public static string CurrencyConverterRubIikoNetAccusativeMany {
             get {
@@ -4795,7 +4795,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рубль iiko.NET.
+        ///   Looks up a localized string similar to бонусный рубль.
         /// </summary>
         public static string CurrencyConverterRubIikoNetAccusativeOne {
             get {
@@ -4804,7 +4804,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рублям iiko.NET.
+        ///   Looks up a localized string similar to бонусным рублям.
         /// </summary>
         public static string CurrencyConverterRubIikoNetDativeMany {
             get {
@@ -4813,7 +4813,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рублю iiko.NET.
+        ///   Looks up a localized string similar to бонусному рублю.
         /// </summary>
         public static string CurrencyConverterRubIikoNetDativeOne {
             get {
@@ -4822,7 +4822,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рублями iiko.NET.
+        ///   Looks up a localized string similar to бонусными рублями.
         /// </summary>
         public static string CurrencyConverterRubIikoNetInstrumentalMany {
             get {
@@ -4831,7 +4831,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рублем iiko.NET.
+        ///   Looks up a localized string similar to бонусным рублем.
         /// </summary>
         public static string CurrencyConverterRubIikoNetInstrumentalOne {
             get {
@@ -4867,7 +4867,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to рубле iiko.NET.
+        ///   Looks up a localized string similar to бонусных рублях.
         /// </summary>
         public static string CurrencyConverterRubIikoNetPrepositionalOne {
             get {
@@ -5749,7 +5749,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривна iiko.NET.
+        ///   Looks up a localized string similar to бонусная гривна.
         /// </summary>
         public static string CurrencyConverterUahIikoNet1 {
             get {
@@ -5758,7 +5758,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривни iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривны.
         /// </summary>
         public static string CurrencyConverterUahIikoNet2 {
             get {
@@ -5767,7 +5767,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривней iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривной.
         /// </summary>
         public static string CurrencyConverterUahIikoNet3 {
             get {
@@ -5776,7 +5776,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривнах iiko.NET.
+        ///   Looks up a localized string similar to бонусных гривнах.
         /// </summary>
         public static string CurrencyConverterUahIikoNet4 {
             get {
@@ -5785,7 +5785,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривны iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривны.
         /// </summary>
         public static string CurrencyConverterUahIikoNet5 {
             get {
@@ -5794,7 +5794,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривны iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривны.
         /// </summary>
         public static string CurrencyConverterUahIikoNetAccusativeMany {
             get {
@@ -5803,7 +5803,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривна iiko.NET.
+        ///   Looks up a localized string similar to бонусная гривна.
         /// </summary>
         public static string CurrencyConverterUahIikoNetAccusativeOne {
             get {
@@ -5812,7 +5812,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривнам iiko.NET.
+        ///   Looks up a localized string similar to бонусным гривнам.
         /// </summary>
         public static string CurrencyConverterUahIikoNetDativeMany {
             get {
@@ -5821,7 +5821,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривне iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривне.
         /// </summary>
         public static string CurrencyConverterUahIikoNetDativeOne {
             get {
@@ -5830,7 +5830,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривнами iiko.NET.
+        ///   Looks up a localized string similar to бонусным гривнам.
         /// </summary>
         public static string CurrencyConverterUahIikoNetInstrumentalMany {
             get {
@@ -5839,7 +5839,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривной iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривной.
         /// </summary>
         public static string CurrencyConverterUahIikoNetInstrumentalOne {
             get {
@@ -5875,7 +5875,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to гривне iiko.NET.
+        ///   Looks up a localized string similar to бонусной гривне.
         /// </summary>
         public static string CurrencyConverterUahIikoNetPrepositionalOne {
             get {
@@ -7450,7 +7450,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Рубль iiko.NET.
+        ///   Looks up a localized string similar to Бонусный рубль.
         /// </summary>
         public static string RusRubIikoNetNumber {
             get {
@@ -7684,7 +7684,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Гривна iiko.NET.
+        ///   Looks up a localized string similar to Бонусная гривна.
         /// </summary>
         public static string UkrainianHryvniaIikoNetNumber {
             get {
