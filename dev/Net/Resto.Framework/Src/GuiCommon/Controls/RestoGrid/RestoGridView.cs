@@ -249,21 +249,9 @@ namespace Resto.Framework.UI.Common
             return new RestoGridViewPrintInfo(args);
         }
 
-        /// <summary>
-        /// Проверяет сменился ли фокус на строках данных.
-        /// Если фокус сменился генерируется событие <see cref="FocusedDataRecordChanged"/> и 
-        /// обновляем поле <see cref="currentFocusedDataRecord"/> 
-        /// </summary>
-        private void CheckChangeFocusedDataRecord(int focusedRowHandle, int prevFocusedRowHandle)
+        private void UpdateCurrentFocusedDataRecord(object record)
         {
-            var newFocusedDataRecord = GetFocusedRow();
-            if (Equals(newFocusedDataRecord, currentFocusedDataRecord))
-            {
-                return;
-            }
-            var eventArgs = new FocusedDataRecordChangedEventArgs(newFocusedDataRecord, currentFocusedDataRecord, focusedRowHandle, prevFocusedRowHandle);
-            RaiseFocusedDataRecordChanged(eventArgs);
-            currentFocusedDataRecord = newFocusedDataRecord;
+            currentFocusedDataRecord = record;
         }
 
         #endregion Methods
@@ -272,12 +260,10 @@ namespace Resto.Framework.UI.Common
 
         void RestoGridView_StartGrouping(object sender, EventArgs e)
         {
-            //BeginDataUpdate();
         }
 
         void RestoGridView_EndGrouping(object sender, EventArgs e)
         {
-            //EndDataUpdate();
         }
 
         void RestoGridView_EndSorting(object sender, EventArgs e)
@@ -291,12 +277,14 @@ namespace Resto.Framework.UI.Common
 
         private void RestoGridView_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
         {
-            CheckChangeFocusedDataRecord(e.FocusedRowHandle, e.PrevFocusedRowHandle);
+            this.CheckChangeFocusedDataRecord(GetFocusedRow(), currentFocusedDataRecord, 
+                e.FocusedRowHandle, e.PrevFocusedRowHandle, RaiseFocusedDataRecordChanged, UpdateCurrentFocusedDataRecord);
         }
 
         private void RestoGridView_ColumnFilterChanged(object sender, EventArgs e)
         {
-            CheckChangeFocusedDataRecord(FocusedRowHandle, FocusedRowHandle);
+            this.CheckChangeFocusedDataRecord(GetFocusedRow(), currentFocusedDataRecord, 
+                FocusedRowHandle, FocusedRowHandle, RaiseFocusedDataRecordChanged, UpdateCurrentFocusedDataRecord);
         }
 
         #endregion

@@ -437,6 +437,27 @@ namespace Resto.Framework.UI.Common
             RestoGrid.UpdateGroupPanelText(gridView);
         }
 
+        /// <summary>
+        /// Проверяет сменился ли фокус на строках данных.
+        /// Если фокус сменился генерируется событие <see cref="FocusedDataRecordChanged"/> и 
+        /// обновляем поле <see cref="currentFocusedDataRecord"/> 
+        /// </summary>
+        internal static void CheckChangeFocusedDataRecord(this GridView gridView, object focusedDataRecord,
+            object prevFocusedDataRecord, int focusedRowHandle, int prevFocusedRowHandle, 
+            Action<FocusedDataRecordChangedEventArgs> riseEvent, [NotNull] Action<object> updateCurrentRecord)
+        {
+            if (Equals(focusedDataRecord, prevFocusedDataRecord))
+            {
+                return;
+            }
+            var eventArgs = new FocusedDataRecordChangedEventArgs(focusedDataRecord, prevFocusedDataRecord, focusedRowHandle, prevFocusedRowHandle);
+            if (riseEvent != null)
+            {
+                riseEvent(eventArgs);
+            }
+            updateCurrentRecord(focusedDataRecord);
+        }
+
         #endregion
     }
 }
