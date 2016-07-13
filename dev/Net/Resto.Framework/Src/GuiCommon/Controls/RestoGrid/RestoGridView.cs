@@ -23,6 +23,11 @@ namespace Resto.Framework.UI.Common
         private bool allowPaste;
         private bool allowCut;
 
+        /// <summary>
+        /// Текущая строка данных на которой находится фокус
+        /// </summary>
+        private object currentFocusedDataRecord;
+
         #endregion Data members
 
         #region Properties
@@ -64,6 +69,12 @@ namespace Resto.Framework.UI.Common
 
         public event RowCellStyleEventHandler AfterRowCellStyle;
 
+        /// <summary>
+        /// Событие смены фокуса на строках данных. Предпочтительнее использовать его вместо <see cref="FocusedRowChanged"/>.
+        /// Подробности в задаче RMS-41823
+        /// </summary>
+        public event EventHandler<FocusedDataRecordChangedEventArgs> FocusedDataRecordChanged;
+
         #endregion
 
         #region Constructor
@@ -72,8 +83,8 @@ namespace Resto.Framework.UI.Common
             : base(grid)
         {
             EndSorting += RestoGridView_EndSorting;
-            EndGrouping += RestoGridView_EndGrouping;
-            StartGrouping += RestoGridView_StartGrouping;
+            FocusedRowChanged += RestoGridView_FocusedRowChanged;
+            ColumnFilterChanged += RestoGridView_ColumnFilterChanged;
         }
 
         public RestoGridView() 
@@ -93,28 +104,20 @@ namespace Resto.Framework.UI.Common
             }
         }
 
+        /// <summary>
+        /// Оповещает подписчиков о событии <see cref="FocusedDataRecordChanged"/>
+        /// </summary>
+        public void RaiseFocusedDataRecordChanged(FocusedDataRecordChangedEventArgs e)
+        {
+            if (FocusedDataRecordChanged != null)
+            {
+                FocusedDataRecordChanged(this, e);
+            }
+        }
+
         protected override GridColumnCollection CreateColumnCollection()
         {
             return new RestoGridColumnCollection(this);
-        }
-
-        void RestoGridView_StartGrouping(object sender, EventArgs e)
-        {
-            //BeginDataUpdate();
-        }
-
-        void RestoGridView_EndGrouping(object sender, EventArgs e)
-        {
-            //EndDataUpdate();
-        }
-
-        void RestoGridView_EndSorting(object sender, EventArgs e)
-        {
-            // Если указана дополнительная сортировка - применяем
-            if (IdColumns != null)
-            {
-                AdditionalSort();
-            }
         }
 
         /// <summary>
@@ -244,7 +247,37 @@ namespace Resto.Framework.UI.Common
             return new RestoGridViewPrintInfo(args);
         }
 
+        private void UpdateCurrentFocusedDataRecord(object record)
+        {
+            currentFocusedDataRecord = record;
+        }
+
         #endregion Methods
+
+        #region Event Handlers
+
+        void RestoGridView_EndSorting(object sender, EventArgs e)
+        {
+            // Если указана дополнительная сортировка - применяем
+            if (IdColumns != null)
+            {
+                AdditionalSort();
+            }
+        }
+
+        private void RestoGridView_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)
+        {
+            this.CheckChangeFocusedDataRecord(GetFocusedRow(), currentFocusedDataRecord, 
+                e.FocusedRowHandle, e.PrevFocusedRowHandle, RaiseFocusedDataRecordChanged, UpdateCurrentFocusedDataRecord);
+        }
+
+        private void RestoGridView_ColumnFilterChanged(object sender, EventArgs e)
+        {
+            this.CheckChangeFocusedDataRecord(GetFocusedRow(), currentFocusedDataRecord, 
+                FocusedRowHandle, FocusedRowHandle, RaiseFocusedDataRecordChanged, UpdateCurrentFocusedDataRecord);
+        }
+
+        #endregion
 
         #region Implementation
         /// <summary>
@@ -305,6 +338,5 @@ namespace Resto.Framework.UI.Common
         }
 
         #endregion Implementation
-
     }
 }
