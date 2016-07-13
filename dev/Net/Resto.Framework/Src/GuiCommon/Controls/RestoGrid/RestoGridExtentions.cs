@@ -444,16 +444,16 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         internal static void CheckChangeFocusedDataRecord(this GridView gridView, object focusedDataRecord,
             object prevFocusedDataRecord, int focusedRowHandle, int prevFocusedRowHandle, 
-            Action<FocusedDataRecordChangedEventArgs> riseEvent, [NotNull] Action<object> updateCurrentRecord)
+            Action<FocusedDataRecordChangedEventArgs> raiseEvent, [NotNull] Action<object> updateCurrentRecord)
         {
             if (Equals(focusedDataRecord, prevFocusedDataRecord))
             {
                 return;
             }
             var eventArgs = new FocusedDataRecordChangedEventArgs(focusedDataRecord, prevFocusedDataRecord, focusedRowHandle, prevFocusedRowHandle);
-            if (riseEvent != null)
+            if (raiseEvent != null)
             {
-                riseEvent(eventArgs);
+                raiseEvent(eventArgs);
             }
             updateCurrentRecord(focusedDataRecord);
         }
