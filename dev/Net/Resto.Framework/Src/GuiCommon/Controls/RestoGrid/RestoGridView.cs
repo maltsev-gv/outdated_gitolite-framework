@@ -83,8 +83,6 @@ namespace Resto.Framework.UI.Common
             : base(grid)
         {
             EndSorting += RestoGridView_EndSorting;
-            EndGrouping += RestoGridView_EndGrouping;
-            StartGrouping += RestoGridView_StartGrouping;
             FocusedRowChanged += RestoGridView_FocusedRowChanged;
             ColumnFilterChanged += RestoGridView_ColumnFilterChanged;
         }
@@ -257,14 +255,6 @@ namespace Resto.Framework.UI.Common
         #endregion Methods
 
         #region Event Handlers
-
-        void RestoGridView_StartGrouping(object sender, EventArgs e)
-        {
-        }
-
-        void RestoGridView_EndGrouping(object sender, EventArgs e)
-        {
-        }
 
         void RestoGridView_EndSorting(object sender, EventArgs e)
         {
