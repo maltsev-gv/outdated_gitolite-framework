@@ -641,6 +641,9 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.designer.cs">
       <DependentUpon>FieldChooser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\FocusedDataRecordChangedEventArgs.cs">
+      <DependentUpon>RestoGridView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewState.cs">
       <DependentUpon>RestoGridView.cs</DependentUpon>
     </Compile>
