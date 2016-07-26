@@ -103,6 +103,18 @@ namespace Resto.Framework.Common.Phone
             return phone.TrimSafe();
         }
 
+        public static string NormalizeWithCountryCodeReplacement([NotNull] string phone, [NotNull] string cultureName,
+            [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode, [NotNull] string countryCodeReplacement)
+        {
+            var normalizedPhone = Normalize(phone, cultureName, cityCode, cafeSetupCountryCode);
+            var normalizedCountryCode = GetNormalizedCountryCode(cafeSetupCountryCode, cultureName);
+            if (normalizedCountryCode != null && normalizedPhone.StartsWith(normalizedCountryCode))
+            {
+                return countryCodeReplacement + normalizedPhone.Substring(normalizedCountryCode.Length);
+            }
+            return normalizedPhone;
+        }
+
         /// <summary>
         /// Возвращает признак того, является ли номер <paramref name="phone"/> валидным телефонным номером 
         /// в международном формате либо коротким номером (при условии, что задан код города и страны).
@@ -230,7 +242,8 @@ namespace Resto.Framework.Common.Phone
         /// <summary>
         /// Пытается нормализовать код страны <paramref name="countryCode"/>.
         /// </summary>
-        private static string GetNormalizedCountryCode(string countryCode, string cultureName)
+        [CanBeNull]
+        private static string GetNormalizedCountryCode([CanBeNull] string countryCode, string cultureName)
         {
             if (countryCode == "8" && IsRussianUser(cultureName))
             {
