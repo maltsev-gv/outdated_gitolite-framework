@@ -902,6 +902,7 @@ namespace Resto.Framework.UI.Common
             }
 
             SetCurrencySummary(column, currencyFormat);
+            SetGroupCurrencySummary(column, currencyFormat);
         }
 
         public void SetCurrencySummary([NotNull] GridColumn column, string unitFormat)
@@ -916,6 +917,34 @@ namespace Resto.Framework.UI.Common
             {
                 var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
                 column.SummaryItem.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+            }
+        }
+
+        private void SetGroupCurrencySummary([NotNull] GridColumn column, string unitFormat)
+        {
+            foreach (var view in Views)
+            {
+                var gridView = view as GridView;
+                if (gridView == null || gridView.GroupSummary.IsEmpty())
+                {
+                    continue;
+                }
+                foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
+                {
+                    if (summary.FieldName != column.FieldName)
+                    {
+                        continue;
+                    }
+
+                    var summaryFormat = summary.DisplayFormat;
+                    if (summaryFormat.IsNullOrEmpty())
+                    {
+                        continue;
+                    }
+
+                    var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+                    summary.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+                }
             }
         }
 
