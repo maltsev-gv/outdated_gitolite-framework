@@ -56,6 +56,7 @@ namespace Resto.Framework.UI.Common
         #region Data Members
 
         private readonly string name;
+        private readonly string caption;
         private readonly ToStringHandler handler;
         private readonly int? width = null;
         private readonly HorzAlignment alignment = HorzAlignment.Default;
@@ -67,57 +68,121 @@ namespace Resto.Framework.UI.Common
 
         #region Constructors
 
-        public CompletionColumn(string name, ToStringHandler handler)
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        public CompletionColumn(string name, string caption, ToStringHandler handler)
         {
             if (handler == null)
                 throw new NullReferenceException("handler == null");
 
             this.name = name;
+            this.caption = caption;
             this.handler = handler;
         }
 
-        public CompletionColumn(string name, ToStringHandler handler, bool searchable)
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        /// <param name="searchable">true - если по колонке необходимо производить поиск.</param>
+        public CompletionColumn(string name, string caption, ToStringHandler handler, bool searchable)
         {
             this.name = name;
+            this.caption = caption;
             this.handler = handler;
             this.searchable = searchable;
         }
 
-        public CompletionColumn(string name, int? width, ToStringHandler handler)
-            : this(name, handler)
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="width">Ширина колонки.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        public CompletionColumn(string name, string caption, int? width, ToStringHandler handler)
+            : this(name, caption, handler)
         {
             this.width = width;
         }
 
-        public CompletionColumn(string name, int? width, ToStringHandler handler, HorzAlignment alignment)
-            : this(name, width, handler)
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="width">Ширина колонки.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        /// <param name="alignment">Выравнивание данных в колонке.</param>
+        public CompletionColumn(string name, string caption, int? width, ToStringHandler handler, HorzAlignment alignment)
+            : this(name, caption, width, handler)
         {
             this.alignment = alignment;
         }
 
-        public CompletionColumn(string name, ToStringHandler handler, int? width, bool searchable)
-            : this(name, width, handler)
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        /// <param name="width">Ширина колонки.</param>
+        /// <param name="searchable">true - если по колонке необходимо производить поиск.</param>
+        public CompletionColumn(string name, string caption, ToStringHandler handler, int? width, bool searchable)
+            : this(name, caption, width, handler)
         {
             this.searchable = searchable;
         }
 
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        /// <param name="sortOrder">Порядок сортировки в столбце.</param>
+        /// <param name="valueType">Тип отображаемых данных.</param>
         public CompletionColumn(
             string name,
+            string caption,
             ToStringHandler handler,
             CompletionSortOrder sortOrder,
-            CompletionValueType valueType) : this(name, null, handler)
+            CompletionValueType valueType) : this(name, caption, null, handler)
         {
             this.sortOrder = sortOrder;
             this.valueType = valueType;
         }
 
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="name">Имя колонки. Нигде в UI не отображается, используется только для уникальной идентификации колонки в CompletionModel. 
+        /// ВАЖНО: не должно совпадать с именами свойств отображаемых в комплишине.</param>
+        /// <param name="caption">>Отображаемый в UI заголовок колонки.</param>
+        /// <param name="alignment">Выравнивание данных в колонке.</param>
+        /// <param name="handler">Хэндлер для получения значений, списка данных текущей колонки.</param>
+        /// <param name="sortOrder">Порядок сортировки в столбце.</param>
+        /// <param name="valueType">Тип отображаемых данных.</param>
         public CompletionColumn(
             string name,
+            string caption,
             HorzAlignment alignment,
             ToStringHandler handler,
             CompletionSortOrder sortOrder,
             CompletionValueType valueType)
-            : this(name, handler, sortOrder, valueType)
+            : this(name, caption, handler, sortOrder, valueType)
         {
             this.alignment = alignment;
         }
@@ -138,6 +203,11 @@ namespace Resto.Framework.UI.Common
         public string Name
         {
             get { return name; }
+        }
+
+        public string Caption
+        {
+            get { return caption; }
         }
 
         public HorzAlignment Alignment

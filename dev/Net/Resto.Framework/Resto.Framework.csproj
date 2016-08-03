@@ -641,6 +641,9 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\FieldChooser.designer.cs">
       <DependentUpon>FieldChooser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\FocusedDataRecordChangedEventArgs.cs">
+      <DependentUpon>RestoGridView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\GridViewState.cs">
       <DependentUpon>RestoGridView.cs</DependentUpon>
     </Compile>
@@ -996,6 +999,7 @@
     <Compile Include="Src\WcfCommon\Internationalization\WSI18N.cs" />
     <Compile Include="Src\WcfCommon\ServiceCaller.cs" />
     <Compile Include="Src\Web\UrlShortener.cs" />
+    <Compile Include="Src\Common\WinApi.SecurityToken.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Bindings.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\Focusable.cs" />
     <Compile Include="Src\WpfCommon\AttachedServices\DynamicSortings.cs" />
