@@ -56,6 +56,15 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public const string EXTENDED = "extended";
 
+        /// <summary>
+        /// Шаблон для замены формата вывода параметра в строке итогов.
+        /// 
+        /// Например если формат строки итогов имеет вид "Итого: {0:n2} штук.", 
+        /// а нам нужно вывести число с точностью до 4 знака, 
+        /// то после применения regex.Replace(summaryFormat, "{0:n4}") формат строки итогов примет вид "Итого: {0:n4} штук."
+        /// </summary>
+        private readonly Regex regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+
         #endregion
 
         #region Shared Members
@@ -929,6 +938,8 @@ namespace Resto.Framework.UI.Common
                 {
                     continue;
                 }
+
+                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
                 foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
                 {
                     if (summary.FieldName != column.FieldName)
@@ -942,7 +953,7 @@ namespace Resto.Framework.UI.Common
                         continue;
                     }
 
-                    var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+                    
                     summary.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
                 }
             }
