@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using Resto.Framework.Properties;
 using System.Globalization;
+using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Currency
 {
@@ -233,6 +234,19 @@ namespace Resto.Framework.Common.Currency
             return info.GetSeniorCase(type.Value, culture);
         }
 
+        public static decimal GetSumInAdditionalCurrency([NotNull] this ICurrency additionalCurrency, decimal additionalCurrencyRate, decimal currentCurrencySum)
+        {
+            if (additionalCurrency == null)
+                throw new ArgumentNullException("additionalCurrency");
+
+            return (currentCurrencySum / additionalCurrencyRate).CurrencySpecificMoneyFloor(additionalCurrency);
+        }
+
+        public static decimal GetSumInCurrentCurrency(decimal additionalCurrencyRate, decimal additionalCurrencySum)
+        {
+            return (additionalCurrencyRate * additionalCurrencySum).CurrencySpecificMoneyRound();
+        }
+
         /// <summary>
         /// Преобразует число и возвращает его в строковой(печатной) форме.
         /// Эта функция используется при оформлении печатных форм для которых в нормативной документации
@@ -256,6 +270,11 @@ namespace Resto.Framework.Common.Currency
             return MoneyToString(value, info.Male,
                                  info.GetSeniorCase(Case.NominativeOne, null), info.GetSeniorCase(Case.GenetiveOne, null), info.GetSeniorCase(Case.GenetiveMany, null),
                                  info.GetJuniorCase(Case.NominativeOne, null), info.GetJuniorCase(Case.GenetiveOne, null), info.GetJuniorCase(Case.GenetiveMany, null));
+        }
+
+        public static decimal GetMinimalCurrencyValue(this ICurrency currency)
+        {
+            return currency.MinimumDenomination != 0 ? currency.MinimumDenomination : (decimal)Math.Pow(10, -currency.FractionalPartLength());
         }
 
         /// <summary>
@@ -354,6 +373,11 @@ namespace Resto.Framework.Common.Currency
         public static decimal CurrencySpecificMoneyRound(this decimal money, ICurrency currency)
         {
             return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
+        }
+
+        public static decimal CurrencySpecificMoneyFloor(this decimal money, ICurrency currency)
+        {
+            return money.MoneyFloor(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
         /// <summary>
