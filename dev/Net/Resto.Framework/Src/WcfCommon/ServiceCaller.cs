@@ -70,12 +70,19 @@ namespace Resto.Framework.Src.WcfCommon
         }
 
         public static TResult Call<TServiceContract, TResult>([NotNull] Func<TServiceContract, TResult> serviceCall,
-            [CanBeNull] string hostName, [CanBeNull] string endpointDnsIdentity, [CanBeNull] string userName, [CanBeNull] string password, TimeSpan? timeout)
+            [CanBeNull] string hostName,
+            [CanBeNull] string endpointDnsIdentity,
+            [CanBeNull] string userName,
+            [CanBeNull] string password,
+            TimeSpan? timeout,
+            [CanBeNull] string endpointConfigurationName = null)
             where TServiceContract : class
         {
             if (serviceCall == null)
                 throw new ArgumentNullException("serviceCall");
-            var service = GetService<TServiceContract>(hostName, endpointDnsIdentity, userName, password);
+
+            var configName = string.IsNullOrWhiteSpace(endpointConfigurationName) ? typeof(TServiceContract).Name : endpointConfigurationName;
+            var service = GetService<TServiceContract>(hostName, endpointDnsIdentity, userName, password, configName);
 
             var clientChannel = (IClientChannel)service;
             if (timeout != null)
@@ -104,27 +111,33 @@ namespace Resto.Framework.Src.WcfCommon
 
         #region channel factory
 
-        private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string endpointDnsIdentity, 
-            [CanBeNull] string userName, [CanBeNull] string password) where TServiceContract : class
+        private static TServiceContract GetService<TServiceContract>([CanBeNull] string hostName, [CanBeNull] string endpointDnsIdentity,
+            [CanBeNull] string userName, [CanBeNull] string password, [NotNull] string endpointConfigurationName)
+            where TServiceContract : class
         {
-            var channelFactory = GetChannelFactory<TServiceContract>(hostName, endpointDnsIdentity, userName, password);
+            var channelFactory = GetChannelFactory<TServiceContract>(hostName, endpointDnsIdentity, userName, password, endpointConfigurationName);
             return channelFactory.CreateChannel();
         }
 
         private static ChannelFactory<TServiceContract> GetChannelFactory<TServiceContract>([CanBeNull] string hostName,
-            [CanBeNull] string endpointDnsIdentity, [CanBeNull] string userName, [CanBeNull] string password) where TServiceContract : class
+            [CanBeNull] string endpointDnsIdentity,
+            [CanBeNull] string userName,
+            [CanBeNull] string password,
+            [NotNull] string endpointConfigurationName)
+            where TServiceContract : class
         {
-            var connectionInfo = new ConnectionInfo(typeof(TServiceContract), hostName, userName, password);
+            var connectionInfo = new ConnectionInfo(typeof(TServiceContract), hostName, userName, password, endpointConfigurationName);
 
             return (ChannelFactory<TServiceContract>)ChannelFactoryCache.GetOrAdd(
                 connectionInfo,
                 type =>
                 {
-                    var channelFactory = new ChannelFactory<TServiceContract>(typeof(TServiceContract).Name);
+                    var channelFactory = new ChannelFactory<TServiceContract>(endpointConfigurationName);
                     // невозможно добавить internationalization как behaviorExtensions через конфиг
                     // bug: http://connect.microsoft.com/wcf/feedback/details/216431/wcf-fails-to-find-custom-behaviorextensionelement-if-type-attribute-doesnt-match-exactly
                     if (!channelFactory.Endpoint.Behaviors.Contains(typeof(InternationalizationBehavior)))
                         channelFactory.Endpoint.Behaviors.Add(new InternationalizationBehavior());
+
                     // add credentials if specified
                     if (userName != null)
                     {
@@ -142,16 +155,16 @@ namespace Resto.Framework.Src.WcfCommon
 
                         var defaultAddress = channelFactory.Endpoint.Address;
                         var actualUriBuilder = new UriBuilder(defaultAddress.Uri)
-                            {
-                                Host = actualUri.IsAbsoluteUri ? actualUri.Host : actualUri.ToString()
-                            };
+                        {
+                            Host = actualUri.IsAbsoluteUri ? actualUri.Host : actualUri.ToString()
+                        };
                         var builder = string.IsNullOrEmpty(endpointDnsIdentity)
-                                          ? new EndpointAddressBuilder(defaultAddress) {Uri = actualUriBuilder.Uri}
-                                          : new EndpointAddressBuilder(defaultAddress)
-                                              {
-                                                  Uri = actualUriBuilder.Uri,
-                                                  Identity = EndpointIdentity.CreateDnsIdentity(endpointDnsIdentity)
-                                              };
+                            ? new EndpointAddressBuilder(defaultAddress) {Uri = actualUriBuilder.Uri}
+                            : new EndpointAddressBuilder(defaultAddress)
+                            {
+                                Uri = actualUriBuilder.Uri,
+                                Identity = EndpointIdentity.CreateDnsIdentity(endpointDnsIdentity)
+                            };
                         channelFactory.Endpoint.Address = builder.ToEndpointAddress();
                     }
                     channelFactory.Open();
@@ -173,7 +186,10 @@ namespace Resto.Framework.Src.WcfCommon
             [CanBeNull]
             private string Password { get; set; }
 
-            public ConnectionInfo([NotNull] Type contract, string hostName, string userName, string password)
+            [NotNull]
+            private string EndpointConfigurationName { get; set; }
+
+            public ConnectionInfo([NotNull] Type contract, string hostName, string userName, string password, string endpointConfigurationName)
             {
                 if (contract == null)
                     throw new ArgumentNullException("contract");
@@ -181,6 +197,7 @@ namespace Resto.Framework.Src.WcfCommon
                 HostName = hostName;
                 UserName = userName;
                 Password = password;
+                EndpointConfigurationName = endpointConfigurationName;
             }
 
             #region Equality members
@@ -188,9 +205,10 @@ namespace Resto.Framework.Src.WcfCommon
             private bool Equals(ConnectionInfo other)
             {
                 return Contract == other.Contract
-                    && string.Equals(HostName, other.HostName)
-                    && string.Equals(UserName, other.UserName)
-                    && string.Equals(Password, other.Password);
+                       && string.Equals(HostName, other.HostName)
+                       && string.Equals(UserName, other.UserName)
+                       && string.Equals(Password, other.Password)
+                       && string.Equals(EndpointConfigurationName, other.EndpointConfigurationName);
             }
 
             public override bool Equals(object obj)
@@ -207,9 +225,10 @@ namespace Resto.Framework.Src.WcfCommon
                 unchecked
                 {
                     var hashCode = Contract.GetHashCode();
-                    hashCode = (hashCode * 397) ^ (HostName != null ? HostName.GetHashCode() : 0);
-                    hashCode = (hashCode * 397) ^ (UserName != null ? UserName.GetHashCode() : 0);
-                    hashCode = (hashCode * 397) ^ (Password != null ? Password.GetHashCode() : 0);
+                    hashCode = (hashCode*397) ^ (HostName != null ? HostName.GetHashCode() : 0);
+                    hashCode = (hashCode*397) ^ (UserName != null ? UserName.GetHashCode() : 0);
+                    hashCode = (hashCode*397) ^ (Password != null ? Password.GetHashCode() : 0);
+                    hashCode = (hashCode*397) ^ EndpointConfigurationName.GetHashCode();
                     return hashCode;
                 }
             }
