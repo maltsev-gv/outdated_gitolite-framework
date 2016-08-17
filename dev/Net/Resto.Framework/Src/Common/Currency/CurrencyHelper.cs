@@ -356,6 +356,11 @@ namespace Resto.Framework.Common.Currency
             return money.MoneyRound(currency.FractionalPartLength(), currency.MinimumDenomination);
         }
 
+        public static decimal MoneyPrecisionMoneyRound(this decimal money)
+        {
+            return money.MoneyRound(GetMoneyPrecision(), 0);
+        }
+
         /// <summary>
         /// Корректирует суммы массива sums так, чтобы sums.Sum() оказалась равной expectedSum и округлена в соответствии с длиной дробной части текущей валюты, 
         /// и каждый из элементов был округлен в соответствии с длиной дробной части текущей валюты
@@ -697,7 +702,6 @@ namespace Resto.Framework.Common.Currency
             return r.ToString();
         }
 
-
         /// <summary>
         /// Преобразует число в строку денежного представления прописью.
         /// </summary>
@@ -743,6 +747,38 @@ namespace Resto.Framework.Common.Currency
 
             if (r.Length != 0) r.Append(" ");
             return r.ToString();
+        }
+
+        /// <summary>
+        /// Возвращает формат представления денежной единицы в строковом виде.
+        /// Пример: nx, где x - точность округления взятая из текущих настроек корпорации.
+        /// </summary>
+        public static string GetFormat()
+        {
+            return "n" + GetMoneyPrecision();
+        }
+
+        /// <summary>
+        /// Возвращает шаблон представления денежной единицы в строковом виде в числовом формате.
+        /// Пример: {0:nx}, где x - точность округления взятая из текущих настроек корпорации.
+        /// </summary>
+        public static string GetFormatLayout()
+        {
+            return "{0:" + GetFormat() + "}";
+        }
+
+        /// <summary>
+        /// Возвращает шаблон представления денежной единицы в строковом виде в денежном формате.
+        /// Пример: {0:Cx}, где x - точность округления взятая из текущих настроек корпорации.
+        /// </summary>
+        public static string GetCurrencyFormatLayout()
+        {
+            return "{0:C" + GetMoneyPrecision() + "}";
+        }
+
+        public static int GetMoneyPrecision()
+        {
+            return CurrencyProvider.MoneyPrecision;
         }
 
         private static long GetReminder(decimal val)

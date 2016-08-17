@@ -6,8 +6,12 @@ using System.Drawing;
 using System.Drawing.Text;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using JetBrains.Annotations;
 using DevExpress.Utils;
+using DevExpress.XtraEditors.Mask;
+using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Registrator;
@@ -16,6 +20,7 @@ using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Resto.Framework.Common;
+using Resto.Framework.Common.Currency;
 using Resto.Framework.GuiCommon.Controls;
 using Resto.Framework.Properties;
 
@@ -50,6 +55,15 @@ namespace Resto.Framework.UI.Common
         /// Tag расширенного режима
         /// </summary>
         public const string EXTENDED = "extended";
+
+        /// <summary>
+        /// Шаблон для замены формата вывода параметра в строке итогов.
+        /// 
+        /// Например если формат строки итогов имеет вид "Итого: {0:n2} штук.", 
+        /// а нам нужно вывести число с точностью до 4 знака, 
+        /// то после применения regex.Replace(summaryFormat, "{0:n4}") формат строки итогов примет вид "Итого: {0:n4} штук."
+        /// </summary>
+        private readonly Regex regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
 
         #endregion
 
@@ -798,24 +812,149 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
-        /// Устанавливает заголовок и tooltip колонки, с учётом текущей настройки валюты в системе.
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// Изменения накладываются на все колонки band'а у которых DisplayFormat.FormatType = FormatType.Numeric
+        /// </summary>
+        public void SetDefaultCurrencyCaption([NotNull] GridBand band)
+        {
+            if (band == null)
+            {
+                return;
+            }
+
+            var mainUnit = CurrencyHelper.GuiCurrencyName;
+            var currencyFormat = CurrencyHelper.GetFormat();
+
+            // заголовок
+            band.Caption = String.Format(band.Caption, mainUnit);
+
+            foreach (var column in band.Columns.OfType<GridColumn>())
+            {
+                SetCurrencyCaption(column, mainUnit, currencyFormat);
+            }
+        }
+
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
         /// </summary>
         /// <param name="fieldName">имя поля, текущей колонки</param>
-        /// <param name="mainUnit">имя валюты</param>
-        public void SetCurrencyCaption(string fieldName, string mainUnit)
+        public void SetDefaultCurrencyCaption(string fieldName)
         {
             var view = MainView as GridView;
 
-            if (view != null && view.Columns.Count > 0)
+            if (view == null || view.Columns.Count <= 0 || view.Columns.ColumnByFieldName(fieldName) == null)
             {
-                if (view.Columns.ColumnByFieldName(fieldName) != null)
-                {
-                    view.Columns[fieldName].Caption = String.Format(view.Columns[fieldName].Caption, mainUnit);
+                return;
+            }
 
-                    if (!string.IsNullOrEmpty(view.Columns[fieldName].ToolTip))
+            var column = view.Columns[fieldName];
+
+            var mainUnit = CurrencyHelper.GuiCurrencyName;
+            var currencyFormat = CurrencyHelper.GetFormat();
+
+            SetCurrencyCaption(column, mainUnit, currencyFormat);
+        }
+
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        public void SetDefaultCurrencyCaption([NotNull] GridColumn column)
+        {
+            if (column == null)
+            {
+                return;
+            }
+
+            var mainUnit = CurrencyHelper.GuiCurrencyName;
+            var currencyFormat = CurrencyHelper.GetFormat();
+
+            SetCurrencyCaption(column, mainUnit, currencyFormat);
+        }
+
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        /// <param name="column">колонка</param>
+        /// <param name="mainUnit">имя валюты</param>
+        /// <param name="currencyFormat">формат отображения значений</param>
+        public void SetCurrencyCaption([NotNull] GridColumn column, string mainUnit, string currencyFormat)
+        {
+            if (column == null)
+            {
+                return;
+            }
+
+            // заголовок
+            column.Caption = String.Format(column.Caption, mainUnit);
+
+            // тултип
+            if (!string.IsNullOrEmpty(column.ToolTip))
+            {
+                column.ToolTip = String.Format(column.ToolTip, mainUnit);
+            }
+
+            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            {
+                return;
+            }
+
+            // формат
+            column.DisplayFormat.FormatType = FormatType.Numeric;
+            column.DisplayFormat.FormatString = currencyFormat;
+
+            var editor = column.ColumnEdit as RepositoryItemTextEdit;
+            if (editor != null)
+            {
+                editor.Mask.UseMaskAsDisplayFormat = true;
+                editor.Mask.MaskType = MaskType.Numeric;
+                editor.Mask.EditMask = currencyFormat;
+            }
+
+            SetCurrencySummary(column, currencyFormat);
+            SetGroupCurrencySummary(column, currencyFormat);
+        }
+
+        public void SetCurrencySummary([NotNull] GridColumn column, string unitFormat)
+        {
+            if (column == null)
+            {
+                return;
+            }
+
+            var summaryFormat = column.SummaryItem.DisplayFormat;
+            if (!summaryFormat.IsNullOrWhiteSpace())
+            {
+                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+                column.SummaryItem.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+            }
+        }
+
+        private void SetGroupCurrencySummary([NotNull] GridColumn column, string unitFormat)
+        {
+            foreach (var view in Views)
+            {
+                var gridView = view as GridView;
+                if (gridView == null || gridView.GroupSummary.IsEmpty())
+                {
+                    continue;
+                }
+
+                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+                foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
+                {
+                    if (summary.FieldName != column.FieldName)
                     {
-                        view.Columns[fieldName].ToolTip = String.Format(view.Columns[fieldName].ToolTip, mainUnit);
+                        continue;
                     }
+
+                    var summaryFormat = summary.DisplayFormat;
+                    if (summaryFormat.IsNullOrEmpty())
+                    {
+                        continue;
+                    }
+
+                    
+                    summary.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
                 }
             }
         }
