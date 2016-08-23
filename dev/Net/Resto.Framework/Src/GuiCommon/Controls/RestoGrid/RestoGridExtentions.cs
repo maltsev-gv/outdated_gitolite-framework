@@ -411,6 +411,22 @@ namespace Resto.Framework.UI.Common
         }
 
         /// <summary>
+        /// Добавляет стиль к шрифту. При этом уже назначенные стили не затрагиваются.
+        /// </summary>
+        public static void AddStyle(this RowCellStyleEventArgs e, FontStyle style)
+        {
+            e.Appearance.AddStyle(style);
+        }
+
+        /// <summary>
+        /// Добавляет стиль к шрифту. При этом уже назначенные стили не затрагиваются.
+        /// </summary>
+        public static void AddStyle(this AppearanceObject appearance, FontStyle style)
+        {
+            appearance.Font = new Font(appearance.Font, appearance.Font.Style | style);
+        }
+
+        /// <summary>
         /// Возвращает указатель на последнюю видимую строку таблицы
         /// </summary>
         /// <returns>Указатель на последнюю строку либо -1</returns>
