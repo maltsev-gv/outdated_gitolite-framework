@@ -251,6 +251,8 @@ namespace Resto.Framework.Common
 
         public const int AddressDoorphoneMaxLength = 10;
 
+        public const int AddressIndexMaxLength = 255;
+
         public const int AddressExternalCartographyIdMaxLength = 100;
 
         public static int MaxBlackListReasonLength = 500;
