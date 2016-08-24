@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Resto.Framework.Common
 {
@@ -134,6 +135,17 @@ namespace Resto.Framework.Common
         public static bool IsIntegral(this decimal value)
         {
             return value - Math.Truncate(value) == 0;
+        }
+
+        public static bool TryParseStr(string str, out decimal result)
+        {
+            result = 0m;
+            if (str.IsNullOrEmpty())
+            {
+                return false;
+            }
+            var separator = CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator;
+            return decimal.TryParse(str.Replace(",", separator).Replace(".", separator), out result);
         }
     }
 }
