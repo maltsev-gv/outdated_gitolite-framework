@@ -55,6 +55,15 @@ namespace Resto.Framework.UI.Common
         /// </summary>
         public const string EXTENDED = "extended";
 
+        /// <summary>
+        /// Шаблон для замены формата вывода параметра в строке итогов.
+        /// 
+        /// Например если формат строки итогов имеет вид "Итого: {0:n2} штук.", 
+        /// а нам нужно вывести число с точностью до 4 знака, 
+        /// то после применения regex.Replace(summaryFormat, "{0:n4}") формат строки итогов примет вид "Итого: {0:n4} штук."
+        /// </summary>
+        private readonly Regex summaryFormatRexex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+
         #endregion
 
         #region Shared Members
@@ -823,19 +832,7 @@ namespace Resto.Framework.UI.Common
             }
 
             // формат
-            column.DisplayFormat.FormatType = FormatType.Numeric;
-            column.DisplayFormat.FormatString = amountFormat;
-
-            var editor = column.ColumnEdit as RepositoryItemTextEdit;
-            if (editor != null)
-            {
-                editor.Mask.UseMaskAsDisplayFormat = true;
-                editor.Mask.MaskType = MaskType.Numeric;
-                editor.Mask.EditMask = amountFormat;
-            }
-
-            SetSummaryFormat(column, amountFormat);
-            SetGroupSummaryFormat(column, amountFormat);
+            SetColumnFormat(column, amountFormat);
         }
 
         public void SetDefaultCurrencyCaption([NotNull] GridBand band, string mainUnit, string currencyFormat)
@@ -872,39 +869,35 @@ namespace Resto.Framework.UI.Common
             }
 
             // формат
+            SetColumnFormat(column, currencyFormat);
+        }
+
+        /// <summary>
+        /// Устанавливает формат отображения данных, итогов и групповых итогов колонки <see cref="column"/>
+        /// </summary>
+        /// <param name="column"></param>
+        /// <param name="unitFormat"></param>
+        private void SetColumnFormat([NotNull] GridColumn column, string unitFormat)
+        {
             column.DisplayFormat.FormatType = FormatType.Numeric;
-            column.DisplayFormat.FormatString = currencyFormat;
+            column.DisplayFormat.FormatString = unitFormat;
 
             var editor = column.ColumnEdit as RepositoryItemTextEdit;
             if (editor != null)
             {
                 editor.Mask.UseMaskAsDisplayFormat = true;
                 editor.Mask.MaskType = MaskType.Numeric;
-                editor.Mask.EditMask = currencyFormat;
+                editor.Mask.EditMask = unitFormat;
             }
 
-            SetSummaryFormat(column, currencyFormat);
-            SetGroupSummaryFormat(column, currencyFormat);
-        }
-
-        /// <summary>
-        /// Устанавливает формат отображения итогов <see cref="unitFormat"/> колонки <see cref="column"/>
-        /// </summary>
-        public void SetSummaryFormat([NotNull] GridColumn column, string unitFormat)
-        {
+            // Устанавливаем формат отображения итогов колонки
             var summaryFormat = column.SummaryItem.DisplayFormat;
             if (!summaryFormat.IsNullOrWhiteSpace())
             {
-                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
-                column.SummaryItem.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+                column.SummaryItem.DisplayFormat = summaryFormatRexex.Replace(summaryFormat, unitFormat);
             }
-        }
 
-        /// <summary>
-        /// Устанавливает формат отображения групповых итогов <see cref="unitFormat"/> колонки <see cref="column"/>
-        /// </summary>
-        private void SetGroupSummaryFormat([NotNull] GridColumn column, string unitFormat)
-        {
+            // Устанавливаем формат отображения групповых итогов колонки
             foreach (var view in Views)
             {
                 var gridView = view as GridView;
@@ -913,7 +906,6 @@ namespace Resto.Framework.UI.Common
                     continue;
                 }
 
-                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
                 foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
                 {
                     if (summary.FieldName != column.FieldName)
@@ -921,14 +913,13 @@ namespace Resto.Framework.UI.Common
                         continue;
                     }
 
-                    var summaryFormat = summary.DisplayFormat;
-                    if (summaryFormat.IsNullOrEmpty())
+                    var groupSummaryFormat = summary.DisplayFormat;
+                    if (groupSummaryFormat.IsNullOrEmpty())
                     {
                         continue;
                     }
 
-
-                    summary.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+                    summary.DisplayFormat = summaryFormatRexex.Replace(groupSummaryFormat, unitFormat);
                 }
             }
         }
