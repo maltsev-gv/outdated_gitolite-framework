@@ -47,31 +47,15 @@ namespace Resto.Framework.Common
             if (minimumDenomination < 0m)
                 throw new ArgumentOutOfRangeException("minimumDenomination", minimumDenomination, "minimumDenomination must be nonnegative");
 
-            decimal rounded;
-            if (decimals >= 0)
-            {
-                if (midpointRoundingTowardsZero)
-                {
-                    var multiplier = (decimal)Math.Pow(10, decimals);
-                    rounded = Math.Truncate(sum * multiplier) / multiplier;
-                }
-                else
-                {
-                    rounded = Math.Round(sum, decimals, MidpointRounding.AwayFromZero);
-                }
-            }
-            else
-            {
-                rounded = Round(sum, decimals, midpointRoundingTowardsZero);
-            }
+            var rounded = decimals >= 0 && !midpointRoundingTowardsZero
+                ? Math.Round(sum, decimals, MidpointRounding.AwayFromZero)
+                : Round(sum, decimals, midpointRoundingTowardsZero);
 
             return minimumDenomination == 0m ? rounded : Round(rounded, minimumDenomination, midpointRoundingTowardsZero);
         }
 
         private static decimal Round(decimal value, int decimals, bool midpointRoundingTowardsZero)
         {
-            Debug.Assert(decimals < 0);
-
             if (decimals < MinDecimals)
                 throw new ArgumentOutOfRangeException("decimals", decimals, "decimals too small");
 
@@ -80,8 +64,6 @@ namespace Resto.Framework.Common
 
         private static decimal Round(decimal value, decimal minimumDenomination, bool midpointRoundingTowardsZero)
         {
-            Debug.Assert(minimumDenomination > 0m);
-
             if (value < 0m)
                 return -Round(-value, minimumDenomination, midpointRoundingTowardsZero);
 
@@ -95,6 +77,37 @@ namespace Resto.Framework.Common
             }
 
             return value - remainder + minimumDenomination;
+        }
+
+        public static decimal MoneyFloor(this decimal sum, int decimals, decimal minimumDenomination)
+        {
+            if (minimumDenomination < 0m)
+                throw new ArgumentOutOfRangeException("minimumDenomination", minimumDenomination, "minimumDenomination must be nonnegative");
+
+            var rounded = decimals == 0
+                ? Math.Floor(sum)
+                : Floor(sum, decimals);
+
+            return minimumDenomination == 0m ? rounded : Floor(rounded, minimumDenomination);
+        }
+
+        private static decimal Floor(decimal value, int decimals)
+        {
+            if (decimals < MinDecimals)
+                throw new ArgumentOutOfRangeException("decimals", decimals, "decimals too small");
+
+            return Floor(value, (decimal)Math.Pow(10, -decimals));
+        }
+
+        private static decimal Floor(decimal value, decimal minimumDenomination)
+        {
+            if (value < 0m)
+                return -Floor(-value, minimumDenomination);
+
+            Debug.Assert(value >= 0m);
+            var remainder = value % minimumDenomination;
+
+            return value - remainder;
         }
 
         [Obsolete("Для распределения денежных сумм в зависимости от текущей валюты нужно использовать CurrencyHelper.CurrencySpecificDistributeUniformly")]
