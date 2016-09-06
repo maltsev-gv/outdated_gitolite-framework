@@ -893,37 +893,10 @@ namespace Resto.Framework.UI.Common
             }
 
             // Устанавливаем формат отображения итогов колонки
-            var summaryFormat = column.SummaryItem.DisplayFormat;
-            if (!summaryFormat.IsNullOrWhiteSpace())
-            {
-                column.SummaryItem.DisplayFormat = summaryFormatRexex.Replace(summaryFormat, unitFormat);
-            }
+            SetCurrencySummary(column, unitFormat);
 
             // Устанавливаем формат отображения групповых итогов колонки
-            foreach (var view in Views)
-            {
-                var gridView = view as GridView;
-                if (gridView == null || gridView.GroupSummary.IsEmpty())
-                {
-                    continue;
-                }
-
-                foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
-                {
-                    if (summary.FieldName != column.FieldName)
-                    {
-                        continue;
-                    }
-
-                    var groupSummaryFormat = summary.DisplayFormat;
-                    if (groupSummaryFormat.IsNullOrEmpty())
-                    {
-                        continue;
-                    }
-
-                    summary.DisplayFormat = summaryFormatRegex.Replace(groupSummaryFormat, unitFormat);
-                }
-            }
+            SetGroupCurrencySummary(column, unitFormat);
         }
 
         /// <summary>
@@ -986,49 +959,6 @@ namespace Resto.Framework.UI.Common
             SetCurrencyCaption(column, mainUnit, currencyFormat);
         }
 
-        /// <summary>
-        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
-        /// </summary>
-        /// <param name="column">колонка</param>
-        /// <param name="mainUnit">имя валюты</param>
-        /// <param name="currencyFormat">формат отображения значений</param>
-        public void SetCurrencyCaption([NotNull] GridColumn column, string mainUnit, string currencyFormat)
-        {
-            if (column == null)
-            {
-                return;
-            }
-
-            // заголовок
-            column.Caption = String.Format(column.Caption, mainUnit);
-
-            // тултип
-            if (!string.IsNullOrEmpty(column.ToolTip))
-            {
-                column.ToolTip = String.Format(column.ToolTip, mainUnit);
-            }
-
-            if (column.DisplayFormat.FormatType != FormatType.Numeric)
-            {
-                return;
-            }
-
-            // формат
-            column.DisplayFormat.FormatType = FormatType.Numeric;
-            column.DisplayFormat.FormatString = currencyFormat;
-
-            var editor = column.ColumnEdit as RepositoryItemTextEdit;
-            if (editor != null)
-            {
-                editor.Mask.UseMaskAsDisplayFormat = true;
-                editor.Mask.MaskType = MaskType.Numeric;
-                editor.Mask.EditMask = currencyFormat;
-            }
-
-            SetCurrencySummary(column, currencyFormat);
-            SetGroupCurrencySummary(column, currencyFormat);
-        }
-
         public void SetCurrencySummary([NotNull] GridColumn column, string unitFormat)
         {
             if (column == null)
@@ -1039,8 +969,7 @@ namespace Resto.Framework.UI.Common
             var summaryFormat = column.SummaryItem.DisplayFormat;
             if (!summaryFormat.IsNullOrWhiteSpace())
             {
-                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
-                column.SummaryItem.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+                column.SummaryItem.DisplayFormat = summaryFormatRegex.Replace(summaryFormat, unitFormat);
             }
         }
 
@@ -1054,7 +983,6 @@ namespace Resto.Framework.UI.Common
                     continue;
                 }
 
-                var regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
                 foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
                 {
                     if (summary.FieldName != column.FieldName)
@@ -1068,8 +996,8 @@ namespace Resto.Framework.UI.Common
                         continue;
                     }
 
-                    
-                    summary.DisplayFormat = regex.Replace(summaryFormat, unitFormat);
+
+                    summary.DisplayFormat = summaryFormatRegex.Replace(summaryFormat, unitFormat);
                 }
             }
         }
