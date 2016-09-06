@@ -19,6 +19,7 @@ using DevExpress.XtraGrid.Views.BandedGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
+using JetBrains.Annotations;
 using Resto.Framework.Common;
 using Resto.Framework.Common.Currency;
 using Resto.Framework.GuiCommon.Controls;
@@ -63,7 +64,7 @@ namespace Resto.Framework.UI.Common
         /// а нам нужно вывести число с точностью до 4 знака, 
         /// то после применения regex.Replace(summaryFormat, "{0:n4}") формат строки итогов примет вид "Итого: {0:n4} штук."
         /// </summary>
-        private readonly Regex regex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
+        private readonly Regex summaryFormatRegex = new Regex(@"n{1}\d+", RegexOptions.Compiled);
 
         #endregion
 
@@ -809,6 +810,120 @@ namespace Resto.Framework.UI.Common
                 res = -1;
             }
             return res;
+        }
+
+        /// <summary>
+        /// Устанавливает формат отображения количественных значений <see cref="amountFormat"/> во всех колонках <see cref="band"/>
+        /// </summary>
+        public void SetAmountFormat([NotNull] GridBand band, string amountFormat)
+        {
+            foreach (var column in band.Columns.OfType<GridColumn>())
+            {
+                SetAmountFormat(column, amountFormat);
+            }
+        }
+
+        /// <summary>
+        /// Устанавливает формат отображения количественных значений <see cref="amountFormat"/> в колонке <see cref="column"/>
+        /// </summary>
+        public void SetAmountFormat([NotNull] GridColumn column, string amountFormat)
+        {
+            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            {
+                return;
+            }
+
+            // формат
+            SetColumnFormat(column, amountFormat);
+        }
+
+        public void SetDefaultCurrencyCaption([NotNull] GridBand band, string mainUnit, string currencyFormat)
+        {
+            // заголовок
+            band.Caption = String.Format(band.Caption, mainUnit);
+
+            foreach (var column in band.Columns.OfType<GridColumn>())
+            {
+                SetCurrencyCaption(column, mainUnit, currencyFormat);
+            }
+        }
+
+        /// <summary>
+        /// Устанавливает заголовок, tooltip формат отображения в ячейке и формат итога колонки, с учётом текущей настройки валюты в системе.
+        /// </summary>
+        /// <param name="column">колонка</param>
+        /// <param name="mainUnit">имя валюты</param>
+        /// <param name="currencyFormat">формат отображения значений</param>
+        public void SetCurrencyCaption([NotNull] GridColumn column, string mainUnit, string currencyFormat)
+        {
+            // заголовок
+            column.Caption = String.Format(column.Caption, mainUnit);
+
+            // тултип
+            if (!string.IsNullOrEmpty(column.ToolTip))
+            {
+                column.ToolTip = String.Format(column.ToolTip, mainUnit);
+            }
+
+            if (column.DisplayFormat.FormatType != FormatType.Numeric)
+            {
+                return;
+            }
+
+            // формат
+            SetColumnFormat(column, currencyFormat);
+        }
+
+        /// <summary>
+        /// Устанавливает формат отображения данных, итогов и групповых итогов колонки <see cref="column"/>
+        /// </summary>
+        /// <param name="column"></param>
+        /// <param name="unitFormat"></param>
+        private void SetColumnFormat([NotNull] GridColumn column, string unitFormat)
+        {
+            column.DisplayFormat.FormatType = FormatType.Numeric;
+            column.DisplayFormat.FormatString = unitFormat;
+
+            var editor = column.ColumnEdit as RepositoryItemTextEdit;
+            if (editor != null)
+            {
+                editor.Mask.UseMaskAsDisplayFormat = true;
+                editor.Mask.MaskType = MaskType.Numeric;
+                editor.Mask.EditMask = unitFormat;
+            }
+
+            // Устанавливаем формат отображения итогов колонки
+            var summaryFormat = column.SummaryItem.DisplayFormat;
+            if (!summaryFormat.IsNullOrWhiteSpace())
+            {
+                column.SummaryItem.DisplayFormat = summaryFormatRexex.Replace(summaryFormat, unitFormat);
+            }
+
+            // Устанавливаем формат отображения групповых итогов колонки
+            foreach (var view in Views)
+            {
+                var gridView = view as GridView;
+                if (gridView == null || gridView.GroupSummary.IsEmpty())
+                {
+                    continue;
+                }
+
+                foreach (var summary in gridView.GroupSummary.OfType<GridGroupSummaryItem>())
+                {
+                    if (summary.FieldName != column.FieldName)
+                    {
+                        continue;
+                    }
+
+                    var groupSummaryFormat = summary.DisplayFormat;
+                    if (groupSummaryFormat.IsNullOrEmpty())
+                    {
+                        continue;
+                    }
+
+                    summary.DisplayFormat = summaryFormatRegex.Replace(groupSummaryFormat, unitFormat);
+                }
+            }
         }
 
         /// <summary>
