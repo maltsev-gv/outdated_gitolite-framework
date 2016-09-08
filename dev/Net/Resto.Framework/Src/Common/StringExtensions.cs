@@ -341,6 +341,11 @@ namespace Resto.Framework.Common
             return stringBuilder.Append(string.Join(separator + Environment.NewLine, lines));
         }
 
+        public static string DefaultIfEmpty(this string value, string defaultValue)
+        {
+            return string.IsNullOrWhiteSpace(value) ? defaultValue : value;
+        }
+
         #endregion
     }
 }
