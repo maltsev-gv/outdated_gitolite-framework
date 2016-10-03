@@ -48,8 +48,7 @@ namespace Resto.Framework.Common
         {
             // Не использовать JavaScriptStringEncode, т.к. она преобразует в строку, 
             // а нам нужен JSON объект (открывающие/закрывающие кавычки не должны быть экранированы).
-            var jsonString =
-                serializer.Serialize(toJsonObject)
+            var jsonString = serializer.Serialize(toJsonObject)
                     .Replace("\b", "")
                     .Replace("\t", "")
                     .Replace("\n", "")
@@ -57,6 +56,7 @@ namespace Resto.Framework.Common
                     .Replace("\r", "")
                     .Replace(@"\""", @"\\""");
 
+            jsonString = JavaScriptStringEncode(jsonString, false);
             return jsonString;
         }
 
