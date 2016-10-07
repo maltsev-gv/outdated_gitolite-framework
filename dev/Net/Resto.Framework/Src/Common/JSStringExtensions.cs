@@ -46,18 +46,13 @@ namespace Resto.Framework.Common
         /// <returns>JSON строка.</returns>
         public static string ToJsonStringWithoutSpecialSymbols(object toJsonObject)
         {
-            // Не использовать JavaScriptStringEncode, т.к. она преобразует в строку, 
-            // а нам нужен JSON объект (открывающие/закрывающие кавычки не должны быть экранированы).
-            var jsonString = serializer.Serialize(toJsonObject)
-                    .Replace("\b", "")
-                    .Replace("\t", "")
-                    .Replace("\n", "")
-                    .Replace("\f", "")
-                    .Replace("\r", "")
-                    .Replace(@"\""", @"\\""");
+            var jsonString = serializer.Serialize(toJsonObject);
 
-            jsonString = JavaScriptStringEncode(jsonString, false);
-            return jsonString;
+            // Для того, чтобы символы правильно экранировались в JS, необходимо также прогнать и через JavaScriptStringEncode
+            // К примеру: в исходном объекте была строка с символом \n, для того, чтобы данный символ правильно был 
+            // экранирован при парсинге строки на стороне JS (из строки в объект), он должен иметь вид \\n (пр. Json.Parse('"text" : "hello \\n world"')),
+            // а для этого, исходный символ переноса строки должен быть преобразован в \\\\n (C#->JSString->JSObject).
+            return JavaScriptStringEncode(jsonString, false);
         }
 
         /// <summary>
