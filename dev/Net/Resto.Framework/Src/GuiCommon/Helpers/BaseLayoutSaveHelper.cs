@@ -237,13 +237,14 @@ namespace Resto.Framework.UI.Common
                 {
                     try
                     {
-                        var filename = GetConfigFileName(gridControl.Name, gridView.Name);
-                        RestoreViewLayout(gridView, filename);
+                        LoadLayout();
                     }
                     catch (Exception)
                     {
                         if (layoutCallback != null)
+                        {
                             layoutCallback();
+                        }
                     }
                 }
                 gridView.ColumnWidthChanged += ChangeStateHandler;
@@ -331,8 +332,6 @@ namespace Resto.Framework.UI.Common
             get { return ignoreEvent; }
             set { ignoreEvent = value; }
         }
-
-        protected abstract void RestoreViewLayout(ColumnView gridView, string fileName);
 
         public abstract void SaveLayout();
         public abstract void LoadLayout();
