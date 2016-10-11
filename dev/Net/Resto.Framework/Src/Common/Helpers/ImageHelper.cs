@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using JetBrains.Annotations;
@@ -79,10 +80,11 @@ namespace Resto.Framework.Common.Helpers
         /// <param name="image">Исходное изображение</param>
         /// <param name="maxWidth">Максимальная ширина</param>
         /// <param name="maxHeight">Максимальная высота</param>
+        /// <param name="highQuality">Если true resize с сохранением высокого качества изображения</param>
         /// <returns>исходное изображение если оно помещается в границы
         /// или новая уменьшенная версия в противном случае</returns>
         [CanBeNull]
-        public static Image FitTo([CanBeNull] this Image image, int maxWidth, int maxHeight)
+        public static Image FitTo([CanBeNull] this Image image, int maxWidth, int maxHeight, bool highQuality = false)
         {
             if (image != null)
             {
@@ -103,7 +105,24 @@ namespace Resto.Framework.Common.Helpers
 
                 if (image.Height != newHeight || image.Width != newWidth)
                 {
-                    image = new Bitmap(image, newWidth, newHeight);
+                    if (!highQuality)
+                    {
+                        image = new Bitmap(image, newWidth, newHeight);
+                    }
+                    else
+                    {
+                        Bitmap memoryImage = new Bitmap(newWidth, newHeight, PixelFormat.Format24bppRgb);
+
+                        using (Graphics graphics = Graphics.FromImage(memoryImage))
+                        {
+                            graphics.CompositingQuality = CompositingQuality.HighQuality;
+                            graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                            graphics.SmoothingMode = SmoothingMode.HighQuality;
+                            graphics.Clear(Color.Transparent);
+                            graphics.DrawImage(image, 0, 0, newWidth, newHeight);
+                        }
+                        image = memoryImage;
+                    }
                 }
             }
 
