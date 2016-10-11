@@ -144,6 +144,18 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
+        /// Возвращает текстовое представление последовательности элементов через запятую.
+        /// </summary>
+        /// <param name="sequence">Последовательность элементов любого типа, может содержать null'ы.</param>
+        public static string AsText(this IEnumerable sequence)
+        {
+            return string.Format("[{0}]",
+                sequence.Cast<object>()
+                    .Select(elem => elem == null ? "null" : elem.ToString())
+                    .JoinWithComma());
+        }
+
+        /// <summary>
         /// Проверяет, что последовательность <paramref name="sequence"/> содержит
         /// не менее чем <paramref name="count"/> элементов.
         /// </summary>
