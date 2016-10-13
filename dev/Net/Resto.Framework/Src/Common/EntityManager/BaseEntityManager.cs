@@ -150,6 +150,11 @@ namespace Resto.Framework.Data
             {
                 accessLock.ExitWriteLock();
             }
+            OnResetInternal();
+        }
+
+        public virtual void OnResetInternal()
+        {
         }
 
         public int EntitiesUpdateRevision
