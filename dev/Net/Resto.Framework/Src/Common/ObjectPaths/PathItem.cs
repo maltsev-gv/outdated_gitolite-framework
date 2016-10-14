@@ -54,7 +54,8 @@ namespace Resto.Framework.Common.ObjectPaths
 
                 if (!HasParent)
                 {
-                    foreach (var dependencyObject in dependencyObjects)
+                    var dependencyObjectsCopy = new List<DependencyObject>(dependencyObjects);
+                    foreach (var dependencyObject in dependencyObjectsCopy)
                     {
                         dataChangedCallback(dependencyObject);
                     }
