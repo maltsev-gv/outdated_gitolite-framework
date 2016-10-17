@@ -76,7 +76,7 @@ namespace Resto.Framework.Common
                 return "null";
             }
 
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
             sb.Append(obj.GetType().Name);
             sb.Append("{");
 
