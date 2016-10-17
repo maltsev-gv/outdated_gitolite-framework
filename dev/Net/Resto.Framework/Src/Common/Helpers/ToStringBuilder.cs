@@ -130,19 +130,16 @@ namespace Resto.Framework.Common
             }
 
             var dt = value as DateTime?;
-            if (dt != null)
+            if (dt == null)
             {
-                // Делаем строку покороче:
-                // если время равно ровно полуночи, то форматируем только дату.
-                if (dt.Value.TimeOfDay == TimeSpan.Zero)
-                {
-                    return dt.Value.ToString("dd.MM.yyyy");
-                }
-                
-                return dt.Value.ToString("dd.MM.yyyy HH:mm:ss");
+                return value.ToString();
             }
 
-            return value.ToString();
+            // Делаем строку покороче:
+            // если время равно ровно полуночи, то форматируем только дату.
+            return dt.Value.ToString(dt.Value.TimeOfDay == TimeSpan.Zero 
+                ? "dd.MM.yyyy" 
+                : "dd.MM.yyyy HH:mm:ss");
         }
 
         #region Inner types
