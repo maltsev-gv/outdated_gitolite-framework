@@ -41,7 +41,7 @@ namespace Resto.Framework.Data
 
         public override string ToString()
         {
-            return GetType().Name + "[" + Id + "]";
+            return string.Format("{0}[{1}]", GetType().Name, Id);
         }
 
         public Entity DeepClone(Guid newId)
