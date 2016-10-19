@@ -282,7 +282,7 @@ namespace Resto.Framework.WpfCommon.AttachedServices
             var sortingTracker = (T)dependencyObject;
 
             if (args.OldValue != null)
-                ((ListCollectionView)args.NewValue).CustomSort = null;
+                ((ListCollectionView)args.OldValue).CustomSort = null;
 
             if (args.NewValue != null && sortingTracker.CustomComparer != null)
                 ((ListCollectionView)args.NewValue).CustomSort = sortingTracker.CustomComparer;
