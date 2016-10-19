@@ -299,6 +299,7 @@
     <Compile Include="Src\Common\CloneSafeSynchronizedDictionary.cs" />
     <Compile Include="Src\Common\CloneSafeSynchronizedList.cs" />
     <Compile Include="Src\Common\CommonConstants.cs" />
+    <Compile Include="Src\Common\DataReaderExtensions.cs" />
     <Compile Include="Src\Common\Currency\IikoNetCurrencyHelper.cs" />
     <Compile Include="Src\Common\DataClasses\IRootEntity.cs" />
     <Compile Include="Src\Common\DataClasses\IDeletable.cs" />

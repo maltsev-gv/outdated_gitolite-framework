@@ -1,10 +1,11 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace Resto.Framework.Src.Common.Email
+namespace Resto.Framework.Common.Email
 {
     public class EmailUtils
     {
-        public const string EmailRegex = @"[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}";
+        public static readonly string EmailRegexMask = @"[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}";
+        private static readonly Regex EmailRegex = new Regex(EmailRegexMask, RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         // Метод для проверки правильности ввода e-mail
         public static bool IsValidEmail(string email)
@@ -13,8 +14,7 @@ namespace Resto.Framework.Src.Common.Email
             {
                 return false;
             }
-            Match isMatch = Regex.Match(email, EmailRegex, RegexOptions.IgnoreCase);
-            return isMatch.Success;
+            return EmailRegex.IsMatch(email);
         }
     }
 }
