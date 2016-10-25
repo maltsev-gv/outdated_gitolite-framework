@@ -8,7 +8,6 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Xsl;
 using JetBrains.Annotations;
-
 using Resto.Framework.Common.Print.Alignment;
 using Resto.Framework.Common.Print.Tags;
 using Resto.Framework.Common.Print.TextBlockFormatters;
@@ -45,7 +44,7 @@ namespace Resto.Framework.Common.Print.VirtualTape
         /// <summary>
         /// Строки в чеке. Назначение компонентов пары в каждом элементе списка аналогично <see cref="ITape.GetLines"/>
         /// </summary>
-        private readonly List<Pair<string,string>> lines;
+        private readonly List<Pair<string, string>> lines;
         private string fillSymbols;
 
         public IAlign Align { get; private set; }
@@ -221,7 +220,7 @@ namespace Resto.Framework.Common.Print.VirtualTape
             Print(doc.DocumentElement, tags);
         }
 
-        public List<Pair<string,string>> GetLines()
+        public List<Pair<string, string>> GetLines()
         {
             var result = new List<Pair<string, string>>(lines);
             if (!CurrentLineEmpty)
@@ -350,7 +349,8 @@ namespace Resto.Framework.Common.Print.VirtualTape
         {
             var tapeStringLength = GetCharsWidth(text, start, width);
             if (tapeStringLength + Position > CurrentFontWidth)
-                throw new ArgumentOutOfRangeException();
+                throw new ArgumentOutOfRangeException(string.Format("Invalid text position: text = '{0}', start = {1}, width = {2}, tapeStringLength = {3}, Position = {4}, CurrentFontWidth = {5}",
+                    text, start, width, tapeStringLength, Position, CurrentFontWidth));
 
             Position += tapeStringLength;
         }
