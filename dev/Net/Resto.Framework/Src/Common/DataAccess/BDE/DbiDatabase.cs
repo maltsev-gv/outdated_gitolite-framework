@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+using log4net;
 
 namespace Resto.Framework.Common.DataAccess.BDE
 {
@@ -19,6 +20,9 @@ namespace Resto.Framework.Common.DataAccess.BDE
 
         private bool m_disposed = false;
         private Dbi.Db db;
+        private readonly object lockObject = new object();
+
+        private static readonly ILog Log = LogFactory.Instance.GetLogger(typeof(DbiDatabase));
 
         #endregion
 
@@ -199,7 +203,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
         /// </summary>
         void IDisposable.Dispose()
         {
-            lock (this)
+            lock (lockObject)
             {
                 if (!m_disposed)
                 {
@@ -211,6 +215,7 @@ namespace Resto.Framework.Common.DataAccess.BDE
                     m_disposed = true;
                 }
             }
+            Log.Info("DbiDatabase was disposed.");
         }
 
         #endregion
