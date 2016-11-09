@@ -212,10 +212,8 @@ namespace Resto.Framework.Common.DataAccess.BDE
                         log.Info("Try to FreeLibrary");
 
                         ret = SafeNativeMethods.FreeLibrary(handleRef);
-
-                        attemptsCount++;
                     }
-                    while (!ret && attemptsCount < attemptsMaxCount);
+                    while (!ret && ++attemptsCount < attemptsMaxCount);
 
                     if (!ret)
                     {
