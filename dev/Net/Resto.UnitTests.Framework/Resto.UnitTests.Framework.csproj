@@ -97,6 +97,7 @@
     <Compile Include="Common\CardProcessor\MaskMatcherTest.cs" />
     <Compile Include="Common\CommandLineParametersTest.cs" />
     <Compile Include="Common\PartialOrderByTest.cs" />
+    <Compile Include="Common\Phone\PhoneUtilsTest.cs" />
     <Compile Include="Common\Phone\SmsLengthTest.cs" />
     <Compile Include="Common\Print\TableFunctionalTest.cs" />
     <Compile Include="Common\CountingDictionariesTest.cs" />

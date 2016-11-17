@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 // ReSharper disable CheckNamespace
 
 namespace Resto.Framework.Common
-    // ReSharper restore CheckNamespace
+// ReSharper restore CheckNamespace
 {
     public static class StringExtensions
     {
@@ -103,7 +103,7 @@ namespace Resto.Framework.Common
             return str.Length < length ? str.PadLeft(length, symbol) : str.Substring(str.Length - length, length);
         }
 
-        [CanBeNull, Pure]
+        [ContractAnnotation("str:null => null;str:notnull => notnull"), Pure]
         public static string TrimSafe([CanBeNull] this string str, params char[] trimChars)
         {
             return str == null ? null : str.Trim(trimChars);
@@ -169,7 +169,7 @@ namespace Resto.Framework.Common
         /// </summary>
         /// <param name="str">The string to test</param>
         /// <returns>true if the value parameter is null or <see cref="string.Empty"/>, or if value consists exclusively of white-space characters.</returns>
-        [Pure]
+        [ContractAnnotation("null=>true", true), Pure]
         public static bool IsNullOrWhiteSpace(this string str)
         {
             return string.IsNullOrWhiteSpace(str);
@@ -274,7 +274,7 @@ namespace Resto.Framework.Common
         {
             var posA = value.IndexOf(a, StringComparison.Ordinal);
             var posB = value.LastIndexOf(b, StringComparison.Ordinal);
-            
+
             if (posA == -1)
                 return string.Empty;
             if (posB == -1)
