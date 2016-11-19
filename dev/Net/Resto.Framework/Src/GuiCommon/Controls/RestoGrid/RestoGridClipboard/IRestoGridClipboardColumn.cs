@@ -1,22 +1,26 @@
-using DevExpress.XtraGrid.Columns;
+п»їusing DevExpress.XtraGrid.Columns;
 namespace Resto.Framework.UI.Common
 {
     public interface IRestoGridClipboardColumn
     {
         /// <summary>
-        /// Идентификатор колонки
+        /// РРјСЏ СЃРІРѕР№СЃС‚РІР° РѕС‚РѕР±СЂР°Р¶Р°РµРјРѕРіРѕ РІ РєРѕР»РѕРЅРєРµ
+        /// </summary>
+        string FieldName { get; set; }
+        /// <summary>
+        /// РРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РєРѕР»РѕРЅРєРё
         /// </summary>
         string BoundedDataId { get; set; }
         /// <summary>
-        /// Свойство показывающее возможность копирования данных из колонки
+        /// РЎРІРѕР№СЃС‚РІРѕ РїРѕРєР°Р·С‹РІР°СЋС‰РµРµ РІРѕР·РјРѕР¶РЅРѕСЃС‚СЊ РєРѕРїРёСЂРѕРІР°РЅРёСЏ РґР°РЅРЅС‹С… РёР· РєРѕР»РѕРЅРєРё
         /// </summary>
         bool AllowCopy { get; set; }
         /// <summary>
-        /// Свойство показывающее возможность вставки данных в колонку
+        /// РЎРІРѕР№СЃС‚РІРѕ РїРѕРєР°Р·С‹РІР°СЋС‰РµРµ РІРѕР·РјРѕР¶РЅРѕСЃС‚СЊ РІСЃС‚Р°РІРєРё РґР°РЅРЅС‹С… РІ РєРѕР»РѕРЅРєСѓ
         /// </summary>
         bool AllowPaste { get; set; }
         /// <summary>
-        /// Ссылка на колонку
+        /// РЎСЃС‹Р»РєР° РЅР° РєРѕР»РѕРЅРєСѓ
         /// </summary>
         GridColumn Column { get; }
     }
