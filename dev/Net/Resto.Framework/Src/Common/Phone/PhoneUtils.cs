@@ -15,6 +15,12 @@ namespace Resto.Framework.Common.Phone
             @"^(8|\+?\d{1,3})? ?\(?(\d{3})\)? ?(\d{3})[ -]?(\d{2})[ -]?(\d{2})$";
 
         /// <summary>
+        /// Неполный номер телефона в международном формате (например, номер в процессе ввода с UI).
+        /// </summary>
+        private const string UncompletedPhoneRegexString =
+            @"^(8|\+?\d{1,}?)? ?\(?(\d{0,3})\)? ?(\d{0,3})[ -]?(\d{0,2})[ -]?(\d{0,2})$";
+
+        /// <summary>
         /// Номер телефона без кода страны.
         /// </summary>
         private const string PhoneWithoutCountryCodeRegexString =
@@ -27,6 +33,9 @@ namespace Resto.Framework.Common.Phone
             @"^(\d{1,3})[ -]?(\d{1,2})[ -]?(\d{2})$";
 
         private static readonly Regex PhoneRegex = new Regex(PhoneRegexString,
+            RegexOptions.Compiled | RegexOptions.Singleline);
+
+        private static readonly Regex UncompletedPhoneRegex = new Regex(UncompletedPhoneRegexString,
             RegexOptions.Compiled | RegexOptions.Singleline);
 
         private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString,
@@ -65,6 +74,26 @@ namespace Resto.Framework.Common.Phone
             return IsMatch(phone)
                 ? Normalize(phone, cultureName)
                 : null;
+        }
+
+        /// <summary>
+        /// Нормализует номер <paramref name="phone"/>, если он проходит валидацию формате номера, находящегося в процессе ввода.
+        /// Иначе возвращает <c>null</c>.
+        /// </summary>
+        [CanBeNull]
+        public static string TryNormalizeUncompletedPhone([NotNull] string phone, [NotNull] string cultureName)
+        {
+            Contract.Requires(!phone.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
+
+            var match = UncompletedPhoneRegex.Match(phone);
+            if (match.Success && match.Groups.Count > 1)
+            {
+                var countryCode = match.Groups[1];
+                return GetNormalizedCountryCode(countryCode.Value, cultureName) +
+                       match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
+            }
+            return null;
         }
 
         /// <summary>
