@@ -53,7 +53,7 @@ namespace Resto.Framework.Common.Search
 
             if (isPhone)
             {
-                normalizedPhone = PhoneUtils.TryNormalize(searchString, CultureInfo.CurrentUICulture.Name);
+                normalizedPhone = PhoneUtils.TryNormalizeUncompletedPhone(searchString, CultureInfo.CurrentUICulture.Name);
                 if (!string.IsNullOrEmpty(NormalizedPhone))
                     this.isPhone = true;
             }
