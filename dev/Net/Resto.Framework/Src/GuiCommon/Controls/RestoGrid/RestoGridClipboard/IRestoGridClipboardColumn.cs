@@ -4,10 +4,6 @@ namespace Resto.Framework.UI.Common
     public interface IRestoGridClipboardColumn
     {
         /// <summary>
-        /// Имя свойства отображаемого в колонке
-        /// </summary>
-        string FieldName { get; set; }
-        /// <summary>
         /// Идентификатор колонки
         /// </summary>
         string BoundedDataId { get; set; }

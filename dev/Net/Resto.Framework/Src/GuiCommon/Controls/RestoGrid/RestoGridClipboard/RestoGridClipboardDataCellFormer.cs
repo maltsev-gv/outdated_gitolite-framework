@@ -55,7 +55,7 @@ namespace Resto.Framework.UI.Common
         /// <summary>
         /// Удаляет данные из DataSource при операции Cut.
         /// </summary>
-        protected override void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard, List<IRestoGridClipboardColumn> columns)
+        protected override void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard)
         {
             var dataSource = (IList)gridView.DataSource;
 

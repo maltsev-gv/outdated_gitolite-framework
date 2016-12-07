@@ -41,7 +41,7 @@ namespace Resto.Framework.UI.Common
             }
             if (operationType == RestoClipboardOperationType.Cut)
             {
-                RemoveDataFromDataSource(selectedRowIndexes, clipboard, columns);
+                RemoveDataFromDataSource(selectedRowIndexes, clipboard);
             }
             return result;
         }
@@ -53,9 +53,8 @@ namespace Resto.Framework.UI.Common
         protected virtual List<Dictionary<string, object>> GetData(int index, List<IRestoGridClipboardColumn> columns)
         {
             var result = new List<Dictionary<string, object>>();
-            var columnFieldNames = columns.Select(column => column.FieldName).ToHashSet();
             var obj = gridView.GetRow(index);
-            if (obj == null || IsEmptyRow(obj, columnFieldNames))
+            if (obj == null || IsEmptyRow(obj))
             {
                 return result;
             }
@@ -88,12 +87,11 @@ namespace Resto.Framework.UI.Common
             return result;
         }
 
-        protected virtual void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard, List<IRestoGridClipboardColumn> columns)
+        protected virtual void RemoveDataFromDataSource(List<int> selectedHandles, RestoGridClipboard clipboard)
         {
-            var columnFieldNames = columns.Select(column => column.FieldName).ToHashSet();
             var dataSource = (IList)gridView.DataSource;
             IList removedData =
-                selectedHandles.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec, columnFieldNames)).ToList();
+                selectedHandles.Select(ind => gridView.GetRow(ind)).Where(rec => rec != null && !IsEmptyRow(rec)).ToList();
 
             var data = new RestoClipboardOperationInfo(RestoClipboardOperationType.Cut);
 
@@ -142,8 +140,7 @@ namespace Resto.Framework.UI.Common
             return null;
         }
 
-        //TODO - пока пустота определяется по полю Product.
-        private static bool IsEmptyRow(object dataRow, ISet<string> columnFieldNames)
+        private static bool IsEmptyRow(object dataRow)
         {
             if (dataRow is IDataRowWithEmptyCheck)
             {
@@ -153,7 +150,7 @@ namespace Resto.Framework.UI.Common
             var props = rowType.GetProperties();
             foreach(var prop in props)
             {
-                if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase) && columnFieldNames.Contains(prop.Name))
+                if (prop.Name.Equals("Product", StringComparison.CurrentCultureIgnoreCase))
                 {
                     return (prop.GetValue(dataRow, null) == null);
                 }
