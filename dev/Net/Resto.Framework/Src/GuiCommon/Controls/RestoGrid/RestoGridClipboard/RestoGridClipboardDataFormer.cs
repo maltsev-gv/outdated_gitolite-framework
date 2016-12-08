@@ -144,7 +144,7 @@ namespace Resto.Framework.UI.Common
         {
             if (dataRow is IDataRowWithEmptyCheck)
             {
-                return ((IDataRowWithEmptyCheck) dataRow).IsEmptyRow();
+                return ((IDataRowWithEmptyCheck) dataRow).IsEmptyRow;
             }
             var rowType = dataRow.GetType();
             var props = rowType.GetProperties();

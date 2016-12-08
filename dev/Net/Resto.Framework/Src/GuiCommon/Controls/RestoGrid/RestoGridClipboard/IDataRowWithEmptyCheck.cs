@@ -5,6 +5,6 @@
     /// </summary>
     public interface IDataRowWithEmptyCheck
     {
-        bool IsEmptyRow();
+        bool IsEmptyRow { get; }
     }
 }
