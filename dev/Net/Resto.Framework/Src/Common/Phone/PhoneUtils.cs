@@ -6,38 +6,54 @@ using JetBrains.Annotations;
 
 namespace Resto.Framework.Common.Phone
 {
-    public class PhoneUtils
+    public static class PhoneUtils
     {
-        public const string PhoneRegexString =
+        /// <summary>
+        /// Номер телефона в международном формате.
+        /// </summary>
+        private const string PhoneRegexString =
             @"^(8|\+?\d{1,3})? ?\(?(\d{3})\)? ?(\d{3})[ -]?(\d{2})[ -]?(\d{2})$";
 
+        /// <summary>
+        /// Неполный номер телефона в международном формате (например, номер в процессе ввода с UI).
+        /// </summary>
+        private const string UncompletedPhoneRegexString =
+            @"^(8|\+?\d{1,}?)? ?\(?(\d{0,3})\)? ?(\d{0,3})[ -]?(\d{0,2})[ -]?(\d{0,2})$";
+
+        /// <summary>
+        /// Номер телефона без кода страны.
+        /// </summary>
         private const string PhoneWithoutCountryCodeRegexString =
             @"^\(?(\d{3})\)? ?(\d{3})[ -]?(\d{2})[ -]?(\d{2})$";
 
-        private const string UncompletedPhoneRegexString =
-            @"^(8|\+?\d{1,3})? ?\(?(\d{0,3})\)? ?(\d{0,3})[ -]?(\d{0,2})[ -]?(\d{0,2})$";
-
+        /// <summary>
+        /// Номер телефона без кода страны и без кода города.
+        /// </summary>
         private const string ShortPhoneRegexString =
-            @"^(\+\d{1,3})? ?(\d{0,3})[ -]?(\d{1,2})[ -]?(\d{2})$";
+            @"^(\d{1,3})[ -]?(\d{1,2})[ -]?(\d{2})$";
 
-        private static readonly Regex PhoneRegex = new Regex(PhoneRegexString, RegexOptions.Compiled | RegexOptions.Singleline);
-        private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString,
+        private static readonly Regex PhoneRegex = new Regex(PhoneRegexString,
             RegexOptions.Compiled | RegexOptions.Singleline);
 
         private static readonly Regex UncompletedPhoneRegex = new Regex(UncompletedPhoneRegexString,
-                                                                        RegexOptions.Compiled | RegexOptions.Singleline);
-        private static readonly Regex ShortPhoneRegex = new Regex(ShortPhoneRegexString, RegexOptions.Compiled | RegexOptions.Singleline);
+            RegexOptions.Compiled | RegexOptions.Singleline);
+
+        private static readonly Regex PhoneWithoutCountryCodeRegex = new Regex(PhoneWithoutCountryCodeRegexString,
+            RegexOptions.Compiled | RegexOptions.Singleline);
+
+        private static readonly Regex ShortPhoneRegex = new Regex(ShortPhoneRegexString,
+            RegexOptions.Compiled | RegexOptions.Singleline);
 
         /// <summary>
-        /// Нормализует телефонный номер <paramref name="phone"/>: нормализует код страны, а также убирает дефисы, пробелы
+        /// Нормализует телефонный номер <paramref name="phone"/> в полном формате:
+        /// нормализует код страны, а также убирает форматирование.
         /// </summary>
-        /// <param name="phone">Телефонный номер для нормализации</param>
         [NotNull]
-        public static string Normalize([NotNull] string phone, [NotNull] string cultureName)
+        private static string Normalize([NotNull] string phone, [NotNull] string cultureName)
         {
             Contract.Requires(IsMatch(phone));
-            Contract.Requires(!string.IsNullOrEmpty(phone));
-            Contract.Requires(!string.IsNullOrEmpty(cultureName));
+            Contract.Requires(!phone.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
 
             var match = PhoneRegex.Match(phone);
             var countryCode = match.Groups[1];
@@ -46,15 +62,29 @@ namespace Resto.Framework.Common.Phone
         }
 
         /// <summary>
-        /// Пытается нормализовать строку <paramref name="phone"/>.
+        /// Нормализует номер <paramref name="phone"/>, если он проходит валидацию в международном формате.
+        /// Иначе возвращает <c>null</c>.
         /// </summary>
-        /// <param name="phone">Строка, подлежащая нормализации</param>
-        /// <returns>Нормализованный номер телефона в случае удачи, null в противном случае.</returns>
         [CanBeNull]
         public static string TryNormalize([NotNull] string phone, [NotNull] string cultureName)
         {
-            Contract.Requires(!string.IsNullOrEmpty(phone));
-            Contract.Requires(!string.IsNullOrEmpty(cultureName));
+            Contract.Requires(!phone.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
+
+            return IsMatch(phone)
+                ? Normalize(phone, cultureName)
+                : null;
+        }
+
+        /// <summary>
+        /// Нормализует номер <paramref name="phone"/>, если он проходит валидацию формате номера, находящегося в процессе ввода.
+        /// Иначе возвращает <c>null</c>.
+        /// </summary>
+        [CanBeNull]
+        public static string TryNormalizeUncompletedPhone([NotNull] string phone, [NotNull] string cultureName)
+        {
+            Contract.Requires(!phone.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
 
             var match = UncompletedPhoneRegex.Match(phone);
             if (match.Success && match.Groups.Count > 1)
@@ -63,44 +93,40 @@ namespace Resto.Framework.Common.Phone
                 return GetNormalizedCountryCode(countryCode.Value, cultureName) +
                        match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
             }
-            else
-            {
-                return null;
-            }
+            return null;
         }
 
         /// <summary>
         /// Если номер <paramref name="phone"/> проходит валидацию в международном формате, то нормализует его.
         /// Иначе рассматривает <paramref name="phone"/> как короткий номер и пытается нормализовать.
+        /// Если ни один из форматов не подошел, возвращает номер нетронутым.
         /// </summary>
         /// <param name="phone">Телефонный номер, подлежащий нормализации</param>
         /// <param name="cultureName">Имя текущей культура</param>
         /// <param name="cityCode">Телефонный код города</param>
-        /// <param name="cafeSetupCountryCode">Код страны</param>
+        /// <param name="countryCode">Код страны</param>
         [NotNull]
         public static string Normalize([NotNull] string phone, [NotNull] string cultureName,
-                                       [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode)
+            [CanBeNull] string cityCode, [CanBeNull] string countryCode)
         {
             if (IsMatch(phone))
-            {
                 return Normalize(phone, cultureName);
-            }
-            if (IsMatchNumberWithoutCountryCode(phone))
+
+            if (IsMatchNumberWithoutCountryCode(phone) && !countryCode.IsNullOrEmpty())
             {
-                var result = NormalizeNumberWithoutCountryCode(phone, cultureName, cafeSetupCountryCode);
+                var result = NormalizeNumberWithoutCountryCode(phone, cultureName, countryCode);
                 if (IsMatch(result))
                     return result;
             }
-            if (IsMatchShortNumber(phone))
+
+            if (IsMatchShortNumber(phone) && !cityCode.IsNullOrEmpty() && !countryCode.IsNullOrEmpty())
             {
-                if (!string.IsNullOrWhiteSpace(cityCode) && !string.IsNullOrWhiteSpace(cafeSetupCountryCode))
-                {
-                    var result = NormalizeShortNumber(phone, cultureName, cityCode, cafeSetupCountryCode);
-                    if (IsMatch(result))
-                        return result;
-                }
+                var result = NormalizeShortNumber(phone, cultureName, cityCode, countryCode);
+                if (IsMatch(result))
+                    return result;
             }
-            return phone.TrimSafe();
+
+            return phone;
         }
 
         /// <summary>
@@ -109,28 +135,24 @@ namespace Resto.Framework.Common.Phone
         /// </summary>
         /// <param name="phone">Телефонный номер, подлежащий валидации</param>
         /// <param name="cultureName">Имя текущей культура</param>
-        /// <param name="cityCode">Телефонный код города</param>
-        /// <param name="cafeSetupCountryCode">Код страны</param>
+        /// <param name="cityCode">Код города</param>
+        /// <param name="countryCode">Код страны</param>
         public static bool Validate([CanBeNull] string phone, [NotNull] string cultureName,
-                                    [CanBeNull] string cityCode, [CanBeNull] string cafeSetupCountryCode)
+            [CanBeNull] string cityCode, [CanBeNull] string countryCode)
         {
             if (string.IsNullOrWhiteSpace(phone))
-            {
                 return false;
-            }
-            else if (IsMatch(phone))
-            {
+
+            if (IsMatch(phone))
                 return true;
-            }
-            else if (IsMatchNumberWithoutCountryCode(phone))
-            {
+            if (IsMatchNumberWithoutCountryCode(phone))
                 return true;
-            }
-            else if (IsMatchShortNumber(phone))
+
+            if (IsMatchShortNumber(phone))
             {
-                return !cafeSetupCountryCode.IsNullOrWhiteSpace() && !cityCode.IsNullOrWhiteSpace() &&
-                       cityCode.Split(';').Count() == 1 &&
-                       IsMatch(NormalizeShortNumber(phone, cultureName, cityCode, cafeSetupCountryCode));
+                return !countryCode.IsNullOrWhiteSpace() && !cityCode.IsNullOrEmpty()
+                    && cityCode.Split(';').Length == 1
+                    && IsMatch(NormalizeShortNumber(phone, cultureName, cityCode, countryCode));
             }
             return false;
         }
@@ -141,20 +163,20 @@ namespace Resto.Framework.Common.Phone
         /// <param name="phone">Строка для проверки</param>
         public static bool IsMatch([NotNull] string phone)
         {
-            Contract.Requires(!string.IsNullOrEmpty(phone));
+            Contract.Requires(!phone.IsNullOrEmpty());
 
             var match = PhoneRegex.Match(phone);
-            return match.Success && match.Groups.Count == 6 &&
-                   match.Groups.OfType<Group>().Take(6).All(g => g.Success && !g.Value.IsNullOrWhiteSpace());
+            return match.Success && match.Groups.Count == 6
+                && match.Groups.OfType<Group>().Take(6).All(g => g.Success && !g.Value.IsNullOrWhiteSpace());
         }
 
         /// <summary>
         /// Возвращает признак того, что строка <paramref name="phone"/> является телефонным номером в международном формате без кода страны.
         /// </summary>
         /// <param name="phone">Строка для проверки</param>
-        public static bool IsMatchNumberWithoutCountryCode([NotNull] string phone)
+        private static bool IsMatchNumberWithoutCountryCode([NotNull] string phone)
         {
-            Contract.Requires(!string.IsNullOrEmpty(phone));
+            Contract.Requires(!phone.IsNullOrEmpty());
 
             var match = PhoneWithoutCountryCodeRegex.Match(phone);
             return match.Success && match.Groups.Count == 5 &&
@@ -165,13 +187,13 @@ namespace Resto.Framework.Common.Phone
         /// Приводит телефонный номер без кода страны к международному формату.
         /// </summary>
         [NotNull]
-        private static string NormalizeNumberWithoutCountryCode([NotNull] string phone, [NotNull] string cultureName, [NotNull] string cafeSetupCountryCode)
+        private static string NormalizeNumberWithoutCountryCode([NotNull] string phone, [NotNull] string cultureName, [NotNull] string countryCode)
         {
             Contract.Requires(IsMatchNumberWithoutCountryCode(phone));
-            Contract.Requires(!string.IsNullOrEmpty(phone));
-            Contract.Requires(!string.IsNullOrEmpty(cultureName));
+            Contract.Requires(!phone.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
 
-            var normalizedCountryCode = GetNormalizedCountryCode(cafeSetupCountryCode, cultureName);
+            var normalizedCountryCode = GetNormalizedCountryCode(countryCode, cultureName);
             var match = PhoneWithoutCountryCodeRegex.Match(phone);
             return normalizedCountryCode + match.Groups.Cast<Group>().Skip(1).Select(g => g.Value).Join("");
         }
@@ -189,21 +211,17 @@ namespace Resto.Framework.Common.Phone
         /// Приводит телефонный номер в коротком формате к международному формату.
         /// </summary>
         [NotNull]
-        private static string NormalizeShortNumber([NotNull] string phone, [NotNull] string cultureName, [NotNull] string cityCode, [NotNull] string cafeSetupCountryCode)
+        private static string NormalizeShortNumber([NotNull] string phone, [NotNull] string cultureName, [NotNull] string cityCode, [NotNull] string countryCode)
         {
             Contract.Requires(IsMatchShortNumber(phone));
-            Contract.Requires(!string.IsNullOrEmpty(phone));
-            Contract.Requires(!string.IsNullOrEmpty(cultureName));
-            Contract.Requires(!string.IsNullOrEmpty(cityCode));
+            Contract.Requires(!phone.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
+            Contract.Requires(!cityCode.IsNullOrEmpty());
 
-            // если телефон начинается с подстроки = "телефонный код государства", код государства отрезается
-            var normalizedCountryCode = GetNormalizedCountryCode(cafeSetupCountryCode, cultureName);
-            var index = phone.IndexOf(normalizedCountryCode);
-            phone = (index >= 0) ? phone.Remove(index, normalizedCountryCode.Length) : phone;
-
+            var normalizedCountryCode = GetNormalizedCountryCode(countryCode, cultureName);
             var match = ShortPhoneRegex.Match(phone);
             return normalizedCountryCode + cityCode +
-                match.Groups.Cast<Group>().Skip(2).Select(g => g.Value).Join("");
+                match.Groups.Cast<Group>().Skip(1).Select(g => g.Value).Join("");
         }
 
         /// <summary>
@@ -212,38 +230,32 @@ namespace Resto.Framework.Common.Phone
         /// <param name="phone">Строка для проверки</param>
         private static bool IsMatchShortNumber([NotNull] string phone)
         {
-            Contract.Requires(!string.IsNullOrEmpty(phone));
+            Contract.Requires(!phone.IsNullOrEmpty());
 
-            var match = ShortPhoneRegex.Match(phone);
-            return match.Success;
+            return ShortPhoneRegex.IsMatch(phone);
         }
 
         private static bool IsRussianUser(string cultureName)
         {
-            return
-                string.Equals(cultureName, "ru",
-                              StringComparison.CurrentCultureIgnoreCase) ||
-                string.Equals(cultureName, "ru-Ru",
-                              StringComparison.CurrentCultureIgnoreCase);
+            return string.Equals(cultureName, "ru", StringComparison.CurrentCultureIgnoreCase)
+                || string.Equals(cultureName, "ru-Ru", StringComparison.CurrentCultureIgnoreCase);
         }
 
         /// <summary>
         /// Пытается нормализовать код страны <paramref name="countryCode"/>.
         /// </summary>
-        private static string GetNormalizedCountryCode(string countryCode, string cultureName)
+        private static string GetNormalizedCountryCode([NotNull] string countryCode, [NotNull] string cultureName)
         {
+            Contract.Requires(!countryCode.IsNullOrEmpty());
+            Contract.Requires(!cultureName.IsNullOrEmpty());
+
             if (countryCode == "8" && IsRussianUser(cultureName))
-            {
                 return "+7";
-            }
-            else if (!string.IsNullOrEmpty(countryCode) && countryCode[0] != '+')
-            {
+
+            if (countryCode[0] != '+')
                 return string.Format("+{0}", countryCode);
-            }
-            else
-            {
-                return countryCode;
-            }
+
+            return countryCode;
         }
     }
 }
