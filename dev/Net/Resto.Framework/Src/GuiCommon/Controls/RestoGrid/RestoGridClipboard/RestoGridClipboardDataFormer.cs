@@ -140,9 +140,12 @@ namespace Resto.Framework.UI.Common
             return null;
         }
 
-        //TODO - пока пустота определяется по полю Product.
         private static bool IsEmptyRow(object dataRow)
         {
+            if (dataRow is IDataRowWithEmptyCheck)
+            {
+                return ((IDataRowWithEmptyCheck) dataRow).IsEmptyRow;
+            }
             var rowType = dataRow.GetType();
             var props = rowType.GetProperties();
             foreach(var prop in props)
