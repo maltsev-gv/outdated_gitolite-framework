@@ -525,6 +525,7 @@
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\IGridViewPrintInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridViewPrintInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoBandedGridViewRegistrator.cs" />
+    <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridClipboard\IDataRowWithEmptyCheck.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridExportFormatter.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoGrid\RestoGridViewPrintInfo.cs" />
     <Compile Include="Src\GuiCommon\Controls\RestoPivotGrid\FieldExpandedEventArgs.cs" />
