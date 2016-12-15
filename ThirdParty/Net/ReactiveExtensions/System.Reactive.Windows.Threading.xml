@@ -4,104 +4,31 @@
         <name>System.Reactive.Windows.Threading</name>
     </assembly>
     <members>
-        <member name="T:System.Reactive.Linq.DispatcherObservable">
+        <member name="T:System.Reactive.Strings_WindowsThreading">
             <summary>
-            Provides a set of extension methods for scheduling actions performed through observable sequences on UI dispatchers.
+              A strongly-typed resource class, for looking up localized strings, etc.
             </summary>
         </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher)">
+        <member name="P:System.Reactive.Strings_WindowsThreading.ResourceManager">
             <summary>
-            Wraps the source sequence in order to run its observer callbacks on the specified dispatcher.
+              Returns the cached ResourceManager instance used by this class.
             </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <param name="dispatcher">Dispatcher whose associated message loop is used to to notify observers on.</param>
-            <returns>The source sequence whose observations happen on the specified dispatcher.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcher"/> is null.</exception>
         </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Reactive.Concurrency.DispatcherScheduler)">
+        <member name="P:System.Reactive.Strings_WindowsThreading.Culture">
             <summary>
-            Wraps the source sequence in order to run its observer callbacks on the specified dispatcher scheduler.
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
             </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <param name="scheduler">Dispatcher scheduler to notify observers on.</param>
-            <returns>The source sequence whose observations happen on the specified dispatcher scheduler.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="scheduler"/> is null.</exception>
         </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject)">
+        <member name="P:System.Reactive.Strings_WindowsThreading.NO_DISPATCHER_CURRENT_THREAD">
             <summary>
-            Wraps the source sequence in order to run its observer callbacks on the dispatcher associated with the specified object.
+              Looks up a localized string similar to The current thread has no Dispatcher associated with it..
             </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <param name="dispatcherObject">Object to get the dispatcher from.</param>
-            <returns>The source sequence whose observations happen on the specified object's dispatcher.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcherObject"/> is null.</exception>
         </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0})">
+        <member name="P:System.Reactive.Strings_WindowsThreading.NO_WINDOW_CURRENT">
             <summary>
-            Wraps the source sequence in order to run its observer callbacks on the dispatcher associated with the current thread.
+              Looks up a localized string similar to No current Window object found to obtain a CoreDispatcher from..
             </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <returns>The source sequence whose observations happen on the current thread's dispatcher.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> is null.</exception>
-        </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher)">
-            <summary>
-            Wraps the source sequence in order to run its subscription and unsubscription logic on the specified dispatcher.
-            </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <param name="dispatcher">Dispatcher whose associated message loop is used to to perform subscription and unsubscription actions on.</param>
-            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified dispatcher.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcher"/> is null.</exception>
-            <remarks>
-            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the specified dispatcher.
-            In order to invoke observer callbacks on the specified dispatcher, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher)"/>.
-            </remarks>
-        </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Reactive.Concurrency.DispatcherScheduler)">
-            <summary>
-            Wraps the source sequence in order to run its subscription and unsubscription logic on the specified dispatcher scheduler.
-            </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <param name="scheduler">Dispatcher scheduler to perform subscription and unsubscription actions on.</param>
-            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified dispatcher scheduler.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="scheduler"/> is null.</exception>
-            <remarks>
-            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the specified scheduler.
-            In order to invoke observer callbacks on the specified scheduler, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Reactive.Concurrency.DispatcherScheduler)"/>.
-            </remarks>
-        </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject)">
-            <summary>
-            Wraps the source sequence in order to run its subscription and unsubscription logic on the dispatcher associated with the specified object.
-            </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <param name="dispatcherObject">Object to get the dispatcher from.</param>
-            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified object's dispatcher.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcherObject"/> is null.</exception>
-            <remarks>
-            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the dispatcher associated with the specified object.
-            In order to invoke observer callbacks on the dispatcher associated with the specified object, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject)"/>.
-            </remarks>
-        </member>
-        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOnDispatcher``1(System.IObservable{``0})">
-            <summary>
-            Wraps the source sequence in order to run its subscription and unsubscription logic on the dispatcher associated with the current thread.
-            </summary>
-            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
-            <param name="source">Source sequence.</param>
-            <returns>The source sequence whose subscriptions and unsubscriptions happen on the current thread's dispatcher.</returns>
-            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> is null.</exception>
-            <remarks>
-            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the dispatcher associated with the current thread.
-            In order to invoke observer callbacks on the dispatcher associated with the current thread, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0})"/>.
-            </remarks>
         </member>
         <member name="T:System.Reactive.Concurrency.DispatcherScheduler">
             <summary>
@@ -111,12 +38,40 @@
             This scheduler type is typically used indirectly through the <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0})"/> and <see cref="M:System.Reactive.Linq.DispatcherObservable.SubscribeOnDispatcher``1(System.IObservable{``0})"/> methods that use the Dispatcher on the calling thread.
             </remarks>
         </member>
+        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Instance">
+            <summary>
+            Gets the scheduler that schedules work on the current <see cref="T:System.Windows.Threading.Dispatcher"/>.
+            </summary>
+        </member>
+        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Current">
+            <summary>
+            Gets the scheduler that schedules work on the <see cref="T:System.Windows.Threading.Dispatcher"/> for the current thread.
+            </summary>
+        </member>
         <member name="M:System.Reactive.Concurrency.DispatcherScheduler.#ctor(System.Windows.Threading.Dispatcher)">
             <summary>
             Constructs a DispatcherScheduler that schedules units of work on the given <see cref="T:System.Windows.Threading.Dispatcher"/>.
             </summary>
             <param name="dispatcher">Dispatcher to schedule work on.</param>
             <exception cref="T:System.ArgumentNullException"><paramref name="dispatcher"/> is null.</exception>
+        </member>
+        <member name="M:System.Reactive.Concurrency.DispatcherScheduler.#ctor(System.Windows.Threading.Dispatcher,System.Windows.Threading.DispatcherPriority)">
+            <summary>
+            Constructs a DispatcherScheduler that schedules units of work on the given <see cref="T:System.Windows.Threading.Dispatcher"/> at the given priority.
+            </summary>
+            <param name="dispatcher">Dispatcher to schedule work on.</param>
+            <param name="priority">Priority at which units of work are scheduled.</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="dispatcher"/> is null.</exception>
+        </member>
+        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Dispatcher">
+            <summary>
+            Gets the <see cref="T:System.Windows.Threading.Dispatcher"/> associated with the DispatcherScheduler.
+            </summary>
+        </member>
+        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Priority">
+            <summary>
+            Gets the priority at which work items will be dispatched.
+            </summary>
         </member>
         <member name="M:System.Reactive.Concurrency.DispatcherScheduler.Schedule``1(``0,System.Func{System.Reactive.Concurrency.IScheduler,``0,System.IDisposable})">
             <summary>
@@ -151,46 +106,180 @@
             <exception cref="T:System.ArgumentNullException"><paramref name="action"/> is null.</exception>
             <exception cref="T:System.ArgumentOutOfRangeException"><paramref name="period"/> is less than TimeSpan.Zero.</exception>
         </member>
-        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Instance">
+        <member name="T:System.Reactive.Linq.DispatcherObservable">
             <summary>
-            Gets the scheduler that schedules work on the current <see cref="T:System.Windows.Threading.Dispatcher"/>.
+            Provides a set of extension methods for scheduling actions performed through observable sequences on UI dispatchers.
             </summary>
         </member>
-        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Current">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher)">
             <summary>
-            Gets the scheduler that schedules work on the <see cref="T:System.Windows.Threading.Dispatcher"/> for the current thread.
+            Wraps the source sequence in order to run its observer callbacks on the specified dispatcher.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcher">Dispatcher whose associated message loop is used to to notify observers on.</param>
+            <returns>The source sequence whose observations happen on the specified dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcher"/> is null.</exception>
         </member>
-        <member name="P:System.Reactive.Concurrency.DispatcherScheduler.Dispatcher">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher,System.Windows.Threading.DispatcherPriority)">
             <summary>
-            Gets the <see cref="T:System.Windows.Threading.Dispatcher"/> associated with the DispatcherScheduler.
+            Wraps the source sequence in order to run its observer callbacks on the specified dispatcher.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcher">Dispatcher whose associated message loop is used to to notify observers on.</param>
+            <param name="priority">Priority to schedule work items at.</param>
+            <returns>The source sequence whose observations happen on the specified dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcher"/> is null.</exception>
         </member>
-        <member name="T:System.Reactive.Strings_WindowsThreading">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Reactive.Concurrency.DispatcherScheduler)">
             <summary>
-              A strongly-typed resource class, for looking up localized strings, etc.
+            Wraps the source sequence in order to run its observer callbacks on the specified dispatcher scheduler.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="scheduler">Dispatcher scheduler to notify observers on.</param>
+            <returns>The source sequence whose observations happen on the specified dispatcher scheduler.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="scheduler"/> is null.</exception>
         </member>
-        <member name="P:System.Reactive.Strings_WindowsThreading.ResourceManager">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject)">
             <summary>
-              Returns the cached ResourceManager instance used by this class.
+            Wraps the source sequence in order to run its observer callbacks on the dispatcher associated with the specified object.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcherObject">Object to get the dispatcher from.</param>
+            <returns>The source sequence whose observations happen on the specified object's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcherObject"/> is null.</exception>
         </member>
-        <member name="P:System.Reactive.Strings_WindowsThreading.Culture">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject,System.Windows.Threading.DispatcherPriority)">
             <summary>
-              Overrides the current thread's CurrentUICulture property for all
-              resource lookups using this strongly typed resource class.
+            Wraps the source sequence in order to run its observer callbacks on the dispatcher associated with the specified object.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcherObject">Object to get the dispatcher from.</param>
+            <param name="priority">Priority to schedule work items at.</param>
+            <returns>The source sequence whose observations happen on the specified object's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcherObject"/> is null.</exception>
         </member>
-        <member name="P:System.Reactive.Strings_WindowsThreading.NO_DISPATCHER_CURRENT_THREAD">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0})">
             <summary>
-              Looks up a localized string similar to The current thread has no Dispatcher associated with it..
+            Wraps the source sequence in order to run its observer callbacks on the dispatcher associated with the current thread.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <returns>The source sequence whose observations happen on the current thread's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> is null.</exception>
         </member>
-        <member name="P:System.Reactive.Strings_WindowsThreading.NO_WINDOW_CURRENT">
+        <member name="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0},System.Windows.Threading.DispatcherPriority)">
             <summary>
-              Looks up a localized string similar to No current Window object found to obtain a CoreDispatcher from..
+            Wraps the source sequence in order to run its observer callbacks on the dispatcher associated with the current thread.
             </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="priority">Priority to schedule work items at.</param>
+            <returns>The source sequence whose observations happen on the current thread's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> is null.</exception>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher)">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the specified dispatcher.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcher">Dispatcher whose associated message loop is used to to perform subscription and unsubscription actions on.</param>
+            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcher"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the specified dispatcher.
+            In order to invoke observer callbacks on the specified dispatcher, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher)"/>.
+            </remarks>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher,System.Windows.Threading.DispatcherPriority)">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the specified dispatcher.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcher">Dispatcher whose associated message loop is used to to perform subscription and unsubscription actions on.</param>
+            <param name="priority">Priority to schedule work items at.</param>
+            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcher"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the specified dispatcher.
+            In order to invoke observer callbacks on the specified dispatcher, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.Dispatcher,System.Windows.Threading.DispatcherPriority)"/>.
+            </remarks>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Reactive.Concurrency.DispatcherScheduler)">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the specified dispatcher scheduler.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="scheduler">Dispatcher scheduler to perform subscription and unsubscription actions on.</param>
+            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified dispatcher scheduler.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="scheduler"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the specified scheduler.
+            In order to invoke observer callbacks on the specified scheduler, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Reactive.Concurrency.DispatcherScheduler)"/>.
+            </remarks>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject)">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the dispatcher associated with the specified object.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcherObject">Object to get the dispatcher from.</param>
+            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified object's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcherObject"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the dispatcher associated with the specified object.
+            In order to invoke observer callbacks on the dispatcher associated with the specified object, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject)"/>.
+            </remarks>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject,System.Windows.Threading.DispatcherPriority)">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the dispatcher associated with the specified object.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="dispatcherObject">Object to get the dispatcher from.</param>
+            <param name="priority">Priority to schedule work items at.</param>
+            <returns>The source sequence whose subscriptions and unsubscriptions happen on the specified object's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> or <paramref name="dispatcherObject"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the dispatcher associated with the specified object.
+            In order to invoke observer callbacks on the dispatcher associated with the specified object, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOn``1(System.IObservable{``0},System.Windows.Threading.DispatcherObject,System.Windows.Threading.DispatcherPriority)"/>.
+            </remarks>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOnDispatcher``1(System.IObservable{``0})">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the dispatcher associated with the current thread.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <returns>The source sequence whose subscriptions and unsubscriptions happen on the current thread's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the dispatcher associated with the current thread.
+            In order to invoke observer callbacks on the dispatcher associated with the current thread, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0})"/>.
+            </remarks>
+        </member>
+        <member name="M:System.Reactive.Linq.DispatcherObservable.SubscribeOnDispatcher``1(System.IObservable{``0},System.Windows.Threading.DispatcherPriority)">
+            <summary>
+            Wraps the source sequence in order to run its subscription and unsubscription logic on the dispatcher associated with the current thread.
+            </summary>
+            <typeparam name="TSource">The type of the elements in the source sequence.</typeparam>
+            <param name="source">Source sequence.</param>
+            <param name="priority">Priority to schedule work items at.</param>
+            <returns>The source sequence whose observations happen on the current thread's dispatcher.</returns>
+            <exception cref="T:System.ArgumentNullException"><paramref name="source"/> is null.</exception>
+            <remarks>
+            Only the side-effects of subscribing to the source sequence and disposing subscriptions to the source sequence are run on the dispatcher associated with the current thread.
+            In order to invoke observer callbacks on the dispatcher associated with the current thread, e.g. to render results in a control, use <see cref="M:System.Reactive.Linq.DispatcherObservable.ObserveOnDispatcher``1(System.IObservable{``0},System.Windows.Threading.DispatcherPriority)"/>.
+            </remarks>
         </member>
     </members>
 </doc>
