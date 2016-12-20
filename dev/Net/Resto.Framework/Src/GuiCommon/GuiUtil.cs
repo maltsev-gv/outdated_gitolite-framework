@@ -125,8 +125,10 @@ namespace Resto.Framework.Common
                                 // Выводим изначально перехваченное исключение, чтобы не потерять стек трейс.
                                 logWrapper.Log.Error(string.Format(
                                     "The exception that originally has been caught on {0} in the UI thread was{1}{2}: {3}{4}", 
-                                    originalDateTime.Value.ToString("dd.MM.yyyy HH:mm:ss,fff"), Environment.NewLine, 
-                                    originalException.GetType(), originalException.Message, 
+                                    originalDateTime.Value.ToString("dd.MM.yyyy HH:mm:ss,fff"), 
+                                    Environment.NewLine, 
+                                    originalException.GetType(), 
+                                    originalException.Message, 
                                     string.IsNullOrEmpty(originalStackTrace) ? string.Empty : Environment.NewLine + originalStackTrace));
                             }
                         }
