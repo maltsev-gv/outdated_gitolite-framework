@@ -80,7 +80,7 @@ namespace Resto.Framework.Common
         /// <summary>
         /// Выполняет runnable в GUI-потоке после всех событий в очереди.
         /// </summary>
-        /// <param name="runnable"></param>
+        /// <param name="runnable">Экземпляр делегата для исполнения в UI-потоке.</param>
         public static void InvokeLater(Runnable runnable)
         {
             var form = MainFormInstance.MainForm;
@@ -94,15 +94,43 @@ namespace Resto.Framework.Common
                 ThreadPool.QueueUserWorkItem(
                     delegate
                     {
+                        Exception originalException = null;
+                        string originalStackTrace = null;
+                        DateTime? originalDateTime = null;
                         try
                         {
-                            form.Invoke(runnable);
+                            form.Invoke(new MethodInvoker(() =>
+                            {
+                                try
+                                {
+                                    runnable();
+                                }
+                                catch (Exception e)
+                                {
+                                    originalDateTime = DateTime.Now;
+                                    originalException = e;
+                                    originalStackTrace = e.StackTrace;
+                                    throw;
+                                }
+                            }));
                         }
                         catch (Exception e)
                         {
                             logWrapper.Log.Error(
                                 string.Format("GuiUtil.ExecLater failed for {0}:{1}", runnable.Target,
                                     runnable.Method), e);
+
+                            if (originalException != null && originalDateTime != null)
+                            {
+                                // Выводим изначально перехваченное исключение, чтобы не потерять стек трейс.
+                                logWrapper.Log.Error(string.Format(
+                                    "The exception that originally has been caught on {0} in the UI thread was{1}{2}: {3}{4}", 
+                                    originalDateTime.Value.ToString("dd.MM.yyyy HH:mm:ss,fff"), 
+                                    Environment.NewLine, 
+                                    originalException.GetType(), 
+                                    originalException.Message, 
+                                    string.IsNullOrEmpty(originalStackTrace) ? string.Empty : Environment.NewLine + originalStackTrace));
+                            }
                         }
                     });
             }
