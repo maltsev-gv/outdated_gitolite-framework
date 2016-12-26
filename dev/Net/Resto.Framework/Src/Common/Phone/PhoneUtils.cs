@@ -89,9 +89,14 @@ namespace Resto.Framework.Common.Phone
             var match = UncompletedPhoneRegex.Match(phone);
             if (match.Success && match.Groups.Count > 1)
             {
+                //для неполного номера критично распарсить самую первую группу. Во-первых, иного способа получить код страны в неполном номере нет.
+                //Во-вторых, это исключает проблемные ситуации с вводом символов вроде "(" или "-",
+                //которые подходят под регулярку из-за того, что группы необязательны, но при этом группа остается не распознанной.
                 var countryCode = match.Groups[1];
-                return GetNormalizedCountryCode(countryCode.Value, cultureName) +
-                       match.Groups.Cast<Group>().Where(g => g.Success).Skip(2).Select(g => g.Value).Join("");
+                if (countryCode.Success)
+                    return GetNormalizedCountryCode(countryCode.Value, cultureName) +
+                        match.Groups.Cast<Group>().TakeWhile(g => g.Success).Skip(2).Select(g => g.Value).Join("");
+                return null;
             }
             return null;
         }
