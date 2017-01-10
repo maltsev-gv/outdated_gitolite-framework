@@ -204,15 +204,27 @@ namespace Resto.Framework.Common.DataAccess.BDE
                     var handleRef = new HandleRef(null, handle);
 
                     bool ret;
+                    const int attemptsMaxCount = 5;
+                    int attemptsCount = 0;
 
                     do
                     {
+                        log.Info("Try to FreeLibrary");
+
                         ret = SafeNativeMethods.FreeLibrary(handleRef);
                     }
-                    while (ret);
+                    while (!ret && ++attemptsCount < attemptsMaxCount);
+
+                    if (!ret)
+                    {
+                        int code = Marshal.GetLastWin32Error();
+                        string result = GetErrorMessage(code);
+                        log.Info(string.Format("({0}), {1}.", code, result));
+                    }
                 }
                 disposed = true;
             }
+            log.Info("DbiEnvironment was disposed.");
         } 
 
         /// <summary>
