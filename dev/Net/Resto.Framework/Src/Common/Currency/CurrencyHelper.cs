@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using Resto.Framework.Properties;
@@ -101,9 +102,14 @@ namespace Resto.Framework.Common.Currency
         private static readonly Dictionary<string, CurrencyCasesInfo> currencies =
             new Dictionary<string, CurrencyCasesInfo>();
 
-        public static Dictionary<string, string> GetRegisteredCurrencies()
+        public static Dictionary<string, string> GetRegisteredCurrencyDescriptions()
         {
             return currencies.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.DefaultDescription);
+        }
+
+        internal static IReadOnlyDictionary<string, CurrencyCasesInfo> RegisteredCurrencies
+        {
+            get { return new ReadOnlyDictionary<string, CurrencyCasesInfo>(currencies); }
         }
 
         private static ICurrencyProvider cachedCurrencyProvider;

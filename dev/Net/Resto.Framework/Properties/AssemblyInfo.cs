@@ -20,3 +20,4 @@ using System.Runtime.InteropServices;
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("d03be5a2-935f-42d4-b987-bca4779b8c62")]
 [assembly: InternalsVisibleTo("Resto.UnitTests.Framework")]
+[assembly: InternalsVisibleTo("OfficeTesting")]
