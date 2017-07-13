@@ -424,7 +424,7 @@
     <value>Суффикс считывателя карт не должен начинаться с символа *</value>
   </data>
   <data name="CardRollFailed" xml:space="preserve">
-    <value>Ошибка чтение карты</value>
+    <value>Ошибка чтения карты</value>
   </data>  
   <data name="CopyToClipboard" xml:space="preserve">
     <value>Скопировать в буфер обмена</value>

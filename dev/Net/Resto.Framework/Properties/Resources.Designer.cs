@@ -160,7 +160,7 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ошибка чтение карты.
+        ///   Looks up a localized string similar to Ошибка чтения карты.
         /// </summary>
         public static string CardRollFailed {
             get {
