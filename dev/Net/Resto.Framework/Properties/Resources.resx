@@ -390,12 +390,6 @@
   <data name="ChildObjectConverter_ConvertTo" xml:space="preserve">
     <value>[значение не определено]</value>
   </data>
-  <data name="KodosRDProcessor_SerialPortDataReceivedPrefix" xml:space="preserve">
-    <value>Префикс Кодос не должен заканчиваться на символ *</value>
-  </data>
-  <data name="KodosRDProcessor_SerialPortDataReceivedSuffix" xml:space="preserve">
-    <value>Суффикс Кодос не должен начинаться с символа *</value>
-  </data>
   <data name="Key" xml:space="preserve">
     <value>Ключ</value>
   </data>
@@ -417,15 +411,6 @@
   <data name="ExcelExportToXLSX" xml:space="preserve">
     <value>Экспорт в XLSX</value>
   </data>
-  <data name="CardProcessorInvalidPrefix" xml:space="preserve">
-    <value>Префикс считывателя карт не должен заканчиваться на символ *</value>
-  </data>
-  <data name="CardProcessorInvalidSuffix" xml:space="preserve">
-    <value>Суффикс считывателя карт не должен начинаться с символа *</value>
-  </data>
-  <data name="CardRollFailed" xml:space="preserve">
-    <value>Ошибка чтения карты</value>
-  </data>  
   <data name="CopyToClipboard" xml:space="preserve">
     <value>Скопировать в буфер обмена</value>
   </data>

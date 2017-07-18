@@ -142,33 +142,6 @@ namespace Resto.Framework.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Префикс считывателя карт не должен заканчиваться на символ *.
-        /// </summary>
-        public static string CardProcessorInvalidPrefix {
-            get {
-                return ResourceManager.GetString("CardProcessorInvalidPrefix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Суффикс считывателя карт не должен начинаться с символа *.
-        /// </summary>
-        public static string CardProcessorInvalidSuffix {
-            get {
-                return ResourceManager.GetString("CardProcessorInvalidSuffix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ошибка чтения карты.
-        /// </summary>
-        public static string CardRollFailed {
-            get {
-                return ResourceManager.GetString("CardRollFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to [значение не определено].
         /// </summary>
         public static string ChildObjectConverter_ConvertTo {
@@ -692,24 +665,6 @@ namespace Resto.Framework.Properties {
         public static string Key {
             get {
                 return ResourceManager.GetString("Key", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Префикс Кодос не должен заканчиваться на символ *.
-        /// </summary>
-        public static string KodosRDProcessor_SerialPortDataReceivedPrefix {
-            get {
-                return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedPrefix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Суффикс Кодос не должен начинаться с символа *.
-        /// </summary>
-        public static string KodosRDProcessor_SerialPortDataReceivedSuffix {
-            get {
-                return ResourceManager.GetString("KodosRDProcessor_SerialPortDataReceivedSuffix", resourceCulture);
             }
         }
         
