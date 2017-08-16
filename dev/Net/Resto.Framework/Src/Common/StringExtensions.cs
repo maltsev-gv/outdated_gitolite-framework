@@ -148,36 +148,6 @@ namespace Resto.Framework.Common
         }
 
         /// <summary>
-        /// Соединяет строки из последовательности <paramref name="items"/>. В начало каждой строки
-        /// добавляется символ "-"; строки разделяются символом переноса строки.
-        /// </summary>
-        /// <param name="items">Строки</param>
-        /// <param name="listLimit">
-        /// Ограничение количества выводимых строк. Выводятся первые <paramref name="listLimit"/> строк,
-        /// потом добавляется многоточие. Если <paramref name="listLimit"/> = 0, то выводятся все строки.
-        /// </param>
-        /// <remarks>
-        /// Можно использовать для формирования списка ошибок или любого другого списка, где
-        /// каждый элемент списка должен располагаться на новой строке.
-        /// </remarks>
-        public static string JoinWithDash([NotNull, InstantHandle] this IEnumerable<string> items, int listLimit = 10)
-        {
-            var limitedItems = items.ToArray();
-
-            if (listLimit != 0 && limitedItems.Length > listLimit)
-            {
-                limitedItems = limitedItems
-                    .Take(listLimit)
-                    .Concat("...".AsSequence())
-                    .ToArray();
-            }
-
-            return limitedItems
-                .Select(item => string.Format("- {0}", item))
-                .Join(Environment.NewLine);
-        }
-
-        /// <summary>
         /// Обнуляет внутренее содержимое строки, заполняя его символом: '\0'.
         /// </summary>
         /// <remarks>
