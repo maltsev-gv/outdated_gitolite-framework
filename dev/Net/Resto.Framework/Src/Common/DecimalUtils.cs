@@ -135,15 +135,28 @@ namespace Resto.Framework.Common
         {
             return value - Math.Truncate(value) == 0;
         }
-
-        public static bool TryParseStr(string str, out decimal result)
+        
+        /// <summary>
+        /// Пытается распарсить строку в decimal
+        /// </summary>
+        /// <param name="str">Строка, подвергаемая парсингу</param>
+        /// <param name="result">Полученное число</param>
+        /// <param name="useCurrencySeparator">
+        /// Если true - при парсинге будет использован дробный разделитель валюты,
+        /// иначе - дробный разделитель чисел
+        /// </param>
+        /// <returns>true если удалось распарсить, иначе false</returns>
+        public static bool TryParseStr(string str, out decimal result, bool useCurrencySeparator)
         {
             result = 0m;
             if (str.IsNullOrEmpty())
             {
                 return false;
             }
-            var separator = CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator;
+
+            var separator = useCurrencySeparator
+                ? CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator
+                : CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
             return decimal.TryParse(str.Replace(",", separator).Replace(".", separator), out result);
         }
     }
