@@ -146,7 +146,7 @@ namespace Resto.Framework.Common
         /// иначе - дробный разделитель чисел
         /// </param>
         /// <returns>true если удалось распарсить, иначе false</returns>
-        public static bool TryParseStr(string str, out decimal result, bool useCurrencySeparator)
+        public static bool TryParseStr(string str, out decimal result, bool useCurrencySeparator = false)
         {
             result = 0m;
             if (str.IsNullOrEmpty())
