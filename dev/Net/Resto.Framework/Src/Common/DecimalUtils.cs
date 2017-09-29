@@ -135,7 +135,7 @@ namespace Resto.Framework.Common
         {
             return value - Math.Truncate(value) == 0;
         }
-        
+
         /// <summary>
         /// Пытается распарсить строку в decimal
         /// </summary>
@@ -157,7 +157,9 @@ namespace Resto.Framework.Common
             var separator = useCurrencySeparator
                 ? CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator
                 : CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
-            return decimal.TryParse(str.Replace(",", separator).Replace(".", separator), out result);
+
+            return decimal.TryParse(str.Replace(",", separator), out result) ||
+                decimal.TryParse(str.Replace(".", separator), out result);
         }
     }
 }
