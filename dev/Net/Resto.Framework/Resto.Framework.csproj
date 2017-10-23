@@ -269,6 +269,7 @@
     <Compile Include="Src\Common\Attributes\LocalizedDefaultValueAttribute.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan13.cs" />
     <Compile Include="Src\Common\Barcodes\BarcodeEan8.cs" />
+    <Compile Include="Src\Common\Barcodes\BarcodePDF417.cs" />
     <Compile Include="Src\Common\ByKeyComparer.cs" />
     <Compile Include="Src\Common\CardProcessor\CardProcessorBase.cs" />
     <Compile Include="Src\Common\CardProcessor\CardRolledEventArgs.cs" />
