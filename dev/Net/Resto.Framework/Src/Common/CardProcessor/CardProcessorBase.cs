@@ -21,6 +21,7 @@ namespace Resto.Framework.Common.CardProcessor
         private const string ProcessorsFolder = "Processors";
         private readonly List<EventHandler> startHandlers = new List<EventHandler>();
         private readonly List<EventHandler> completedHandlers = new List<EventHandler>();
+        private readonly List<CardRollFailedHandler> failedHandlers = new List<CardRollFailedHandler>();
 
         ///<summary>
         /// Загружает из плагина все доступные процессоры,
@@ -43,6 +44,7 @@ namespace Resto.Framework.Common.CardProcessor
                 processor.CardRollFailed -= ProcessorOnErrorEvent;
                 processor.CardRollStarted -= CardRollStartedHandler;
                 processor.CardRollCompleted -= CardRollCompletedHandler;
+                processor.CardRollFailed -= CardRollFailedHandler;
             }
 
             processors.Clear();
@@ -59,6 +61,7 @@ namespace Resto.Framework.Common.CardProcessor
                     processor.CardRollFailed += ProcessorOnErrorEvent;
                     processor.CardRollStarted += CardRollStartedHandler;
                     processor.CardRollCompleted += CardRollCompletedHandler;
+                    processor.CardRollFailed += CardRollFailedHandler;
                 }
                 catch (Exception ex)
                 {
@@ -69,6 +72,14 @@ namespace Resto.Framework.Common.CardProcessor
 
         protected abstract void ProcessorOnCardRolledHandler(object sender, EventArgs<MagnetTrackData> e);
         protected abstract void ProcessorOnErrorEvent(object sender, EventArgs<object> e);
+
+        private void CardRollFailedHandler(object sender, EventArgs<object> e)
+        {
+            foreach (var handler in failedHandlers.ToList())
+            {
+                handler(sender, e);
+            }
+        }
 
         private void CardRollCompletedHandler(object sender, EventArgs e)
         {
@@ -96,6 +107,19 @@ namespace Resto.Framework.Common.CardProcessor
             if (completedHandlers.Contains(cardRollCompletedHandler))
             {
                 completedHandlers.Remove(cardRollCompletedHandler);
+            }
+        }
+
+        public void AddCardRollFailedHandler(CardRollFailedHandler cardRollFailedHandler)
+        {
+            failedHandlers.Add(cardRollFailedHandler);
+        }
+
+        public void RemoveCardRollFailedHandler(CardRollFailedHandler cardRollFailedHandler)
+        {
+            if (failedHandlers.Contains(cardRollFailedHandler))
+            {
+                failedHandlers.Remove(cardRollFailedHandler);
             }
         }
 

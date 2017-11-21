@@ -63,6 +63,16 @@ namespace Resto.Framework.Common.CardProcessor
         /// </summary>
         void RemoveCardRollCompletedHandler(EventHandler cardRollCompletedHandler);
 
+        /// <summary>
+        /// Подписаться на событие об ошибке при прокатки карты.
+        /// </summary> 
+        void AddCardRollFailedHandler(CardRollFailedHandler cardRollFailedHandler);
+
+        /// <summary>
+        /// Отписаться от события об ошибке при прокатки карты.
+        /// </summary>
+        void RemoveCardRollFailedHandler(CardRollFailedHandler cardRollFailedHandler);
+
         void AddCardRolledHandler(EventHandler<CardRolledEventArgs> cardRolledHandler, CardRollFailedHandler failedHandler, string type, int priority);
 
         /// <summary>
