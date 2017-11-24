@@ -41,7 +41,6 @@ namespace Resto.Framework.Common.CardProcessor
             {
                 Log.DebugFormat("Unsubscribing processor [{0}]", processor.GetType());
                 processor.CardRollSucceeded -= ProcessorOnCardRolledHandler;
-                processor.CardRollFailed -= ProcessorOnErrorEvent;
                 processor.CardRollStarted -= CardRollStartedHandler;
                 processor.CardRollCompleted -= CardRollCompletedHandler;
                 processor.CardRollFailed -= CardRollFailedHandler;
@@ -58,7 +57,6 @@ namespace Resto.Framework.Common.CardProcessor
                 {
                     processor.Configurate(config);
                     processor.CardRollSucceeded += ProcessorOnCardRolledHandler;
-                    processor.CardRollFailed += ProcessorOnErrorEvent;
                     processor.CardRollStarted += CardRollStartedHandler;
                     processor.CardRollCompleted += CardRollCompletedHandler;
                     processor.CardRollFailed += CardRollFailedHandler;
@@ -79,6 +77,7 @@ namespace Resto.Framework.Common.CardProcessor
             {
                 handler(sender, e);
             }
+            ProcessorOnErrorEvent(sender, e);
         }
 
         private void CardRollCompletedHandler(object sender, EventArgs e)
