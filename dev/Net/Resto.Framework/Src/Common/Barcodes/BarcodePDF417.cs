@@ -31,7 +31,7 @@ namespace Resto.Framework.Common.Barcodes
             if (barcodeString == null)
                 throw new ArgumentNullException("barcodeString");
             if (!IsEgaisMark(barcodeString))
-                throw new ArgumentOutOfRangeException("barcodeString", barcodeString, "Invalid barcode string");
+                throw new ArgumentOutOfRangeException("barcodeString", barcodeString, @"Invalid barcode string");
 
             this.barcodeString = barcodeString;
         }
@@ -65,7 +65,8 @@ namespace Resto.Framework.Common.Barcodes
 
         public static bool IsEgaisMark(string mark)
         {
-            return mark.Length == 68 && mark.StartsWith("2");
+            return mark.Length == 68 && mark[2] == 'N'
+                || mark.Length == 69 && mark.StartsWith("10N");
         }
 
         public override string ToString()
