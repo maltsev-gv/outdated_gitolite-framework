@@ -73,27 +73,36 @@ namespace Resto.Framework.Common.CardProcessor
 
         private void CardRollFailedHandler(object sender, EventArgs<object> e)
         {
-            foreach (var handler in failedHandlers.ToList())
+            UiDispatcher.Execute(() =>
             {
-                handler(sender, e);
-            }
-            ProcessorOnErrorEvent(sender, e);
+                foreach (var handler in failedHandlers.ToList())
+                {
+                    handler(sender, e);
+                }
+                ProcessorOnErrorEvent(sender, e);
+            });
         }
 
         private void CardRollCompletedHandler(object sender, EventArgs e)
         {
-            foreach (var handler in completedHandlers.ToList())
+            UiDispatcher.Execute(() =>
             {
-                handler(sender, e);
-            }
+                foreach (var handler in completedHandlers.ToList())
+                {
+                    handler(sender, e);
+                }
+            });
         }
 
         private void CardRollStartedHandler(object sender, EventArgs e)
         {
-            foreach (var handler in startHandlers.ToList())
+            UiDispatcher.Execute(() =>
             {
-                handler(sender, e);
-            }
+                foreach (var handler in startHandlers.ToList())
+                {
+                    handler(sender, e);
+                }
+            });
         }
 
         public void AddCardRollCompletedHandler(EventHandler cardRollCompletedHandler)
