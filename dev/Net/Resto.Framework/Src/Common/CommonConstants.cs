@@ -12,6 +12,11 @@ namespace Resto.Framework.Common
         /// Максимальная длина комментариев во фронте (к удалению блюда, внесению/изъятию, к явкам и т.п.).
         /// </summary>
         public const int MaxCommentLength = 255;
+
+        /// <summary>
+        /// Точность по-умолчанию для цифрового нумпада.
+        /// </summary>
+        public const int DefaultDecimalPrecision = 9;
         #endregion
 
         #region Order
@@ -348,6 +353,11 @@ namespace Resto.Framework.Common
         /// Идентификатор регистра ФР по умолчанию.
         /// </summary>
         public const string DefaultPaymentRegisterId = "";
+        #endregion
+
+        #region Correction Cheque
+        public static int MaxCorrectionReasonLength = 100;
+        public static int MaxDocumentNumberLength = 100;
         #endregion
     }
 }
