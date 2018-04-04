@@ -353,6 +353,11 @@ namespace Resto.Framework.Common
         /// Идентификатор регистра ФР по умолчанию.
         /// </summary>
         public const string DefaultPaymentRegisterId = "";
+
+        /// <summary>
+        /// Стандартный формат даты и времени.
+        /// </summary>
+        public const string CashRegisterDateTimeFormat = "yyyy-MM-dd";
         #endregion
 
         #region Correction Cheque
