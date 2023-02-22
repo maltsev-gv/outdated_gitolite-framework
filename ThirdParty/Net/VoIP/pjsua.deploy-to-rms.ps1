@@ -101,7 +101,7 @@ function Search-RegistryLocator {
 #Get vendor name from Bundle Uninstall information
 function FindVendorName() {
 	
-	#Upgrade codes for products - for actual values look at Resto.Common.Deployment.WixBundleDeployment.ProductUpgradeCodeGuid (file \BackOffice\Common\src\Deployment\WixBundleDeployment.cs)
+	#Upgrade codes for product bundles (dev. note: see details in main codebase by 'Resto.Common.Deployment.WixBundleDeployment.ProductUpgradeCodeGuid')
 	$productUpgradeCodeValueName = "BundleUpgradeCode"
 	$productUpgradeCodeGuids = @(
 		"{0A03243D-AAA8-4CD2-B463-7DCB31627DB3}",#RMS
